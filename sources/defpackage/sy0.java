@@ -1,54 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class sy0 {
-    public final wy0 a;
-    public final RectF b = new RectF();
-    public final float[] c = new float[8];
-    private final Path d = new Path();
-    public final Paint e = new Paint(1);
+import android.content.DialogInterface;
+public final class sy0 implements DialogInterface.OnDismissListener {
+    public final byte a = 1;
+    public final qic b;
+    public final boolean[] c;
 
-    public sy0(wy0 wy0Var) {
-        this.a = wy0Var;
+    public sy0(qic qicVar, boolean[] zArr) {
+        this.b = qicVar;
+        this.c = zArr;
     }
 
-    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
-        int i2;
-        wy0 wy0Var = this.a;
-        if (z2) {
-            i2 = 0;
-        } else {
-            i2 = (int) wy0Var.H;
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean[] zArr = this.c;
+        qic qicVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    qicVar.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    qicVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
         }
-        int i3 = (int) (i2 * f);
-        int M = ol.M(10.0f) * Math.min(1, i3 / ol.M(60.0f));
-        if (i3 <= 0) {
-            return;
-        }
-        float[] fArr = this.c;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float f2 = M;
-        fArr[7] = f2;
-        fArr[6] = f2;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        this.d.rewind();
-        float y = (wy0Var.getY() + wy0Var.getHeight()) - i3;
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, i, y);
-        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
-        Paint paint = this.e;
-        paint.setAlpha(0);
-        if (z) {
-            paint.setShadowLayer(ol.M(2.0f), 0.0f, ol.M(1.0f), 268435456);
-            canvas.drawPath(this.d, paint);
-        }
-        canvas.clipPath(this.d);
+    }
+
+    public sy0(boolean[] zArr, qic qicVar) {
+        this.c = zArr;
+        this.b = qicVar;
     }
 }

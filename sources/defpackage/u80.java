@@ -1,24 +1,72 @@
 package defpackage;
-public final class u80 {
-    public final int a;
-    public final long b;
+public final class u80 extends kk {
+    public final Integer a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final String l;
 
-    public u80(int i, long j) {
-        if (i != 0) {
-            this.a = i;
-            this.b = j;
-            return;
-        }
-        g7d.j("Null status");
-        throw null;
+    public u80(Integer num, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11) {
+        this.a = num;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = str8;
+        this.j = str9;
+        this.k = str10;
+        this.l = str11;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof u80) {
-                u80 u80Var = (u80) obj;
-                if (np8.c(this.a, u80Var.a) && this.b == u80Var.b) {
-                    return true;
+            if (obj instanceof kk) {
+                kk kkVar = (kk) obj;
+                if (this.a.equals(((u80) kkVar).a)) {
+                    if (this.b.equals(((u80) kkVar).b)) {
+                        if (this.c.equals(((u80) kkVar).c)) {
+                            if (this.d.equals(((u80) kkVar).d)) {
+                                if (this.e.equals(((u80) kkVar).e)) {
+                                    if (this.f.equals(((u80) kkVar).f)) {
+                                        if (this.g.equals(((u80) kkVar).g)) {
+                                            if (this.h.equals(((u80) kkVar).h)) {
+                                                if (this.i.equals(((u80) kkVar).i)) {
+                                                    if (this.j.equals(((u80) kkVar).j)) {
+                                                        if (this.k.equals(((u80) kkVar).k)) {
+                                                            if (this.l.equals(((u80) kkVar).l)) {
+                                                                return true;
+                                                            }
+                                                            return false;
+                                                        }
+                                                        return false;
+                                                    }
+                                                    return false;
+                                                }
+                                                return false;
+                                            }
+                                            return false;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
                 }
                 return false;
             }
@@ -28,33 +76,33 @@ public final class u80 {
     }
 
     public final int hashCode() {
-        long j = this.b;
-        return ((np8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        return ((((((((((((((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode()) * 1000003) ^ this.g.hashCode()) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003) ^ this.k.hashCode()) * 1000003) ^ this.l.hashCode();
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = "null";
-                    } else {
-                        str = "INVALID_PAYLOAD";
-                    }
-                } else {
-                    str = "FATAL_ERROR";
-                }
-            } else {
-                str = "TRANSIENT_ERROR";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append(", nextRequestWaitMillis=");
-        return my6.p(sb, this.b, "}");
+        StringBuilder sb = new StringBuilder("AndroidClientInfo{sdkVersion=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", hardware=");
+        sb.append(this.c);
+        sb.append(", device=");
+        sb.append(this.d);
+        sb.append(", product=");
+        sb.append(this.e);
+        sb.append(", osBuild=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(this.g);
+        sb.append(", fingerprint=");
+        sb.append(this.h);
+        sb.append(", locale=");
+        sb.append(this.i);
+        sb.append(", country=");
+        sb.append(this.j);
+        sb.append(", mccMnc=");
+        sb.append(this.k);
+        sb.append(", applicationBuild=");
+        return a10.k(sb, this.l, "}");
     }
 }

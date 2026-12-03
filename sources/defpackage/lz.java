@@ -1,227 +1,96 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class lz implements Runnable {
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class lz implements View.OnClickListener {
     public final byte a;
-    public final bw1 b;
+    public final long b;
+    public final Object c;
 
-    public lz(bw1 bw1Var, byte b) {
+    public lz(Object obj, long j, byte b) {
         this.a = b;
-        this.b = bw1Var;
+        this.c = obj;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
-        ld2 ld2Var;
-        s87 messageObject;
-        k79[] k79VarArr;
+    public final void onClick(View view) {
         byte b = this.a;
-        bw1 bw1Var = this.b;
+        long j = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                bw1Var.Dc();
+                tz tzVar = (tz) obj;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!mhc.C(j)) {
+                        Bundle bundle = new Bundle();
+                        if (j > 0) {
+                            bundle.putLong("user_id", j);
+                            if (j == ygc.h(tzVar.a).e()) {
+                                bundle.putBoolean("my_profile", true);
+                            }
+                        } else {
+                            bundle.putLong("chat_id", -j);
+                        }
+                        bundle.putBoolean("open_gifts", true);
+                        S.presentFragment(new ProfileActivity(bundle, null));
+                    } else {
+                        return;
+                    }
+                }
+                Runnable runnable = tzVar.e2;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                tzVar.dismiss();
                 return;
             case 1:
-                bw1Var.Ba("");
+                sl3 sl3Var = (sl3) obj;
+                ah7 messagesController = sl3Var.getMessagesController();
+                long j2 = this.b;
+                boolean p2 = messagesController.p2(j2, 0L, null);
+                if (!p2) {
+                    sl3Var.getNotificationsController().T(j2, 3, 0L);
+                } else {
+                    sl3Var.getNotificationsController().T(j2, 4, 0L);
+                }
+                c41.A(sl3Var, !p2, null).j();
+                sl3Var.finishPreviewFragment();
                 return;
             case 2:
-                bw1Var.uc = true;
-                bw1Var.fd(true);
+                i15 i15Var = (i15) obj;
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    i15Var.dismiss();
+                    S2.presentFragment(ProfileActivity.Q2(j));
+                    return;
+                }
                 return;
             case 3:
-                ht1 ht1Var = bw1Var.Qb;
-                if (ht1Var != null) {
-                    ht1Var.requestLayout();
-                    return;
-                }
+                h06 h06Var = (h06) obj;
+                h06Var.dismiss();
+                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
+                tL_messages_importChatInvite.hash = h06Var.i1;
+                ConnectionsManager.getInstance(h06Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new sy4(h06Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
                 return;
             case 4:
-                bw1Var.E9();
-                return;
-            case 5:
-                bw1Var.e8 = Integer.MAX_VALUE;
-                bw1Var.g8 = false;
-                bw1Var.h8 = 0L;
-                bw1Var.i8 = null;
-                bw1Var.j8 = null;
-                bw1Var.k8 = null;
-                bw1Var.l8 = -1;
-                bw1Var.f8 = false;
-                bw1Var.Gd(false);
-                bw1Var.n8 = null;
-                return;
-            case 6:
-                FrameLayout.LayoutParams e = sye.e(-1, -2, 87);
-                e.bottomMargin = bw1Var.a0.getMeasuredHeight();
-                bw1Var.m1.addView(bw1Var.N1, e);
-                bw1Var.N1.setTranslationY(-ol.n);
-                bw1Var.N1.p(0.0f, bw1Var.a0.getEmojiButton().getX() + ol.M(22.0f));
-                bw1Var.N1.w();
-                return;
-            case 7:
-                bw1Var.Wb(false, true);
-                return;
-            case 8:
-                bw1Var.getNotificationCenter().j(bw1Var.ea);
-                return;
-            case 9:
-                bw1Var.d9();
-                return;
-            case 10:
-                in1 in1Var = new in1(bw1Var, (byte) 13);
-                if (b7d.A()) {
-                    in1Var.run();
-                    return;
-                }
-                opa opaVar = new opa(in1Var, (byte) 20);
-                b7d.h.add(opaVar);
-                ol.e3(opaVar, 150L);
-                return;
-            case 11:
-                bw1Var.W4();
-                return;
-            case 12:
-                bw1Var.Fa(null, bw1Var.J8);
-                bw1Var.J8 = null;
-                return;
-            case 13:
-                ol.e0(bw1Var.A0, new ym0((byte) 5));
-                ku1 ku1Var = bw1Var.D0;
-                if (ku1Var != null) {
-                    ku1Var.J(true);
-                    return;
-                }
-                return;
-            case 14:
-                ol.e0(bw1Var.A0, new ym0((byte) 4));
-                ku1 ku1Var2 = bw1Var.D0;
-                if (ku1Var2 != null) {
-                    ku1Var2.J(false);
-                    return;
-                }
-                return;
-            case 15:
-                bw1Var.cd();
-                return;
-            case 16:
-                bw1Var.l5();
-                return;
-            case 17:
-                bw1Var.a0.o1();
-                return;
-            case 18:
-                bw1 bw1Var2 = this.b;
-                int i = bw1Var2.jc;
-                if (i != 0) {
-                    bw1Var2.k(i, bw1Var2.kc, bw1Var2.lc, bw1Var2.mc ? 1 : 0, bw1Var2.nc, bw1Var2.oc);
-                    bw1Var2.jc = 0;
-                    return;
-                }
-                return;
-            case 19:
-                if (!bw1Var.A3 && bw1Var.A0 != null && bw1Var.getParentActivity() != null && bw1Var.fragmentView != null) {
-                    zsc zscVar = bw1Var.K2;
-                    if (zscVar != null) {
-                        if (zscVar.W) {
-                            return;
-                        }
-                    } else {
-                        pu1 pu1Var = bw1Var.m1;
-                        int indexOfChild = pu1Var.indexOfChild(bw1Var.U);
-                        if (indexOfChild != -1) {
-                            zsc zscVar2 = new zsc(bw1Var.getParentActivity());
-                            bw1Var.K2 = zscVar2;
-                            zscVar2.setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
-                            bw1Var.K2.l(bw1Var.L);
-                            pu1Var.addView(bw1Var.K2, indexOfChild + 1, sye.e(-1, 150, 55));
-                        } else {
-                            return;
-                        }
-                    }
-                    int childCount = bw1Var.A0.getChildCount();
-                    for (int i2 = 0; i2 < childCount; i2++) {
-                        View childAt = bw1Var.A0.getChildAt(i2);
-                        if ((childAt instanceof ld2) && (messageObject = (ld2Var = (ld2) childAt).getMessageObject()) != null && messageObject.O3() && messageObject.p4()) {
-                            zsc zscVar3 = bw1Var.K2;
-                            int[] iArr = (int[]) zscVar3.Z0;
-                            if (zscVar3.getParent() instanceof View) {
-                                ld2Var.getLocationInWindow(iArr);
-                                int i3 = iArr[0];
-                                int i4 = iArr[1];
-                                ((View) zscVar3.getParent()).getLocationInWindow(iArr);
-                                float f = i4 - iArr[1];
-                                if (f > ol.M(80.0f)) {
-                                    for (k79 k79Var : (k79[]) zscVar3.Y0) {
-                                        k79Var.J(0, false, false);
-                                        k79Var.start();
-                                    }
-                                    zscVar3.x(ol.M(5.0f) + ld2Var.getChecksX() + (i3 - iArr[0]), f + ld2Var.getChecksY() + ol.M(6.0f), true);
-                                    bw1Var.getMessagesController().u4(0L, "NEWCOMER_TICKS");
-                                    return;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 20:
-                bw1Var.e9();
-                return;
-            case 21:
-                bw1Var.h9();
-                return;
-            case 22:
-                ns1 ns1Var = bw1Var.a0;
-                if (ns1Var != null && bw1Var.hc != 5) {
-                    ns1Var.o1();
-                    return;
-                }
-                return;
-            case 23:
-                we2 we2Var = ((we2[]) bw1Var.c0.b)[0];
-                tra traVar = we2Var.d;
-                tra traVar2 = we2Var.e;
-                bw1Var.U1 = !bw1Var.U1;
-                traVar.setPivotX(0.0f);
-                traVar2.setPivotX(0.0f);
-                if (bw1Var.U1) {
-                    traVar.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                    traVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                ob8 ob8Var = (ob8) obj;
+                Bundle bundle2 = new Bundle();
+                if (j >= 0) {
+                    bundle2.putLong("user_id", j);
                 } else {
-                    traVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                    traVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    bundle2.putLong("chat_id", -j);
                 }
-                ol.e3(bw1Var.V1, 6000L);
-                return;
-            case 24:
-                b41.b0(bw1Var).I(2131623982, of6.M0(2131753275, null), of6.M0(2131753276, null)).j();
-                return;
-            case 25:
-                bw1Var.m5(false);
-                return;
-            case 26:
-                bw1Var.Q9();
-                return;
-            case 27:
-                if (bw1Var.getUserConfig().p()) {
-                    bw1Var.Fc = null;
-                    bw1Var.zd(true);
-                    b41.b0(bw1Var).c(of6.M0(2131754481, null)).j();
-                    bw1Var.getMessagesController().n0(true);
-                    return;
-                }
-                bw1Var.showDialog(new cq8((e) bw1Var, 3, true));
-                return;
-            case 28:
-                ol.C2(bw1Var.Z0);
+                ob8Var.D0.L(new ProfileActivity(bundle2, null));
                 return;
             default:
-                bw1Var.H9();
+                ((ab9) obj).f.a(Long.valueOf(j));
                 return;
         }
     }

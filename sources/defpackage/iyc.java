@@ -4,28 +4,34 @@ import org.telegram.ui.Wallet.WalletEngine2;
 public final class iyc implements Runnable {
     public final byte a;
     public final WalletEngine2 b;
-    public final iic c;
+    public final byte[] c;
+    public final s85 d;
+    public final String e;
+    public final jic f;
 
-    public iyc(WalletEngine2 walletEngine2, iic iicVar, byte b) {
+    public iyc(WalletEngine2 walletEngine2, byte[] bArr, s85 s85Var, String str, jic jicVar, byte b) {
         this.a = b;
         this.b = walletEngine2;
-        this.c = iicVar;
+        this.c = bArr;
+        this.d = s85Var;
+        this.e = str;
+        this.f = jicVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        iic iicVar = this.c;
+        jic jicVar = this.f;
+        String str = this.e;
+        s85 s85Var = this.d;
+        byte[] bArr = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$emulateRotateKey$33(iicVar);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(iicVar);
+                walletEngine2.lambda$signMessage$14(bArr, s85Var, str, jicVar);
                 return;
             default:
-                walletEngine2.lambda$balance$17(iicVar);
+                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, s85Var, str, jicVar);
                 return;
         }
     }

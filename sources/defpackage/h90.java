@@ -1,26 +1,41 @@
 package defpackage;
-public final class h90 extends d13 {
-    public final i90 a;
 
-    public h90(i90 i90Var) {
-        this.a = i90Var;
+import java.util.Arrays;
+public final class h90 extends b13 {
+    public final String a;
+    public final byte[] b;
+
+    public h90(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof b13) {
+                b13 b13Var = (b13) obj;
+                h90 h90Var = (h90) b13Var;
+                if (this.a.equals(h90Var.a)) {
+                    if (b13Var instanceof h90) {
+                        h90Var = (h90) b13Var;
+                    }
+                    if (Arrays.equals(this.b, h90Var.b)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj instanceof d13) {
-            return this.a.equals(((h90) ((d13) obj)).a);
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

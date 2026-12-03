@@ -1,37 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class vrc implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+public final class vrc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
+    public final VoIPService a;
 
-    public vrc(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public vrc(VoIPService voIPService) {
+        this.a = voIPService;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (src) obj, tLObject, tL_error);
-                return;
-            default:
-                ol.d3(new b05((Object) ((dd5) obj3), (Object) ((pd) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
-                return;
-        }
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        this.a.lambda$createGroupInstance$77(z, z2);
+    }
+
+    @Override
+    public final void onMediaStateUpdated(int i, int i2) {
+        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
+    }
+
+    @Override
+    public final void onSignalBarsUpdated(int i) {
+        this.a.onSignalBarCountChanged(i);
+    }
+
+    @Override
+    public final void onSignalingData(byte[] bArr) {
+        this.a.onSignalingData(bArr);
+    }
+
+    @Override
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.onConnectionStateChanged(i, z);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
     }
 }

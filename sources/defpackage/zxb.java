@@ -5,7 +5,7 @@ import android.media.MediaFormat;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 public final class zxb {
-    public final tm a;
+    public final um a;
     public final int b;
     public final short[] d;
     public short e;
@@ -21,7 +21,7 @@ public final class zxb {
     public zxb(hyb hybVar, String str, int i) {
         long j;
         this.l = hybVar;
-        this.a = new tm(hybVar, 0L, 600L, j63.h);
+        this.a = new um(hybVar, 0L, 600L, k63.h);
         int i2 = 0;
         MediaExtractor mediaExtractor = new MediaExtractor();
         this.f = mediaExtractor;
@@ -48,11 +48,11 @@ public final class zxb {
                 this.h = mediaFormat.getLong("durationUs") / 1000000;
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
-        byb bybVar = hybVar.h;
-        if (bybVar != null) {
-            j = bybVar.e;
+        cyb cybVar = hybVar.h;
+        if (cybVar != null) {
+            j = cybVar.e;
         } else if (!hybVar.s.isEmpty()) {
             j = hybVar.getBaseDuration();
         } else if (hybVar.F) {
@@ -60,14 +60,14 @@ public final class zxb {
         } else {
             j = this.h * 1000;
         }
-        int min = Math.min(Math.round(((((float) (this.h * 1000)) / ((float) Math.min(j, hybVar.getMaxScrollDuration()))) * i) / Math.round(ol.O(3.3333f))), 4000);
+        int min = Math.min(Math.round(((((float) (this.h * 1000)) / ((float) Math.min(j, hybVar.getMaxScrollDuration()))) * i) / Math.round(pl.O(3.3333f))), 4000);
         this.b = min;
         this.d = new short[min];
         if (this.h > 0 && this.g != null) {
             if (!"audio/mpeg".equals(str2) && !"audio/mp3".equals(str2) && !"audio/mp4a".equals(str2) && !"audio/mp4a-latm".equals(str2)) {
-                Utilities.h.c(new ncb(this, (byte) 28));
+                Utilities.h.b(new jcb(this, (byte) 29));
             } else {
-                this.k = new FfmpegAudioWaveformLoader(str, min, new z9b(this, (byte) 6));
+                this.k = new FfmpegAudioWaveformLoader(str, min, new aab(this, (byte) 6));
             }
         }
     }
@@ -77,7 +77,7 @@ public final class zxb {
         if (ffmpegAudioWaveformLoader != null) {
             ffmpegAudioWaveformLoader.destroy();
         }
-        Utilities.h.a(new ncb(this, (byte) 28));
+        Utilities.h.a(new jcb(this, (byte) 29));
         synchronized (this.i) {
             this.j = true;
         }

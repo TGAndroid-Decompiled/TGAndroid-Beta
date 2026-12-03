@@ -5,18 +5,18 @@ import android.content.ServiceConnection;
 import android.os.IBinder;
 import android.os.IInterface;
 public final class god implements ServiceConnection {
-    public final ti0 a;
+    public final ui0 a;
     public final sod b;
     public final sod c;
     public final int d;
-    public final si0 e;
+    public final ti0 e;
 
-    public god(si0 si0Var, ti0 ti0Var, int i) {
-        this.e = si0Var;
-        xld xldVar = si0Var.B;
+    public god(ti0 ti0Var, ui0 ui0Var, int i) {
+        this.e = ti0Var;
+        xld xldVar = ti0Var.B;
         this.b = new sod(xldVar);
         this.c = new sod(xldVar);
-        this.a = ti0Var;
+        this.a = ui0Var;
         this.d = i;
     }
 
@@ -31,7 +31,7 @@ public final class god implements ServiceConnection {
                     sodVar.c = j;
                     return Long.valueOf(j / 1000000);
                 }
-                jnb.g("This stopwatch is already stopped.");
+                knb.g("This stopwatch is already stopped.");
                 return null;
             }
         } else {
@@ -44,20 +44,20 @@ public final class god implements ServiceConnection {
                     sodVar2.c = j2;
                     return Long.valueOf(j2 / 1000000);
                 }
-                jnb.g("This stopwatch is already stopped.");
+                knb.g("This stopwatch is already stopped.");
             }
         }
         return null;
     }
 
-    public final void b(ej0 ej0Var, int i, String str, boolean z) {
+    public final void b(fj0 fj0Var, int i, String str, boolean z) {
         boolean z2;
         try {
             tte s = mue.s();
-            int i2 = ej0Var.a;
+            int i2 = fj0Var.a;
             s.b();
             mue.r((mue) s.b, i2);
-            String str2 = ej0Var.c;
+            String str2 = fj0Var.c;
             s.b();
             mue.o((mue) s.b, str2);
             s.b();
@@ -67,7 +67,7 @@ public final class god implements ServiceConnection {
                 mue.n((mue) s.b, str);
             }
             Long a = a(z);
-            si0 si0Var = this.e;
+            ti0 ti0Var = this.e;
             if (z) {
                 c2f r = k2f.r();
                 int i3 = this.d;
@@ -88,7 +88,7 @@ public final class god implements ServiceConnection {
                 u.b();
                 mse.t((mse) u.b, 6);
                 u.d(r);
-                si0Var.h((mse) u.a());
+                ti0Var.h((mse) u.a());
                 return;
             }
             v0f p = g1f.p();
@@ -99,20 +99,20 @@ public final class god implements ServiceConnection {
                 p.b();
                 g1f.o((g1f) p.b, longValue2);
             }
-            si0Var.h.F((g1f) p.a());
+            ti0Var.h.F((g1f) p.a());
         } catch (Throwable th) {
             gsd.i("BillingClient", "Unable to log.", th);
         }
     }
 
-    public final void c(ej0 ej0Var) {
-        si0 si0Var = this.e;
-        synchronized (si0Var.a) {
-            if (si0Var.b == 3) {
+    public final void c(fj0 fj0Var) {
+        ti0 ti0Var = this.e;
+        synchronized (ti0Var.a) {
+            if (ti0Var.b == 3) {
                 return;
             }
             try {
-                this.a.a(ej0Var);
+                this.a.a(fj0Var);
             } catch (Throwable th) {
                 gsd.i("BillingClient", "Exception while calling onBillingSetupFinished.", th);
             }
@@ -124,9 +124,9 @@ public final class god implements ServiceConnection {
         boolean z;
         gsd.h("BillingClient", "Billing service died.");
         try {
-            si0 si0Var = this.e;
-            boolean q = si0.q(si0Var);
-            pib pibVar = si0Var.h;
+            ti0 ti0Var = this.e;
+            boolean q = ti0.q(ti0Var);
+            qib qibVar = ti0Var.h;
             if (q) {
                 ase u = mse.u();
                 u.b();
@@ -145,18 +145,18 @@ public final class god implements ServiceConnection {
                 r.c(z);
                 r.d(i);
                 u.d(r);
-                pibVar.y((mse) u.a());
+                qibVar.y((mse) u.a());
             } else {
-                pibVar.C(cve.n());
+                qibVar.C(cve.n());
             }
         } catch (Throwable th) {
             gsd.i("BillingClient", "Unable to log.", th);
         }
-        si0 si0Var2 = this.e;
-        synchronized (si0Var2.a) {
-            if (si0Var2.b != 3 && si0Var2.b != 0) {
-                si0Var2.k(0);
-                si0Var2.m();
+        ti0 ti0Var2 = this.e;
+        synchronized (ti0Var2.a) {
+            if (ti0Var2.b != 3 && ti0Var2.b != 0) {
+                ti0Var2.k(0);
+                ti0Var2.m();
                 try {
                     this.a.b();
                 } catch (Throwable th2) {
@@ -170,9 +170,9 @@ public final class god implements ServiceConnection {
     public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         ojd madVar;
         gsd.g("BillingClient", "Billing service connected.");
-        si0 si0Var = this.e;
-        synchronized (si0Var.a) {
-            if (si0Var.b == 3) {
+        ti0 ti0Var = this.e;
+        synchronized (ti0Var.a) {
+            if (ti0Var.b == 3) {
                 return;
             }
             int i = njd.b;
@@ -186,11 +186,11 @@ public final class god implements ServiceConnection {
                     madVar = new mad(iBinder, "com.android.vending.billing.IInAppBillingService", (byte) 10);
                 }
             }
-            si0Var.i = madVar;
-            if (si0.f(new xk7(this, (byte) 3), 30000L, new znd(this, (byte) 0), si0Var.r(), si0Var.e()) == null) {
+            ti0Var.i = madVar;
+            if (ti0.f(new yk7(this, (byte) 3), 30000L, new znd(this, (byte) 0), ti0Var.r(), ti0Var.e()) == null) {
                 int i2 = this.d;
-                ej0 u = si0Var.u();
-                si0Var.j(25, i2, u);
+                fj0 u = ti0Var.u();
+                ti0Var.j(25, i2, u);
                 c(u);
             }
         }
@@ -201,9 +201,9 @@ public final class god implements ServiceConnection {
         boolean z;
         gsd.h("BillingClient", "Billing service disconnected.");
         try {
-            si0 si0Var = this.e;
-            boolean q = si0.q(si0Var);
-            pib pibVar = si0Var.h;
+            ti0 ti0Var = this.e;
+            boolean q = ti0.q(ti0Var);
+            qib qibVar = ti0Var.h;
             if (q) {
                 ase u = mse.u();
                 u.b();
@@ -222,9 +222,9 @@ public final class god implements ServiceConnection {
                 r.c(z);
                 r.d(i);
                 u.d(r);
-                pibVar.y((mse) u.a());
+                qibVar.y((mse) u.a());
             } else {
-                pibVar.H(v1f.n());
+                qibVar.H(v1f.n());
             }
         } catch (Throwable th) {
             gsd.i("BillingClient", "Unable to log.", th);
@@ -233,10 +233,10 @@ public final class god implements ServiceConnection {
         sodVar.c = 0L;
         sodVar.b = false;
         sodVar.a();
-        si0 si0Var2 = this.e;
-        synchronized (si0Var2.a) {
-            if (si0Var2.b != 3) {
-                si0Var2.k(0);
+        ti0 ti0Var2 = this.e;
+        synchronized (ti0Var2.a) {
+            if (ti0Var2.b != 3) {
+                ti0Var2.k(0);
                 try {
                     this.a.b();
                 } catch (Throwable th2) {

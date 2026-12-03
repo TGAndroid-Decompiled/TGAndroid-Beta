@@ -12,8 +12,8 @@ public final class ztd extends pid {
         this.h = i;
     }
 
-    public static defpackage.ztd c(int r19, java.lang.Object[] r20, defpackage.wp r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ztd.c(int, java.lang.Object[], wp):ztd");
+    public static defpackage.ztd c(int r19, java.lang.Object[] r20, defpackage.xp r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ztd.c(int, java.lang.Object[], xp):ztd");
     }
 
     @Override

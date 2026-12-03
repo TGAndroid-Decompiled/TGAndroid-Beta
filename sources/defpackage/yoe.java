@@ -1,31 +1,31 @@
 package defpackage;
 public abstract class yoe {
-    public static final Object a(long j, wy2 wy2Var) {
+    public static final Object a(long j, xy2 xy2Var) {
         if (j > 0) {
-            vb1 vb1Var = new vb1(1, qwe.a(wy2Var));
-            vb1Var.s();
+            wb1 wb1Var = new wb1(1, qwe.a(xy2Var));
+            wb1Var.s();
             if (j < Long.MAX_VALUE) {
-                b(vb1Var.e).b(j, vb1Var);
+                b(wb1Var.e).b(j, wb1Var);
             }
-            Object q = vb1Var.q();
-            if (q == sz2.a) {
+            Object q = wb1Var.q();
+            if (q == tz2.a) {
                 return q;
             }
         }
-        return ffc.a;
+        return gfc.a;
     }
 
-    public static final vf3 b(jz2 jz2Var) {
-        vf3 vf3Var;
-        hz2 hz2Var = jz2Var.get(gl2.b);
-        if (hz2Var instanceof vf3) {
-            vf3Var = (vf3) hz2Var;
+    public static final wf3 b(kz2 kz2Var) {
+        wf3 wf3Var;
+        iz2 iz2Var = kz2Var.get(hl2.b);
+        if (iz2Var instanceof wf3) {
+            wf3Var = (wf3) iz2Var;
         } else {
-            vf3Var = null;
+            wf3Var = null;
         }
-        if (vf3Var == null) {
-            return ad3.a;
+        if (wf3Var == null) {
+            return bd3.a;
         }
-        return vf3Var;
+        return wf3Var;
     }
 }

@@ -26,7 +26,7 @@ public abstract class pwe {
             if (i4 != 0) {
                 boolean z = true;
                 int i5 = ((i ^ i2) >> 31) | 1;
-                switch (av5.a[roundingMode.ordinal()]) {
+                switch (cv5.a[roundingMode.ordinal()]) {
                     case 1:
                         if (i4 != 0) {
                             z = false;
@@ -61,7 +61,7 @@ public abstract class pwe {
                         }
                         break;
                     default:
-                        u95.g();
+                        w95.h();
                         return 0;
                 }
                 return i3 + i5;

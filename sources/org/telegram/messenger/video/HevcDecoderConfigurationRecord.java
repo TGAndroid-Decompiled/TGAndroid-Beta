@@ -95,14 +95,14 @@ public class HevcDecoderConfigurationRecord {
         public int nuhTemporalIdPlusOne;
     }
 
-    private static jpc createSampleEntry(ArrayList<ByteBuffer> arrayList, ArrayList<ByteBuffer> arrayList2, ArrayList<ByteBuffer> arrayList3, SequenceParameterSetRbsp sequenceParameterSetRbsp) {
-        jpc jpcVar = new jpc("hvc1");
-        jpcVar.n = "HEVC Coding";
+    private static kpc createSampleEntry(ArrayList<ByteBuffer> arrayList, ArrayList<ByteBuffer> arrayList2, ArrayList<ByteBuffer> arrayList3, SequenceParameterSetRbsp sequenceParameterSetRbsp) {
+        kpc kpcVar = new kpc("hvc1");
+        kpcVar.n = "HEVC Coding";
         HevcConfigurationBox hevcConfigurationBox = new HevcConfigurationBox();
         hevcConfigurationBox.getHevcDecoderConfigurationRecord().setConfigurationVersion(1);
         if (sequenceParameterSetRbsp != null) {
-            jpcVar.f = sequenceParameterSetRbsp.pic_width_in_luma_samples;
-            jpcVar.h = sequenceParameterSetRbsp.pic_height_in_luma_samples;
+            kpcVar.f = sequenceParameterSetRbsp.pic_width_in_luma_samples;
+            kpcVar.h = sequenceParameterSetRbsp.pic_height_in_luma_samples;
             HevcDecoderConfigurationRecord hevcDecoderConfigurationRecord = hevcConfigurationBox.getHevcDecoderConfigurationRecord();
             hevcDecoderConfigurationRecord.setChromaFormat(sequenceParameterSetRbsp.chroma_format_idc);
             hevcDecoderConfigurationRecord.setGeneral_profile_idc(sequenceParameterSetRbsp.general_profile_idc);
@@ -150,8 +150,8 @@ public class HevcDecoderConfigurationRecord {
             array3.nalUnits.add(byteBuffer3.array());
         }
         hevcConfigurationBox.getArrays().addAll(Arrays.asList(array, array2, array3));
-        jpcVar.a(hevcConfigurationBox);
-        return jpcVar;
+        kpcVar.a(hevcConfigurationBox);
+        return kpcVar;
     }
 
     private static H265NalUnitHeader getNalUnitHeader(ByteBuffer byteBuffer) {
@@ -173,7 +173,7 @@ public class HevcDecoderConfigurationRecord {
         return false;
     }
 
-    public static jpc parseFromCsd(List<ByteBuffer> list) {
+    public static kpc parseFromCsd(List<ByteBuffer> list) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
@@ -191,7 +191,7 @@ public class HevcDecoderConfigurationRecord {
                     ByteBuffer slice = byteBuffer.slice();
                     ?? obj = new Object();
                     obj.a = slice;
-                    sequenceParameterSetRbsp = new SequenceParameterSetRbsp(new dk2(Channels.newInputStream((ReadableByteChannel) obj)));
+                    sequenceParameterSetRbsp = new SequenceParameterSetRbsp(new ek2(Channels.newInputStream((ReadableByteChannel) obj)));
                     break;
                 case 34:
                     arrayList2.add(byteBuffer.duplicate());
@@ -438,7 +438,7 @@ public class HevcDecoderConfigurationRecord {
             }
             return;
         }
-        dl4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        el4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
     }
 
     public void setArrays(List<Array> list) {

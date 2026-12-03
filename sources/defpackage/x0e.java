@@ -10,15 +10,15 @@ public abstract class x0e {
     public static LongSparseArray d;
     public static ArrayList e;
 
-    public static ArrayList a(pic picVar) {
+    public static ArrayList a(qic qicVar) {
         boolean z;
-        if (picVar != null && !b) {
+        if (qicVar != null && !b) {
             ArrayList arrayList = e;
             if (arrayList == null) {
                 arrayList = new ArrayList();
                 e = arrayList;
             }
-            arrayList.add(picVar);
+            arrayList.add(qicVar);
             z = true;
         } else {
             z = false;
@@ -35,22 +35,22 @@ public abstract class x0e {
             a = true;
             c = new ArrayList();
             d = new LongSparseArray();
-            Utilities.e.c(new rc((byte) 12));
+            Utilities.e.b(new sc((byte) 12));
         }
     }
 
-    public static void c(l11 l11Var) {
-        if (l11Var != null && l11Var.d != null) {
+    public static void c(m11 m11Var) {
+        if (m11Var != null && m11Var.d != null) {
             b();
-            l11 l11Var2 = (l11) d.get(l11Var.a);
-            if (l11Var2 != null) {
-                l11Var2.d = l11Var.d;
+            m11 m11Var2 = (m11) d.get(m11Var.a);
+            if (m11Var2 != null) {
+                m11Var2.d = m11Var.d;
             } else {
-                c.add(l11Var);
-                d.put(l11Var.a, l11Var);
+                c.add(m11Var);
+                d.put(m11Var.a, m11Var);
             }
-            ol.r(new rc((byte) 11));
-            ol.e3(new rc((byte) 11), 1000L);
+            pl.r(new sc((byte) 11));
+            pl.f3(new sc((byte) 11), 1000L);
         }
     }
 }

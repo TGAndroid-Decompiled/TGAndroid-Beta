@@ -1,208 +1,111 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class cja implements ValueAnimator.AnimatorUpdateListener {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+public final class cja extends FrameLayout {
     public final byte a;
-    public final Object b;
+    public final zja b;
 
-    public cja(Object obj, byte b) {
+    public cja(zja zjaVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = obj;
+        this.b = zjaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        hza hzaVar;
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                ((zv3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                zja zjaVar = this.b;
+                hm0 hm0Var = zjaVar.N2;
+                hm0Var.setBounds(0, (int) zjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                hm0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, zjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
                 return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                zja zjaVar = this.b;
+                cja cjaVar = zjaVar.i1;
+                float f = zjaVar.m2;
+                if (f != 0.0f && f != cjaVar.getTop() + zjaVar.m2) {
+                    ValueAnimator valueAnimator = zjaVar.n2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    float top = zjaVar.m2 - (cjaVar.getTop() + zjaVar.l2);
+                    zjaVar.l2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    zjaVar.n2 = ofFloat;
+                    ofFloat.addUpdateListener(new p89(this, (byte) 29));
+                    zjaVar.n2.setInterpolator(k63.f);
+                    zjaVar.n2.setDuration(200L);
+                    zjaVar.n2.start();
+                    zjaVar.m2 = 0.0f;
+                }
+                zjaVar.J1[1].setTranslationY((-(cjaVar.getMeasuredHeight() - pl.M(48.0f))) + zjaVar.l2 + zjaVar.k2 + ((1.0f - getAlpha()) * (cjaVar.getMeasuredHeight() - pl.M(48.0f))));
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
             case 1:
-                toa toaVar = (toa) obj;
-                toaVar.T0(toaVar.getTabProgress());
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(qf6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
                 return;
-            case 2:
-                ((nna) obj).h.invalidate();
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 return;
-            case 3:
-                xoa xoaVar = (xoa) obj;
-                xoaVar.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xoaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
                 return;
-            case 4:
-                lra lraVar = (lra) obj;
-                lraVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lraVar.invalidate();
+            default:
+                super.setAlpha(f);
                 return;
-            case 5:
-                tsa tsaVar = (tsa) obj;
-                ColorMatrix colorMatrix = new ColorMatrix();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tsaVar.w = floatValue;
-                colorMatrix.setSaturation(floatValue);
-                if (wtb.I.o()) {
-                    ol.h(colorMatrix, (1.0f - tsaVar.w) * (-0.3f));
-                }
-                tsaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                return;
-            case 6:
-                p0b p0bVar = (p0b) obj;
-                p0bVar.S2.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p0bVar.J1();
-                return;
-            case 7:
-                ((oza) obj).h.invalidate();
-                return;
-            case 8:
-                iza izaVar = (iza) obj;
-                izaVar.getClass();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                izaVar.F = floatValue2;
-                if (floatValue2 >= 0.8f && (hzaVar = izaVar.I) != null && (z = hzaVar.l) && z) {
-                    hzaVar.l = false;
-                    hzaVar.b();
-                }
-                izaVar.invalidate();
-                return;
-            case 9:
-                ((w0b) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 10:
-                d1b d1bVar = (d1b) obj;
-                d1bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d1bVar.invalidate();
-                return;
-            case 11:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gi2 gi2Var = ((t4b) obj).c;
-                gi2Var.setScaleX(floatValue3);
-                gi2Var.setScaleY(floatValue3);
-                return;
-            case 12:
-                s5b s5bVar = (s5b) obj;
-                s5bVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s5bVar.invalidate();
-                return;
-            case 13:
-                y6b y6bVar = (y6b) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y6bVar.e.setAlpha(1.0f - floatValue4);
-                mg0 mg0Var = y6bVar.b;
-                mg0Var.A0.f = floatValue4;
-                y6bVar.c.invalidate();
-                mg0Var.invalidate();
-                return;
-            case 14:
-                ((m8b) obj).K1(valueAnimator);
-                return;
-            case 15:
-                s8b s8bVar = (s8b) obj;
-                s8bVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s8bVar.a();
-                return;
-            case 16:
-                e9b e9bVar = (e9b) obj;
-                e9bVar.getClass();
-                e9bVar.S = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 17:
-                vab vabVar = (vab) obj;
-                vabVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vabVar.invalidate();
-                return;
-            case 18:
-                bk9 bk9Var = (bk9) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ArrayList arrayList = (ArrayList) bk9Var.d;
-                zbb zbbVar = (zbb) arrayList.get(bk9Var.c);
-                zbbVar.n = floatValue5;
-                zbbVar.invalidate();
-                int i = bk9Var.b;
-                if (i != -1) {
-                    zbb zbbVar2 = (zbb) arrayList.get(i);
-                    zbbVar2.n = 1.0f - floatValue5;
-                    zbbVar2.invalidate();
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.J1[1].setTranslationY(0.0f);
                     return;
                 }
                 return;
-            case 19:
-                zcb zcbVar = (zcb) obj;
-                zcbVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zcbVar.invalidate();
-                zcbVar.requestLayout();
-                zcbVar.L.requestLayout();
-                return;
-            case 20:
-                eeb eebVar = (eeb) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eebVar.E = floatValue6;
-                u1 u1Var = eebVar.c;
-                u1Var.setAlpha(floatValue6);
-                u1Var.setScaleX(ol.S1(0.9f, 1.0f, eebVar.E));
-                u1Var.setScaleY(ol.S1(0.9f, 1.0f, eebVar.E));
-                eebVar.b.invalidate();
-                return;
-            case 21:
-                reb rebVar = (reb) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rebVar.r = floatValue7;
-                pic picVar = rebVar.y;
-                if (picVar != null) {
-                    picVar.a(Float.valueOf(Utilities.i(floatValue7, 1.0f, -1.0f)));
-                }
-                rebVar.a.invalidate();
-                return;
-            case 22:
-                ((mfb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 23:
-                ((ofb) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 24:
-                ckb ckbVar = (ckb) obj;
-                ckbVar.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ckbVar.a.invalidate();
-                return;
-            case 25:
-                ksb ksbVar = (ksb) obj;
-                ksbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ksbVar.C.invalidate();
-                return;
-            case 26:
-                mwb mwbVar = (mwb) obj;
-                mwbVar.getClass();
-                mwbVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mwbVar.z0.invalidate();
-                mwbVar.E0.invalidate();
-                mwbVar.T1.setAlpha(mwbVar.q1);
-                mwbVar.S1.invalidate();
-                mwbVar.X0();
-                return;
-            case 27:
-                mwb mwbVar2 = ((bwb) obj).a;
-                mwbVar2.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mwbVar2.z0.invalidate();
-                mwbVar2.E0.invalidate();
-                mwbVar2.T1.setAlpha(mwbVar2.q1);
-                mwbVar2.S1.invalidate();
-                mwbVar2.X0();
-                return;
-            case 28:
-                owb owbVar = (owb) ((vn3) ((gb) obj).b).b;
-                owbVar.getTransitionParams().L1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                owbVar.invalidate();
-                return;
             default:
-                wwb wwbVar = (wwb) obj;
-                wwbVar.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wwbVar.invalidate();
+                super.setVisibility(i);
                 return;
         }
     }

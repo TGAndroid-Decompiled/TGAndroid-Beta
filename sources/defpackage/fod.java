@@ -17,7 +17,7 @@ public final class fod extends c4 {
         this.d = i3;
     }
 
-    public final void b(ph1 ph1Var) {
+    public final void b(qh1 qh1Var) {
         ypd ypdVar = this.a;
         int i = this.b;
         if (i != 1) {
@@ -27,16 +27,16 @@ public final class fod extends c4 {
                         Log.w("ChannelEventParcelable", "Unknown type: " + i);
                         return;
                     }
-                    ph1Var.d(ypdVar);
+                    qh1Var.d(ypdVar);
                     return;
                 }
-                ph1Var.c(ypdVar);
+                qh1Var.c(ypdVar);
                 return;
             }
-            ph1Var.b(ypdVar);
+            qh1Var.b(ypdVar);
             return;
         }
-        ph1Var.a(ypdVar);
+        qh1Var.a(ypdVar);
     }
 
     public final String toString() {
@@ -79,7 +79,7 @@ public final class fod extends c4 {
         } else {
             str2 = "CLOSE_REASON_NORMAL";
         }
-        StringBuilder l = ttb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
+        StringBuilder l = zzb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
         l.append(str2);
         l.append(", appErrorCode=");
         l.append(this.d);

@@ -1,4 +1,3 @@
 package defpackage;
-public interface tq6 {
-    int a(Object obj);
+public final class tq6 extends Exception {
 }

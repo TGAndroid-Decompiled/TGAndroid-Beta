@@ -1,73 +1,42 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-public final class ek1 extends noc {
-    public final Activity a;
-    public final int b;
+import android.widget.FrameLayout;
+public final class ek1 extends FrameLayout {
+    public final qfc a;
+    public final stb b;
     public final int c;
-    public final rtb d;
-    public final ArrayList e = new ArrayList();
-    public final fk1 f;
+    public final int d;
+    public final he e;
+    public final gk1 f;
 
-    public ek1(fk1 fk1Var, Activity activity, int i, long j, int i2, rtb rtbVar) {
-        this.f = fk1Var;
-        this.a = activity;
-        this.b = i;
+    public ek1(gk1 gk1Var, Activity activity, int i, int i2, int i3, he heVar, stb stbVar) {
+        super(activity);
+        this.f = gk1Var;
+        this.d = i;
         this.c = i2;
-        this.d = rtbVar;
-        i();
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
-        this.f.b.K(view);
-    }
-
-    @Override
-    public final View d(int i) {
-        return new dk1(this.f, this.a, i, this.b, this.c, new ge(this, i, (byte) 13), this.d);
-    }
-
-    @Override
-    public final int e() {
-        return this.e.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                return "";
-            }
-            return of6.M0(2131748095, null);
+        this.b = stbVar;
+        this.e = heVar;
+        qfc qfcVar = new qfc(activity, i2, i3, true, new c(this, (byte) 25), new se1(this, (byte) 3), null, stbVar);
+        this.a = qfcVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        qfcVar.setClipToPadding(false);
+        qfcVar.z1(pl.M(12.0f), pl.M(16.0f), false);
+        qfcVar.g3.r = false;
+        qfcVar.setCaptureSectionsDecoratorAllowed(true);
+        qfcVar.setOverScrollMode(0);
+        addView(qfcVar, sye.c(-1.0f, -1));
+        qfcVar.setOnScrollListener(new dk1(this, heVar, (byte) 0));
+        f25 f25Var = gk1Var.x.d1;
+        if (f25Var != null) {
+            f25Var.b(qfcVar);
         }
-        return of6.M0(2131748096, null);
     }
 
     @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                return ((bec) arrayList.get(i)).A;
-            }
-            return 1;
-        }
-        return 1;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        fk1 fk1Var = this.f;
-        if (!fk1Var.n.isEmpty()) {
-            arrayList.add(bec.E(1));
-        }
-        if (!fk1Var.r.isEmpty()) {
-            arrayList.add(bec.E(0));
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.g3.O(false);
     }
 }

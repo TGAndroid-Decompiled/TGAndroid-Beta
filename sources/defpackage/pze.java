@@ -17,7 +17,7 @@ public abstract class pze {
         if (z | z2) {
             return j3;
         }
-        throw new ArithmeticException(my6.p(np8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
+        throw new ArithmeticException(x07.p(op8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
     }
 
     public static long b(long j, long j2, RoundingMode roundingMode) {
@@ -30,7 +30,7 @@ public abstract class pze {
         }
         boolean z = true;
         int i2 = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (wl6.a[roundingMode.ordinal()]) {
+        switch (yl6.a[roundingMode.ordinal()]) {
             case 1:
                 if (i != 0) {
                     z = false;
@@ -65,7 +65,7 @@ public abstract class pze {
                 }
                 return j3 + i2;
             default:
-                u95.g();
+                w95.h();
                 return 0L;
         }
     }

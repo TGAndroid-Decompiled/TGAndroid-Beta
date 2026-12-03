@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
-public final class dsf extends rga {
+public final class dsf extends sga {
     public final e3 b;
 
     public dsf(e3 e3Var) {
@@ -20,7 +20,7 @@ public final class dsf extends rga {
     @Override
     public final boolean contains(Object obj) {
         try {
-            return ((br2) this.b.d).entrySet().contains(obj);
+            return ((cr2) this.b.d).entrySet().contains(obj);
         } catch (ClassCastException | NullPointerException unused) {
             return false;
         }
@@ -46,10 +46,10 @@ public final class dsf extends rga {
         entry.getClass();
         tid tidVar = (tid) this.b.e;
         Object key = entry.getKey();
-        br2 br2Var = tidVar.c;
-        br2Var.getClass();
+        cr2 cr2Var = tidVar.c;
+        cr2Var.getClass();
         try {
-            obj2 = br2Var.remove(key);
+            obj2 = cr2Var.remove(key);
         } catch (ClassCastException | NullPointerException unused) {
             obj2 = null;
         }
@@ -93,7 +93,7 @@ public final class dsf extends rga {
                 if (size >= 0) {
                     i = size + 1;
                 } else {
-                    nf6.i(cn9.k(size, "expectedSize cannot be negative but was: "));
+                    pf6.i(ep9.j(size, "expectedSize cannot be negative but was: "));
                     return false;
                 }
             } else if (size < 1073741824) {
@@ -119,6 +119,6 @@ public final class dsf extends rga {
 
     @Override
     public final int size() {
-        return ((br2) this.b.d).size();
+        return ((cr2) this.b.d).size();
     }
 }

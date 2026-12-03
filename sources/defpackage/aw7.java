@@ -1,3 +1,4 @@
 package defpackage;
-public final class aw7 extends Exception {
+public interface aw7 {
+    void E0(Object obj);
 }

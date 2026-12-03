@@ -1,53 +1,47 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-public final class mc5 extends ed9 {
-    public final dd5 a;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import org.telegram.ui.LaunchActivity;
+public final class mc5 extends ura {
+    public LinearGradient N0;
+    public int O0;
+    public final Matrix P0;
+    public float Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public long V0;
+    public final fd5 W0;
 
-    public mc5(dd5 dd5Var) {
-        this.a = dd5Var;
+    public mc5(fd5 fd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.W0 = fd5Var;
+        this.P0 = new Matrix();
+        this.Q0 = -1.0f;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        vb9 vb9Var;
-        dd5 dd5Var = this.a;
-        lc5 lc5Var = dd5Var.F1;
-        if (i == 0) {
-            int M = ol.M(74.0f);
-            lc5Var.getChildAt(0);
-            if ((dd5Var.o2 - M) + dd5Var.r0 < a.getCurrentActionBarHeight() && lc5Var.canScrollVertically(1) && (vb9Var = (vb9) lc5Var.L(0)) != null) {
-                View view = vb9Var.a;
-                if (view.getTop() > 0) {
-                    lc5Var.A0(0, view.getTop(), null);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        fk5 fk5Var = dd5Var.b2;
-        if (fk5Var != null) {
-            fk5Var.a();
-        }
-        fk5 fk5Var2 = dd5Var.c2;
-        if (fk5Var2 != null) {
-            fk5Var2.a();
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.O0) {
+            float f = textWidth;
+            this.U0 = 1.3f * f;
+            float f2 = f * 2.0f;
+            int w0 = wtb.w0(null, wtb.Zh, false);
+            int w02 = wtb.w0(null, wtb.bi, false);
+            int i2 = wtb.ai;
+            this.N0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{w0, w02, wtb.w0(null, i2, false), wtb.w0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.N0);
+            this.O0 = textWidth;
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        le2 le2Var;
-        dd5 dd5Var = this.a;
-        if (dd5Var.F1.getChildCount() > 0 && (le2Var = dd5Var.P2) != null) {
-            if (!le2Var.u && !le2Var.t && dd5Var.N1.M0() > dd5Var.E1.G - 5) {
-                dd5Var.P2.l(false);
-            }
-            dd5Var.A1();
-            dd5Var.b.invalidate();
-        }
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mc5.onDraw(android.graphics.Canvas):void");
     }
 }

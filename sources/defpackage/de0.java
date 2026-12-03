@@ -1,162 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
-public final class de0 extends Drawable {
-    public final Paint a;
-    public boolean b;
-    public long c;
-    public float d;
-    public float e;
-    public int f;
-    public final boolean g;
-    public final DecelerateInterpolator h;
-    public int i;
-    public int j;
-    public float k;
-    public short l;
-
-    public de0(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.h = new DecelerateInterpolator();
-        this.i = -1;
-        this.j = -9079435;
-        this.k = 300.0f;
-        paint.setStrokeWidth(ol.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(ol.M(2.0f));
-        paint2.setColor(-65536);
-        this.g = z;
-    }
-
-    public final void a(int i) {
-        this.i = i;
-        invalidateSelf();
-    }
-
-    public final void b(int i) {
-        this.j = i;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z, float f) {
-        this.c = 0L;
-        float f2 = this.e;
-        if (f2 == 1.0f) {
-            this.b = true;
-        } else if (f2 == 0.0f) {
-            this.b = false;
-        }
-        this.c = 0L;
-        if (z) {
-            int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
-            float f3 = this.k;
-            if (i < 0) {
-                this.f = (int) (f2 * f3);
-            } else {
-                this.f = (int) ((1.0f - f2) * f3);
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class de0 {
+    public static void a(cw1 cw1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
+        so5 parentLayout;
+        if ((chat != null || user != null) && (parentLayout = cw1Var.getParentLayout()) != null) {
+            if (parentLayout.getPulledDialogs() == null) {
+                parentLayout.setPulledDialogs(new ArrayList());
             }
-            this.c = System.currentTimeMillis();
-            this.d = f;
-        } else {
-            this.e = f;
-            this.d = f;
-        }
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        if (this.e != this.d) {
-            if (this.c != 0) {
-                int currentTimeMillis = this.f + ((int) (System.currentTimeMillis() - this.c));
-                this.f = currentTimeMillis;
-                float f = currentTimeMillis;
-                float f2 = this.k;
-                if (f >= f2) {
-                    this.e = this.d;
+            for (ce0 ce0Var : parentLayout.getPulledDialogs()) {
+                if (tL_forumTopic == null) {
+                    if (ce0Var.f == j) {
+                        return;
+                    }
                 } else {
-                    int i3 = (this.e > this.d ? 1 : (this.e == this.d ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    float f3 = f / f2;
-                    if (i3 < 0) {
-                        this.e = decelerateInterpolator.getInterpolation(f3) * this.d;
-                    } else {
-                        this.e = 1.0f - decelerateInterpolator.getInterpolation(f3);
+                    TLRPC.TL_forumTopic tL_forumTopic2 = ce0Var.e;
+                    if (tL_forumTopic2 != null && tL_forumTopic2.id == tL_forumTopic.id) {
+                        return;
                     }
                 }
             }
-            this.c = System.currentTimeMillis();
-            invalidateSelf();
+            ?? obj = new Object();
+            obj.a = cw1.class;
+            obj.b = i;
+            obj.f = j;
+            obj.h = i3;
+            obj.g = i2;
+            obj.c = chat;
+            obj.d = user;
+            obj.e = tL_forumTopic;
+            parentLayout.getPulledDialogs().add(obj);
         }
-        int f4 = lo2.f(this.e, this.i, this.j);
-        Paint paint = this.a;
-        paint.setColor(f4);
-        canvas.save();
-        canvas.translate(ol.M(24.0f) / 2.0f, ol.M(24.0f) / 2.0f);
-        short s = this.l;
-        if (s != 0) {
-            canvas.rotate(s);
-        }
-        float f5 = this.e;
-        canvas.translate(-ol.M(0.66f), 0.0f);
-        float f6 = this.e;
-        boolean z = this.b;
-        if (!this.g) {
-            if (z) {
-                i2 = -225;
-            } else {
-                i2 = 135;
-            }
-            canvas.rotate(f6 * i2);
-        } else {
-            if (z) {
-                i = -180;
-            } else {
-                i = 180;
-            }
-            canvas.rotate((f6 * i) + 135.0f);
-            f5 = 1.0f;
-        }
-        float f7 = 1.0f - f5;
-        canvas.drawLine(ol.M(ol.S1(-6.75f, -8.0f, f5)), 0.0f, ol.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f7), 0.0f, paint);
-        float M = ol.M(-0.25f);
-        float M2 = ol.M(ol.S1(7.0f, 8.0f, f5)) - ((paint.getStrokeWidth() / 4.0f) * f7);
-        float M3 = ol.M(ol.S1(-7.25f, 0.0f, f5));
-        canvas.drawLine(M3, -M, 0.0f, -M2, paint);
-        canvas.drawLine(M3, M, 0.0f, M2, paint);
-        canvas.restore();
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return ol.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return ol.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public static defpackage.m8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.stb r41) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.de0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, stb):m8");
     }
 }

@@ -5,19 +5,19 @@ import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 public final class ohe {
-    public static final ii6 i = new ii6("ClientCastAnalytics", null);
+    public static final ki6 i = new ki6("ClientCastAnalytics", null);
     public static final boolean j = true;
-    public final nfa a;
+    public final ofa a;
     public final ipd b;
     public final zhd c;
     public Long e;
-    public ebc g;
+    public fbc g;
     public byte h = 1;
     public final String d = UUID.randomUUID().toString();
     public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
 
-    public ohe(Context context, id4 id4Var, nfa nfaVar, ipd ipdVar, zhd zhdVar) {
-        this.a = nfaVar;
+    public ohe(Context context, jd4 jd4Var, ofa ofaVar, ipd ipdVar, zhd zhdVar) {
+        this.a = ofaVar;
         this.b = ipdVar;
         this.c = zhdVar;
     }

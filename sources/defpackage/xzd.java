@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 public final class xzd {
-    public static final ii6 j = new ii6("ConnectivityMonitor", null);
+    public static final ki6 j = new ki6("ConnectivityMonitor", null);
     public final unf a;
     public final ConnectivityManager c;
     public boolean f;

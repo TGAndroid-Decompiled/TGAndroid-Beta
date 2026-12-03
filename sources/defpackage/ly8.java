@@ -1,5 +1,10 @@
 package defpackage;
+public interface ly8 {
+    void a();
 
-import android.view.View;
-public final class ly8 extends View {
+    void b(boolean z);
+
+    void c();
+
+    void d();
 }

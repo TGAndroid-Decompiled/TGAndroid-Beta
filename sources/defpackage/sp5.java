@@ -1,110 +1,26 @@
 package defpackage;
+public abstract class sp5 implements yj7 {
+    public final String a;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Log;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.regex.Pattern;
-public final class sp5 {
-    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
-    public static final String h = "\\Q/\\E";
-    public final hu5 a;
-    public final Context b;
-    public final String c;
-    public final kl4 d;
-    public final o83 e;
-    public ua0 f;
-
-    public sp5(Context context, String str, kl4 kl4Var, o83 o83Var) {
-        if (context != null) {
-            if (str != null) {
-                this.b = context;
-                this.c = str;
-                this.d = kl4Var;
-                this.e = o83Var;
-                this.a = new hu5();
-                return;
-            }
-            nf6.i("appIdentifier must not be null");
-            throw null;
-        }
-        nf6.i("appContext must not be null");
-        throw null;
+    public sp5(String str) {
+        this.a = str;
     }
 
-    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
-        String lowerCase;
-        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
-        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", str2, null);
-        }
-        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
-        return lowerCase;
+    @Override
+    public final er4 a() {
+        return null;
     }
 
-    public final defpackage.gl4 b(boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sp5.b(boolean):gl4");
+    @Override
+    public final byte[] c() {
+        return null;
     }
 
-    public final synchronized ua0 c() {
-        String str;
-        ua0 ua0Var = this.f;
-        if (ua0Var != null && (ua0Var.b != null || !this.e.a())) {
-            return this.f;
-        }
-        khe kheVar = khe.b;
-        kheVar.k("Determining Crashlytics installation ID...");
-        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        String string = sharedPreferences.getString("firebase.installation.id", null);
-        kheVar.k("Cached Firebase Installation ID: " + string);
-        if (this.e.a()) {
-            gl4 b = b(false);
-            kheVar.k("Fetched Firebase Installation ID: " + b.a);
-            if (b.a == null) {
-                if (string == null) {
-                    str = "SYN_" + UUID.randomUUID().toString();
-                } else {
-                    str = string;
-                }
-                b = new gl4(str, null);
-            }
-            if (Objects.equals(b.a, string)) {
-                this.f = new ua0(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
-            } else {
-                this.f = new ua0(a(b.a, sharedPreferences), b.a, b.b);
-            }
-        } else if (string != null && string.startsWith("SYN_")) {
-            this.f = new ua0(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
-        } else {
-            this.f = new ua0(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
-        }
-        kheVar.k("Install IDs: " + this.f);
-        return this.f;
+    public String toString() {
+        return this.a;
     }
 
-    public final String d() {
-        String str;
-        hu5 hu5Var = this.a;
-        Context context = this.b;
-        synchronized (hu5Var) {
-            String str2 = hu5Var.b;
-            if (str2 == null) {
-                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
-                if (installerPackageName == null) {
-                    installerPackageName = "";
-                }
-                str2 = installerPackageName;
-                hu5Var.b = str2;
-            }
-            if ("".equals(str2)) {
-                str = null;
-            } else {
-                str = hu5Var.b;
-            }
-        }
-        return str;
+    @Override
+    public void b(jx6 jx6Var) {
     }
 }

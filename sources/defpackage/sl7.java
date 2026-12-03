@@ -1,229 +1,167 @@
 package defpackage;
 
-import java.io.EOFException;
-import java.util.List;
-public final class sl7 implements ea4 {
-    public static final a37 w = new a37((byte) 26);
-    public final int a;
-    public final long b;
-    public final c38 c;
-    public final em7 d;
-    public final lx4 e;
-    public final zo3 f;
-    public final qq3 g;
-    public ga4 h;
-    public u7c i;
-    public u7c j;
-    public int k;
-    public zj7 l;
-    public zj7 m;
+import java.nio.ByteBuffer;
+import java.util.Date;
+public final class sl7 extends h2 {
+    public static final gj4 J;
+    public static final gj4 K;
+    public static final gj4 L;
+    public static final gj4 M;
+    public static final gj4 N;
+    public static final gj4 O;
+    public static final gj4 P;
+    public static final gj4 Q;
+    public static final gj4 R;
+    public static final gj4 S;
+    public static final gj4 T;
+    public static final gj4 U;
+    public static final gj4 V;
+    public static final gj4 W;
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public Date e;
+    public Date f;
+    public long h;
     public long n;
-    public long o;
-    public long p;
-    public long q;
-    public int r;
-    public o4a s;
-    public boolean t;
-    public boolean u;
-    public long v;
+    public double r;
+    public float s;
+    public op6 w;
+    public long x;
+    public int y;
 
-    public sl7(int i, long j) {
-        this.a = i;
-        this.b = j;
-        this.c = new c38(10);
-        this.d = new Object();
-        this.e = new lx4();
-        this.n = -9223372036854775807L;
-        this.f = new zo3((byte) 10);
-        qq3 qq3Var = new qq3();
-        this.g = qq3Var;
-        this.j = qq3Var;
-        this.q = -1L;
+    static {
+        va4 va4Var = new va4(sl7.class, "MovieHeaderBox.java");
+        J = va4Var.e(va4Var.d("getCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
+        K = va4Var.e(va4Var.d("getModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
+        S = va4Var.e(va4Var.d("setModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "modificationTime", "void"));
+        T = va4Var.e(va4Var.d("setTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "timescale", "void"));
+        U = va4Var.e(va4Var.d("setDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "duration", "void"));
+        va4Var.e(va4Var.d("setRate", "com.coremedia.iso.boxes.MovieHeaderBox", "double", "rate", "void"));
+        va4Var.e(va4Var.d("setVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "float", "volume", "void"));
+        V = va4Var.e(va4Var.d("setMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
+        W = va4Var.e(va4Var.d("setNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "nextTrackId", "void"));
+        va4Var.e(va4Var.d("getPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        va4Var.e(va4Var.d("setPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewTime", "void"));
+        va4Var.e(va4Var.d("getPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        L = va4Var.e(va4Var.d("getTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        va4Var.e(va4Var.d("setPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewDuration", "void"));
+        va4Var.e(va4Var.d("getPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        va4Var.e(va4Var.d("setPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "posterTime", "void"));
+        va4Var.e(va4Var.d("getSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        va4Var.e(va4Var.d("setSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionTime", "void"));
+        va4Var.e(va4Var.d("getSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        va4Var.e(va4Var.d("setSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionDuration", "void"));
+        va4Var.e(va4Var.d("getCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        va4Var.e(va4Var.d("setCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "currentTime", "void"));
+        M = va4Var.e(va4Var.d("getDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        N = va4Var.e(va4Var.d("getRate", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "double"));
+        O = va4Var.e(va4Var.d("getVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "float"));
+        va4Var.e(va4Var.d("getMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
+        P = va4Var.e(va4Var.d("getNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        Q = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.lang.String"));
+        R = va4Var.e(va4Var.d("setCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "creationTime", "void"));
     }
 
     @Override
-    public final int b(defpackage.fa4 r50, defpackage.t21 r51) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sl7.b(fa4, t21):int");
-    }
-
-    @Override
-    public final boolean c(fa4 fa4Var) {
-        return j((bd3) fa4Var, true);
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        this.k = 0;
-        this.n = -9223372036854775807L;
-        this.o = 0L;
-        this.r = 0;
-        this.q = -1L;
-        this.v = j2;
-        o4a o4aVar = this.s;
-        if (o4aVar instanceof ft5) {
-            ld ldVar = ((ft5) o4aVar).d.b;
-            int i = ldVar.b;
-            if (i == 0 || j2 - ldVar.i0(i - 1) >= 100000) {
-                this.u = true;
-                this.j = this.g;
-            }
-        }
-    }
-
-    @Override
-    public final List e() {
-        gs5 gs5Var = is5.b;
-        return se9.e;
-    }
-
-    @Override
-    public final void f(ga4 ga4Var) {
-        this.h = ga4Var;
-        u7c e0 = ga4Var.e0(0, 1);
-        this.i = e0;
-        this.j = e0;
-        this.h.B();
-    }
-
-    public final gv2 g(bd3 bd3Var) {
-        c38 c38Var = this.c;
-        boolean z = false;
-        bd3Var.d(c38Var.a, 0, 4, false);
-        c38Var.N(0);
-        int m = c38Var.m();
-        em7 em7Var = this.d;
-        em7Var.a(m);
-        long j = bd3Var.c;
-        long j2 = bd3Var.d;
-        if ((this.a & 2) != 0) {
-            z = true;
-        }
-        return new gv2(j, j2, em7Var.f, em7Var.c, z, true, -9223372036854775807L);
-    }
-
-    public final void h() {
-        o4a o4aVar = this.s;
-        if ((o4aVar instanceof gv2) && ((fv2) o4aVar).c()) {
-            long j = this.q;
-            if (j != -1 && j != this.s.a()) {
-                gv2 gv2Var = (gv2) this.s;
-                this.s = new gv2(this.q, gv2Var.b, gv2Var.e, gv2Var.c, gv2Var.g, false, gv2Var.i);
-                ga4 ga4Var = this.h;
-                ga4Var.getClass();
-                ga4Var.m0(this.s);
-                u7c u7cVar = this.i;
-                u7cVar.getClass();
-                u7cVar.d(this.s.h());
-            }
-        }
-    }
-
-    public final boolean i(defpackage.bd3 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sl7.i(bd3):boolean");
-    }
-
-    public final boolean j(bd3 bd3Var, boolean z) {
-        int i;
-        int i2;
-        int a;
-        boolean z2;
-        boolean z3;
-        np5 np5Var;
-        bd3Var.f = 0;
-        if (bd3Var.d == 0) {
-            int i3 = this.a;
-            if ((i3 & 8) == 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((i3 & 16) != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (!z2) {
-                np5Var = w;
-            } else if (z3) {
-                np5Var = pp5.c;
-            } else {
-                np5Var = null;
-            }
-            zj7 e0 = this.f.e0(bd3Var, np5Var, 131072);
-            this.l = e0;
-            if (e0 != null) {
-                this.e.b(e0);
-            }
-            i = (int) bd3Var.e();
-            if (!z) {
-                bd3Var.l(i, false);
-            }
-            i2 = 0;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        if (e() == 1) {
+            this.e = poe.b(uwe.h(byteBuffer));
+            this.f = poe.b(uwe.h(byteBuffer));
+            this.h = uwe.g(byteBuffer);
+            this.n = uwe.h(byteBuffer);
         } else {
-            i = 0;
-            i2 = 0;
+            this.e = poe.b(uwe.g(byteBuffer));
+            this.f = poe.b(uwe.g(byteBuffer));
+            this.h = uwe.g(byteBuffer);
+            this.n = uwe.g(byteBuffer);
         }
-        int i4 = i2;
-        int i5 = i4;
-        while (true) {
-            if (i(bd3Var)) {
-                if (i4 <= 0) {
-                    h();
-                    throw new EOFException();
-                }
-            } else {
-                c38 c38Var = this.c;
-                c38Var.N(0);
-                int m = c38Var.m();
-                if ((i2 != 0 && ((-128000) & m) != (i2 & (-128000))) || (a = hmd.a(m)) == -1) {
-                    int i6 = i5 + 1;
-                    if (i5 == 131072) {
-                        if (z) {
-                            return false;
-                        }
-                        h();
-                        throw new EOFException();
-                    }
-                    if (z) {
-                        bd3Var.f = 0;
-                        bd3Var.a(i + i6, false);
-                    } else {
-                        bd3Var.l(1, false);
-                    }
-                    i4 = 0;
-                    i5 = i6;
-                    i2 = 0;
-                } else {
-                    i4++;
-                    if (i4 == 1) {
-                        this.d.a(m);
-                        i2 = m;
-                    } else if (i4 == 4) {
-                        break;
-                    }
-                    bd3Var.a(a - 4, false);
-                }
-            }
-        }
-        if (z) {
-            bd3Var.l(i + i5, false);
+        this.r = uwe.d(byteBuffer);
+        this.s = uwe.e(byteBuffer);
+        uwe.f(byteBuffer);
+        uwe.g(byteBuffer);
+        uwe.g(byteBuffer);
+        this.w = op6.a(byteBuffer);
+        this.y = byteBuffer.getInt();
+        this.E = byteBuffer.getInt();
+        this.F = byteBuffer.getInt();
+        this.G = byteBuffer.getInt();
+        this.H = byteBuffer.getInt();
+        this.I = byteBuffer.getInt();
+        this.x = uwe.g(byteBuffer);
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        int e = e();
+        Date date = this.e;
+        if (e == 1) {
+            byteBuffer.putLong(poe.a(date));
+            byteBuffer.putLong(poe.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putLong(this.n);
         } else {
-            bd3Var.f = 0;
+            byteBuffer.putInt((int) poe.a(date));
+            byteBuffer.putInt((int) poe.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt((int) this.n);
         }
-        this.k = i2;
-        return true;
+        wwe.b(byteBuffer, this.r);
+        wwe.c(byteBuffer, this.s);
+        wwe.d(0, byteBuffer);
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(0);
+        this.w.b(byteBuffer);
+        byteBuffer.putInt(this.y);
+        byteBuffer.putInt(this.E);
+        byteBuffer.putInt(this.F);
+        byteBuffer.putInt(this.G);
+        byteBuffer.putInt(this.H);
+        byteBuffer.putInt(this.I);
+        byteBuffer.putInt((int) this.x);
     }
 
     @Override
-    public final ea4 a() {
-        return this;
+    public final long getContentSize() {
+        long j;
+        if (e() == 1) {
+            j = 32;
+        } else {
+            j = 20;
+        }
+        return j + 80;
     }
 
-    @Override
-    public final void release() {
-    }
-
-    public sl7(int i) {
-        this(i, -9223372036854775807L);
+    public final String toString() {
+        d5d b = va4.b(Q, this, this);
+        kh9.a().getClass();
+        kh9.b(b);
+        StringBuilder sb = new StringBuilder("MovieHeaderBox[creationTime=");
+        dq1.r(va4.b(J, this, this));
+        sb.append(this.e);
+        sb.append(";modificationTime=");
+        dq1.r(va4.b(K, this, this));
+        sb.append(this.f);
+        sb.append(";timescale=");
+        dq1.r(va4.b(L, this, this));
+        sb.append(this.h);
+        sb.append(";duration=");
+        dq1.r(va4.b(M, this, this));
+        sb.append(this.n);
+        sb.append(";rate=");
+        dq1.r(va4.b(N, this, this));
+        sb.append(this.r);
+        sb.append(";volume=");
+        dq1.r(va4.b(O, this, this));
+        sb.append(this.s);
+        sb.append(";matrix=");
+        sb.append(this.w);
+        sb.append(";nextTrackId=");
+        dq1.r(va4.b(P, this, this));
+        return x07.p(sb, this.x, "]");
     }
 }

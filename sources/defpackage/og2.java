@@ -1,43 +1,65 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
+import android.graphics.RectF;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class og2 implements ResultCallback {
-    public final zub a;
-    public final fm1 b;
+import org.telegram.ui.ProfileActivity;
+public final class og2 implements RequestDelegate {
+    public final byte a;
 
-    public og2(zub zubVar, fm1 fm1Var) {
-        this.a = zubVar;
-        this.b = fm1Var;
+    public og2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        fm1 fm1Var;
-        h14 h14Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            fm1Var = this.b;
-            if (hasNext) {
-                h14Var = (h14) it.next();
-            } else {
-                fm1Var.onComplete(null);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
                 return;
-            }
-        } while (!this.a.equals(h14Var.c));
-        h14Var.k();
-        fm1Var.onComplete(h14Var);
+            case 1:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 2:
+                pl.e3(new vj1(tL_error, (byte) 1));
+                return;
+            case 3:
+                pl.e3(new cc7(tLObject, (byte) 1));
+                return;
+            case 4:
+                RectF rectF = ProfileActivity.a7;
+                return;
+            case 5:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 6:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 7:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 8:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 9:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 10:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 11:
+                pl.e3(new sc((byte) 10));
+                return;
+            case 12:
+                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                return;
+            default:
+                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                return;
+        }
     }
 
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override
-    public final void onError(Throwable th) {
+    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

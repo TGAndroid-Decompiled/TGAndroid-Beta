@@ -1,8 +1,7 @@
 package defpackage;
-public final class boc {
-    public Object a;
-    public int b;
-    public boolean c;
-    public float d;
-    public float e;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface boc {
 }

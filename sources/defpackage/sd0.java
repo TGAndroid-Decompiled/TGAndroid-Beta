@@ -1,120 +1,38 @@
 package defpackage;
+public final class sd0 implements nd0 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import java.util.List;
-public final class sd0 implements ea4 {
-    public final byte a;
-    public final c38 b;
-    public final asa c;
-
-    public sd0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new c38(4);
-                this.c = new asa(-1, -1, "image/webp");
-                return;
-            default:
-                this.b = new c38(4);
-                this.c = new asa(-1, -1, "image/avif");
-                return;
-        }
+    public sd0(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    @Override
-    public final ea4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(fa4 fa4Var, t21 t21Var) {
-        byte b = this.a;
-        asa asaVar = this.c;
-        switch (b) {
-            case 0:
-                return asaVar.b(fa4Var, t21Var);
-            default:
-                return asaVar.b(fa4Var, t21Var);
-        }
-    }
-
-    @Override
-    public final boolean c(fa4 fa4Var) {
-        byte b = this.a;
-        c38 c38Var = this.b;
-        switch (b) {
-            case 0:
-                bd3 bd3Var = (bd3) fa4Var;
-                bd3Var.a(4, false);
-                c38Var.K(4);
-                bd3Var.d(c38Var.a, 0, 4, false);
-                if (c38Var.C() == 1718909296) {
-                    c38Var.K(4);
-                    bd3Var.d(c38Var.a, 0, 4, false);
-                    if (c38Var.C() == 1635150182) {
-                        return true;
-                    }
+    public final int a() {
+        int i = this.a;
+        if (i != 1935960438) {
+            if (i != 1935963489) {
+                if (i != 1937012852) {
+                    amd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+                    return -1;
                 }
-                return false;
-            default:
-                c38Var.K(4);
-                bd3 bd3Var2 = (bd3) fa4Var;
-                bd3Var2.d(c38Var.a, 0, 4, false);
-                if (c38Var.C() == 1380533830) {
-                    bd3Var2.a(4, false);
-                    c38Var.K(4);
-                    bd3Var2.d(c38Var.a, 0, 4, false);
-                    if (c38Var.C() == 1464156752) {
-                        return true;
-                    }
-                }
-                return false;
+                return 3;
+            }
+            return 1;
         }
+        return 2;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        asa asaVar = this.c;
-        switch (b) {
-            case 0:
-                asaVar.d(j, j2);
-                return;
-            default:
-                asaVar.d(j, j2);
-                return;
-        }
-    }
-
-    @Override
-    public final List e() {
-        byte b = this.a;
-        gs5 gs5Var = is5.b;
-        return se9.e;
-    }
-
-    @Override
-    public final void f(ga4 ga4Var) {
-        byte b = this.a;
-        asa asaVar = this.c;
-        switch (b) {
-            case 0:
-                asaVar.f(ga4Var);
-                return;
-            default:
-                asaVar.f(ga4Var);
-                return;
-        }
-    }
-
-    @Override
-    public final void release() {
-        byte b = this.a;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
+    public final int getType() {
+        return 1752331379;
     }
 }

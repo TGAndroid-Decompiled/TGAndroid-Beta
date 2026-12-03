@@ -1,115 +1,111 @@
 package defpackage;
 
-import java.util.Arrays;
-import org.json.JSONObject;
+import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class i85 implements iic {
-    public final byte a = 0;
-    public final boolean b;
-    public final byte[] c;
-    public final Object d;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class i85 implements jic {
+    public final byte a;
+    public final t85 b;
+    public final long c;
+    public final int d;
     public final Object e;
-    public final Object f;
-    public final Object g;
 
-    public i85(r85 r85Var, byte[] bArr, n85 n85Var, t65 t65Var, boolean z, l65 l65Var) {
-        this.d = r85Var;
-        this.c = bArr;
-        this.e = n85Var;
-        this.f = t65Var;
-        this.b = z;
-        this.g = l65Var;
+    public i85(t85 t85Var, Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.b = t85Var;
+        this.e = obj;
+        this.c = j;
+        this.d = i;
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        int i;
-        String str;
-        String str2;
-        switch (this.a) {
+        final long j;
+        final int i;
+        final TL_wallet.tonConnectRequest tonconnectrequest;
+        TL_wallet.tonConnectSession tonconnectsession;
+        byte b = this.a;
+        Object obj3 = this.e;
+        switch (b) {
             case 0:
-                r85 r85Var = (r85) this.d;
-                byte[] bArr = this.c;
-                n85 n85Var = (n85) this.e;
-                t65 t65Var = (t65) this.f;
-                boolean z = this.b;
-                l65 l65Var = (l65) this.g;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                final z75 z75Var = (z75) obj3;
+                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (bArr != null) {
-                    Arrays.fill(bArr, (byte) 0);
-                }
-                if (tL_error == null) {
-                    if (bool instanceof TLRPC.TL_boolTrue) {
-                        n85Var.o = true;
-                        if (!z && n85Var.l < 0) {
-                            if ("disconnect".equals(n85Var.e)) {
-                                r85Var.y(n85Var, l65Var, new JSONObject(), -1, null, t65Var);
-                                return;
-                            } else if ("signData".equals(n85Var.e)) {
-                                if (r85Var.A(n85Var) && !r85Var.i(n85Var)) {
-                                    Utilities.e.c(new cp1(r85Var, l65Var, n85Var, t65Var, (byte) 26));
-                                    return;
-                                } else {
-                                    r85Var.y(n85Var, l65Var, null, 0, "Request expired or wallet changed", t65Var);
-                                    return;
-                                }
-                            } else if ("signMessage".equals(n85Var.e)) {
-                                WalletEngine2 walletEngine2 = r85Var.b.b;
-                                if (walletEngine2 != null && r85Var.A(n85Var) && !r85Var.i(n85Var)) {
-                                    q85 q85Var = n85Var.f;
-                                    walletEngine2.signMessage(l65Var, q85Var, "ton-connect:" + n85Var.a.id + ":" + n85Var.b, new lv0(r85Var, n85Var, l65Var, t65Var, (byte) 8));
-                                    return;
-                                }
-                                r85Var.y(n85Var, l65Var, null, 0, "Wallet unavailable or request expired", t65Var);
-                                return;
-                            } else {
-                                r85Var.B(n85Var, l65Var, t65Var);
-                                return;
+                final t85 t85Var = this.b;
+                c cVar = t85Var.b;
+                byte[] bArr = null;
+                if (tL_error == null && tonconnectpending != null) {
+                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (true) {
+                        j = this.c;
+                        i = this.d;
+                        if (i2 < size) {
+                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
+                            i2++;
+                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
+                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
+                                tonconnectrequest = tonconnectrequest3;
                             }
-                        }
-                        if (z) {
-                            i = 300;
-                            str = "User declined the request";
                         } else {
-                            i = n85Var.l;
-                            str = n85Var.j;
+                            tonconnectrequest = null;
                         }
-                        r85Var.y(n85Var, l65Var, null, i, str, t65Var);
+                    }
+                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > t85Var.f.getCurrentTime()) {
+                        final String y = cVar.y();
+                        if (cVar.E() != null) {
+                            bArr = (byte[]) cVar.E().clone();
+                        }
+                        final byte[] bArr2 = bArr;
+                        cVar.F(true, false, false, new jic() {
+                            @Override
+                            public final void a(Object obj4, Object obj5) {
+                                t85 t85Var2 = t85.this;
+                                z75 z75Var2 = z75Var;
+                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
+                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
+                                String str = y;
+                                byte[] bArr3 = bArr2;
+                                long j2 = j;
+                                int i3 = i;
+                                n65 n65Var = (n65) obj4;
+                                String str2 = (String) obj5;
+                                t85Var2.getClass();
+                                if (n65Var != null && str2 == null) {
+                                    n65 b2 = n65Var.b();
+                                    Utilities.e.b(new ct0(t85Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr3, new hg2(b2, z75Var2, (byte) 24), j2, i3));
+                                    return;
+                                }
+                                t85Var2.h = false;
+                                if (str2 == null) {
+                                    str2 = "Recovery phrase is unavailable";
+                                }
+                                z75Var2.a(null, str2);
+                            }
+                        });
                         return;
                     }
-                } else if ("TONCONNECT_REQUEST_ALREADY_CLAIMED".equals(tL_error.text) || "TONCONNECT_REQUEST_EXPIRED".equals(tL_error.text) || "TONCONNECT_REQUEST_NOT_FOUND".equals(tL_error.text)) {
-                    n85Var.n = true;
-                }
-                t65Var.a(r85.z(tL_error, "claimRequest"));
-                return;
-            default:
-                boolean z2 = this.b;
-                x6d x6dVar = (x6d) this.d;
-                TLRPC.WidgetQueryType widgetQueryType = (TLRPC.WidgetQueryType) this.e;
-                byte[] bArr2 = this.c;
-                int[] iArr = (int[]) this.f;
-                xn3 xn3Var = (xn3) this.g;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (!z2 && tL_error2 != null && (str2 = tL_error2.text) != null && (str2.startsWith("INPUT_METHOD_INVALID") || tL_error2.text.startsWith("INPUT_CONSTRUCTOR_INVALID"))) {
-                    b7d.k[x6dVar.b] = true;
-                    b7d.z(x6dVar, widgetQueryType, bArr2, iArr, xn3Var);
+                    t85Var.h = false;
+                    z75Var.a(null, "This request has expired or has already been answered");
                     return;
                 }
-                xn3Var.a(tL_messages_botWidgetQueryAnswer, tL_error2);
+                t85Var.h = false;
+                z75Var.a(null, t85.z(tL_error, "getPending"));
                 return;
+            default:
+                qic qicVar = (qic) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 == null && (bool instanceof TLRPC.TL_boolTrue)) {
+                    this.b.d(this.d, this.c, qicVar);
+                    return;
+                } else {
+                    qicVar.a(t85.z(tL_error2, "closeSession"));
+                    return;
+                }
         }
-    }
-
-    public i85(boolean z, x6d x6dVar, TLRPC.WidgetQueryType widgetQueryType, byte[] bArr, int[] iArr, xn3 xn3Var) {
-        this.b = z;
-        this.d = x6dVar;
-        this.e = widgetQueryType;
-        this.c = bArr;
-        this.f = iArr;
-        this.g = xn3Var;
     }
 }

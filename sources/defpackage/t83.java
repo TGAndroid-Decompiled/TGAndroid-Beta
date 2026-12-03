@@ -1,19 +1,36 @@
 package defpackage;
-public final class t83 extends h2 {
-    public static final fj4 e;
+public final class t83 {
+    public final s83 a;
+    public final s83 b;
+    public final double c;
 
-    static {
-        ua4 ua4Var = new ua4(t83.class, "DataEntryUrlBox.java");
-        e = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+    public t83(s83 s83Var, s83 s83Var2, double d) {
+        this.a = s83Var;
+        this.b = s83Var2;
+        this.c = d;
     }
 
-    @Override
-    public final long getContentSize() {
-        return 4L;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof t83) {
+                t83 t83Var = (t83) obj;
+                if (this.a != t83Var.a || this.b != t83Var.b || Double.compare(this.c, t83Var.c) != 0) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.b.hashCode();
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
     }
 
     public final String toString() {
-        cq1.r(ua4.b(e, this, this));
-        return "DataEntryUrlBox[]";
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

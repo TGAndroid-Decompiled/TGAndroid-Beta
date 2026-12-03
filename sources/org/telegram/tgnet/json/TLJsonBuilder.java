@@ -23,7 +23,7 @@ public class TLJsonBuilder {
             serializable.serializeToJson(tLJsonBuilder);
             return tLJsonBuilder.result2;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return null;
         }
     }
@@ -32,7 +32,7 @@ public class TLJsonBuilder {
         try {
             this.result2.putOpt(str, obj);
         } catch (JSONException e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 

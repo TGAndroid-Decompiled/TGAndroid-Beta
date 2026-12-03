@@ -1,6 +1,17 @@
 package defpackage;
+public final class v65 implements qic {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public interface v65 {
-    long a(TL_wallet.walletStakingPrepared walletstakingprepared);
+    public v65(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override
+    public final void a(java.lang.Object r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v65.a(java.lang.Object):void");
+    }
 }

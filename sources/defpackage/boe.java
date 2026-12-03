@@ -2,10 +2,10 @@ package defpackage;
 
 import java.io.IOException;
 public abstract class boe {
-    public static void a(g93 g93Var) {
-        if (g93Var != null) {
+    public static void a(h93 h93Var) {
+        if (h93Var != null) {
             try {
-                g93Var.close();
+                h93Var.close();
             } catch (IOException unused) {
             }
         }

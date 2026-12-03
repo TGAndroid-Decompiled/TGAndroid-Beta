@@ -1,37 +1,33 @@
 package defpackage;
+
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 public final class xv4 implements Runnable {
     public final byte a;
-    public final yv4 b;
+    public final bw4 b;
 
-    public xv4(yv4 yv4Var, byte b) {
+    public xv4(bw4 bw4Var, byte b) {
         this.a = b;
-        this.b = yv4Var;
+        this.b = bw4Var;
     }
 
     @Override
     public final void run() {
+        ValueAnimator valueAnimator;
         byte b = this.a;
-        yv4 yv4Var = this.b;
+        bw4 bw4Var = this.b;
         switch (b) {
             case 0:
-                if (yv4Var.d.K == yv4Var) {
-                    yv4Var.d.a0 = false;
-                    yv4Var.d.b0 = null;
-                    yv4Var.d.h();
+                AnimatorSet animatorSet = bw4Var.e0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = bw4Var.d0) != null && valueAnimator.isRunning())) {
+                    bw4Var.j(bw4Var.M);
+                    return;
+                } else {
+                    bw4Var.n();
                     return;
                 }
-                return;
             default:
-                if (yv4Var.d.K == yv4Var && !yv4Var.b) {
-                    yv4Var.d.a0 = true;
-                    Runnable runnable = yv4Var.d.b0;
-                    yv4Var.d.b0 = null;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
+                bw4Var.l();
                 return;
         }
     }

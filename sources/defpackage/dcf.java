@@ -5,9 +5,9 @@ public abstract class dcf {
             if (obj2 != null) {
                 return;
             }
-            g7d.j(ig4.y("null value in entry: ", obj.toString(), "=null"));
+            h7d.j(en4.x("null value in entry: ", obj.toString(), "=null"));
             return;
         }
-        g7d.j("null key in entry: null=".concat(String.valueOf(obj2)));
+        h7d.j("null key in entry: null=".concat(String.valueOf(obj2)));
     }
 }

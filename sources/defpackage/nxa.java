@@ -1,34 +1,35 @@
 package defpackage;
-public final class nxa implements Runnable {
+public final class nxa implements qic {
     public final byte a;
-    public final p0b b;
-    public final pz4 c;
+    public final q0b b;
+    public final rz4 c;
 
-    public nxa(p0b p0bVar, pz4 pz4Var, byte b) {
+    public nxa(q0b q0bVar, rz4 rz4Var, byte b) {
         this.a = b;
-        this.b = p0bVar;
-        this.c = pz4Var;
+        this.b = q0bVar;
+        this.c = rz4Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        pz4 pz4Var = this.c;
-        p0b p0bVar = this.b;
+        rz4 rz4Var = this.c;
+        q0b q0bVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                if (pz4Var != null) {
-                    pz4Var.dismiss();
-                    p0bVar.M0 = true;
+                q0bVar.b2.setLoading(bool.booleanValue());
+                if (rz4Var != null) {
+                    rz4Var.A0(bool.booleanValue());
+                    return;
                 }
-                p0bVar.dismiss();
                 return;
             default:
-                if (pz4Var != null) {
-                    pz4Var.dismiss();
-                    p0bVar.M0 = true;
+                q0bVar.b2.setLoading(bool.booleanValue());
+                if (rz4Var != null) {
+                    rz4Var.A0(bool.booleanValue());
+                    return;
                 }
-                p0bVar.dismiss();
                 return;
         }
     }

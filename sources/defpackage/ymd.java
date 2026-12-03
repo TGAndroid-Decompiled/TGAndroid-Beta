@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 public interface ymd {
-    ArrayList a(cu5 cu5Var);
+    ArrayList a(eu5 eu5Var);
 
     void zzb();
 

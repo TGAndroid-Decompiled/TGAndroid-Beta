@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 public abstract class w5f {
-    public static FrameLayout a(Activity activity, rtb rtbVar, int i, int i2, String str, String str2) {
+    public static FrameLayout a(Activity activity, stb stbVar, int i, int i2, String str, String str2) {
         FrameLayout frameLayout = new FrameLayout(activity);
         ImageView imageView = new ImageView(activity);
         imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
@@ -17,14 +17,14 @@ public abstract class w5f {
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
         TextView textView = new TextView(activity);
-        textView.setTextColor(wtb.v0(wtb.j5, rtbVar));
-        textView.setTypeface(ol.o());
-        textView.setTextSize(0, ol.M(14.0f));
+        textView.setTextColor(wtb.v0(wtb.j5, stbVar));
+        textView.setTypeface(pl.o());
+        textView.setTextSize(0, pl.M(14.0f));
         textView.setText(str);
         linearLayout.addView(textView, sye.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
         TextView textView2 = new TextView(activity);
-        textView2.setTextColor(wtb.v0(wtb.z6, rtbVar));
-        textView2.setTextSize(0, ol.M(14.0f));
+        textView2.setTextColor(wtb.v0(wtb.z6, stbVar));
+        textView2.setTextSize(0, pl.M(14.0f));
         textView2.setText(str2);
         linearLayout.addView(textView2, sye.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
         frameLayout.addView(linearLayout, sye.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));

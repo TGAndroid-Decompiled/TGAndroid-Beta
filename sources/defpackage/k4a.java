@@ -1,100 +1,10 @@
 package defpackage;
-public final class k4a {
-    public static final k4a c;
-    public static final k4a d;
-    public static final k4a e;
-    public static final k4a f;
-    public final long a;
-    public final long b;
+public interface k4a {
+    boolean c();
 
-    static {
-        k4a k4aVar = new k4a(0L, 0L);
-        c = k4aVar;
-        d = new k4a(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new k4a(Long.MAX_VALUE, 0L);
-        new k4a(0L, Long.MAX_VALUE);
-        f = k4aVar;
-    }
+    boolean d();
 
-    public k4a(long j, long j2) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.f(z);
-        v2f.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
-    }
+    j4a e(long j);
 
-    public final long a(long j, long j2, long j3) {
-        boolean z;
-        boolean z2;
-        long j4;
-        boolean z3;
-        long j5 = this.a;
-        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
-        long j6 = this.b;
-        if (i == 0 && j6 == 0) {
-            return j;
-        }
-        String str = gic.a;
-        long j7 = j - j5;
-        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
-        boolean z4 = true;
-        if (i2 >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((j ^ j7) >= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z | z2) {
-            j4 = j7;
-        } else {
-            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
-        }
-        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
-            j4 = Long.MIN_VALUE;
-        }
-        long a = gic.a(j, j6);
-        if (j4 <= j2 && j2 <= a) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (j4 > j3 || j3 > a) {
-            z4 = false;
-        }
-        if (z3) {
-            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
-            }
-        } else if (!z4) {
-            return j4;
-        }
-        return j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && k4a.class == obj.getClass()) {
-            k4a k4aVar = (k4a) obj;
-            if (this.a == k4aVar.a && this.b == k4aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
+    long h();
 }

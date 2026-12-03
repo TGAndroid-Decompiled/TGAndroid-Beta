@@ -1,5 +1,6 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface uo5 extends IInterface {
+import android.os.Binder;
+public abstract class uo5 extends Binder implements vo5 {
+    public static final int a = 0;
 }

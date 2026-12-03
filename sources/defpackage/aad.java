@@ -1,13 +1,13 @@
 package defpackage;
-public abstract class aad extends xs2 {
-    public final ph0 k;
+public abstract class aad extends ys2 {
+    public final qh0 k;
 
-    public aad(ph0 ph0Var) {
-        this.k = ph0Var;
+    public aad(qh0 qh0Var) {
+        this.k = qh0Var;
     }
 
     public void A(wxb wxbVar) {
-        n(new cm6(wxbVar, (byte) 0));
+        n(new em6(wxbVar, (byte) 0));
     }
 
     public void B() {
@@ -15,8 +15,8 @@ public abstract class aad extends xs2 {
     }
 
     @Override
-    public boolean a(bx6 bx6Var) {
-        return this.k.a(bx6Var);
+    public boolean a(dx6 dx6Var) {
+        return this.k.a(dx6Var);
     }
 
     @Override
@@ -25,7 +25,7 @@ public abstract class aad extends xs2 {
     }
 
     @Override
-    public final bx6 i() {
+    public final dx6 i() {
         return this.k.i();
     }
 
@@ -35,20 +35,20 @@ public abstract class aad extends xs2 {
     }
 
     @Override
-    public final void m(s8c s8cVar) {
-        this.j = gic.q(null);
+    public final void m(t8c t8cVar) {
+        this.j = hic.q(null);
         B();
     }
 
     @Override
-    public void t(bx6 bx6Var) {
-        this.k.t(bx6Var);
+    public void t(dx6 dx6Var) {
+        this.k.t(dx6Var);
     }
 
     @Override
-    public final r37 u(Integer num, r37 r37Var) {
+    public final t37 u(Integer num, t37 t37Var) {
         Void r1 = (Void) num;
-        return z(r37Var);
+        return z(t37Var);
     }
 
     @Override
@@ -64,12 +64,12 @@ public abstract class aad extends xs2 {
     }
 
     @Override
-    public final void x(Integer num, ph0 ph0Var, wxb wxbVar) {
+    public final void x(Integer num, qh0 qh0Var, wxb wxbVar) {
         Void r1 = (Void) num;
         A(wxbVar);
     }
 
-    public r37 z(r37 r37Var) {
-        return r37Var;
+    public t37 z(t37 t37Var) {
+        return t37Var;
     }
 }

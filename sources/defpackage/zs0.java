@@ -1,31 +1,79 @@
 package defpackage;
 
 import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class zs0 implements pic {
-    public final pd a;
-    public final Context b;
-    public final int c;
-    public final long d;
-    public final TLRPC.TL_messages_preparedInlineMessage e;
-    public final rtb f;
-    public final zu0 g;
-    public final p h;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class zs0 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final long c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public zs0(pd pdVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, rtb rtbVar, zu0 zu0Var, p pVar) {
-        this.a = pdVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = rtbVar;
-        this.g = zu0Var;
-        this.h = pVar;
+    public zs0(int i, TLRPC.TL_error tL_error, pt0 pt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, vz vzVar, e eVar, long j) {
+        this.d = i;
+        this.b = tL_error;
+        this.e = pt0Var;
+        this.f = tL_inputCheckPasswordSRP;
+        this.h = twoStepVerificationActivity;
+        this.n = vzVar;
+        this.r = eVar;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new jt0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zs0.run():void");
+    }
+
+    public zs0(nq5 nq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = nq5Var;
+        this.d = i;
+        this.e = str;
+        this.f = inputFile;
+        this.h = inputEncryptedFile;
+        this.n = bArr;
+        this.r = bArr2;
+        this.c = j;
+    }
+
+    public zs0(TLObject tLObject, int i, qd qdVar, Context context, long j, stb stbVar, av0 av0Var, p pVar) {
+        this.b = tLObject;
+        this.d = i;
+        this.e = qdVar;
+        this.f = context;
+        this.c = j;
+        this.h = stbVar;
+        this.n = av0Var;
+        this.r = pVar;
+    }
+
+    public zs0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, pt0 pt0Var, vz vzVar, int i) {
+        this.e = tL_error;
+        this.b = tLObject;
+        this.f = twoStepVerificationActivity;
+        this.h = eVar;
+        this.c = j;
+        this.n = pt0Var;
+        this.r = vzVar;
+        this.d = i;
+    }
+
+    public zs0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.e = launchActivity;
+        this.b = tLObject;
+        this.d = i;
+        this.f = str;
+        this.h = str2;
+        this.n = user;
+        this.r = str3;
+        this.c = j;
     }
 }

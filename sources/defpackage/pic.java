@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.view.View;
 public interface pic {
-    void a(Object obj);
+    Boolean e(cec cecVar, View view, Integer num, Float f, Float f2);
 }

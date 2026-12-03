@@ -4,7 +4,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import java.util.ArrayList;
 public class gyb extends Path {
-    public final int a = ol.M(10.0f);
+    public final int a = pl.M(10.0f);
     public final float[] b;
     public ArrayList c;
     public ArrayList d;
@@ -18,7 +18,7 @@ public class gyb extends Path {
 
     public gyb() {
         this.b = r0;
-        float M = ol.M(2.0f);
+        float M = pl.M(2.0f);
         float[] fArr = {M, M, M, M, 0.0f, 0.0f, 0.0f, 0.0f};
     }
 
@@ -93,7 +93,7 @@ public class gyb extends Path {
                 } else {
                     i = ((zxb) arrayList.get(i5)).b;
                 }
-                i5 = ig4.g(i, i5, 1, arrayList5);
+                i5 = en4.g(i, i5, 1, arrayList5);
             }
             ArrayList arrayList6 = this.d;
             if (arrayList6 == null) {
@@ -119,7 +119,7 @@ public class gyb extends Path {
             this.h = f6;
             ArrayList arrayList8 = this.d;
             rewind();
-            float round = Math.round(ol.O(3.3333f));
+            float round = Math.round(pl.O(3.3333f));
             int i7 = 0;
             for (int i8 = 0; i8 < arrayList.size(); i8++) {
                 if (arrayList.get(i8) != null) {
@@ -130,7 +130,7 @@ public class gyb extends Path {
             int min = Math.min(i7 - 1, (int) Math.ceil(((f11 + f7) - f10) / round));
             while (max <= min) {
                 float f13 = max;
-                float M = (f13 * round) + f10 + ol.M(2.0f);
+                float M = (f13 * round) + f10 + pl.M(2.0f);
                 float f14 = f12;
                 int i9 = 0;
                 for (int i10 = 0; i10 < arrayList.size(); i10++) {
@@ -162,9 +162,9 @@ public class gyb extends Path {
                     }
                 }
                 f9 = f14;
-                float max2 = Math.max(f8, ol.S1(ol.O(0.66f), ol.O(1.5f), f9));
-                RectF rectF = ol.P;
-                rectF.set(M, ol.S1(f6 - max2, wt2.B(f4, max2, 2.0f, f6), f9), ol.O(1.66f) + M, ol.S1(f6, ig4.x(f4, max2, 2.0f, f6), f9));
+                float max2 = Math.max(f8, pl.T1(pl.O(0.66f), pl.O(1.5f), f9));
+                RectF rectF = pl.P;
+                rectF.set(M, pl.T1(f6 - max2, zt2.B(f4, max2, 2.0f, f6), f9), pl.O(1.66f) + M, pl.T1(f6, en4.w(f4, max2, 2.0f, f6), f9));
                 addRoundRect(rectF, this.b, Path.Direction.CW);
                 max++;
                 f10 = f;
@@ -189,8 +189,8 @@ public class gyb extends Path {
             return;
         }
         int i = zxbVar.b;
-        tm tmVar = zxbVar.a;
-        float e = tmVar.e(false, zxbVar.c);
+        um umVar = zxbVar.a;
+        float e = umVar.e(false, zxbVar.c);
         if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f11) <= 1.0f && Math.abs(this.j - f12) <= 1.0f && Math.abs(this.k - f13) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
             ArrayList arrayList2 = this.d;
             if (arrayList2 != null && !arrayList2.isEmpty()) {
@@ -223,14 +223,14 @@ public class gyb extends Path {
         this.f = f6;
         this.e = f5;
         this.h = f7;
-        float e2 = tmVar.e(false, zxbVar.c);
+        float e2 = umVar.e(false, zxbVar.c);
         rewind();
-        float round = Math.round(ol.O(3.3333f));
+        float round = Math.round(pl.O(3.3333f));
         int max = Math.max(0, (int) (((f12 - this.a) - f11) / round));
         int min = Math.min(i - 1, (int) Math.ceil(((f8 + f13) - f11) / round));
         while (max <= min) {
             float f14 = max;
-            float M = (f14 * round) + f11 + ol.M(2.0f);
+            float M = (f14 * round) + f11 + pl.M(2.0f);
             short s = zxbVar.d[max];
             if (f6 <= 0.0f) {
                 f9 = 0.0f;
@@ -251,9 +251,9 @@ public class gyb extends Path {
                     f13 = f3;
                 }
             }
-            float max2 = Math.max(f9, ol.S1(ol.O(0.66f), ol.O(1.5f), f4));
-            RectF rectF = ol.P;
-            rectF.set(M, ol.S1(f7 - max2, wt2.B(f5, max2, 2.0f, f7), f4), ol.O(1.66f) + M, ol.S1(f7, ig4.x(f5, max2, 2.0f, f7), f4));
+            float max2 = Math.max(f9, pl.T1(pl.O(0.66f), pl.O(1.5f), f4));
+            RectF rectF = pl.P;
+            rectF.set(M, pl.T1(f7 - max2, zt2.B(f5, max2, 2.0f, f7), f4), pl.O(1.66f) + M, pl.T1(f7, en4.w(f5, max2, 2.0f, f7), f4));
             addRoundRect(rectF, this.b, Path.Direction.CW);
             max++;
             f11 = f;

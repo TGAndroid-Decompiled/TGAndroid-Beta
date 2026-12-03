@@ -1,32 +1,73 @@
 package defpackage;
 
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public abstract class pdb {
-    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
-        }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new odb(storyItem).readParams(nativeByteBuffer, true);
+public final class pdb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
+
+    public pdb(TL_stories.StoryItem storyItem) {
+        int i;
+        int i2;
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        if (storyItem.detectedLng != null) {
+            i = 2;
         } else {
-            dl4.i(cn9.k(readInt32, "(story) can't read params version = "));
+            i = 0;
+        }
+        int i3 = (z ? 1 : 0) + i;
+        this.b = i3;
+        if (storyItem.translatedText != null) {
+            i2 = 4;
+        } else {
+            i2 = 0;
+        }
+        int i4 = i3 + i2;
+        this.b = i4;
+        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2 = true;
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        if ((readInt32 & 1) == 0) {
+            z2 = false;
+        }
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
         }
     }
 
-    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
-        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
-            return null;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
         }
-        odb odbVar = new odb(storyItem);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(odbVar.getObjectSize());
-            odbVar.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
         }
     }
 }

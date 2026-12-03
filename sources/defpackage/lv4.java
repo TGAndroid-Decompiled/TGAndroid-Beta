@@ -1,6 +1,4 @@
 package defpackage;
-public abstract class lv4 extends kv4 {
-    public lv4(int i, Class cls, String str, String str2, int i2) {
-        super(i, sa1.NO_RECEIVER, cls, str, str2, i2);
-    }
+public interface lv4 extends cv4 {
+    int getArity();
 }

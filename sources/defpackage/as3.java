@@ -1,43 +1,38 @@
 package defpackage;
-public final class as3 implements Runnable {
-    public final byte a;
-    public final gs3 b;
 
-    public as3(gs3 gs3Var, byte b) {
-        this.a = b;
-        this.b = gs3Var;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class as3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
+
+    public as3(Context context, stb stbVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(pl.M(6.0f), 0, pl.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zt2.s(textView, 1, 15.0f);
+        uub.X(textView, wtb.G6, stbVar);
+        addView(textView, sye.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        uub.X(textView2, wtb.y6, stbVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, sye.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, stbVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, sye.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        gs3 gs3Var = this.b;
-        switch (b) {
-            case 0:
-                gs3Var.b();
-                return;
-            case 1:
-                gs3Var.e = false;
-                ds3 ds3Var = gs3Var.s;
-                if (ds3Var != null) {
-                    ds3Var.a(true);
-                    gs3Var.s = null;
-                }
-                fs3 fs3Var = gs3Var.n;
-                if (fs3Var != null) {
-                    fs3Var.a();
-                }
-                gs3Var.c = false;
-                gs3Var.d();
-                return;
-            default:
-                if (gs3Var.c && gs3Var.r != null) {
-                    gs3Var.n.b(2131624012, 3500, of6.N0("VideoConvertFail"));
-                    gs3Var.c = false;
-                    gs3Var.d();
-                    return;
-                }
-                return;
-        }
+    public final void a(zr3 zr3Var) {
+        this.a.setText(zr3Var.a);
+        this.b.setText(zr3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(zr3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(zr3Var.c)));
     }
 }

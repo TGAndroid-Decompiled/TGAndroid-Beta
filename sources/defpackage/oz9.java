@@ -1,20 +1,25 @@
 package defpackage;
-public interface oz9 {
-    rx4 a();
+public final class oz9 {
+    public static final oz9 a;
+    public static final oz9 b;
+    public static final oz9 c;
+    public static final oz9[] d;
 
-    void b(Object obj, Object obj2);
+    static {
+        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
+        a = r0;
+        ?? r1 = new Enum("DEVICE_IDLE", 1);
+        b = r1;
+        ?? r3 = new Enum("DEVICE_CHARGING", 2);
+        c = r3;
+        d = new oz9[]{r0, r1, r3};
+    }
 
-    void c(Object obj);
+    public static oz9 valueOf(String str) {
+        return (oz9) Enum.valueOf(oz9.class, str);
+    }
 
-    boolean d(Object obj);
-
-    boolean e(rx4 rx4Var, rx4 rx4Var2);
-
-    int f(rx4 rx4Var);
-
-    int g(rx4 rx4Var);
-
-    void h(Object obj, zf0 zf0Var, w94 w94Var);
-
-    void i(Object obj, uu2 uu2Var);
+    public static oz9[] values() {
+        return (oz9[]) d.clone();
+    }
 }

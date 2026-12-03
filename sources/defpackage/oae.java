@@ -1,10 +1,10 @@
 package defpackage;
-public final class oae implements wv7 {
+public final class oae implements xv7 {
     public static final oae a = new Object();
-    public static final kd4 b = new kd4("identifiedLanguage", z00.n(ttb.o(sjd.class, new lid(1))));
+    public static final ld4 b = new ld4("identifiedLanguage", a10.n(zzb.o(sjd.class, new lid(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((xv7) obj2).a(b, ((oye) obj).a);
+        ((yv7) obj2).a(b, ((oye) obj).a);
     }
 }

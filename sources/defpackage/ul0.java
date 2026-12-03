@@ -1,55 +1,125 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class ul0 implements View.OnLayoutChangeListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import org.telegram.messenger.Utilities;
+public final class ul0 {
+    public wq3 a;
+    public final boolean b;
+    public final View c;
+    public final z81 d;
+    public Bitmap[] e;
+    public Bitmap[] f;
+    public Bitmap[] g;
+    public Canvas[] h;
+    public Canvas[] i;
+    public Canvas[] j;
+    public boolean k;
+    public float m;
+    public boolean n;
+    public boolean o;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
+    public float u;
+    public final Paint x;
+    public final stb y;
+    public boolean l = true;
+    public boolean p = true;
+    public tl0 v = new tl0(this);
+    public final Paint w = new Paint(2);
 
-    public ul0(dp4 dp4Var) {
-        this.a = (byte) 1;
-        this.d = dp4Var;
-        this.b = new Rect();
-        this.c = new Rect();
+    public ul0(View view, z81 z81Var, stb stbVar) {
+        Paint paint = new Paint();
+        this.x = paint;
+        this.b = true;
+        this.c = view;
+        this.d = z81Var;
+        this.y = stbVar;
+        paint.setColor(-16777216);
     }
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((e4a) obj3).setProgress(vl0.i1);
-                ((e4a) obj2).setProgress(vl0.j1);
-                ((e4a) obj).setProgress(vl0.k1);
-                return;
-            default:
-                Rect rect = (Rect) obj3;
-                rect.set(i, i2, i3, i4);
-                Rect rect2 = (Rect) obj2;
-                rect2.set(i5, i6, i7, i8);
-                dp4 dp4Var = (dp4) obj;
-                bp4 bp4Var = dp4Var.b;
-                if (bp4Var.e() && !rect.equals(rect2)) {
-                    dp4Var.h = true;
-                    if (bp4Var.e()) {
-                        dp4Var.c();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a() {
+        Bitmap[] bitmapArr = this.g;
+        if (bitmapArr == null) {
+            bitmapArr = new Bitmap[2];
+            this.g = bitmapArr;
+            this.h = new Canvas[2];
         }
-    }
-
-    public ul0(e4a e4aVar, e4a e4aVar2, e4a e4aVar3) {
-        this.a = (byte) 0;
-        this.b = e4aVar;
-        this.c = e4aVar2;
-        this.d = e4aVar3;
+        if (this.e == null) {
+            this.e = new Bitmap[2];
+            this.j = new Canvas[2];
+        }
+        this.v.a = true;
+        this.v = new tl0(this);
+        for (int i = 0; i < 2; i++) {
+            z81 z81Var = this.d;
+            int measuredHeight = z81Var.getMeasuredHeight();
+            int measuredWidth = z81Var.getMeasuredWidth();
+            int M = pl.M(200.0f) + pl.m;
+            this.s = M;
+            if (i != 0) {
+                M = measuredHeight;
+            }
+            Bitmap bitmap = bitmapArr[i];
+            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != z81Var.getMeasuredWidth()) {
+                wq3 wq3Var = this.a;
+                if (wq3Var != null) {
+                    wq3Var.cleanupQueue();
+                }
+                Bitmap[] bitmapArr2 = this.e;
+                int i2 = (int) (measuredWidth / 15.0f);
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
+                stb stbVar = this.y;
+                if (i == 1) {
+                    this.e[i].eraseColor(wtb.v0(wtb.d6, stbVar));
+                }
+                this.j[i] = new Canvas(this.e[i]);
+                if (i == 0) {
+                    measuredHeight = this.s;
+                }
+                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
+                this.h[i] = new Canvas(this.g[i]);
+                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
+                this.j[i].save();
+                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
+                View view = this.c;
+                Drawable background = view.getBackground();
+                if (background == null) {
+                    if (stbVar instanceof aw1) {
+                        background = ((aw1) stbVar).l();
+                    } else {
+                        background = wtb.s0();
+                    }
+                }
+                view.setTag(67108867, Integer.valueOf(i));
+                if (i == 0) {
+                    this.j[i].translate(0.0f, -this.u);
+                    view.draw(this.j[i]);
+                }
+                if (i == 1) {
+                    Rect bounds = background.getBounds();
+                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                    background.draw(this.j[i]);
+                    background.setBounds(bounds);
+                    view.draw(this.j[i]);
+                }
+                view.setTag(67108867, null);
+                this.j[i].restore();
+                Utilities.stackBlurBitmap(this.e[i], 15);
+                Paint paint = this.w;
+                paint.setAlpha(255);
+                if (i == 1) {
+                    this.g[i].eraseColor(wtb.v0(wtb.d6, stbVar));
+                }
+                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
+            }
+        }
     }
 }

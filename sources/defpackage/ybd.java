@@ -21,10 +21,10 @@ public final class ybd {
                 str2 = String.format(Locale.US, str2, objArr);
             } catch (IllegalFormatException e) {
                 Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = ig4.q(str2, " [", TextUtils.join(", ", objArr), "]");
+                str2 = en4.q(str2, " [", TextUtils.join(", ", objArr), "]");
             }
         }
-        return ig4.y(str, " : ", str2);
+        return en4.x(str, " : ", str2);
     }
 
     public final void a(RemoteException remoteException, String str, Object... objArr) {

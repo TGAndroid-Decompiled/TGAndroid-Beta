@@ -12,8 +12,8 @@ public final class fkd extends pid {
         this.h = i;
     }
 
-    public static defpackage.fkd c(int r19, java.lang.Object[] r20, defpackage.wp r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fkd.c(int, java.lang.Object[], wp):fkd");
+    public static defpackage.fkd c(int r19, java.lang.Object[] r20, defpackage.xp r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fkd.c(int, java.lang.Object[], xp):fkd");
     }
 
     @Override

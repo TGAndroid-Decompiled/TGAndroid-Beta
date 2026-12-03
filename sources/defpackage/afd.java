@@ -5,11 +5,11 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Looper;
-public final class afd extends m35 {
+public final class afd extends o35 {
     public final Bundle F;
 
-    public afd(yf4 yf4Var, t35 t35Var, u35 u35Var, Context context, Looper looper) {
-        super(212, yf4Var, t35Var, u35Var, context, looper);
+    public afd(ag4 ag4Var, v35 v35Var, w35 w35Var, Context context, Looper looper) {
+        super(212, ag4Var, v35Var, w35Var, context, looper);
         this.F = new Bundle();
     }
 
@@ -26,7 +26,7 @@ public final class afd extends m35 {
     }
 
     @Override
-    public final ab4[] f() {
+    public final bb4[] f() {
         return opd.b;
     }
 

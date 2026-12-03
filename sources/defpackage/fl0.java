@@ -1,10 +1,11 @@
 package defpackage;
-public final class fl0 {
-    public final byte[] a;
-    public final byte[] b;
-
-    public fl0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+public abstract class fl0 extends zm6 {
+    @Override
+    public final void e(zm6 zm6Var) {
+        if (zm6Var instanceof fl0) {
+            this.b = zm6Var;
+        } else {
+            pf6.i("Parent of block must also be block (can not be inline)");
+        }
     }
 }

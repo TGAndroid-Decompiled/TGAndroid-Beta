@@ -1,33 +1,40 @@
 package defpackage;
 
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
 public final class hba implements Runnable {
     public final byte a;
-    public final cda b;
-    public final String c;
-    public final List d;
+    public final dda b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    public hba(cda cdaVar, String str, List list, byte b) {
+    public hba(dda ddaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = cdaVar;
-        this.c = str;
-        this.d = list;
+        this.b = ddaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        cda cdaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        dda ddaVar = this.b;
+        boolean z = true;
         switch (b) {
             case 0:
-                cdaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 2;
+                ddaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                ddaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                ddaVar.h0(i2, z);
                 return;
             default:
-                cdaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 0;
+                ddaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 return;
         }
     }

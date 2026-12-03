@@ -1,24 +1,41 @@
 package defpackage;
 
-import android.os.HandlerThread;
-public final class cy implements hlb {
+import android.media.MediaCodec;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
+public final class cy implements MediaCodec.OnFrameRenderedListener {
     public final byte a;
-    public final int b;
+    public final ar6 b;
 
-    public cy(int i, byte b) {
+    public cy(jq6 jq6Var, ar6 ar6Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = ar6Var;
     }
 
     @Override
-    public final Object get() {
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
         byte b = this.a;
-        int i = this.b;
+        ar6 ar6Var = this.b;
         switch (b) {
             case 0:
-                return new HandlerThread(ey.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
+                Handler handler = ar6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    ar6Var.a(j);
+                    return;
+                }
             default:
-                return new HandlerThread(ey.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
+                Handler handler2 = ar6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    ar6Var.a(j);
+                    return;
+                }
         }
     }
 }

@@ -1,76 +1,42 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class vy9 {
-    public long a;
-    public boolean b;
-    public int c;
-    public s87 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+public final class vy9 implements Runnable {
+    public final byte a;
+    public final xy9 b;
 
-    public static vy9 a(int i, TLRPC.Message message) {
-        ?? obj = new Object();
-        obj.a = s87.Q1(xgc.h(i).e(), message);
-        obj.b = false;
-        obj.c = message.id;
-        obj.d = new s87(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return obj;
+    public vy9(xy9 xy9Var, byte b) {
+        this.a = b;
+        this.b = xy9Var;
     }
 
-    public static vy9 b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        ?? obj = new Object();
-        obj.a = uh3.n(saveddialog.peer);
-        obj.b = saveddialog.pinned;
-        obj.c = saveddialog.top_message;
-        obj.f = saveddialog.unread_count;
-        obj.g = saveddialog.read_inbox_max_id;
-        obj.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 < arrayList.size()) {
-                message = (TLRPC.Message) arrayList.get(i2);
-                if (obj.c == message.id) {
-                    break;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        xy9 xy9Var = this.b;
+        switch (b) {
+            case 0:
+                xy9Var.o = false;
+                xy9Var.l = false;
+                return;
+            case 1:
+                xy9Var.o = false;
+                return;
+            case 2:
+                xy9Var.k();
+                return;
+            case 3:
+                xy9Var.g(false);
+                return;
+            default:
+                if (!xy9Var.o) {
+                    xy9Var.o = true;
+                    ArrayList arrayList = new ArrayList(xy9Var.j);
+                    pj7 a0 = pj7.a0(xy9Var.a);
+                    a0.a.b(new is9(xy9Var, a0, arrayList, (byte) 7));
+                    return;
                 }
-                i2++;
-            } else {
-                message = null;
-                break;
-            }
+                return;
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            obj.d = new s87(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return obj;
-    }
-
-    public final int c() {
-        TLRPC.Message message;
-        s87 s87Var = this.d;
-        if (s87Var != null && (message = s87Var.k) != null) {
-            if ((message.flags & 32768) != 0) {
-                return message.edit_date;
-            }
-            return message.date;
-        }
-        return this.j;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        s87 s87Var = this.d;
-        if (s87Var != null && (message = s87Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
-            return true;
-        }
-        return false;
     }
 }

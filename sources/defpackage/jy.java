@@ -1,64 +1,48 @@
 package defpackage;
+public final class jy implements x19 {
+    public final byte a;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class jy implements mta {
-    public final byte a = 2;
-    public final long b;
-    public final int c;
-    public final byte d;
-
-    public jy(int i, long j, int i2) {
-        this.c = i;
-        this.b = j;
-        this.d = i2;
+    public jy(int i) {
+        this.a = i;
     }
 
-    public final boolean a(int i, int i2) {
-        byte b = this.d;
-        if (b != 1) {
-            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+    @Override
+    public final Class annotationType() {
+        return x19.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof x19) {
+                x19 x19Var = (x19) obj;
+                if (this.a == x19Var.tag() && w19.a.equals(x19Var.intEncoding())) {
+                    return true;
+                }
                 return false;
             }
-        } else if (this.c >= i2) {
             return false;
         }
         return true;
     }
 
-    public final int b() {
-        byte b = this.d;
-        if (b != 2) {
-            if (b != 3) {
-                return 14;
-            }
-            return 16;
-        }
-        return 15;
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (w19.a.hashCode() ^ 2041407134);
     }
 
+    @Override
+    public final w19 intEncoding() {
+        return w19.a;
+    }
+
+    @Override
+    public final int tag() {
+        return this.a;
+    }
+
+    @Override
     public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                sb.append(gic.f0(this.c));
-                sb.append(", size=");
-                sb.append(this.b);
-                sb.append(", minHeaderSize=");
-                return cn9.l(sb, this.d, "}");
-            default:
-                return super.toString();
-        }
-    }
-
-    public jy(long j, int i, int i2) {
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-    }
-
-    public jy(int i, int i2, long j) {
-        this.d = i;
-        this.b = j;
-        this.c = i2;
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + w19.a + ')';
     }
 }

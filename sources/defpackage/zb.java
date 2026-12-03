@@ -11,7 +11,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 public final class zb extends FrameLayout {
-    public final rtb a;
+    public final stb a;
     public final ImageView b;
     public final FrameLayout.LayoutParams c;
     public final FrameLayout.LayoutParams d;
@@ -19,9 +19,9 @@ public final class zb extends FrameLayout {
     public final TextView f;
     public final TextView h;
 
-    public zb(Context context, rtb rtbVar) {
+    public zb(Context context, stb stbVar) {
         super(context);
-        this.a = rtbVar;
+        this.a = stbVar;
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
@@ -38,30 +38,30 @@ public final class zb extends FrameLayout {
         addView(linearLayout, d2);
         TextView textView = new TextView(context);
         this.e = textView;
-        np8.v(textView, 1, 15.0f);
-        uub.X(textView, wtb.G6, rtbVar);
-        TextView m = np8.m(linearLayout, textView, sye.t(-1, -2, 55, 0, 0, 0, 0), context);
+        op8.v(textView, 1, 15.0f);
+        uub.X(textView, wtb.G6, stbVar);
+        TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 55, 0, 0, 0, 0), context);
         this.f = m;
         m.setTextSize(1, 14.0f);
-        uub.X(m, wtb.z6, rtbVar);
+        uub.X(m, wtb.z6, stbVar);
         linearLayout.addView(m, sye.t(-1, -2, 55, 0, 3, 0, 0));
         ImageView imageView2 = new ImageView(context);
-        uub.s(imageView2, wtb.M6, rtbVar, mode);
+        uub.s(imageView2, wtb.M6, stbVar, mode);
         imageView2.setImageResource(2131232067);
         imageView2.setScaleType(scaleType);
         addView(imageView2, sye.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setTextColor(-1);
-        int M = ol.M(4.0f);
+        int M = pl.M(4.0f);
         int i = wtb.lk;
-        ShapeDrawable b0 = wtb.b0(M, wtb.v0(i, rtbVar));
+        ShapeDrawable b0 = wtb.b0(M, wtb.v0(i, stbVar));
         qub M2 = uub.M(i);
         textView2.setBackground(b0);
-        uub.j(textView2, b0, M2, null, rtbVar);
+        uub.j(textView2, b0, M2, null, stbVar);
         textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(ol.o());
-        textView2.setPadding(ol.M(5.0f), 0, ol.M(4.0f), 0);
+        textView2.setTypeface(pl.o());
+        textView2.setPadding(pl.M(5.0f), 0, pl.M(4.0f), 0);
         textView2.setGravity(17);
         textView2.setVisibility(8);
         addView(textView2, sye.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
@@ -70,11 +70,11 @@ public final class zb extends FrameLayout {
     public final void a(int i, int i2, CharSequence charSequence, CharSequence charSequence2) {
         ImageView imageView = this.b;
         imageView.setImageResource(i2);
-        ShapeDrawable b0 = wtb.b0(ol.M(9.0f), i);
+        ShapeDrawable b0 = wtb.b0(pl.M(9.0f), i);
         int i3 = wtb.lk;
-        rtb rtbVar = this.a;
-        if (i == wtb.v0(i3, rtbVar)) {
-            uub.B(imageView, b0, uub.M(i3), rtbVar);
+        stb stbVar = this.a;
+        if (i == wtb.v0(i3, stbVar)) {
+            uub.B(imageView, b0, uub.M(i3), stbVar);
         } else {
             imageView.setBackground(b0);
         }
@@ -85,8 +85,8 @@ public final class zb extends FrameLayout {
         FrameLayout.LayoutParams layoutParams = this.c;
         FrameLayout.LayoutParams layoutParams2 = this.d;
         if (isEmpty) {
-            layoutParams.topMargin = ol.M(10.0f);
-            layoutParams.bottomMargin = ol.M(10.0f);
+            layoutParams.topMargin = pl.M(10.0f);
+            layoutParams.bottomMargin = pl.M(10.0f);
             textView.setTypeface(null);
             textView.setTextSize(1, 16.0f);
             layoutParams2.topMargin = 0;
@@ -95,12 +95,12 @@ public final class zb extends FrameLayout {
             textView2.setVisibility(8);
             return;
         }
-        layoutParams.topMargin = ol.M(14.33f);
-        layoutParams.bottomMargin = ol.M(10.0f);
-        textView.setTypeface(ol.o());
+        layoutParams.topMargin = pl.M(14.33f);
+        layoutParams.bottomMargin = pl.M(10.0f);
+        textView.setTypeface(pl.o());
         textView.setTextSize(1, 15.0f);
-        layoutParams2.topMargin = ol.M(10.0f);
-        layoutParams2.bottomMargin = ol.M(8.66f);
+        layoutParams2.topMargin = pl.M(10.0f);
+        layoutParams2.bottomMargin = pl.M(8.66f);
         layoutParams2.gravity = 55;
         textView2.setText(charSequence2);
         textView2.setVisibility(0);

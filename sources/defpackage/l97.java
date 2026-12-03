@@ -1,32 +1,35 @@
 package defpackage;
+public final class l97 implements Runnable {
+    public final byte a;
+    public final m97 b;
 
-import android.view.View;
-public final class l97 implements zb9 {
-    public final o97 a;
-
-    public l97(o97 o97Var) {
-        this.a = o97Var;
+    public l97(m97 m97Var, byte b) {
+        this.a = b;
+        this.b = m97Var;
     }
 
     @Override
-    public final void c(int i, View view) {
-        o97 o97Var = this.a;
-        if (o97Var.a == 1 && o97Var.r.f.size() > 1) {
-            int e1 = ((s87) o97Var.r.f.get(i)).e1();
-            boolean z = o97Var.r.g.get(e1, false);
-            boolean z2 = !z;
-            if (o97Var.r.g.size() != 1 || !z) {
-                u87 u87Var = o97Var.r;
-                if (z) {
-                    u87Var.g.delete(e1);
-                } else {
-                    u87Var.g.put(e1, z2);
+    public final void run() {
+        byte b = this.a;
+        m97 m97Var = this.b;
+        switch (b) {
+            case 0:
+                if (m97Var.W != -1) {
+                    es7.f(m97Var.Y.d0.x).j(m97Var.W);
+                    m97Var.W = -1;
+                    return;
                 }
-                if (view instanceof ld2) {
-                    ((ld2) view).o3(z2, z2, true);
+                return;
+            case 1:
+                m97Var.Y.i();
+                return;
+            default:
+                if (m97Var.W != -1) {
+                    es7.f(m97Var.Y.d0.x).j(m97Var.W);
+                    m97Var.W = -1;
+                    return;
                 }
-                o97Var.l(true);
-            }
+                return;
         }
     }
 }

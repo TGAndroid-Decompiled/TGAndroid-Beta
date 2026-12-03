@@ -1,37 +1,45 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
 public final class on1 implements Runnable {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final cw1 b;
+    public final wz9 c;
+    public final String d;
 
-    public on1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
+    public on1(cw1 cw1Var, wz9 wz9Var, String str, byte b) {
         this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
+        this.b = cw1Var;
+        this.c = wz9Var;
+        this.d = str;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.on1.run():void");
-    }
-
-    public on1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = tLObject;
-        this.h = obj4;
-        this.b = j;
+        byte b = this.a;
+        String str = this.d;
+        wz9 wz9Var = this.c;
+        cw1 cw1Var = this.b;
+        switch (b) {
+            case 0:
+                wz9Var.dismiss();
+                pl.g(str);
+                c41.b0(cw1Var).i(qf6.M0(2131746049, null)).j();
+                return;
+            case 1:
+                cw1Var.getClass();
+                wz9Var.dismiss();
+                pl.g(str);
+                c41.b0(cw1Var).i(qf6.M0(2131742836, null)).j();
+                return;
+            case 2:
+                wz9Var.dismiss();
+                pl.g("@".concat(str));
+                c41.b0(cw1Var).i(qf6.M0(2131743304, null)).j();
+                return;
+            default:
+                wz9Var.dismiss();
+                pl.g(str);
+                c41.b0(cw1Var).i(qf6.M0(2131752526, null)).j();
+                return;
+        }
     }
 }

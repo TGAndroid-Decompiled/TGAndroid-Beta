@@ -1,70 +1,45 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 public final class eg7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
     public int f;
     public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
 
-    public eg7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
-    }
-
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) yg7.s1(k5Var.a).R.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
-    }
-
-    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eg7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = yg7.s5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = yg7.s5;
-            if ((i & 1024) > 0) {
-                return true;
+    public eg7(int i, long j) {
+        long j2;
+        int i2;
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (!this.c && !this.d) {
+            boolean isEmpty = arrayList.isEmpty();
+            this.c = true;
+            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+            tL_messages_getCommonChats.user_id = ah7.s1(i).o1(j);
+            if (arrayList.isEmpty()) {
+                j2 = 0;
+            } else {
+                j2 = ((TLRPC.Chat) a10.g(1, arrayList)).id;
             }
-            return false;
+            tL_messages_getCommonChats.max_id = j2;
+            if (isEmpty) {
+                i2 = 15;
+            } else {
+                i2 = 30;
+            }
+            tL_messages_getCommonChats.limit = i2;
+            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new xj1(this, r7, isEmpty, (byte) 9));
+            this.f = sendRequest;
+            int[] iArr = {sendRequest};
         }
-        return false;
     }
 }

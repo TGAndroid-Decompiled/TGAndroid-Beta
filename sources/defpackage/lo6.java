@@ -1,6 +1,20 @@
 package defpackage;
 
-import java.util.Map;
-public interface lo6 extends Map {
-    Object a();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lo6 extends c4 {
+    public static final Parcelable.Creator<lo6> CREATOR = new y9e((byte) 22);
+    public final String a;
+
+    public lo6(String str) {
+        u2f.i(str, "json must not be null");
+        this.a = str;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.s(parcel, r);
+    }
 }

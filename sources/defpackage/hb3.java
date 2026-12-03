@@ -1,36 +1,31 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class hb3 implements DialogInterface.OnClickListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hb3 implements RequestDelegate {
     public final byte a;
-    public final int b;
+    public final kb3 b;
 
-    public hb3(int i, byte b) {
+    public hb3(kb3 kb3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = kb3Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        kb3 kb3Var = this.b;
+        switch (b) {
             case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    lka.v(-1);
-                    return;
-                } else {
-                    lka.v(i2);
-                    return;
-                }
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                kb3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new hb3(kb3Var, (byte) 1));
+                return;
             default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    lka.v(-1);
-                    return;
-                } else {
-                    lka.v(i3);
-                    return;
-                }
+                kb3Var.getMessagesController().a3(true);
+                return;
         }
     }
 }

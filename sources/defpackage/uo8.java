@@ -1,4 +1,5 @@
 package defpackage;
-public interface uo8 {
-    boolean apply(Object obj);
+
+import android.text.Spannable;
+public abstract class uo8 implements Spannable {
 }

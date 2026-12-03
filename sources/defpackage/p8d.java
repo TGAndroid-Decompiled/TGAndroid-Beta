@@ -11,7 +11,7 @@ public final class p8d extends t8d {
     public static Constructor g = null;
     public static boolean h = false;
     public WindowInsets c;
-    public eu5 d;
+    public gu5 d;
 
     public p8d() {
         this.c = j();
@@ -60,23 +60,23 @@ public final class p8d extends t8d {
     public d9d b() {
         a();
         d9d h2 = d9d.h(null, this.c);
-        eu5[] eu5VarArr = this.b;
+        gu5[] gu5VarArr = this.b;
         a9d a9dVar = h2.a;
-        a9dVar.q(eu5VarArr);
+        a9dVar.q(gu5VarArr);
         a9dVar.s(this.d);
         return h2;
     }
 
     @Override
-    public void e(eu5 eu5Var) {
-        this.d = eu5Var;
+    public void e(gu5 gu5Var) {
+        this.d = gu5Var;
     }
 
     @Override
-    public void g(eu5 eu5Var) {
+    public void g(gu5 gu5Var) {
         WindowInsets windowInsets = this.c;
         if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(eu5Var.a, eu5Var.b, eu5Var.c, eu5Var.d);
+            this.c = windowInsets.replaceSystemWindowInsets(gu5Var.a, gu5Var.b, gu5Var.c, gu5Var.d);
         }
     }
 

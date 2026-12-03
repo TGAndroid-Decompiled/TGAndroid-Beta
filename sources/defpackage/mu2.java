@@ -1,62 +1,46 @@
 package defpackage;
-public final class mu2 implements Runnable {
-    public final byte a;
-    public final u17 b;
-    public final t07 c;
 
-    public mu2(u17 u17Var, t07 t07Var, byte b) {
-        this.a = b;
-        this.b = u17Var;
-        this.c = t07Var;
+import java.util.ArrayList;
+public final class mu2 extends o5d {
+    public final byte b;
+
+    public mu2(String str, i5d i5dVar, int i, byte b) {
+        super(str, i5dVar, i);
+        this.b = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t07 t07Var = this.c;
-        u17 u17Var = this.b;
+    public final void a() {
+        byte b = this.b;
+        i5d i5dVar = this.a;
         switch (b) {
             case 0:
-                if (!u17Var.i()) {
-                    if (u17Var.x) {
-                        if (!u17.j(t07Var)) {
-                            if (u17Var.h(t07Var)) {
-                                u17Var.x = false;
+                try {
+                    i5dVar.b();
+                    return;
+                } catch (j5d e) {
+                    qk4 qk4Var = i5dVar.d;
+                    qk4Var.f(e);
+                    ArrayList arrayList = (ArrayList) qk4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        m75 m75Var = (m75) obj;
+                        try {
+                            try {
+                                pl.e3(new ft6(m75Var.c, (i5d) qk4Var.b, m75Var.a, "connect error: ".concat(n75.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
                             }
-                        } else {
-                            return;
+                        } catch (Throwable unused2) {
+                            m75Var.getClass();
                         }
                     }
-                    u17Var.e.getClass();
                     return;
                 }
-                return;
-            case 1:
-                u17Var.g.S(t07Var, Integer.MIN_VALUE, 1, o37.X(new a37((byte) 7)));
-                return;
-            case 2:
-                u17Var.g.S(t07Var, Integer.MIN_VALUE, 9, o37.X(new a37((byte) 12)));
-                return;
-            case 3:
-                u17Var.g.S(t07Var, Integer.MIN_VALUE, 7, o37.X(new a37((byte) 9)));
-                return;
-            case 4:
-                u17Var.g.S(t07Var, Integer.MIN_VALUE, 12, o37.X(new a37((byte) 11)));
-                return;
-            case 5:
-                u17Var.g.S(t07Var, Integer.MIN_VALUE, 11, o37.X(new a37((byte) 8)));
-                return;
-            case 6:
-                u17Var.g.S(t07Var, Integer.MIN_VALUE, 3, o37.X(new a37((byte) 13)));
-                return;
-            case 7:
-                u17Var.g.S(t07Var, Integer.MIN_VALUE, 1, o37.X(new a37((byte) 7)));
-                return;
-            case 8:
-                u17Var.g.Q(t07Var, Integer.MIN_VALUE);
-                return;
             default:
-                u17Var.g.Q(t07Var, Integer.MIN_VALUE);
+                i5dVar.d();
                 return;
         }
     }

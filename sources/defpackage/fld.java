@@ -4,19 +4,19 @@ import android.os.Looper;
 import java.util.Locale;
 public final class fld {
     public static final Object i = new Object();
-    public final ii6 a;
+    public final ki6 a;
     public final int b;
     public final String c;
     public qkd g;
-    public opa h;
+    public ppa h;
     public long e = -1;
     public long f = 0;
-    public final ke9 d = new ke9(Looper.getMainLooper(), (byte) 3);
+    public final le9 d = new le9(Looper.getMainLooper(), (byte) 3);
 
     public fld(long j, String str) {
         this.b = (int) j;
         this.c = str;
-        this.a = new ii6("RequestTracker", str);
+        this.a = new ki6("RequestTracker", str);
     }
 
     public final void a(long j, qkd qkdVar) {
@@ -37,13 +37,13 @@ public final class fld {
             qkdVar2.t0(this.c, j2, j3, currentTimeMillis);
         }
         synchronized (obj) {
-            opa opaVar = this.h;
-            if (opaVar != null) {
-                this.d.removeCallbacks(opaVar);
+            ppa ppaVar = this.h;
+            if (ppaVar != null) {
+                this.d.removeCallbacks(ppaVar);
             }
-            opa opaVar2 = new opa(this, (byte) 29);
-            this.h = opaVar2;
-            this.d.postDelayed(opaVar2, this.b);
+            ppa ppaVar2 = new ppa(this, (byte) 29);
+            this.h = ppaVar2;
+            this.d.postDelayed(ppaVar2, this.b);
         }
     }
 
@@ -93,9 +93,9 @@ public final class fld {
             this.e = -1L;
             this.g = null;
             synchronized (obj) {
-                opa opaVar = this.h;
-                if (opaVar != null) {
-                    this.d.removeCallbacks(opaVar);
+                ppa ppaVar = this.h;
+                if (ppaVar != null) {
+                    this.d.removeCallbacks(ppaVar);
                     this.h = null;
                 }
             }

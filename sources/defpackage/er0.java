@@ -1,42 +1,16 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class er0 extends dr0 {
-    public final TL_keyboard.KeyboardInlineButton a;
-
-    public er0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-        this.a = keyboardInlineButton;
-    }
-
-    @Override
-    public final int a() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            if (keyboardButtonStyle.bg_success) {
-                return 3;
-            }
-            if (keyboardButtonStyle.bg_danger) {
-                return 4;
-            }
-            if (keyboardButtonStyle.bg_primary) {
-                return 2;
-            }
-            return 1;
-        }
+public abstract class er0 {
+    public int a() {
         return 1;
     }
 
-    @Override
-    public final long b() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            return keyboardButtonStyle.icon;
-        }
+    public long b() {
         return 0L;
     }
 
-    @Override
-    public final String d() {
-        return this.a.text;
+    public int c() {
+        return 0;
     }
+
+    public abstract String d();
 }

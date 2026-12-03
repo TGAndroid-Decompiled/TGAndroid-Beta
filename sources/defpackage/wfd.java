@@ -4,15 +4,15 @@ import android.os.Bundle;
 public abstract class wfd {
     public Boolean a;
     public boolean b;
-    public final fh0 c;
+    public final gh0 c;
     public final int d;
     public final Bundle e;
-    public final fh0 f;
+    public final gh0 f;
 
-    public wfd(fh0 fh0Var, int i, Bundle bundle) {
-        this.f = fh0Var;
+    public wfd(gh0 gh0Var, int i, Bundle bundle) {
+        this.f = gh0Var;
         Boolean bool = Boolean.TRUE;
-        this.c = fh0Var;
+        this.c = gh0Var;
         this.a = bool;
         this.b = false;
         this.d = i;
@@ -21,13 +21,13 @@ public abstract class wfd {
 
     public abstract boolean a();
 
-    public abstract void b(ru2 ru2Var);
+    public abstract void b(su2 su2Var);
 
     public final void c() {
         d();
-        fh0 fh0Var = this.c;
-        synchronized (fh0Var.q) {
-            fh0Var.q.remove(this);
+        gh0 gh0Var = this.c;
+        synchronized (gh0Var.q) {
+            gh0Var.q.remove(this);
         }
     }
 

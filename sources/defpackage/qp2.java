@@ -2,6 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.View;
@@ -11,26 +12,25 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class qp2 extends FrameLayout implements otb {
-    public final rtb a;
-    public final af0 b;
+public final class qp2 extends FrameLayout implements ptb {
+    public final stb a;
+    public final bf0 b;
     public final TextView c;
     public final TextView d;
     public final ImageView e;
 
-    public qp2(Context context, rtb rtbVar) {
+    public qp2(Context context, stb stbVar) {
         super(context);
-        this.a = rtbVar;
-        af0 af0Var = new af0(context);
-        this.b = af0Var;
-        af0Var.setRoundRadius(ol.M(9.0f));
-        addView(af0Var, sye.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        this.a = stbVar;
+        bf0 bf0Var = new bf0(context);
+        this.b = bf0Var;
+        bf0Var.setRoundRadius(pl.M(7.3125f));
+        addView(bf0Var, sye.d(26, 26.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
         TextView textView = new TextView(context);
         this.c = textView;
-        textView.setTypeface(ol.o());
         textView.setTextSize(1, 16.0f);
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -42,7 +42,7 @@ public final class qp2 extends FrameLayout implements otb {
         textView2.setSingleLine(true);
         textView2.setEllipsize(truncateAt);
         linearLayout.addView(textView2, sye.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, sye.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        addView(linearLayout, sye.d(-1, -2.0f, 19, 58.0f, 0.0f, 48.0f, 1.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(2131232197);
@@ -56,15 +56,15 @@ public final class qp2 extends FrameLayout implements otb {
         if (chat == null) {
             return;
         }
-        TLRPC.ChatFull N0 = yg7.s1(i).N0(chat.id);
-        setTitle(uh3.t(chat));
+        TLRPC.ChatFull N0 = ah7.s1(i).N0(chat.id);
+        setTitle(vh3.t(chat));
         if (N0 != null) {
             i2 = N0.linked_peers.size();
         } else {
             i2 = 0;
         }
-        setSubtitle(of6.G(i2, "CommunityWithChats", new Object[0]));
-        this.b.g(chat, new oc0(chat));
+        setSubtitle(qf6.G(i2, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new pc0(chat));
     }
 
     @Override
@@ -75,15 +75,26 @@ public final class qp2 extends FrameLayout implements otb {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
+        Paint paint;
         Drawable drawable = wtb.R0;
-        af0 af0Var = this.b;
-        ct3.a(canvas, drawable, (af0Var.getWidth() / 2.0f) + af0Var.getLeft(), (af0Var.getHeight() / 2.0f) + af0Var.getTop(), af0Var.getHeight());
+        bf0 bf0Var = this.b;
+        dt3.a(canvas, drawable, (bf0Var.getWidth() / 2.0f) + bf0Var.getLeft(), (bf0Var.getHeight() / 2.0f) + bf0Var.getTop(), bf0Var.getHeight());
         super.dispatchDraw(canvas);
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            paint = stbVar.e("paintDivider");
+        } else {
+            paint = null;
+        }
+        if (paint == null) {
+            paint = wtb.j0;
+        }
+        canvas.drawLine(pl.M(58.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, paint);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), 1073741824));
     }
 
     public void setSubtitle(CharSequence charSequence) {
@@ -97,9 +108,9 @@ public final class qp2 extends FrameLayout implements otb {
     @Override
     public final void updateColors() {
         int i = wtb.z6;
-        rtb rtbVar = this.a;
-        this.e.setColorFilter(wtb.v0(i, rtbVar));
-        this.c.setTextColor(wtb.v0(wtb.G6, rtbVar));
-        this.d.setTextColor(wtb.v0(i, rtbVar));
+        stb stbVar = this.a;
+        this.e.setColorFilter(wtb.v0(i, stbVar));
+        this.c.setTextColor(wtb.v0(wtb.G6, stbVar));
+        this.d.setTextColor(wtb.v0(i, stbVar));
     }
 }

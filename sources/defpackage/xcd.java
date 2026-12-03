@@ -10,9 +10,9 @@ public interface xcd {
 
     void a();
 
-    hh0 c(hh0 hh0Var);
+    ih0 c(ih0 ih0Var);
 
     boolean m1();
 
-    void x1(ru2 ru2Var, mo moVar, boolean z);
+    void x1(su2 su2Var, no noVar, boolean z);
 }

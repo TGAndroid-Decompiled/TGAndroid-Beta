@@ -1,101 +1,63 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class rt1 implements lu1 {
-    public final bw1 a;
-    public final bw1 b;
+public final class rt1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public rt1(bw1 bw1Var, bw1 bw1Var2) {
-        this.b = bw1Var;
-        this.a = bw1Var2;
+    public rt1(iw6 iw6Var, int i, boolean z, qic qicVar) {
+        this.a = (byte) 8;
+        this.d = iw6Var;
+        this.c = i;
+        this.b = z;
+        this.e = qicVar;
     }
 
     @Override
-    public final void b(boolean z, boolean z2) {
-        int b7;
-        a31 a31Var;
-        int i;
-        bw1 bw1Var = this.b;
-        if (z) {
-            ArrayList arrayList = new ArrayList(bw1Var.V4);
-            ArrayList arrayList2 = new ArrayList(bw1Var.X4.values());
-            t31 t31Var = null;
-            if (z2) {
-                i = ((e) bw1Var).currentAccount;
-                SharedPreferences sharedPreferences = yg7.s1(i).X3;
-                if (bw1Var.V4.isEmpty()) {
-                    SharedPreferences.Editor edit = sharedPreferences.edit();
-                    edit.remove("pin_" + bw1Var.l6).commit();
-                } else {
-                    SharedPreferences.Editor edit2 = sharedPreferences.edit();
-                    edit2.putInt("pin_" + bw1Var.l6, ((Integer) bw1Var.V4.get(0)).intValue()).commit();
-                }
-                bw1Var.gd(0, true);
-            } else {
-                bw1Var.getNotificationCenter().k(ds7.t0, Long.valueOf(bw1Var.l6), arrayList, Boolean.FALSE, 0, 0, 0, 0, Boolean.TRUE);
-            }
-            t31 t31Var2 = bw1Var.P3;
-            if (t31Var2 != null) {
-                t31Var2.b();
-            }
-            bw1Var.Q3 = true;
-            int i2 = bw1Var.R3 + 1;
-            bw1Var.R3 = i2;
-            boolean z3 = bw1Var.x4;
-            bw1 bw1Var2 = this.a;
-            if (z3) {
-                b7 = bw1Var2.b7();
-            } else {
-                b7 = bw1Var.b7();
-            }
-            int i3 = b7;
-            if (!bw1Var.x4) {
-                bw1Var2 = bw1Var;
-            }
-            ArrayList arrayList3 = new ArrayList(bw1Var2.V4);
-            vaa vaaVar = new vaa(this, z2, arrayList, arrayList2, i3, i2);
-            qt1 qt1Var = new qt1(this, z2, arrayList3, i2);
-            zv1 zv1Var = bw1Var.Da;
-            if (bw1Var.getParentActivity() == null) {
-                qt1Var.run();
-            } else {
-                if (z2) {
-                    q31 q31Var = new q31(bw1Var.getParentActivity(), zv1Var);
-                    q31Var.g(2131624061, 28, 28, "Pin", "Line");
-                    q31Var.b.setText(of6.M0(2131746938, null));
-                    q31Var.c.setText(of6.M0(2131746937, null));
-                    a31Var = q31Var;
-                } else {
-                    a31 a31Var2 = new a31(bw1Var.getParentActivity(), zv1Var);
-                    a31Var2.g(2131624061, 28, 28, "Pin", "Line");
-                    a31Var2.b.setText(of6.G(i3, "MessagesUnpinned", new Object[0]));
-                    a31Var = a31Var2;
-                }
-                r31 r31Var = new r31(zv1Var, bw1Var.getParentActivity(), true);
-                r31Var.b = vaaVar;
-                r31Var.c = qt1Var;
-                a31Var.setButton(r31Var);
-                t31Var = t31.g(bw1Var, a31Var, 5000);
-            }
-            bw1Var.P3 = t31Var;
-            return;
-        }
-        s87 s87Var = (s87) bw1Var.X4.get(Integer.valueOf(bw1Var.Z4));
-        if (s87Var == null) {
-            s87Var = (s87) bw1Var.G6[0].get(bw1Var.Z4);
-        }
-        bw1Var.Jc(s87Var);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rt1.run():void");
     }
 
-    @Override
-    public final void h(String str) {
-        this.b.sa(str, false);
+    public rt1(st1 st1Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = st1Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
     }
 
-    @Override
-    public final void j(int i) {
-        this.b.k(i, 0, true, 0, true, 0);
+    public rt1(eta etaVar, boolean z, int i, md2 md2Var) {
+        this.a = (byte) 10;
+        this.d = etaVar;
+        this.b = z;
+        this.c = i;
+        this.e = md2Var;
+    }
+
+    public rt1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public rt1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public rt1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

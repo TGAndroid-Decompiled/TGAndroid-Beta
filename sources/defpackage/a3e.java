@@ -27,7 +27,7 @@ public abstract class a3e {
             }
             throw new IllegalStateException("Did not write as much data as expected.");
         } catch (IOException e2) {
-            qkc.f(ig4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            rkc.f(en4.x("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
             return null;
         }
     }

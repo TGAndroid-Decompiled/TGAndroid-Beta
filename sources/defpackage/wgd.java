@@ -9,7 +9,7 @@ public final class wgd extends c4 {
     public double a;
     public boolean b;
     public int c;
-    public is d;
+    public js d;
     public int e;
     public mld f;
     public double h;
@@ -22,9 +22,9 @@ public final class wgd extends c4 {
             return false;
         }
         wgd wgdVar = (wgd) obj;
-        if (this.a == wgdVar.a && this.b == wgdVar.b && this.c == wgdVar.c && qe1.d(this.d, wgdVar.d) && this.e == wgdVar.e) {
+        if (this.a == wgdVar.a && this.b == wgdVar.b && this.c == wgdVar.c && re1.d(this.d, wgdVar.d) && this.e == wgdVar.e) {
             mld mldVar = this.f;
-            if (qe1.d(mldVar, mldVar) && this.h == wgdVar.h) {
+            if (re1.d(mldVar, mldVar) && this.h == wgdVar.h) {
                 return true;
             }
         }

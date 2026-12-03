@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class l0e implements fy0 {
+public abstract class l0e implements gy0 {
     @Override
     public boolean b() {
         return true;

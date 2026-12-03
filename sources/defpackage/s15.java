@@ -1,60 +1,58 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public abstract class s15 extends Drawable {
-    public final Rect a = new Rect();
-    public u25 b = d25.f();
-    public int c = 255;
-    public float d;
-    public float e;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class s15 implements x25, g25 {
+    public final int a;
+    public final t15 b;
 
-    public abstract void a();
-
-    public void b(Rect rect) {
-        rect.set(getBounds());
+    public s15(t15 t15Var, int i) {
+        this.b = t15Var;
+        this.a = i;
     }
-
-    public int c() {
-        return 0;
-    }
-
-    public int d() {
-        return 0;
-    }
-
-    public abstract boolean e();
-
-    public abstract void f(int i);
-
-    public abstract void g(u25 u25Var);
 
     @Override
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    public final void i(float f, float f2) {
-        if (this.d == f && this.e == f2) {
-            return;
+    public final int a() {
+        boolean c = en4.c(this.a);
+        t15 t15Var = this.b;
+        if (c) {
+            return t15Var.s;
         }
-        this.d = f;
-        this.e = f2;
-        h();
+        return t15Var.q;
     }
-
-    public abstract boolean j();
 
     @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            f(i);
-        }
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
     }
 
-    public abstract void updateColors();
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(canvas, this.a, f, f2, f3, f4);
+    }
 
-    public void h() {
+    @Override
+    public final int f() {
+        boolean c = en4.c(this.a);
+        t15 t15Var = this.b;
+        if (c) {
+            return t15Var.n;
+        }
+        return t15Var.m;
+    }
+
+    @Override
+    public final int g() {
+        boolean c = en4.c(this.a);
+        t15 t15Var = this.b;
+        if (c) {
+            return t15Var.r;
+        }
+        return t15Var.p;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
     }
 }

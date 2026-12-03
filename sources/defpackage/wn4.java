@@ -1,24 +1,25 @@
 package defpackage;
-public final class wn4 implements Runnable {
-    public final byte a;
-    public final vtb b;
+public final class wn4 {
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final fo f;
 
-    public wn4(vtb vtbVar, byte b) {
-        this.a = b;
-        this.b = vtbVar;
+    public wn4(String str, float f, float f2, fo foVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = foVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        vtb vtbVar = this.b;
-        switch (b) {
-            case 0:
-                ds7.e().k(274, vtbVar, Boolean.TRUE, null, -1);
-                return;
-            default:
-                vtbVar.r();
-                return;
-        }
+    public wn4(String str) {
+        this.a = str;
+    }
+
+    public wn4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

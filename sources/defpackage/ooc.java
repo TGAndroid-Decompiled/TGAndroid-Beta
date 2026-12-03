@@ -1,45 +1,34 @@
 package defpackage;
 
 import android.view.View;
-public final class ooc implements ac9, bc9 {
-    public final uoc a;
-
-    public ooc(uoc uocVar) {
-        this.a = uocVar;
+import java.util.ArrayList;
+public abstract class ooc {
+    public void b(View view, int i, int i2) {
+        q97 q97Var = (q97) view;
+        q97Var.i();
+        q97Var.l(false);
     }
 
-    @Override
-    public final boolean c(int i, View view) {
-        jic jicVar = this.a.b;
-        if (jicVar == null) {
-            return false;
-        }
-        return ((Boolean) jicVar.g(Integer.valueOf(((soc) view).a.a), view)).booleanValue();
-    }
-
-    @Override
-    public final boolean f0(View view) {
+    public boolean c(int i) {
         return false;
     }
 
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        uoc uocVar = this.a;
-        toc tocVar = uocVar.E;
-        if (tocVar == null || tocVar.b()) {
-            soc socVar = (soc) view;
-            if (i == uocVar.G && uocVar.E != null) {
-                return;
-            }
-            jic jicVar = uocVar.m0;
-            if (jicVar != null && ((Boolean) jicVar.g(Integer.valueOf(socVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                return;
-            }
-            uocVar.e(socVar.a.a, i);
-        }
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
     }
 
-    @Override
-    public final void J(View view, float f, float f2) {
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

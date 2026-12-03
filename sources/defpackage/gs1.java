@@ -1,224 +1,127 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
-public final class gs1 implements my2 {
-    public final bw1 a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class gs1 extends a67 {
+    public boolean W;
+    public final cw1 a0;
 
-    public gs1(bw1 bw1Var) {
-        this.a = bw1Var;
+    public gs1(cw1 cw1Var, Context context, long j, long j2, cw1 cw1Var2, stb stbVar) {
+        super(context, j, j2, cw1Var2, stbVar);
+        this.a0 = cw1Var;
+        this.W = true;
     }
 
     @Override
-    public final boolean A() {
-        return false;
+    public final boolean a() {
+        cw1 cw1Var = this.a0;
+        if (cw1Var.T.getVisibility() == 0 && !cw1Var.C3) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final boolean B(TLRPC.Document document) {
-        return false;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.0f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final String D(boolean z) {
-        return null;
+    public final void j() {
+        this.a0.ad();
     }
 
     @Override
-    public final boolean H() {
-        return false;
+    public final void k(TLRPC.BotInlineResult botInlineResult) {
+        cw1 cw1Var = this.a0;
+        if (cw1Var.getParentActivity() != null && botInlineResult.content != null) {
+            if (!botInlineResult.type.equals("video") && !botInlineResult.type.equals("web_player_video")) {
+                cw1Var.Oa(0, botInlineResult.content.url, null, null, false);
+                return;
+            }
+            int[] h1 = u87.h1(botInlineResult);
+            nq1 nq1Var = cw1Var.ib;
+            String str = botInlineResult.title;
+            if (str == null) {
+                str = "";
+            }
+            String str2 = str;
+            String str3 = botInlineResult.description;
+            String str4 = botInlineResult.content.url;
+            mx3.D0(cw1Var, null, nq1Var, str2, str3, str4, str4, h1[0], h1[1], -1, cw1Var.X7());
+        }
     }
 
     @Override
-    public final by5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        if (inputStickerSet != null) {
-            bw1 bw1Var = this.a;
-            if (bw1Var.getParentActivity() != null) {
-                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-                tL_inputStickerSetID.id = inputStickerSet.id;
-                mab mabVar = new mab(bw1Var.getParentActivity(), bw1Var, tL_inputStickerSetID, null, bw1Var.a0, bw1Var.Da);
-                boolean X7 = bw1Var.X7();
-                mabVar.g0 = X7;
-                mabVar.h = X7;
-                mabVar.Y1 = z;
-                bw1Var.showDialog(mabVar);
+    public final void l(boolean z) {
+        String str;
+        cw1 cw1Var = this.a0;
+        os1 os1Var = cw1Var.a0;
+        if (os1Var != null) {
+            q57 adapter = getAdapter();
+            TLRPC.User user = adapter.x0;
+            if (user != null) {
+                str = user.bot_inline_placeholder;
+            } else {
+                String str2 = adapter.r0;
+                if (str2 != null && str2.equals("gif")) {
+                    str = qf6.M0(2131745477, null);
+                } else {
+                    str = null;
+                }
+            }
+            os1Var.setCaption(str);
+            dy1 dy1Var = cw1Var.a0.E2;
+            if (dy1Var != null) {
+                if (z) {
+                    dy1Var.e = true;
+                    dy1Var.b = System.currentTimeMillis();
+                    dy1Var.invalidateSelf();
+                    return;
+                }
+                dy1Var.e = false;
             }
         }
     }
 
     @Override
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override
-    public final boolean U() {
-        return true;
-    }
-
-    @Override
-    public final long a() {
-        return this.a.l6;
-    }
-
-    @Override
-    public final boolean b() {
-        return this.a.M4();
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.a.g4 == 1) {
-            return true;
+    public final void m() {
+        cw1 cw1Var = this.a0;
+        if (cw1Var.r5 && ((getAdapter().S == null || cw1Var.s5 || cw1Var.t5) && cw1Var.h != null && getAdapter().S != null)) {
+            SharedPreferences e1 = ah7.e1();
+            if (!e1.getBoolean("secretbot", false)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cw1Var.Da, cw1Var.getParentActivity());
+                String M0 = qf6.M0(2131689472, null);
+                qd qdVar = alertDialog$Builder.a;
+                qdVar.S = M0;
+                qdVar.U = qf6.M0(2131745407, null);
+                alertDialog$Builder.j(qf6.M0(2131747545, null), null);
+                cw1Var.showDialog(qdVar);
+                e1.edit().putBoolean("secretbot", true).commit();
+            }
         }
-        return false;
+        cw1Var.ad();
     }
 
     @Override
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final boolean j(int i) {
-        return true;
-    }
-
-    @Override
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        this.a.a0.e(document, str, obj, null, true, z, i, i2);
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final boolean t() {
-        return true;
-    }
-
-    @Override
-    public final s87 x() {
-        return null;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void C(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void K(vca vcaVar) {
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void P() {
-    }
-
-    @Override
-    public final void S(String str) {
-    }
-
-    @Override
-    public final void l(String str) {
-    }
-
-    @Override
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void v(String str) {
-    }
-
-    @Override
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override
-    public final void E(CharSequence charSequence, String str, ty1 ty1Var) {
-    }
-
-    @Override
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    public final void n(boolean z) {
+        boolean z2;
+        if (this.W != z) {
+            cw1 cw1Var = this.a0;
+            wkb wkbVar = cw1Var.s1;
+            if (!cw1Var.isInPreviewMode() && z) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            pl.R3(wkbVar, z2, false);
+            this.W = z;
+        }
     }
 }

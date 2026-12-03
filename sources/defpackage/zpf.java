@@ -11,7 +11,7 @@ public final class zpf {
     public final String a;
     public final String b;
     public final upf c;
-    public final zoa d;
+    public final apa d;
     public final Task e;
     public final Task f;
     public final String g;
@@ -26,22 +26,22 @@ public final class zpf {
         l = new wpd(objArr);
     }
 
-    public zpf(Context context, zoa zoaVar, upf upfVar) {
+    public zpf(Context context, apa apaVar, upf upfVar) {
         int i;
         this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = zoaVar;
+        this.b = yo2.a(context);
+        this.d = apaVar;
         this.c = upfVar;
         jqf.T();
         this.g = "subject-segmentation";
-        hf9.I0();
-        this.e = hf9.O0(new xk7(this, (byte) 9));
-        hf9.I0();
-        zoaVar.getClass();
-        this.f = hf9.O0(new q8f(zoaVar, (byte) 4));
+        if9.I0();
+        this.e = if9.O0(new yk7(this, (byte) 9));
+        if9.I0();
+        apaVar.getClass();
+        this.f = if9.O0(new q8f(apaVar, (byte) 4));
         wpd wpdVar = l;
         if (wpdVar.containsKey("subject-segmentation")) {
-            i = xu3.d(context, (String) wpdVar.get("subject-segmentation"), false);
+            i = yu3.d(context, (String) wpdVar.get("subject-segmentation"), false);
         } else {
             i = -1;
         }
@@ -58,7 +58,7 @@ public final class zpf {
             return;
         }
         this.i.put(xgfVar, Long.valueOf(elapsedRealtime));
-        ttb.c(1, new de1(this, xpfVar.zza(), xgfVar, c(), (byte) 5));
+        zzb.c(1, new ee1(this, xpfVar.zza(), xgfVar, c(), (byte) 5));
     }
 
     public final String c() {
@@ -66,7 +66,7 @@ public final class zpf {
         if (task.isSuccessful()) {
             return (String) task.getResult();
         }
-        return r66.c.a(this.g);
+        return t66.c.a(this.g);
     }
 
     public final boolean d(xgf xgfVar, long j) {

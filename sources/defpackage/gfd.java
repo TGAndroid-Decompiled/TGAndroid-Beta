@@ -1,20 +1,20 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class gfd implements jo {
+public final class gfd implements ko {
     public static final gfd c;
     public final boolean a;
     public final String b;
 
     static {
-        pib pibVar = new pib((byte) 12, false);
-        pibVar.b = Boolean.FALSE;
-        c = new gfd(pibVar);
+        qib qibVar = new qib((byte) 12, false);
+        qibVar.b = Boolean.FALSE;
+        c = new gfd(qibVar);
     }
 
-    public gfd(pib pibVar) {
-        this.a = ((Boolean) pibVar.b).booleanValue();
-        this.b = (String) pibVar.c;
+    public gfd(qib qibVar) {
+        this.a = ((Boolean) qibVar.b).booleanValue();
+        this.b = (String) qibVar.c;
     }
 
     public final boolean equals(Object obj) {

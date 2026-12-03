@@ -8,7 +8,7 @@ import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
 import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
 import java.util.Set;
 public abstract class qfd {
-    public static final ji0 a = new ji0("GoogleSignInCommon", new String[0]);
+    public static final ki0 a = new ki0("GoogleSignInCommon", new String[0]);
 
     public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
         a.a("getSignInIntent()", new Object[0]);
@@ -24,12 +24,12 @@ public abstract class qfd {
 
     public static void b(Context context) {
         rfd.c1(context).d1();
-        Set<v35> set = v35.a;
+        Set<x35> set = x35.a;
         synchronized (set) {
         }
-        for (v35 v35Var : set) {
-            v35Var.b();
+        for (x35 x35Var : set) {
+            x35Var.b();
         }
-        w35.a();
+        y35.a();
     }
 }

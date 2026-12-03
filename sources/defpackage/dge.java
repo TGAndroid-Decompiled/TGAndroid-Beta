@@ -1,5 +1,5 @@
 package defpackage;
-public final class dge extends ufc {
+public final class dge extends vfc {
     public boolean b;
     public final Object c;
 
@@ -22,7 +22,7 @@ public final class dge extends ufc {
             this.b = true;
             return this.c;
         }
-        u95.m();
+        w95.o();
         return null;
     }
 }

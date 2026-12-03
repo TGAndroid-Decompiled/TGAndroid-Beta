@@ -1,49 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.util.Log;
-public final class p45 {
-    public static p45 b;
-    public final Context a;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class p45 extends c4 {
+    public static final Parcelable.Creator<p45> CREATOR = new k17((byte) 27);
+    public final int a;
+    public final int b;
+    public final Bundle c;
 
-    public p45(Context context) {
-        this.a = context.getApplicationContext();
+    public p45(int i, int i2, Bundle bundle) {
+        this.a = i;
+        this.b = i2;
+        this.c = bundle;
     }
 
-    public static p45 a(Context context) {
-        p45 p45Var;
-        u2f.h(context);
-        synchronized (p45.class) {
-            p45Var = b;
-            if (p45Var == null) {
-                ogf.a(context);
-                p45Var = new p45(context);
-                b = p45Var;
-            }
-        }
-        return p45Var;
-    }
-
-    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p45.b(android.content.pm.PackageInfo, boolean):boolean");
-    }
-
-    public static dye c(PackageInfo packageInfo, dye... dyeVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
-                return null;
-            }
-            k3f k3fVar = new k3f(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < dyeVarArr.length; i++) {
-                if (dyeVarArr[i].equals(k3fVar)) {
-                    return dyeVarArr[i];
-                }
-            }
-        }
-        return null;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        v4f.b(parcel, 3, this.c);
+        v4f.s(parcel, r);
     }
 }

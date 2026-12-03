@@ -1,7 +1,14 @@
 package defpackage;
-public final class wmc implements cx7 {
-    @Override
-    public final yx2 a(yx2 yx2Var) {
-        return yx2Var;
-    }
+
+import android.view.View;
+public interface wmc {
+    int A();
+
+    int K();
+
+    View R(int i);
+
+    int T(View view);
+
+    int r(View view);
 }

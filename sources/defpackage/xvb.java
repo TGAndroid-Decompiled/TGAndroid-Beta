@@ -1,10 +1,10 @@
 package defpackage;
 public final class xvb implements ewb {
     public boolean a;
-    public final bw1 b;
+    public final cw1 b;
 
-    public xvb(bw1 bw1Var, boolean z) {
-        this.b = bw1Var;
+    public xvb(cw1 cw1Var, boolean z) {
+        this.b = cw1Var;
         this.a = z;
     }
 
@@ -12,8 +12,8 @@ public final class xvb implements ewb {
     public final void E(boolean z) {
         boolean z2 = !this.a;
         this.a = z2;
-        zv1 zv1Var = this.b.Da;
-        zv1Var.q(zv1Var.f, zv1Var.g, z, Boolean.valueOf(z2), false);
+        aw1 aw1Var = this.b.Da;
+        aw1Var.q(aw1Var.f, aw1Var.g, z, Boolean.valueOf(z2), false);
     }
 
     @Override

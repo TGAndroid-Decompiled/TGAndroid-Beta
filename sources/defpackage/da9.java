@@ -1,52 +1,53 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class da9 extends ca9 {
-    public final fa9 g0;
-
-    public da9(fa9 fa9Var, ca9 ca9Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(ca9Var, fa9Var.l, fa9Var.w, reactionCount, z, fa9Var.y);
-        this.g0 = fa9Var;
-    }
+import java.util.Comparator;
+public final class da9 implements Comparator {
+    public long a;
 
     @Override
-    public final float j() {
-        return this.g0.a;
-    }
-
-    @Override
-    public final ImageReceiver k() {
-        return (ImageReceiver) this.g0.E.get(this.r);
-    }
-
-    @Override
-    public final boolean l() {
-        return this.g0.x.O3();
-    }
-
-    @Override
-    public final boolean m() {
-        fa9 fa9Var = this.g0;
-        int e1 = fa9Var.x.e1();
-        long c1 = fa9Var.x.c1();
-        aa9 aa9Var = aa9.B;
-        if (aa9Var != null) {
-            int i = aa9Var.a;
-            if (i == 2 || i == 0) {
-                long j = aa9Var.o;
-                if (((j != 0 && c1 == j) || e1 == aa9Var.n) && aa9Var.p.equals(this.r)) {
-                    return true;
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        ea9 ea9Var = (ea9) obj;
+        ea9 ea9Var2 = (ea9) obj2;
+        if (this.a >= 0) {
+            boolean z = ea9Var.l;
+            if (z != ea9Var2.l) {
+                if (z) {
+                    return -1;
                 }
-                return false;
+                return 1;
             }
-            return false;
+            boolean z2 = ea9Var.P;
+            if (z2 != ea9Var2.P) {
+                if (z2) {
+                    return -1;
+                }
+                return 1;
+            } else if (z2 && (i3 = ea9Var.j) != (i4 = ea9Var2.j)) {
+                return i3 - i4;
+            } else {
+                i = ea9Var.a.lastDrawnPosition;
+                i2 = ea9Var2.a.lastDrawnPosition;
+            }
+        } else {
+            boolean z3 = ea9Var.l;
+            if (z3 != ea9Var2.l) {
+                if (z3) {
+                    return -1;
+                }
+                return 1;
+            }
+            int i5 = ea9Var.i;
+            int i6 = ea9Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
+            }
+            i = ea9Var.a.lastDrawnPosition;
+            i2 = ea9Var2.a.lastDrawnPosition;
         }
-        return false;
-    }
-
-    @Override
-    public final void n() {
-        this.g0.E.remove(this.r);
+        return i - i2;
     }
 }

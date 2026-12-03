@@ -1,25 +1,28 @@
 package defpackage;
 
-import android.security.keystore.KeyGenParameterSpec;
-import javax.crypto.KeyGenerator;
-public abstract class g63 {
-    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
-        return builder.build();
-    }
+import android.media.MediaCodec;
+import android.os.Build;
+public final class g63 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final f63 j;
 
-    public static KeyGenParameterSpec.Builder b(String str, int i) {
-        return new KeyGenParameterSpec.Builder(str, i);
-    }
-
-    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
-        keyGenerator.init(keyGenParameterSpec);
-    }
-
-    public static void d(KeyGenParameterSpec.Builder builder) {
-        builder.setBlockModes("CBC");
-    }
-
-    public static void e(KeyGenParameterSpec.Builder builder) {
-        builder.setEncryptionPaddings("PKCS7Padding");
+    public g63() {
+        f63 f63Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            f63Var = new f63(cryptoInfo);
+        } else {
+            f63Var = null;
+        }
+        this.j = f63Var;
     }
 }

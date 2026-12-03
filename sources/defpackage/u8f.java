@@ -10,11 +10,11 @@ public abstract class u8f {
         if (b(i, context, "com.google.android.gms")) {
             try {
                 PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                p45 a = p45.a(context);
+                r45 a = r45.a(context);
                 if (packageInfo != null) {
-                    if (!p45.b(packageInfo, false)) {
-                        if (p45.b(packageInfo, true)) {
-                            if (!l45.b(a.a)) {
+                    if (!r45.b(packageInfo, false)) {
+                        if (r45.b(packageInfo, true)) {
+                            if (!n45.b(a.a)) {
                                 Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
                                 return false;
                             }

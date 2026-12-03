@@ -1,30 +1,23 @@
 package defpackage;
-public final class x17 implements l27 {
+public final class x17 implements Runnable {
     public final byte a;
-    public final m27 b;
-    public final long c;
+    public final o27 b;
 
-    public x17(m27 m27Var, long j, byte b) {
+    public x17(o27 o27Var, byte b) {
         this.a = b;
-        this.b = m27Var;
-        this.c = j;
+        this.b = o27Var;
     }
 
     @Override
-    public final void a(t07 t07Var) {
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
-        m27 m27Var = this.b;
+        o27 o27Var = this.b;
         switch (b) {
             case 0:
-                u17 u17Var = m27Var.j;
-                u17Var.t();
-                u17Var.t.W((int) j);
+                o27Var.m0(new x17(o27Var, (byte) 1));
                 return;
             default:
-                u17 u17Var2 = m27Var.j;
-                u17Var2.t();
-                u17Var2.t.d(j);
+                o27Var.p0();
                 return;
         }
     }

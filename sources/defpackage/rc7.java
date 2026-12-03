@@ -1,35 +1,39 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class rc7 implements RequestDelegate {
+import org.telegram.tgnet.tl.TL_account;
+public final class rc7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
+    public final ah7 b;
+    public final TL_account.TL_webBrowserSettings c;
 
-    public rc7(z2b z2bVar, yg7 yg7Var, long j) {
-        this.a = (byte) 18;
-        this.d = z2bVar;
-        this.b = yg7Var;
-        this.c = j;
+    public rc7(ah7 ah7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+        this.a = b;
+        this.b = ah7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r25, org.telegram.tgnet.TLRPC.TL_error r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rc7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-    }
-
-    public rc7(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = j;
-        this.d = obj2;
-    }
-
-    public rc7(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
+    public final void run() {
+        byte b = this.a;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        ah7 ah7Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_webBrowserSettings != null) {
+                    ah7Var.q5 = tL_webBrowserSettings;
+                    ah7Var.getNotificationCenter().k(350, new Object[0]);
+                    return;
+                }
+                return;
+            default:
+                oc7 oc7Var = ah7Var.p5;
+                if (tL_webBrowserSettings != null) {
+                    ah7Var.q5 = tL_webBrowserSettings;
+                    ah7Var.getNotificationCenter().k(350, new Object[0]);
+                }
+                pl.r(oc7Var);
+                pl.f3(oc7Var, 3600010L);
+                return;
+        }
     }
 }

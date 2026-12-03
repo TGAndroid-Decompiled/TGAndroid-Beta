@@ -1,10 +1,22 @@
 package defpackage;
+public final class y8c implements c36, b36 {
+    public final String a;
+    public final String b;
+    public final jic c;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class y8c extends FrameLayout {
+    public y8c(jic jicVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = jicVar;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void a(String str) {
+        p9c.y0(this.a, str, this.b, this.c);
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        p9c.y0(this.a, "en", this.b, this.c);
     }
 }

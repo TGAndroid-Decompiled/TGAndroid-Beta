@@ -2,28 +2,28 @@ package defpackage;
 
 import android.os.Bundle;
 import java.util.HashMap;
-public final class u9 implements b76 {
+public final class u9 implements d76 {
     public final String a;
     public final r9 b;
     public final t9 c;
-    public final zr2 d;
+    public final as2 d;
 
-    public u9(zr2 zr2Var, String str, r9 r9Var, t9 t9Var) {
-        this.d = zr2Var;
+    public u9(as2 as2Var, String str, r9 r9Var, t9 t9Var) {
+        this.d = as2Var;
         this.a = str;
         this.b = r9Var;
         this.c = t9Var;
     }
 
     @Override
-    public final void b(e76 e76Var, u66 u66Var) {
-        boolean equals = u66.ON_START.equals(u66Var);
+    public final void b(g76 g76Var, w66 w66Var) {
+        boolean equals = w66.ON_START.equals(w66Var);
         String str = this.a;
-        zr2 zr2Var = this.d;
+        as2 as2Var = this.d;
         if (equals) {
-            HashMap hashMap = zr2Var.e;
-            Bundle bundle = zr2Var.g;
-            HashMap hashMap2 = zr2Var.f;
+            HashMap hashMap = as2Var.e;
+            Bundle bundle = as2Var.g;
+            HashMap hashMap2 = as2Var.f;
             r9 r9Var = this.b;
             t9 t9Var = this.c;
             hashMap.put(str, new w9(r9Var, t9Var));
@@ -37,10 +37,10 @@ public final class u9 implements b76 {
                 bundle.remove(str);
                 r9Var.h(t9Var.a(q9Var.b, q9Var.a));
             }
-        } else if (u66.ON_STOP.equals(u66Var)) {
-            zr2Var.e.remove(str);
-        } else if (u66.ON_DESTROY.equals(u66Var)) {
-            zr2Var.e(str);
+        } else if (w66.ON_STOP.equals(w66Var)) {
+            as2Var.e.remove(str);
+        } else if (w66.ON_DESTROY.equals(w66Var)) {
+            as2Var.e(str);
         }
     }
 }

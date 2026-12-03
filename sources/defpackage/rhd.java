@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ListIterator;
-public final class rhd extends ufc implements ListIterator {
+public final class rhd extends vfc implements ListIterator {
     public final int b;
     public int c;
     public final kid d;
@@ -15,7 +15,7 @@ public final class rhd extends ufc implements ListIterator {
             this.d = kidVar;
             return;
         }
-        xt3.g(qff.c(i, size, "index"));
+        yt3.g(qff.c(i, size, "index"));
         throw null;
     }
 
@@ -51,7 +51,7 @@ public final class rhd extends ufc implements ListIterator {
             this.c = i + 1;
             return a(i);
         }
-        u95.m();
+        w95.o();
         return null;
     }
 
@@ -67,7 +67,7 @@ public final class rhd extends ufc implements ListIterator {
             this.c = i;
             return a(i);
         }
-        u95.m();
+        w95.o();
         return null;
     }
 

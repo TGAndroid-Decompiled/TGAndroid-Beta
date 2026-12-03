@@ -1,17 +1,22 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
 public final class no5 {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d = true;
-    public boolean e;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public boolean g;
+    public static final no5 a;
+    public static final no5 b;
+    public static final no5[] c;
 
-    public no5(e eVar) {
-        this.a = eVar;
+    static {
+        ?? r0 = new Enum("BACK", 0);
+        a = r0;
+        ?? r1 = new Enum("MENU", 1);
+        b = r1;
+        c = new no5[]{r0, r1};
+    }
+
+    public static no5 valueOf(String str) {
+        return (no5) Enum.valueOf(no5.class, str);
+    }
+
+    public static no5[] values() {
+        return (no5[]) c.clone();
     }
 }

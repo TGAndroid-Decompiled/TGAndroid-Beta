@@ -1,101 +1,125 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class uq0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final tm f;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.a;
+public final class uq0 extends pg0 {
+    public static volatile uq0[] f = new uq0[4];
+    public final ls9 a;
+    public final ls9 b;
+    public final Set c;
+    public final LongSparseArray d;
+    public final SharedPreferences e;
 
-    public uq0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new tm(new e00(this, (byte) 24), 420L, j63.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = z00.e(context, 2131231250);
-        paint.setPathEffect(new CornerPathEffect(ol.M(1.0f)));
-        path.rewind();
-        path.moveTo(-ol.O(1.33f), ol.O(0.16f));
-        path.lineTo(-ol.O(1.33f), -ol.O(3.5f));
-        path.lineTo(ol.O(1.33f), -ol.O(3.5f));
-        path.lineTo(ol.O(1.33f), ol.O(0.16f));
-        path.lineTo(ol.O(3.5f), ol.O(0.16f));
-        path.lineTo(0.0f, ol.O(3.5f));
-        path.lineTo(-ol.O(3.5f), ol.O(0.16f));
-        path.close();
+    public uq0(int i) {
+        super(i);
+        this.a = new ls9((byte) 10);
+        this.b = new ls9((byte) 10);
+        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
+        this.d = new LongSparseArray();
+        Context context = a.b;
+        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-ol.O(8.166f), ol.O(5.0f));
-            float f = (d * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int p1 = wtb.p1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(p1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.a) % 450)) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), currentTimeMillis), ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), f2));
-            paint.setColor(wtb.p1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), 0.0f), ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), f2 - 1.0f));
-                paint.setColor(wtb.p1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
+    public static uq0 b(int i) {
+        uq0 uq0Var;
+        uq0 uq0Var2 = f[i];
+        if (uq0Var2 == null) {
+            synchronized (uq0.class) {
+                uq0Var = f[i];
+                if (uq0Var == null) {
+                    uq0[] uq0VarArr = f;
+                    uq0 uq0Var3 = new uq0(i);
+                    uq0VarArr[i] = uq0Var3;
+                    uq0Var = uq0Var3;
+                }
             }
-            canvas.restore();
-            invalidateSelf();
+            return uq0Var;
+        }
+        return uq0Var2;
+    }
+
+    public final boolean a(final org.telegram.tgnet.TLObject r21, java.util.List r22, final java.lang.Runnable r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uq0.a(org.telegram.tgnet.TLObject, java.util.List, java.lang.Runnable):boolean");
+    }
+
+    public final boolean c(int i, long j) {
+        LongSparseArray q = this.a.q(j, i);
+        if (q != null && q.size() > 0) {
+            int size = q.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (!((pq0) q.valueAt(i2)).e) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean d(long j, long j2) {
+        return this.e.getBoolean(j + "_" + j2, false);
+    }
+
+    public final void e(long j, int i, long j2) {
+        long j3 = i;
+        pq0 pq0Var = (pq0) this.a.I(j, j3, j2);
+        if (pq0Var == null) {
+            return;
+        }
+        getNotificationCenter().k(es7.O5, new qq0(j, pq0Var.b, j3));
+    }
+
+    public final void f(int i, long j) {
+        LongSparseArray longSparseArray = this.d;
+        List<ij7> list = (List) longSparseArray.get(j);
+        if (list != null) {
+            longSparseArray.remove(j);
+            for (ij7 ij7Var : list) {
+                ij7Var.a(i);
+            }
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
+    public final void g(int i, long j) {
+        long j2;
+        ls9 ls9Var;
+        long j3 = i;
+        ls9 ls9Var2 = this.a;
+        long j4 = j;
+        LongSparseArray q = ls9Var2.q(j4, j3);
+        if (q != null) {
+            int size = q.size();
+            int i2 = 0;
+            while (i2 < size) {
+                pq0 pq0Var = (pq0) q.valueAt(i2);
+                if (pq0Var.e) {
+                    long j5 = j3;
+                    getNotificationCenter().k(es7.O5, new qq0(j4, pq0Var.b, j5));
+                    ls9Var = ls9Var2;
+                    ls9Var.I(j, j5, pq0Var.a);
+                    j2 = j5;
+                    i2--;
+                    size--;
+                } else {
+                    j2 = j3;
+                    ls9Var = ls9Var2;
+                }
+                i2++;
+                j4 = j;
+                ls9Var2 = ls9Var;
+                j3 = j2;
+            }
+        }
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final void h(long j, long j2, boolean z) {
+        SharedPreferences.Editor edit = this.e.edit();
+        edit.putBoolean(j + "_" + j2, z).apply();
     }
 }

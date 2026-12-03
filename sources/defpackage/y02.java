@@ -1,257 +1,161 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Editable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class y02 implements md, fg9, bc9, km0, z15, a25, m7, a62, oj, n82, d32 {
-    public final byte a;
-    public final w22 b;
+import org.telegram.ui.Components.FragmentContextView;
+public final class y02 extends xm {
+    public hm0 s;
+    private final Path w;
+    public final RectF x;
+    public FragmentContextView y;
 
-    public y02(w22 w22Var, byte b) {
-        this.a = b;
-        this.b = w22Var;
-    }
-
-    @Override
-    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.nm8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y02.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, nm8, java.util.ArrayList, boolean, int, long):void");
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        byte b = this.a;
-        w22 w22Var = this.b;
-        switch (b) {
-            case 12:
-                ((bw1) w22Var.k1).b(messageMedia, i, z, i2, 0L);
-                return;
-            case 15:
-                ((bw1) w22Var.k1).b(messageMedia, i, z, i2, j);
-                return;
-            default:
-                ((bw1) w22Var.k1).b(messageMedia, i, z, i2, j);
-                return;
+    public y02(Context context) {
+        super(context);
+        this.w = new Path();
+        this.x = new RectF();
+        setOrientation(1);
+        hm0 hm0Var = this.s;
+        if (hm0Var != null) {
+            hm0Var.updateColors();
         }
+        wtb.w0(null, wtb.d6, false);
+        invalidate();
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        TLRPC.User user;
-        if (view instanceof l22) {
-            l22 l22Var = (l22) view;
-            w22 w22Var = this.b;
-            if (!w22Var.W0 && (user = l22Var.b) != null) {
-                w22Var.E0(l22Var.c, user);
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(gg9 gg9Var) {
-        this.b.B0();
-    }
-
-    @Override
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        Editable editable2;
-        w22 w22Var = this.b;
-        d32 d32Var = w22Var.Z0;
-        if (d32Var != null) {
-            d32Var.f(arrayList, editable, z, i, i2, j, z2, j2);
-            return;
-        }
-        e eVar = w22Var.k1;
-        if (eVar != null && (eVar instanceof bw1)) {
-            bw1 bw1Var = (bw1) eVar;
-            if (bw1Var.r5()) {
-                bw1Var.F6(editable, null);
-                k5 accountInstance = bw1Var.getAccountInstance();
-                if (editable != null) {
-                    editable2 = editable;
-                } else {
-                    editable2 = null;
-                }
-                long j3 = bw1Var.l6;
-                s87 s87Var = bw1Var.F5;
-                s87 s87Var2 = bw1Var.m4;
-                s87 s87Var3 = bw1Var.H5;
-                maa X6 = bw1Var.X6();
-                uq3 uq3Var = cda.J;
-                new Thread(new yaa(null, arrayList, j3, accountInstance, editable2, false, null, s87Var3, s87Var, s87Var2, z, i, i2, null, X6, j, z2, j2, null)).start();
-                bw1Var.E4();
-                return;
-            }
-            return;
-        }
-        q22 q22Var = w22Var.d3;
-        if (q22Var != null) {
-            q22Var.f0(arrayList, editable, z, i, i2, j, z2, j2);
-        }
-    }
-
-    @Override
-    public final int g() {
-        return wtb.v0(wtb.d6, this.b.a);
-    }
-
-    @Override
-    public final void k(int i) {
-        this.b.g2.getActionBarMenuOnItemClick().b(i);
-    }
-
-    @Override
-    public final int l(rtb rtbVar, boolean z) {
-        float f;
-        int i;
-        byte b = this.a;
-        w22 w22Var = this.b;
-        switch (b) {
-            case 4:
-                if (fc6.e(262144)) {
-                    f = 0.85f;
-                } else {
-                    f = 0.76f;
-                }
-                if (z) {
-                    i = wtb.a7;
-                } else {
-                    i = wtb.i5;
-                }
-                int v0 = wtb.v0(i, rtbVar);
-                int v02 = wtb.v0(wtb.d6, rtbVar);
-                if (w22Var.l3) {
-                    return lo2.f(0.75f, v02, w22Var.m3);
-                }
-                return h0e.m(f, v0, v02);
-            case 5:
-                if (w22Var.l3) {
-                    return 0;
-                }
-                if (!z) {
-                    return -1;
-                }
-                return 687865855;
-            case 6:
-                if (w22Var.l3) {
-                    return 0;
-                }
-                if (!z) {
-                    return -1;
-                }
-                return 352321535;
-            default:
-                if (w22Var.l3) {
-                    if (ol.B(w22Var.m3) <= 0.72f) {
-                        return 1090519039;
-                    }
-                } else if (z) {
-                    return 0;
-                }
-                return 536870912;
-        }
-    }
-
-    @Override
-    public final void n(pd pdVar, int i) {
-        byte b = this.a;
-        w22 w22Var = this.b;
-        switch (b) {
-            case 0:
-                w22Var.F4 = true;
-                w22Var.dismiss();
-                return;
-            default:
-                w22Var.D0();
-                return;
-        }
-    }
-
-    @Override
-    public final void o(int i) {
+    public final void dispatchDraw(Canvas canvas) {
         boolean z;
-        w22 w22Var = this.b;
-        d25 d25Var = w22Var.e;
-        r15 r15Var = w22Var.H4;
-        if (Build.VERSION.SDK_INT >= 31 && r15Var != null && d25.f().a) {
-            if (a0e.a(i, 4) || a0e.a(i, 2)) {
-                n25 e = d25Var.e();
-                e.b(0.0f, w22Var.d.getWidth(), w22Var.d.getHeight());
-                r15Var.g(e);
+        FragmentContextView fragmentContextView;
+        int currentStyle;
+        FragmentContextView fragmentContextView2;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a == 0.0f) {
+            return;
+        }
+        hm0 hm0Var = this.s;
+        if (hm0Var != null) {
+            hm0Var.draw(canvas2);
+        }
+        FragmentContextView fragmentContextView3 = this.y;
+        ab6 ab6Var = this.c;
+        if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
+            int entriesCount = getEntriesCount();
+            boolean z2 = false;
+            for (int i = 0; i < entriesCount; i++) {
+                xa6 i2 = ab6Var.i(i);
+                float paddingTop = getPaddingTop() + i2.b().top;
+                View view = ((wm) i2.a).a;
+                float c = i2.c();
+                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
+                    dc1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
+                    int M = pl.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                    int i3 = -M;
+                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, pl.M(36.0f) + (M << 1) + i3);
+                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                    canvas2.save();
+                    canvas2.translate(0.0f, paddingTop);
+                    capsuleBlobDrawable.draw(canvas2);
+                    canvas2.restore();
+                    z2 = true;
+                }
             }
-            r15Var.c = w22Var.L4;
-            r15Var.d = w22Var.d;
-            if (d25Var.j > 0) {
-                z = true;
-            } else {
-                z = false;
+            z = z2;
+        } else {
+            z = false;
+        }
+        canvas2.save();
+        canvas2.clipPath(this.w);
+        int entriesCount2 = getEntriesCount();
+        int i4 = 0;
+        while (i4 < entriesCount2) {
+            xa6 i5 = ab6Var.i(i4);
+            float paddingTop2 = getPaddingTop() + i5.b().top;
+            View view2 = ((wm) i5.a).a;
+            float min = Math.min(1.0f, i5.c.a) * i5.c();
+            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
+                int alpha = wtb.j0.getAlpha();
+                wtb.j0.setAlpha((int) (alpha * min));
+                float f = 1.0f - min;
+                canvas2.drawLine(getPaddingLeft() + (pl.M(16.0f) * f), paddingTop2, getWidth() - ((pl.M(16.0f) * f) + getPaddingRight()), paddingTop2, wtb.j0);
+                wtb.j0.setAlpha(alpha);
             }
-            r15Var.f(!z);
-            int i2 = d25Var.k;
-            int i3 = d25Var.l;
-            r15Var.t = i2;
-            r15Var.u = i3;
-            r15Var.h();
-            w22Var.M4++;
-            r15Var.e();
+            i4++;
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        hm0 hm0Var;
+        if (!super.dispatchTouchEvent(motionEvent)) {
+            if (motionEvent.getAction() != 0 || (hm0Var = this.s) == null || !hm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void e() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(pl.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        hm0 hm0Var = this.s;
+        if (hm0Var != null) {
+            hm0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(getPaddingLeft() - pl.M(7.0f), 0, pl.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
+            this.s.s(Math.min(pl.M(18.0f), f / 2.0f));
         }
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        long j;
-        boolean R0;
-        switch (this.a) {
-            case 13:
-                w22 w22Var = this.b;
-                k22 k22Var = w22Var.H1;
-                if (k22Var != w22Var.p1 && k22Var != w22Var.w1) {
-                    if (!k22Var.W(z, i, i2, 0L, w22Var.w0())) {
-                        w22Var.F4 = true;
-                        w22Var.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                w22Var.R0(z, i, 0, w22Var.W1, w22Var.w0());
-                return;
-            default:
-                w22 w22Var2 = this.b;
-                qy1 qy1Var = w22Var2.m1;
-                if (qy1Var != null) {
-                    j = qy1Var.i();
-                } else {
-                    j = 0;
-                }
-                long j2 = j;
-                y12 y12Var = w22Var2.R1;
-                w22Var2.W1 = j2;
-                y12Var.setEffect(j2);
-                k22 k22Var2 = w22Var2.H1;
-                if (k22Var2 != w22Var2.p1 && k22Var2 != w22Var2.w1) {
-                    if (!k22Var2.W(z, i, i2, j2, w22Var2.w0())) {
-                        w22Var2.dismiss();
-                    }
-                    R0 = false;
-                } else {
-                    R0 = w22Var2.R0(z, i, i2, j2, w22Var2.w0());
-                }
-                qy1 qy1Var2 = w22Var2.m1;
-                if (qy1Var2 != null) {
-                    qy1Var2.f(!R0);
-                    w22Var2.m1 = null;
-                    return;
-                }
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(hm0 hm0Var) {
+        this.s = hm0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.y = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
     }
 
     @Override
-    public final void d() {
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        k();
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            FragmentContextView fragmentContextView = this.y;
+            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 }

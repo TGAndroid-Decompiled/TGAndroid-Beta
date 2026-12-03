@@ -1,260 +1,236 @@
 package defpackage;
-public final class xta {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final vta i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
 
-    public xta(int i, int i2, float f, float f2, int i3, boolean z) {
-        vta wtaVar;
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        if (z) {
-            wtaVar = new uta(this);
-        } else {
-            wtaVar = new wta(this);
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+public final class xta implements wta {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
+
+    public xta(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
+    }
+
+    @Override
+    public final void a(int i, ByteBuffer byteBuffer) {
+        yta ytaVar = (yta) this.h;
+        byteBuffer.asShortBuffer().get((short[]) this.e, ytaVar.j * ytaVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
+    }
+
+    @Override
+    public final void b(int i, ByteBuffer byteBuffer) {
+        int i2 = ((yta) this.h).b;
+        byteBuffer.asShortBuffer().put((short[]) this.f, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
+    }
+
+    @Override
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < ((yta) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
         }
-        this.i = wtaVar;
     }
 
-    public final void a(int i, int i2) {
-        vta vtaVar = this.i;
-        vtaVar.i(i2);
-        Object g = vtaVar.g();
-        int i3 = this.b;
-        System.arraycopy(g, i * i3, vtaVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
+    @Override
+    public final void d(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        yta ytaVar = (yta) this.h;
+        int i3 = ytaVar.h / i2;
+        int i4 = ytaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
+            }
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        }
     }
 
-    public final void b() {
-        int i;
-        float f;
-        int i2;
-        int i3;
-        double d;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        long j;
-        long j2;
-        int i11;
-        boolean z;
-        int i12 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i13 = (d2 > 1.0000100135803223d ? 1 : (d2 == 1.0000100135803223d ? 0 : -1));
-        int i14 = this.a;
-        int i15 = 1;
-        vta vtaVar = this.i;
-        int i16 = this.b;
-        if (i13 <= 0 && d2 >= 0.9999899864196777d) {
-            a(0, this.j);
-            this.j = 0;
-        } else {
-            int i17 = this.j;
-            int i18 = this.h;
-            if (i17 >= i18) {
-                int i19 = 0;
-                while (true) {
-                    int i20 = this.o;
-                    if (i20 > 0) {
-                        int min = Math.min(i18, i20);
-                        a(i19, min);
-                        this.o -= min;
-                        i19 += min;
-                        f = f4;
-                        d = d2;
-                        i6 = i15;
-                        i4 = i18;
-                    } else {
-                        if (i14 > 4000) {
-                            i = i14 / 4000;
-                        } else {
-                            i = i15;
-                        }
-                        int i21 = this.g;
-                        int i22 = this.f;
-                        if (i16 == i15 && i == i15) {
-                            i2 = vtaVar.e(i19, i22, i21);
-                            f = f4;
-                        } else {
-                            vtaVar.d(i19, i);
-                            f = f4;
-                            int q = vtaVar.q(i22 / i, i21 / i);
-                            if (i != i15) {
-                                int i23 = q * i;
-                                int i24 = i << 2;
-                                int i25 = i23 - i24;
-                                int i26 = i23 + i24;
-                                if (i25 >= i22) {
-                                    i22 = i25;
-                                }
-                                if (i26 <= i21) {
-                                    i21 = i26;
-                                }
-                                if (i16 == i15) {
-                                    i2 = vtaVar.e(i19, i22, i21);
-                                } else {
-                                    vtaVar.d(i19, i15);
-                                    i2 = vtaVar.q(i22, i21);
-                                }
-                            } else {
-                                i2 = q;
-                            }
-                        }
-                        if (vtaVar.j()) {
-                            i3 = this.p;
-                        } else {
-                            i3 = i2;
-                        }
-                        vtaVar.f();
-                        this.p = i2;
-                        int i27 = (d2 > 1.0d ? 1 : (d2 == 1.0d ? 0 : -1));
-                        double d3 = this.q;
-                        if (i27 > 0) {
-                            if (d2 >= 2.0d) {
-                                i7 = i15;
-                                double d4 = (i3 / (d2 - 1.0d)) + d3;
-                                i8 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i8;
-                                vtaVar = vtaVar;
-                            } else {
-                                d = d2;
-                                i7 = i15;
-                                double d5 = (((2.0d - d) * i3) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i8 = i3;
-                            }
-                            vtaVar.i(i8);
-                            int i28 = i18;
-                            int i29 = i8;
-                            vtaVar.m(i29, this.b, this.k, i19, i19 + i3);
-                            this.k += i29;
-                            i19 = i3 + i29 + i19;
-                            i4 = i28;
-                            i6 = i7;
-                        } else {
-                            d = d2;
-                            int i30 = i15;
-                            i4 = i18;
-                            if (d < 0.5d) {
-                                double d6 = ((i3 * d) / (1.0d - d)) + d3;
-                                i5 = (int) Math.round(d6);
-                                this.q = d6 - i5;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i3) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i5 = i3;
-                            }
-                            int i31 = i3 + i5;
-                            vtaVar.i(i31);
-                            i6 = i30;
-                            System.arraycopy(vtaVar.g(), i19 * i16, vtaVar.h(), this.k * i16, i3 * i16);
-                            int i32 = i19;
-                            vtaVar.m(i5, this.b, this.k + i3, i3 + i19, i32);
-                            this.k += i31;
-                            i19 = i32 + i5;
-                        }
-                    }
-                    if (i19 + i4 > i17) {
-                        break;
-                    }
-                    i18 = i4;
-                    f4 = f;
-                    i15 = i6;
-                    d2 = d;
-                }
-                int i33 = this.j - i19;
-                System.arraycopy(vtaVar.g(), i19 * i16, vtaVar.g(), 0, i33 * i16);
-                this.j = i33;
-                if (f == 1.0f && this.k != i12) {
-                    long j3 = i14 / f;
-                    long j4 = i14;
-                    while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                        j3 /= 2;
-                        j4 /= 2;
-                    }
-                    int i34 = this.k - i12;
-                    vtaVar.n(i34);
-                    System.arraycopy(vtaVar.h(), i12 * i16, vtaVar.l(), this.l * i16, i34 * i16);
-                    this.k = i12;
-                    this.l += i34;
-                    int i35 = 0;
-                    while (true) {
-                        i9 = this.l - 1;
-                        if (i35 >= i9) {
-                            break;
-                        }
-                        while (true) {
-                            i10 = this.m + 1;
-                            j = i10;
-                            j2 = this.n;
-                            i11 = i6;
-                            if (j * j3 <= j2 * j4) {
-                                break;
-                            }
-                            vtaVar.i(i11);
-                            vtaVar.k(j4, i35, j3);
-                            this.n += i11;
-                            this.k += i11;
-                        }
-                        this.m = i10;
-                        if (j == j4) {
-                            this.m = 0;
-                            if (j2 == j3) {
-                                z = i11;
-                            } else {
-                                z = 0;
-                            }
-                            v2f.p(z);
-                            this.n = 0;
-                        }
-                        i35++;
-                        i6 = i11;
-                    }
-                    if (i9 != 0) {
-                        System.arraycopy(vtaVar.l(), i9 * i16, vtaVar.l(), 0, (this.l - i9) * i16);
-                        this.l -= i9;
-                        return;
-                    }
-                    return;
-                }
+    @Override
+    public final int e(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
+    }
+
+    @Override
+    public final void f() {
+        this.c = this.a;
+    }
+
+    @Override
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
+    }
+
+    @Override
+    public final Object g() {
+        return (short[]) this.e;
+    }
+
+    @Override
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((yta) this.h).k, i);
+    }
+
+    @Override
+    public final boolean j() {
+        int i = this.a;
+        if (i != 0 && ((yta) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            yta ytaVar = (yta) this.h;
+            int i3 = ytaVar.b;
+            if (i2 < i3) {
+                short[] sArr = (short[]) this.g;
+                int i4 = (i * i3) + i2;
+                short s = sArr[i4];
+                short s2 = sArr[i4 + i3];
+                int i5 = ytaVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (ytaVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                ((short[]) this.f)[(ytaVar.k * i3) + i2] = (short) ((((j5 - j4) * s2) + (s * j4)) / j5);
+                i2++;
+            } else {
+                return;
             }
         }
-        f = f4;
-        i6 = 1;
-        if (f == 1.0f) {
+    }
+
+    @Override
+    public final Object l() {
+        return (short[]) this.g;
+    }
+
+    @Override
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
         }
+    }
+
+    @Override
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((yta) this.h).l, i);
+    }
+
+    @Override
+    public final int o() {
+        return 2;
+    }
+
+    @Override
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((yta) this.h).j, i);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((yta) this.h).b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return sArr;
+        }
+        return Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((yta) this.h).b;
+        int i5 = 255;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+            }
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
+        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
+    }
+
+    public final void t() {
+        ((Canvas) this.d).restore();
+        ArrayList arrayList = (ArrayList) this.g;
+        ((Matrix) this.f).set((Matrix) en4.l(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        ArrayList arrayList = (ArrayList) this.g;
+        ((BitSet) this.e).set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
+
+    public xta(yta ytaVar) {
+        this.h = ytaVar;
+        int i = ytaVar.h;
+        this.d = new short[i];
+        int i2 = i * ytaVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

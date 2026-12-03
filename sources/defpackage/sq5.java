@@ -1,59 +1,154 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
 import org.telegram.messenger.Utilities;
-public final class sq5 extends AsyncTask {
-    public final String a;
-    public final File b;
-    public final String c;
-    public int d;
-    public RandomAccessFile e = null;
-    public boolean f = true;
-    public long g;
-    public final int h;
-    public final br5 i;
+import org.telegram.tgnet.TLRPC;
+public final class sq5 implements Runnable {
+    public Thread a;
+    public final Object b = new Object();
+    public final rq5 c;
+    public boolean d;
+    public final dr5 e;
 
-    public sq5(br5 br5Var, String str, File file, String str2, int i) {
-        this.i = br5Var;
-        this.a = str;
-        this.b = file;
-        this.c = str2;
-        this.h = i;
+    public sq5(dr5 dr5Var, rq5 rq5Var) {
+        this.e = dr5Var;
+        this.c = rq5Var;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.g;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
+    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
+        int o;
+        int i;
+        if (wallPaper.pattern && wallPaper.settings != null) {
+            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            boolean z = true;
+            if (wallPaperSettings.second_background_color == 0) {
+                i = pl.V0(wallPaperSettings.background_color, false);
+                canvas.drawColor(mo2.o(wallPaper.settings.background_color, 255));
+            } else {
+                int i2 = wallPaperSettings.third_background_color;
+                int i3 = wallPaperSettings.background_color;
+                if (i2 == 0) {
+                    int o2 = mo2.o(i3, 255);
+                    int o3 = mo2.o(wallPaper.settings.second_background_color, 255);
+                    int x0 = pl.x0(o2, o3);
+                    GradientDrawable gradientDrawable = new GradientDrawable(we0.c(wallPaper.settings.rotation), new int[]{o2, o3});
+                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    gradientDrawable.draw(canvas);
+                    i = x0;
+                } else {
+                    int o4 = mo2.o(i3, 255);
+                    int o5 = mo2.o(wallPaper.settings.second_background_color, 255);
+                    int o6 = mo2.o(wallPaper.settings.third_background_color, 255);
+                    int i4 = wallPaper.settings.fourth_background_color;
+                    if (i4 == 0) {
+                        o = 0;
+                    } else {
+                        o = mo2.o(i4, 255);
+                    }
+                    if (nl7.i(o4, o5, o6, o)) {
+                        i = -1;
+                    } else {
+                        i = -16777216;
+                    }
+                    nl7 nl7Var = new nl7();
+                    nl7Var.p(true, o4, o5, o6, o);
+                    nl7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    nl7Var.u(wallPaper.settings.intensity, bitmap);
+                    nl7Var.draw(canvas);
+                    z = false;
+                }
+            }
+            if (z) {
+                Paint paint = new Paint(2);
+                paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+            }
+            return createBitmap;
+        }
+        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
+        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
+            return Utilities.e(bitmap);
+        }
+        return bitmap;
+    }
+
+    public final void b(l79 l79Var, int i, int i2, boolean z, boolean z2) {
+        Bitmap.Config config;
+        Bitmap createBitmap;
+        Canvas canvas;
+        int i3;
+        BitmapDrawable bitmapDrawable;
+        if (z && z2) {
+            float f = i * 1.2f;
+            float f2 = i2 * 1.2f;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
+            canvas = new Canvas(createBitmap);
+            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
+        } else {
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap(i, i2, config);
+            canvas = new Canvas(createBitmap);
+        }
+        l79Var.b();
+        Bitmap createBitmap2 = Bitmap.createBitmap(l79Var.b, l79Var.c, config);
+        if (z) {
+            i3 = l79Var.e[0] - 1;
+        } else {
+            i3 = 0;
+        }
+        l79Var.D0 = i3;
+        l79Var.a(createBitmap2);
+        l79Var.c();
+        canvas.save();
+        if (!z || !z2) {
+            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
+        }
+        Paint paint = new Paint(1);
+        paint.setFilterBitmap(true);
+        if (z && z2) {
+            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        } else {
+            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        }
+        l79Var.y(false);
+        createBitmap2.recycle();
+        c(bitmapDrawable);
+    }
+
+    public final void c(BitmapDrawable bitmapDrawable) {
+        pl.e3(new pk5(this, bitmapDrawable, (byte) 7));
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sq5.d():void");
+    }
+
+    @Override
+    public final void run() {
+        try {
+            d();
+            synchronized (this.b) {
+                this.a = null;
+            }
+            Thread.interrupted();
+        } catch (Throwable th) {
+            synchronized (this.b) {
+                this.a = null;
+                Thread.interrupted();
+                throw th;
             }
         }
-        this.g = elapsedRealtime;
-        Utilities.d.c(new rq5(this, j, j2, (byte) 0));
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sq5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        ol.d3(new ke4(this.i, this, 2, (byte) 4));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        int i;
-        if (((Boolean) obj).booleanValue()) {
-            i = 2;
-        } else {
-            i = 1;
-        }
-        ol.d3(new ke4(this.i, this, i, (byte) 4));
     }
 }

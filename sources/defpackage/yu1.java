@@ -1,41 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class yu1 implements hj7 {
+public final class yu1 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final mv1 b;
+    public final TLRPC.Chat c;
 
-    public yu1(Object obj, Object obj2, byte b) {
+    public yu1(mv1 mv1Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = mv1Var;
+        this.c = chat;
     }
 
     @Override
-    public final void a(int i) {
-        a41 a41Var;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        TLRPC.Chat chat = this.c;
+        mv1 mv1Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                bw1 bw1Var = ((lv1) obj2).a;
-                if (i > 0 && bw1Var.getParentActivity() != null && bw1Var.fragmentView != null) {
-                    b41 b0 = b41.b0(bw1Var);
-                    if (s87.J3(document)) {
-                        a41Var = a41.H;
-                    } else {
-                        a41Var = a41.J;
-                    }
-                    b0.m(a41Var, i, 0, 0, bw1Var.Da).j();
-                    return;
-                }
+                c41.b0(mv1Var.a).Q(2131623990, 36, qf6.a0(null, null, 2131742378, chat.title)).k(true);
+                return;
+            case 1:
+                mv1Var.m(chat);
+                return;
+            case 2:
+                mv1Var.a(chat);
                 return;
             default:
-                ((int[]) obj2)[0] = i;
-                ((xd2) obj).run();
+                mv1Var.a.Aa(chat);
                 return;
         }
     }

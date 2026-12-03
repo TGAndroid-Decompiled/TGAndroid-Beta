@@ -10,7 +10,7 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import java.nio.ShortBuffer;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public class khe implements bf9, v8c, kj0, q22, yl0, rnc, ve4, a43, f40, el2 {
+public class khe implements cf9, w8c, lj0, r22, zl0, snc, we4, b43, g40, fl2 {
     public static khe E;
     public static final khe a = new Object();
     public static final khe b = new Object();
@@ -43,38 +43,38 @@ public class khe implements bf9, v8c, kj0, q22, yl0, rnc, ve4, a43, f40, el2 {
 
     @Override
     public final void accept(Object obj, Object obj2) {
-        ab4[] ab4VarArr;
+        bb4[] bb4VarArr;
         azd azdVar = (azd) obj;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        k36 k36Var = new k36(Long.MAX_VALUE, 0, false, null, null);
+        m36 m36Var = new m36(Long.MAX_VALUE, 0, false, null, null);
         eye eyeVar = azdVar.B;
-        ab4 ab4Var = null;
+        bb4 bb4Var = null;
         if (eyeVar == null) {
-            ab4VarArr = null;
+            bb4VarArr = null;
         } else {
-            ab4VarArr = eyeVar.b;
+            bb4VarArr = eyeVar.b;
         }
-        if (ab4VarArr != null) {
-            int length = ab4VarArr.length;
+        if (bb4VarArr != null) {
+            int length = bb4VarArr.length;
             int i = 0;
             while (true) {
                 if (i >= length) {
                     break;
                 }
-                ab4 ab4Var2 = ab4VarArr[i];
-                if ("get_last_location_with_request".equals(ab4Var2.a)) {
-                    ab4Var = ab4Var2;
+                bb4 bb4Var2 = bb4VarArr[i];
+                if ("get_last_location_with_request".equals(bb4Var2.a)) {
+                    bb4Var = bb4Var2;
                     break;
                 }
                 i++;
             }
-            if (ab4Var != null && ab4Var.b() >= 1) {
+            if (bb4Var != null && bb4Var.b() >= 1) {
                 hef hefVar = (hef) azdVar.k();
                 qvd qvdVar = new qvd(taskCompletionSource, (byte) 0);
                 Parcel R = hefVar.R();
                 int i2 = asd.a;
                 R.writeInt(1);
-                k36Var.writeToParcel(R, 0);
+                m36Var.writeToParcel(R, 0);
                 asd.c(R, qvdVar);
                 hefVar.V(R, 82);
                 return;
@@ -111,9 +111,9 @@ public class khe implements bf9, v8c, kj0, q22, yl0, rnc, ve4, a43, f40, el2 {
     }
 
     @Override
-    public final onc c(Class cls, b43 b43Var) {
-        b43Var.getClass();
-        return new et4(true);
+    public final pnc c(Class cls, c43 c43Var) {
+        c43Var.getClass();
+        return new gt4(true);
     }
 
     @Override
@@ -122,8 +122,8 @@ public class khe implements bf9, v8c, kj0, q22, yl0, rnc, ve4, a43, f40, el2 {
     }
 
     @Override
-    public final onc f(zj2 zj2Var, b43 b43Var) {
-        return ttb.a(this, zj2Var, b43Var);
+    public final pnc f(ak2 ak2Var, c43 c43Var) {
+        return zzb.a(this, ak2Var, c43Var);
     }
 
     public final boolean g(int i) {
@@ -139,8 +139,8 @@ public class khe implements bf9, v8c, kj0, q22, yl0, rnc, ve4, a43, f40, el2 {
         }
     }
 
-    public final java.lang.Object i(java.io.FileOutputStream r10, defpackage.wy2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.khe.i(java.io.FileOutputStream, wy2):java.lang.Object");
+    public final java.lang.Object i(java.io.FileOutputStream r10, defpackage.xy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.khe.i(java.io.FileOutputStream, xy2):java.lang.Object");
     }
 
     @Override

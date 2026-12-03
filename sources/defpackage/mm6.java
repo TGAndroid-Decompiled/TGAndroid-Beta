@@ -1,38 +1,40 @@
 package defpackage;
+public abstract class mm6 {
+    public final int a;
+    public final int b;
 
-import java.io.File;
-import java.io.FileInputStream;
-public final class mm6 extends FileInputStream {
-    public final long a;
-
-    public mm6(long j, long j2, File file) {
-        super(file);
-        this.a = j2;
-        if (j > 0 && skip(j) != j) {
-            dl4.i("BoundedInputStream failed to skip");
-            throw null;
-        }
+    public mm6(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long position = getChannel().position();
-        long j = this.a;
-        if (position >= j) {
-            return -1;
-        }
-        long position2 = j - getChannel().position();
-        if (i2 > position2) {
-            i2 = (int) position2;
-        }
-        return super.read(bArr, i, i2);
-    }
+    public abstract byte[] a();
 
-    @Override
-    public final int read() {
-        if (getChannel().position() >= this.a) {
-            return -1;
+    public abstract byte[] b(int i, byte[] bArr);
+
+    public final String toString() {
+        char c;
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                if (i5 < 64) {
+                    c = '#';
+                } else if (i5 < 128) {
+                    c = '+';
+                } else if (i5 < 192) {
+                    c = '.';
+                } else {
+                    c = ' ';
+                }
+                sb.append(c);
+            }
+            sb.append('\n');
         }
-        return super.read();
+        return sb.toString();
     }
 }

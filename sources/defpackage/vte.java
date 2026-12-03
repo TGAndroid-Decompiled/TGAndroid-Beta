@@ -10,19 +10,19 @@ import java.util.Collections;
 import java.util.List;
 import org.xmlpull.v1.XmlPullParserException;
 public abstract class vte {
-    public static tq4 a(XmlResourceParser xmlResourceParser, Resources resources) {
+    public static vq4 a(XmlResourceParser xmlResourceParser, Resources resources) {
         int next;
         int i;
         boolean z;
         int i2;
         int i3;
-        mq4 mq4Var;
+        oq4 oq4Var;
         do {
             next = xmlResourceParser.next();
             if (next == 2) {
                 xmlResourceParser.require(2, null, "font-family");
                 if (xmlResourceParser.getName().equals("font-family")) {
-                    TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), c79.b);
+                    TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), d79.b);
                     String string = obtainAttributes.getString(0);
                     String string2 = obtainAttributes.getString(5);
                     String string3 = obtainAttributes.getString(6);
@@ -38,17 +38,17 @@ public abstract class vte {
                         }
                         List b = b(resources, resourceId);
                         if (string4 != null) {
-                            mq4Var = new mq4(string, string2, string4, b);
+                            oq4Var = new oq4(string, string2, string4, b);
                         } else {
-                            mq4Var = null;
+                            oq4Var = null;
                         }
-                        return new wq4(new mq4(string, string2, string3, b), mq4Var, integer, integer2, string5);
+                        return new yq4(new oq4(string, string2, string3, b), oq4Var, integer, integer2, string5);
                     }
                     ArrayList arrayList = new ArrayList();
                     while (xmlResourceParser.next() != 3) {
                         if (xmlResourceParser.getEventType() == 2) {
                             if (xmlResourceParser.getName().equals("font")) {
-                                TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), c79.c);
+                                TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), d79.c);
                                 int i4 = 8;
                                 if (!obtainAttributes2.hasValue(8)) {
                                     i4 = 1;
@@ -86,7 +86,7 @@ public abstract class vte {
                                 while (xmlResourceParser.next() != 3) {
                                     c(xmlResourceParser);
                                 }
-                                arrayList.add(new vq4(string7, i5, z, string6, i7, resourceId2));
+                                arrayList.add(new xq4(string7, i5, z, string6, i7, resourceId2));
                             } else {
                                 c(xmlResourceParser);
                             }
@@ -95,7 +95,7 @@ public abstract class vte {
                     if (arrayList.isEmpty()) {
                         return null;
                     }
-                    return new uq4((vq4[]) arrayList.toArray(new vq4[0]));
+                    return new wq4((xq4[]) arrayList.toArray(new xq4[0]));
                 }
                 c(xmlResourceParser);
                 return null;

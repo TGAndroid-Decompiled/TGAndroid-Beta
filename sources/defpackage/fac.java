@@ -1,44 +1,24 @@
 package defpackage;
-public final class fac implements Runnable {
-    public final byte a;
-    public final yac b;
-    public final String c;
-    public final s87 d;
-    public final long e;
-    public final int f;
+public final class fac implements c36, b36 {
+    public final zac a;
+    public final u87 b;
+    public final u21 c;
+    public final qq2 d;
 
-    public fac(yac yacVar, String str, s87 s87Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = yacVar;
-        this.c = str;
-        this.d = s87Var;
-        this.e = j;
-        this.f = i;
+    public fac(zac zacVar, u87 u87Var, u21 u21Var, qq2 qq2Var) {
+        this.a = zacVar;
+        this.b = u87Var;
+        this.c = u21Var;
+        this.d = qq2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                yac yacVar = this.b;
-                s87 s87Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                jye.b(str, new jac(yacVar, s87Var, j, i), new jac(yacVar, s87Var, j, i), false);
-                return;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                s87 s87Var2 = this.d;
-                s87Var2.k.originalLanguage = str;
-                yac yacVar2 = this.b;
-                yacVar2.getMessagesStorage().Z1(this.e, s87Var2.k);
-                yacVar2.w.remove(Integer.valueOf(this.f));
-                yacVar2.e(s87Var2);
-                return;
-        }
+    public final void a(String str) {
+        pl.e3(new m2b(this.a, this.b, str, this.c, this.d, (byte) 8));
+    }
+
+    @Override
+    public final void l(Exception exc) {
+        pl.e3(new aya(this.a, this.b, this.c, this.d, (byte) 17));
     }
 }

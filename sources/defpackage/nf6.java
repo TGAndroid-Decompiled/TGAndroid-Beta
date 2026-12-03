@@ -1,141 +1,141 @@
 package defpackage;
 
-import android.media.MediaCodecInfo;
-import android.media.MediaRoute2Info;
-import android.os.Build;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class nf6 implements tq6, vx4, t17, l37, kv2, j37 {
-    public final byte a;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class nf6 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public boolean g;
+    public int h;
+    public int i;
+    public boolean j;
+    public int k;
 
-    public static MediaCodecInfo.VideoCapabilities.PerformancePoint e(Object obj) {
-        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
-    }
-
-    public static MediaRoute2Info f(Object obj) {
-        return (MediaRoute2Info) obj;
-    }
-
-    public static void g(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IndexOutOfBoundsException(sb.toString());
-    }
-
-    public static void h(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
-    }
-
-    public static void i(String str) {
-        throw new IllegalArgumentException(str);
-    }
-
-    @Override
-    public final int a(Object obj) {
-        String str = ((lq6) obj).a;
-        if (!str.startsWith("OMX.google") && !str.startsWith("c2.android")) {
-            if (Build.VERSION.SDK_INT < 26 && str.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
-                return -1;
+    public static nf6 a(String str) {
+        String str2;
+        String str3;
+        nf6 nf6Var = null;
+        nf6Var = null;
+        nf6Var = null;
+        if (str != null && str.length() != 0) {
+            String[] split = str.split("\\|");
+            if (split.length >= 4) {
+                ?? obj = new Object();
+                boolean z = false;
+                obj.a = split[0];
+                obj.b = split[1];
+                obj.c = split[2].toLowerCase();
+                obj.d = split[3];
+                if (split.length >= 5) {
+                    obj.h = Utilities.z(split[4]).intValue();
+                }
+                if (split.length >= 6) {
+                    str2 = split[5];
+                } else {
+                    str2 = "";
+                }
+                obj.e = str2;
+                if (split.length >= 7) {
+                    str3 = split[6];
+                } else {
+                    str3 = obj.c;
+                }
+                obj.f = str3;
+                if (split.length >= 8) {
+                    if (Utilities.z(split[7]).intValue() == 1) {
+                        z = true;
+                    }
+                    obj.g = z;
+                }
+                if (split.length >= 9) {
+                    obj.i = Utilities.z(split[8]).intValue();
+                }
+                if (split.length >= 10) {
+                    obj.k = Utilities.z(split[9]).intValue();
+                } else {
+                    obj.k = Integer.MAX_VALUE;
+                }
+                boolean isEmpty = TextUtils.isEmpty(obj.e);
+                nf6Var = obj;
+                if (!isEmpty) {
+                    obj.e = obj.e.replace("-", "_");
+                    nf6Var = obj;
+                }
             }
-            return 0;
         }
-        return 1;
+        return nf6Var;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        tl8 tl8Var = (tl8) obj;
-        switch (this.a) {
-            case 19:
-                tl8Var.C0();
-                return;
-            case 20:
-                tl8Var.d0();
-                return;
-            case 21:
-            default:
-                tl8Var.I();
-                return;
-            case 22:
-                tl8Var.E0();
-                return;
-            case 23:
-                tl8Var.C();
-                return;
+    public final String b() {
+        if (this.d != null && !i() && !j()) {
+            return "local_" + this.c;
         }
+        boolean j = j();
+        String str = this.c;
+        if (j) {
+            return a10.i("unofficial_", str);
+        }
+        return str;
     }
 
-    @Override
-    public final void b(s07 s07Var, int i) {
-        switch (this.a) {
-            case 14:
-                s07Var.getClass();
-                return;
-            case 15:
-                s07Var.b(i);
-                return;
-            default:
-                s07Var.getClass();
-                return;
-        }
+    public final String c() {
+        return this.c.replace("_", "-");
     }
 
-    @Override
-    public final void c(tl8 tl8Var, t07 t07Var, List list) {
-        switch (this.a) {
-            case 27:
-                tl8Var.w0(list);
-                return;
-            default:
-                tl8Var.w0(list);
-                return;
+    public final File d() {
+        if (j()) {
+            return new File(a.h(), a10.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
         }
+        return null;
     }
 
-    @Override
-    public final Object j(Object obj) {
-        Void r1 = (Void) obj;
-        switch (this.a) {
-            case 8:
-                return new TLRPC.TL_messageEntityBold();
-            case 9:
-                return new TLRPC.TL_messageEntityItalic();
-            case 10:
-                return new TLRPC.TL_messageEntitySpoiler();
-            default:
-                return new TLRPC.TL_messageEntityStrike();
+    public final File e() {
+        if (i()) {
+            return new File(a.h(), a10.k(new StringBuilder("remote_"), this.c, ".xml"));
         }
+        if (j()) {
+            return new File(a.h(), a10.k(new StringBuilder("unofficial_"), this.c, ".xml"));
+        }
+        if (!TextUtils.isEmpty(this.d)) {
+            return new File(this.d);
+        }
+        return null;
     }
 
-    @Override
-    public final Object l(u17 u17Var, t07 t07Var, int i) {
-        switch (this.a) {
-            case 17:
-                u17Var.getClass();
-                throw new ClassCastException();
-            case 18:
-                u17Var.getClass();
-                throw new ClassCastException();
-            case 19:
-            case 20:
-            case 22:
-            case 23:
-            default:
-                u17Var.getClass();
-                throw new ClassCastException();
-            case 21:
-                return u17Var.m(t07Var);
-            case 24:
-                u17Var.getClass();
-                throw new ClassCastException();
-            case 25:
-                jqf jqfVar = u17Var.e;
-                u17Var.q(t07Var);
-                jqfVar.getClass();
-                return due.c(new sfa(-6));
+    public final String f() {
+        String str = this.e;
+        if (str == null) {
+            str = "";
         }
+        TextUtils.isEmpty(this.f);
+        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
     }
 
-    public nf6(byte b) {
-        this.a = b;
+    public final boolean g() {
+        if (j() && !TextUtils.isEmpty(this.e) && !this.e.equals(this.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean h() {
+        if (!TextUtils.isEmpty(this.d) && !i() && !j()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean i() {
+        return "remote".equals(this.d);
+    }
+
+    public final boolean j() {
+        return "unofficial".equals(this.d);
     }
 }

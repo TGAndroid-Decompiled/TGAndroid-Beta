@@ -1,52 +1,103 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class t57 {
-    public final e a;
-    public final y57 b;
+import org.telegram.tgnet.TLRPC;
+public final class t57 extends s94 {
+    public final gsa X;
+    public final a67 Y;
 
-    public t57(y57 y57Var, e eVar) {
-        this.b = y57Var;
-        this.a = eVar;
+    public t57(a67 a67Var) {
+        super(100, false);
+        this.Y = a67Var;
+        this.X = new Object();
     }
 
-    public final void a(boolean z) {
-        y57 y57Var = this.b;
-        o57 o57Var = y57Var.f;
-        boolean z2 = false;
-        if (y57Var.getNeededLayoutManager() != y57Var.getCurrentLayoutManager() && y57Var.a()) {
-            if (o57Var.N0 > 0) {
-                y57Var.P = true;
-                y57Var.o(false);
-                return;
-            }
-            y57Var.b.setLayoutManager(y57Var.getNeededLayoutManager());
+    @Override
+    public final gsa B1(int i) {
+        a67 a67Var;
+        TLRPC.PhotoSize x;
+        float f;
+        q57 q57Var = this.Y.f;
+        gsa gsaVar = this.X;
+        int i2 = 0;
+        gsaVar.c = false;
+        if (i == 0) {
+            gsaVar.a = this.m;
+            gsaVar.b = a67Var.e.h;
+            gsaVar.c = true;
+            return gsaVar;
         }
-        if (z && !y57Var.a()) {
-            z = false;
+        int i3 = i - 1;
+        if (q57Var.I() == null && q57Var.V == null) {
+            i = i3;
         }
-        if (!z || o57Var.K() > 0) {
-            z2 = z;
-        }
-        y57Var.o(z2);
-    }
-
-    public final void b(boolean z) {
-        this.b.l(z);
-    }
-
-    public final void c() {
-        long j;
-        y57 y57Var = this.b;
-        pc6 pc6Var = y57Var.L;
-        if (y57Var.b.getLayoutManager() != y57Var.d && y57Var.K) {
-            ol.r(pc6Var);
-            if (this.a.getFragmentBeginToShow()) {
-                j = 0;
+        gsaVar.a = 0.0f;
+        gsaVar.b = 0.0f;
+        Object J = q57Var.J(i);
+        if (J instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
+            TLRPC.Document document = botInlineResult.document;
+            if (document != null) {
+                TLRPC.PhotoSize x2 = qe4.x(document.thumbs, 90, false, null, false);
+                float f2 = 100.0f;
+                if (x2 != null) {
+                    f = x2.w;
+                } else {
+                    f = 100.0f;
+                }
+                gsaVar.a = f;
+                if (x2 != null) {
+                    f2 = x2.h;
+                }
+                gsaVar.b = f2;
+                while (i2 < botInlineResult.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
+                    if (!(documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        gsaVar.a = documentAttribute.w;
+                        gsaVar.b = documentAttribute.h;
+                        return gsaVar;
+                    }
+                }
+            } else if (botInlineResult.content != null) {
+                while (i2 < botInlineResult.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
+                    if (!(documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        gsaVar.a = documentAttribute2.w;
+                        gsaVar.b = documentAttribute2.h;
+                        return gsaVar;
+                    }
+                }
+            } else if (botInlineResult.thumb != null) {
+                while (i2 < botInlineResult.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
+                    if (!(documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2++;
+                    } else {
+                        gsaVar.a = documentAttribute3.w;
+                        gsaVar.b = documentAttribute3.h;
+                        return gsaVar;
+                    }
+                }
             } else {
-                j = 100;
+                TLRPC.Photo photo = botInlineResult.photo;
+                if (photo != null && (x = qe4.x(photo.sizes, pl.Z0(false), false, null, false)) != null) {
+                    gsaVar.a = x.w;
+                    gsaVar.b = x.h;
+                }
             }
-            ol.e3(pc6Var, j);
         }
+        return gsaVar;
+    }
+
+    @Override
+    public final int z() {
+        q57 q57Var = this.Y.f;
+        if (q57Var.I() == null && q57Var.V == null) {
+            return A();
+        }
+        return A() - 1;
     }
 }

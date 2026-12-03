@@ -1,106 +1,47 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class qw4 extends kc9 {
-    public boolean d;
-    public String f;
-    public String h;
-    public TLRPC.User n;
-    public boolean r;
-    public final rw4 x;
-    public final ArrayList c = new ArrayList();
-    public int e = -1;
-    public final ColorDrawable s = new ColorDrawable(285212671);
-    public final ul4 w = new ul4(this, (byte) 11);
+import java.util.List;
+public final class qw4 extends View {
+    public int a;
+    public final tw4 b;
 
-    public qw4(rw4 rw4Var) {
-        this.x = rw4Var;
+    public qw4(tw4 tw4Var, Context context) {
+        super(context);
+        this.b = tw4Var;
     }
 
     @Override
-    public final boolean D(od9 od9Var) {
-        return true;
-    }
-
-    public final void E() {
-        int i = this.x.a;
-        if (!this.d) {
-            this.d = true;
-            F(true);
-            yg7 s1 = yg7.s1(i);
-            String str = s1.q3;
-            if (this.n == null) {
-                TLObject c2 = s1.c2(str);
-                if (c2 instanceof TLRPC.User) {
-                    this.n = (TLRPC.User) c2;
-                }
-            }
-            if (this.n == null) {
-                if (!this.r) {
-                    TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                    tL_contacts_resolveUsername.username = str;
-                    this.e = ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new py3(this, s1, (byte) 7));
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-            tL_messages_getInlineBotResults.bot = s1.q1(this.n);
-            String str2 = this.f;
-            String str3 = "";
-            if (str2 == null) {
-                str2 = "";
-            }
-            tL_messages_getInlineBotResults.query = str2;
-            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-            String str4 = this.h;
-            if (str4 != null) {
-                str3 = str4;
-            }
-            tL_messages_getInlineBotResults.offset = str3;
-            this.e = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, new q91((byte) 4, this, TextUtils.isEmpty(str3)));
-        }
-    }
-
-    public abstract void F(boolean z);
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(od9 od9Var, int i) {
-        af0 af0Var = (af0) od9Var.a;
-        TLObject tLObject = (TLObject) this.c.get(i);
-        boolean z = tLObject instanceof TLRPC.Document;
-        ColorDrawable colorDrawable = this.s;
-        if (z) {
-            af0Var.n(cr5.b((TLRPC.Document) tLObject), "200_200", colorDrawable, null);
-        } else if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-            af0Var.n(cr5.i(pe4.x(photo.sizes, 320, false, null, false), photo), "200_200", colorDrawable, null);
-        } else if (tLObject instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) tLObject;
-            TLRPC.WebDocument webDocument = botInlineResult.thumb;
-            if (webDocument != null) {
-                af0Var.n(cr5.g(webDocument.url), "200_200", colorDrawable, botInlineResult);
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        tw4 tw4Var = this.b;
+        yr0 yr0Var = tw4Var.e;
+        ArrayList arrayList = tw4Var.c0;
+        int size = View.MeasureSpec.getSize(i);
+        int i5 = this.a;
+        if (i5 == -1) {
+            if (tw4Var.f0 == tw4.m0) {
+                i3 = arrayList.size();
             } else {
-                af0Var.b();
+                List list = tw4Var.g0;
+                if (list != null) {
+                    int size2 = list.size() + (tw4Var.d0 ? 1 : 0);
+                    if (tw4Var.e0) {
+                        i4 = arrayList.size();
+                    } else {
+                        i4 = 0;
+                    }
+                    i3 = i4 + size2;
+                } else {
+                    i3 = 0;
+                }
             }
-        } else {
-            af0Var.b();
+            setMeasuredDimension(size, Math.max(0, (pl.q.y - pl.M(62.0f)) - (((int) (((int) (size / yr0Var.J)) * tw4Var.P)) * ((int) Math.ceil(i3 / yr0Var.J)))));
+            return;
         }
-    }
-
-    @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
-        return new od9(new pw4(this.x.getContext(), (byte) 0));
+        setMeasuredDimension(size, i5);
     }
 }

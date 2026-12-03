@@ -2,10 +2,10 @@ package defpackage;
 
 import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 public final class qnf extends AbstractOwnableSynchronizer implements Runnable {
-    public final ecc a;
+    public final fcc a;
 
-    public qnf(ecc eccVar) {
-        this.a = eccVar;
+    public qnf(fcc fccVar) {
+        this.a = fccVar;
     }
 
     public static void a(qnf qnfVar, Thread thread) {

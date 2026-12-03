@@ -6,7 +6,7 @@ import android.util.Log;
 public final class WidgetEnginePreload implements ZygotePreload {
     public void doPreload(ApplicationInfo applicationInfo) {
         try {
-            WidgetEngineService.e(applicationInfo.sourceDir);
+            WidgetEngineService.f(applicationInfo.sourceDir);
         } catch (Throwable th) {
             Log.e("WidgetEngine", "app zygote preload failed", th);
         }

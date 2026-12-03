@@ -1,45 +1,89 @@
 package defpackage;
 
-import j$.util.Objects;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 public final class i30 {
-    public static final i30 e = new i30(-1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public final te9 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public boolean d;
 
-    public i30(int i, int i2, int i3) {
-        int i4;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        if (gic.N(i3)) {
-            i4 = gic.u(i3) * i2;
-        } else {
-            i4 = -1;
-        }
-        this.d = i4;
+    public i30(te9 te9Var) {
+        this.a = te9Var;
+        j30 j30Var = j30.e;
+        this.d = false;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof i30)) {
-            return false;
-        }
-        i30 i30Var = (i30) obj;
-        if (this.a == i30Var.a && this.b == i30Var.b && this.c == i30Var.c) {
+    public final int a() {
+        return this.c.length - 1;
+    }
+
+    public final boolean b() {
+        if (this.d && ((n30) this.b.get(a())).a() && !this.c[a()].hasRemaining()) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
+    public final boolean c() {
+        return !this.b.isEmpty();
     }
 
-    public final String toString() {
-        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
+    public final void d(ByteBuffer byteBuffer) {
+        boolean z;
+        ByteBuffer byteBuffer2;
+        boolean z2;
+        for (boolean z3 = true; z3; z3 = z) {
+            z = false;
+            for (int i = 0; i <= a(); i++) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    n30 n30Var = (n30) arrayList.get(i);
+                    if (n30Var.a()) {
+                        if (!this.c[i].hasRemaining() && i < a()) {
+                            ((n30) arrayList.get(i + 1)).f();
+                        }
+                    } else {
+                        if (i > 0) {
+                            byteBuffer2 = this.c[i - 1];
+                        } else if (byteBuffer.hasRemaining()) {
+                            byteBuffer2 = byteBuffer;
+                        } else {
+                            byteBuffer2 = n30.a;
+                        }
+                        n30Var.d(byteBuffer2);
+                        this.c[i] = n30Var.b();
+                        if (byteBuffer2.remaining() - byteBuffer2.remaining() <= 0 && !this.c[i].hasRemaining()) {
+                            z2 = false;
+                        } else {
+                            z2 = true;
+                        }
+                        z |= z2;
+                    }
+                }
+            }
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof i30) {
+                te9 te9Var = ((i30) obj).a;
+                te9 te9Var2 = this.a;
+                if (te9Var2.d == te9Var.d) {
+                    for (int i = 0; i < te9Var2.d; i++) {
+                        if (te9Var2.get(i) == te9Var.get(i)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

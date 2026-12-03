@@ -1,4 +1,3 @@
 package defpackage;
-public interface jv4 extends av4 {
-    int getArity();
+public interface jv4 extends cv4 {
 }

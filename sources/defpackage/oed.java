@@ -4,15 +4,15 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.concurrent.TimeUnit;
-public final class oed implements qb8 {
+public final class oed implements rb8 {
     public final BasePendingResult a;
     public final TaskCompletionSource b;
-    public final rb8 c;
+    public final sb8 c;
 
-    public oed(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, rb8 rb8Var) {
+    public oed(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, sb8 sb8Var) {
         this.a = basePendingResult;
         this.b = taskCompletionSource;
-        this.c = rb8Var;
+        this.c = sb8Var;
     }
 
     @Override

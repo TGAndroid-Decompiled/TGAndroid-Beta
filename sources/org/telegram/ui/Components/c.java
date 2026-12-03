@@ -29,9 +29,9 @@ public final class c {
     public final boolean b(float[] fArr) {
         float f;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        fb9 fb9Var = chatActivityEnterView.i1;
+        gb9 gb9Var = chatActivityEnterView.i1;
         boolean z = false;
-        if (fb9Var != null && chatActivityEnterView.Q3 != null && fb9Var.getVisibility() == 0) {
+        if (gb9Var != null && chatActivityEnterView.Q3 != null && gb9Var.getVisibility() == 0) {
             fArr[0] = chatActivityEnterView.i1.getAudioLeft();
             z = true;
             fArr[1] = chatActivityEnterView.i1.getAudioRight();
@@ -47,7 +47,7 @@ public final class c {
 
     public final boolean c() {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.u3 && chatActivityEnterView.Q3 == null && !MediaController.y().H()) {
+        if (!chatActivityEnterView.u3 && chatActivityEnterView.Q3 == null && !MediaController.z().I()) {
             return false;
         }
         return true;
@@ -57,9 +57,9 @@ public final class c {
         int i = ChatActivityEnterView.Y7;
         ChatActivityEnterView chatActivityEnterView = this.a;
         if (chatActivityEnterView.u3 && !chatActivityEnterView.N2 && !chatActivityEnterView.Y2) {
-            if ((!chatActivityEnterView.T2 || !chatActivityEnterView.d1) && chatActivityEnterView.z0 && !chatActivityEnterView.l1 && chatActivityEnterView.E3 != null && chatActivityEnterView.F0 != null && !MediaController.y().I()) {
-                cp3 cp3Var = chatActivityEnterView.j1;
-                if ((cp3Var == null || !cp3Var.q()) && !chatActivityEnterView.T1) {
+            if ((!chatActivityEnterView.T2 || !chatActivityEnterView.d1) && chatActivityEnterView.z0 && !chatActivityEnterView.l1 && chatActivityEnterView.E3 != null && chatActivityEnterView.F0 != null && !MediaController.z().J()) {
+                dp3 dp3Var = chatActivityEnterView.j1;
+                if ((dp3Var == null || !dp3Var.q()) && !chatActivityEnterView.T1) {
                     return true;
                 }
                 return false;
@@ -71,12 +71,12 @@ public final class c {
 
     public final void e() {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        if (chatActivityEnterView.u3 && !MediaController.y().I()) {
+        if (chatActivityEnterView.u3 && !MediaController.z().J()) {
             ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
             if (recordCircle != null && ChatActivityEnterView.this.j5) {
                 chatActivityEnterView.x4 = true;
             }
-            MediaController.y().G0(chatActivityEnterView.P);
+            MediaController.z().H0(chatActivityEnterView.P);
             chatActivityEnterView.O3.z0(0);
             ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
             if (slideTextView != null) {
@@ -85,16 +85,16 @@ public final class c {
         }
     }
 
-    public final void f(Object obj, String str, pic picVar) {
-        if (!(obj instanceof zn3)) {
-            picVar.a(null);
+    public final void f(Object obj, String str, qic qicVar) {
+        if (!(obj instanceof ao3)) {
+            qicVar.a(null);
             return;
         }
         int i = ChatActivityEnterView.Y7;
-        cp3 D0 = this.a.D0();
-        D0.n();
+        dp3 C0 = this.a.C0();
+        C0.n();
         long uptimeMillis = SystemClock.uptimeMillis();
-        D0.H.a((zn3) obj, str, new h12(D0, uptimeMillis, picVar));
+        C0.H.a((ao3) obj, str, new i12(C0, uptimeMillis, qicVar));
     }
 
     public final void g(float f, float f2) {
@@ -105,18 +105,18 @@ public final class c {
         int[] iArr2;
         int i = ChatActivityEnterView.Y7;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        osa osaVar = chatActivityEnterView.b2;
+        psa psaVar = chatActivityEnterView.b2;
         RectF rectF = chatActivityEnterView.G4;
         if (chatActivityEnterView.D2 != null) {
             boolean z = true;
-            if (!Float.isNaN(f) && !rectF.isEmpty() && osaVar != null) {
+            if (!Float.isNaN(f) && !rectF.isEmpty() && psaVar != null) {
                 chatActivityEnterView.D2.getLocationInWindow(new int[2]);
-                osaVar.getLocationInWindow(new int[2]);
+                psaVar.getLocationInWindow(new int[2]);
                 f3 = Math.min(0.0f, f - (rectF.centerY() + (((iArr[1] - iArr2[1]) - chatActivityEnterView.D2.getTranslationY()) + chatActivityEnterView.c6)));
                 float i2 = Utilities.i(f2, 1.0f, 0.0f);
                 if (f3 > -1.0f) {
                     f3 = 0.0f;
-                } else if (f3 > (-ol.M(90.0f))) {
+                } else if (f3 > (-pl.M(90.0f))) {
                     f3 *= (3.0f - (i2 * 2.0f)) * i2 * i2;
                 } else {
                     if (i2 < 0.42f) {
@@ -128,7 +128,7 @@ public final class c {
                     } else {
                         float f8 = (i2 - 0.42f) / 0.58000004f;
                         float f9 = 1.0f - f8;
-                        float v = (cq1.v(f9, f9, f9, 1.0f) * 0.25f) + 0.75f;
+                        float v = (dq1.v(f9, f9, f9, 1.0f) * 0.25f) + 0.75f;
                         f5 = Math.min(1.0f, f8 * 1.4f);
                         f4 = v;
                     }

@@ -1,32 +1,26 @@
 package defpackage;
-public final class ea0 {
-    public ga0 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+public final class ea0 extends r13 {
+    public final String a;
 
-    public final fa0 a() {
-        ga0 ga0Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (ga0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new fa0(ga0Var, str, str2, this.d);
+    public ea0(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" rolloutVariant");
+        if (obj instanceof r13) {
+            return this.a.equals(((ea0) ((r13) obj)).a);
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
-        }
-        if (this.c == null) {
-            sb.append(" parameterValue");
-        }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
-        }
-        jnb.g(wt2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return a10.k(new StringBuilder("Log{content="), this.a, "}");
     }
 }

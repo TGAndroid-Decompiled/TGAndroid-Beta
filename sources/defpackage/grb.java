@@ -1,372 +1,229 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Canvas;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.style.AbsoluteSizeSpan;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-public final class grb extends qp5 {
-    public final String b;
-    public final is5 c;
+import java.util.HashSet;
+public class grb extends FrameLayout implements ptb {
+    public final vf1 a;
+    public final la6 b;
+    public int c;
+    public Integer d;
+    public int e;
+    public int f;
+    public int h;
+    public boolean n;
+    public CharSequence r;
+    public final stb s;
+    public int w;
 
-    public grb(String str, String str2, se9 se9Var) {
-        super(str);
-        v2f.f(!se9Var.isEmpty());
-        this.b = str2;
-        is5 q = is5.q(se9Var);
-        this.c = q;
-        String str3 = (String) q.get(0);
-    }
-
-    public static ArrayList d(String str) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (str.length() >= 10) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
-                return arrayList;
-            } else if (str.length() >= 7) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                return arrayList;
-            } else {
-                if (str.length() >= 4) {
-                    arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                }
-                return arrayList;
-            }
-        } catch (NumberFormatException unused) {
-            return new ArrayList();
-        }
-    }
-
-    @Override
-    public final void b(hx6 hx6Var) {
-        char c;
-        String str = this.a;
-        switch (str.hashCode()) {
-            case 82815:
-                if (str.equals("TAL")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82878:
-                if (str.equals("TCM")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82897:
-                if (str.equals("TDA")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83253:
-                if (str.equals("TP1")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83254:
-                if (str.equals("TP2")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83255:
-                if (str.equals("TP3")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83341:
-                if (str.equals("TRK")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83378:
-                if (str.equals("TT2")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83536:
-                if (str.equals("TXT")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83552:
-                if (str.equals("TYE")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2567331:
-                if (str.equals("TALB")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569357:
-                if (str.equals("TCOM")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569358:
-                if (str.equals("TCON")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569891:
-                if (str.equals("TDAT")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570401:
-                if (str.equals("TDRC")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570410:
-                if (str.equals("TDRL")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2571565:
-                if (str.equals("TEXT")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2575251:
-                if (str.equals("TIT2")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581512:
-                if (str.equals("TPE1")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581513:
-                if (str.equals("TPE2")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581514:
-                if (str.equals("TPE3")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581856:
-                if (str.equals("TPOS")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2583398:
-                if (str.equals("TRCK")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2584864:
-                if (str.equals("TSST")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2590194:
-                if (str.equals("TYER")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        Integer num = null;
-        is5 is5Var = this.c;
-        try {
-            switch (c) {
-                case 0:
-                case '\n':
-                    hx6Var.c = (CharSequence) is5Var.get(0);
-                    return;
-                case 1:
-                case 11:
-                    hx6Var.A = (CharSequence) is5Var.get(0);
-                    return;
-                case 2:
-                case '\r':
-                    String str2 = (String) is5Var.get(0);
-                    int parseInt = Integer.parseInt(str2.substring(2, 4));
-                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
-                    hx6Var.u = Integer.valueOf(parseInt);
-                    hx6Var.v = Integer.valueOf(parseInt2);
-                    return;
-                case 3:
-                case 18:
-                    hx6Var.b = (CharSequence) is5Var.get(0);
-                    return;
-                case 4:
-                case 19:
-                    hx6Var.d = (CharSequence) is5Var.get(0);
-                    return;
-                case 5:
-                case 20:
-                    hx6Var.B = (CharSequence) is5Var.get(0);
-                    return;
-                case 6:
-                case 22:
-                    String str3 = gic.a;
-                    String[] split = ((String) is5Var.get(0)).split("/", -1);
-                    int parseInt3 = Integer.parseInt(split[0]);
-                    if (split.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split[1]));
-                    }
-                    hx6Var.o = Integer.valueOf(parseInt3);
-                    hx6Var.p = num;
-                    return;
-                case 7:
-                case 17:
-                    hx6Var.a = (CharSequence) is5Var.get(0);
-                    return;
-                case '\b':
-                case 16:
-                    hx6Var.z = (CharSequence) is5Var.get(0);
-                    return;
-                case '\t':
-                case 24:
-                    hx6Var.t = Integer.valueOf(Integer.parseInt((String) is5Var.get(0)));
-                    return;
-                case '\f':
-                    Integer f = twe.f((String) is5Var.get(0));
-                    if (f == null) {
-                        hx6Var.F = (CharSequence) is5Var.get(0);
-                        return;
-                    }
-                    String a = rp5.a(f.intValue());
-                    if (a != null) {
-                        hx6Var.F = a;
-                        return;
-                    }
-                    return;
-                case 14:
-                    ArrayList d = d((String) is5Var.get(0));
-                    int size = d.size();
-                    if (size != 1) {
-                        if (size != 2) {
-                            if (size == 3) {
-                                hx6Var.v = (Integer) d.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        hx6Var.u = (Integer) d.get(1);
-                    }
-                    hx6Var.t = (Integer) d.get(0);
-                    return;
-                case 15:
-                    ArrayList d2 = d((String) is5Var.get(0));
-                    int size2 = d2.size();
-                    if (size2 != 1) {
-                        if (size2 != 2) {
-                            if (size2 == 3) {
-                                hx6Var.y = (Integer) d2.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        hx6Var.x = (Integer) d2.get(1);
-                    }
-                    hx6Var.w = (Integer) d2.get(0);
-                    return;
-                case 21:
-                    String str4 = gic.a;
-                    String[] split2 = ((String) is5Var.get(0)).split("/", -1);
-                    int parseInt4 = Integer.parseInt(split2[0]);
-                    if (split2.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split2[1]));
-                    }
-                    hx6Var.D = Integer.valueOf(parseInt4);
-                    hx6Var.E = num;
-                    return;
-                case 23:
-                    hx6Var.C = (CharSequence) is5Var.get(0);
-                    return;
-                default:
-                    return;
-            }
-        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && grb.class == obj.getClass()) {
-                grb grbVar = (grb) obj;
-                if (this.a.equals(grbVar.a) && Objects.equals(this.b, grbVar.b) && this.c.equals(grbVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int j = wt2.j(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
+    public grb(int i, stb stbVar, Context context) {
+        super(context);
+        int i2;
+        this.c = wtb.J6;
+        this.e = 10;
+        this.f = 17;
+        this.s = stbVar;
+        la6 la6Var = new la6(this);
+        this.b = la6Var;
+        vf1 vf1Var = new vf1(this, context, la6Var, stbVar);
+        this.a = vf1Var;
+        vf1Var.setTextSize(1, 14.0f);
+        if (qf6.a0) {
+            i2 = 5;
         } else {
-            i = 0;
+            i2 = 3;
         }
-        return this.c.hashCode() + ((j + i) * 31);
+        vf1Var.setGravity(i2);
+        vf1Var.setPadding(0, pl.M(10.0f), 0, pl.M(17.0f));
+        vf1Var.setMovementMethod(LinkMovementMethod.getInstance());
+        int i3 = wtb.B6;
+        uub.X(vf1Var, i3, stbVar);
+        int v0 = wtb.v0(i3, stbVar);
+        this.w = v0;
+        vf1Var.setEmojiColor(v0);
+        uub.G(vf1Var, this.c, stbVar);
+        vf1Var.setImportantForAccessibility(2);
+        float f = i;
+        addView(vf1Var, sye.d(-1, -2.0f, (qf6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
+        this.n = qf6.a0;
+        setWillNotDraw(false);
+    }
+
+    public final void c(ArrayList arrayList, boolean z) {
+        float f = 0.5f;
+        vf1 vf1Var = this.a;
+        if (arrayList != null) {
+            if (z) {
+                f = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(vf1Var, View.ALPHA, f));
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        vf1Var.setAlpha(f);
+    }
+
+    public int getFixedSize() {
+        return this.h;
+    }
+
+    public CharSequence getText() {
+        return this.a.getText();
+    }
+
+    public oa6 getTextView() {
+        return this.a;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": description=" + this.b + ": values=" + this.c;
+    public final void onDraw(Canvas canvas) {
+        la6 la6Var = this.b;
+        if (la6Var != null) {
+            canvas.save();
+            vf1 vf1Var = this.a;
+            canvas.translate(vf1Var.getLeft(), vf1Var.getTop());
+            if (la6Var.g(canvas)) {
+                invalidate();
+            }
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(TextView.class.getName());
+        accessibilityNodeInfo.setText(this.r);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.h;
+        if (i3 == -1) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 1073741824);
+        } else if (i3 != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(this.h), 1073741824));
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+        }
+    }
+
+    public void setBottomPadding(int i) {
+        this.f = i;
+    }
+
+    public void setFixedSize(int i) {
+        this.h = i;
+    }
+
+    public void setLinkTextColorKey(int i) {
+        this.c = i;
+    }
+
+    public void setLinkTextRippleColor(Integer num) {
+        this.d = num;
+    }
+
+    public void setText(CharSequence charSequence) {
+        if (!TextUtils.equals(charSequence, this.r)) {
+            this.r = charSequence;
+            vf1 vf1Var = this.a;
+            if (charSequence == null) {
+                vf1Var.setPadding(0, pl.M(2.0f), 0, 0);
+            } else {
+                vf1Var.setPadding(0, pl.M(this.e), 0, pl.M(this.f));
+            }
+            SpannableString spannableString = null;
+            if (charSequence != null) {
+                int length = charSequence.length();
+                for (int i = 0; i < length - 1; i++) {
+                    if (charSequence.charAt(i) == '\n') {
+                        int i2 = i + 1;
+                        if (charSequence.charAt(i2) == '\n') {
+                            if (spannableString == null) {
+                                spannableString = new SpannableString(charSequence);
+                            }
+                            spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
+                        }
+                    }
+                }
+            }
+            if (spannableString != null) {
+                charSequence = spannableString;
+            }
+            vf1Var.setText(charSequence);
+        }
+    }
+
+    public void setTextColor(int i) {
+        vf1 vf1Var = this.a;
+        ColorStateList linkTextColors = vf1Var.getLinkTextColors();
+        tub tubVar = uub.a;
+        vf1Var.setTag(2131296711, null);
+        uub.G(vf1Var, this.c, this.s);
+        if (linkTextColors != null) {
+            vf1Var.setLinkTextColor(linkTextColors);
+        }
+        vf1Var.setTextColor(i);
+    }
+
+    public void setTextColorByKey(int i) {
+        stb stbVar = this.s;
+        vf1 vf1Var = this.a;
+        uub.X(vf1Var, i, stbVar);
+        vf1Var.setTag(Integer.valueOf(i));
+    }
+
+    public void setTextGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setTopPadding(int i) {
+        this.e = i;
+    }
+
+    public void updateColors() {
+        try {
+            int v0 = wtb.v0(wtb.B6, this.s);
+            vf1 vf1Var = this.a;
+            if (vf1Var != null && v0 != this.w) {
+                this.w = v0;
+                vf1Var.setEmojiColor(v0);
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    public void a() {
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b() {
+    }
+
+    public grb(Context context, stb stbVar) {
+        this(24, stbVar, context);
+    }
+
+    public grb(Context context) {
+        this(24, null, context);
     }
 }

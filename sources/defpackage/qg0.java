@@ -1,14 +1,55 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public abstract class qg0 {
-    public int a;
-    public int b;
-    public int c;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
+public abstract class qg0 implements h93 {
+    private n93 dataSpec;
+    private final boolean isNetwork;
+    private int listenerCount;
+    private final ArrayList<t8c> listeners = new ArrayList<>(1);
 
-    public final int a() {
-        return this.b + 1 + this.c;
+    public qg0(boolean z) {
+        this.isNetwork = z;
     }
 
-    public abstract void b(ByteBuffer byteBuffer);
+    @Override
+    public final void addTransferListener(t8c t8cVar) {
+        t8cVar.getClass();
+        if (!this.listeners.contains(t8cVar)) {
+            this.listeners.add(t8cVar);
+            this.listenerCount++;
+        }
+    }
+
+    public final void bytesTransferred(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qg0.bytesTransferred(int):void");
+    }
+
+    @Override
+    public Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
+    }
+
+    public final void transferEnded() {
+        n93 n93Var = this.dataSpec;
+        String str = hic.a;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((lc3) this.listeners.get(i)).g(n93Var, this.isNetwork);
+        }
+        this.dataSpec = null;
+    }
+
+    public final void transferInitializing(n93 n93Var) {
+        for (int i = 0; i < this.listenerCount; i++) {
+            this.listeners.get(i).getClass();
+        }
+    }
+
+    public final void transferStarted(n93 n93Var) {
+        this.dataSpec = n93Var;
+        for (int i = 0; i < this.listenerCount; i++) {
+            ((lc3) this.listeners.get(i)).h(n93Var, this.isNetwork);
+        }
+    }
 }

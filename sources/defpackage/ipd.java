@@ -6,30 +6,30 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 public final class ipd {
-    public static final ii6 i = new ii6("SessionTransController", null);
-    public final le1 a;
-    public nfa f;
-    public ta1 g;
-    public tfa h;
+    public static final ki6 i = new ki6("SessionTransController", null);
+    public final me1 a;
+    public ofa f;
+    public ua1 g;
+    public ufa h;
     public final Set b = DesugarCollections.synchronizedSet(new HashSet());
     public byte e = 0;
-    public final ke9 c = new ke9(Looper.getMainLooper(), (byte) 3);
+    public final le9 c = new le9(Looper.getMainLooper(), (byte) 3);
     public final uod d = new uod(this, (byte) 0);
 
-    public ipd(le1 le1Var) {
-        this.a = le1Var;
+    public ipd(me1 me1Var) {
+        this.a = me1Var;
     }
 
-    public final ef9 a() {
-        nfa nfaVar = this.f;
-        ii6 ii6Var = i;
-        if (nfaVar == null) {
-            ii6Var.b("skip transferring as SessionManager is null", new Object[0]);
+    public final ff9 a() {
+        ofa ofaVar = this.f;
+        ki6 ki6Var = i;
+        if (ofaVar == null) {
+            ki6Var.b("skip transferring as SessionManager is null", new Object[0]);
             return null;
         }
-        me1 c = nfaVar.c();
+        ne1 c = ofaVar.c();
         if (c == null) {
-            ii6Var.b("skip transferring as CastSession is null", new Object[0]);
+            ki6Var.b("skip transferring as CastSession is null", new Object[0]);
             return null;
         }
         u2f.e("Must be called from the main thread.");
@@ -38,14 +38,14 @@ public final class ipd {
 
     public final void b(int i2) {
         boolean z;
-        ta1 ta1Var = this.g;
-        if (ta1Var != null) {
-            ta1Var.d = true;
-            va1 va1Var = ta1Var.b;
-            if (va1Var != null && va1Var.b.cancel(true)) {
-                ta1Var.a = null;
-                ta1Var.b = null;
-                ta1Var.c = null;
+        ua1 ua1Var = this.g;
+        if (ua1Var != null) {
+            ua1Var.d = true;
+            wa1 wa1Var = ua1Var.b;
+            if (wa1Var != null && wa1Var.b.cancel(true)) {
+                ua1Var.a = null;
+                ua1Var.b = null;
+                ua1Var.c = null;
             }
         }
         i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
@@ -69,16 +69,16 @@ public final class ipd {
                     l3fVar.i = false;
                     break;
                 default:
-                    uj8 uj8Var = new uj8(11);
-                    uj8Var.b = Integer.valueOf(i2);
-                    rn2 rn2Var = (rn2) fyeVar.b;
-                    if (((zhd) rn2Var.c).c == 2) {
+                    vj8 vj8Var = new vj8(11);
+                    vj8Var.b = Integer.valueOf(i2);
+                    sn2 sn2Var = (sn2) fyeVar.b;
+                    if (((zhd) sn2Var.c).c == 2) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    uj8Var.c = Boolean.valueOf(z);
-                    rn2.L(rn2Var, new etf(uj8Var));
+                    vj8Var.c = Boolean.valueOf(z);
+                    sn2.L(sn2Var, new etf(vj8Var));
                     break;
             }
         }

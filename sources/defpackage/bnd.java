@@ -1,3 +1,3 @@
 package defpackage;
-public final class bnd extends mad implements uo5 {
+public final class bnd extends mad implements wo5 {
 }

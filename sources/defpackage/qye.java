@@ -42,7 +42,7 @@ public abstract class qye implements Cloneable {
         } catch (m0f e) {
             throw e;
         } catch (IOException e2) {
-            qkc.f("Reading from byte array should not throw IOException.", e2);
+            rkc.f("Reading from byte array should not throw IOException.", e2);
         } catch (IndexOutOfBoundsException unused) {
             throw m0f.a();
         }

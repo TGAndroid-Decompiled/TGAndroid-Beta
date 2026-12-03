@@ -1,28 +1,53 @@
 package defpackage;
 
 import android.app.Activity;
-import java.util.ArrayList;
-public final class m2a extends jm3 {
-    public final yk3 l0;
+public final class m2a extends t8b {
+    public final byte L;
+    public final zk3 M;
 
-    public m2a(yk3 yk3Var, lc9 lc9Var, Activity activity, int i, int i2) {
-        super(lc9Var, activity, i, i2, false, null);
-        this.l0 = yk3Var;
+    public m2a(zk3 zk3Var, Activity activity, mn4 mn4Var, byte b) {
+        super(activity, mn4Var, 1, null);
+        this.L = b;
+        this.M = zk3Var;
     }
 
     @Override
-    public final void O(boolean z) {
-        boolean z2;
-        ArrayList arrayList;
-        super.O(z);
-        l2a l2aVar = this.l0.o0;
-        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final void setVisibility(int i) {
+        byte b = this.L;
+        zk3 zk3Var = this.M;
+        switch (b) {
+            case 0:
+                if (zk3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 1:
+                if (zk3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            case 2:
+                if (zk3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
+            default:
+                if (zk3Var.P0.getTag() != null) {
+                    super.setVisibility(8);
+                    return;
+                } else {
+                    super.setVisibility(i);
+                    return;
+                }
         }
-        l2aVar.e(z2, z);
-        l2aVar.d.setText(of6.M0(2131747885, null));
-        l2aVar.e.setVisibility(8);
     }
 }

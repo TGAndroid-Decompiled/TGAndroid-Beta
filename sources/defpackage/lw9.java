@@ -1,55 +1,62 @@
 package defpackage;
 
-import android.widget.OverScroller;
-import org.telegram.ui.ActionBar.a;
-public final class lw9 implements Runnable {
-    public final byte a;
-    public final mw9 b;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class lw9 implements x25, im0 {
+    public final RenderNode a;
+    public final jk9 b;
+    public boolean c;
 
-    public lw9(mw9 mw9Var, byte b) {
-        this.a = b;
-        this.b = mw9Var;
+    public lw9(jk9 jk9Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = jk9Var;
+        float max = Math.max(0.0f, ((((pl.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
+    }
+
+    public final void a(int i, int i2) {
+        if (!this.c && i > 0 && i2 > 0 && f25.f().a) {
+            int i3 = (i + 4) / 5;
+            int i4 = (i2 + 4) / 5;
+            this.a.setPosition(0, 0, i3, i4);
+            this.c = true;
+            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+            try {
+                beginRecording.scale(0.2f, 0.2f);
+                this.b.k(beginRecording);
+            } finally {
+                this.a.endRecording();
+                this.c = false;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        float f;
-        byte b = this.a;
-        mw9 mw9Var = this.b;
-        switch (b) {
-            case 0:
-                mw9Var.requestLayout();
-                return;
-            default:
-                nw9 nw9Var = mw9Var.P;
-                OverScroller overScroller = mw9Var.r;
-                float f2 = 0.0f;
-                if (overScroller.computeScrollOffset()) {
-                    int currY = overScroller.getCurrY();
-                    float f3 = -mw9Var.f();
-                    float f4 = currY;
-                    mw9Var.k(f4);
-                    if ((f4 <= f3 || currY >= 0) && !overScroller.isFinished()) {
-                        if (currY >= 0) {
-                            f = Math.min(overScroller.getCurrVelocity(), ol.M(1200.0f));
-                        } else {
-                            f = -Math.min(overScroller.getCurrVelocity(), ol.M(2400.0f));
-                        }
-                        overScroller.abortAnimation();
-                        if (currY < 0) {
-                            f2 = f3;
-                        }
-                        mw9Var.l(f2, f, 380.0f);
-                        return;
-                    }
-                    mw9Var.postOnAnimation(mw9Var.s);
-                    return;
-                }
-                if (nw9Var.e0 + nw9Var.i0 < a.getCurrentActionBarHeight() + nw9Var.R.b && nw9Var.i0 > (-mw9Var.f())) {
-                    mw9Var.l(-mw9Var.f(), 0.0f, 180.0f);
-                    return;
-                }
-                return;
+    public final hm0 b() {
+        return new kw9(this);
+    }
+
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (f25.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
         }
+        canvas.restore();
+    }
+
+    @Override
+    public final void c(hm0 hm0Var) {
     }
 }

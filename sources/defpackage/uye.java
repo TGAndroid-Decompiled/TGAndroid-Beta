@@ -19,13 +19,13 @@ public abstract class uye extends xoe {
         try {
             return method.invoke(uyeVar, objArr);
         } catch (IllegalAccessException e) {
-            qkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
+            rkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
             if (!(cause instanceof RuntimeException)) {
                 if (!(cause instanceof Error)) {
-                    qkc.f("Unexpected exception thrown by generated accessor method.", cause);
+                    rkc.f("Unexpected exception thrown by generated accessor method.", cause);
                     return null;
                 }
                 throw ((Error) cause);
@@ -41,7 +41,7 @@ public abstract class uye extends xoe {
                 Class.forName(cls.getName(), true, cls.getClassLoader());
                 uyeVar = zzd.get(cls);
             } catch (ClassNotFoundException e) {
-                xt3.f("Class initialization cannot fail.", e);
+                yt3.f("Class initialization cannot fail.", e);
                 return null;
             }
         }
@@ -52,10 +52,10 @@ public abstract class uye extends xoe {
                     zzd.put(cls, uyeVar2);
                     return uyeVar2;
                 }
-                jnb.c();
+                knb.c();
                 return null;
             } catch (InstantiationException e2) {
-                bqa.k(e2);
+                cqa.k(e2);
                 return null;
             }
         }

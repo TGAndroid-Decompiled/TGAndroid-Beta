@@ -1,28 +1,25 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 public final class f71 implements Runnable {
     public final byte a;
-    public final x71 b;
-    public final p c;
-    public final n71 d;
+    public final y71 b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final c81 f;
 
-    public f71(x71 x71Var, p pVar, n71 n71Var, byte b) {
+    public f71(y71 y71Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, c81 c81Var, byte b) {
         this.a = b;
-        this.b = x71Var;
-        this.c = pVar;
-        this.d = n71Var;
+        this.b = y71Var;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = c81Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                Utilities.e.c(new f71(this.b, this.c, this.d, (byte) 1));
-                return;
-            default:
-                this.b.g0(this.c, this.d);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f71.run():void");
     }
 }

@@ -12,13 +12,13 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
-public final class ifd extends m35 {
+public final class ifd extends o35 {
     public final GoogleSignInOptions F;
 
-    public ifd(Context context, Looper looper, yf4 yf4Var, GoogleSignInOptions googleSignInOptions, t35 t35Var, u35 u35Var) {
-        super(91, yf4Var, t35Var, u35Var, context, looper);
-        m45 m45Var;
-        Set<Scope> set = (Set) yf4Var.c;
+    public ifd(Context context, Looper looper, ag4 ag4Var, GoogleSignInOptions googleSignInOptions, v35 v35Var, w35 w35Var) {
+        super(91, ag4Var, v35Var, w35Var, context, looper);
+        o45 o45Var;
+        Set<Scope> set = (Set) ag4Var.c;
         if (googleSignInOptions != null) {
             ?? obj = new Object();
             obj.a = new HashSet();
@@ -32,32 +32,32 @@ public final class ifd extends m35 {
             obj.g = googleSignInOptions.n;
             obj.h = GoogleSignInOptions.c(googleSignInOptions.r);
             obj.i = googleSignInOptions.s;
-            m45Var = obj;
+            o45Var = obj;
         } else {
             ?? obj2 = new Object();
             obj2.a = new HashSet();
             obj2.h = new HashMap();
-            m45Var = obj2;
+            o45Var = obj2;
         }
-        m45Var.i = bfd.a();
+        o45Var.i = bfd.a();
         if (!set.isEmpty()) {
             for (Scope scope : set) {
-                HashSet hashSet = m45Var.a;
+                HashSet hashSet = o45Var.a;
                 hashSet.add(scope);
                 hashSet.addAll(Arrays.asList(new Scope[0]));
             }
         }
-        HashSet hashSet2 = m45Var.a;
+        HashSet hashSet2 = o45Var.a;
         if (hashSet2.contains(GoogleSignInOptions.F)) {
             Scope scope2 = GoogleSignInOptions.E;
             if (hashSet2.contains(scope2)) {
                 hashSet2.remove(scope2);
             }
         }
-        if (m45Var.d && (m45Var.f == null || !hashSet2.isEmpty())) {
+        if (o45Var.d && (o45Var.f == null || !hashSet2.isEmpty())) {
             hashSet2.add(GoogleSignInOptions.y);
         }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), m45Var.f, m45Var.d, m45Var.b, m45Var.c, m45Var.e, m45Var.g, m45Var.h, m45Var.i);
+        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), o45Var.f, o45Var.d, o45Var.b, o45Var.c, o45Var.e, o45Var.g, o45Var.h, o45Var.i);
     }
 
     @Override

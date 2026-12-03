@@ -1,26 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-public final class rk6 extends ql2 {
-    public final byte h;
-    public final uk6 n;
+import android.content.DialogInterface;
+public final class rk6 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final wk6 b;
 
-    public rk6(uk6 uk6Var, Context context, byte b) {
-        super(context);
-        this.h = b;
-        this.n = uk6Var;
+    public rk6(wk6 wk6Var, byte b) {
+        this.a = b;
+        this.b = wk6Var;
     }
 
     @Override
-    public final void a() {
-        byte b = this.h;
-        uk6 uk6Var = this.n;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        wk6 wk6Var = this.b;
         switch (b) {
             case 0:
-                uk6Var.h(null);
+                wk6Var.v0.finishFragment();
                 return;
             default:
-                uk6Var.h(null);
+                wk6Var.v0.finishFragment();
                 return;
         }
     }

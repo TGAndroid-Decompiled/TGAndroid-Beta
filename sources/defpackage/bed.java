@@ -30,7 +30,7 @@ public final class bed implements DialogInterface.OnClickListener {
                 return;
             default:
                 if (intent != null) {
-                    ((c76) obj).startActivityForResult(intent, 2);
+                    ((e76) obj).startActivityForResult(intent, 2);
                     return;
                 }
                 return;

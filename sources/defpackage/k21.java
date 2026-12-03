@@ -1,86 +1,38 @@
 package defpackage;
 
-import android.view.View;
+import android.graphics.Rect;
+import android.view.GestureDetector;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.ui.ActionBar.e;
-public final class k21 implements View.OnLayoutChangeListener {
-    public final boolean a;
-    public final t31 b;
+public final class k21 extends FrameLayout {
+    public final u31 E;
+    public final y21 a;
+    public final Rect b;
+    public final GestureDetector c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public final FrameLayout y;
 
-    public k21(t31 t31Var, boolean z) {
-        this.b = t31Var;
-        this.a = z;
+    public k21(u31 u31Var, y21 y21Var, FrameLayout frameLayout) {
+        super(y21Var.getContext());
+        this.E = u31Var;
+        this.y = frameLayout;
+        this.b = new Rect();
+        this.a = y21Var;
+        GestureDetector gestureDetector = new GestureDetector(y21Var.getContext(), new j31(this, y21Var));
+        this.c = gestureDetector;
+        gestureDetector.setIsLongpressEnabled(false);
+        addView(y21Var);
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        p21 p21Var;
-        int i9;
-        t31 t31Var = this.b;
-        x21 x21Var = t31Var.e;
-        x21Var.removeOnLayoutChangeListener(this);
-        if (t31Var.m) {
-            x21Var.onShow();
-            e eVar = t31Var.g;
-            boolean z = this.a;
-            if (z && (eVar instanceof ioc)) {
-                eVar = ((ioc) eVar).c0();
-            }
-            FrameLayout frameLayout = t31Var.h;
-            if (eVar == null || (p21Var = eVar.getBulletinDelegate()) == null) {
-                if (frameLayout != null) {
-                    Object tag = frameLayout.getTag(2131296353);
-                    if (tag instanceof p21) {
-                        p21Var = (p21) tag;
-                    }
-                }
-                p21Var = null;
-            }
-            t31Var.q = p21Var;
-            if (p21Var == null && eVar != null) {
-                p21Var = new wg0(eVar, (byte) 1);
-                t31Var.q = p21Var;
-            }
-            mva mvaVar = t31Var.d;
-            if (mvaVar == null || !mvaVar.f) {
-                if (p21Var != null) {
-                    i9 = p21Var.e(t31Var.a);
-                } else {
-                    i9 = 0;
-                }
-                t31Var.p = i9;
-            }
-            p21 p21Var2 = t31Var.q;
-            if (p21Var2 != null) {
-                p21Var2.g(t31Var);
-            }
-            if (eVar != null) {
-                eVar.setupBulletinGlass(t31Var);
-            }
-            if (yg7.e1().getBoolean("view_animations", true) && !t31Var.t) {
-                if (x21Var != null && t31Var.r == null) {
-                    t31Var.r = x21Var.createTransition();
-                }
-                x21Var.transitionRunningEnter = true;
-                x21Var.delegate = t31Var.q;
-                x21Var.invalidate();
-                w21 w21Var = t31Var.r;
-                Objects.requireNonNull(x21Var);
-                w21Var.c(x21Var, new h21(x21Var, (byte) 1), new ss0(this, (byte) 11), new j62((byte) 2, this, z));
-                return;
-            }
-            p21 p21Var3 = t31Var.q;
-            x21Var.delegate = p21Var3;
-            if (p21Var3 != null && !z) {
-                p21Var3.b(x21Var.getHeight());
-            }
-            t31Var.l();
-            x21Var.onEnterTransitionStart();
-            x21Var.onEnterTransitionEnd();
-            if (t31Var.v) {
-                t31Var.i(true);
-            }
-        }
+    public final boolean onTouchEvent(android.view.MotionEvent r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k21.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

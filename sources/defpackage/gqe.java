@@ -1,7 +1,7 @@
 package defpackage;
 
 import sun.misc.Unsafe;
-public final class gqe extends bgc {
+public final class gqe extends cgc {
     public final byte b;
 
     public gqe(Unsafe unsafe, byte b) {

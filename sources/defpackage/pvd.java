@@ -1,5 +1,5 @@
 package defpackage;
-public final class pvd extends ufc {
+public final class pvd extends vfc {
     public static final Object c = new Object();
     public Object b;
 
@@ -24,7 +24,7 @@ public final class pvd extends ufc {
             this.b = obj2;
             return obj;
         }
-        u95.m();
+        w95.o();
         return null;
     }
 }

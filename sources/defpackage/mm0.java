@@ -1,63 +1,101 @@
 package defpackage;
-public final class mm0 implements km0 {
-    public final byte a;
-    public final rtb b;
+public class mm0 implements zl0 {
+    public final stb a;
+    public lm0 b;
+    public lm0 c;
+    public lm0 d;
+    public lm0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public mm0(rtb rtbVar, byte b) {
-        this.a = b;
-        this.b = rtbVar;
+    public mm0(stb stbVar) {
+        this.a = stbVar;
+        float O = pl.O(1.0f);
+        float O2 = pl.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = pl.O(1.0f);
+        float O4 = pl.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
     }
 
     @Override
-    public final int l(rtb rtbVar, boolean z) {
-        float f;
-        float f2;
-        int i;
-        float f3;
-        int i2;
-        byte b = this.a;
-        rtb rtbVar2 = this.b;
-        switch (b) {
-            case 0:
-                if (!h0e.d(xgc.t0, rtbVar2)) {
-                    return lo2.o(wtb.v0(wtb.Je, rtbVar), 255);
-                }
-                if (fc6.e(262144)) {
-                    f = 0.85f;
-                } else {
-                    f = 0.76f;
-                }
-                return wtb.p1(f, wtb.v0(wtb.Je, rtbVar));
-            case 1:
-                if (!h0e.d(xgc.t0, rtbVar2)) {
-                    if (z) {
-                        i = wtb.s8;
-                    } else {
-                        i = wtb.Te;
-                    }
-                    return lo2.o(wtb.v0(i, rtbVar), 255);
-                }
-                if (fc6.e(262144)) {
-                    f2 = 0.85f;
-                } else {
-                    f2 = 0.76f;
-                }
-                return wtb.p1(f2, wtb.v0(wtb.Te, rtbVar));
-            default:
-                if (!h0e.d(xgc.t0, rtbVar2)) {
-                    if (z) {
-                        i2 = wtb.s8;
-                    } else {
-                        i2 = wtb.Te;
-                    }
-                    return lo2.o(wtb.v0(i2, rtbVar), 255);
-                }
-                if (fc6.e(262144)) {
-                    f3 = 0.85f;
-                } else {
-                    f3 = 0.76f;
-                }
-                return wtb.p1(f3, wtb.v0(wtb.Te, rtbVar));
+    public final float B0() {
+        return -1.0f;
+    }
+
+    @Override
+    public final int Q1() {
+        return a(this.e);
+    }
+
+    @Override
+    public int V() {
+        return a(this.c);
+    }
+
+    public final int a(lm0 lm0Var) {
+        boolean z = false;
+        if (lm0Var == null) {
+            return 0;
         }
+        stb stbVar = this.a;
+        if ((stbVar instanceof x73) || (stbVar == null ? wtb.I.o() : stbVar.b())) {
+            z = true;
+        }
+        return lm0Var.l(stbVar, z);
+    }
+
+    public float b() {
+        return this.r;
+    }
+
+    public float c() {
+        return this.n;
+    }
+
+    public final void d(int i, int i2) {
+        this.b = new km0(i2, i, (byte) 0);
+    }
+
+    public final void e(int i, int i2) {
+        this.d = new km0(i2, i, (byte) 0);
+    }
+
+    public final void f(int i, int i2) {
+        this.c = new km0(i2, i, (byte) 0);
+    }
+
+    @Override
+    public int m0() {
+        return 0;
+    }
+
+    @Override
+    public float m1() {
+        return 0.0f;
+    }
+
+    @Override
+    public int p1() {
+        return 0;
+    }
+
+    @Override
+    public int v0() {
+        return a(this.d);
+    }
+
+    @Override
+    public final float x0() {
+        return -1.0f;
+    }
+
+    @Override
+    public int x1() {
+        return a(this.b);
     }
 }

@@ -1,69 +1,39 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class aua implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+import java.nio.ByteBuffer;
+public final class aua extends o3 {
+    public static final gj4 f;
+    public static final gj4 h;
+    public float e;
 
-    public aua(Object obj) {
-        this.a = obj;
+    static {
+        va4 va4Var = new va4(aua.class, "SoundMediaHeaderBox.java");
+        f = va4Var.e(va4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
+        h = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = uwe.e(byteBuffer);
+        uwe.f(byteBuffer);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        wwe.c(byteBuffer, this.e);
+        wwe.d(0, byteBuffer);
     }
 
-    @Override
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof xdc)) {
-            return;
-        }
-        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
-    }
-
-    @Override
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() > 0 && (obj instanceof xdc)) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            if (i > i2) {
-                i = 0;
-            }
-            if (i3 > i4) {
-                i5 = i;
-                i6 = 0;
-                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-            }
-        }
-        i5 = i;
-        i6 = i3;
-        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-    }
-
-    @Override
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof xdc)) {
-            return;
-        }
-        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+    public final String toString() {
+        d5d b = va4.b(h, this, this);
+        kh9.a().getClass();
+        kh9.b(b);
+        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
+        dq1.r(va4.b(f, this, this));
+        sb.append(this.e);
+        sb.append("]");
+        return sb.toString();
     }
 }

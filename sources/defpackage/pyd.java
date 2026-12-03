@@ -5,13 +5,13 @@ import android.os.Parcelable;
 public final class pyd extends c4 {
     public static final Parcelable.Creator<pyd> CREATOR = new z0e((byte) 15);
     public final long a;
-    public final hi5[] b;
+    public final ji5[] b;
     public final int c;
     public final boolean d;
 
-    public pyd(long j, hi5[] hi5VarArr, int i, boolean z) {
+    public pyd(long j, ji5[] ji5VarArr, int i, boolean z) {
         this.a = j;
-        this.b = hi5VarArr;
+        this.b = ji5VarArr;
         this.d = z;
         if (z) {
             this.c = i;

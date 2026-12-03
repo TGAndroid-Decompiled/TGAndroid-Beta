@@ -1,3 +1,3 @@
 package defpackage;
-public interface d16 extends x06 {
+public interface d16 extends a16 {
 }

@@ -59,25 +59,25 @@ public class ColorPicker$RadioButton extends View {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float M = ol.M(15.0f);
+        float M = pl.M(15.0f);
         float measuredWidth = getMeasuredWidth() * 0.5f;
         float measuredHeight = getMeasuredHeight() * 0.5f;
         int i = this.e;
         Paint paint = this.a;
         paint.setColor(i);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ol.M(3.0f));
+        paint.setStrokeWidth(pl.M(3.0f));
         paint.setAlpha(Math.round(this.c * 255.0f));
         canvas.drawCircle(measuredWidth, measuredHeight, M - (paint.getStrokeWidth() * 0.5f), paint);
         paint.setAlpha(255);
         paint.setStyle(Paint.Style.FILL);
-        canvas.drawCircle(measuredWidth, measuredHeight, M - (ol.M(5.0f) * this.c), paint);
+        canvas.drawCircle(measuredWidth, measuredHeight, M - (pl.M(5.0f) * this.c), paint);
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(of6.M0(2131751972, null));
+        accessibilityNodeInfo.setText(qf6.M0(2131751972, null));
         accessibilityNodeInfo.setClassName(Button.class.getName());
         accessibilityNodeInfo.setChecked(this.d);
         accessibilityNodeInfo.setCheckable(true);
@@ -86,7 +86,7 @@ public class ColorPicker$RadioButton extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), 1073741824));
     }
 
     public void setCheckedState(float f) {

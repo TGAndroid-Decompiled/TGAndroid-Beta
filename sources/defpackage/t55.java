@@ -1,36 +1,101 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
-public final class t55 implements kic {
-    public final c a;
-    public final cp1 b;
-    public final cda c;
-    public final s87 d;
-    public final TL_wallet.walletTransaction e;
-    public final String f;
-    public final b g;
-    public final long h;
-    public final TLRPC.User i;
-    public final j65 j;
+public final class t55 implements Runnable {
+    public final byte a;
+    public final c b;
+    public final boolean[] c;
+    public final jic d;
+    public final s85 e;
 
-    public t55(c cVar, cp1 cp1Var, cda cdaVar, s87 s87Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, j65 j65Var) {
-        this.a = cVar;
-        this.b = cp1Var;
-        this.c = cdaVar;
-        this.d = s87Var;
-        this.e = wallettransaction;
-        this.f = str;
-        this.g = bVar;
-        this.h = j;
-        this.i = user;
-        this.j = j65Var;
+    public t55(c cVar, boolean[] zArr, jic jicVar, s85 s85Var, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = jicVar;
+        this.e = s85Var;
     }
 
     @Override
-    public final void a(java.lang.Object r27, java.lang.Object r28, java.lang.Object r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t55.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        s85 s85Var = this.e;
+        final jic jicVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 == null) {
+                        jicVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine2.previewTonConnect(s85Var, new jic() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                jic jicVar2 = jicVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            jicVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            jicVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 == null) {
+                        jicVar.a(null, "NULL_ENGINE");
+                        return;
+                    } else {
+                        walletEngine22.previewTonConnect(s85Var, new jic() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                byte b2 = r1;
+                                jic jicVar2 = jicVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b2) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            jicVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            jicVar2.a(wallettransaction, str);
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

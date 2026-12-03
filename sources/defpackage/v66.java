@@ -1,31 +1,37 @@
 package defpackage;
-public final class v66 {
-    public static final v66 a;
-    public static final v66 b;
-    public static final v66 c;
-    public static final v66 d;
-    public static final v66 e;
-    public static final v66[] f;
+public abstract class v66 {
+    public static final int[] a;
 
     static {
-        ?? r0 = new Enum("DESTROYED", 0);
-        a = r0;
-        ?? r1 = new Enum("INITIALIZED", 1);
-        b = r1;
-        ?? r3 = new Enum("CREATED", 2);
-        c = r3;
-        ?? r5 = new Enum("STARTED", 3);
-        d = r5;
-        ?? r7 = new Enum("RESUMED", 4);
-        e = r7;
-        f = new v66[]{r0, r1, r3, r5, r7};
-    }
-
-    public static v66 valueOf(String str) {
-        return (v66) Enum.valueOf(v66.class, str);
-    }
-
-    public static v66[] values() {
-        return (v66[]) f.clone();
+        int[] iArr = new int[w66.values().length];
+        try {
+            iArr[w66.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[w66.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[w66.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[w66.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[w66.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[w66.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[w66.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

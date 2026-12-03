@@ -7,7 +7,7 @@ public abstract class bgf {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                nf6.i(cn9.k(i2, "negative size: "));
+                pf6.i(ep9.j(i2, "negative size: "));
                 return;
             }
             a = ehf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
@@ -21,7 +21,7 @@ public abstract class bgf {
         if (i >= 0 && i <= i2) {
             return;
         }
-        xt3.g(d(i, i2, "index"));
+        yt3.g(d(i, i2, "index"));
     }
 
     public static void c(int i, int i2, int i3) {
@@ -48,7 +48,7 @@ public abstract class bgf {
         if (i2 >= 0) {
             return ehf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        nf6.i(cn9.k(i2, "negative size: "));
+        pf6.i(ep9.j(i2, "negative size: "));
         return null;
     }
 }

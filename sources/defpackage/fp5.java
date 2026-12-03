@@ -1,30 +1,33 @@
 package defpackage;
 
+import android.os.IBinder;
 import android.os.IInterface;
 public interface fp5 extends IInterface {
-    void B(int i, byte[] bArr);
+    void A(long j, boolean z);
 
-    void E(int i, int i2, byte[] bArr);
+    void D(long j, float f);
 
-    void I(byte[] bArr);
+    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, hp5 hp5Var);
 
-    void J(int i, float f);
+    void H(long j);
 
-    void O(int i);
+    void K(long j, int i, float f, float f2, int i2);
 
-    void m(int i, int i2, int i3, byte[] bArr);
+    void L();
 
-    byte[] n(int i, int i2, int i3, int i4, int i5);
+    void M(long j, byte[] bArr);
 
-    void o(int i);
+    void k(long j, float f, boolean z, boolean z2, boolean z3);
 
-    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+    void l(long j, long j2, int i, byte[] bArr);
 
-    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+    void r(long j);
 
-    void w(byte[] bArr);
+    void s(long j, byte[] bArr);
 
-    float y(int i, byte[] bArr);
+    void u(long j, byte[] bArr);
 
-    void z(int i, int i2, int i3, int[] iArr);
+    void v(IBinder iBinder);
+
+    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
 }

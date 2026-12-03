@@ -1,40 +1,40 @@
 package defpackage;
 public final class xa0 {
     public final String a;
-    public final String b;
+    public final long b;
+    public final long c;
 
-    public xa0(String str, String str2) {
+    public xa0(long j, long j2, String str) {
         this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            g7d.j("Null version");
-            throw null;
-        }
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof xa0) {
-                xa0 xa0Var = (xa0) obj;
-                if (this.a.equals(xa0Var.a) && this.b.equals(xa0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof xa0) {
+            xa0 xa0Var = (xa0) obj;
+            if (this.a.equals(xa0Var.a) && this.b == xa0Var.b && this.c == xa0Var.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.b;
+        long j2 = this.c;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
         sb.append(this.a);
-        sb.append(", version=");
-        return z00.k(sb, this.b, "}");
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return x07.p(sb, this.c, "}");
     }
 }

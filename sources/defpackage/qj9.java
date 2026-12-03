@@ -1,29 +1,33 @@
 package defpackage;
+public abstract class qj9 extends og0 implements lv4 {
+    public final byte a;
 
-import java.io.Serializable;
-public final class qj9 implements Serializable {
-    public final Throwable a;
-
-    public qj9(Throwable th) {
-        th.getClass();
-        this.a = th;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof qj9) {
-            if (ov5.a(this.a, ((qj9) obj).a)) {
-                return true;
-            }
-            return false;
+    public qj9(int i, xy2 xy2Var) {
+        super(xy2Var);
+        if (xy2Var != null && xy2Var.getContext() != y44.a) {
+            pf6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        } else {
+            this.a = i;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final int getArity() {
+        return this.a;
     }
 
+    @Override
+    public final kz2 getContext() {
+        return y44.a;
+    }
+
+    @Override
     public final String toString() {
-        return "Failure(" + this.a + ')';
+        if (getCompletion() == null) {
+            ce9.a.getClass();
+            return de9.a(this);
+        }
+        return super.toString();
     }
 }

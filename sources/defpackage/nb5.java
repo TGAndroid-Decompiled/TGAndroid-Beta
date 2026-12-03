@@ -1,7 +1,13 @@
 package defpackage;
-public final class nb5 extends ev7 {
+
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class nb5 extends FrameLayout {
     @Override
-    public final CharSequence d(int i) {
-        return of6.G(i, "Hours", new Object[0]);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.95f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

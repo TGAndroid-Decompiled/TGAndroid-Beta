@@ -1,65 +1,15 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
-public final class g25 extends oue {
-    public final RenderNode a = wl1.o();
-    public final Paint b = new Paint(1);
-    public final j25 c;
+public interface g25 {
+    int a();
 
-    public g25(j25 j25Var) {
-        this.c = j25Var;
-    }
+    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
 
-    @Override
-    public final void a(Rect rect, RectF rectF) {
-        float f;
-        j25 j25Var = this.c;
-        if (!j25Var.x && this.a.hasDisplayList()) {
-            return;
-        }
-        int width = rect.width();
-        int height = rect.height();
-        int i = j25Var.y;
-        if (i != 1 && i != 4) {
-            f = width;
-        } else {
-            f = height;
-        }
-        float f2 = f;
-        k25 k25Var = j25Var.G;
-        k25Var.getClass();
-        LinearGradient l = j25Var.l(k25Var, f2, 0.0f, j25Var.K, 1);
-        Paint paint = this.b;
-        paint.setShader(l);
-        this.a.setPosition(0, 0, width, height);
-        this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
-        this.a.endRecording();
-        paint.setShader(null);
-        j25Var.x = false;
-    }
+    int f();
 
-    @Override
-    public final void b() {
-        this.a.discardDisplayList();
-    }
+    int g();
 
-    @Override
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
-    }
-
-    @Override
-    public final boolean d() {
-        return this.a.hasDisplayList();
-    }
-
-    @Override
-    public final void e(float f) {
-        this.a.setAlpha(f);
-    }
+    boolean h();
 }

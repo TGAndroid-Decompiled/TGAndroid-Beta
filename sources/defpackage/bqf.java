@@ -8,7 +8,7 @@ public abstract class bqf implements Cloneable {
         if (!cqfVar.g()) {
             this.b = (cqf) cqfVar.h(4, null);
         } else {
-            nf6.i("Default instance must be immutable.");
+            pf6.i("Default instance must be immutable.");
             throw null;
         }
     }

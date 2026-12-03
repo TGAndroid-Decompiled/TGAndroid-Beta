@@ -1,165 +1,84 @@
 package defpackage;
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
-public final class hy6 extends a07 {
-    public final byte a;
-    public final pp b;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
+public final class hy6 extends MediaRouter2$TransferCallback {
+    public final iy6 a;
 
-    public hy6(pp ppVar, byte b) {
-        this.a = b;
-        this.b = ppVar;
+    public hy6(iy6 iy6Var) {
+        this.a = iy6Var;
     }
 
-    @Override
-    public final void d(f07 f07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ky6) ppVar).f();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((hz6) ppVar).e();
-                return;
-            case 3:
-                ((sz6) ppVar).n();
-                return;
-        }
-    }
-
-    @Override
-    public final void e(f07 f07Var) {
-        nz3 b;
-        uz6 uz6Var;
-        byte b2 = this.a;
-        pp ppVar = this.b;
-        switch (b2) {
-            case 0:
-                ((ky6) ppVar).f();
-                return;
-            case 1:
-                ((xy6) ppVar).q(true);
-                return;
-            case 2:
-                ((hz6) ppVar).e();
-                return;
-            default:
-                sz6 sz6Var = (sz6) ppVar;
-                if (f07Var == sz6Var.r && f07.a() != null) {
-                    e07 e07Var = f07Var.a;
-                    h07.b();
-                    for (f07 f07Var2 : DesugarCollections.unmodifiableList(e07Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(sz6Var.r.v).contains(f07Var2) && (b = sz6Var.r.b(f07Var2)) != null && (uz6Var = (uz6) b.b) != null && uz6Var.d && !sz6Var.w.contains(f07Var2)) {
-                            sz6Var.o();
-                            sz6Var.l();
-                            return;
-                        }
-                    }
-                }
-                sz6Var.n();
-                return;
-        }
-    }
-
-    @Override
-    public final void f(f07 f07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ky6) ppVar).f();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((hz6) ppVar).e();
-                return;
-            case 3:
-                ((sz6) ppVar).n();
-                return;
-        }
-    }
-
-    @Override
-    public final void g(f07 f07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ky6) ppVar).dismiss();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((hz6) ppVar).dismiss();
-                return;
-            case 3:
-                sz6 sz6Var = (sz6) ppVar;
-                sz6Var.r = f07Var;
-                sz6Var.o();
-                sz6Var.l();
-                return;
-        }
-    }
-
-    @Override
-    public final void i() {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 1:
-                ((xy6) ppVar).q(false);
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                ((sz6) ppVar).n();
-                return;
-        }
-    }
-
-    @Override
-    public final void k(f07 f07Var) {
-        kz6 kz6Var;
-        boolean z;
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 1:
-                xy6 xy6Var = (xy6) ppVar;
-                SeekBar seekBar = (SeekBar) xy6Var.i0.get(f07Var);
-                int i = f07Var.p;
-                short s = xy6.G0;
-                if (seekBar != null && xy6Var.d0 != f07Var) {
-                    seekBar.setProgress(i);
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        iy6 iy6Var = this.a;
+        xz6 xz6Var = (xz6) iy6Var.w.remove(routingController);
+        if (xz6Var != null) {
+            l35 l35Var = (l35) iy6Var.s.b;
+            if (xz6Var == l35Var.e) {
+                g07 c = l35Var.c();
+                if (l35Var.e() != c) {
+                    l35Var.j(c, 2);
                     return;
                 }
                 return;
-            case 2:
-            default:
-                return;
-            case 3:
-                int i2 = sz6.k0;
-                sz6 sz6Var = (sz6) ppVar;
-                if (sz6Var.N != f07Var && (kz6Var = (kz6) sz6Var.M.get(f07Var.c)) != null) {
-                    int i3 = kz6Var.v.p;
-                    if (i3 == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    kz6Var.u(z);
-                    kz6Var.x.setProgress(i3);
-                    return;
-                }
-                return;
+            }
+            int i = l35.F;
+            return;
         }
+        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+    }
+
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        g07 g07Var;
+        iy6 iy6Var = this.a;
+        iy6Var.w.remove(routingController);
+        if (routingController2 == iy6Var.r.getSystemController()) {
+            l35 l35Var = (l35) iy6Var.s.b;
+            g07 c = l35Var.c();
+            if (l35Var.e() != c) {
+                l35Var.j(c, 3);
+                return;
+            }
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = pf6.f(selectedRoutes.get(0)).getId();
+        iy6Var.w.put(routingController2, new ey6(iy6Var, routingController2, id));
+        l35 l35Var2 = (l35) iy6Var.s.b;
+        ArrayList arrayList = l35Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                g07Var = (g07) obj;
+                if (g07Var.c() == l35Var2.r && TextUtils.equals(id, g07Var.b)) {
+                    break;
+                }
+            } else {
+                g07Var = null;
+                break;
+            }
+        }
+        if (g07Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            l35Var2.j(g07Var, 3);
+        }
+        iy6Var.r(routingController2);
+    }
+
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

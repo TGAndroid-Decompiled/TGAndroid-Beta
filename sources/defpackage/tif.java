@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 public final class tif implements ServiceConnection {
     public byte a = 0;
     public final Messenger b;
-    public pib c;
+    public qib c;
     public final ArrayDeque d;
     public final SparseArray e;
     public final prf f;
@@ -35,7 +35,7 @@ public final class tif implements ServiceConnection {
         Throwable th;
         tif tifVar;
         boolean z;
-        uu2 H;
+        vu2 H;
         prf prfVar;
         Context context;
         try {
@@ -68,7 +68,7 @@ public final class tif implements ServiceConnection {
                     Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
                     intent.setPackage("com.google.android.gms");
                     try {
-                        H = uu2.H();
+                        H = vu2.H();
                         prfVar = this.f;
                         try {
                             context = (Context) prfVar.b;
@@ -135,7 +135,7 @@ public final class tif implements ServiceConnection {
                 Log.v("MessengerIpcClient", "Unbinding service");
             }
             this.a = (byte) 4;
-            uu2.H().L((Context) this.f.b, this);
+            vu2.H().L((Context) this.f.b, this);
             ?? exc = new Exception(str, securityException);
             ArrayDeque arrayDeque = this.d;
             Iterator it = arrayDeque.iterator();
@@ -165,7 +165,7 @@ public final class tif implements ServiceConnection {
                 Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
             }
             this.a = (byte) 3;
-            uu2.H().L((Context) this.f.b, this);
+            vu2.H().L((Context) this.f.b, this);
         }
     }
 
@@ -174,7 +174,7 @@ public final class tif implements ServiceConnection {
         if (Log.isLoggable("MessengerIpcClient", 2)) {
             Log.v("MessengerIpcClient", "Service connected");
         }
-        ((ScheduledExecutorService) this.f.c).execute(new ov4(this, iBinder, (byte) 21));
+        ((ScheduledExecutorService) this.f.c).execute(new qv4(this, iBinder, (byte) 21));
     }
 
     @Override

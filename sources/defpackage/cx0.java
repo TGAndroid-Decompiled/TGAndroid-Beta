@@ -1,55 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class cx0 implements RequestDelegate {
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
+public final class cx0 implements View.OnApplyWindowInsetsListener {
     public final byte a;
-    public final int b;
+    public final Object b;
 
-    public cx0(int i, byte b) {
+    public cx0(Object obj, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = obj;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        int i = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ol.d3(new dx0(i, (byte) 0));
-                return;
+                return ((vx0) obj).r(view, windowInsets);
             case 1:
-                String str = LaunchActivity.C1;
-                ol.d3(new x46(tLObject, i, (byte) 1));
-                return;
-            case 2:
-                String str2 = LaunchActivity.C1;
-                ol.d3(new x46(tLObject, i, (byte) 0));
-                return;
-            case 3:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
-                return;
-            case 4:
-                ol.d3(new x46(i, tLObject));
-                return;
-            case 5:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
-                return;
-            case 6:
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    yg7.s1(i).X3((TLRPC.TL_updates) tLObject, false);
-                    return;
-                }
-                return;
+                return ((ly0) obj).S(windowInsets);
             default:
-                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
-                return;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

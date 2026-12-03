@@ -1,10 +1,8 @@
 package defpackage;
-public abstract class epc implements dpc {
-    @Override
-    public void a() {
-    }
+public interface epc {
+    void a();
 
-    @Override
-    public void b() {
-    }
+    void b();
+
+    void c();
 }

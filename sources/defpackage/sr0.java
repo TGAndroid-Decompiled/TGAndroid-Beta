@@ -1,117 +1,168 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class sr0 implements Runnable {
-    public final byte a;
-    public final w22 b;
+import org.telegram.ui.ProfileActivity;
+public final class sr0 extends woc {
+    public final byte W;
+    public Object a0;
+    public final FrameLayout b0;
 
-    public sr0(w22 w22Var, byte b) {
-        this.a = b;
-        this.b = w22Var;
+    public sr0(FrameLayout frameLayout, Context context, Object obj, byte b) {
+        super(context, null);
+        this.W = b;
+        this.b0 = frameLayout;
+        this.a0 = obj;
     }
 
     @Override
-    public final void run() {
-        nw3 nw3Var;
-        long j;
-        k22 k22Var;
-        p72 p72Var;
-        byte b = this.a;
-        boolean z = true;
-        boolean z2 = false;
-        w22 w22Var = this.b;
-        switch (b) {
-            case 0:
-                w22Var.hide();
-                return;
+    public final void b() {
+        switch (this.W) {
             case 1:
-                if (w22Var.h1) {
-                    nw3Var = w22Var.Y1;
-                } else {
-                    nw3Var = w22Var.N1;
-                }
-                if (nw3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(nw3Var.getText().toString().trim())) {
-                    z = false;
-                }
-                w22Var.Z0(z);
-                return;
-            case 2:
-                w22Var.s1(false);
-                return;
-            case 3:
-                w22Var.s1(true);
-                return;
-            case 4:
-                w22Var.s3 = false;
-                w22Var.i1();
-                return;
-            case 5:
-                w22Var.y = null;
-                w22Var.E = (byte) 0;
-                w22Var.d();
-                return;
-            case 6:
-                w22 w22Var2 = this.b;
-                qy1 qy1Var = w22Var2.m1;
-                if (qy1Var != null) {
-                    j = qy1Var.i();
-                } else {
-                    j = 0;
-                }
-                long j2 = j;
-                y12 y12Var = w22Var2.R1;
-                w22Var2.W1 = j2;
-                y12Var.setEffect(j2);
-                k22 k22Var2 = w22Var2.H1;
-                if (k22Var2 != w22Var2.p1 && k22Var2 != w22Var2.w1) {
-                    if (!k22Var2.W(false, 0, 0, j2, w22Var2.w0())) {
-                        w22Var2.dismiss();
+                sla slaVar = (sla) this.b0;
+                voc vocVar = slaVar.n;
+                if (slaVar.b() && vocVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = slaVar.K;
+                    if (spannableStringBuilder == null) {
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(qf6.M0(2131750049, null)));
+                        no2 no2Var = new no2(2131232580, 0);
+                        no2Var.H = 0.8f;
+                        spannableStringBuilder.setSpan(no2Var, 0, 1, 33);
+                        slaVar.K = spannableStringBuilder;
                     }
-                } else {
-                    z2 = w22Var2.R0(false, 0, 0, j2, w22Var2.w0());
-                }
-                qy1 qy1Var2 = w22Var2.m1;
-                if (qy1Var2 != null) {
-                    qy1Var2.f(!z2);
-                    w22Var2.m1 = null;
+                    vocVar.a(-1, spannableStringBuilder);
                     return;
                 }
-                return;
-            case 7:
-                w22Var.z2 = null;
-                k22 k22Var3 = w22Var.H1;
-                if (k22Var3 != w22Var.p1 && (k22Var = w22Var.I1) != (p72Var = w22Var.w1) && k22Var3 != k22Var && k22Var3 != p72Var) {
-                    w22Var.d.removeView(k22Var3);
-                }
-                w22Var.H1.setVisibility(8);
-                w22Var.H1.A();
-                w22Var.I1.U();
-                k22 k22Var4 = w22Var.I1;
-                w22Var.H1 = k22Var4;
-                w22Var.I1 = null;
-                int[] iArr = w22Var.f3.b;
-                iArr[0] = iArr[1];
-                if (w22Var.A3 == null && w22Var.z3 != w22.j1(k22Var4)) {
-                    w22Var.A(w22Var.H1);
-                }
-                w22Var.M0();
-                w22Var.p1(w22Var.H1);
-                w22Var.T0(w22Var.h1, false);
-                w22Var.E(true);
-                w22Var.V();
-                w22Var.Y3 = Integer.MAX_VALUE;
-                w22Var.q1(w22Var.H1, 0);
                 return;
             default:
-                w22Var.W(true);
-                e eVar = w22Var.k1;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean c(MotionEvent motionEvent) {
+        boolean z;
+        byte b = this.W;
+        FrameLayout frameLayout = this.b0;
+        switch (b) {
+            case 0:
+                z = ((rla) frameLayout).H.F1;
+                break;
+            case 1:
+                z = ((sla) frameLayout).h();
+                break;
+            default:
+                return super.c(motionEvent);
+        }
+        return !z;
+    }
+
+    @Override
+    public final void v(boolean z) {
+        byte b = this.W;
+        FrameLayout frameLayout = this.b0;
+        switch (b) {
+            case 0:
+                rla rlaVar = (rla) frameLayout;
+                String currentLang = rlaVar.getCurrentLang();
+                if (!TextUtils.equals((String) this.a0, currentLang)) {
+                    this.a0 = currentLang;
+                    rlaVar.H.W0();
                     return;
                 }
                 return;
+            case 1:
+                sla slaVar = (sla) frameLayout;
+                slaVar.n();
+                e eVar = (e) this.a0;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).W();
+                    View fragmentView = eVar.getFragmentView();
+                    if (fragmentView != null) {
+                        fragmentView.invalidate();
+                    }
+                }
+                slaVar.r();
+                return;
+            default:
+                ((ula) this.a0).d.T0(((vla) frameLayout).b.getAnimatingIndicatorProgress());
+                return;
         }
+    }
+
+    @Override
+    public final void x(int i) {
+        switch (this.W) {
+            case 0:
+                rla rlaVar = (rla) this.b0;
+                String currentLang = rlaVar.getCurrentLang();
+                if (!TextUtils.equals((String) this.a0, currentLang)) {
+                    this.a0 = currentLang;
+                    rlaVar.H.W0();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void y(int i, boolean z) {
+        switch (this.W) {
+            case 2:
+                int i2 = ((vla) this.b0).b.c0.get(i, -1);
+                uoa uoaVar = ((ula) this.a0).d;
+                if (i2 <= 0) {
+                    uoaVar.b1(8, z);
+                    return;
+                } else {
+                    uoaVar.b1(uoaVar.y1(i2).a, z);
+                    return;
+                }
+            default:
+                super.y(i, z);
+                return;
+        }
+    }
+
+    @Override
+    public final void z(int i) {
+        byte b = this.W;
+        FrameLayout frameLayout = this.b0;
+        switch (b) {
+            case 0:
+                rla rlaVar = (rla) frameLayout;
+                String currentLang = rlaVar.getCurrentLang();
+                if (!TextUtils.equals((String) this.a0, currentLang)) {
+                    this.a0 = currentLang;
+                    rlaVar.H.W0();
+                    return;
+                }
+                return;
+            case 1:
+                ((sla) frameLayout).n();
+                e eVar = (e) this.a0;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).W();
+                    return;
+                }
+                return;
+            default:
+                ((vla) frameLayout).b.c0.get(i, -1);
+                ((ula) this.a0).d.T0(1.0f);
+                return;
+        }
+    }
+
+    public sr0(rla rlaVar, Context context) {
+        super(context, null);
+        this.W = (byte) 0;
+        this.b0 = rlaVar;
     }
 }

@@ -3,19 +3,17 @@ package defpackage;
 import android.graphics.Rect;
 import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
-public final class cr9 implements isb {
+public final class cr9 implements jsb {
     public final Layout a;
     public final int b;
     public final int c;
-    public final int d;
-    public final TL_iv.pageTableCell e;
+    public final hr9 d;
 
-    public cr9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+    public cr9(hr9 hr9Var, Layout layout, int i, int i2) {
+        this.d = hr9Var;
         this.a = layout;
         this.b = i;
         this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
     }
 
     @Override
@@ -35,12 +33,21 @@ public final class cr9 implements isb {
 
     @Override
     public final int getRow() {
-        return this.d;
+        return 0;
     }
 
     @Override
     public final CharSequence getText() {
-        return wob.h(this.e);
+        TL_iv.RichText richText;
+        kl0 kl0Var = this.d.a;
+        if (kl0Var != null) {
+            TL_iv.PageBlock pageBlock = kl0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockTable) && (richText = ((TL_iv.pageBlockTable) pageBlock).title) != null) {
+                return wr9.r(richText, null, true);
+            }
+            return "";
+        }
+        return "";
     }
 
     @Override

@@ -4,80 +4,92 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.CheckedTextView;
-public final class zo extends CheckedTextView implements xyb {
-    public final ap a;
-    public final ix4 b;
-    public final br c;
-    public up d;
+import android.text.InputFilter;
+import android.util.AttributeSet;
+import android.widget.CheckBox;
+public final class zo extends CheckBox implements xyb {
+    public final bp a;
+    public final kx4 b;
+    public final cr c;
+    public vp d;
 
-    public zo(android.content.Context r8, android.util.AttributeSet r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zo.<init>(android.content.Context, android.util.AttributeSet):void");
+    public zo(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968716);
+        vyb.a(context);
+        ywb.a(getContext(), this);
+        bp bpVar = new bp(this);
+        this.a = bpVar;
+        bpVar.e(attributeSet, 2130968716);
+        kx4 kx4Var = new kx4(this);
+        this.b = kx4Var;
+        kx4Var.h(attributeSet, 2130968716);
+        cr crVar = new cr(this);
+        this.c = crVar;
+        crVar.f(attributeSet, 2130968716);
+        getEmojiTextViewHelper().a(attributeSet, 2130968716);
     }
 
-    private up getEmojiTextViewHelper() {
-        up upVar = this.d;
-        if (upVar == null) {
-            up upVar2 = new up(this);
-            this.d = upVar2;
-            return upVar2;
+    private vp getEmojiTextViewHelper() {
+        vp vpVar = this.d;
+        if (vpVar == null) {
+            vp vpVar2 = new vp(this);
+            this.d = vpVar2;
+            return vpVar2;
         }
-        return upVar;
+        return vpVar;
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        br brVar = this.c;
-        if (brVar != null) {
-            brVar.b();
+        kx4 kx4Var = this.b;
+        if (kx4Var != null) {
+            kx4Var.b();
         }
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            ix4Var.b();
-        }
-        ap apVar = this.a;
-        if (apVar != null) {
-            apVar.b();
+        cr crVar = this.c;
+        if (crVar != null) {
+            crVar.b();
         }
     }
 
     @Override
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return x6f.d(super.getCustomSelectionActionModeCallback());
+    public int getCompoundPaddingLeft() {
+        int compoundPaddingLeft = super.getCompoundPaddingLeft();
+        bp bpVar = this.a;
+        if (bpVar != null) {
+            bpVar.getClass();
+        }
+        return compoundPaddingLeft;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            return ix4Var.f();
+        kx4 kx4Var = this.b;
+        if (kx4Var != null) {
+            return kx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            return ix4Var.g();
+        kx4 kx4Var = this.b;
+        if (kx4Var != null) {
+            return kx4Var.g();
         }
         return null;
     }
 
-    public ColorStateList getSupportCheckMarkTintList() {
-        ap apVar = this.a;
-        if (apVar != null) {
-            return (ColorStateList) apVar.a;
+    public ColorStateList getSupportButtonTintList() {
+        bp bpVar = this.a;
+        if (bpVar != null) {
+            return (ColorStateList) bpVar.a;
         }
         return null;
     }
 
-    public PorterDuff.Mode getSupportCheckMarkTintMode() {
-        ap apVar = this.a;
-        if (apVar != null) {
-            return (PorterDuff.Mode) apVar.b;
+    public PorterDuff.Mode getSupportButtonTintMode() {
+        bp bpVar = this.a;
+        if (bpVar != null) {
+            return (PorterDuff.Mode) bpVar.b;
         }
         return null;
     }
@@ -91,13 +103,6 @@ public final class zo extends CheckedTextView implements xyb {
     }
 
     @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        uxd.a(editorInfo, onCreateInputConnection, this);
-        return onCreateInputConnection;
-    }
-
-    @Override
     public void setAllCaps(boolean z) {
         super.setAllCaps(z);
         getEmojiTextViewHelper().b(z);
@@ -106,119 +111,110 @@ public final class zo extends CheckedTextView implements xyb {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            ix4Var.i();
+        kx4 kx4Var = this.b;
+        if (kx4Var != null) {
+            kx4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            ix4Var.j(i);
+        kx4 kx4Var = this.b;
+        if (kx4Var != null) {
+            kx4Var.j(i);
         }
     }
 
     @Override
-    public void setCheckMarkDrawable(Drawable drawable) {
-        super.setCheckMarkDrawable(drawable);
-        ap apVar = this.a;
-        if (apVar != null) {
-            if (apVar.e) {
-                apVar.e = false;
+    public void setButtonDrawable(Drawable drawable) {
+        super.setButtonDrawable(drawable);
+        bp bpVar = this.a;
+        if (bpVar != null) {
+            if (bpVar.e) {
+                bpVar.e = false;
                 return;
             }
-            apVar.e = true;
-            apVar.b();
+            bpVar.e = true;
+            bpVar.a();
         }
     }
 
     @Override
     public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        br brVar = this.c;
-        if (brVar != null) {
-            brVar.b();
+        cr crVar = this.c;
+        if (crVar != null) {
+            crVar.b();
         }
     }
 
     @Override
     public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        br brVar = this.c;
-        if (brVar != null) {
-            brVar.b();
+        cr crVar = this.c;
+        if (crVar != null) {
+            crVar.b();
         }
-    }
-
-    @Override
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
         getEmojiTextViewHelper().c(z);
     }
 
+    @Override
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((wqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+    }
+
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            ix4Var.p(colorStateList);
+        kx4 kx4Var = this.b;
+        if (kx4Var != null) {
+            kx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            ix4Var.q(mode);
+        kx4 kx4Var = this.b;
+        if (kx4Var != null) {
+            kx4Var.q(mode);
         }
     }
 
-    public void setSupportCheckMarkTintList(ColorStateList colorStateList) {
-        ap apVar = this.a;
-        if (apVar != null) {
-            apVar.a = colorStateList;
-            apVar.c = true;
-            apVar.b();
+    public void setSupportButtonTintList(ColorStateList colorStateList) {
+        bp bpVar = this.a;
+        if (bpVar != null) {
+            bpVar.a = colorStateList;
+            bpVar.c = true;
+            bpVar.a();
         }
     }
 
-    public void setSupportCheckMarkTintMode(PorterDuff.Mode mode) {
-        ap apVar = this.a;
-        if (apVar != null) {
-            apVar.b = mode;
-            apVar.d = true;
-            apVar.b();
+    public void setSupportButtonTintMode(PorterDuff.Mode mode) {
+        bp bpVar = this.a;
+        if (bpVar != null) {
+            bpVar.b = mode;
+            bpVar.d = true;
+            bpVar.a();
         }
     }
 
     @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        br brVar = this.c;
-        brVar.l(colorStateList);
-        brVar.b();
+        cr crVar = this.c;
+        crVar.l(colorStateList);
+        crVar.b();
     }
 
     @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        br brVar = this.c;
-        brVar.m(mode);
-        brVar.b();
+        cr crVar = this.c;
+        crVar.m(mode);
+        crVar.b();
     }
 
     @Override
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        br brVar = this.c;
-        if (brVar != null) {
-            brVar.g(context, i);
-        }
-    }
-
-    @Override
-    public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(vxd.a(getContext(), i));
+    public void setButtonDrawable(int i) {
+        setButtonDrawable(vxd.a(getContext(), i));
     }
 }

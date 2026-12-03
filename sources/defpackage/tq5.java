@@ -1,35 +1,34 @@
 package defpackage;
+
+import j$.util.concurrent.ConcurrentHashMap;
 public final class tq5 implements Runnable {
     public final byte a;
-    public final wq5 b;
+    public final uq5 b;
+    public final long c;
+    public final long d;
 
-    public tq5(wq5 wq5Var, byte b) {
+    public tq5(uq5 uq5Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = wq5Var;
+        this.b = uq5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        wq5 wq5Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                br5 br5Var = wq5Var.h;
-                ThreadLocal threadLocal = br5.I;
-                br5Var.R(true);
-                return;
-            case 1:
-                wq5Var.h.u.remove(wq5Var.a.e);
-                ol.d3(new tq5(wq5Var, (byte) 3));
-                return;
-            case 2:
-                br5 br5Var2 = wq5Var.h;
-                ThreadLocal threadLocal2 = br5.I;
-                br5Var2.R(true);
+                uq5 uq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = uq5Var.i.u;
+                String str = uq5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                pl.e3(new tq5(uq5Var, j, j2, (byte) 1));
                 return;
             default:
-                pq5 pq5Var = wq5Var.a;
-                ds7.f(pq5Var.o).k(144, pq5Var.e, 1);
+                uq5 uq5Var2 = this.b;
+                es7.f(uq5Var2.h).k(142, uq5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
                 return;
         }
     }

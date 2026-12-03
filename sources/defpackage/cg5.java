@@ -1,36 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class cg5 extends mt4 {
-    public final lg5 r;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class cg5 implements Runnable {
+    public final byte a;
+    public final ng5 b;
 
-    public cg5(lg5 lg5Var, Context context, int i) {
-        super(context, i);
-        this.r = lg5Var;
+    public cg5(ng5 ng5Var, byte b) {
+        this.a = b;
+        this.b = ng5Var;
     }
 
     @Override
-    public final void a(tg5 tg5Var) {
-        super.a(tg5Var);
-        this.r.v0();
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.r.v0();
-    }
-
-    @Override
-    public final void c(tg5 tg5Var) {
-        lg5 lg5Var = this.r;
-        if (tg5Var == lg5Var.Y) {
-            lg5Var.Y = null;
+    public final void run() {
+        byte b = this.a;
+        ng5 ng5Var = this.b;
+        switch (b) {
+            case 0:
+                ng5Var.finishFragment();
+                return;
+            case 1:
+                ng5Var.k0();
+                ng5Var.g0();
+                return;
+            case 2:
+                ng5Var.getClass();
+                ng5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            default:
+                ng5Var.n.postOnAnimation(new cg5(ng5Var, (byte) 1));
+                return;
         }
-        if (tg5Var == lg5Var.Z) {
-            lg5Var.Z = null;
-        }
-        super.c(tg5Var);
-        lg5Var.v0();
     }
 }

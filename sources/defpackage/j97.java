@@ -1,35 +1,40 @@
 package defpackage;
-public final class j97 implements Runnable {
-    public final byte a;
-    public final k97 b;
 
-    public j97(k97 k97Var, byte b) {
-        this.a = b;
-        this.b = k97Var;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class j97 extends a8 {
+    public final byte W;
+
+    public j97(Context context, int i, boolean z, boolean z2, stb stbVar, byte b) {
+        super(i, stbVar, context, z, z2);
+        this.W = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        k97 k97Var = this.b;
-        switch (b) {
+    public final void l() {
+        switch (this.W) {
             case 0:
-                if (k97Var.W != -1) {
-                    ds7.f(k97Var.Y.d0.x).j(k97Var.W);
-                    k97Var.W = -1;
-                    return;
-                }
-                return;
-            case 1:
-                k97Var.Y.i();
+                setBackground(null);
                 return;
             default:
-                if (k97Var.W != -1) {
-                    ds7.f(k97Var.Y.d0.x).j(k97Var.W);
-                    k97Var.W = -1;
-                    return;
-                }
+                setBackground(null);
                 return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.W) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
         }
     }
 }

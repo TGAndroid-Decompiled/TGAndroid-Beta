@@ -1,194 +1,153 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.animation.DecelerateInterpolator;
-public final class wp6 extends Drawable {
-    public bn0 A;
-    public r77 B;
-    public LinearGradient C;
-    public Matrix D;
-    public boolean E;
-    public final TextPaint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final RectF f;
-    public PorterDuffColorFilter g;
-    public float h;
-    public final DecelerateInterpolator i;
-    public boolean j;
-    public float k;
-    public int l;
-    public String m;
-    public int n;
-    public float o;
-    public int p;
-    public int q;
-    public float r;
-    public float s;
-    public long t;
-    public boolean u;
-    public float v;
-    public float w;
-    public float x;
-    public float y;
-    public float z;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public abstract class wp6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public a01 c;
+    public long d;
 
-    public wp6() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        this.f = new RectF();
-        this.h = 1.0f;
-        this.i = new DecelerateInterpolator();
-        this.k = 400.0f;
-        this.l = -1;
-        this.o = 1.0f;
-        this.r = 1.0f;
-        paint.setColor(-1);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(ol.M(3.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint3.setColor(-1);
-        textPaint.setTypeface(ol.o());
-        textPaint.setTextSize(ol.M(13.0f));
-        textPaint.setColor(-1);
-        paint2.setColor(-1);
-    }
-
-    public final void a(boolean z) {
-        r77 r77Var = this.B;
-        if (r77Var != null && r77Var.l() && !this.E) {
-            Rect bounds = getBounds();
-            r77 r77Var2 = this.B;
-            Shader shader = r77Var2.a;
-            Matrix matrix = r77Var2.k;
-            matrix.reset();
-            this.B.a();
+    public final void a(ArrayList arrayList, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = this.b;
+        a01 a01Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        float f5 = 0.5f;
+        if (arrayList != null) {
             if (z) {
-                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
+                f3 = 1.0f;
             } else {
-                matrix.postTranslate(0.0f, -this.B.r);
+                f3 = 0.5f;
             }
-            shader.setLocalMatrix(matrix);
-        }
-    }
-
-    public final float b() {
-        if (this.u) {
-            return this.r;
-        }
-        return 1.0f;
-    }
-
-    public final void c(int i) {
-        int i2 = (-16777216) | i;
-        this.b.setColor(i2);
-        this.d.setColor(i2);
-        this.e.setColor(i2);
-        this.a.setColor(i2);
-        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
-    }
-
-    public final void d(int r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp6.d(int, boolean):void");
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp6.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e(boolean z, float f) {
-        if (this.w == f) {
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", f3));
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.5f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(a01Var, "alpha", f4));
+            if (z) {
+                f5 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", f5));
             return;
         }
-        if (!z) {
-            this.x = f;
-            this.y = f;
+        if (z) {
+            f = 1.0f;
         } else {
-            float f2 = this.x;
-            if (f2 > f) {
-                this.x = f;
-                f2 = f;
+            f = 0.5f;
+        }
+        textView2.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        a01Var.setAlpha(f2);
+        if (z) {
+            f5 = 1.0f;
+        }
+        textView.setAlpha(f5);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public long getSize() {
+        return this.d;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (qf6.a0) {
+            M = 0.0f;
+        } else {
+            M = pl.M(20.0f);
+        }
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (qf6.a0) {
+            i = pl.M(20.0f);
+        } else {
+            i = 0;
+        }
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - pl.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(a10.d(8.0f, measuredWidth - textView.getMeasuredWidth(), pl.M(10.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), 1073741824));
+        this.c.measure(op8.f(20.0f, getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(qf6.a0("AutodownloadSizeLimitUpTo", null, 2131753757, pl.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, ((float) j2) / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, ((float) j3) / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, ((float) j4) / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, ((float) (j - 104857600)) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
+                }
+                f2 = max + f;
             }
-            this.y = f2;
         }
-        this.w = f;
-        this.z = 0.0f;
-        invalidateSelf();
+        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return ol.M(48.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return ol.M(48.0f);
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        return ol.M(48.0f);
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        return ol.M(48.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        bn0 bn0Var = this.A;
-        if (bn0Var != null) {
-            bn0Var.a.invalidate();
-        }
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        float M = (i3 - i) / ol.M(48.0f);
-        this.h = M;
-        if (M < 0.7f) {
-            this.b.setStrokeWidth(ol.M(2.0f));
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

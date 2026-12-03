@@ -1,36 +1,12 @@
 package defpackage;
+public interface bv3 {
+    int a(int i);
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-public final class bv3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
-    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
-    public final Handler a;
-    public final int[] b = new int[1];
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public SurfaceTexture f;
+    boolean b(int i);
 
-    public bv3(Handler handler) {
-        this.a = handler;
-    }
+    char charAt(int i);
 
-    @Override
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        this.a.post(this);
-    }
+    int length();
 
-    @Override
-    public final void run() {
-        SurfaceTexture surfaceTexture = this.f;
-        if (surfaceTexture != null) {
-            try {
-                surfaceTexture.updateTexImage();
-            } catch (RuntimeException unused) {
-            }
-        }
-    }
+    CharSequence subSequence(int i, int i2);
 }

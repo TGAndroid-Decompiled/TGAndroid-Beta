@@ -1,46 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class za9 {
-    public final int a;
-    public final TLRPC.InputPeer b;
-    public final int c;
-    public final byte[] d;
-    public final ta9 e;
-    public final pic f;
-    public String g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
+import android.content.Context;
+import android.view.View;
+public final class za9 extends bec {
+    public static final int b = 0;
 
-    public za9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, ta9 ta9Var, pic picVar) {
-        this.a = i;
-        this.b = inputPeer;
-        this.c = i2;
-        this.d = bArr;
-        this.e = ta9Var;
-        this.f = picVar;
+    static {
+        bec.h(new bec());
     }
 
-    public final void a() {
-        int i;
-        if (!this.h && !this.i) {
-            this.i = true;
-            TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
-            String str = this.g;
-            if (str != null) {
-                i = 10;
-            } else {
-                i = 15;
-            }
-            tL_messages_getPollVotes.limit = i;
-            tL_messages_getPollVotes.peer = this.b;
-            tL_messages_getPollVotes.id = this.c;
-            tL_messages_getPollVotes.option = this.d;
-            tL_messages_getPollVotes.offset = str;
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new pc((byte) 0), new ua9(this, (byte) 1));
-        }
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        mn4 mn4Var = new mn4(context, null);
+        mn4Var.setViewType(16);
+        mn4Var.setMinimumHeight(pl.M(48.0f));
+        return mn4Var;
     }
 }

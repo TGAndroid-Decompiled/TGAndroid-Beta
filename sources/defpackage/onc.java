@@ -1,24 +1,15 @@
 package defpackage;
-public abstract class onc {
-    public final pnc a = new pnc();
+public final class onc {
+    public static final md d = new md(20, (byte) 11);
+    public int a;
+    public w59 b;
+    public w59 c;
 
-    public final void a() {
-        pnc pncVar = this.a;
-        if (!pncVar.d) {
-            pncVar.d = true;
-            synchronized (pncVar.a) {
-                for (AutoCloseable autoCloseable : pncVar.b.values()) {
-                    pnc.a(autoCloseable);
-                }
-                for (AutoCloseable autoCloseable2 : pncVar.c) {
-                    pnc.a(autoCloseable2);
-                }
-                pncVar.c.clear();
-            }
+    public static onc a() {
+        onc oncVar = (onc) d.W();
+        if (oncVar == null) {
+            return new Object();
         }
-        b();
-    }
-
-    public void b() {
+        return oncVar;
     }
 }

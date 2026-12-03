@@ -50,7 +50,7 @@ public abstract class yyb {
                 }
                 ArrayList<TLRPC.PollAnswer> arrayList = new ArrayList<>(poll.answers);
                 poll.shuffled_answers = arrayList;
-                List.EL.sort(arrayList, new xsa((byte) 11));
+                List.EL.sort(arrayList, new ysa((byte) 11));
             }
         }
     }

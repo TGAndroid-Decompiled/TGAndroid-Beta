@@ -1,17 +1,17 @@
 package defpackage;
-public final class e70 implements wv7 {
+public final class e70 implements xv7 {
     public static final e70 a = new Object();
-    public static final kd4 b = kd4.c("name");
-    public static final kd4 c = kd4.c("importance");
-    public static final kd4 d = kd4.c("frames");
+    public static final ld4 b = ld4.c("name");
+    public static final ld4 c = ld4.c("code");
+    public static final ld4 d = ld4.c("address");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        l13 l13Var = (l13) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, ((x90) l13Var).a);
-        x90 x90Var = (x90) l13Var;
-        xv7Var.e(c, x90Var.b);
-        xv7Var.a(d, x90Var.c);
+        k13 k13Var = (k13) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((x90) k13Var).a);
+        x90 x90Var = (x90) k13Var;
+        yv7Var.a(c, x90Var.b);
+        yv7Var.g(d, x90Var.c);
     }
 }

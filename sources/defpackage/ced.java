@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 import java.util.ArrayList;
-public final class ced extends c4 implements sj9 {
+public final class ced extends c4 implements tj9 {
     public static final Parcelable.Creator<ced> CREATOR = new jcd((byte) 10);
     public final ArrayList a;
     public final String b;

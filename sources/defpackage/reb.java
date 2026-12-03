@@ -1,193 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-public abstract class reb extends FrameLayout implements hn4 {
-    public final qeb a;
-    public final FrameLayout b;
-    public final TextView c;
-    public final FrameLayout d;
-    public final TextView e;
-    public final FrameLayout f;
-    public final TextView h;
-    public float n;
-    public float r;
-    public int s;
-    public ValueAnimator w;
-    public pic x;
-    public pic y;
+import android.widget.LinearLayout;
+public final class reb extends LinearLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final seb e;
 
-    public reb(Activity activity) {
+    public reb(seb sebVar, Activity activity) {
         super(activity);
-        qeb qebVar = new qeb(this, activity);
-        this.a = qebVar;
-        qebVar.setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.b = frameLayout;
-        TextView textView = new TextView(activity);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(ol.o());
-        textView.setTextColor(-1);
-        textView.setText(of6.M0(2131744271, null));
-        frameLayout.addView(textView, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        qebVar.addView(frameLayout, sye.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) {
-            public final reb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                reb rebVar = this.b;
-                switch (b) {
-                    case 0:
-                        rebVar.b(-1);
-                        return;
-                    case 1:
-                        rebVar.b(0);
-                        return;
-                    default:
-                        rebVar.b(1);
-                        return;
-                }
-            }
-        });
-        d5f.a(frameLayout);
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        this.d = frameLayout2;
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(ol.o());
-        textView2.setTextColor(-1);
-        textView2.setText(of6.M0(2131744225, null));
-        frameLayout2.addView(textView2, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        qebVar.addView(frameLayout2, sye.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
-        frameLayout2.setOnClickListener(new View.OnClickListener(this) {
-            public final reb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                reb rebVar = this.b;
-                switch (b) {
-                    case 0:
-                        rebVar.b(-1);
-                        return;
-                    case 1:
-                        rebVar.b(0);
-                        return;
-                    default:
-                        rebVar.b(1);
-                        return;
-                }
-            }
-        });
-        d5f.a(frameLayout2);
-        FrameLayout frameLayout3 = new FrameLayout(activity);
-        this.f = frameLayout3;
-        TextView textView3 = new TextView(activity);
-        this.h = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTypeface(ol.o());
-        textView3.setTextColor(-1);
-        textView3.setText(of6.M0(2131744090, null));
-        frameLayout3.addView(textView3, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
-        qebVar.addView(frameLayout3, sye.t(-2, -1, 112, 0, 0, 0, 0));
-        frameLayout3.setOnClickListener(new View.OnClickListener(this) {
-            public final reb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                reb rebVar = this.b;
-                switch (b) {
-                    case 0:
-                        rebVar.b(-1);
-                        return;
-                    case 1:
-                        rebVar.b(0);
-                        return;
-                    default:
-                        rebVar.b(1);
-                        return;
-                }
-            }
-        });
-        d5f.a(frameLayout3);
-        addView(qebVar, sye.e(-2, -1, 113));
+        this.e = sebVar;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
+    public final void a(RectF rectF, int i) {
+        FrameLayout frameLayout;
+        seb sebVar = this.e;
+        if (i <= -1) {
+            frameLayout = sebVar.b;
+        } else if (i >= 1) {
+            frameLayout = sebVar.f;
+        } else {
+            frameLayout = sebVar.d;
         }
-        this.s = i;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new cja(this, (byte) 21));
-        this.w.setDuration(320L);
-        this.w.setInterpolator(j63.h);
-        this.w.start();
-    }
-
-    public final void b(int i) {
-        if (this.s != i) {
-            a(i);
-            pic picVar = this.x;
-            if (picVar != null) {
-                picVar.a(Integer.valueOf(i));
-            }
-        }
+        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - pl.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (((kgb) this).E.H()) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
-    public void setInvert(float f) {
-        this.n = f;
-        this.c.setTextColor(lo2.f(f, -1, -16777216));
-        this.e.setTextColor(lo2.f(f, -1, -16777216));
-        this.h.setTextColor(lo2.f(f, -1, -16777216));
-    }
-
-    public void setOnSwitchModeListener(pic picVar) {
-        this.x = picVar;
-    }
-
-    public void setOnSwitchingModeListener(pic picVar) {
-        this.y = picVar;
+    public final void dispatchDraw(Canvas canvas) {
+        seb sebVar = this.e;
+        RectF rectF = this.a;
+        a(rectF, (int) Math.floor(sebVar.r));
+        int ceil = (int) Math.ceil(sebVar.r);
+        RectF rectF2 = this.b;
+        a(rectF2, ceil);
+        float f = sebVar.r;
+        float floor = f - ((float) Math.floor(f));
+        RectF rectF3 = this.c;
+        pl.X1(floor, rectF, rectF2, rectF3);
+        int p1 = wtb.p1(0.15f, mo2.f(sebVar.n, -1, -16777216));
+        Paint paint = this.d;
+        paint.setColor(p1);
+        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
+        super.dispatchDraw(canvas);
     }
 }

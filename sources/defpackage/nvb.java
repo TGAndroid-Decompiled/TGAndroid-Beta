@@ -12,8 +12,8 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import android.util.SparseIntArray;
-public final class nvb implements rtb {
-    public rtb a;
+public final class nvb implements stb {
+    public stb a;
     public final SparseIntArray b = new SparseIntArray();
     public final Paint c = new Paint(3);
     public final Paint d = new Paint(3);
@@ -38,10 +38,10 @@ public final class nvb implements rtb {
         this.g = textPaint2;
         TextPaint textPaint3 = new TextPaint();
         this.h = textPaint3;
-        textPaint.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
-        textPaint2.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
-        textPaint3.setTextSize(ol.M(15.0f));
-        textPaint3.setTypeface(ol.o());
+        textPaint.setTextSize(pl.M(Math.max(16, mka.R0) - 2));
+        textPaint2.setTextSize(pl.M(Math.max(16, mka.R0) - 2));
+        textPaint3.setTextSize(pl.M(15.0f));
+        textPaint3.setTypeface(pl.o());
         paint.setColor(352321536);
     }
 
@@ -57,12 +57,12 @@ public final class nvb implements rtb {
         if (drawable == null) {
             drawable = drawable2;
         }
-        boolean z = drawable instanceof ml7;
+        boolean z = drawable instanceof nl7;
         TextPaint textPaint = this.g;
         TextPaint textPaint2 = this.f;
-        if ((z || (drawable instanceof BitmapDrawable)) && lka.o() != 0 && fc6.e(32)) {
+        if ((z || (drawable instanceof BitmapDrawable)) && mka.o() != 0 && hc6.e(32)) {
             if (z) {
-                bitmap = ((ml7) drawable).h;
+                bitmap = ((nl7) drawable).h;
             } else if (drawable instanceof BitmapDrawable) {
                 bitmap = ((BitmapDrawable) drawable).getBitmap();
             } else {
@@ -97,18 +97,18 @@ public final class nvb implements rtb {
             ColorMatrix colorMatrix = new ColorMatrix();
             if (z) {
                 float f6 = -0.06f;
-                if (((ml7) drawable).o >= 0.0f) {
+                if (((nl7) drawable).s >= 0.0f) {
                     colorMatrix.setSaturation(1.6f);
                     if (b()) {
                         f5 = 0.97f;
                     } else {
                         f5 = 0.92f;
                     }
-                    ol.m2(colorMatrix, f5);
+                    pl.n2(colorMatrix, f5);
                     if (b()) {
                         f6 = 0.12f;
                     }
-                    ol.h(colorMatrix, f6);
+                    pl.h(colorMatrix, f6);
                 } else {
                     colorMatrix.setSaturation(1.1f);
                     if (b()) {
@@ -116,11 +116,11 @@ public final class nvb implements rtb {
                     } else {
                         f4 = 0.8f;
                     }
-                    ol.m2(colorMatrix, f4);
+                    pl.n2(colorMatrix, f4);
                     if (b()) {
                         f6 = 0.08f;
                     }
-                    ol.h(colorMatrix, f6);
+                    pl.h(colorMatrix, f6);
                 }
             } else {
                 colorMatrix.setSaturation(1.6f);
@@ -129,39 +129,39 @@ public final class nvb implements rtb {
                 } else {
                     f2 = 0.84f;
                 }
-                ol.m2(colorMatrix, f2);
+                pl.n2(colorMatrix, f2);
                 if (b()) {
                     f3 = -0.04f;
                 } else {
                     f3 = 0.06f;
                 }
-                ol.h(colorMatrix, f3);
+                pl.h(colorMatrix, f3);
             }
             if (z) {
-                float f7 = ((ml7) drawable).o;
+                float f7 = ((nl7) drawable).s;
                 if (f != null) {
                     f7 = f.floatValue();
                 }
                 if (f7 >= 0.0f) {
                     colorMatrix.setSaturation(1.8f);
-                    ol.m2(colorMatrix, 0.97f);
-                    ol.h(colorMatrix, 0.03f);
+                    pl.n2(colorMatrix, 0.97f);
+                    pl.h(colorMatrix, 0.03f);
                 } else {
                     colorMatrix.setSaturation(0.5f);
-                    ol.m2(colorMatrix, 0.35f);
-                    ol.h(colorMatrix, 0.03f);
+                    pl.n2(colorMatrix, 0.35f);
+                    pl.h(colorMatrix, 0.03f);
                 }
             } else {
                 colorMatrix.setSaturation(1.6f);
-                ol.m2(colorMatrix, 0.97f);
-                ol.h(colorMatrix, 0.06f);
+                pl.n2(colorMatrix, 0.97f);
+                pl.h(colorMatrix, 0.06f);
             }
             paint.setShader(this.j);
             paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
             paint.setAlpha(255);
             paint2.setShader(this.j);
             ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
-            ol.m2(colorMatrix2, 0.85f);
+            pl.n2(colorMatrix2, 0.85f);
             paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
             paint2.setAlpha(255);
             return;
@@ -182,9 +182,9 @@ public final class nvb implements rtb {
         if (ewbVar2 != null) {
             return ewbVar2.b();
         }
-        rtb rtbVar = this.a;
-        if (rtbVar != null) {
-            return rtbVar.b();
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            return stbVar.b();
         }
         return wtb.I.o();
     }
@@ -261,9 +261,9 @@ public final class nvb implements rtb {
             case 5:
                 return this.f;
             default:
-                rtb rtbVar = this.a;
-                if (rtbVar != null) {
-                    return rtbVar.e(str);
+                stb stbVar = this.a;
+                if (stbVar != null) {
+                    return stbVar.e(str);
                 }
                 return wtb.T0(str);
         }
@@ -271,7 +271,7 @@ public final class nvb implements rtb {
 
     @Override
     public final boolean f() {
-        return lka.C0;
+        return mka.C0;
     }
 
     @Override
@@ -281,36 +281,36 @@ public final class nvb implements rtb {
 
     @Override
     public final Drawable getDrawable(String str) {
-        rtb rtbVar = this.a;
-        if (rtbVar != null) {
-            return rtbVar.getDrawable(str);
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            return stbVar.getDrawable(str);
         }
         return wtb.P0(str);
     }
 
     @Override
     public final boolean h() {
-        rtb rtbVar = this.a;
-        if (rtbVar != null) {
-            return rtbVar.h();
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            return stbVar.h();
         }
         return wtb.b1();
     }
 
     @Override
     public final int i(int i) {
-        rtb rtbVar = this.a;
-        if (rtbVar != null) {
-            return rtbVar.i(i);
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            return stbVar.i(i);
         }
         return wtb.w0(null, i, false);
     }
 
     @Override
     public final int k(int i) {
-        rtb rtbVar = this.a;
-        if (rtbVar != null) {
-            return rtbVar.k(i);
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            return stbVar.k(i);
         }
         return i(i);
     }

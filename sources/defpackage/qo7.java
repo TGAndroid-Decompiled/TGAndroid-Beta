@@ -1,124 +1,118 @@
 package defpackage;
 
-import android.os.Build;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
 public abstract class qo7 {
-    public static volatile boolean a = false;
-    public static final StringBuilder b = new StringBuilder();
-    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public pi2 c;
 
-    public static String a() {
-        String str = "mips";
-        String str2 = "armeabi";
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(qo7.class.getName());
+    }
+
+    public static String a(String str) {
         try {
-            String str3 = Build.CPU_ABI;
-            if (str3.equalsIgnoreCase("x86_64")) {
-                str = "x86_64";
-            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
-                str = "arm64-v8a";
-            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
-                str = "armeabi-v7a";
-            } else {
-                if (!str3.equalsIgnoreCase("armeabi")) {
-                    if (str3.equalsIgnoreCase("x86")) {
-                        str = "x86";
-                    } else if (!str3.equalsIgnoreCase("mips")) {
-                        if (d21.a) {
-                            ue4.d("Unsupported arch: ".concat(str3));
-                        }
-                    }
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
+        }
+    }
+
+    public static oo7 b(int i, String str, String str2) {
+        String str3;
+        byte[] bArr;
+        ko7 ko7Var = new ko7(str);
+        if (str2 == null) {
+            return new oo7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
+        }
+        String str4 = "US-ASCII";
+        String str5 = ko7Var.b;
+        if (str5 == null) {
+            str3 = "US-ASCII";
+        } else {
+            str3 = str5;
+        }
+        try {
+            if (!Charset.forName(str3).newEncoder().canEncode(str2) && str5 == null) {
+                ko7Var = new ko7(str + "; charset=UTF-8");
+            }
+            String str6 = ko7Var.b;
+            if (str6 != null) {
+                str4 = str6;
+            }
+            bArr = str2.getBytes(str4);
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
+        }
+        return new oo7(i, ko7Var.a, new ByteArrayInputStream(bArr), bArr.length);
+    }
+
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else if (obj instanceof ServerSocket) {
+                    ((ServerSocket) obj).close();
+                } else {
+                    throw new IllegalArgumentException("Unknown object to close");
                 }
-                str = "armeabi";
-            }
-            str2 = str;
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-        String property = System.getProperty("os.arch");
-        if (property != null && property.contains("686")) {
-            return "x86";
-        }
-        return str2;
-    }
-
-    public static void b(int i, c38 c38Var) {
-        c38Var.K(7);
-        byte[] bArr = c38Var.a;
-        bArr[0] = -84;
-        bArr[1] = 64;
-        bArr[2] = -1;
-        bArr[3] = -1;
-        bArr[4] = (byte) ((i >> 16) & 255);
-        bArr[5] = (byte) ((i >> 8) & 255);
-        bArr[6] = (byte) (i & 255);
-    }
-
-    public static synchronized void c(android.content.Context r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo7.c(android.content.Context):void");
-    }
-
-    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
-    }
-
-    public static defpackage.j4 e(defpackage.ze1 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo7.e(ze1):j4");
-    }
-
-    public static void f(ze1 ze1Var, i4 i4Var) {
-        int f = ze1Var.f(5);
-        ze1Var.n(2);
-        if (ze1Var.e()) {
-            ze1Var.n(5);
-        }
-        if (f >= 7 && f <= 10) {
-            ze1Var.m();
-        }
-        if (ze1Var.e()) {
-            int f2 = ze1Var.f(3);
-            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
-                i4Var.b = f;
-            }
-            if (ze1Var.e()) {
-                h(ze1Var);
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
             }
         }
     }
 
-    public static void g(ze1 ze1Var, i4 i4Var) {
-        ze1Var.n(2);
-        boolean e = ze1Var.e();
-        int f = ze1Var.f(8);
-        for (int i = 0; i < f; i++) {
-            ze1Var.n(2);
-            if (ze1Var.e()) {
-                ze1Var.n(5);
+    public static boolean f(oo7 oo7Var) {
+        String str = oo7Var.b;
+        if (str != null) {
+            if (str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json")) {
+                return true;
             }
-            if (e) {
-                ze1Var.n(24);
-            } else {
-                if (ze1Var.e()) {
-                    if (!ze1Var.e()) {
-                        ze1Var.n(4);
-                    }
-                    i4Var.c = ze1Var.f(6) + 1;
-                }
-                ze1Var.n(4);
-            }
+            return false;
         }
-        if (ze1Var.e()) {
-            ze1Var.n(3);
-            if (ze1Var.e()) {
-                h(ze1Var);
-            }
-        }
+        return false;
     }
 
-    public static void h(ze1 ze1Var) {
-        int f = ze1Var.f(6);
-        if (f >= 2 && f <= 42) {
-            ze1Var.n(f << 3);
+    public abstract oo7 d(mo7 mo7Var);
+
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        p6 p6Var = new p6(this);
+        Thread thread = new Thread(p6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!p6Var.b && ((IOException) p6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
+            }
+        }
+        IOException iOException = (IOException) p6Var.c;
+        if (iOException == null) {
             return;
         }
-        throw f38.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+        throw iOException;
     }
 }

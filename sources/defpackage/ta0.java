@@ -1,39 +1,26 @@
 package defpackage;
+public final class ta0 extends ea4 {
+    public final sa0 a;
 
-import java.util.ArrayList;
-public final class ta0 {
-    public final String a;
-    public final ArrayList b;
-
-    public ta0(String str, ArrayList arrayList) {
-        if (str != null) {
-            this.a = str;
-            this.b = arrayList;
-            return;
-        }
-        g7d.j("Null userAgent");
-        throw null;
+    public ta0(sa0 sa0Var) {
+        this.a = sa0Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ta0) {
-                ta0 ta0Var = (ta0) obj;
-                if (this.a.equals(ta0Var.a) && this.b.equals(ta0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof ea4) {
+            return this.a.equals(((ta0) ((ea4) obj)).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
+        return "ExternalPrivacyContext{prequest=" + this.a + "}";
     }
 }

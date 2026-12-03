@@ -17,33 +17,33 @@ public final class h extends AnimatorListenerAdapter {
         if (animator.equals(chatActivityEnterView.i3)) {
             chatActivityEnterView.i3 = null;
         }
-        chatActivityEnterView.Y0();
+        chatActivityEnterView.X0();
         float f = 1.0f;
         chatActivityEnterView.Z1.setAlpha(1.0f);
         chatActivityEnterView.Z1.setTranslationX(0.0f);
         l lVar = chatActivityEnterView.D2;
-        if (lVar != null && lka.M < 3) {
+        if (lVar != null && mka.M < 3) {
             ChatActivityEnterView chatActivityEnterView2 = lVar.W0;
             chatActivityEnterView2.S4 = true;
             chatActivityEnterView2.T4 = System.currentTimeMillis();
         }
-        vy1 vy1Var = chatActivityEnterView.F0;
-        if (vy1Var != null) {
+        wy1 wy1Var = chatActivityEnterView.F0;
+        if (wy1Var != null) {
             if (!chatActivityEnterView.k0()) {
                 f = 0.0f;
             }
-            vy1Var.setAlpha(f);
+            wy1Var.setAlpha(f);
         }
         if (this.a) {
-            fb9 fb9Var = chatActivityEnterView.i1;
-            if (fb9Var != null) {
-                fb9Var.setVisibility(8);
+            gb9 gb9Var = chatActivityEnterView.i1;
+            if (gb9Var != null) {
+                gb9Var.setVisibility(8);
             }
-            tx1 tx1Var = chatActivityEnterView.f1;
-            if (tx1Var != null) {
-                tx1Var.setVisibility(8);
+            ux1 ux1Var = chatActivityEnterView.f1;
+            if (ux1Var != null) {
+                ux1Var.setVisibility(8);
             }
-            chatActivityEnterView.Y0();
+            chatActivityEnterView.X0();
         }
     }
 }

@@ -21,7 +21,7 @@ public abstract class w9f {
                             if (i == 512) {
                                 return 9;
                             }
-                            nf6.i(cn9.k(i, "type needs to be >= FIRST and <= LAST, type="));
+                            pf6.i(ep9.j(i, "type needs to be >= FIRST and <= LAST, type="));
                             return 0;
                         }
                         return 7;

@@ -58,14 +58,14 @@ public final class tff extends cqf {
             Object obj = arrayList.get(i);
             i++;
             if (obj == null) {
-                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                String n = en4.n(kqfVar.size() - size, "Element at index ", " is null.");
                 int size3 = kqfVar.size();
                 while (true) {
                     size3--;
                     if (size3 >= size) {
                         kqfVar.remove(size3);
                     } else {
-                        g7d.j(n);
+                        h7d.j(n);
                         return;
                     }
                 }
@@ -92,14 +92,14 @@ public final class tff extends cqf {
             Object obj = arrayList.get(i);
             i++;
             if (obj == null) {
-                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                String n = en4.n(kqfVar.size() - size, "Element at index ", " is null.");
                 int size3 = kqfVar.size();
                 while (true) {
                     size3--;
                     if (size3 >= size) {
                         kqfVar.remove(size3);
                     } else {
-                        g7d.j(n);
+                        h7d.j(n);
                         return;
                     }
                 }
@@ -126,14 +126,14 @@ public final class tff extends cqf {
             Object obj = arrayList.get(i);
             i++;
             if (obj == null) {
-                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                String n = en4.n(kqfVar.size() - size, "Element at index ", " is null.");
                 int size3 = kqfVar.size();
                 while (true) {
                     size3--;
                     if (size3 >= size) {
                         kqfVar.remove(size3);
                     } else {
-                        g7d.j(n);
+                        h7d.j(n);
                         return;
                     }
                 }
@@ -160,14 +160,14 @@ public final class tff extends cqf {
             Object obj = arrayList.get(i);
             i++;
             if (obj == null) {
-                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                String n = en4.n(kqfVar.size() - size, "Element at index ", " is null.");
                 int size3 = kqfVar.size();
                 while (true) {
                     size3--;
                     if (size3 >= size) {
                         kqfVar.remove(size3);
                     } else {
-                        g7d.j(n);
+                        h7d.j(n);
                         return;
                     }
                 }

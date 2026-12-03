@@ -1,55 +1,84 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class xx0 implements Runnable {
-    public final byte a;
-    public final ky0 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class xx0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final goc f;
+    public final int h;
+    public int n;
+    public int r;
 
-    public xx0(ky0 ky0Var, byte b) {
-        this.a = b;
-        this.b = ky0Var;
+    public xx0(Context context, goc gocVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = gocVar;
+        this.h = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ky0 ky0Var = this.b;
-        switch (b) {
-            case 0:
-                by0 by0Var = ky0Var.c;
-                ol.C2(by0Var);
-                ky0Var.f1.getLayoutContainer().addView(by0Var);
-                return;
-            case 1:
-                ky0Var.dismiss();
-                return;
-            case 2:
-                try {
-                    ky0Var.E();
-                    return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
-            case 3:
-                ky0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    return;
-                }
-                return;
-            case 4:
-                ky0Var.dismiss();
-                ds7.f(xgc.t0).k(191, new Object[0]);
-                ol.e3(new qk6((byte) 18), 220L);
-                return;
-            default:
-                ky0Var.b0 = true;
-                ky0Var.c0 = true;
-                return;
+    public final void onDraw(Canvas canvas) {
+        int i;
+        RectF rectF;
+        int M;
+        pl.M(5.0f);
+        int i2 = this.n;
+        Paint paint = this.a;
+        if (i2 >= 0) {
+            paint.setColor((wtb.w0(null, i2, false) & 16777215) | (-1275068416));
+        } else {
+            if (wtb.B0().o()) {
+                i = -11184811;
+            } else {
+                i = -4473925;
+            }
+            paint.setColor(i);
         }
+        this.d = this.f.getCurrentItem();
+        int i3 = 0;
+        while (true) {
+            int i4 = this.h;
+            rectF = this.e;
+            if (i3 >= i4) {
+                break;
+            }
+            if (i3 != this.d) {
+                rectF.set(pl.M(11.0f) * i3, 0.0f, pl.M(5.0f) + M, pl.M(5.0f));
+                canvas.drawRoundRect(rectF, pl.M(2.5f), pl.M(2.5f), paint);
+            }
+            i3++;
+        }
+        int i5 = this.r;
+        if (i5 >= 0) {
+            paint.setColor(wtb.w0(null, i5, false));
+        } else {
+            paint.setColor(-14509328);
+        }
+        int M2 = pl.M(11.0f) * this.d;
+        if (this.b != 0.0f) {
+            if (this.c >= this.d) {
+                rectF.set(M2, 0.0f, (pl.M(11.0f) * this.b) + pl.M(5.0f) + M2, pl.M(5.0f));
+            } else {
+                rectF.set(x07.z(1.0f, this.b, pl.M(11.0f), M2), 0.0f, pl.M(5.0f) + M2, pl.M(5.0f));
+            }
+        } else {
+            rectF.set(M2, 0.0f, pl.M(5.0f) + M2, pl.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, pl.M(2.5f), pl.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

@@ -1,409 +1,383 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.provider.Settings;
 import android.view.View;
 import android.view.WindowManager;
-import java.util.ArrayList;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
-public final class hrc implements nj8 {
-    public static hrc h;
-    public rj8 a;
-    public qa1 b;
-    public long c;
-    public boolean d;
-    public final opa e = new opa(this, (byte) 16);
-    public boolean f;
+public final class hrc implements VoIPService.StateListener, as7 {
+    public static boolean T = false;
+    public static hrc U;
+    public static hrc V;
+    public static int W;
+    public final int F;
+    public final int G;
+    public boolean H;
+    public boolean I;
+    public float J;
+    public float K;
+    public boolean L;
+    public long M;
+    public int N;
+    public AnimatorSet P;
+    public final pvb a;
+    public final grc b;
+    public WindowManager c;
+    public WindowManager.LayoutParams d;
+    public boolean e;
+    public final int f;
+    public final int h;
+    public final View n;
+    public final ksc r;
+    public final ksc s;
+    public float w;
+    public ValueAnimator x;
+    public final t2c y = new t2c(this, (byte) 13);
+    public final float[] E = new float[2];
+    public final fw O = new fw((byte) 13);
+    public final erc Q = new erc(this, (byte) 0);
+    public final erc R = new erc(this, (byte) 1);
+    public final frc S = new Object();
 
-    public static void c() {
-        boolean z;
-        ?? r5;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        boolean z2 = true;
-        if (pqc.m1 == null && grc.d() == null) {
-            z = false;
-        } else {
-            z = true;
+    public hrc(Context context, int i, int i2, boolean z) {
+        this.f = i;
+        this.h = i2;
+        float f = i2 * 0.4f;
+        int i3 = ((int) ((f * 1.05f) - f)) / 2;
+        this.G = i3;
+        float f2 = i * 0.4f;
+        int i4 = ((int) ((1.05f * f2) - f2)) / 2;
+        this.F = i4;
+        pvb pvbVar = new pvb(this, context, context.getDrawable(2131230926));
+        this.a = pvbVar;
+        pvbVar.setWillNotDraw(false);
+        pvbVar.setPadding(i4, i3, i4, i3);
+        grc grcVar = new grc(this, context);
+        this.b = grcVar;
+        ksc kscVar = new ksc(context, false, true);
+        this.s = kscVar;
+        kscVar.b0 = (byte) 3;
+        ksc kscVar2 = new ksc(context, false, true);
+        this.r = kscVar2;
+        kscVar2.d.setMirror(true);
+        grcVar.addView(kscVar);
+        grcVar.addView(kscVar2);
+        grcVar.setBackgroundColor(-7829368);
+        pvbVar.addView(grcVar);
+        pvbVar.setClipChildren(false);
+        pvbVar.setClipToPadding(false);
+        if (z) {
+            View view = new View(context);
+            this.n = view;
+            view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{mo2.o(-16777216, 76), 0}));
+            grcVar.addView(view, -1, pl.M(60.0f));
+            ImageView imageView = new ImageView(context);
+            imageView.setImageResource(2131232562);
+            imageView.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
+            imageView.setContentDescription(qf6.M0(2131751998, null));
+            grcVar.addView(imageView, sye.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
+            ImageView imageView2 = new ImageView(context);
+            imageView2.setImageResource(2131232563);
+            imageView2.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
+            imageView2.setContentDescription(qf6.M0(2131747531, null));
+            grcVar.addView(imageView2, sye.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
+            imageView.setOnClickListener(new w10((byte) 17));
+            imageView2.setOnClickListener(new aob(this, context, (byte) 17));
         }
-        grc grcVar = null;
-        if (sharedInstance != null && z) {
-            hrc hrcVar = h;
-            if (hrcVar == null) {
-                hrcVar = new hrc();
-                h = hrcVar;
-            }
-            rj8 rj8Var = hrcVar.a;
-            if (rj8Var == null || !rj8Var.f()) {
-                hrcVar.a = ee3.b().h(hrcVar);
-            }
-            rj8 rj8Var2 = hrcVar.a;
-            if (rj8Var2.c == 2) {
-                rj8Var2.e();
-                return;
-            }
-            if (pqc.m1 == null) {
-                grcVar = grc.d();
-            }
-            rj8 rj8Var3 = hrcVar.a;
-            if (grcVar != null) {
-                r5 = 1;
-            } else {
-                r5 = 0;
-            }
-            if (grcVar == null || !grcVar.e) {
-                z2 = false;
-            }
-            byte b = rj8Var3.c;
-            if (b != 3) {
-                rj8Var3.g = r5;
-                rj8Var3.h = z2;
-                if (b == 2) {
-                    rj8Var3.d = r5;
-                } else {
-                    rj8Var3.c = r5;
-                }
-                rj8Var3.b.d();
-            }
-            hrcVar.a.e();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.registerStateListener(this);
+        }
+        g();
+    }
+
+    public static void a(LaunchActivity launchActivity) {
+        hrc hrcVar = U;
+        if (hrcVar != null && V == null && !T && hrcVar.a.getParent() != null && Settings.canDrawOverlays(launchActivity) != hrcVar.e) {
+            int i = hrcVar.N;
+            int i2 = hrcVar.f;
+            int i3 = hrcVar.h;
+            b();
+            f(launchActivity, i, i2, i3, 0);
+        }
+    }
+
+    public static void b() {
+        if (T) {
             return;
         }
-        hrc hrcVar2 = h;
+        hrc hrcVar = V;
+        if (hrcVar != null) {
+            hrcVar.c();
+        }
+        hrc hrcVar2 = U;
         if (hrcVar2 != null) {
-            h = null;
-            rj8 rj8Var4 = hrcVar2.a;
-            if (rj8Var4 != null) {
-                hrcVar2.a = null;
-                rj8Var4.h();
+            hrcVar2.c();
+        }
+        V = null;
+        U = null;
+        irc.c();
+    }
+
+    public static hrc d() {
+        hrc hrcVar = V;
+        if (hrcVar != null) {
+            return hrcVar;
+        }
+        return U;
+    }
+
+    public static void f(Activity activity, int i, int i2, int i3, int i4) {
+        WindowManager windowManager;
+        if (U == null && VideoCapturerDevice.eglBase != null) {
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            float f = i3;
+            float f2 = f * 0.4f;
+            float f3 = i2;
+            float f4 = 0.4f * f3;
+            layoutParams.height = (int) ((f * 0.25f) + ((((int) ((f2 * 1.05f) - f2)) / 2) << 1));
+            layoutParams.width = (int) ((f3 * 0.25f) + ((((int) ((1.05f * f4) - f4)) / 2) << 1));
+            layoutParams.gravity = 51;
+            layoutParams.format = -3;
+            if (Settings.canDrawOverlays(activity)) {
+                if (Build.VERSION.SDK_INT >= 26) {
+                    layoutParams.type = 2038;
+                } else {
+                    layoutParams.type = 2003;
+                }
+            } else {
+                layoutParams.type = 2;
             }
-        }
-    }
-
-    @Override
-    public final boolean B() {
-        return true;
-    }
-
-    @Override
-    public final boolean B0() {
-        return true;
-    }
-
-    @Override
-    public final boolean C(boolean z, float f, m4a m4aVar) {
-        return false;
-    }
-
-    @Override
-    public final void C0(int i) {
-        ka1.b(i, false);
-        ol.e3(new gya((byte) 12), 300L);
-    }
-
-    @Override
-    public final boolean D() {
-        return false;
-    }
-
-    @Override
-    public final void F(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override
-    public final View G(LaunchActivity launchActivity) {
-        return new qa1(launchActivity);
-    }
-
-    @Override
-    public final void H(View view) {
-        ol.r(this.e);
-        if (this.b == view) {
-            this.b = null;
-        }
-        qa1 qa1Var = (qa1) view;
-        qa1Var.f.b();
-        qa1Var.a.d.e();
-    }
-
-    @Override
-    public final void L(View view) {
-        qa1 qa1Var;
-        pqc pqcVar = pqc.m1;
-        if (pqcVar != null && (qa1Var = this.b) == view && !this.f) {
-            this.f = true;
-            qa1Var.getClass();
-            qa1Var.r = SystemClock.elapsedRealtime();
-            qa1Var.b();
-            pqcVar.k1 = this.b.a;
-            pqcVar.l1 = true;
-            pqcVar.y();
-            try {
-                ((WindowManager) pqcVar.b.getSystemService("window")).removeView(pqcVar.u0);
-            } catch (Exception e) {
-                ue4.g(e, true);
+            layoutParams.flags = 16778120;
+            hrc hrcVar = new hrc(activity, i2, i3, false);
+            U = hrcVar;
+            hrcVar.e = Settings.canDrawOverlays(activity);
+            if (U.e) {
+                windowManager = (WindowManager) a.b.getSystemService("window");
+            } else {
+                windowManager = (WindowManager) activity.getSystemService("window");
             }
+            hrc hrcVar2 = U;
+            hrcVar2.N = i;
+            hrcVar2.c = windowManager;
+            hrcVar2.d = layoutParams;
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("voippipconfig", 0);
+            float f5 = sharedPreferences.getFloat("relativeX", 1.0f);
+            float f6 = sharedPreferences.getFloat("relativeY", 0.0f);
+            hrc hrcVar3 = U;
+            hrcVar3.getClass();
+            Point point = pl.q;
+            float f7 = point.x;
+            float f8 = point.y;
+            float M = pl.M(16.0f);
+            float M2 = pl.M(16.0f);
+            float M3 = pl.M(60.0f);
+            float M4 = pl.M(16.0f);
+            float f9 = hrcVar3.f * 0.25f;
+            float f10 = hrcVar3.h * 0.25f;
+            grc grcVar = hrcVar3.b;
+            if (grcVar.getMeasuredWidth() != 0) {
+                f9 = grcVar.getMeasuredWidth();
+            }
+            if (grcVar.getMeasuredWidth() != 0) {
+                f10 = grcVar.getMeasuredHeight();
+            }
+            WindowManager.LayoutParams layoutParams2 = hrcVar3.d;
+            layoutParams2.x = (int) (((((f7 - M) - M2) - f9) * f5) - (hrcVar3.F - M));
+            layoutParams2.y = (int) (((((f8 - M3) - M4) - f10) * f6) - (hrcVar3.G - M3));
+            pl.P3(hrcVar3.c, hrcVar3.a, layoutParams2);
+            es7.e().a(U, es7.C2);
+            windowManager.addView(U.a, layoutParams);
+            U.r.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), null);
+            U.s.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), U.S);
+            if (i4 == 0) {
+                U.a.setScaleX(0.5f);
+                U.a.setScaleY(0.5f);
+                U.a.setAlpha(0.0f);
+                U.a.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).start();
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService sharedInstance = VoIPService.getSharedInstance();
+                    hrc hrcVar4 = U;
+                    sharedInstance.setSinks(hrcVar4.r.d, hrcVar4.s.d);
+                }
+            } else if (i4 == 1) {
+                U.a.setAlpha(0.0f);
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                    hrc hrcVar5 = U;
+                    sharedInstance2.setBackgroundSinks(hrcVar5.r.d, hrcVar5.s.d);
+                }
+            }
+            irc.c();
         }
     }
 
-    @Override
-    public final View M() {
-        return null;
-    }
-
-    @Override
-    public final boolean N() {
-        pqc pqcVar = pqc.m1;
-        if (pqcVar != null && pqcVar.d0.isAttachedToWindow()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int P() {
-        return 0;
-    }
-
-    @Override
-    public final int S() {
-        int i;
-        if (!qa1.a(VoIPService.getSharedInstance())) {
-            return 1;
-        }
-        isc a = a();
-        if (a != null && (i = a.e) > 0) {
-            return i;
-        }
-        return 9;
-    }
-
-    @Override
-    public final boolean W() {
+    public final void c() {
+        this.r.d.e();
+        this.s.d.e();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && !sharedInstance.isHangingUp() && sharedInstance.getCallState() != 11 && sharedInstance.getCallState() != 10) {
-            return true;
+        if (sharedInstance != null) {
+            sharedInstance.unregisterStateListener(this);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean X() {
-        return false;
-    }
-
-    public final isc a() {
-        jsc jscVar;
-        qa1 qa1Var = this.b;
-        if (qa1Var != null) {
-            isc iscVar = qa1Var.a.d;
-            if (iscVar.e > 0) {
-                return iscVar;
-            }
-        }
-        pqc pqcVar = pqc.m1;
-        if (pqcVar != null && (jscVar = pqcVar.d0) != null) {
-            return jscVar.d;
-        }
-        grc d = grc.d();
-        if (d != null) {
-            return d.s.d;
-        }
-        return null;
-    }
-
-    @Override
-    public final il8 a0() {
-        return null;
-    }
-
-    @Override
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override
-    public final void e0() {
-        this.a = null;
-        if (h == this) {
-            h = null;
-        }
-        pqc pqcVar = pqc.m1;
-        if (pqcVar != null) {
-            pqcVar.G0 = true;
-            pqcVar.d0.d.e();
-            pqcVar.e0.d.e();
-            pqcVar.c0.e();
-            pqcVar.b();
-            pqcVar.u0.d();
-            pqc.m1 = null;
-            c();
-        }
-        grc.b();
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
-    }
-
-    @Override
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override
-    public final long k() {
-        return 0L;
-    }
-
-    @Override
-    public final void l(View view) {
-        ka1.a = false;
-        ol.r(this.e);
-        this.b = null;
-        pqc pqcVar = pqc.m1;
-        if (pqcVar != null) {
+        this.a.setVisibility(8);
+        if (this.a.getParent() != null) {
+            grc grcVar = this.b;
+            float[] fArr = this.E;
+            int i = grc.h;
+            grcVar.getClass();
+            Point point = pl.q;
+            hrc hrcVar = grcVar.f;
+            int i2 = hrcVar.d.x;
+            grc grcVar2 = hrcVar.b;
+            float left = grcVar2.getLeft() + i2;
+            float f = grcVar.b;
+            fArr[0] = (left - f) / (((point.x - f) - grcVar.c) - grcVar2.getMeasuredWidth());
+            float top = grcVar2.getTop() + hrcVar.d.y;
+            float f2 = grcVar.d;
+            fArr[1] = (top - f2) / (((point.y - f2) - grcVar.e) - grcVar2.getMeasuredHeight());
+            fArr[0] = Math.min(1.0f, Math.max(0.0f, fArr[0]));
+            fArr[1] = Math.min(1.0f, Math.max(0.0f, fArr[1]));
+            a.b.getSharedPreferences("voippipconfig", 0).edit().putFloat("relativeX", Math.min(1.0f, Math.max(0.0f, this.E[0]))).putFloat("relativeY", Math.min(1.0f, Math.max(0.0f, this.E[1]))).apply();
             try {
-                if (pqcVar.u0.getParent() == null) {
-                    iqc iqcVar = pqcVar.u0;
-                    iqcVar.getClass();
-                    ((WindowManager) pqcVar.b.getSystemService("window")).addView(iqcVar, ssc.a());
-                }
-            } catch (Exception e) {
-                ue4.g(e, true);
-            }
-            pqcVar.l1 = false;
-            pqcVar.k1 = null;
-            pqcVar.y();
-            pqcVar.u0.invalidate();
-        } else if (grc.d() != null) {
-            grc d = grc.d();
-            pvb pvbVar = d.a;
-            try {
-                if (pvbVar.getParent() == null) {
-                    d.c.addView(pvbVar, d.d);
-                }
-            } catch (Exception e2) {
-                ue4.g(e2, true);
-            }
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null) {
-                sharedInstance.setSinks(d.r.d, d.s.d);
+                this.c.removeView(this.a);
+            } catch (Throwable th) {
+                ve4.g(th, true);
             }
         }
+        es7.e().n(this, es7.C2);
     }
 
     @Override
-    public final void l0(View view) {
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.C2) {
+            b();
+        }
+    }
+
+    public final void e() {
+        VoIPService sharedInstance;
+        if (!this.e && !m2f.a(a.b) && (sharedInstance = VoIPService.getSharedInstance()) != null && this.H) {
+            sharedInstance.setVideoState(false, 1);
+        }
+    }
+
+    public final void g() {
         boolean z;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
+        boolean z2;
+        boolean z3;
+        if (this.b.getMeasuredWidth() != 0) {
             z = true;
         } else {
             z = false;
         }
-        ka1.a = z;
-        qa1 qa1Var = (qa1) view;
-        this.b = qa1Var;
-        qa1Var.b();
-        this.c = ka1.c();
-        this.d = qa1.a(VoIPService.getSharedInstance());
-        opa opaVar = this.e;
-        ol.r(opaVar);
-        ol.e3(opaVar, 500L);
-        this.f = false;
-        if (pqc.m1 == null && grc.d() != null) {
-            grc d = grc.d();
-            jsc jscVar = this.b.a;
-            d.getClass();
-            VoIPService sharedInstance2 = VoIPService.getSharedInstance();
-            if (sharedInstance2 != null) {
-                sharedInstance2.setSinks(d.r.d, jscVar.d);
+        boolean z4 = this.I;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        float f = 1.0f;
+        if (sharedInstance != null) {
+            if (sharedInstance.getRemoteVideoState() == 2) {
+                z2 = true;
+            } else {
+                z2 = false;
             }
-            try {
-                d.c.removeView(d.a);
-            } catch (Exception e) {
-                ue4.g(e, true);
+            this.I = z2;
+            if (sharedInstance.getVideoState(false) != 2 && sharedInstance.getVideoState(false) != 1) {
+                z3 = false;
+            } else {
+                z3 = true;
+            }
+            this.H = z3;
+            ksc kscVar = this.r;
+            kscVar.d.setMirror(sharedInstance.isFrontFaceCamera());
+            kscVar.setIsScreencast(sharedInstance.isScreencast());
+            kscVar.d(false, 1.0f);
+        }
+        boolean z5 = this.I;
+        if (!z) {
+            if (!z5) {
+                f = 0.0f;
+            }
+            this.w = f;
+        } else if (z4 != z5) {
+            ValueAnimator valueAnimator = this.x;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            float f2 = this.w;
+            if (!this.I) {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.x = ofFloat;
+            ofFloat.addUpdateListener(this.y);
+            this.x.setDuration(300L).setInterpolator(k63.f);
+            this.x.start();
+        }
+    }
+
+    @Override
+    public final void onCameraSwitch(boolean z) {
+        g();
+    }
+
+    @Override
+    public final void onMediaStateUpdated(int i, int i2) {
+        irc.c();
+        g();
+    }
+
+    @Override
+    public final void onScreenOnChange(boolean z) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            if (!z) {
+                if (this.H) {
+                    sharedInstance.setVideoState(false, 1);
+                }
+            } else if (sharedInstance.getVideoState(false) == 1) {
+                sharedInstance.setVideoState(false, 2);
             }
         }
     }
 
     @Override
-    public final int o0() {
-        int i;
-        if (!qa1.a(VoIPService.getSharedInstance())) {
-            return 1;
+    public final void onStateChanged(int i) {
+        if (i == 11 || i == 17 || i == 4 || i == 10) {
+            pl.f3(new hya((byte) 11), 200L);
         }
-        isc a = a();
-        if (a != null && (i = a.f) > 0) {
-            return i;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            b();
+        } else if (i == 3 && !sharedInstance.isVideoAvailable()) {
+            b();
+        } else {
+            g();
         }
-        return 16;
     }
 
     @Override
-    public final int p() {
-        return 10;
+    public final void onAudioSettingsChanged() {
     }
 
     @Override
-    public final float q0() {
-        return 0.0f;
+    public final void onCameraFirstFrameAvailable() {
     }
 
     @Override
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
+    public final void onSignalBarsCountChanged(int i) {
     }
 
     @Override
-    public final void t0(int i, ArrayList arrayList) {
-        ka1.a(i, arrayList, false);
-    }
-
-    @Override
-    public final boolean u() {
-        return false;
-    }
-
-    @Override
-    public final boolean x0() {
-        return true;
-    }
-
-    @Override
-    public final void O(sj8 sj8Var) {
-    }
-
-    @Override
-    public final void R() {
-    }
-
-    @Override
-    public final void T(float f) {
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void d(long j) {
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void n0() {
-    }
-
-    @Override
-    public final void w0(Canvas canvas, int i, int i2) {
+    public final void onVideoAvailableChange(boolean z) {
     }
 }

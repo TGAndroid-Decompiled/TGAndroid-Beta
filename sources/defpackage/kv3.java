@@ -1,38 +1,93 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.os.Build;
 import android.widget.EdgeEffect;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class kv3 extends vc9 {
-    public final jv3[] a = new jv3[4];
-    public final ArrayList b = new ArrayList();
+public final class kv3 extends EdgeEffect {
+    public final byte a;
+    public final jv3 b;
+    public final RecyclerView c;
+    public final cf3 d;
+    public boolean e;
+    public boolean f;
 
-    @Override
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        jv3[] jv3VarArr = this.a;
-        jv3 jv3Var = jv3VarArr[i];
-        if (jv3Var != null) {
-            jv3Var.c.removeCallbacks(jv3Var.d);
-            if (jv3Var.e) {
-                jv3Var.e = false;
-                iv3 iv3Var = jv3Var.b;
-                if (iv3Var != null) {
-                    iv3Var.a(jv3Var.a, false);
-                }
-            }
-            jv3Var.f = true;
-        }
-        jv3 jv3Var2 = new jv3(recyclerView, i, new iv3(this, (byte) 0));
-        jv3VarArr[i] = jv3Var2;
-        return jv3Var2;
+    public kv3(RecyclerView recyclerView, int i, jv3 jv3Var) {
+        super(recyclerView.getContext());
+        this.d = new cf3(this, (byte) 19);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = jv3Var;
     }
 
-    public final float b(int i) {
-        jv3 jv3Var = this.a[i];
-        if (Build.VERSION.SDK_INT >= 31 && jv3Var != null && !jv3Var.isFinished()) {
-            return jv3Var.getDistance();
+    public final void a() {
+        boolean b;
+        if (!this.f && this.e != (b = b())) {
+            this.e = b;
+            jv3 jv3Var = this.b;
+            if (jv3Var != null) {
+                jv3Var.a(this.a, b);
+            }
         }
-        return 0.0f;
+    }
+
+    public final boolean b() {
+        if (!isFinished()) {
+            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
+    }
+
+    @Override
+    public final void finish() {
+        super.finish();
+        a();
+    }
+
+    @Override
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

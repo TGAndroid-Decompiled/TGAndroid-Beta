@@ -28,11 +28,11 @@ public final class vmd extends c4 {
         sb.append("' } ");
         String str = this.c;
         if (str != null) {
-            np8.z("{ completionToken: '", str, "' } ", sb);
+            op8.z("{ completionToken: '", str, "' } ", sb);
         }
         String str2 = this.d;
         if (str2 != null) {
-            np8.z("{ accountName: '", str2, "' } ", sb);
+            op8.z("{ accountName: '", str2, "' } ", sb);
         }
         byte[] bArr = this.e;
         if (bArr != null) {

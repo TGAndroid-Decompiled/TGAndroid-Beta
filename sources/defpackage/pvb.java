@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 public final class pvb extends FrameLayout {
     public final byte a;
-    public final zr7 b;
+    public final as7 b;
     public final Object c;
 
     public pvb(mwb mwbVar, Context context, byte b) {
@@ -44,10 +44,10 @@ public final class pvb extends FrameLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 3:
-                xwc xwcVar = (xwc) this.b;
-                if (view == xwcVar.A0 && xwcVar.G) {
+                ywc ywcVar = (ywc) this.b;
+                if (view == ywcVar.A0 && ywcVar.G) {
                     int save = canvas.save();
-                    canvas.concat(xwcVar.J);
+                    canvas.concat(ywcVar.J);
                     boolean drawChild = super.drawChild(canvas, view, j);
                     canvas.restoreToCount(save);
                     return drawChild;
@@ -80,7 +80,7 @@ public final class pvb extends FrameLayout {
         switch (this.a) {
             case 3:
                 super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((et1) this.c);
+                getViewTreeObserver().addOnPreDrawListener((ft1) this.c);
                 return;
             default:
                 super.onAttachedToWindow();
@@ -92,7 +92,7 @@ public final class pvb extends FrameLayout {
     public final void onDetachedFromWindow() {
         switch (this.a) {
             case 3:
-                getViewTreeObserver().removeOnPreDrawListener((et1) this.c);
+                getViewTreeObserver().removeOnPreDrawListener((ft1) this.c);
                 super.onDetachedFromWindow();
                 return;
             default:
@@ -105,20 +105,20 @@ public final class pvb extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         byte b = this.a;
         Object obj = this.c;
-        zr7 zr7Var = this.b;
+        as7 as7Var = this.b;
         switch (b) {
             case 0:
                 int intrinsicHeight = wtb.i3.getIntrinsicHeight();
                 wtb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
                 wtb.i3.draw(canvas);
                 Paint paint = (Paint) obj;
-                paint.setColor(((mwb) zr7Var).getThemedColor(wtb.Je));
+                paint.setColor(((mwb) as7Var).getThemedColor(wtb.Je));
                 canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
                 return;
             case 1:
                 int[] iArr = (int[]) obj;
-                mwb mwbVar = (mwb) zr7Var;
-                if (!ol.D) {
+                mwb mwbVar = (mwb) as7Var;
+                if (!pl.D) {
                     getLocationInWindow(iArr);
                     float translationY = mwbVar.u0.getTranslationY();
                     int i = iArr[1];
@@ -135,10 +135,10 @@ public final class pvb extends FrameLayout {
                 return;
             case 2:
                 canvas.save();
-                frc frcVar = ((grc) zr7Var).b;
-                canvas.scale(frcVar.getScaleX(), frcVar.getScaleY(), frcVar.getPivotX() + frcVar.getLeft(), frcVar.getPivotY() + frcVar.getTop());
+                grc grcVar = ((hrc) as7Var).b;
+                canvas.scale(grcVar.getScaleX(), grcVar.getScaleY(), grcVar.getPivotX() + grcVar.getLeft(), grcVar.getPivotY() + grcVar.getTop());
                 Drawable drawable = (Drawable) obj;
-                drawable.setBounds(frcVar.getLeft() - ol.M(2.0f), frcVar.getTop() - ol.M(2.0f), ol.M(2.0f) + frcVar.getRight(), ol.M(2.0f) + frcVar.getBottom());
+                drawable.setBounds(grcVar.getLeft() - pl.M(2.0f), grcVar.getTop() - pl.M(2.0f), pl.M(2.0f) + grcVar.getRight(), pl.M(2.0f) + grcVar.getBottom());
                 drawable.draw(canvas);
                 canvas.restore();
                 super.onDraw(canvas);
@@ -149,17 +149,17 @@ public final class pvb extends FrameLayout {
         }
     }
 
-    public pvb(xwc xwcVar, Context context) {
+    public pvb(ywc ywcVar, Context context) {
         super(context);
         this.a = (byte) 3;
-        this.b = xwcVar;
-        this.c = new et1(this, (byte) 8);
+        this.b = ywcVar;
+        this.c = new ft1(this, (byte) 8);
     }
 
-    public pvb(grc grcVar, Context context, Drawable drawable) {
+    public pvb(hrc hrcVar, Context context, Drawable drawable) {
         super(context);
         this.a = (byte) 2;
-        this.b = grcVar;
+        this.b = hrcVar;
         this.c = drawable;
     }
 }

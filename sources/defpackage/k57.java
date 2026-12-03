@@ -1,49 +1,61 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
-public final class k57 implements Runnable {
-    public final TLRPC.Chat a;
-    public final String b;
-    public final long c;
-    public final ArrayList d;
-    public final zl6 e;
-    public final yg7 f;
-    public final o57 h;
+public final class k57 implements Comparator {
+    public final ArrayList a;
+    public final ArrayList b;
 
-    public k57(o57 o57Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, zl6 zl6Var, yg7 yg7Var) {
-        this.h = o57Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = zl6Var;
-        this.f = yg7Var;
+    public k57(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
+    }
+
+    public final int a(p57 p57Var) {
+        TLRPC.Document document = p57Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i < Math.min(20, arrayList2.size())) {
+                        if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                            return (arrayList2.size() - i) + 1000000;
+                        }
+                        i++;
+                    } else {
+                        return -1;
+                    }
+                }
+            } else if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                return i2 + 2000000;
+            } else {
+                i2++;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        o57 o57Var = this.h;
-        if (o57Var.F != this) {
-            return;
+    public final int compare(Object obj, Object obj2) {
+        p57 p57Var = (p57) obj;
+        p57 p57Var2 = (p57) obj2;
+        boolean L2 = u87.L2(p57Var.a, true);
+        if (L2 == u87.L2(p57Var2.a, true)) {
+            int a = a(p57Var);
+            int a2 = a(p57Var2);
+            if (a <= a2) {
+                if (a >= a2) {
+                    return 0;
+                }
+            } else {
+                return -1;
+            }
+        } else if (L2) {
+            return -1;
         }
-        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = yg7.i1(this.a);
-        tL_channels_getParticipants.limit = 20;
-        tL_channels_getParticipants.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
-        }
-        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
-        int i2 = o57Var.j0 + 1;
-        o57Var.j0 = i2;
-        o57Var.k0 = ConnectionsManager.getInstance(o57Var.f).sendRequest(tL_channels_getParticipants, new cv0(this, i2, this.d, this.e, this.f, (byte) 8));
+        return 1;
     }
 }

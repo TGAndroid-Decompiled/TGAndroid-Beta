@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class h6 implements kw7, md, a25 {
+public final class h6 implements lw7, nd, c25 {
     public final byte a;
     public final e b;
 
@@ -17,8 +17,8 @@ public final class h6 implements kw7, md, a25 {
     }
 
     @Override
-    public final void n(defpackage.pd r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h6.n(pd, int):void");
+    public final void n(defpackage.qd r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h6.n(qd, int):void");
     }
 
     @Override

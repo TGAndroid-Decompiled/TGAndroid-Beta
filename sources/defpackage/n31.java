@@ -1,55 +1,118 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Typeface;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class n31 extends o21 {
-    public final n79 a;
-    public final un b;
-    public final un c;
+public class n31 extends View {
+    public final Paint a;
+    public long b;
+    public int c;
+    public String d;
+    public int e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public int n;
+    public float r;
+    public final TextPaint s;
+    public long w;
+    public final RectF x;
 
-    public n31(Context context, rtb rtbVar) {
-        super(context, rtbVar);
-        int i = wtb.yj;
-        getThemedColor(i);
-        setBackground(getThemedColor(wtb.wj));
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, sye.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        getThemedColor(wtb.xj);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, sye.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        un unVar = new un(context, true, true, true);
-        this.b = unVar;
-        unVar.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
-        uub.U(unVar, i, rtbVar);
-        unVar.setTextSize(ol.M(14.0f));
-        unVar.setTypeface(ol.o());
-        unVar.setEllipsizeByGradient(true);
-        linearLayout.addView(unVar, sye.o(-1, 20));
-        un unVar2 = new un(context, true, true, true);
-        this.c = unVar2;
-        unVar2.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
-        uub.U(unVar2, i, rtbVar);
-        unVar2.setTypeface(Typeface.SANS_SERIF);
-        unVar2.setTextSize(ol.M(13.0f));
-        unVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(unVar2, sye.o(-1, 18));
+    public n31(Context context, stb stbVar) {
+        super(context);
+        this.r = 1.0f;
+        this.x = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.s = textPaint;
+        textPaint.setTextSize(pl.M(12.0f));
+        textPaint.setTypeface(pl.p1("fonts/num.otf"));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pl.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setColor(wtb.v0(wtb.yj, stbVar));
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public final void onDraw(Canvas canvas) {
+        long j;
+        int i;
+        String valueOf;
+        super.onDraw(canvas);
+        if (this.b > 0) {
+            i = (int) Math.ceil(((float) j) / 1000.0f);
+        } else {
+            i = 0;
+        }
+        RectF rectF = this.x;
+        rectF.set(pl.M(1.0f), pl.M(1.0f), getMeasuredWidth() - pl.M(1.0f), getMeasuredHeight() - pl.M(1.0f));
+        int i2 = this.c;
+        TextPaint textPaint = this.s;
+        if (i2 != i) {
+            this.c = i;
+            this.d = String.valueOf(Math.max(0, i));
+            StaticLayout staticLayout = this.f;
+            if (staticLayout != null) {
+                this.h = staticLayout;
+                this.r = 0.0f;
+                this.n = this.e;
+            }
+            this.e = (int) Math.ceil(textPaint.measureText(valueOf));
+            this.f = new StaticLayout(this.d, textPaint, Integer.MAX_VALUE, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        float f = this.r;
+        if (f < 1.0f) {
+            float f2 = f + 0.10666667f;
+            this.r = f2;
+            if (f2 > 1.0f) {
+                this.r = 1.0f;
+            } else {
+                invalidate();
+            }
+        }
+        int alpha = textPaint.getAlpha();
+        if (this.h != null) {
+            float f3 = this.r;
+            if (f3 < 1.0f) {
+                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
+                canvas.save();
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((pl.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - pl.M(0.5f));
+                this.h.draw(canvas);
+                textPaint.setAlpha(alpha);
+                canvas.restore();
+            }
+        }
+        if (this.f != null) {
+            float f4 = this.r;
+            if (f4 != 1.0f) {
+                textPaint.setAlpha((int) (alpha * f4));
+            }
+            canvas.save();
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), x07.z(1.0f, this.r, pl.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - pl.M(0.5f));
+            this.f.draw(canvas);
+            if (this.r != 1.0f) {
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        }
+        canvas.drawArc(rectF, -90.0f, (((float) Math.max(0L, this.b)) / 5000.0f) * (-360.0f), false, this.a);
+        if (this.w != 0) {
+            long currentTimeMillis = System.currentTimeMillis();
+            this.b -= currentTimeMillis - this.w;
+            this.w = currentTimeMillis;
+        } else {
+            this.w = System.currentTimeMillis();
+        }
+        invalidate();
     }
 
-    @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    public void setColor(int i) {
+        this.s.setColor(i);
+        this.a.setColor(i);
     }
 }

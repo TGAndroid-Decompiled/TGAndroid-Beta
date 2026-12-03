@@ -1,35 +1,31 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
+import android.util.SparseArray;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 public final class wf6 {
-    public final Uri a;
-    public final String b;
+    public SparseArray a;
 
-    public wf6(Uri uri) {
-        this(uri, uri.toString());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(HashMap hashMap) {
+        if (this.a == null) {
+            this.a = new SparseArray(hashMap.size());
+            ArrayList arrayList = new ArrayList(hashMap.entrySet());
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new vm((byte) 6)));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                Map.Entry entry = (Map.Entry) obj;
+                this.a.append(((String) entry.getKey()).hashCode(), (String) entry.getValue());
+            }
+            return;
         }
-        if (!(obj instanceof wf6)) {
-            return false;
+        for (Map.Entry entry2 : hashMap.entrySet()) {
+            this.a.put(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
         }
-        wf6 wf6Var = (wf6) obj;
-        if (Objects.equals(this.a, wf6Var.a) && Objects.equals(this.b, wf6Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public wf6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
     }
 }

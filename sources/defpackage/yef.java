@@ -5,9 +5,9 @@ public final class yef {
     public final vef a;
     public final Integer b;
 
-    public yef(pib pibVar) {
-        this.a = (vef) pibVar.b;
-        this.b = (Integer) pibVar.c;
+    public yef(qib qibVar) {
+        this.a = (vef) qibVar.b;
+        this.b = (Integer) qibVar.c;
     }
 
     public final boolean equals(Object obj) {

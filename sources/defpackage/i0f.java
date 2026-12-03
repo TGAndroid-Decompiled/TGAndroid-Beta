@@ -23,7 +23,7 @@ public abstract class i0f {
     }
 
     public static int b(Context context) {
-        if (lo2.g(-1, f(context, 2130968731)) >= 3.0d) {
+        if (mo2.g(-1, f(context, 2130968731)) >= 3.0d) {
             return -1;
         }
         return -570425344;

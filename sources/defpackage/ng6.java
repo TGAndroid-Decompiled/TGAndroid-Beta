@@ -1,32 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ng6 extends toa {
-    public final ug6 x2;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class ng6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    public ng6(ug6 ug6Var, Context context, loa loaVar, ug6 ug6Var2, mg6 mg6Var, rtb rtbVar) {
-        super(context, 0L, loaVar, 0, null, null, null, 8, 0, ug6Var2, mg6Var, 0, rtbVar, null);
-        this.x2 = ug6Var;
+    public ng6(vg6 vg6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(2131231658).mutate();
+        pc0 pc0Var = new pc0((stb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        pc0Var.q(vg6Var.getUserConfig().f());
+        imageReceiver.U(vg6Var.getUserConfig().f(), pc0Var, null);
     }
 
     @Override
-    public final boolean H() {
-        return true;
+    public final void dispatchDraw(Canvas canvas) {
+        int M = pl.M(62.0f);
+        int M2 = pl.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = pl.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(M3);
+        imageReceiver.i0(pl.M(6.0f), pl.M(6.0f), pl.M(50.0f), pl.M(50.0f));
+        imageReceiver.h(canvas, null);
     }
 
     @Override
-    public final int I0() {
-        return 32;
-    }
-
-    @Override
-    public final int Z0() {
-        return 3;
-    }
-
-    @Override
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.x2.T0;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(85.0f), 1073741824));
     }
 }

@@ -7,7 +7,7 @@ import android.text.TextPaint;
 public abstract class n4f {
     public static StaticLayout a;
 
-    public static kk9 a(int i, int i2, int i3, int i4) {
+    public static lk9 a(int i, int i2, int i3, int i4) {
         Rect rect = new Rect(i, i2, i3, i4);
         StaticLayout staticLayout = a;
         if (staticLayout == null) {
@@ -15,6 +15,6 @@ public abstract class n4f {
             a = staticLayout2;
             staticLayout = staticLayout2;
         }
-        return new kk9(staticLayout, rect);
+        return new lk9(staticLayout, rect);
     }
 }

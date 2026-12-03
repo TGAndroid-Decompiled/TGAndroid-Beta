@@ -1,34 +1,18 @@
 package defpackage;
-public final class nga {
-    public final mha a;
-    public final mha b;
+public final class nga extends yy2 {
+    public Object a;
+    public final oga b;
+    public int c;
 
-    public nga(mha mhaVar, mha mhaVar2) {
-        mhaVar.getClass();
-        mhaVar2.getClass();
-        this.a = mhaVar;
-        this.b = mhaVar2;
+    public nga(oga ogaVar, yy2 yy2Var) {
+        super(yy2Var);
+        this.b = ogaVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
-    }
-
-    public final java.lang.Object b(defpackage.xy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nga.b(xy2):java.lang.Object");
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.b(this);
     }
 }

@@ -1,21 +1,20 @@
 package defpackage;
-public final class fa3 extends xy2 {
-    public na3 a;
-    public z5b b;
-    public boolean c;
-    public Object d;
-    public final na3 e;
-    public int f;
+public final class fa3 extends yy2 {
+    public oa3 a;
+    public int b;
+    public Object c;
+    public final oa3 d;
+    public int e;
 
-    public fa3(na3 na3Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.e = na3Var;
+    public fa3(oa3 oa3Var, yy2 yy2Var) {
+        super(yy2Var);
+        this.d = oa3Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.g(false, this);
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.f(this);
     }
 }

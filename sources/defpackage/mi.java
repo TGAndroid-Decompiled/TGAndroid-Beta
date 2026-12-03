@@ -1,7 +1,7 @@
 package defpackage;
-public final class mi extends ev7 {
+public final class mi extends fv7 {
     @Override
     public final CharSequence d(int i) {
-        return of6.G(i, "Hours", new Object[0]);
+        return qf6.G(i, "Minutes", new Object[0]);
     }
 }

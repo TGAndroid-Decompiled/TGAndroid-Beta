@@ -1,113 +1,254 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public abstract class r1d {
-    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
-    public static final Object b = new Object();
-    public static volatile File c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+public final class r1d extends View {
+    public ObjectAnimator E;
+    public final View F;
+    public int[] G;
+    public final t20 H;
+    public final Paint I;
+    public float J;
+    public final stb a;
+    public final Paint b;
+    public final Paint c;
+    public final TextPaint d;
+    public final Paint e;
+    public String f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public boolean s;
+    public final Canvas w;
+    public final Bitmap x;
+    public float y;
 
-    public static boolean a(File file, File file2) {
-        boolean renameTo;
-        if (file == null) {
-            return false;
+    public r1d(Context context, boolean z, View view, stb stbVar) {
+        super(context);
+        this.G = new int[4];
+        this.H = new t20(this);
+        this.I = new Paint(1);
+        this.a = stbVar;
+        this.r = new RectF();
+        if (z) {
+            Bitmap createBitmap = Bitmap.createBitmap(pl.M(18.0f), pl.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.x = createBitmap;
+            this.w = new Canvas(createBitmap);
         }
-        if (file.equals(file2)) {
-            return true;
-        }
-        synchronized (b) {
-            File parentFile = file2.getParentFile();
-            File file3 = new File(parentFile, file2.getName() + ".tmp");
-            FileInputStream fileInputStream = new FileInputStream(file);
-            FileOutputStream fileOutputStream = new FileOutputStream(file3);
-            try {
-                fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
-                fileOutputStream.getFD().sync();
-                fileOutputStream.close();
-                fileInputStream.close();
-                renameTo = file3.renameTo(file2);
-                if (!renameTo) {
-                    file3.delete();
-                }
-            } catch (Throwable th) {
-                try {
-                    fileOutputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        }
-        return renameTo;
+        this.F = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        textPaint.setTextSize(pl.M(14.0f));
+        textPaint.setTypeface(pl.o());
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pl.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.e = new Paint(1);
     }
 
-    public static File b(String str) {
-        File file = c;
-        if (file == null) {
-            file = new File(a.h(), "wallpaper");
-            file.mkdirs();
-            c = file;
+    private void setProgress(float f) {
+        if (this.y == f) {
+            return;
         }
-        if (str == null) {
-            return new File(file, ".none");
-        }
-        File file2 = new File(file, str);
-        if (!file2.exists()) {
-            synchronized (b) {
-                File file3 = new File(a.h(), str);
-                if (file3.isFile() && !file2.exists() && !file3.renameTo(file2)) {
-                    return file3;
-                }
-                return file2;
-            }
-        }
-        return file2;
+        this.y = f;
+        invalidate();
     }
 
-    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
-        if (bitmap == null) {
-            return false;
+    public final void a(boolean z, boolean z2) {
+        if (z == this.s) {
+            return;
         }
-        synchronized (b) {
-            File parentFile = file.getParentFile();
-            File file2 = new File(parentFile, file.getName() + ".tmp");
-            FileOutputStream fileOutputStream = new FileOutputStream(file2);
-            if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
-                fileOutputStream.close();
-                file2.delete();
-                return false;
+        this.s = z;
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
             }
-            fileOutputStream.flush();
-            fileOutputStream.getFD().sync();
-            fileOutputStream.close();
-            boolean renameTo = file2.renameTo(file);
-            if (!renameTo) {
-                file2.delete();
-            }
-            return renameTo;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, f);
+            this.E = ofFloat;
+            ofFloat.setDuration(300L);
+            this.E.start();
+            return;
         }
+        ObjectAnimator objectAnimator = this.E;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.y = f;
+        invalidate();
     }
 
-    public static File d(String str) {
-        String str2;
-        if (TextUtils.isEmpty(str)) {
-            str2 = null;
+    public final void b(int i, int i2) {
+        int[] iArr = this.G;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.G = iArr;
+        }
+        iArr[i] = i2;
+        invalidate();
+    }
+
+    public TextPaint getTextPaint() {
+        return this.d;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        boolean h;
+        float f;
+        float f2;
+        Paint paint2;
+        Canvas canvas2 = canvas;
+        RectF rectF = this.r;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        View view = this.F;
+        stb stbVar = this.a;
+        wtb.s(this, view, stbVar);
+        float measuredHeight = getMeasuredHeight() / 2;
+        float measuredHeight2 = getMeasuredHeight() / 2;
+        if (stbVar != null) {
+            paint = stbVar.e("paintChatActionBackground");
         } else {
-            str2 = Utilities.a(str) + ".wp";
+            paint = null;
         }
-        return b(str2);
+        if (paint == null) {
+            paint = wtb.T0("paintChatActionBackground");
+        }
+        canvas2.drawRoundRect(rectF, measuredHeight, measuredHeight2, paint);
+        if (stbVar == null) {
+            h = wtb.b1();
+        } else {
+            h = stbVar.h();
+        }
+        if (h) {
+            float measuredHeight3 = getMeasuredHeight() / 2;
+            float measuredHeight4 = getMeasuredHeight() / 2;
+            if (stbVar != null) {
+                paint2 = stbVar.e("paintChatActionBackgroundDarken");
+            } else {
+                paint2 = null;
+            }
+            if (paint2 == null) {
+                paint2 = wtb.T0("paintChatActionBackgroundDarken");
+            }
+            canvas2.drawRoundRect(rectF, measuredHeight3, measuredHeight4, paint2);
+        }
+        if (this.J > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
+        }
+        int i = wtb.Zc;
+        int v0 = wtb.v0(i, stbVar);
+        TextPaint textPaint = this.d;
+        textPaint.setColor(v0);
+        int D = op8.D(28.0f, getMeasuredWidth() - this.h, 2);
+        canvas2.drawText(this.f, pl.M(28.0f) + D, pl.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(D, pl.M(7.0f));
+        Bitmap bitmap = this.x;
+        int i2 = 0;
+        Paint paint3 = this.e;
+        if (bitmap != null) {
+            float f3 = this.y;
+            int i3 = (f3 > 0.5f ? 1 : (f3 == 0.5f ? 0 : -1));
+            float f4 = f3 / 0.5f;
+            if (i3 <= 0) {
+                f = f4;
+            } else {
+                f4 = 2.0f - f4;
+                f = 1.0f;
+            }
+            float M = pl.M(1.0f) * f4;
+            rectF.set(M, M, pl.M(18.0f) - M, pl.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint3.setColor(wtb.v0(i, stbVar));
+            Canvas canvas3 = this.w;
+            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint3);
+            if (f != 1.0f) {
+                float min = Math.min(pl.M(7.0f), (pl.M(7.0f) * f) + M);
+                rectF.set(pl.M(2.0f) + min, pl.M(2.0f) + min, pl.M(16.0f) - min, pl.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
+            }
+            if (this.y > 0.5f) {
+                Paint paint4 = this.c;
+                canvas3.drawLine(pl.M(7.3f), pl.M(13.0f), (int) (pl.M(7.3f) - (pl.M(2.5f) * f2)), (int) (pl.M(13.0f) - (pl.M(2.5f) * (1.0f - f4))), paint4);
+                canvas3.drawLine(pl.M(7.3f), pl.M(13.0f), (int) ((pl.M(6.0f) * f2) + pl.M(7.3f)), (int) (pl.M(13.0f) - (pl.M(6.0f) * f2)), paint4);
+            }
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else {
+            rectF.set(0.0f, 0.0f, pl.M(18.0f), pl.M(18.0f));
+            int[] iArr = this.G;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint3.setColor(this.G[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint3);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
+                }
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint3);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint3);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
+                } else {
+                    canvas2 = canvas;
+                    paint3.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint3);
+                }
+            }
+            canvas2 = canvas;
+        }
+        canvas2.restore();
     }
 
-    public static File e(String str) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        return b(str);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(op8.E(56.0f, this.n, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(32.0f), 1073741824));
+    }
+
+    public void setDimAmount(float f) {
+        this.J = f;
+        this.I.setColor(mo2.o(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

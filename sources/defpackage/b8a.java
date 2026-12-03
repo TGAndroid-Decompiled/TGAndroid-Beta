@@ -1,41 +1,62 @@
 package defpackage;
 
-import android.util.Pair;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.List;
-public final class b8a implements pic {
+public final class b8a implements qic {
     public final byte a;
-    public final d8a b;
-    public final boolean c;
+    public final e8a b;
 
-    public b8a(d8a d8aVar, boolean z, byte b) {
+    public b8a(e8a e8aVar, byte b) {
         this.a = b;
-        this.b = d8aVar;
-        this.c = z;
+        this.b = e8aVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.c;
-        d8a d8aVar = this.b;
+        e8a e8aVar = this.b;
         switch (b) {
             case 0:
-                List list = (List) obj;
-                ArrayList arrayList = d8aVar.X1;
-                if (z) {
-                    d8aVar.Y1.addAll(list);
+                String str = (String) obj;
+                ArrayList arrayList = e8aVar.X1;
+                a97 a97Var = e8aVar.m2;
+                e8aVar.e2 = str;
+                byte b2 = e8aVar.i2;
+                if (b2 != 1) {
+                    if (b2 != 2) {
+                        if (b2 == 3) {
+                            e8aVar.c1(false, true);
+                            e8aVar.Z0(true);
+                            return;
+                        }
+                        return;
+                    } else if (TextUtils.isEmpty(str)) {
+                        pl.r(a97Var);
+                        arrayList.clear();
+                        arrayList.addAll(mo0.f(e8aVar.h2.id));
+                        e8aVar.c1(false, true);
+                        e8aVar.Z0(true);
+                        return;
+                    } else {
+                        pl.r(a97Var);
+                        pl.f3(a97Var, 350L);
+                        return;
+                    }
                 }
-                if (d8aVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    d8aVar.d1(true, true);
-                    d8aVar.Z0(true);
-                    return;
-                }
+                pl.r(a97Var);
+                pl.f3(a97Var, 350L);
                 return;
             default:
-                d8aVar.U0(z, (Pair) obj);
+                List list = (List) obj;
+                ArrayList arrayList2 = e8aVar.X1;
+                if (!TextUtils.isEmpty(e8aVar.e2)) {
+                    arrayList2.clear();
+                    arrayList2.addAll(list);
+                    e8aVar.d1(true, true);
+                    e8aVar.Z0(true);
+                    return;
+                }
                 return;
         }
     }

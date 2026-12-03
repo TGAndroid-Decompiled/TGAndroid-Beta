@@ -37,12 +37,12 @@ public class VoIPDebugToSend {
     }
 
     public void lambda$done$1(File file, TL_phone.saveCallDebug savecalldebug) {
-        pe4.H(this.currentAccount).h0(new ow9(this, savecalldebug, (byte) 20), file.getAbsolutePath());
+        qe4.H(this.currentAccount).h0(new pw9(this, savecalldebug, (byte) 20), file.getAbsolutePath());
     }
 
     public void lambda$done$2(Data data, File file, TL_phone.saveCallDebug savecalldebug) {
         File file2 = new File(data.logPath);
-        Typeface typeface = ol.a;
+        Typeface typeface = pl.a;
         try {
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
             GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(new FileOutputStream(file)));
@@ -54,24 +54,24 @@ public class VoIPDebugToSend {
                 } else {
                     gZIPOutputStream.close();
                     bufferedInputStream.close();
-                    ol.d3(new tyb(this, file, savecalldebug, (byte) 19));
+                    pl.e3(new tyb(this, file, savecalldebug, (byte) 19));
                     return;
                 }
             }
         } catch (FileNotFoundException e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         } catch (IOException e2) {
-            ue4.g(e2, true);
+            ve4.g(e2, true);
         }
     }
 
     public void lambda$done$3(final Data data, final TL_phone.saveCallDebug savecalldebug, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (d21.a) {
-            ue4.b("Sent debug logs, response = " + tLObject);
+        if (e21.a) {
+            ve4.b("Sent debug logs, response = " + tLObject);
         }
         if ((tLObject instanceof TLRPC.TL_boolFalse) && !TextUtils.isEmpty(data.logPath)) {
-            final File file = new File(z00.k(new StringBuilder(), data.logPath, ".gzip"));
-            Utilities.g.c(new Runnable() {
+            final File file = new File(a10.k(new StringBuilder(), data.logPath, ".gzip"));
+            Utilities.g.b(new Runnable() {
                 @Override
                 public final void run() {
                     VoIPDebugToSend.this.lambda$done$2(data, file, savecalldebug);
@@ -103,7 +103,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(arc.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(brc.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }

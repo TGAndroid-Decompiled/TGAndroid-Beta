@@ -1,68 +1,74 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 public final class qt6 implements Runnable {
     public final byte a;
-    public final gw6 b;
-    public final ArrayList c;
-    public final int d;
-    public final int e;
+    public final iw6 b;
+    public final String c;
+    public final boolean d;
 
-    public qt6(gw6 gw6Var, ArrayList arrayList, int i, int i2, byte b) {
+    public qt6(iw6 iw6Var, String str, boolean z, byte b) {
         this.a = b;
-        this.b = gw6Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = i2;
+        this.b = iw6Var;
+        this.c = str;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        ArrayList arrayList = this.c;
-        gw6 gw6Var = this.b;
-        switch (b) {
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
+        SQLiteCursor queryFinalized;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                gw6Var.z1(i2, i, arrayList, true);
+                this.b.e1(this.c, this.d, false);
                 return;
             default:
+                iw6 iw6Var = this.b;
+                String str = this.c;
+                SQLiteCursor sQLiteCursor = null;
+                r5 = null;
+                r5 = null;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
                 try {
-                    if (arrayList != null) {
-                        gw6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = gw6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
-                        executeFast.requery();
-                        int i3 = 4;
-                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
-                        }
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
-                        nativeByteBuffer.writeInt32(arrayList.size());
-                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
-                        }
-                        executeFast.bindByteBuffer(1, nativeByteBuffer);
-                        executeFast.bindInteger(2, i2);
-                        executeFast.bindInteger(3, i);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                        executeFast.dispose();
-                        return;
-                    }
-                    SQLitePreparedStatement executeFast2 = gw6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
-                    executeFast2.requery();
-                    executeFast2.bindLong(1, i);
-                    executeFast2.step();
-                    executeFast2.dispose();
-                    return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
+                    queryFinalized = iw6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
+                } catch (Throwable th) {
+                    th = th;
+                    tL_messages_stickerSet = null;
                 }
+                try {
+                    if (queryFinalized.next()) {
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                        if (byteBufferValue != null) {
+                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            byteBufferValue.reuse();
+                        }
+                        i = queryFinalized.intValue(1);
+                    }
+                    queryFinalized.dispose();
+                } catch (Throwable th2) {
+                    th = th2;
+                    tL_messages_stickerSet = tL_messages_stickerSet2;
+                    sQLiteCursor = queryFinalized;
+                    try {
+                        ve4.g(th, true);
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        tL_messages_stickerSet2 = tL_messages_stickerSet;
+                        iw6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                        return;
+                    } catch (Throwable th3) {
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th3;
+                    }
+                }
+                iw6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                return;
         }
     }
 }

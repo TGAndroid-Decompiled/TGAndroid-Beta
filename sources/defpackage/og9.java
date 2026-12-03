@@ -1,41 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
 public final class og9 implements Runnable {
     public final byte a;
-    public final e b;
-    public final Context c;
-    public final rtb d;
-    public final zo9 e;
+    public final cw1 b;
+    public final Activity c;
+    public final stb d;
+    public final u87 e;
 
-    public og9(e eVar, Context context, rtb rtbVar, zo9 zo9Var, byte b) {
+    public og9(cw1 cw1Var, Activity activity, stb stbVar, u87 u87Var, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = rtbVar;
-        this.e = zo9Var;
+        this.b = cw1Var;
+        this.c = activity;
+        this.d = stbVar;
+        this.e = u87Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zo9 zo9Var = this.e;
-        rtb rtbVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
+        u87 u87Var = this.e;
+        stb stbVar = this.d;
+        Activity activity = this.c;
+        cw1 cw1Var = this.b;
         switch (b) {
             case 0:
-                b41.b0(eVar).c(ol.O2(of6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 11), rtbVar)).j();
-                ol.d3(zo9Var);
+                c41.b0(cw1Var).c(pl.P2(qf6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 3), stbVar)).j();
+                cw1Var.ab(u87Var);
+                cw1Var.cb(u87Var);
                 return;
             case 1:
-                b41.b0(eVar).c(ol.O2(of6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 9), rtbVar)).j();
-                ol.d3(zo9Var);
+                c41.b0(cw1Var).c(pl.P2(qf6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 2), stbVar)).j();
+                cw1Var.ab(u87Var);
+                cw1Var.cb(u87Var);
                 return;
             default:
-                b41.b0(eVar).c(ol.O2(of6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 14), rtbVar)).j();
-                ol.d3(zo9Var);
+                c41.b0(cw1Var).c(pl.P2(qf6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 4), stbVar)).j();
+                cw1Var.ab(u87Var);
+                cw1Var.cb(u87Var);
                 return;
         }
     }

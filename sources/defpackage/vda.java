@@ -1,14 +1,12 @@
 package defpackage;
-public final class vda extends u2 {
-    public final int n;
-    public final sfa r;
+public interface vda {
+    long e();
 
-    public vda(int i, sfa sfaVar) {
-        this.n = i;
-        this.r = sfaVar;
-    }
+    boolean f();
 
-    public final void o() {
-        super.l(this.r);
-    }
+    boolean r(ye6 ye6Var);
+
+    long s();
+
+    void u(long j);
 }

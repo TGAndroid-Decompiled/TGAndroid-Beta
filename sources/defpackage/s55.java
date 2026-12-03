@@ -1,23 +1,39 @@
 package defpackage;
-public final class s55 implements iic {
+public final class s55 implements Runnable {
     public final byte a;
-    public final iic b;
+    public final jic b;
+    public final Exception c;
 
-    public s55(iic iicVar, byte b) {
+    public s55(jic jicVar, Exception exc, byte b) {
         this.a = b;
-        this.b = iicVar;
+        this.b = jicVar;
+        this.c = exc;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        iic iicVar = this.b;
+        String str = "NULL_ERROR";
+        Exception exc = this.c;
+        jic jicVar = this.b;
         switch (b) {
             case 0:
-                iicVar.a((l65) obj, (String) obj2);
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                jicVar.a(null, str);
+                return;
+            case 1:
+                if (exc.getMessage() != null) {
+                    str = exc.getMessage();
+                }
+                jicVar.a(null, str);
+                return;
+            case 2:
+                jicVar.a(null, exc.getMessage());
                 return;
             default:
-                iicVar.a((Long) obj, (Boolean) obj2);
+                jicVar.a(null, exc.getMessage());
                 return;
         }
     }

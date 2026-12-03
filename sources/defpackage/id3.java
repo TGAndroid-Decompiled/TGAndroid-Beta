@@ -1,75 +1,71 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.SystemClock;
-import java.util.HashMap;
-public final class id3 implements il5 {
-    public final ld3 a;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
+public final class id3 implements epc {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public id3(ld3 ld3Var) {
-        this.a = ld3Var;
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 < 7) {
+                if (d[i2] == i) {
+                    break;
+                }
+                i2++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
+            arrayList.add(Integer.valueOf(i));
+        }
     }
 
     @Override
     public final void a() {
-        this.a.e.remove(this);
+        this.a = true;
     }
 
     @Override
-    public final boolean b(Uri uri, ld ldVar, boolean z) {
-        boolean z2;
-        boolean f;
-        ld3 ld3Var = this.a;
-        HashMap hashMap = ld3Var.d;
-        if (ld3Var.J == null) {
-            ok5 ok5Var = ld3Var.y;
-            if (ok5Var != null && ok5Var.k) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            kd3 kd3Var = (kd3) hashMap.get(uri);
-            kd3Var.getClass();
-            kl5 kl5Var = kd3Var.a;
-            int size = kl5Var.b.size();
-            ufc n = us5.q(kl5Var.b.values()).n();
-            int i = 0;
-            while (n.hasNext()) {
-                if (ld3Var.e(elapsedRealtime, (Uri) n.next())) {
-                    i++;
-                }
-            }
-            int size2 = ld3Var.E.size();
-            gs5 listIterator = ld3Var.E.listIterator(0);
-            int i2 = 0;
-            while (listIterator.hasNext()) {
-                kl5 kl5Var2 = (kl5) listIterator.next();
-                if (z2) {
-                    f = ld3Var.e(elapsedRealtime, kl5Var2.b());
-                } else {
-                    f = ld3Var.f(kl5Var2, elapsedRealtime);
-                }
-                if (f) {
-                    i2++;
-                }
-            }
-            fe6 fe6Var = new fe6(z2, size, i, size2, i2);
-            ld3Var.c.getClass();
-            ge6 u3 = qdf.u3(fe6Var, ldVar);
-            if (u3 != null) {
-                long j = u3.b;
-                if (z2 && u3.a == 1) {
-                    ok5 ok5Var2 = ld3Var.y;
-                    ok5Var2.getClass();
-                    return ok5Var2.a(j);
-                }
-                kd3 kd3Var2 = (kd3) hashMap.get(uri);
-                if (kd3Var2 != null) {
-                    return kd3Var2.a(j, uri, null);
-                }
-            }
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        return false;
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final er4 e(er4 er4Var) {
+        String str;
+        if (this.a && ((lpf) this.c).k(er4Var)) {
+            dr4 a = er4Var.a();
+            String str2 = er4Var.l;
+            a.s = jk7.n("application/x-media3-cues");
+            a.T = ((lpf) this.c).B(er4Var);
+            StringBuilder sb = new StringBuilder();
+            sb.append(er4Var.t);
+            if (str2 != null) {
+                str = " ".concat(str2);
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            a.k = sb.toString();
+            a.x = Long.MAX_VALUE;
+            return new er4(a);
+        }
+        return er4Var;
     }
 }

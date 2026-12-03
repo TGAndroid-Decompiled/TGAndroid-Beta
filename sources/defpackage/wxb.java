@@ -8,7 +8,7 @@ public abstract class wxb {
     public static final String d;
 
     static {
-        String str = gic.a;
+        String str = hic.a;
         b = "0";
         c = "1";
         d = "2";
@@ -22,7 +22,7 @@ public abstract class wxb {
     }
 
     public int b(Object obj) {
-        if (obj == ip6.h) {
+        if (obj == kp6.h) {
             return 0;
         }
         return -1;
@@ -55,7 +55,7 @@ public abstract class wxb {
                         return a(z);
                     }
                 } else {
-                    jnb.c();
+                    knb.c();
                     return 0;
                 }
             } else {
@@ -118,7 +118,7 @@ public abstract class wxb {
         Object obj;
         if (z) {
             num = 0;
-            obj = ip6.h;
+            obj = kp6.h;
         } else {
             num = null;
             obj = null;
@@ -206,7 +206,7 @@ public abstract class wxb {
                         return c(z);
                     }
                 } else {
-                    jnb.c();
+                    knb.c();
                     return 0;
                 }
             } else {
@@ -219,7 +219,7 @@ public abstract class wxb {
     }
 
     public Object l(int i) {
-        return ip6.h;
+        return kp6.h;
     }
 
     public vxb m(int i, vxb vxbVar, long j) {

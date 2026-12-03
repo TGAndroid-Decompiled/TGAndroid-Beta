@@ -1,40 +1,46 @@
 package defpackage;
 
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.ConnectionsManager;
 public final class wu2 implements Runnable {
     public final byte a;
-    public final ConnectionsManager b;
+    public final int b;
     public final int c;
 
-    public wu2(ConnectionsManager connectionsManager, int i, byte b) {
+    public wu2(int i, int i2, byte b) {
         this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
         int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.u(connectionsManager, i);
+                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
                 return;
             case 1:
-                ConnectionsManager.A(connectionsManager, i);
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
                 return;
             case 2:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 return;
             case 3:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 return;
             case 4:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                es7.f(i2).k(157, Integer.valueOf(i));
                 return;
             default:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 return;
         }
     }

@@ -1,61 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public final class gp implements OnBackInvokedCallback {
-    public final byte a;
-    public final Object b;
-
-    public gp(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.content.res.Configuration;
+import android.os.LocaleList;
+public abstract class gp {
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (!locales.equals(locales2)) {
+            configuration3.setLocales(locales2);
+            configuration3.locale = configuration2.locale;
+        }
     }
 
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((np) obj).r();
-                return;
-            case 1:
-                ((ju4) obj).invoke();
-                return;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                Activity activity = photoViewer.E;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).onBackPressed();
-                    return;
-                } else if (photoViewer.V0()) {
-                    photoViewer.z(true, false);
-                    return;
-                } else {
-                    return;
-                }
-            case 3:
-                ((nhb) obj).L();
-                return;
-            case 4:
-                gib gibVar = (gib) obj;
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity != null) {
-                    launchActivity.onBackPressed();
-                    return;
-                } else {
-                    gibVar.p();
-                    return;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                return;
-            default:
-                ((zpc) obj).run();
-                return;
-        }
+    public static sf6 b(Configuration configuration) {
+        return sf6.b(configuration.getLocales().toLanguageTags());
+    }
+
+    public static void c(sf6 sf6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(sf6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, sf6 sf6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(sf6Var.a.a()));
     }
 }

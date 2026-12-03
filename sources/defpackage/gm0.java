@@ -1,551 +1,244 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.HashSet;
-public class gm0 extends s15 implements otb {
-    private static Path i0 = new Path();
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public float I;
-    public float K;
-    public int L;
-    public int M;
-    public q25 P;
-    public q25 Q;
-    public boolean R;
-    public final fm0 S;
-    public am0 T;
-    public boolean U;
-    public float V;
-    public float W;
-    public float X;
-    public boolean Y;
-    public int Z;
-    public e0e a0;
-    public boolean b0;
-    public v25 c0;
-    public boolean d0;
-    public final dm0 e0;
-    public final v25 f;
-    public bm0 f0;
-    public cm0 g0;
-    public final v25 h;
-    public em0 h0;
-    public final v25 n;
-    public v25 r;
-    public yl0 w;
-    public int x;
-    public int y;
-    public boolean s = true;
-    public float J = -1.0f;
-    public int N = uub.b;
-    public final t25 O = new t25();
+public final class gm0 {
+    public int d;
+    public boolean e;
+    public int f;
+    public float i;
+    public float j;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public float t;
+    public float u;
+    public float v;
+    public float w;
+    public long x;
+    public final Rect a = new Rect();
+    public final float[] b = new float[8];
+    public final float[] c = new float[8];
+    public float g = 0.75f;
+    public final float h = 1.5f;
+    final Path k = new Path();
+    public boolean l = true;
+    public final Rect m = new Rect();
+    public int n = -1;
+    public final RectF s = new RectF();
+    public final Matrix y = new Matrix();
+    public final RectF z = new RectF();
+    public final float[] A = new float[4];
 
-    public gm0(v25 v25Var, v25 v25Var2, v25 v25Var3) {
-        fm0 fm0Var = new fm0();
-        this.S = fm0Var;
-        this.X = 1.0f;
-        this.Z = d25.I;
-        this.b0 = true;
-        this.e0 = new dm0(this);
-        this.f = v25Var;
-        this.h = v25Var2;
-        this.n = v25Var3;
-        u25 u25Var = this.b;
-        if (!u25Var.a) {
-            v25Var = v25Var3;
-        } else if (!this.Y || !u25Var.b || Build.VERSION.SDK_INT < 33) {
-            v25Var = v25Var2;
-        }
-        this.r = v25Var;
-        fm0Var.i = ol.O(1.0f);
-        fm0Var.j = ol.O(0.6666667f);
-        this.V = ol.O(1.0f);
-        this.W = ol.O(0.33333334f);
+    public static long f(int i, long j) {
+        return (j ^ i) * 1099511628211L;
     }
 
-    public static void l(Outline outline, Rect rect, float[] fArr) {
-        if (t3f.a(fArr)) {
-            outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
-            return;
-        }
-        Path path = i0;
-        if (path == null) {
-            i0 = new Path();
-        } else {
-            path.rewind();
-        }
-        i0.addRoundRect(rect.left, rect.top, rect.right, rect.bottom, fArr, Path.Direction.CW);
-        outline.setConvexPath(i0);
-    }
-
-    public static v25 w(v25 v25Var) {
-        while (v25Var instanceof b35) {
-            v25Var = ((b35) v25Var).a;
-        }
-        return v25Var;
-    }
-
-    @Override
     public final void a() {
-        e0e p = p();
-        em0 em0Var = this.h0;
-        if (p == em0Var && em0Var != null) {
-            em0Var.e();
-        }
-    }
-
-    @Override
-    public final void b(Rect rect) {
-        rect.set(this.S.m);
-    }
-
-    @Override
-    public final int c() {
-        return this.L;
-    }
-
-    @Override
-    public final int d() {
-        return this.M;
-    }
-
-    @Override
-    public void draw(Canvas canvas) {
-        v25 v25Var;
-        int i = uub.b;
-        if (this.N != i) {
-            this.N = i;
-            try {
-                updateColors();
-            } catch (Exception e) {
-                ue4.g(e, true);
+        boolean z;
+        float width;
+        float height;
+        int i;
+        float[] fArr;
+        float f;
+        float f2;
+        float f3;
+        float[] fArr2 = this.b;
+        this.l = t3f.a(fArr2);
+        Rect rect = this.a;
+        Rect rect2 = this.m;
+        rect2.set(rect);
+        int i2 = this.d;
+        rect2.inset(i2, i2);
+        RectF rectF = this.s;
+        rectF.set(rect2);
+        this.k.rewind();
+        if (e()) {
+            int i3 = this.n;
+            if (i3 != 0 && i3 != 2) {
+                z = false;
+            } else {
+                z = true;
             }
-        }
-        int i2 = d25.I;
-        if (this.Z != i2) {
-            this.Z = i2;
-            u25 f = d25.f();
-            if (!Objects.equals(this.b, f)) {
-                this.b = f;
-                g(f);
+            if (i3 == 0) {
+                rectF.left += this.p;
+            } else if (i3 == 1) {
+                rectF.top += this.p;
+            } else if (i3 != 2) {
+                rectF.bottom -= this.p;
+            } else {
+                rectF.right -= this.p;
             }
-        }
-        fm0 fm0Var = this.S;
-        if (!fm0Var.m.isEmpty()) {
-            e0e p = p();
-            v25 v25Var2 = this.r;
-            if (p == this.h0 && !canvas.isHardwareAccelerated()) {
-                v25 w = w(w(this.r));
-                if (Build.VERSION.SDK_INT >= 29 && (w instanceof a35) && (v25Var = ((a35) w).a) != null) {
-                    w = w(v25Var);
+            if (z) {
+                width = rectF.height();
+                height = rectF.width();
+            } else {
+                width = rectF.width();
+                height = rectF.height();
+            }
+            int i4 = this.n;
+            if (i4 != 0) {
+                if (i4 != 1) {
+                    if (i4 != 2) {
+                        i = 2;
+                    } else {
+                        i = 1;
+                    }
+                } else {
+                    i = 0;
                 }
-                v25Var2 = w;
-                p = k(v25Var2);
+            } else {
+                i = 3;
             }
-            p.b(canvas, v25Var2);
-            float f2 = this.c / 255.0f;
-            Rect rect = fm0Var.m;
-            boolean e2 = fm0Var.e();
-            t25 t25Var = this.O;
-            if (e2) {
-                Path path = fm0Var.k;
-                long j = fm0Var.x;
-                float f3 = rect.left;
-                float f4 = rect.top;
-                float f5 = rect.right;
-                float f6 = rect.bottom;
-                q25 n = n();
-                t25Var.getClass();
-                float f7 = f6 - f4;
-                if (f5 - f3 >= 1.0f && f7 >= 1.0f && f2 > 0.0f) {
-                    if (n.a()) {
-                        t25Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
-                    }
-                    if (n.a > 0.05f) {
-                        int i3 = n.b;
-                        if ((i3 >>> 24) != 0) {
-                            t25Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
-                        }
-                    }
-                    if (n.c > 0.05f) {
-                        int i4 = n.d;
-                        if ((i4 >>> 24) != 0) {
-                            t25Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
-                        }
-                    }
-                    if (n.k > 0.05f) {
-                        int i5 = n.l;
-                        if ((i5 >>> 24) != 0) {
-                            t25Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+            float max = Math.max(0.0f, Math.min(width, height) / 2.0f);
+            int i5 = 0;
+            while (true) {
+                fArr = this.A;
+                if (i5 >= 4) {
+                    break;
                 }
-                return;
+                fArr[i5] = Math.min(fArr2[((i + i5) % 4) << 1], max);
+                i5++;
             }
-            t25Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, fm0Var.b, n(), f2);
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        e0e p = p();
-        em0 em0Var = this.h0;
-        if (p == em0Var && em0Var != null && !em0Var.c()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void f(int i) {
-        em0 em0Var = this.h0;
-        if (em0Var != null) {
-            em0Var.f(i / 255.0f);
-        }
-    }
-
-    @Override
-    public final void g(u25 u25Var) {
-        this.b0 = true;
-        updateColors();
-        invalidateSelf();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void getOutline(Outline outline) {
-        fm0 fm0Var = this.S;
-        boolean e = fm0Var.e();
-        float[] fArr = fm0Var.b;
-        if (e) {
-            if (Build.VERSION.SDK_INT >= 30) {
-                outline.setPath(fm0Var.k);
-                return;
+            float f4 = fArr[0];
+            float f5 = fArr[1];
+            float f6 = fArr[2];
+            float f7 = fArr[3];
+            float f8 = this.p;
+            float min = Math.min(this.q, f8);
+            float f9 = this.r;
+            float u = ep9.u(min, f9, 0.41421354f, f8);
+            this.u = u;
+            int i6 = this.n;
+            if (i6 != 0) {
+                if (i6 != 1) {
+                    if (i6 != 2) {
+                        f = rectF.right;
+                        f2 = this.o;
+                    } else {
+                        f = this.o;
+                        f2 = rectF.top;
+                    }
+                } else {
+                    f = this.o;
+                    f2 = rectF.left;
+                }
+            } else {
+                f = rectF.bottom;
+                f2 = this.o;
             }
-            RectF rectF = fm0Var.s;
-            outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, fArr[0]);
+            float f10 = f - f2;
+            float f11 = f4 + u;
+            float f12 = width - f5;
+            float f13 = f12 - u;
+            if (f11 <= f13) {
+                f3 = yze.a(f10, f11, f13);
+            } else {
+                f3 = width / 2.0f;
+            }
+            this.t = f3;
+            this.v = f3 - f4;
+            this.w = f12 - f3;
+            this.k.moveTo(f4, 0.0f);
+            float f14 = this.u;
+            float f15 = f3 - f14;
+            float f16 = f15 - f9;
+            float f17 = width;
+            float f18 = f9 * (-2.0f);
+            float f19 = f3;
+            float f20 = f15 + f9;
+            RectF rectF2 = this.z;
+            rectF2.set(f16, f18, f20, 0.0f);
+            float f21 = height;
+            this.k.arcTo(rectF2, 90.0f, -45.0f, false);
+            float f22 = -f8;
+            rectF2.set(f19 - min, f22, f19 + min, (min * 2.0f) + f22);
+            this.k.arcTo(rectF2, 225.0f, 90.0f, false);
+            float f23 = f19 + f14;
+            rectF2.set(f23 - f9, f18, f23 + f9, 0.0f);
+            this.k.arcTo(rectF2, 135.0f, -45.0f, false);
+            b(f17 - (f5 * 2.0f), 0.0f, f5, 270.0f);
+            float f24 = f6 * 2.0f;
+            b(f17 - f24, f21 - f24, f6, 0.0f);
+            b(0.0f, f21 - (f7 * 2.0f), f7, 90.0f);
+            b(0.0f, 0.0f, f4, 180.0f);
+            int i7 = this.n;
+            Matrix matrix = this.y;
+            if (i7 != 0) {
+                if (i7 != 1) {
+                    if (i7 != 2) {
+                        matrix.setRotate(180.0f);
+                        matrix.postTranslate(rectF.right, rectF.bottom);
+                    } else {
+                        matrix.setRotate(90.0f);
+                        matrix.postTranslate(rectF.right, rectF.top);
+                    }
+                } else {
+                    matrix.setTranslate(rectF.left, rectF.top);
+                }
+            } else {
+                matrix.setRotate(-90.0f);
+                matrix.postTranslate(rectF.left, rectF.bottom);
+            }
+            this.k.transform(matrix);
+            long f25 = f(Math.round(f9 * 4.0f), f(Math.round(min * 4.0f), f(Math.round(f8 * 4.0f), f(Math.round(f19 * 4.0f), f(Math.round(f21 * 4.0f), f(Math.round(f17 * 4.0f), f(this.n, -3750763034362895579L)))))));
+            for (float f26 : fArr) {
+                f25 = f(Math.round(f26 * 4.0f), f25);
+            }
+            this.x = f(Math.round((rectF.top - rect2.top) * 4.0f), f(Math.round((rectF.left - rect2.left) * 4.0f), f25));
+        } else {
+            this.k.addRoundRect(rect2.left, rect2.top, rect2.right, rect2.bottom, fArr2, Path.Direction.CW);
+        }
+        this.k.close();
+    }
+
+    public final void b(float f, float f2, float f3, float f4) {
+        if (f3 <= 0.0f) {
+            this.k.lineTo(f, f2);
             return;
         }
-        l(outline, fm0Var.m, fArr);
+        float f5 = f3 * 2.0f;
+        RectF rectF = this.z;
+        rectF.set(f, f2, f + f5, f5 + f2);
+        this.k.arcTo(rectF, f4, 90.0f, false);
     }
 
-    @Override
-    public final boolean getPadding(Rect rect) {
-        fm0 fm0Var = this.S;
-        int i = fm0Var.d;
-        rect.set(i, i, i, i);
-        return fm0Var.e;
-    }
-
-    @Override
-    public final void h() {
-        em0 em0Var = this.h0;
-        if (em0Var != null) {
-            em0Var.h = true;
+    public final void c(Canvas canvas, Paint paint) {
+        if (this.l && !e()) {
+            Rect rect = this.m;
+            float f = this.b[0];
+            canvas.drawRoundRect(rect.left, rect.top, rect.right, rect.bottom, f, f, paint);
+            return;
         }
+        canvas.drawPath(this.k, paint);
     }
 
-    @Override
-    public final boolean j() {
-        e0e p = p();
-        em0 em0Var = this.h0;
-        if (p == em0Var && em0Var != null) {
+    public final void d(Canvas canvas, Paint paint, boolean z) {
+        Rect rect;
+        if (z && !e()) {
+            float f = this.m.top;
+            float[] fArr = this.b;
+            float a = yze.a((fArr[0] * 2.0f) + f, f, rect.bottom);
+            canvas.save();
+            Rect rect2 = this.a;
+            canvas.clipRect(rect2.left, rect2.top, rect2.right, a);
+            float f2 = fArr[0];
+            canvas.drawRoundRect(rect.left, rect.top, rect.right, a, f2, f2, paint);
+            canvas.restore();
+            return;
+        }
+        c(canvas, paint);
+    }
+
+    public final boolean e() {
+        if (this.n != -1 && this.p > 0.0f) {
             return true;
         }
         return false;
-    }
-
-    public final e0e k(v25 v25Var) {
-        v25 w = w(v25Var);
-        if (Color.alpha(this.y) != 255 && !(w instanceof x25)) {
-            if (w instanceof w25) {
-                bm0 bm0Var = this.f0;
-                if (bm0Var == null) {
-                    bm0 bm0Var2 = new bm0(this);
-                    this.f0 = bm0Var2;
-                    return bm0Var2;
-                }
-                return bm0Var;
-            }
-            cm0 cm0Var = this.g0;
-            if (cm0Var == null) {
-                cm0 cm0Var2 = new cm0(this);
-                this.g0 = cm0Var2;
-                return cm0Var2;
-            }
-            return cm0Var;
-        }
-        return this.e0;
-    }
-
-    public final Path m() {
-        return this.S.k;
-    }
-
-    public final q25 n() {
-        q25 q25Var;
-        q25 q25Var2 = this.P;
-        if (q25Var2 != null) {
-            return q25Var2;
-        }
-        q25 q25Var3 = this.Q;
-        if (q25Var3 == null) {
-            boolean z = this.R;
-            fm0 fm0Var = this.S;
-            if (z) {
-                float f = fm0Var.i;
-                int i = this.E;
-                q25Var = new q25(0.0f, 0, 0.0f, 0, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f, (f + fm0Var.j) / 2.0f, lo2.f(0.5f, i, this.F));
-            } else {
-                q25Var = new q25(fm0Var.i, this.E, fm0Var.j, this.F, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f);
-            }
-            this.Q = q25Var;
-            return q25Var;
-        }
-        return q25Var3;
-    }
-
-    public final void o() {
-        em0 em0Var = this.h0;
-        if (em0Var != null) {
-            em0Var.d();
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        fm0 fm0Var = this.S;
-        fm0Var.a.set(rect);
-        fm0Var.a();
-        o();
-    }
-
-    public final e0e p() {
-        boolean z;
-        em0 em0Var;
-        v25 v25Var;
-        boolean z2 = true;
-        if (this.b0) {
-            u25 u25Var = this.b;
-            if (!u25Var.a) {
-                v25Var = this.n;
-            } else if (this.Y && u25Var.b && Build.VERSION.SDK_INT >= 33) {
-                v25Var = this.f;
-            } else {
-                v25Var = this.h;
-            }
-            if (this.r != v25Var) {
-                this.r = v25Var;
-                em0 em0Var2 = this.h0;
-                if (em0Var2 != null) {
-                    em0Var2.h = true;
-                }
-            }
-        }
-        v25 w = w(this.r);
-        if (Color.alpha(this.y) == 255) {
-            z = true;
-        } else {
-            z = false;
-        }
-        e0e e0eVar = this.a0;
-        if (e0eVar != null && !this.b0 && this.c0 == w && this.d0 == z) {
-            return e0eVar;
-        }
-        this.b0 = false;
-        this.c0 = w;
-        this.d0 = z;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29 && (this.r instanceof hm0) && !(w instanceof x25) && !(w instanceof w25)) {
-            em0 em0Var3 = this.h0;
-            em0Var = em0Var3;
-            if (em0Var3 == null) {
-                em0 em0Var4 = new em0(this);
-                em0Var4.g(this.s);
-                em0Var4.f(this.c / 255.0f);
-                em0Var4.d();
-                this.h0 = em0Var4;
-                em0Var = em0Var4;
-            }
-        } else {
-            em0Var = k(w);
-        }
-        em0 em0Var5 = this.h0;
-        if (em0Var5 != null) {
-            if (em0Var != em0Var5 || !this.Y || !this.b.b || i < 33) {
-                z2 = false;
-            }
-            em0Var5.h(z2);
-        }
-        e0e e0eVar2 = this.a0;
-        if (e0eVar2 != em0Var && e0eVar2 != null) {
-            e0eVar2.a();
-        }
-        this.a0 = em0Var;
-        return em0Var;
-    }
-
-    public final void q(yl0 yl0Var) {
-        this.w = yl0Var;
-        if (this.J < 0.0f) {
-            this.J = this.V;
-            this.K = this.W;
-        }
-        updateColors();
-        if (yl0Var instanceof lm0) {
-            lm0 lm0Var = (lm0) yl0Var;
-            float f = lm0Var.f;
-            float f2 = lm0Var.h;
-            fm0 fm0Var = this.S;
-            fm0Var.i = f;
-            fm0Var.j = f2;
-            this.Q = null;
-            float c = lm0Var.c();
-            float b = lm0Var.b();
-            this.V = c;
-            this.W = b;
-        }
-    }
-
-    public final void r(int i) {
-        fm0 fm0Var = this.S;
-        if (fm0Var.d != i) {
-            fm0Var.d = i;
-            fm0Var.a();
-            o();
-        }
-    }
-
-    public final void s(float f) {
-        fm0 fm0Var = this.S;
-        Arrays.fill(fm0Var.b, f);
-        Arrays.fill(fm0Var.c, f);
-        fm0Var.a();
-        o();
-    }
-
-    public final void t(float f, float f2, float f3, float f4) {
-        fm0 fm0Var = this.S;
-        float[] fArr = fm0Var.b;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[3] = f2;
-        fArr[2] = f2;
-        fArr[5] = f3;
-        fArr[4] = f3;
-        fArr[7] = f4;
-        fArr[6] = f4;
-        fm0Var.a();
-        o();
-    }
-
-    public final void u(float f, float f2, float f3, float f4, boolean z) {
-        float f5;
-        fm0 fm0Var = this.S;
-        float[] fArr = fm0Var.b;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[3] = f2;
-        fArr[2] = f2;
-        float f6 = 0.0f;
-        if (z) {
-            f5 = 0.0f;
-        } else {
-            f5 = f3;
-        }
-        fArr[5] = f5;
-        fArr[4] = f5;
-        if (!z) {
-            f6 = f4;
-        }
-        fArr[7] = f6;
-        fArr[6] = f6;
-        float[] fArr2 = fm0Var.c;
-        fArr2[1] = f;
-        fArr2[0] = f;
-        fArr2[3] = f2;
-        fArr2[2] = f2;
-        fArr2[5] = f3;
-        fArr2[4] = f3;
-        fArr2[7] = f4;
-        fArr2[6] = f4;
-        fm0Var.a();
-        o();
-    }
-
-    @Override
-    public final void updateColors() {
-        this.N = uub.b;
-        yl0 yl0Var = this.w;
-        if (yl0Var != null) {
-            if (yl0Var instanceof zl0) {
-                ((zl0) yl0Var).d();
-            }
-            this.y = this.w.Q1();
-            this.x = this.w.x1();
-            this.E = this.w.V();
-            this.F = this.w.v0();
-            this.G = this.w.p1();
-            this.H = this.w.m0();
-            this.I = this.w.m1();
-            yl0 yl0Var2 = this.w;
-            if (yl0Var2 instanceof lm0) {
-                lm0 lm0Var = (lm0) yl0Var2;
-                float c = lm0Var.c();
-                float b = lm0Var.b();
-                this.V = c;
-                this.W = b;
-            } else if (yl0Var2.B0() >= 0.0f) {
-                float B0 = this.w.B0();
-                float x0 = this.w.x0();
-                this.V = B0;
-                this.W = x0;
-            } else {
-                float f = this.J;
-                if (f >= 0.0f) {
-                    float f2 = this.K;
-                    this.V = f;
-                    this.W = f2;
-                }
-            }
-            this.Q = null;
-            em0 em0Var = this.h0;
-            if (em0Var != null) {
-                em0Var.h = true;
-            }
-        }
-    }
-
-    public final void v(int i) {
-        this.S.f = i;
-        o();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

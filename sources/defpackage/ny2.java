@@ -1,25 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class ny2 extends LinearLayout {
-    public final af0 a;
-    public final tra b;
-    public final rtb c;
-    public TLRPC.StickerSetCovered d;
+public interface ny2 {
+    boolean A();
 
-    public ny2(Context context, rtb rtbVar) {
-        super(context);
-        this.c = rtbVar;
-        af0 af0Var = new af0(context);
-        this.a = af0Var;
-        tra traVar = new tra(context);
-        this.b = traVar;
-        traVar.setTextSize(16);
-        traVar.setTextColor(-1);
-        setOrientation(0);
-        addView(af0Var, sye.t(24, 24, 17, 17, 0, 17, 0));
-        addView(traVar, sye.t(-2, -2, 17, 0, 0, 12, 0));
-    }
+    boolean B(TLRPC.Document document);
+
+    void C(TLRPC.Document document);
+
+    String D(boolean z);
+
+    void E(CharSequence charSequence, String str, uy1 uy1Var);
+
+    void G(TLRPC.Document document);
+
+    boolean H();
+
+    dy5 J(ViewGroup viewGroup);
+
+    void K(wca wcaVar);
+
+    void L(Object obj, Object obj2);
+
+    boolean M();
+
+    void N();
+
+    void P();
+
+    void Q(TLRPC.InputStickerSet inputStickerSet, boolean z);
+
+    boolean R(TLRPC.Document document);
+
+    void S(String str);
+
+    Boolean T(TLRPC.Document document);
+
+    boolean U();
+
+    long a();
+
+    boolean b();
+
+    boolean c();
+
+    TLRPC.TL_messageMediaPoll d();
+
+    boolean e(TLRPC.Document document);
+
+    boolean f();
+
+    TLRPC.PollAnswer g();
+
+    boolean h();
+
+    boolean i();
+
+    boolean j(int i);
+
+    void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
+
+    void l(String str);
+
+    void m(TLRPC.Document document);
+
+    boolean n();
+
+    void o(TLRPC.Document document);
+
+    void p();
+
+    void q();
+
+    void r(TLRPC.Document document);
+
+    void s(TLRPC.StickerSet stickerSet, String str);
+
+    boolean t();
+
+    void u(Object obj, Object obj2, boolean z, int i, int i2);
+
+    void v(String str);
+
+    u87 x();
+
+    boolean y();
+
+    void z(TLRPC.Document document);
 }

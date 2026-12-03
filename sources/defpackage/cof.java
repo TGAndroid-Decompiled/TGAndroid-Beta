@@ -10,12 +10,12 @@ public final class cof extends c4 {
     public long d;
     public int e;
 
-    public static cof b(no3 no3Var) {
+    public static cof b(oo3 oo3Var) {
         ?? obj = new Object();
-        od0 od0Var = (od0) no3Var.b;
-        obj.a = od0Var.a;
-        obj.b = od0Var.b;
-        obj.e = od0Var.c;
+        pd0 pd0Var = (pd0) oo3Var.b;
+        obj.a = pd0Var.a;
+        obj.b = pd0Var.b;
+        obj.e = pd0Var.c;
         obj.c = 0;
         obj.d = 0L;
         return obj;

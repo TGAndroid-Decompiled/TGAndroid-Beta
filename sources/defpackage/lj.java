@@ -1,23 +1,9 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class lj extends FrameLayout {
-    public final ii2[] a;
-
-    public lj(Context context, ii2[] ii2VarArr) {
-        super(context);
-        this.a = ii2VarArr;
-    }
-
+import android.widget.TextView;
+public final class lj extends oa6 {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ii2[] ii2VarArr = this.a;
-        if (ii2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, ol.M(7.0f) + ii2VarArr[0].getMeasuredHeight() + measuredHeight);
-        }
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

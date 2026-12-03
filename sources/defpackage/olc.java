@@ -4,28 +4,34 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 public final class olc implements Runnable {
     public final byte a;
     public final VideoPlayerHolderBase b;
-    public final float c;
 
-    public olc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+    public olc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
         this.a = b;
         this.b = videoPlayerHolderBase;
-        this.c = f;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        float f = this.c;
         VideoPlayerHolderBase videoPlayerHolderBase = this.b;
         switch (b) {
             case 0:
-                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
                 return;
             case 1:
-                videoPlayerHolderBase.lambda$play$7(f);
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
+                return;
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
                 return;
             default:
-                videoPlayerHolderBase.lambda$setVolume$10(f);
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
                 return;
         }
     }

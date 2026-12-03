@@ -1,40 +1,120 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import androidx.appcompat.widget.ContentFrameLayout;
-public final class lp extends ContentFrameLayout {
-    public final np r;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.util.SparseIntArray;
+import android.view.MenuItem;
+public abstract class lp {
+    public Object a;
+    public Object b;
 
-    public lp(np npVar, vy2 vy2Var) {
-        super(vy2Var);
-        this.r = npVar;
+    public lp() {
+        this.a = new SparseIntArray();
+        this.b = new SparseIntArray();
     }
 
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (!this.r.i(keyEvent) && !super.dispatchKeyEvent(keyEvent)) {
-            return false;
+    public final void c() {
+        ik ikVar = (ik) this.a;
+        if (ikVar != null) {
+            try {
+                ((op) this.b).e.unregisterReceiver(ikVar);
+            } catch (IllegalArgumentException unused) {
+            }
+            this.a = null;
         }
-        return true;
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
-                np npVar = this.r;
-                npVar.h(npVar.o(0), true);
-                return true;
+    public abstract IntentFilter d();
+
+    public abstract int e();
+
+    public final MenuItem f(MenuItem menuItem) {
+        if (menuItem instanceof qlb) {
+            qlb qlbVar = (qlb) menuItem;
+            lra lraVar = (lra) this.b;
+            if (lraVar == null) {
+                lraVar = new lra(0);
+                this.b = lraVar;
+            }
+            MenuItem menuItem2 = (MenuItem) lraVar.get(qlbVar);
+            if (menuItem2 == null) {
+                m67 m67Var = new m67((Context) this.a, qlbVar);
+                ((lra) this.b).put(qlbVar, m67Var);
+                return m67Var;
+            }
+            return menuItem2;
+        }
+        return menuItem;
+    }
+
+    public final int g(int i, int i2) {
+        int i3 = i(i);
+        int i4 = 0;
+        int i5 = 0;
+        for (int i6 = 0; i6 < i; i6++) {
+            int i7 = i(i6);
+            i4 += i7;
+            if (i4 == i2) {
+                i5++;
+                i4 = 0;
+            } else if (i4 > i2) {
+                i5++;
+                i4 = i7;
             }
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        if (i4 + i3 > i2) {
+            return i5 + 1;
+        }
+        return i5;
     }
 
-    @Override
-    public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(vxd.a(getContext(), i));
+    public int h(int i, int i2) {
+        int i3 = i(i);
+        if (i3 != i2) {
+            int i4 = 0;
+            for (int i5 = 0; i5 < i; i5++) {
+                int i6 = i(i5);
+                i4 += i6;
+                if (i4 == i2) {
+                    i4 = 0;
+                } else if (i4 > i2) {
+                    i4 = i6;
+                }
+            }
+            if (i3 + i4 <= i2) {
+                return i4;
+            }
+        }
+        return 0;
+    }
+
+    public abstract int i(int i);
+
+    public final void j() {
+        ((SparseIntArray) this.a).clear();
+    }
+
+    public abstract void k();
+
+    public final void l() {
+        c();
+        IntentFilter d = d();
+        if (d.countActions() == 0) {
+            return;
+        }
+        ik ikVar = (ik) this.a;
+        if (ikVar == null) {
+            ikVar = new ik(this, (byte) 1);
+            this.a = ikVar;
+        }
+        ((op) this.b).e.registerReceiver(ikVar, d);
+    }
+
+    public lp(Context context) {
+        this.a = context;
+    }
+
+    public lp(op opVar) {
+        this.b = opVar;
     }
 }

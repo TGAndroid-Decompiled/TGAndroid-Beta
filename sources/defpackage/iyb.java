@@ -1,18 +1,18 @@
 package defpackage;
-public final class iyb extends pr4 {
-    public final bx6 f;
+public final class iyb extends rr4 {
+    public final dx6 f;
 
-    public iyb(wxb wxbVar, bx6 bx6Var) {
+    public iyb(wxb wxbVar, dx6 dx6Var) {
         super(wxbVar);
-        this.f = bx6Var;
+        this.f = dx6Var;
     }
 
     @Override
     public final vxb m(int i, vxb vxbVar, long j) {
         super.m(i, vxbVar, j);
-        bx6 bx6Var = this.f;
-        vxbVar.b = bx6Var;
-        ww6 ww6Var = bx6Var.b;
+        dx6 dx6Var = this.f;
+        vxbVar.b = dx6Var;
+        yw6 yw6Var = dx6Var.b;
         return vxbVar;
     }
 }

@@ -1,42 +1,21 @@
 package defpackage;
-
-import android.os.Bundle;
-import j$.util.Objects;
 public final class ffa {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
+    public static final efa Companion = new Object();
+    public final String a;
     public final String b;
-    public final Bundle c;
+    public final int c;
+    public final long d;
 
-    static {
-        String str = gic.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public ffa(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    public ffa(int i, String str, String str2, int i2, long j) {
+        if (15 == (i & 15)) {
+            this.a = str;
+            this.b = str2;
+            this.c = i2;
+            this.d = j;
+            return;
         }
-        v2f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
+        o2f.a(i, 15, dfa.a.d());
+        throw null;
     }
 
     public final boolean equals(Object obj) {
@@ -47,17 +26,26 @@ public final class ffa {
             return false;
         }
         ffa ffaVar = (ffa) obj;
-        if (this.a == ffaVar.a && Objects.equals(this.b, ffaVar.b)) {
+        if (qv5.a(this.a, ffaVar.a) && qv5.a(this.b, ffaVar.b) && this.c == ffaVar.c && this.d == ffaVar.d) {
             return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
+        long j = this.d;
+        return ((zt2.i(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
     }
 
-    public ffa(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public ffa(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

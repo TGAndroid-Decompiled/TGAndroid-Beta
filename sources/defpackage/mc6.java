@@ -1,298 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.ui.Components.Switch;
-public final class mc6 extends FrameLayout {
-    public final nc6 E;
-    public final ImageView a;
-    public final LinearLayout b;
-    public final xb c;
-    public final un d;
-    public final ImageView e;
-    public final Switch f;
-    public final di2 h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public int x;
-    public int y;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
+public final class mc6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final float b;
+    public final nc6 c;
 
-    public mc6(nc6 nc6Var, Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        float f;
-        float f2;
-        this.E = nc6Var;
-        setImportantForAccessibility(1);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i7 = wtb.m6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        uub.s(imageView, i7, null, mode);
-        imageView.setVisibility(8);
-        if (of6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        addView(imageView, sye.d(24, 24.0f, i | 16, 20.0f, 0.0f, 20.0f, 0.0f));
-        xb xbVar = new xb(context, (byte) 23);
-        this.c = xbVar;
-        xbVar.setLines(1);
-        xbVar.setSingleLine(true);
-        xbVar.setEllipsize(TextUtils.TruncateAt.END);
-        xbVar.setTextSize(1, 16.0f);
-        int i8 = wtb.G6;
-        uub.X(xbVar, i8, null);
-        if (of6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        xbVar.setGravity(i2);
-        xbVar.setImportantForAccessibility(2);
-        un unVar = new un(context, false, true, true);
-        this.d = unVar;
-        unVar.b(0.35f, 200L, j63.h);
-        unVar.setTypeface(ol.o());
-        unVar.setTextSize(ol.M(14.0f));
-        uub.U(unVar, i8, null);
-        unVar.setImportantForAccessibility(2);
-        ImageView imageView2 = new ImageView(context);
-        this.e = imageView2;
-        imageView2.setVisibility(8);
-        uub.s(imageView2, i8, null, mode);
-        imageView2.setImageResource(2131230874);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        if (of6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        linearLayout.setGravity(i3);
-        if (of6.a0) {
-            linearLayout.addView(imageView2, sye.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(unVar, sye.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(xbVar, sye.p(-2, -2, 1.0f, 16));
-        } else {
-            linearLayout.addView(xbVar, sye.p(-2, -2, 1.0f, 16));
-            linearLayout.addView(unVar, sye.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
-            linearLayout.addView(imageView2, sye.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
-        }
-        if (of6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(linearLayout, sye.d(-1, -2.0f, i4 | 16, 64.0f, 0.0f, 8.0f, 0.0f));
-        Switch r3 = new Switch(context, null);
-        this.f = r3;
-        r3.setVisibility(8);
-        int i9 = wtb.M6;
-        int i10 = wtb.N6;
-        int i11 = wtb.d6;
-        r3.d(i9, i10, i11, i11);
-        r3.setImportantForAccessibility(2);
-        if (of6.a0) {
-            i5 = 3;
-        } else {
-            i5 = 5;
-        }
-        addView(r3, sye.d(37, 50.0f, i5 | 16, 19.0f, 0.0f, 19.0f, 0.0f));
-        di2 di2Var = new di2(21, null, context);
-        this.h = di2Var;
-        di2Var.b(wtb.h7, wtb.j7, wtb.k7);
-        di2Var.setDrawUnchecked(true);
-        di2Var.a(true, false);
-        di2Var.setDrawBackgroundAsArc(10);
-        di2Var.setVisibility(8);
-        di2Var.setImportantForAccessibility(2);
-        boolean z = of6.a0;
-        if (z) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        int i12 = i6 | 16;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        addView(di2Var, sye.d(21, 21.0f, i12, f, 0.0f, f2, 0.0f));
-        setFocusable(true);
-    }
-
-    public final int a(int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mc6.a(int):int");
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        if (this.s != z) {
-            this.s = z;
-            di2 di2Var = this.h;
-            Switch r1 = this.f;
-            LinearLayout linearLayout = this.b;
-            float f7 = 1.0f;
-            ImageView imageView = this.a;
-            if (z2) {
-                ViewPropertyAnimator animate = imageView.animate();
-                if (z) {
-                    f4 = 0.5f;
-                } else {
-                    f4 = 1.0f;
-                }
-                animate.alpha(f4).setDuration(220L).start();
-                ViewPropertyAnimator animate2 = linearLayout.animate();
-                if (z) {
-                    f5 = 0.5f;
-                } else {
-                    f5 = 1.0f;
-                }
-                animate2.alpha(f5).setDuration(220L).start();
-                ViewPropertyAnimator animate3 = r1.animate();
-                if (z) {
-                    f6 = 0.5f;
-                } else {
-                    f6 = 1.0f;
-                }
-                animate3.alpha(f6).setDuration(220L).start();
-                ViewPropertyAnimator animate4 = di2Var.animate();
-                if (z) {
-                    f7 = 0.5f;
-                }
-                np8.s(animate4, f7, 220L);
-            } else {
-                if (z) {
-                    f = 0.5f;
-                } else {
-                    f = 1.0f;
-                }
-                imageView.setAlpha(f);
-                if (z) {
-                    f2 = 0.5f;
-                } else {
-                    f2 = 1.0f;
-                }
-                linearLayout.setAlpha(f2);
-                if (z) {
-                    f3 = 0.5f;
-                } else {
-                    f3 = 1.0f;
-                }
-                r1.setAlpha(f3);
-                if (z) {
-                    f7 = 0.5f;
-                }
-                di2Var.setAlpha(f7);
-            }
-            setEnabled(!z);
-        }
-    }
-
-    public final void c(hc6 hc6Var, boolean z) {
-        int d = fc6.d(true);
-        int i = hc6Var.e;
-        this.x = a(d & i);
-        this.y = a(i);
-        boolean z2 = false;
-        String format = String.format("%d/%d", Integer.valueOf(this.x), Integer.valueOf(this.y));
-        if (z && !of6.a0) {
-            z2 = true;
-        }
-        this.d.c(format, z2, true);
+    public mc6(nc6 nc6Var, float f, byte b) {
+        this.a = b;
+        this.c = nc6Var;
+        this.b = f;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        super.onDraw(canvas);
-        boolean z = of6.a0;
-        boolean z2 = this.r;
-        xb xbVar = this.c;
-        if (z) {
-            if (z2) {
-                float M = ol.M(75.0f);
-                canvas.drawRect(M - ol.M(0.66f), (getMeasuredHeight() - ol.M(20.0f)) / 2.0f, M, (ol.M(20.0f) + getMeasuredHeight()) / 2.0f, wtb.j0);
-            }
-            if (this.n) {
-                int measuredWidth = getMeasuredWidth() - ol.M(64.0f);
-                if (xbVar.getTranslationX() < 0.0f) {
-                    i = ol.M(-32.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(measuredWidth + i, getMeasuredHeight() - 1, 0.0f, getMeasuredHeight() - 1, wtb.j0);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = this.b;
+        nc6 nc6Var = this.c;
+        switch (b) {
+            case 0:
+                TextView textView = nc6Var.f;
+                int w0 = wtb.w0(null, wtb.y6, false);
+                int w02 = wtb.w0(null, wtb.n6, false);
+                nc6Var.s = f;
+                textView.setTextColor(mo2.f(f, w0, w02));
                 return;
-            }
-            return;
+            default:
+                TextView textView2 = nc6Var.d;
+                int w03 = wtb.w0(null, wtb.y6, false);
+                int w04 = wtb.w0(null, wtb.n6, false);
+                nc6Var.x = f;
+                textView2.setTextColor(mo2.f(f, w03, w04));
+                return;
         }
-        if (z2) {
-            float measuredWidth2 = getMeasuredWidth() - ol.M(75.0f);
-            canvas.drawRect(measuredWidth2 - ol.M(0.66f), (getMeasuredHeight() - ol.M(20.0f)) / 2.0f, measuredWidth2, (ol.M(20.0f) + getMeasuredHeight()) / 2.0f, wtb.j0);
-        }
-        if (this.n) {
-            canvas.drawLine(xbVar.getTranslationX() + ol.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, wtb.j0);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence charSequence;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        di2 di2Var = this.h;
-        if (di2Var.getVisibility() == 0) {
-            charSequence = "android.widget.CheckBox";
-        } else {
-            charSequence = "android.widget.Switch";
-        }
-        accessibilityNodeInfo.setClassName(charSequence);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setEnabled(true);
-        if (di2Var.getVisibility() == 0) {
-            accessibilityNodeInfo.setChecked(di2Var.a.q);
-        } else {
-            accessibilityNodeInfo.setChecked(this.f.h);
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c.getText());
-        if (this.w) {
-            sb.append('\n');
-            sb.append(of6.a0("Of", null, 2131747543, Integer.valueOf(this.x), Integer.valueOf(this.y)));
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), 1073741824));
     }
 }

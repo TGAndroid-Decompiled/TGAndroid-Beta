@@ -8,7 +8,7 @@ import org.telegram.ui.LaunchActivity;
 public final class xha extends e {
     @Override
     public final Context getContext() {
-        return ol.X(LaunchActivity.H1);
+        return pl.X(LaunchActivity.H1);
     }
 
     @Override
@@ -18,7 +18,7 @@ public final class xha extends e {
 
     @Override
     public final Activity getParentActivity() {
-        Activity X = ol.X(a.b);
+        Activity X = pl.X(a.b);
         if (X == null) {
             return LaunchActivity.H1;
         }

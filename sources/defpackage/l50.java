@@ -1,251 +1,160 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import java.util.Random;
+import android.media.AudioTrack;
+import android.os.Build;
+import android.os.SystemClock;
+import java.lang.reflect.Method;
+import java.math.RoundingMode;
 public final class l50 {
-    public float f;
-    public boolean g;
-    public final Paint h;
-    public ld2 i;
-    public int p;
-    public int q;
-    public float r;
-    public final int[] b = new int[3];
-    public final float[] c = new float[8];
-    public final float[] d = new float[8];
-    public final float[] e = new float[8];
-    public final Random j = new Random();
-    public final float k = ol.M(6.0f) * 0.33f;
-    public final float l = ol.M(12.0f) * 0.36f;
-    public final float m = 120.0f;
-    public final byte n = 61;
-    public final float[] o = new float[6];
-    public final nj2[] a = new nj2[2];
+    public boolean A;
+    public long B;
+    public final vu2 a;
+    public final rmb b;
+    public final long[] c;
+    public final AudioTrack d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final z40 h;
+    public float i;
+    public long j;
+    public long k;
+    public long l;
+    public Method m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
+    public long r;
+    public int s;
+    public int t;
+    public long u;
+    public long v;
+    public long w;
+    public long x;
+    public long y;
+    public long z;
 
-    public l50() {
-        for (int i = 0; i < 2; i++) {
-            nj2[] nj2VarArr = this.a;
-            nj2 nj2Var = new nj2();
-            nj2VarArr[i] = nj2Var;
-            nj2Var.g = ol.M(24.0f);
-            nj2Var.j = 1.0f;
+    public l50(vu2 vu2Var, rmb rmbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+        long j;
+        this.a = vu2Var;
+        this.b = rmbVar;
+        this.d = audioTrack;
+        try {
+            this.m = AudioTrack.class.getMethod("getLatency", null);
+        } catch (NoSuchMethodException unused) {
         }
-        this.h = new Paint(1);
+        this.c = new long[10];
+        this.z = -9223372036854775807L;
+        this.y = -9223372036854775807L;
+        this.h = new z40(audioTrack, vu2Var);
+        int sampleRate = audioTrack.getSampleRate();
+        this.e = sampleRate;
+        boolean N = hic.N(i);
+        this.g = N;
+        if (N) {
+            j = hic.Z(sampleRate, i3 / i2);
+        } else {
+            j = -9223372036854775807L;
+        }
+        this.f = j;
+        this.q = 0L;
+        this.r = 0L;
+        this.A = false;
+        this.B = 0L;
+        this.u = -9223372036854775807L;
+        this.v = -9223372036854775807L;
+        this.o = 0L;
+        this.n = 0L;
+        this.i = 1.0f;
+        this.j = -9223372036854775807L;
     }
 
-    public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (!fc6.e(32)) {
-            return;
+    public final long a() {
+        AudioTrack audioTrack;
+        if (this.u != -9223372036854775807L) {
+            return Math.min(this.x, c());
         }
-        Paint paint = this.h;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.n * f3));
-        b(canvas, f, f2);
-    }
-
-    public final void b(Canvas canvas, float f, float f2) {
-        float[] fArr;
-        float f3;
-        int[] iArr;
-        if (fc6.e(32)) {
-            int i = 0;
-            int i2 = 0;
-            while (true) {
-                fArr = this.d;
-                if (i2 >= 8) {
-                    break;
-                }
-                float[] fArr2 = this.c;
-                float f4 = fArr2[i2];
-                float f5 = fArr[i2];
-                if (f4 != f5) {
-                    float[] fArr3 = this.e;
-                    float f6 = (fArr3[i2] * 16.0f) + f5;
-                    fArr[i2] = f6;
-                    float f7 = fArr3[i2];
-                    if ((f7 > 0.0f && f6 > fArr2[i2]) || (f7 < 0.0f && f6 < fArr2[i2])) {
-                        fArr[i2] = fArr2[i2];
+        this.b.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.p >= 5) {
+            int playState = this.d.getPlayState();
+            if (playState != 1) {
+                long playbackHeadPosition = audioTrack.getPlaybackHeadPosition() & 4294967295L;
+                if (Build.VERSION.SDK_INT <= 29) {
+                    if (playbackHeadPosition == 0 && this.q > 0 && playState == 3) {
+                        if (this.v == -9223372036854775807L) {
+                            this.v = elapsedRealtime;
+                        }
+                    } else {
+                        this.v = -9223372036854775807L;
                     }
-                    this.i.invalidate();
                 }
-                i2++;
+                long j = this.q;
+                if (j > playbackHeadPosition) {
+                    if (this.A) {
+                        this.B += j;
+                        this.A = false;
+                    } else {
+                        this.r++;
+                    }
+                }
+                this.q = playbackHeadPosition;
             }
-            boolean z = this.g;
-            float f8 = this.f;
-            char c = 1;
-            if (z) {
-                float f9 = f8 + 0.02f;
-                this.f = f9;
-                if (f9 > 1.0f) {
-                    this.g = false;
-                    this.f = 1.0f;
-                }
+            this.p = elapsedRealtime;
+        }
+        return this.q + this.B + (this.r << 32);
+    }
+
+    public final long b(long j) {
+        long D;
+        int i = this.t;
+        int i2 = this.e;
+        if (i == 0) {
+            if (this.u != -9223372036854775807L) {
+                D = hic.Z(i2, c());
             } else {
-                float f10 = f8 - 0.02f;
-                this.f = f10;
-                if (f10 < 0.0f) {
-                    this.g = true;
-                    this.f = 0.0f;
-                }
+                D = hic.Z(i2, a());
             }
-            float f11 = fArr[7];
-            float f12 = fArr[6] * fArr[0];
-            if (f11 == 0.0f && f12 == 0.0f) {
-                return;
+        } else {
+            D = hic.D(j + this.k, this.i);
+        }
+        long max = Math.max(0L, D - this.n);
+        if (this.u != -9223372036854775807L) {
+            return Math.min(hic.Z(i2, this.x), max);
+        }
+        return max;
+    }
+
+    public final long c() {
+        if (this.d.getPlayState() == 2) {
+            return this.w;
+        }
+        this.b.getClass();
+        return this.w + hic.b0(hic.D(hic.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+    }
+
+    public final void d(long j) {
+        long j2 = this.j;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long H = hic.H(j - j2, this.i);
+            this.b.getClass();
+            long currentTimeMillis = System.currentTimeMillis() - hic.i0(H);
+            this.j = -9223372036854775807L;
+            dc6 dc6Var = ((i50) this.a.a).i;
+            dc6Var.getClass();
+            if (Thread.currentThread() == dc6Var.a) {
+                dc6Var.e(-1, new e50((byte) 0, currentTimeMillis));
             }
-            int i3 = 0;
-            while (true) {
-                f3 = this.l;
-                iArr = this.b;
-                if (i3 >= 3) {
-                    break;
-                }
-                iArr[i3] = (int) (fArr[i3] * f3);
-                i3++;
-            }
-            nj2[] nj2VarArr = this.a;
-            nj2 nj2Var = nj2VarArr[0];
-            while (i < nj2Var.f) {
-                float[] fArr4 = nj2Var.i;
-                fArr4[i] = iArr[i / 2];
-                fArr4[i + 1] = 0.0f;
-                i += 2;
-                c = c;
-            }
-            char c2 = c;
-            for (int i4 = 0; i4 < 3; i4++) {
-                iArr[i4] = (int) (fArr[i4 + 3] * f3);
-            }
-            nj2 nj2Var2 = nj2VarArr[c2];
-            for (int i5 = 0; i5 < nj2Var2.f; i5 += 2) {
-                float[] fArr5 = nj2Var2.i;
-                fArr5[i5] = iArr[i5 / 2];
-                fArr5[i5 + 1] = 0.0f;
-            }
-            float M = (this.k * f11) + (ol.M(4.0f) * f12) + ol.M(22.0f);
-            if (M > ol.M(26.0f)) {
-                M = ol.M(26.0f);
-            }
-            nj2 nj2Var3 = nj2VarArr[0];
-            nj2VarArr[c2].g = M;
-            nj2Var3.g = M;
-            canvas.save();
-            float f13 = (float) (this.r + 0.6d);
-            this.r = f13;
-            canvas.rotate(f13, f, f2);
-            canvas.save();
-            float f14 = (this.f * 0.04f) + 1.0f;
-            canvas.scale(f14, f14, f, f2);
-            nj2 nj2Var4 = nj2VarArr[0];
-            Paint paint = this.h;
-            nj2Var4.a(f, f2, canvas, paint);
-            canvas.restore();
-            canvas.rotate(60.0f, f, f2);
-            float A = ig4.A(1.0f, this.f, 0.04f, 1.0f);
-            canvas.scale(A, A, f, f2);
-            nj2VarArr[c2].a(f, f2, canvas, paint);
-            canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, rtb rtbVar) {
-        if (!fc6.e(32)) {
-            return;
-        }
-        byte b = this.n;
-        Paint paint = this.h;
-        if (z) {
-            paint.setColor(wtb.v0(wtb.Ec, rtbVar));
-            paint.setAlpha((int) (b * f3));
-        } else {
-            paint.setColor(wtb.v0(wtb.Ze, rtbVar));
-            paint.setAlpha((int) (b * f3));
-        }
-        b(canvas, f, f2);
-    }
-
-    public final void d(boolean z, float[] fArr) {
-        boolean z2;
-        float f;
-        float f2;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        if (!fc6.e(32)) {
-            return;
-        }
-        float f3 = 0.0f;
-        int i = 0;
-        if (fArr != null && fArr[6] == 0.0f) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (fArr == null) {
-            f = 0.0f;
-        } else {
-            f = fArr[6];
-        }
-        float[] fArr5 = this.o;
-        if (fArr != null && f > 0.4d) {
-            int i2 = this.q;
-            fArr5[i2] = f;
-            int i3 = i2 + 1;
-            this.q = i3;
-            if (i3 > 5) {
-                this.q = 0;
-            }
-            this.p++;
-        } else {
-            this.p = 0;
-        }
-        if (z2) {
-            for (int i4 = 0; i4 < 6; i4++) {
-                fArr[i4] = (this.j.nextInt() % 500) / 1000.0f;
-            }
-        }
-        float f4 = this.m;
-        if (z2) {
-            f2 = 2.0f * f4;
-        } else {
-            f2 = f4;
-        }
-        if (this.p > 6) {
-            float f5 = 0.0f;
-            for (int i5 = 0; i5 < 6; i5++) {
-                f5 += fArr5[i5];
-            }
-            float f6 = f5 / 6.0f;
-            if (f6 > 0.52f) {
-                f2 = my6.B(f6, 0.4f, f4, f2);
-            }
-        }
-        while (true) {
-            fArr2 = this.e;
-            fArr3 = this.c;
-            fArr4 = this.d;
-            if (i >= 7) {
-                break;
-            }
-            if (fArr == null) {
-                fArr3[i] = 0.0f;
-            } else {
-                fArr3[i] = fArr[i];
-            }
-            if (this.i == null) {
-                fArr4[i] = fArr3[i];
-            } else if (i == 6) {
-                fArr2[i] = (fArr3[i] - fArr4[i]) / (80.0f + f4);
-            } else {
-                fArr2[i] = (fArr3[i] - fArr4[i]) / f2;
-            }
-            i++;
-        }
-        if (z) {
-            f3 = 1.0f;
-        }
-        fArr3[7] = f3;
-        fArr2[7] = (f3 - fArr4[7]) / 120.0f;
+    public final void e() {
+        this.k = 0L;
+        this.t = 0;
+        this.s = 0;
+        this.l = 0L;
+        this.y = -9223372036854775807L;
+        this.z = -9223372036854775807L;
     }
 }

@@ -1,42 +1,20 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class dm6 extends aad {
-    public final HashMap l;
-    public final HashMap m;
+import java.util.Arrays;
+public abstract class dm6 {
+    public static final byte[] a;
 
-    public dm6(ph0 ph0Var) {
-        super(new kp6(ph0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
-    }
-
-    @Override
-    public final tx6 c(r37 r37Var, n17 n17Var, long j) {
-        return this.k.c(r37Var, n17Var, j);
-    }
-
-    @Override
-    public final wxb h() {
-        return new cm6(((kp6) this.k).o, (byte) 0);
-    }
-
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final void o(tx6 tx6Var) {
-        this.k.o(tx6Var);
-        r37 r37Var = (r37) this.m.remove(tx6Var);
-        if (r37Var != null) {
-            this.l.remove(r37Var);
+    static {
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < 10; i++) {
+            bArr[i + 48] = (byte) i;
         }
-    }
-
-    @Override
-    public final r37 z(r37 r37Var) {
-        return r37Var;
+        for (int i2 = 0; i2 < 26; i2++) {
+            byte b = (byte) (i2 + 10);
+            bArr[i2 + 65] = b;
+            bArr[i2 + 97] = b;
+        }
+        a = bArr;
     }
 }

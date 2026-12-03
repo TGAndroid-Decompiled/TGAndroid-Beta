@@ -1,23 +1,20 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class v56 implements View.OnAttachStateChangeListener {
-    public final LaunchActivity a;
-
-    public v56(LaunchActivity launchActivity) {
-        this.a = launchActivity;
-    }
+public final class v56 implements View.OnLayoutChangeListener {
+    public boolean a;
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        if (i4 - i2 > i3 - i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.a) {
+            pl.e3(new ho3(this, (byte) 22));
+            this.a = z;
+        }
     }
 }

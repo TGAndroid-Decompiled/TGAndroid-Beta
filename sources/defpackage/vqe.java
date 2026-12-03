@@ -2,5 +2,5 @@ package defpackage;
 public abstract class vqe {
     public abstract void a(Throwable th);
 
-    public abstract void b(gea geaVar);
+    public abstract void b(hea heaVar);
 }

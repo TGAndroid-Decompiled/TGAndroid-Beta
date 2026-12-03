@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
-public final class tub implements lv2 {
+public final class tub implements mv2 {
     public final IdentityHashMap a = new IdentityHashMap();
     public boolean b;
     public boolean c;
@@ -27,45 +27,45 @@ public final class tub implements lv2 {
     }
 
     public final void b(View view) {
-        gd9 recycledViewPool;
+        hd9 recycledViewPool;
         if (view != null && this.a.put(view, Boolean.TRUE) == null) {
             int i = 0;
             if (!this.c) {
-                if (view instanceof otb) {
+                if (view instanceof ptb) {
                     try {
-                        ((otb) view).updateColors();
+                        ((ptb) view).updateColors();
                     } catch (Exception e) {
-                        ue4.g(e, true);
+                        ve4.g(e, true);
                     }
                 }
                 try {
                     uub.a0(view);
                 } catch (Exception e2) {
-                    ue4.g(e2, true);
+                    ve4.g(e2, true);
                 }
                 Drawable background = view.getBackground();
-                if (background instanceof otb) {
+                if (background instanceof ptb) {
                     try {
-                        ((otb) background).updateColors();
+                        ((ptb) background).updateColors();
                     } catch (Exception e3) {
-                        ue4.g(e3, true);
+                        ve4.g(e3, true);
                     }
                     background.invalidateSelf();
                 }
                 Drawable foreground = view.getForeground();
-                if (foreground instanceof otb) {
+                if (foreground instanceof ptb) {
                     try {
-                        ((otb) foreground).updateColors();
+                        ((ptb) foreground).updateColors();
                     } catch (Exception e4) {
-                        ue4.g(e4, true);
+                        ve4.g(e4, true);
                     }
                     foreground.invalidateSelf();
                 }
                 view.invalidate();
             } else {
                 HashSet hashSet = this.d;
-                if (view instanceof otb) {
-                    ((otb) view).addColorKeys(hashSet);
+                if (view instanceof ptb) {
+                    ((ptb) view).addColorKeys(hashSet);
                 }
                 pub o = uub.o(view, false);
                 if (o != null) {
@@ -114,9 +114,9 @@ public final class tub implements lv2 {
                     ArrayList arrayList = new ArrayList();
                     SparseArray sparseArray = recycledViewPool.a;
                     for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-                        ArrayList arrayList2 = ((fd9) sparseArray.valueAt(i9)).a;
+                        ArrayList arrayList2 = ((gd9) sparseArray.valueAt(i9)).a;
                         for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                            arrayList.add(((od9) arrayList2.get(i10)).a);
+                            arrayList.add(((pd9) arrayList2.get(i10)).a);
                         }
                     }
                     while (i < arrayList.size()) {

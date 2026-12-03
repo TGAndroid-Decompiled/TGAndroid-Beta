@@ -31,7 +31,7 @@ public abstract class hmd {
             } else {
                 i7 = d[i4 - 1];
             }
-            return my6.y(i7, 12, i8, i9) << 2;
+            return x07.y(i7, 12, i8, i9) << 2;
         }
         if (i2 == 3) {
             if (i3 == 2) {
@@ -44,11 +44,11 @@ public abstract class hmd {
         }
         int i10 = 144;
         if (i2 == 3) {
-            return my6.y(i6, 144, i8, i9);
+            return x07.y(i6, 144, i8, i9);
         }
         if (i3 == 1) {
             i10 = 72;
         }
-        return my6.y(i10, i6, i8, i9);
+        return x07.y(i10, i6, i8, i9);
     }
 }

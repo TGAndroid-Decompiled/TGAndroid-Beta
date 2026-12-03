@@ -1,61 +1,34 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class ec0 extends x6a {
-    public boolean f2;
-    public final lc0 g2;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class ec0 extends FrameLayout {
+    private Path a;
+    public final Paint b;
+    public final mc0 c;
 
-    public ec0(lc0 lc0Var, lc0 lc0Var2, Activity activity, int i) {
-        super(lc0Var2, activity, false, null, 4, true, null, 16, i);
-        this.g2 = lc0Var;
-        this.f2 = true;
+    public ec0(mc0 mc0Var, Activity activity) {
+        super(activity);
+        this.c = mc0Var;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
     @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        TLRPC.TL_emojiList tL_emojiList;
-        boolean z;
-        long j;
-        int i2;
-        boolean z2 = this.S;
-        lc0 lc0Var = this.g2;
-        if (z2) {
-            i2 = ((e) lc0Var).currentAccount;
-            tL_emojiList = gw6.d0(i2).M1;
-        } else {
-            i = ((e) lc0Var).currentAccount;
-            tL_emojiList = gw6.d0(i).N1;
-        }
-        long j2 = 0;
-        if (tL_emojiList != null) {
-            if (document != null) {
-                j = document.id;
-            } else if (l != null) {
-                j = l.longValue();
-            } else {
-                j = 0;
-            }
-            z = tL_emojiList.document_id.contains(Long.valueOf(j));
-        } else {
-            z = false;
-        }
-        if (l != null) {
-            j2 = l.longValue();
-        }
-        lc0Var.m0(z, j2, document);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.b.r(null);
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint = this.b;
+        wtb.m(paint);
+        paint.setColor(wtb.v0(wtb.G8, this.c.getResourceProvider()));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        RectF rectF = pl.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, pl.M(12.0f), pl.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 }

@@ -2,12 +2,12 @@ package defpackage;
 
 import java.util.Arrays;
 public final class ddd {
-    public final to a;
-    public final ab4 b;
+    public final uo a;
+    public final bb4 b;
 
-    public ddd(to toVar, ab4 ab4Var) {
-        this.a = toVar;
-        this.b = ab4Var;
+    public ddd(uo uoVar, bb4 bb4Var) {
+        this.a = uoVar;
+        this.b = bb4Var;
     }
 
     public final boolean equals(Object obj) {
@@ -26,9 +26,9 @@ public final class ddd {
     }
 
     public final String toString() {
-        sp4 sp4Var = new sp4(this);
-        sp4Var.a(this.a, "key");
-        sp4Var.a(this.b, "feature");
-        return sp4Var.toString();
+        up4 up4Var = new up4(this);
+        up4Var.a(this.a, "key");
+        up4Var.a(this.b, "feature");
+        return up4Var.toString();
     }
 }

@@ -1,30 +1,34 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ev6 implements pic {
+public final class ev6 implements Runnable {
     public final byte a;
-    public final gw6 b;
-    public final TLRPC.StickerSet c;
+    public final fw6 b;
+    public final ArrayList c;
+    public final String d;
 
-    public ev6(gw6 gw6Var, TLRPC.StickerSet stickerSet, byte b) {
+    public ev6(fw6 fw6Var, ArrayList arrayList, String str, byte b) {
         this.a = b;
-        this.b = gw6Var;
-        this.c = stickerSet;
+        this.b = fw6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        gw6 gw6Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        fw6 fw6Var = this.b;
         switch (b) {
             case 0:
-                gw6Var.h1(stickerSet.id, false);
+                pl.e3(new ev6(fw6Var, arrayList, str, (byte) 2));
+                return;
+            case 1:
+                fw6Var.b(str, arrayList);
                 return;
             default:
-                gw6Var.i1(stickerSet.id, false);
+                fw6Var.b(str, arrayList);
                 return;
         }
     }

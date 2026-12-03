@@ -1,35 +1,64 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.view.MotionEvent;
-import android.widget.ImageView;
-public final class h24 extends ImageView {
-    public final r44 a;
+import android.view.ViewGroup;
+public final class h24 extends goc {
+    public final s44 x0;
 
-    public h24(r44 r44Var, Context context) {
+    public h24(s44 s44Var, Context context) {
         super(context);
-        this.a = r44Var;
+        this.x0 = s44Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        s34 s34Var;
-        int action = motionEvent.getAction();
-        r44 r44Var = this.a;
-        if (action == 0) {
-            r44Var.Q1 = true;
-            r44Var.R1 = false;
-            ol.e3(new en3(r44Var, 350, (byte) 5), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            r44Var.Q1 = false;
-            if (!r44Var.R1 && (s34Var = r44Var.u1) != null && s34Var.l()) {
-                try {
-                    r44Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.x0.f) {
+            return false;
+        }
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+        }
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
+        }
+    }
+
+    @Override
+    public final void x(int i, boolean z) {
+        boolean z2;
+        s44 s44Var = this.x0;
+        x24 x24Var = s44Var.J;
+        if (i == 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        s44Var.R(z2);
+        if (i == getCurrentItem()) {
+            if (i == 0) {
+                s44Var.R0[1] = 0;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x24Var, ViewGroup.TRANSLATION_Y, 0.0f);
+                ofFloat.setDuration(150L);
+                ofFloat.setInterpolator(k63.h);
+                ofFloat.start();
+                s44Var.E(1, 0);
+                if (x24Var != null) {
+                    x24Var.j(0, true);
+                    return;
                 }
+                return;
+            } else if (i == 1) {
+                s44Var.i0.C0(0);
+                return;
+            } else {
+                s44Var.E0.C0(1);
+                return;
             }
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+        super.x(i, z);
     }
 }

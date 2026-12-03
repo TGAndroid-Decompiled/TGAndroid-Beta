@@ -11,10 +11,10 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
-public abstract class f extends lc9 implements zr7 {
+public abstract class f extends mc9 implements as7 {
     public static final byte[] q3 = new byte[1024];
     public boolean f3;
-    public final ls g3;
+    public final ms g3;
     public final HashMap h3;
     public final HashMap i3;
     public vtb j3;
@@ -40,16 +40,16 @@ public abstract class f extends lc9 implements zr7 {
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
-        ls lsVar = new ls((byte) 18);
-        this.g3 = lsVar;
+        ms msVar = new ms((byte) 18);
+        this.g3 = msVar;
         setPadding(0, 0, 0, 0);
         setClipToPadding(false);
-        lsVar.i1(0);
-        setLayoutManager(lsVar);
+        msVar.i1(0);
+        setLayoutManager(msVar);
         e eVar2 = new e(this, context);
         this.k3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new zb9() {
+        setOnItemClickListener(new ac9() {
             @Override
             public final void c(int i2, View view) {
                 vtb vtbVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
@@ -58,13 +58,13 @@ public abstract class f extends lc9 implements zr7 {
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
-                    fVar.A0(left - ol.M(8.0f), 0, null);
+                    fVar.A0(left - pl.M(8.0f), 0, null);
                 } else if (right > fVar.getMeasuredWidth()) {
                     fVar.A0(right - fVar.getMeasuredWidth(), 0, null);
                 }
             }
         });
-        setOnItemLongClickListener(new bc9() {
+        setOnItemLongClickListener(new cc9() {
             @Override
             public final boolean c(int i2, View view) {
                 f.this.J1(((ThemesHorizontalListCell$InnerThemeView) view).b);
@@ -105,7 +105,7 @@ public abstract class f extends lc9 implements zr7 {
             if (indexOf < 0 && (indexOf = this.l3.indexOf(this.j3) + arrayList.size()) < 0) {
                 return;
             }
-            this.g3.g1(indexOf, (i - ol.M(76.0f)) / 2);
+            this.g3.g1(indexOf, (i - pl.M(76.0f)) / 2);
         }
     }
 
@@ -176,7 +176,7 @@ public abstract class f extends lc9 implements zr7 {
                 radioButton.a(z, true);
             }
         }
-        h14.q(vtbVar, vtbVar.Z);
+        i14.q(vtbVar, vtbVar.Z);
         if (this.n3 != 1) {
             wtb.K1(this.p3);
         }
@@ -186,19 +186,19 @@ public abstract class f extends lc9 implements zr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.Y1) {
+        if (i == es7.Y1) {
             String str = (String) objArr[0];
             File file = (File) objArr[1];
             vtb vtbVar = (vtb) this.h3.get(str);
             if (vtbVar != null) {
                 this.h3.remove(str);
                 if (this.i3.remove(vtbVar) != null) {
-                    Utilities.e.c(new iya(this, vtbVar, file, (byte) 29));
+                    Utilities.e.b(new jya(this, vtbVar, file, (byte) 29));
                 } else {
                     G1(vtbVar);
                 }
             }
-        } else if (i == ds7.Z1) {
+        } else if (i == es7.Z1) {
             this.h3.remove((String) objArr[0]);
         }
     }
@@ -207,8 +207,8 @@ public abstract class f extends lc9 implements zr7 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            ds7.f(i).b(this, ds7.Y1);
-            ds7.f(i).b(this, ds7.Z1);
+            es7.f(i).b(this, es7.Y1);
+            es7.f(i).b(this, es7.Z1);
         }
     }
 
@@ -216,8 +216,8 @@ public abstract class f extends lc9 implements zr7 {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            ds7.f(i).n(this, ds7.Y1);
-            ds7.f(i).n(this, ds7.Z1);
+            es7.f(i).n(this, es7.Y1);
+            es7.f(i).n(this, es7.Z1);
         }
     }
 
@@ -227,16 +227,16 @@ public abstract class f extends lc9 implements zr7 {
         int i;
         super.onDraw(canvas);
         if (this.f3) {
-            if (of6.a0) {
+            if (qf6.a0) {
                 M = 0.0f;
             } else {
-                M = ol.M(20.0f);
+                M = pl.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (of6.a0) {
-                i = ol.M(20.0f);
+            if (qf6.a0) {
+                i = pl.M(20.0f);
             } else {
                 i = 0;
             }

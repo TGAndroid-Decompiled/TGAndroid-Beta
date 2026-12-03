@@ -4,6 +4,7 @@ import android.app.ActivityManager;
 import android.app.ApplicationExitInfo;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,6 +12,7 @@ import android.os.RemoteException;
 import android.os.SystemClock;
 import android.util.Log;
 import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -21,10 +23,10 @@ import org.telegram.messenger.Utilities;
 import org.telegram.utils.twidget.WidgetEngineService;
 import org.telegram.utils.twidget.x;
 public final class x extends b {
-    public static final x v = new x();
-    public static final pc w = new pc((byte) 1);
-    public static volatile int x = -1;
-    public static volatile boolean y = true;
+    public static final x w = new x();
+    public static final qc x = new qc((byte) 1);
+    public static volatile int y = -1;
+    public static volatile boolean z = true;
     public int e;
     public long f;
     public Context j;
@@ -35,9 +37,10 @@ public final class x extends b {
     public long p;
     public boolean q;
     public Boolean r;
-    public volatile boolean s;
-    public final c7d t;
-    public final c7d u;
+    public volatile String s;
+    public boolean t;
+    public final d7d u;
+    public final d7d v;
     public final Object a = new Object();
     public final Handler b = new Handler(Looper.getMainLooper());
     public final ArrayList c = new ArrayList();
@@ -49,58 +52,6 @@ public final class x extends b {
 
     public x() {
         this.q = Build.VERSION.SDK_INT >= 29;
-        this.t = new Runnable(this) {
-            public final x b;
-
-            {
-                this.b = this;
-            }
-
-            private final void a() {
-                int i;
-                x xVar = this.b;
-                synchronized (xVar.a) {
-                    if (SystemClock.elapsedRealtime() < xVar.f) {
-                        i = xVar.e;
-                    } else {
-                        i = 1;
-                    }
-                    while (xVar.d.size() > i) {
-                        ArrayList arrayList = xVar.d;
-                        xVar.o((e7d) arrayList.get(arrayList.size() - 1));
-                    }
-                    xVar.u();
-                }
-            }
-
-            @Override
-            public final void run() {
-                switch (r2) {
-                    case 0:
-                        a();
-                        return;
-                    default:
-                        x xVar = this.b;
-                        synchronized (xVar.a) {
-                            if (!xVar.l) {
-                                ArrayList arrayList = new ArrayList(xVar.c);
-                                int size = arrayList.size();
-                                int i = 0;
-                                while (i < size) {
-                                    Object obj = arrayList.get(i);
-                                    i++;
-                                    e7d e7dVar = (e7d) obj;
-                                    if (e7dVar.e == 0) {
-                                        xVar.o(e7dVar);
-                                    }
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                }
-            }
-        };
         this.u = new Runnable(this) {
             public final x b;
 
@@ -119,9 +70,9 @@ public final class x extends b {
                     }
                     while (xVar.d.size() > i) {
                         ArrayList arrayList = xVar.d;
-                        xVar.o((e7d) arrayList.get(arrayList.size() - 1));
+                        xVar.p((f7d) arrayList.get(arrayList.size() - 1));
                     }
-                    xVar.u();
+                    xVar.w();
                 }
             }
 
@@ -141,9 +92,61 @@ public final class x extends b {
                                 while (i < size) {
                                     Object obj = arrayList.get(i);
                                     i++;
-                                    e7d e7dVar = (e7d) obj;
-                                    if (e7dVar.e == 0) {
-                                        xVar.o(e7dVar);
+                                    f7d f7dVar = (f7d) obj;
+                                    if (f7dVar.e == 0) {
+                                        xVar.p(f7dVar);
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                }
+            }
+        };
+        this.v = new Runnable(this) {
+            public final x b;
+
+            {
+                this.b = this;
+            }
+
+            private final void a() {
+                int i;
+                x xVar = this.b;
+                synchronized (xVar.a) {
+                    if (SystemClock.elapsedRealtime() < xVar.f) {
+                        i = xVar.e;
+                    } else {
+                        i = 1;
+                    }
+                    while (xVar.d.size() > i) {
+                        ArrayList arrayList = xVar.d;
+                        xVar.p((f7d) arrayList.get(arrayList.size() - 1));
+                    }
+                    xVar.w();
+                }
+            }
+
+            @Override
+            public final void run() {
+                switch (r2) {
+                    case 0:
+                        a();
+                        return;
+                    default:
+                        x xVar = this.b;
+                        synchronized (xVar.a) {
+                            if (!xVar.l) {
+                                ArrayList arrayList = new ArrayList(xVar.c);
+                                int size = arrayList.size();
+                                int i = 0;
+                                while (i < size) {
+                                    Object obj = arrayList.get(i);
+                                    i++;
+                                    f7d f7dVar = (f7d) obj;
+                                    if (f7dVar.e == 0) {
+                                        xVar.p(f7dVar);
                                     }
                                 }
                                 return;
@@ -157,39 +160,39 @@ public final class x extends b {
 
     @Override
     public final void a(long j, long j2, int i, byte[] bArr) {
-        dp5 dp5Var;
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        dp5 dp5Var2 = dp5Var;
-        if (dp5Var2 != null) {
+        fp5 fp5Var2 = fp5Var;
+        if (fp5Var2 != null) {
             try {
-                dp5Var2.l(wVar.c, j2, i, bArr);
+                fp5Var2.l(wVar.c, j2, i, bArr);
             } catch (RemoteException unused) {
             }
         }
     }
 
     @Override
-    public final long b(android.content.Context r26, java.lang.String r27, java.lang.String r28, float r29, float r30, int r31, java.lang.String r32, java.lang.String r33, java.lang.String r34, java.lang.String r35, boolean r36, org.telegram.utils.twidget.WidgetSandboxBackend r37) {
+    public final long b(android.content.Context r27, java.lang.String r28, java.lang.String r29, float r30, float r31, int r32, java.lang.String r33, java.lang.String r34, java.lang.String r35, java.lang.String r36, boolean r37, org.telegram.utils.twidget.WidgetSandboxBackend r38) {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.x.b(android.content.Context, java.lang.String, java.lang.String, float, float, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, org.telegram.utils.twidget.WidgetSandboxBackend):long");
     }
 
     @Override
     public final void c(long j, byte[] bArr) {
-        dp5 dp5Var;
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        if (dp5Var != null) {
+        if (fp5Var != null) {
             try {
-                dp5Var.s(wVar.c, bArr);
+                fp5Var.s(wVar.c, bArr);
             } catch (RemoteException unused) {
             }
         }
@@ -199,32 +202,32 @@ public final class x extends b {
     public final void d(long j) {
         w wVar = (w) this.g.remove(Long.valueOf(j));
         if (wVar != null) {
-            dp5 dp5Var = wVar.a.d;
-            if (dp5Var != null) {
+            fp5 fp5Var = wVar.a.d;
+            if (fp5Var != null) {
                 try {
-                    dp5Var.r(wVar.c);
+                    fp5Var.r(wVar.c);
                 } catch (RemoteException unused) {
                 }
             }
             synchronized (this.a) {
-                s(wVar.a);
+                u(wVar.a);
             }
         }
     }
 
     @Override
     public final void e(long j, int i, float f, float f2, int i2) {
-        dp5 dp5Var;
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        dp5 dp5Var2 = dp5Var;
-        if (dp5Var2 != null) {
+        fp5 fp5Var2 = fp5Var;
+        if (fp5Var2 != null) {
             try {
-                dp5Var2.K(wVar.c, i, f, f2, i2);
+                fp5Var2.K(wVar.c, i, f, f2, i2);
             } catch (RemoteException unused) {
             }
         }
@@ -234,22 +237,22 @@ public final class x extends b {
     public final void f(long j) {
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar != null) {
-            q(wVar.a, "did not answer a tick");
+            r(wVar.a, "did not answer a tick");
         }
     }
 
     @Override
     public final void g(long j) {
-        dp5 dp5Var;
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        if (dp5Var != null) {
+        if (fp5Var != null) {
             try {
-                dp5Var.H(wVar.c);
+                fp5Var.H(wVar.c);
             } catch (RemoteException unused) {
             }
         }
@@ -257,16 +260,16 @@ public final class x extends b {
 
     @Override
     public final void h(long j, byte[] bArr) {
-        dp5 dp5Var;
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        if (dp5Var != null) {
+        if (fp5Var != null) {
             try {
-                dp5Var.M(wVar.c, bArr);
+                fp5Var.M(wVar.c, bArr);
             } catch (RemoteException unused) {
             }
         }
@@ -274,69 +277,69 @@ public final class x extends b {
 
     @Override
     public final void i(long j, byte[] bArr) {
-        dp5 dp5Var;
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        if (dp5Var != null) {
+        if (fp5Var != null) {
             try {
-                dp5Var.u(wVar.c, bArr);
+                fp5Var.u(wVar.c, bArr);
             } catch (RemoteException unused) {
             }
         }
     }
 
     @Override
-    public final void j(long j, float f, boolean z, boolean z2, boolean z3) {
-        dp5 dp5Var;
+    public final void j(long j, float f, boolean z2, boolean z3, boolean z4) {
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        dp5 dp5Var2 = dp5Var;
-        if (dp5Var2 != null) {
+        fp5 fp5Var2 = fp5Var;
+        if (fp5Var2 != null) {
             try {
-                dp5Var2.k(wVar.c, f, z, z2, z3);
+                fp5Var2.k(wVar.c, f, z2, z3, z4);
             } catch (RemoteException unused) {
             }
         }
     }
 
     @Override
-    public final void k(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4) {
-        dp5 dp5Var;
+    public final void k(long j, int i, float f, float f2, int i2, boolean z2, boolean z3, int i3, int i4) {
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        dp5 dp5Var2 = dp5Var;
-        if (dp5Var2 != null) {
+        fp5 fp5Var2 = fp5Var;
+        if (fp5Var2 != null) {
             try {
-                dp5Var2.x(wVar.c, i, f, f2, i2, z, z2, i3, i4);
+                fp5Var2.x(wVar.c, i, f, f2, i2, z2, z3, i3, i4);
             } catch (RemoteException unused) {
             }
         }
     }
 
     @Override
-    public final void l(long j, boolean z) {
-        dp5 dp5Var;
+    public final void l(long j, boolean z2) {
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        if (dp5Var != null) {
+        if (fp5Var != null) {
             try {
-                dp5Var.A(wVar.c, z);
+                fp5Var.A(wVar.c, z2);
             } catch (RemoteException unused) {
             }
         }
@@ -344,77 +347,92 @@ public final class x extends b {
 
     @Override
     public final void m(long j, float f) {
-        dp5 dp5Var;
+        fp5 fp5Var;
         w wVar = (w) this.g.get(Long.valueOf(j));
         if (wVar == null) {
-            dp5Var = null;
+            fp5Var = null;
         } else {
-            dp5Var = wVar.a.d;
+            fp5Var = wVar.a.d;
         }
-        if (dp5Var != null) {
+        if (fp5Var != null) {
             try {
-                dp5Var.D(wVar.c, f);
+                fp5Var.D(wVar.c, f);
             } catch (RemoteException unused) {
             }
         }
     }
 
-    public final defpackage.e7d n(java.util.ArrayList r22, long r23) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.x.n(java.util.ArrayList, long):e7d");
+    public final defpackage.f7d n(java.util.ArrayList r22, long r23) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.x.n(java.util.ArrayList, long):f7d");
     }
 
-    public final void o(e7d e7dVar) {
-        if (e7dVar.n) {
+    public final void o() {
+        Context context;
+        if (!this.t && (context = this.j) != null) {
+            this.t = true;
+            try {
+                ApplicationInfo applicationInfo = context.getApplicationInfo();
+                if ((applicationInfo.flags & 268435456) != 0 && applicationInfo.nativeLibraryDir != null && !new File(applicationInfo.nativeLibraryDir, "libtwidget.so").isFile()) {
+                    t("Widget engine: libtwidget did not load", "Widget engine: libtwidget did not load: no libtwidget.so in " + applicationInfo.nativeLibraryDir);
+                }
+            } catch (RuntimeException e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    public final void p(f7d f7dVar) {
+        if (f7dVar.n) {
             return;
         }
-        e7dVar.n = true;
-        if (e7dVar.d != null && e7dVar.d.asBinder().isBinderAlive()) {
+        f7dVar.n = true;
+        if (f7dVar.d != null && f7dVar.d.asBinder().isBinderAlive()) {
             this.p = SystemClock.elapsedRealtime() + 1000;
         }
-        e7dVar.d = null;
-        this.c.remove(e7dVar);
-        this.d.remove(e7dVar);
-        this.b.removeCallbacks(e7dVar.y);
+        f7dVar.d = null;
+        this.c.remove(f7dVar);
+        this.d.remove(f7dVar);
+        this.b.removeCallbacks(f7dVar.y);
         try {
-            this.j.unbindService(e7dVar);
+            this.j.unbindService(f7dVar);
         } catch (RuntimeException unused) {
         }
         this.a.notifyAll();
     }
 
-    public final void p(e7d e7dVar, String str) {
+    public final void q(f7d f7dVar, String str) {
         String str2 = "";
         try {
-            List<ApplicationExitInfo> historicalProcessExitReasons = ((ActivityManager) this.j.getSystemService("activity")).getHistoricalProcessExitReasons(this.j.getPackageName(), e7dVar.w, 1);
+            List<ApplicationExitInfo> historicalProcessExitReasons = ((ActivityManager) this.j.getSystemService("activity")).getHistoricalProcessExitReasons(this.j.getPackageName(), f7dVar.w, 1);
             if (!historicalProcessExitReasons.isEmpty()) {
-                ApplicationExitInfo b = cx9.b(historicalProcessExitReasons.get(0));
+                ApplicationExitInfo b = dx9.b(historicalProcessExitReasons.get(0));
                 str2 = ": exit reason " + b.getReason() + ", status " + b.getStatus() + ", " + b.getDescription() + ", rss " + (b.getRss() >> 10) + " MB";
             }
         } catch (Exception unused) {
         }
-        Log.w("WidgetEngine", "process " + e7dVar.a + str2);
-        ue4.b(str.concat(str2));
+        Log.w("WidgetEngine", "process " + f7dVar.a + str2);
+        ve4.b(str.concat(str2));
     }
 
-    public final void q(e7d e7dVar, String str) {
+    public final void r(f7d f7dVar, String str) {
         ArrayList arrayList = new ArrayList();
         synchronized (this.a) {
-            if (e7dVar.n) {
+            if (f7dVar.n) {
                 return;
             }
             Iterator it = this.g.entrySet().iterator();
             while (it.hasNext()) {
                 w wVar = (w) ((Map.Entry) it.next()).getValue();
-                if (wVar.a == e7dVar) {
+                if (wVar.a == f7dVar) {
                     arrayList.add(wVar);
                     it.remove();
                 }
             }
             if (str != null) {
-                if (e7dVar.d == null && e7dVar.b) {
+                if (f7dVar.d == null && f7dVar.b) {
                     this.q = false;
                 }
-                if (!e7dVar.h) {
+                if (!f7dVar.h) {
                     int i = this.n + 1;
                     this.n = i;
                     if (i >= 3) {
@@ -422,15 +440,15 @@ public final class x extends b {
                     }
                 }
             }
-            o(e7dVar);
-            u();
+            p(f7dVar);
+            w();
             if (str != null) {
-                String str2 = "widget engine process " + e7dVar.a + " " + str + " with " + arrayList.size() + " sessions";
+                String str2 = "widget engine process " + f7dVar.a + " " + str + " with " + arrayList.size() + " sessions";
                 Log.w("WidgetEngine", str2);
-                if (Build.VERSION.SDK_INT >= 30 && e7dVar.w != 0 && this.j != null) {
-                    Utilities.e.d(new kyc(this, e7dVar, str2, (byte) 9), 700L);
+                if (Build.VERSION.SDK_INT >= 30 && f7dVar.w != 0 && this.j != null) {
+                    Utilities.e.c(new lyc(this, f7dVar, str2, (byte) 9), 700L);
                 } else {
-                    ue4.b(str2);
+                    ve4.b(str2);
                 }
             }
             int size = arrayList.size();
@@ -443,12 +461,12 @@ public final class x extends b {
         }
     }
 
-    public final int r() {
+    public final int s() {
         int i;
         Context context;
-        boolean z;
+        boolean z2;
         if (Build.VERSION.SDK_INT >= 29) {
-            int i2 = x;
+            int i2 = y;
             if (i2 >= 0) {
                 return Math.max(1, Math.min(8, i2));
             }
@@ -456,16 +474,16 @@ public final class x extends b {
             if (bool == null && (context = this.j) != null) {
                 ActivityManager activityManager = (ActivityManager) context.getSystemService("activity");
                 if (activityManager != null && activityManager.isLowRamDevice()) {
-                    z = true;
+                    z2 = true;
                 } else {
-                    z = false;
+                    z2 = false;
                 }
-                bool = Boolean.valueOf(z);
+                bool = Boolean.valueOf(z2);
                 this.r = bool;
             }
             if (bool == null || !bool.booleanValue()) {
                 try {
-                    i = yg7.s1(xgc.t0).l4.D0.f();
+                    i = ah7.s1(ygc.t0).n4.D0.f();
                 } catch (Exception unused) {
                     i = 6;
                 }
@@ -475,120 +493,150 @@ public final class x extends b {
         return 1;
     }
 
-    public final void s(e7d e7dVar) {
-        boolean z = e7dVar.n;
-        z6d z6dVar = e7dVar.y;
-        if (!z) {
-            int i = e7dVar.e - 1;
-            e7dVar.e = i;
+    public final void t(String str, String str2) {
+        if (this.s == null) {
+            this.s = str;
+            if ("Widget engine: libtwidget did not load".equals(str)) {
+                ve4.g(new IllegalStateException("widgets are off: ".concat(str2)), true);
+            } else {
+                ve4.d("widgets are off: ".concat(str2));
+            }
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                f7d f7dVar = (f7d) obj;
+                if (f7dVar.e == 0) {
+                    p(f7dVar);
+                }
+            }
+        }
+    }
+
+    public final void u(f7d f7dVar) {
+        boolean z2 = f7dVar.n;
+        y6d y6dVar = f7dVar.y;
+        if (!z2) {
+            int i = f7dVar.e - 1;
+            f7dVar.e = i;
             if (i <= 0) {
                 this.a.notifyAll();
                 Handler handler = this.b;
-                handler.removeCallbacks(z6dVar);
-                if (r() <= 1) {
+                handler.removeCallbacks(y6dVar);
+                if (s() <= 1) {
                     if (!this.k || !this.l) {
-                        handler.postDelayed(z6dVar, 30000L);
+                        handler.postDelayed(y6dVar, 30000L);
                     }
-                } else if (e7dVar.s != 0) {
-                    handler.postDelayed(z6dVar, 5000L);
+                } else if (f7dVar.s != 0) {
+                    handler.postDelayed(y6dVar, 5000L);
                 } else {
-                    o(e7dVar);
-                    u();
+                    p(f7dVar);
+                    w();
                 }
             }
         }
     }
 
-    public final e7d t(boolean z) {
-        boolean z2;
+    public final f7d v(boolean z2) {
         boolean z3;
-        Class cls;
         boolean z4;
-        if (this.q && y) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (r() <= 1) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int i = this.m + 1;
-        this.m = i;
-        e7d e7dVar = new e7d(this, i, z2, z3);
-        e7dVar.r = z;
-        Context context = this.j;
-        if (z2) {
-            cls = WidgetEngineService.Forked.class;
-        } else {
-            cls = WidgetEngineService.class;
-        }
-        Intent intent = new Intent(context, cls);
-        intent.putExtra("shared", z3);
-        boolean z5 = d21.a;
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            Context context2 = this.j;
-            if (i2 >= 29) {
-                z4 = context2.bindIsolatedService(intent, 65, "w" + e7dVar.a, w, e7dVar);
+        Class cls;
+        boolean z5;
+        o();
+        if (this.s == null) {
+            if (this.q && z) {
+                z3 = true;
             } else {
-                z4 = context2.bindService(intent, e7dVar, 65);
+                z3 = false;
             }
-        } catch (RuntimeException e) {
-            ue4.g(e, true);
-            z4 = false;
-        }
-        if (!z4) {
+            if (s() <= 1) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            int i = this.m + 1;
+            this.m = i;
+            f7d f7dVar = new f7d(this, i, z3, z4);
+            f7dVar.r = z2;
+            Context context = this.j;
+            if (z3) {
+                cls = WidgetEngineService.Forked.class;
+            } else {
+                cls = WidgetEngineService.class;
+            }
+            Intent intent = new Intent(context, cls);
+            intent.putExtra("shared", z4);
+            boolean z6 = e21.a;
             try {
-                this.j.unbindService(e7dVar);
-            } catch (RuntimeException unused) {
-            }
-            if (z2) {
-                this.q = false;
-                return t(z);
-            }
-            jnb.g("Widget engine service is unavailable");
-            return null;
-        }
-        this.c.add(e7dVar);
-        return e7dVar;
-    }
-
-    public final void u() {
-        boolean z;
-        int i;
-        if (this.j != null && this.k && this.l && !this.s) {
-            int r = r();
-            try {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (Build.VERSION.SDK_INT < 29 && elapsedRealtime < this.p) {
-                    this.b.removeCallbacks(this.t);
-                    this.b.postDelayed(this.t, (this.p - elapsedRealtime) + 20);
-                    return;
-                }
-                if (this.n >= 3 && elapsedRealtime < this.o) {
-                    z = false;
+                int i2 = Build.VERSION.SDK_INT;
+                Context context2 = this.j;
+                if (i2 >= 29) {
+                    z5 = context2.bindIsolatedService(intent, 65, "w" + f7dVar.a, x, f7dVar);
                 } else {
-                    z = true;
-                }
-                if (r <= 1) {
-                    if (this.c.isEmpty() && z) {
-                        t(true);
-                        return;
-                    }
-                    return;
-                }
-                if (elapsedRealtime < this.f) {
-                    i = this.e;
-                } else {
-                    i = 1;
-                }
-                while (this.d.size() < i && this.c.size() < r && z) {
-                    this.d.add(t(true));
+                    z5 = context2.bindService(intent, f7dVar, 65);
                 }
             } catch (RuntimeException e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
+                z5 = false;
+            }
+            if (!z5) {
+                try {
+                    this.j.unbindService(f7dVar);
+                } catch (RuntimeException unused) {
+                }
+                if (z3) {
+                    this.q = false;
+                    return v(z2);
+                }
+                knb.g("Widget engine service is unavailable");
+                return null;
+            }
+            this.c.add(f7dVar);
+            return f7dVar;
+        }
+        knb.g(this.s);
+        return null;
+    }
+
+    public final void w() {
+        boolean z2;
+        int i;
+        if (this.j != null && this.k && this.l) {
+            o();
+            if (this.s == null) {
+                int s = s();
+                try {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    if (Build.VERSION.SDK_INT < 29 && elapsedRealtime < this.p) {
+                        this.b.removeCallbacks(this.u);
+                        this.b.postDelayed(this.u, (this.p - elapsedRealtime) + 20);
+                        return;
+                    }
+                    if (this.n >= 3 && elapsedRealtime < this.o) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    if (s <= 1) {
+                        if (this.c.isEmpty() && z2) {
+                            v(true);
+                            return;
+                        }
+                        return;
+                    }
+                    if (elapsedRealtime < this.f) {
+                        i = this.e;
+                    } else {
+                        i = 1;
+                    }
+                    while (this.d.size() < i && this.c.size() < s && z2) {
+                        this.d.add(v(true));
+                    }
+                } catch (RuntimeException e) {
+                    ve4.g(e, true);
+                }
             }
         }
     }

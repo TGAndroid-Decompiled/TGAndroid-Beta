@@ -1,18 +1,63 @@
 package defpackage;
-public final class a80 implements wv7 {
-    public static final a80 a = new Object();
-    public static final kd4 b = new kd4("window", z00.n(z00.m(w19.class, new iy(1))));
-    public static final kd4 c = new kd4("logSourceMetrics", z00.n(z00.m(w19.class, new iy(2))));
-    public static final kd4 d = new kd4("globalMetrics", z00.n(z00.m(w19.class, new iy(3))));
-    public static final kd4 e = new kd4("appNamespace", z00.n(z00.m(w19.class, new iy(4))));
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class a80 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
+
+    public a80(int i, int i2, long j, pj7 pj7Var, ArrayList arrayList) {
+        this.a = (byte) 5;
+        this.b = pj7Var;
+        this.d = j;
+        this.f = arrayList;
+        this.c = i;
+        this.e = i2;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        xk2 xk2Var = (xk2) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, xk2Var.a);
-        xv7Var.a(c, xk2Var.b);
-        xv7Var.a(d, xk2Var.c);
-        xv7Var.a(e, xk2Var.d);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a80.run():void");
+    }
+
+    public a80(k5 k5Var, TLObject tLObject, int i, long j, int i2, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.f = tLObject;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+    }
+
+    public a80(tc6 tc6Var, int i, float[] fArr, int i2, long j) {
+        this.a = (byte) 2;
+        this.b = tc6Var;
+        this.c = i;
+        this.f = fArr;
+        this.e = i2;
+        this.d = j;
+    }
+
+    public a80(iw6 iw6Var, ArrayList arrayList, int i, int i2, long j) {
+        this.a = (byte) 3;
+        this.b = iw6Var;
+        this.f = arrayList;
+        this.c = i;
+        this.e = i2;
+        this.d = j;
+    }
+
+    public a80(pj7 pj7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+        this.a = (byte) 4;
+        this.b = pj7Var;
+        this.c = i;
+        this.f = tL_forumTopic;
+        this.d = j;
+        this.e = i2;
     }
 }

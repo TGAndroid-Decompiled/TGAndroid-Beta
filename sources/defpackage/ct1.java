@@ -1,8 +1,13 @@
 package defpackage;
-public final class ct1 {
-    public final bw1 a;
+public final class ct1 extends va2 {
+    public boolean U0;
 
-    public ct1(bw1 bw1Var) {
-        this.a = bw1Var;
+    @Override
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.U0) {
+            n0();
+            this.U0 = true;
+        }
     }
 }

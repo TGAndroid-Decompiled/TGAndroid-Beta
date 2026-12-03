@@ -10,9 +10,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
-public final class kqd extends q35 {
-    public static final ii6 H = new ii6("CastClient", null);
-    public static final mo I = new mo("Cast.API_CXLESS", new lv5((byte) 13), fjd.a);
+public final class kqd extends s35 {
+    public static final ki6 H = new ki6("CastClient", null);
+    public static final no I = new no("Cast.API_CXLESS", new nv5((byte) 13), fjd.a);
     public mld A;
     public final CastDevice B;
     public final HashMap C;
@@ -21,7 +21,7 @@ public final class kqd extends q35 {
     public final List F;
     public byte G;
     public final dqd l;
-    public ke9 m;
+    public le9 m;
     public boolean n;
     public boolean o;
     public TaskCompletionSource p;
@@ -29,21 +29,21 @@ public final class kqd extends q35 {
     public final AtomicLong r;
     public final Object s;
     public final Object t;
-    public is u;
+    public js u;
     public String v;
     public double w;
     public boolean x;
     public int y;
     public int z;
 
-    public kqd(Context context, ge1 ge1Var) {
-        super(context, I, ge1Var, p35.c);
+    public kqd(Context context, he1 he1Var) {
+        super(context, I, he1Var, r35.c);
         this.l = new dqd(this);
         this.s = new Object();
         this.t = new Object();
         this.F = DesugarCollections.synchronizedList(new ArrayList());
-        this.E = ge1Var.b;
-        this.B = ge1Var.a;
+        this.E = he1Var.b;
+        this.B = he1Var.a;
         this.C = new HashMap();
         this.D = new HashMap();
         this.r = new AtomicLong(0L);
@@ -84,13 +84,13 @@ public final class kqd extends q35 {
     }
 
     public static Handler k(kqd kqdVar) {
-        ke9 ke9Var = kqdVar.m;
-        if (ke9Var == null) {
-            ke9 ke9Var2 = new ke9(kqdVar.g, (byte) 3);
-            kqdVar.m = ke9Var2;
-            return ke9Var2;
+        le9 le9Var = kqdVar.m;
+        if (le9Var == null) {
+            le9 le9Var2 = new le9(kqdVar.g, (byte) 3);
+            kqdVar.m = le9Var2;
+            return le9Var2;
         }
-        return ke9Var;
+        return le9Var;
     }
 
     public final void h() {

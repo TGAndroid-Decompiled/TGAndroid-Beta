@@ -1,42 +1,28 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class pw5 implements r96 {
-    public final qw5 a;
+public final class pw5 implements RequestDelegate {
+    public final byte a;
+    public final sw5 b;
 
-    public pw5(qw5 qw5Var) {
-        this.a = qw5Var;
+    public pw5(sw5 sw5Var, byte b) {
+        this.a = b;
+        this.b = sw5Var;
     }
 
     @Override
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        mg1 mg1Var = this.a.a.c.Z1;
-        if (mg1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            xg1 xg1Var = mg1Var.a;
-            tL_channelAdminLogEvent.user_id = xgc.h(xg1Var.getAccountInstance().a).n;
-            i = ((e) xg1Var).currentAccount;
-            if (new s87(i, tL_channelAdminLogEvent, xg1Var.p0, xg1Var.o0, xg1Var.f, xg1Var.U, true).U >= 0) {
-                xg1Var.O0();
-                xg1Var.F.f();
-                xg1Var.Y0();
-            }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        sw5 sw5Var = this.b;
+        switch (b) {
+            case 0:
+                pl.e3(new qw5(sw5Var, tL_error, tLObject, (byte) 0));
+                return;
+            default:
+                pl.e3(new pk5(sw5Var, tL_error, (byte) 11));
+                return;
         }
-    }
-
-    @Override
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void c(TLObject tLObject) {
     }
 }

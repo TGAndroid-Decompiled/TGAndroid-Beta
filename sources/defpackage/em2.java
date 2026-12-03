@@ -1,211 +1,92 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.ClipData;
-import android.content.ClipDescription;
 import android.content.ClipboardManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class em2 extends EditTextBoldCursor {
-    public static final qra e2;
-    public static final qra f2;
-    public static final qra g2;
-    public static final qra h2;
-    public float N1;
-    public float O1;
-    public float P1;
-    public float Q1;
-    public mva R1;
-    public mva S1;
-    public mva T1;
-    public mva U1;
-    public boolean V1;
-    public float W1;
-    public float X1;
-    public boolean Y1;
-    public Bitmap Z1;
-    public Canvas a2;
-    public ValueAnimator b2;
-    public ValueAnimator c2;
-    public boolean d2;
+public final class em2 implements ActionMode.Callback {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    static {
-        qra qraVar = new qra(new k32((byte) 17), new k32((byte) 18));
-        qraVar.c = 100.0f;
-        e2 = qraVar;
-        qra qraVar2 = new qra(new k32((byte) 19), new k32((byte) 20));
-        qraVar2.c = 100.0f;
-        f2 = qraVar2;
-        qra qraVar3 = new qra(new k32((byte) 21), new k32((byte) 22));
-        qraVar3.c = 100.0f;
-        g2 = qraVar3;
-        qra qraVar4 = new qra(new k32((byte) 23), new k32((byte) 24));
-        qraVar4.c = 100.0f;
-        h2 = qraVar4;
-    }
-
-    public static void D(mva mvaVar, float f) {
-        nva nvaVar = mvaVar.m;
-        if (nvaVar != null && f == ((float) nvaVar.i)) {
-            return;
-        }
-        mvaVar.d();
-        nva nvaVar2 = new nva(f);
-        nvaVar2.b(400.0f);
-        nvaVar2.a(1.0f);
-        nvaVar2.i = f;
-        mvaVar.m = nvaVar2;
-        mvaVar.h();
-    }
-
-    public final void B(float f) {
-        D(this.S1, f * 100.0f);
-    }
-
-    public final void C(float f) {
-        D(this.R1, f * 100.0f);
-    }
-
-    public final void E(float f) {
-        D(this.T1, f * 100.0f);
-        mva mvaVar = this.U1;
-        mvaVar.d();
-        if (f != 0.0f) {
-            nva j = cq1.j(1.0f, 500.0f, 0.75f);
-            j.i = 100.0d;
-            mvaVar.m = j;
-            mvaVar.b = 100.0f;
-            mvaVar.c = true;
-            mvaVar.a = 4000.0f;
-            mvaVar.h();
-            return;
-        }
-        this.Q1 = 1.0f;
-    }
-
-    public final void F() {
-        if (getMeasuredHeight() != 0 && getMeasuredWidth() != 0 && getLayout() != null) {
-            Bitmap bitmap = this.Z1;
-            if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.Z1.getWidth() != getMeasuredWidth()) {
-                Bitmap bitmap2 = this.Z1;
-                if (bitmap2 != null) {
-                    bitmap2.recycle();
-                }
-                this.Z1 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                this.a2 = new Canvas(this.Z1);
-            }
-            this.Z1.eraseColor(0);
-            CharSequence transformation = getTransformationMethod().getTransformation(getText(), this);
-            StaticLayout staticLayout = new StaticLayout(transformation, getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(transformation, 0, transformation.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
-            this.a2.save();
-            this.a2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
-            staticLayout.draw(this.a2);
-            this.a2.restore();
-            this.X1 = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.c2 = ofFloat;
-            ofFloat.addUpdateListener(new gt1(this, (byte) 14));
-            this.c2.setDuration(220L);
-            this.c2.start();
-        }
-    }
-
-    public float getErrorProgress() {
-        return this.O1;
-    }
-
-    public float getFocusedProgress() {
-        return this.N1;
-    }
-
-    public float getSuccessProgress() {
-        return this.P1;
-    }
-
-    public float getSuccessScaleProgress() {
-        return this.Q1;
+    public em2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.R1.d();
-        this.S1.d();
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        if (!isFocused()) {
-            m();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ql2 ql2Var;
-        ClipDescription primaryClipDescription;
-        String str;
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        rl2 rl2Var;
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
         int i;
-        if (motionEvent.getAction() == 0) {
-            this.d2 = true;
-            motionEvent.getX();
-            motionEvent.getY();
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (getParent() instanceof ql2) {
-                ql2Var = (ql2) getParent();
-            } else {
-                ql2Var = null;
-            }
-            if (motionEvent.getAction() == 1 && this.d2) {
-                if (isFocused() && ql2Var != null) {
-                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
-                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
-                        return false;
-                    }
-                    primaryClipDescription.hasMimeType("text/plain");
-                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
-                    if (itemAt != null && itemAt.getText() != null) {
-                        str = itemAt.getText().toString();
+        switch (this.a) {
+            case 0:
+                fm2 fm2Var = (fm2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    if (fm2Var.getParent() instanceof rl2) {
+                        rl2Var = (rl2) fm2Var.getParent();
                     } else {
-                        str = "";
+                        rl2Var = null;
                     }
-                    try {
-                        i = Integer.parseInt(str);
-                    } catch (Exception unused) {
-                        i = -1;
+                    if (rl2Var != null && (clipboardManager = (ClipboardManager) fm2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            rl2Var.c(charSequence, true);
+                        }
                     }
-                    if (i > 0) {
-                        startActionMode(new dm2(this, (byte) 0));
-                    }
-                } else {
-                    requestFocus();
+                    fm2Var.m();
                 }
-                setSelection(0);
-                if (this.V1) {
-                    ol.F3(this);
-                }
-            }
-            this.d2 = false;
+                return true;
+            default:
+                return false;
         }
-        return this.d2;
     }
 
     @Override
-    public final boolean requestFocus(int i, Rect rect) {
-        ((ViewGroup) getParent()).invalidate();
-        return super.requestFocus(i, rect);
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, 16908322, 0, 17039371);
+                return true;
+            default:
+                return true;
+        }
     }
 
-    public void setShowSoftInputOnFocusCompat(boolean z) {
-        this.V1 = z;
-        setShowSoftInputOnFocus(z);
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                if (((nl9) this.b).length() != 0) {
+                    return false;
+                }
+                for (int size = menu.size() - 1; size >= 0; size--) {
+                    int itemId = menu.getItem(size).getItemId();
+                    if (itemId != 16908322 && itemId != 16908337) {
+                        menu.removeItem(itemId);
+                    }
+                }
+                return true;
+        }
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

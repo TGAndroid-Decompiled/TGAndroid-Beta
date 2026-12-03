@@ -16,14 +16,14 @@ import org.json.JSONException;
 import org.json.JSONObject;
 public final class jkd {
     public static final String v;
-    public final ii6 a;
+    public final ki6 a;
     public final String b;
-    public xs9 c;
+    public ys9 c;
     public final List d;
     public long e;
-    public f47 f;
+    public h47 f;
     public Long g;
-    public fw8 h;
+    public gw8 h;
     public int i;
     public final fld j;
     public final fld k;
@@ -39,15 +39,15 @@ public final class jkd {
     public final fld u;
 
     static {
-        Pattern pattern = qe1.a;
+        Pattern pattern = re1.a;
         v = "urn:x-cast:com.google.cast.media";
     }
 
     public jkd() {
         String str = v;
-        qe1.b(str);
+        re1.b(str);
         this.b = str;
-        this.a = new ii6("MediaControlChannel", null);
+        this.a = new ki6("MediaControlChannel", null);
         this.d = DesugarCollections.synchronizedList(new ArrayList());
         this.i = -1;
         fld fldVar = new fld(86400000L, "load");
@@ -105,7 +105,7 @@ public final class jkd {
     public static bkd c(JSONObject jSONObject) {
         MediaError.b(jSONObject);
         ?? obj = new Object();
-        Pattern pattern = qe1.a;
+        Pattern pattern = re1.a;
         if (jSONObject.has("customData")) {
             jSONObject.optJSONObject("customData");
         }
@@ -144,7 +144,7 @@ public final class jkd {
         } catch (JSONException unused) {
         }
         n(l, jSONObject.toString());
-        this.q.a(l, new ipb(this, qkdVar, (byte) 11));
+        this.q.a(l, new jpb(this, qkdVar, (byte) 11));
     }
 
     public final long b(double d, long j, long j2) {
@@ -178,85 +178,85 @@ public final class jkd {
             this.i = jSONObject.optInt("sequenceNumber", -1);
             return;
         }
-        ii6 ii6Var = this.a;
-        Log.w(ii6Var.a, ii6Var.d(str.concat(" message is missing a sequence number."), new Object[0]));
+        ki6 ki6Var = this.a;
+        Log.w(ki6Var.a, ki6Var.d(str.concat(" message is missing a sequence number."), new Object[0]));
     }
 
     public final void f() {
-        fw8 fw8Var = this.h;
-        if (fw8Var != null) {
-            ef9 ef9Var = (ef9) fw8Var.b;
-            Iterator it = ef9Var.h.iterator();
+        gw8 gw8Var = this.h;
+        if (gw8Var != null) {
+            ff9 ff9Var = (ff9) gw8Var.b;
+            Iterator it = ff9Var.h.iterator();
             if (!it.hasNext()) {
-                Iterator it2 = ef9Var.i.iterator();
+                Iterator it2 = ff9Var.i.iterator();
                 while (it2.hasNext()) {
-                    ((df9) it2.next()).c();
+                    ((ef9) it2.next()).c();
                 }
                 return;
             }
-            throw my6.l(it);
+            throw x07.l(it);
         }
     }
 
     public final void g() {
-        fw8 fw8Var = this.h;
-        if (fw8Var != null) {
-            ef9 ef9Var = (ef9) fw8Var.b;
-            Iterator it = ef9Var.h.iterator();
+        gw8 gw8Var = this.h;
+        if (gw8Var != null) {
+            ff9 ff9Var = (ff9) gw8Var.b;
+            Iterator it = ff9Var.h.iterator();
             if (!it.hasNext()) {
-                Iterator it2 = ef9Var.i.iterator();
+                Iterator it2 = ff9Var.i.iterator();
                 while (it2.hasNext()) {
-                    ((df9) it2.next()).d();
+                    ((ef9) it2.next()).d();
                 }
                 return;
             }
-            throw my6.l(it);
+            throw x07.l(it);
         }
     }
 
     public final void h() {
-        fw8 fw8Var = this.h;
-        if (fw8Var != null) {
-            ef9 ef9Var = (ef9) fw8Var.b;
-            Iterator it = ef9Var.h.iterator();
+        gw8 gw8Var = this.h;
+        if (gw8Var != null) {
+            ff9 ff9Var = (ff9) gw8Var.b;
+            Iterator it = ff9Var.h.iterator();
             if (!it.hasNext()) {
-                Iterator it2 = ef9Var.i.iterator();
+                Iterator it2 = ff9Var.i.iterator();
                 while (it2.hasNext()) {
-                    ((df9) it2.next()).e();
+                    ((ef9) it2.next()).e();
                 }
                 return;
             }
-            throw my6.l(it);
+            throw x07.l(it);
         }
     }
 
     public final void i() {
-        fw8 fw8Var = this.h;
-        if (fw8Var != null) {
-            ef9 ef9Var = (ef9) fw8Var.b;
-            Iterator it = ef9Var.j.values().iterator();
+        gw8 gw8Var = this.h;
+        if (gw8Var != null) {
+            ff9 ff9Var = (ff9) gw8Var.b;
+            Iterator it = ff9Var.j.values().iterator();
             if (it.hasNext()) {
                 if (it.next() == null) {
-                    if (!ef9Var.h()) {
-                        if (!ef9Var.h()) {
+                    if (!ff9Var.h()) {
+                        if (!ff9Var.h()) {
                             throw null;
                         }
                         throw null;
                     }
                     throw null;
                 }
-                qkc.c();
+                rkc.c();
                 return;
             }
-            Iterator it2 = ef9Var.h.iterator();
+            Iterator it2 = ff9Var.h.iterator();
             if (!it2.hasNext()) {
-                Iterator it3 = ef9Var.i.iterator();
+                Iterator it3 = ff9Var.i.iterator();
                 while (it3.hasNext()) {
-                    ((df9) it3.next()).g();
+                    ((ef9) it3.next()).g();
                 }
                 return;
             }
-            throw my6.l(it2);
+            throw x07.l(it2);
         }
     }
 
@@ -265,13 +265,13 @@ public final class jkd {
     }
 
     public final long l() {
-        xs9 xs9Var = this.c;
-        if (xs9Var == null) {
-            ii6 ii6Var = this.a;
-            Log.e(ii6Var.a, ii6Var.d("Attempt to generate requestId without a sink", new Object[0]));
+        ys9 ys9Var = this.c;
+        if (ys9Var == null) {
+            ki6 ki6Var = this.a;
+            Log.e(ki6Var.a, ki6Var.d("Attempt to generate requestId without a sink", new Object[0]));
             return 0L;
         }
-        return ((AtomicLong) xs9Var.c).getAndIncrement();
+        return ((AtomicLong) ys9Var.c).getAndIncrement();
     }
 
     public final void m() {
@@ -284,66 +284,66 @@ public final class jkd {
     }
 
     public final void n(long j, String str) {
-        xs9 xs9Var = this.c;
-        if (xs9Var == null) {
-            ii6 ii6Var = this.a;
-            Log.e(ii6Var.a, ii6Var.d("Attempt to send text message without a sink", new Object[0]));
+        ys9 ys9Var = this.c;
+        if (ys9Var == null) {
+            ki6 ki6Var = this.a;
+            Log.e(ki6Var.a, ki6Var.d("Attempt to send text message without a sink", new Object[0]));
             return;
         }
-        kqd kqdVar = (kqd) xs9Var.b;
+        kqd kqdVar = (kqd) ys9Var.b;
         if (kqdVar != null) {
             String str2 = this.b;
-            qe1.b(str2);
+            re1.b(str2);
             if (!TextUtils.isEmpty(str)) {
                 if (str.length() <= 524288) {
-                    spb b = tpb.b();
+                    tpb b = upb.b();
                     b.a = new qnd(kqdVar, str2, str, (byte) 1);
                     b.d = (char) 8405;
-                    kqdVar.e(1, b.a()).addOnFailureListener(new oi2(xs9Var, j, (byte) 9));
+                    kqdVar.e(1, b.a()).addOnFailureListener(new pi2(ys9Var, j, (byte) 9));
                     return;
                 }
-                ii6 ii6Var2 = kqd.H;
-                Log.w(ii6Var2.a, ii6Var2.d("Message send failed. Message exceeds maximum size", new Object[0]));
-                nf6.i("Message exceeds maximum size524288");
+                ki6 ki6Var2 = kqd.H;
+                Log.w(ki6Var2.a, ki6Var2.d("Message send failed. Message exceeds maximum size", new Object[0]));
+                pf6.i("Message exceeds maximum size524288");
                 return;
             }
-            nf6.i("The message payload cannot be null or empty");
+            pf6.i("The message payload cannot be null or empty");
             return;
         }
-        jnb.g("Device is not connected");
+        knb.g("Device is not connected");
     }
 
     public final long o() {
         MediaInfo mediaInfo;
         MediaInfo mediaInfo2;
         long j;
-        ex6 ex6Var;
-        f47 f47Var = this.f;
+        gx6 gx6Var;
+        h47 h47Var = this.f;
         MediaInfo mediaInfo3 = null;
-        if (f47Var == null) {
+        if (h47Var == null) {
             mediaInfo = null;
         } else {
-            mediaInfo = f47Var.a;
+            mediaInfo = h47Var.a;
         }
         long j2 = 0;
-        if (mediaInfo != null && f47Var != null) {
+        if (mediaInfo != null && h47Var != null) {
             Long l = this.g;
             if (l != null) {
                 if (l.equals(4294967296000L)) {
-                    f47 f47Var2 = this.f;
-                    if (f47Var2.L != null) {
+                    h47 h47Var2 = this.f;
+                    if (h47Var2.L != null) {
                         long longValue = l.longValue();
-                        f47 f47Var3 = this.f;
-                        if (f47Var3 != null && (ex6Var = f47Var3.L) != null) {
-                            long j3 = ex6Var.b;
-                            j2 = !ex6Var.d ? b(1.0d, j3, -1L) : j3;
+                        h47 h47Var3 = this.f;
+                        if (h47Var3 != null && (gx6Var = h47Var3.L) != null) {
+                            long j3 = gx6Var.b;
+                            j2 = !gx6Var.d ? b(1.0d, j3, -1L) : j3;
                         }
                         return Math.min(longValue, j2);
                     }
-                    if (f47Var2 == null) {
+                    if (h47Var2 == null) {
                         mediaInfo2 = null;
                     } else {
-                        mediaInfo2 = f47Var2.a;
+                        mediaInfo2 = h47Var2.a;
                     }
                     if (mediaInfo2 != null) {
                         j = mediaInfo2.e;
@@ -352,9 +352,9 @@ public final class jkd {
                     }
                     if (j >= 0) {
                         long longValue2 = l.longValue();
-                        f47 f47Var4 = this.f;
-                        if (f47Var4 != null) {
-                            mediaInfo3 = f47Var4.a;
+                        h47 h47Var4 = this.f;
+                        if (h47Var4 != null) {
+                            mediaInfo3 = h47Var4.a;
                         }
                         if (mediaInfo3 != null) {
                             j2 = mediaInfo3.e;
@@ -364,9 +364,9 @@ public final class jkd {
                 }
                 return l.longValue();
             } else if (this.e != 0) {
-                double d = f47Var.d;
-                long j4 = f47Var.h;
-                int i = f47Var.e;
+                double d = h47Var.d;
+                long j4 = h47Var.h;
+                int i = h47Var.e;
                 if (d != 0.0d && i == 2) {
                     return b(d, j4, mediaInfo.e);
                 }
@@ -377,9 +377,9 @@ public final class jkd {
     }
 
     public final long p() {
-        f47 f47Var = this.f;
-        if (f47Var != null) {
-            return f47Var.b;
+        h47 h47Var = this.f;
+        if (h47Var != null) {
+            return h47Var.b;
         }
         throw new Exception();
     }

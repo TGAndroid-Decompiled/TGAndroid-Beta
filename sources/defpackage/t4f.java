@@ -22,7 +22,7 @@ public abstract class t4f {
         return -1;
     }
 
-    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, wu9 wu9Var, long j, long j2, xu9 xu9Var) {
+    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, xu9 xu9Var, long j, long j2, yu9 yu9Var) {
         long j3;
         boolean z;
         long j4;
@@ -106,13 +106,13 @@ public abstract class t4f {
                 }
                 mediaCodec3.releaseOutputBuffer(dequeueOutputBuffer, z6);
                 if (z6) {
-                    synchronized (wu9Var.b) {
+                    synchronized (xu9Var.b) {
                         long elapsedRealtime2 = SystemClock.elapsedRealtime() + 2500;
-                        while (!wu9Var.m) {
+                        while (!xu9Var.m) {
                             long elapsedRealtime3 = elapsedRealtime2 - SystemClock.elapsedRealtime();
                             if (elapsedRealtime3 > j5) {
                                 try {
-                                    wu9Var.b.wait(elapsedRealtime3);
+                                    xu9Var.b.wait(elapsedRealtime3);
                                     j5 = 0;
                                 } catch (InterruptedException e) {
                                     Thread.currentThread().interrupt();
@@ -122,30 +122,30 @@ public abstract class t4f {
                                 throw new IOException("Decoded frame did not arrive");
                             }
                         }
-                        wu9Var.m = false;
+                        xu9Var.m = false;
                     }
-                    wu9Var.k.updateTexImage();
-                    wu9Var.k.getTransformMatrix(wu9Var.c);
-                    short s = wu9Var.a;
+                    xu9Var.k.updateTexImage();
+                    xu9Var.k.getTransformMatrix(xu9Var.c);
+                    short s = xu9Var.a;
                     GLES20.glViewport(0, 0, s, s);
-                    GLES20.glUseProgram(wu9Var.i);
+                    GLES20.glUseProgram(xu9Var.i);
                     GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(36197, wu9Var.j);
-                    int glGetAttribLocation = GLES20.glGetAttribLocation(wu9Var.i, "aPosition");
-                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(wu9Var.i, "aTextureCoord");
-                    FloatBuffer floatBuffer = wu9Var.d;
+                    GLES20.glBindTexture(36197, xu9Var.j);
+                    int glGetAttribLocation = GLES20.glGetAttribLocation(xu9Var.i, "aPosition");
+                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(xu9Var.i, "aTextureCoord");
+                    FloatBuffer floatBuffer = xu9Var.d;
                     floatBuffer.position(0);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) wu9Var.d);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) xu9Var.d);
                     GLES20.glEnableVertexAttribArray(glGetAttribLocation);
                     floatBuffer.position(2);
-                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) wu9Var.d);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) xu9Var.d);
                     GLES20.glEnableVertexAttribArray(glGetAttribLocation2);
                     z3 = true;
-                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(wu9Var.i, "uTextureMatrix"), 1, false, wu9Var.c, 0);
+                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(xu9Var.i, "uTextureMatrix"), 1, false, xu9Var.c, 0);
                     GLES20.glDrawArrays(5, 0, 4);
-                    EGLExt.eglPresentationTimeANDROID(wu9Var.f, wu9Var.h, j7 * 1000);
-                    if (!EGL14.eglSwapBuffers(wu9Var.f, wu9Var.h)) {
-                        u95.o(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
+                    EGLExt.eglPresentationTimeANDROID(xu9Var.f, xu9Var.h, j7 * 1000);
+                    if (!EGL14.eglSwapBuffers(xu9Var.f, xu9Var.h)) {
+                        w95.p(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
                         return 0;
                     }
                 } else {
@@ -170,8 +170,8 @@ public abstract class t4f {
             while (dequeueOutputBuffer2 != -1) {
                 if (dequeueOutputBuffer2 == -2) {
                     MediaFormat outputFormat = mediaCodec2.getOutputFormat();
-                    i6 = ct9.f(outputFormat);
-                    xu9Var.r(outputFormat);
+                    i6 = dt9.f(outputFormat);
+                    yu9Var.r(outputFormat);
                 } else if (dequeueOutputBuffer2 >= 0) {
                     ByteBuffer outputBuffer = mediaCodec2.getOutputBuffer(dequeueOutputBuffer2);
                     int i7 = bufferInfo2.flags;
@@ -185,7 +185,7 @@ public abstract class t4f {
                             bufferInfo2.offset += i6;
                             bufferInfo2.size = i - i6;
                         }
-                        xu9Var.m(outputBuffer, bufferInfo2);
+                        yu9Var.m(outputBuffer, bufferInfo2);
                         i4++;
                     }
                     if ((bufferInfo2.flags & 4) != 0) {
@@ -208,7 +208,7 @@ public abstract class t4f {
             } else if (elapsedRealtime4 - j3 <= 5000) {
                 elapsedRealtime = j3;
             } else {
-                xt3.e("Video re-encoding stalled");
+                yt3.e("Video re-encoding stalled");
                 return 0;
             }
             i5 = i6;
@@ -217,7 +217,7 @@ public abstract class t4f {
         return i4;
     }
 
-    public static void c(java.io.File r3, long r4, long r6, long r8, int r10, int r11, int r12, defpackage.xu9 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t4f.c(java.io.File, long, long, long, int, int, int, xu9):void");
+    public static void c(java.io.File r3, long r4, long r6, long r8, int r10, int r11, int r12, defpackage.yu9 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t4f.c(java.io.File, long, long, long, int, int, int, yu9):void");
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface dcb {
-    void j(boolean z);
+    void b(int[] iArr);
 }

@@ -1,138 +1,291 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class cua implements Cloneable {
-    public int[] a;
-    public Object[] b;
-    public int c;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class cua extends SpannableStringBuilder {
+    public final Class a;
+    public final ArrayList b;
 
-    public cua() {
-        int i;
-        int i2 = 4;
+    public cua(Class cls, CharSequence charSequence) {
+        super(charSequence);
+        this.b = new ArrayList();
+        z2f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
+    }
+
+    public final void a() {
+        int i = 0;
         while (true) {
-            i = 40;
-            if (i2 >= 32) {
-                break;
-            }
-            int i3 = (1 << i2) - 12;
-            if (40 <= i3) {
-                i = i3;
-                break;
-            }
-            i2++;
-        }
-        int i4 = i / 4;
-        this.a = new int[i4];
-        this.b = new Object[i4];
-    }
-
-    public final void a(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 != 0 && i <= this.a[i2 - 1]) {
-            c(i, obj);
-            return;
-        }
-        if (i2 >= this.a.length) {
-            int i3 = (i2 + 1) << 2;
-            int i4 = 4;
-            while (true) {
-                if (i4 >= 32) {
-                    break;
-                }
-                int i5 = (1 << i4) - 12;
-                if (i3 <= i5) {
-                    i3 = i5;
-                    break;
-                }
-                i4++;
-            }
-            int i6 = i3 / 4;
-            this.a = Arrays.copyOf(this.a, i6);
-            this.b = Arrays.copyOf(this.b, i6);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c = i2 + 1;
-    }
-
-    public final cua clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        cua cuaVar = (cua) clone;
-        cuaVar.a = (int[]) this.a.clone();
-        cuaVar.b = (Object[]) this.b.clone();
-        return cuaVar;
-    }
-
-    public final void c(int i, Object obj) {
-        int a = qs3.a(this.c, i, this.a);
-        if (a >= 0) {
-            this.b[a] = obj;
-            return;
-        }
-        int i2 = ~a;
-        int i3 = this.c;
-        if (i2 < i3) {
-            Object[] objArr = this.b;
-            if (objArr[i2] == qod.a) {
-                this.a[i2] = i;
-                objArr[i2] = obj;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((bua) arrayList.get(i)).b.incrementAndGet();
+                i++;
+            } else {
                 return;
             }
         }
-        if (i3 >= this.a.length) {
-            int i4 = (i3 + 1) << 2;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 4;
-            this.a = Arrays.copyOf(this.a, i7);
-            this.b = Arrays.copyOf(this.b, i7);
-        }
-        int i8 = this.c;
-        if (i8 - i2 != 0) {
-            int[] iArr = this.a;
-            int i9 = i2 + 1;
-            et.b(i9, i2, i8, iArr, iArr);
-            Object[] objArr2 = this.b;
-            et.c(i9, i2, this.c, objArr2, objArr2);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c++;
     }
 
-    public final String toString() {
-        int i = this.c;
-        if (i <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(i * 28);
-        sb.append('{');
-        int i2 = this.c;
-        for (int i3 = 0; i3 < i2; i3++) {
-            if (i3 > 0) {
-                sb.append(", ");
-            }
-            sb.append(this.a[i3]);
-            sb.append('=');
-            Object obj = this.b[i3];
-            if (obj != this) {
-                sb.append(obj);
+    @Override
+    public final Editable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    public final void b() {
+        e();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((bua) arrayList.get(i)).onTextChanged(this, 0, length(), length());
+                i++;
             } else {
-                sb.append("(this Map)");
+                return;
             }
         }
-        sb.append('}');
-        return sb.toString();
+    }
+
+    public final bua c(Object obj) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                bua buaVar = (bua) arrayList.get(i);
+                if (buaVar.a == obj) {
+                    return buaVar;
+                }
+                i++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final boolean d(Object obj) {
+        if (obj != null) {
+            if (this.a == obj.getClass()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final Editable delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    public final void e() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((bua) arrayList.get(i)).b.decrementAndGet();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        bua c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        bua c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        bua c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        if (this.a == cls) {
+            bua[] buaVarArr = (bua[]) super.getSpans(i, i2, bua.class);
+            Object[] objArr = (Object[]) Array.newInstance(cls, buaVarArr.length);
+            for (int i3 = 0; i3 < buaVarArr.length; i3++) {
+                objArr[i3] = buaVarArr[i3].a;
+            }
+            return objArr;
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? bua.class : bua.class);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        bua buaVar;
+        if (d(obj)) {
+            buaVar = c(obj);
+            if (buaVar != null) {
+                obj = buaVar;
+            }
+        } else {
+            buaVar = null;
+        }
+        super.removeSpan(obj);
+        if (buaVar != null) {
+            this.b.remove(buaVar);
+        }
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
+        a();
+        super.replace(i, i2, charSequence);
+        e();
+        return this;
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        if (d(obj)) {
+            bua buaVar = new bua(obj);
+            this.b.add(buaVar);
+            obj = buaVar;
+        }
+        super.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return new cua(this.a, this, i, i2);
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final Editable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Editable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        replace(i, i2, charSequence, i3, i4);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence) {
+        replace(i, i2, charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
+        super.append(charSequence, obj, i);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        a();
+        super.replace(i, i2, charSequence, i3, i4);
+        e();
+        return this;
+    }
+
+    public cua(Class cls, cua cuaVar, int i, int i2) {
+        super(cuaVar, i, i2);
+        this.b = new ArrayList();
+        z2f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 }

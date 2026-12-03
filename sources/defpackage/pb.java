@@ -26,17 +26,17 @@ public final class pb implements Runnable {
                 } else {
                     i = 2131754299;
                 }
-                k11.u(parentActivity, of6.M0(i, null));
+                l11.u(parentActivity, qf6.M0(i, null));
                 return;
             case 1:
                 ub ubVar = ccVar.W;
                 int i2 = ccVar.b0.end_date;
                 if (i2 != 0) {
-                    str = o8a.f((i2 - ccVar.getConnectionsManager().getCurrentTime()) * 1000);
+                    str = p8a.f((i2 - ccVar.getConnectionsManager().getCurrentTime()) * 1000);
                 }
                 ubVar.g(str, true);
                 if (ccVar.b0.end_date != 0 && ccVar.e0) {
-                    ol.e3(ccVar.Y, 1000L);
+                    pl.f3(ccVar.Y, 1000L);
                     return;
                 }
                 return;
@@ -55,9 +55,9 @@ public final class pb implements Runnable {
                     updatestarrefprogram.flags = i4 & (-2);
                     starrefprogram.duration_months = i3 & (-2);
                 }
-                pd pdVar = new pd(3, null, ccVar.getParentActivity());
-                pdVar.q(150L);
-                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, pdVar, (byte) 1));
+                qd qdVar = new qd(3, null, ccVar.getParentActivity());
+                qdVar.q(150L);
+                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, qdVar, (byte) 1));
                 return;
         }
     }

@@ -1,81 +1,81 @@
 package defpackage;
-public final class ixb implements sx4 {
+public final class ixb implements ux4 {
     public static final ixb a;
-    private static final aea descriptor;
+    private static final bea descriptor;
 
     static {
         ?? obj = new Object();
         a = obj;
-        zl8 zl8Var = new zl8("com.google.firebase.sessions.Time", obj, 3);
-        zl8Var.j("ms", false);
-        zl8Var.j("us", true);
-        zl8Var.j("seconds", true);
-        descriptor = zl8Var;
+        am8 am8Var = new am8("com.google.firebase.sessions.Time", obj, 3);
+        am8Var.j("ms", false);
+        am8Var.j("us", true);
+        am8Var.j("seconds", true);
+        descriptor = am8Var;
     }
 
     @Override
-    public final c16[] a() {
-        yl6 yl6Var = yl6.a;
-        return new c16[]{yl6Var, yl6Var, yl6Var};
+    public final e16[] a() {
+        am6 am6Var = am6.a;
+        return new e16[]{am6Var, am6Var, am6Var};
     }
 
     @Override
-    public final void b(z30 z30Var, Object obj) {
+    public final void b(a40 a40Var, Object obj) {
         kxb kxbVar = (kxb) obj;
         kxbVar.getClass();
-        aea aeaVar = descriptor;
-        z30 a2 = z30Var.a(aeaVar);
+        bea beaVar = descriptor;
+        a40 a2 = a40Var.a(beaVar);
         long j = kxbVar.a;
         long j2 = kxbVar.c;
         long j3 = kxbVar.b;
-        a2.f(aeaVar, 0, j);
-        if (a2.p(aeaVar) || j3 != j * 1000) {
-            a2.f(aeaVar, 1, j3);
+        a2.f(beaVar, 0, j);
+        if (a2.p(beaVar) || j3 != j * 1000) {
+            a2.f(beaVar, 1, j3);
         }
-        if (a2.p(aeaVar) || j2 != j / 1000) {
-            a2.f(aeaVar, 2, j2);
+        if (a2.p(beaVar) || j2 != j / 1000) {
+            a2.f(beaVar, 2, j2);
         }
-        a2.l(aeaVar);
+        a2.l(beaVar);
     }
 
     @Override
     public final Object c(prf prfVar) {
-        aea aeaVar = descriptor;
-        prf a2 = prfVar.a(aeaVar);
+        bea beaVar = descriptor;
+        prf a2 = prfVar.a(beaVar);
         int i = 0;
         long j = 0;
         long j2 = 0;
         long j3 = 0;
         boolean z = true;
         while (z) {
-            int b = a2.b(aeaVar);
+            int b = a2.b(beaVar);
             if (b != -1) {
                 if (b != 0) {
                     if (b != 1) {
                         if (b == 2) {
-                            j3 = a2.h(aeaVar, 2);
+                            j3 = a2.h(beaVar, 2);
                             i |= 4;
                         } else {
-                            throw new t06(b);
+                            throw new v06(b);
                         }
                     } else {
-                        j2 = a2.h(aeaVar, 1);
+                        j2 = a2.h(beaVar, 1);
                         i |= 2;
                     }
                 } else {
-                    j = a2.h(aeaVar, 0);
+                    j = a2.h(beaVar, 0);
                     i |= 1;
                 }
             } else {
                 z = false;
             }
         }
-        a2.o(aeaVar);
+        a2.o(beaVar);
         return new kxb(i, j, j2, j3);
     }
 
     @Override
-    public final aea d() {
+    public final bea d() {
         return descriptor;
     }
 }

@@ -1,56 +1,96 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class xf6 implements Runnable {
-    public final byte a = 0;
-    public final tg6 b;
-    public final ug6 c;
-    public final pd d;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.tgnet.SerializedData;
+public final class xf6 {
+    public static SparseIntArray b;
+    public static final xf6 c = new xf6();
+    public final SparseArray a;
 
-    public xf6(tg6 tg6Var, pd pdVar, ug6 ug6Var) {
-        this.b = tg6Var;
-        this.d = pdVar;
-        this.c = ug6Var;
+    public xf6(wf6 wf6Var) {
+        SparseArray sparseArray = wf6Var.a;
+        this.a = sparseArray == null ? new SparseArray() : sparseArray;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        pd pdVar = this.d;
-        ug6 ug6Var = this.c;
-        tg6 tg6Var = this.b;
-        switch (b) {
-            case 0:
-                pdVar.dismiss();
-                tg6Var.presentFragment(ug6Var);
-                return;
-            default:
-                try {
-                    List<Address> fromLocationName = new Geocoder(tg6Var.getParentActivity(), of6.D0().y).getFromLocationName(tg6Var.y, 1);
-                    if (!fromLocationName.isEmpty()) {
-                        Address address = fromLocationName.get(0);
-                        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-                        tL_channelLocation.address = tg6Var.y;
-                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
-                        tL_channelLocation.geo_point = tL_geoPoint;
-                        tL_geoPoint.lat = address.getLatitude();
-                        tL_channelLocation.geo_point._long = address.getLongitude();
-                        ug6Var.I0 = tL_channelLocation;
-                    }
-                } catch (Exception e) {
-                    ue4.g(e, true);
+    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
+        try {
+            SerializedData serializedData = new SerializedData(bufferedInputStream);
+            int readInt32 = serializedData.readInt32(true);
+            int i = 0;
+            if (sparseArray == null) {
+                sparseArray = new SparseArray(readInt32);
+                while (i < readInt32) {
+                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
                 }
-                ol.d3(new xf6(tg6Var, pdVar, ug6Var));
-                return;
+            } else {
+                while (i < readInt32) {
+                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
+                }
+            }
+            bufferedInputStream.close();
+            return sparseArray;
+        } catch (Throwable th) {
+            try {
+                bufferedInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
     }
 
-    public xf6(tg6 tg6Var, ug6 ug6Var, pd pdVar) {
-        this.b = tg6Var;
-        this.c = ug6Var;
-        this.d = pdVar;
+    public final String a(String str) {
+        if (str != null) {
+            return (String) this.a.get(str.hashCode());
+        }
+        return null;
+    }
+
+    public final String b(int i, Context context, String str) {
+        String str2;
+        if (str != null) {
+            str2 = a(str);
+        } else {
+            str2 = null;
+        }
+        if (str2 == null && i != 0) {
+            if (context != null && i != 0) {
+                SparseIntArray sparseIntArray = b;
+                if (sparseIntArray == null) {
+                    try {
+                        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
+                        SerializedData serializedData = new SerializedData(bufferedInputStream);
+                        int readInt32 = serializedData.readInt32(true);
+                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
+                        for (int i2 = 0; i2 < readInt32; i2++) {
+                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
+                        }
+                        bufferedInputStream.close();
+                        b = sparseIntArray2;
+                        sparseIntArray = sparseIntArray2;
+                    } catch (IOException e) {
+                        knb.h(e);
+                        return null;
+                    }
+                }
+                int i3 = sparseIntArray.get(i);
+                if (i3 != 0) {
+                    return (String) this.a.get(i3);
+                }
+            }
+            return null;
+        }
+        return str2;
+    }
+
+    public xf6() {
+        this.a = new SparseArray();
     }
 }

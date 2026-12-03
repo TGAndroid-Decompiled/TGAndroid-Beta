@@ -68,6 +68,6 @@ public final class gad extends Random {
         if (this.a == 0 && this.b == 0) {
             return;
         }
-        dl4.i("No seed set");
+        el4.i("No seed set");
     }
 }

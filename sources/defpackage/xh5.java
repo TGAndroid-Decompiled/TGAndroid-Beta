@@ -1,36 +1,84 @@
 package defpackage;
+public final class xh5 implements ex3 {
+    public static final float[] l = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
+    public final z4a a;
+    public final d38 b;
+    public final boolean[] c = new boolean[4];
+    public final vh5 d;
+    public final ao7 e;
+    public wh5 f;
+    public long g;
+    public String h;
+    public v7c i;
+    public boolean j;
+    public long k;
 
-import android.util.SparseArray;
-public final class xh5 {
-    public final u7c a;
-    public final boolean b;
-    public final boolean c;
-    public final bw4 f;
-    public byte[] g;
-    public int h;
-    public int i;
-    public long j;
-    public long l;
-    public long p;
-    public long q;
-    public boolean r;
-    public boolean s;
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public wh5 m = new Object();
-    public wh5 n = new Object();
-    public boolean k = false;
-    public boolean o = false;
+    public xh5(z4a z4aVar) {
+        this.a = z4aVar;
+        ?? obj = new Object();
+        obj.e = new byte[128];
+        this.d = obj;
+        this.k = -9223372036854775807L;
+        this.e = new ao7(178);
+        this.b = new d38();
+    }
 
-    public xh5(u7c u7cVar, boolean z, boolean z2) {
-        this.a = u7cVar;
-        this.b = z;
-        this.c = z2;
-        byte[] bArr = new byte[128];
-        this.g = bArr;
-        this.f = new bw4(bArr, 0, 0);
-        wh5 wh5Var = this.n;
+    @Override
+    public final void b(defpackage.d38 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xh5.b(d38):void");
+    }
+
+    @Override
+    public final void d() {
+        kmd.a(this.c);
+        vh5 vh5Var = this.d;
+        vh5Var.c = false;
+        vh5Var.a = 0;
+        vh5Var.d = (byte) 0;
+        wh5 wh5Var = this.f;
+        if (wh5Var != null) {
+            wh5Var.b = false;
+            wh5Var.c = false;
+            wh5Var.d = false;
+            wh5Var.e = -1;
+        }
+        ao7 ao7Var = this.e;
+        if (ao7Var != null) {
+            ao7Var.c();
+        }
+        this.g = 0L;
+        this.k = -9223372036854775807L;
+    }
+
+    @Override
+    public final void f() {
+        this.f.getClass();
+        this.f.b(0, this.g, this.j);
+        wh5 wh5Var = this.f;
         wh5Var.b = false;
-        wh5Var.a = false;
+        wh5Var.c = false;
+        wh5Var.d = false;
+        wh5Var.e = -1;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = j;
+    }
+
+    @Override
+    public final void h(ha4 ha4Var, jcc jccVar) {
+        jccVar.a();
+        jccVar.b();
+        this.h = jccVar.e;
+        jccVar.b();
+        v7c e0 = ha4Var.e0(jccVar.d, 2);
+        this.i = e0;
+        this.f = new wh5(e0);
+        this.a.b(ha4Var, jccVar);
+    }
+
+    @Override
+    public final void e() {
     }
 }

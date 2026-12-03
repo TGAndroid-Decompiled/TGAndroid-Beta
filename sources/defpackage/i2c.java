@@ -1,27 +1,35 @@
 package defpackage;
-public enum i2c extends p2c {
+public enum i2c extends q2c {
     public i2c() {
-        super("AfterDoctypeSystemIdentifier", 64);
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            k0c k0cVar = p2c.a;
-            if (d != '>') {
-                if (d != 65535) {
-                    zzbVar.m(this);
-                    zzbVar.c = p2c.D0;
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        qzb qzbVar = a0cVar.m;
+        char d = kl1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                l0c l0cVar = q2c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        qzbVar.g.append(d);
+                        return;
+                    }
+                    a0cVar.l(this);
+                    a0cVar.j();
+                    a0cVar.c = l0cVar;
                     return;
                 }
-                zzbVar.l(this);
-                zzbVar.j();
-                zzbVar.c = k0cVar;
+                a0cVar.m(this);
+                a0cVar.j();
+                a0cVar.c = l0cVar;
                 return;
             }
-            zzbVar.j();
-            zzbVar.c = k0cVar;
+            a0cVar.c = q2c.C0;
+            return;
         }
+        a0cVar.m(this);
+        qzbVar.g.append((char) 65533);
     }
 }

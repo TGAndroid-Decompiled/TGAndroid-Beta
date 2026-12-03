@@ -1,51 +1,56 @@
 package defpackage;
 
-import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class e99 extends yc9 {
+import java.util.ArrayList;
+public final class e99 implements qic {
     public final byte a;
-    public final q99 b;
+    public final s99 b;
 
-    public e99(q99 q99Var, byte b) {
+    public e99(s99 s99Var, byte b) {
         this.a = b;
-        this.b = q99Var;
+        this.b = s99Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
+    public final void a(Object obj) {
+        float f;
         byte b = this.a;
-        q99 q99Var = this.b;
+        s99 s99Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                super.d(rect, view, recyclerView, ld9Var);
-                if (!q99Var.n()) {
-                    int S = RecyclerView.S(view);
-                    if (S == 0) {
-                        rect.left = ol.M(6.0f);
-                    }
-                    rect.right = ol.M(4.0f);
-                    if (S == q99Var.b0.b() - 1) {
-                        if ((!q99Var.V.isEmpty() && !yg7.s1(q99Var.K).L3()) || q99Var.n()) {
-                            rect.right = ol.M(2.0f);
-                            return;
-                        } else {
-                            rect.right = ol.M(6.0f);
-                            return;
-                        }
-                    }
+                ArrayList arrayList = s99Var.d;
+                s99Var.b.getClass();
+                int S = RecyclerView.S(view);
+                if (S >= 0 && S < arrayList.size() && (view instanceof q99)) {
+                    ((q99) view).f(((i99) arrayList.get(S)).c, true);
                     return;
                 }
-                rect.left = 0;
-                rect.right = 0;
                 return;
             default:
-                int S2 = RecyclerView.S(view);
-                if (S2 == 0) {
-                    rect.left = ol.M(8.0f);
-                }
-                if (S2 == q99Var.b0.b() - 1) {
-                    rect.right = ol.M(8.0f);
+                if (view instanceof q99) {
+                    q99 q99Var = (q99) view;
+                    p99 p99Var = q99Var.b;
+                    q99Var.O = false;
+                    float f2 = 1.0f;
+                    p99Var.setAlpha(1.0f);
+                    if (s99Var.O0) {
+                        float f3 = q99Var.J;
+                        if (q99Var.x) {
+                            f = 0.76f;
+                        } else {
+                            f = 1.0f;
+                        }
+                        p99Var.setScaleX(f3 * f);
+                        float f4 = q99Var.J;
+                        if (q99Var.x) {
+                            f2 = 0.76f;
+                        }
+                        p99Var.setScaleY(f4 * f2);
+                        return;
+                    }
+                    q99Var.c();
                     return;
                 }
                 return;

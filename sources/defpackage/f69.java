@@ -3,252 +3,162 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.graphics.Path;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class f69 extends FrameLayout {
-    public final oc0 a;
+public final class f69 extends FrameLayout implements ptb {
+    public final pc0 a;
     public final ImageReceiver b;
-    public final kva c;
-    public final di2 d;
-    public final ImageView e;
-    public final rtb f;
-    public boolean h;
-    public final int[] n;
-    public boolean r;
+    public final TextView c;
+    public final TextView d;
+    public final ei2 e;
+    private final Path f;
+    public final Paint h;
+    public final stb n;
+    public final int[] r;
+    public boolean s;
 
-    public f69(rtb rtbVar, Context context, boolean z) {
+    public f69(Context context, stb stbVar) {
         super(context);
-        int i;
         float f;
-        int i2;
-        this.a = new oc0((rtb) null);
+        float f2;
+        float f3;
+        float f4;
+        this.a = new pc0((stb) null);
         this.b = new ImageReceiver(this);
-        this.n = new int[1];
-        this.f = rtbVar;
+        this.f = new Path();
+        this.h = new Paint(1);
+        this.r = new int[1];
+        this.n = stbVar;
         setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        uub.X(textView, wtb.G6, stbVar);
+        textView.setTypeface(pl.o());
+        textView.setTextSize(1, 16.0f);
+        boolean z = qf6.a0;
         if (z) {
-            i = 42;
+            f = 40.0f;
         } else {
-            i = 16;
+            f = 78.0f;
         }
-        kva kvaVar = new kva(context);
-        this.c = kvaVar;
-        kvaVar.setLines(2);
-        kvaVar.setEllipsize(TextUtils.TruncateAt.END);
-        uub.X(kvaVar, wtb.z6, rtbVar);
-        kvaVar.setTextSize(1, 14.0f);
-        boolean z2 = of6.a0;
+        if (z) {
+            f2 = 78.0f;
+        } else {
+            f2 = 40.0f;
+        }
+        addView(textView, sye.d(-1, -2.0f, 7, f, 10.33f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setLines(2);
+        textView2.setEllipsize(truncateAt);
+        uub.X(textView2, wtb.z6, stbVar);
+        textView2.setTextSize(1, 15.0f);
+        boolean z2 = qf6.a0;
         if (z2) {
-            f = i;
+            f3 = 40.0f;
         } else {
-            f = 64.0f;
+            f3 = 78.0f;
         }
-        addView(kvaVar, sye.d(-1, -2.0f, 7, f, 7.0f, z2 ? 64.0f : i, 0.0f));
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.e = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setImageResource(2131231634);
-            uub.s(imageView, wtb.Li, null, PorterDuff.Mode.MULTIPLY);
-            imageView.setAlpha(0.0f);
-            if (of6.a0) {
-                i2 = 3;
-            } else {
-                i2 = 5;
-            }
-            addView(imageView, sye.e(50, 50, i2 | 112));
+        if (z2) {
+            f4 = 78.0f;
         } else {
-            this.e = null;
+            f4 = 40.0f;
         }
-        di2 di2Var = new di2(21, rtbVar, getContext());
-        this.d = di2Var;
-        di2Var.b(-1, wtb.d6, wtb.k7);
-        di2Var.setDrawUnchecked(false);
-        di2Var.setDrawBackgroundAsArc(3);
-        addView(di2Var, sye.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(j69 j69Var, String str, boolean z) {
-        boolean z2;
-        TLRPC.WebPage webPage;
-        TLRPC.Photo photo;
-        long j;
-        String str2;
-        cr5 cr5Var;
-        int[] iArr;
-        int length;
-        String str3 = str;
-        if (j69Var != null) {
-            z2 = j69Var.g;
-        } else {
-            z2 = false;
-        }
-        this.h = z2;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (str3 != null && str3.length() > 0 && !str3.startsWith("/")) {
-            str3 = "/".concat(str3);
-        }
-        spannableStringBuilder.append((CharSequence) "/").append((CharSequence) j69Var.b);
-        spannableStringBuilder.setSpan(new ydc(ol.o()), 0, spannableStringBuilder.length(), 33);
-        int i = wtb.G6;
-        rtb rtbVar = this.f;
-        spannableStringBuilder.setSpan(new zq4(i, rtbVar), 0, spannableStringBuilder.length(), 33);
-        if (str3 != null) {
-            zq4 zq4Var = new zq4(wtb.o6, rtbVar);
-            if (str3.length() <= 0) {
-                length = 1;
-            } else {
-                length = str3.length();
-            }
-            spannableStringBuilder.setSpan(zq4Var, 0, Math.min(length, spannableStringBuilder.length()), 33);
-        }
-        s87 s87Var = j69Var.e;
-        kva kvaVar = this.c;
-        if (s87Var != null) {
-            spannableStringBuilder.append((CharSequence) " ");
-            CharSequence charSequence = j69Var.e.z;
-            if (TextUtils.isEmpty(charSequence)) {
-                charSequence = j69Var.e.v;
-            }
-            CharSequence m = sx3.m(new SpannableStringBuilder(charSequence), kvaVar.getPaint().getFontMetricsInt(), false, null, 0);
-            TLRPC.Message message = j69Var.e.k;
-            if (message != null) {
-                s87.B5(m, message.entities, kvaVar.getPaint().getFontMetricsInt(), false);
-            }
-            spannableStringBuilder.append(m);
-        }
-        if (j69Var.a() > 1) {
-            spannableStringBuilder.append((CharSequence) "  ");
-            int M = ol.q.x - ol.M(80.0f);
-            int i2 = t0.d;
-            SpannableString spannableString = new SpannableString("+");
-            t0 t0Var = new t0(j69Var.a() - 1);
-            this.n[0] = (int) (t0Var.c.c + ol.M(10.0f));
-            spannableString.setSpan(t0Var, 0, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(TextUtils.ellipsize(spannableStringBuilder, kvaVar.getPaint(), (M * 1.5f) - iArr[0], TextUtils.TruncateAt.END));
-            if (spannableStringBuilder2.length() > 0 && spannableStringBuilder2.charAt(spannableStringBuilder2.length() - 1) == 8230) {
-                spannableStringBuilder2.append((CharSequence) "  ");
-            }
-            spannableStringBuilder2.append((CharSequence) spannableString);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        kvaVar.setText(spannableStringBuilder);
-        int i3 = xgc.t0;
-        TLRPC.MessageMedia m1 = s87.m1(j69Var.e);
-        long j2 = 0;
-        ImageReceiver imageReceiver = this.b;
-        if (m1 != null) {
-            TLRPC.Photo photo2 = m1.photo;
-            if (photo2 != null) {
-                TLRPC.PhotoSize x = pe4.x(photo2.sizes, ol.M(36.0f), true, null, true);
-                cr5 f = cr5.f(x, m1.photo);
-                s87 s87Var2 = j69Var.e;
-                BitmapDrawable bitmapDrawable = s87Var2.I1;
-                if (x != null) {
-                    j2 = x.size;
-                }
-                imageReceiver.c0(f, "36_36", bitmapDrawable, j2, null, s87Var2, 0);
-                imageReceiver.q0(ol.M(4.0f));
-            } else if (m1.document != null && (s87.K4(j69Var.e.k) || j69Var.e.s4())) {
-                TLRPC.PhotoSize x2 = pe4.x(m1.document.thumbs, ol.M(36.0f), true, null, true);
-                TLRPC.Document document = m1.document;
-                if (x2 == null) {
-                    cr5 b = cr5.b(document);
-                    j = m1.document.size;
-                    cr5Var = b;
-                    str2 = "g";
-                } else {
-                    cr5 f2 = cr5.f(x2, document);
-                    j = x2.size;
-                    str2 = "36_36";
-                    cr5Var = f2;
-                }
-                long j3 = j;
-                s87 s87Var3 = j69Var.e;
-                imageReceiver.c0(cr5Var, str2, s87Var3.I1, j3, null, s87Var3, 0);
-                imageReceiver.q0(ol.M(4.0f));
-            }
-            this.r = z;
-            invalidate();
-        }
-        if (m1 != null && (webPage = m1.webpage) != null && (photo = webPage.photo) != null) {
-            TLRPC.PhotoSize x3 = pe4.x(photo.sizes, ol.M(36.0f), true, null, true);
-            cr5 f3 = cr5.f(x3, m1.webpage.photo);
-            BitmapDrawable bitmapDrawable2 = j69Var.e.I1;
-            if (x3 != null) {
-                j2 = x3.size;
-            }
-            imageReceiver.c0(f3, "36_36", bitmapDrawable2, j2, null, m1.webpage, 0);
-            imageReceiver.q0(ol.M(4.0f));
-        } else {
-            TLRPC.User f4 = xgc.h(i3).f();
-            oc0 oc0Var = this.a;
-            oc0Var.q(f4);
-            imageReceiver.U(xgc.h(i3).f(), oc0Var, null);
-            imageReceiver.q0(ol.M(36.0f));
-        }
-        this.r = z;
-        invalidate();
+        addView(textView2, sye.d(-1, -2.0f, 7, f3, 32.0f, f4, 0.0f));
+        ei2 ei2Var = new ei2(21, stbVar, getContext());
+        this.e = ei2Var;
+        ei2Var.b(-1, wtb.d6, wtb.k7);
+        ei2Var.setDrawUnchecked(false);
+        ei2Var.setDrawBackgroundAsArc(3);
+        addView(ei2Var, sye.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         int M;
         float f;
-        if (of6.a0) {
-            M = getMeasuredWidth() - ol.M(51.0f);
+        if (qf6.a0) {
+            M = getMeasuredWidth() - pl.M(65.0f);
         } else {
-            M = ol.M(15.0f);
+            M = pl.M(9.0f);
         }
         float f2 = M;
         ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(f2, ol.M(7.0f), ol.M(36.0f), ol.M(36.0f));
+        imageReceiver.i0(f2, pl.M(11.33f), pl.M(56.0f), pl.M(56.0f));
         imageReceiver.h(canvas, null);
         super.onDraw(canvas);
-        if (this.r) {
-            Paint U0 = wtb.U0("paintDivider", this.f);
+        canvas.drawPath(this.f, this.h);
+        if (this.s) {
+            Paint U0 = wtb.U0("paintDivider", this.n);
             if (U0 == null) {
                 U0 = wtb.j0;
             }
             Paint paint = U0;
-            float f3 = 64.0f;
-            if (of6.a0) {
+            float f3 = 78.0f;
+            if (qf6.a0) {
                 f = 0.0f;
             } else {
-                f = 64.0f;
+                f = 78.0f;
             }
-            float M2 = ol.M(f);
+            float M2 = pl.M(f);
             float measuredHeight = getMeasuredHeight() - 1;
             int width = getWidth();
-            if (!of6.a0) {
+            if (!qf6.a0) {
                 f3 = 0.0f;
             }
-            canvas.drawRect(M2, measuredHeight, width - ol.M(f3), getMeasuredHeight(), paint);
+            canvas.drawRect(M2, measuredHeight, width - pl.M(f3), getMeasuredHeight(), paint);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f) + (this.r ? 1 : 0), 1073741824));
+        float measuredWidth;
+        int i3;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(78.0f) + (this.s ? 1 : 0), 1073741824));
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.h;
+        paint.setStyle(style);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(pl.O(1.66f));
+        paint.setColor(wtb.p1(0.85f, wtb.v0(wtb.z6, this.n)));
+        this.f.rewind();
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        if (qf6.a0) {
+            measuredWidth = pl.O(29.66f);
+        } else {
+            measuredWidth = getMeasuredWidth() - pl.O(24.33f);
+        }
+        this.f.moveTo(measuredWidth, measuredHeight - pl.O(5.66f));
+        Path path = this.f;
+        if (qf6.a0) {
+            i3 = -1;
+        } else {
+            i3 = 1;
+        }
+        path.lineTo((pl.O(5.33f) * i3) + measuredWidth, measuredHeight);
+        this.f.lineTo(measuredWidth, pl.O(5.66f) + measuredHeight);
     }
 
-    public void setReorder(boolean z) {
-        float f;
-        ViewPropertyAnimator animate = this.e.animate();
-        if (z && !this.h) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    @Override
+    public final void updateColors() {
+        try {
+            this.h.setColor(wtb.p1(0.85f, wtb.v0(wtb.z6, this.n)));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        animate.alpha(f).start();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

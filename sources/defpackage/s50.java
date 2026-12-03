@@ -1,12 +1,6 @@
 package defpackage;
+public abstract class s50 {
+    public abstract void a(int i, CharSequence charSequence);
 
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-public final class s50 {
-    public BiometricPrompt$AuthenticationCallback a;
-    public rfd b;
-    public final ik0 c;
-
-    public s50(ik0 ik0Var) {
-        this.c = ik0Var;
-    }
+    public abstract void b(fk0 fk0Var);
 }

@@ -16,7 +16,7 @@ public final class jcf {
                     i ^= a << 8;
                     i3 = a2 << 16;
                 } else {
-                    u95.g();
+                    w95.h();
                     return 0;
                 }
             } else {

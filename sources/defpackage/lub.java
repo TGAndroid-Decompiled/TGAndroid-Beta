@@ -34,7 +34,7 @@ public final class lub extends f {
                     if ((vtbVar.G == null || vtbVar.V) && themeActivity.f != 1) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
                         if (vtbVar.b == null) {
-                            charSequenceArr = new CharSequence[]{null, of6.M0(2131750815, "ExportTheme")};
+                            charSequenceArr = new CharSequence[]{null, qf6.M0(2131750815, "ExportTheme")};
                             iArr = new int[]{0, 2131232373};
                             z2 = false;
                         } else {
@@ -44,22 +44,22 @@ public final class lub extends f {
                             } else {
                                 z = true;
                             }
-                            String M02 = of6.M0(2131745174, "ShareFile");
-                            String M03 = of6.M0(2131750815, "ExportTheme");
+                            String M02 = qf6.M0(2131745172, "ShareFile");
+                            String M03 = qf6.M0(2131750815, "ExportTheme");
                             TLRPC.TL_theme tL_theme2 = vtbVar.G;
                             if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
                                 M0 = null;
                             } else {
-                                M0 = of6.M0(2131751292, "Edit");
+                                M0 = qf6.M0(2131751292, "Edit");
                             }
                             TLRPC.TL_theme tL_theme3 = vtbVar.G;
                             if (tL_theme3 != null && tL_theme3.creator) {
-                                str = of6.M0(2131743784, "ThemeSetUrl");
+                                str = qf6.M0(2131743782, "ThemeSetUrl");
                             } else {
                                 str = null;
                             }
                             if (z) {
-                                str2 = of6.M0(2131751555, "Delete");
+                                str2 = qf6.M0(2131751555, "Delete");
                             } else {
                                 str2 = null;
                             }
@@ -68,14 +68,14 @@ public final class lub extends f {
                             z2 = z3;
                             iArr = new int[]{2131232371, 2131232373, 2131232124, 2131232211, 2131232116};
                         }
-                        vh vhVar = new vh(f0Var, vtbVar, (byte) 14);
-                        pd pdVar = alertDialog$Builder.a;
-                        pdVar.Q = charSequenceArr;
-                        pdVar.R = iArr;
-                        pdVar.N = vhVar;
-                        themeActivity.showDialog(pdVar);
+                        wh whVar = new wh(f0Var, vtbVar, (byte) 14);
+                        qd qdVar = alertDialog$Builder.a;
+                        qdVar.Q = charSequenceArr;
+                        qdVar.R = iArr;
+                        qdVar.N = whVar;
+                        themeActivity.showDialog(qdVar);
                         if (z2) {
-                            pdVar.l(pdVar.O0.size() - 1, wtb.w0(null, wtb.q7, false), wtb.w0(null, wtb.p7, false));
+                            qdVar.l(qdVar.O0.size() - 1, wtb.w0(null, wtb.q7, false), wtb.w0(null, wtb.p7, false));
                             return;
                         }
                         return;
@@ -97,7 +97,7 @@ public final class lub extends f {
                 ((f0) obj).e.F0(false);
                 return;
             default:
-                ((ky0) ((rfd) obj).a).w0.run();
+                ((ly0) ((rfd) obj).a).w0.run();
                 return;
         }
     }

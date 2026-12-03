@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
-public final class l extends ow0 {
+public final class l extends pw0 {
     public final m U0;
 
     public l(m mVar, Context context, int i) {
@@ -19,42 +19,42 @@ public final class l extends ow0 {
         m mVar = this.U0;
         if (z) {
             if (mVar.r == null) {
-                uw uwVar = mVar.e;
-                ow owVar = new ow(mVar.getContext());
-                mVar.r = owVar;
-                uwVar.addView(owVar, sye.c(-1.0f, -1));
+                vw vwVar = mVar.e;
+                pw pwVar = new pw(mVar.getContext());
+                mVar.r = pwVar;
+                vwVar.addView(pwVar, sye.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new k1(mVar, (byte) 11));
-                ol.U3(mVar.r, mVar.n, 1.0f, true, false);
+                pl.V3(mVar.r, mVar.n, 1.0f, true, false);
             }
-            ow owVar2 = mVar.r;
+            pw pwVar2 = mVar.r;
             if (getWebView() != null) {
                 str2 = getWebView().getUrl();
             } else {
                 str2 = null;
             }
-            TextView textView = owVar2.e;
-            owVar2.d.setText(of6.M0(2131742466, null));
-            String r = ow0.r(str2);
+            TextView textView = pwVar2.e;
+            pwVar2.d.setText(qf6.M0(2131742464, null));
+            String r = pw0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = of6.a0(null, null, 2131742467, Uri.parse(r).getAuthority());
+                M0 = qf6.a0(null, null, 2131742465, Uri.parse(r).getAuthority());
             } else {
-                M0 = of6.M0(2131742469, null);
+                M0 = qf6.M0(2131742467, null);
             }
-            textView.setText(sx3.m(ol.T2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
-            owVar2.f.setText(str);
-            ow owVar3 = mVar.r;
+            textView.setText(tx3.m(pl.U2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            pwVar2.f.setText(str);
+            pw pwVar3 = mVar.r;
             int i = wtb.Gl;
-            if (ol.B(wtb.w0(null, i, false)) <= 0.721f) {
+            if (pl.B(wtb.w0(null, i, false)) <= 0.721f) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            owVar3.b(z2, false);
+            pwVar3.b(z2, false);
             uub.h(i, null, mVar.r);
         }
-        ow owVar4 = mVar.r;
+        pw pwVar4 = mVar.r;
         mVar.n = z;
-        ol.U3(owVar4, z, 1.0f, true, false);
+        pl.V3(pwVar4, z, 1.0f, true, false);
         invalidate();
     }
 
@@ -75,61 +75,61 @@ public final class l extends ow0 {
         o oVar = mVar.M;
         oVar.g0(true);
         if (mVar == oVar.v0[0]) {
-            iu iuVar = oVar.i0;
-            if (!iuVar.a0 && !iuVar.U) {
+            ju juVar = oVar.i0;
+            if (!juVar.a0 && !juVar.U) {
                 ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
                 if (!articleViewer$WindowView.e && !articleViewer$WindowView.f) {
                     if (!oVar.G() && oVar.e0.size() <= 1) {
                         oVar.i0.setBackButtonCached(false);
                         oVar.i0.Q.a();
                     } else {
-                        de0 de0Var = oVar.i0.N;
+                        ee0 ee0Var = oVar.i0.N;
                         if (!mVar.s && oVar.e0.size() <= 1) {
                             f = 1.0f;
                         } else {
                             f = 0.0f;
                         }
-                        de0Var.c(true, f);
-                        iu iuVar2 = oVar.i0;
+                        ee0Var.c(true, f);
+                        ju juVar2 = oVar.i0;
                         if (!mVar.s && oVar.e0.size() <= 1) {
                             z3 = false;
                         } else {
                             z3 = true;
                         }
-                        iuVar2.setBackButtonCached(z3);
+                        juVar2.setBackButtonCached(z3);
                         oVar.i0.Q.a();
                     }
                     oVar.i0.setHasForward(mVar.w);
-                    iu iuVar3 = oVar.i0;
+                    ju juVar3 = oVar.i0;
                     m mVar2 = oVar.v0[0];
                     if (mVar2 != null && mVar2.d()) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    iuVar3.setIsTonsite(z4);
-                    iu iuVar4 = oVar.i0;
+                    juVar3.setIsTonsite(z4);
+                    ju juVar4 = oVar.i0;
                     m mVar3 = oVar.v0[0];
                     if (mVar3 == null || !mVar3.c()) {
                         z5 = false;
                     }
-                    iuVar4.setIsLocal(z5);
+                    juVar4.setIsLocal(z5);
                 }
             }
         }
     }
 
     @Override
-    public final void H(kw0 kw0Var) {
-        this.U0.e.setWebView(kw0Var);
+    public final void H(lw0 lw0Var) {
+        this.U0.e.setWebView(lw0Var);
     }
 
     @Override
     public final void S(String str, boolean z) {
-        g4d g4dVar;
+        h4d h4dVar;
         m mVar = this.U0;
         o oVar = mVar.M;
-        if (oVar.i0 != null && mVar == oVar.v0[0] && (g4dVar = mVar.F) != null && g4dVar.b() == null) {
+        if (oVar.i0 != null && mVar == oVar.v0[0] && (h4dVar = mVar.F) != null && h4dVar.b() == null) {
             mVar.F.d(getWebView());
         }
         super.S(str, z);

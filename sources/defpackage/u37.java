@@ -1,7 +1,4 @@
 package defpackage;
-
-import android.os.Handler;
-public final class u37 {
-    public Handler a;
-    public v37 b;
+public interface u37 {
+    void a(qh0 qh0Var, wxb wxbVar);
 }

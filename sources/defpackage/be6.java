@@ -1,54 +1,30 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-public final class be6 implements Runnable {
-    public final byte a;
-    public final Surface b;
-    public final SurfaceTexture c;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class be6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final rc6 d = new rc6(this, (byte) 3);
+    public final ce6 e;
 
-    public be6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public be6(ce6 ce6Var) {
+        this.e = ce6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    return;
-                }
-                return;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 3:
-                ol.d3(new be6(surface, surfaceTexture, (byte) 4));
-                return;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            pl.e3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

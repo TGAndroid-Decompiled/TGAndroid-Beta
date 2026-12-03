@@ -1,99 +1,121 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
-public final class pd8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+public final class pd8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public od8 r;
 
-    public pd8(ia4 ia4Var, Bitmap bitmap, fsa fsaVar, boolean z) {
-        float degrees;
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (x26 x26Var : ia4Var.b) {
-            PointF pointF5 = x26Var.a;
-            int i = x26Var.b;
-            if (i != 4) {
-                if (i != 5) {
-                    if (i != 10) {
-                        if (i == 11) {
-                            pointF4 = b(pointF5, bitmap, fsaVar, z);
-                        }
-                    } else {
-                        pointF2 = b(pointF5, bitmap, fsaVar, z);
-                    }
-                } else {
-                    pointF3 = b(pointF5, bitmap, fsaVar, z);
-                }
-            } else {
-                pointF = b(pointF5, bitmap, fsaVar, z);
-            }
-        }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
-            }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            float f2 = pointF7.x;
-            double radians = (float) Math.toRadians(degrees - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + f2, (f * ((float) Math.sin(radians))) + pointF7.y);
-        }
-        if (pointF3 != null && pointF4 != null) {
-            if (pointF3.x < pointF4.x) {
-                PointF pointF8 = pointF4;
-                pointF4 = pointF3;
-                pointF3 = pointF8;
-            }
-            PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-            this.f = pointF9;
-            float f3 = this.e * 0.7f;
-            float f4 = pointF9.x;
-            double radians2 = (float) Math.toRadians(this.b + 90.0f);
-            this.g = new PointF((((float) Math.cos(radians2)) * f3) + f4, (f3 * ((float) Math.sin(radians2))) + pointF9.y);
-        }
-    }
-
-    public static PointF b(PointF pointF, Bitmap bitmap, fsa fsaVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
+    public final void a(int i, boolean z) {
+        od8 od8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
         } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
+            byte b = this.n;
+            if (i > b) {
+                i = b;
+            }
         }
-        return new PointF((fsaVar.a * pointF.x) / width, (fsaVar.b * pointF.y) / height);
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (z && (od8Var = this.r) != null) {
+            od8Var.k(((Integer) getTag()).intValue(), getProgress());
+        }
     }
 
-    public final PointF a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return null;
-                    }
-                    return this.g;
-                }
-                return this.f;
+    public int getProgress() {
+        int i = this.h;
+        return (int) ((this.e * (this.n - i)) + i);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        float f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i2 = this.c;
+        int i3 = (measuredHeight - i2) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
+        float f2 = i2 / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - pl.M(1.0f), getMeasuredWidth() - i, pl.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - pl.M(1.0f), measuredWidth, pl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
+        } else {
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - pl.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - pl.M(1.0f), measuredWidth, pl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, pl.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - pl.M(1.0f), getMeasuredWidth() / 2, pl.M(1.0f) + (getMeasuredHeight() / 2), paint);
             }
-            return this.d;
         }
-        return this.c;
+        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            float f = 0.0f;
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                if (motionEvent.getAction() == 2 && this.f) {
+                    float f2 = (int) (x - this.d);
+                    if (f2 >= 0.0f) {
+                        if (f2 > getMeasuredWidth() - i) {
+                            f = getMeasuredWidth() - i;
+                        } else {
+                            f = f2;
+                        }
+                    }
+                    this.e = f / (getMeasuredWidth() - i);
+                    od8 od8Var = this.r;
+                    if (od8Var != null) {
+                        od8Var.k(((Integer) getTag()).intValue(), getProgress());
+                    }
+                    invalidate();
+                    return true;
+                }
+            } else if (this.f) {
+                this.f = false;
+                invalidate();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void setDelegate(od8 od8Var) {
+        this.r = od8Var;
+    }
+
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

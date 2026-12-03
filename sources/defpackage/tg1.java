@@ -1,102 +1,150 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final View b;
-    public final Object c;
-    public final Object d;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class tg1 implements cm1 {
+    public final vg1 a;
 
-    public tg1(Object obj, View view, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = view;
-        this.c = obj2;
+    public tg1(vg1 vg1Var) {
+        this.a = vg1Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        final float f;
-        byte b = this.a;
-        int i = 0;
-        boolean z = false;
-        Object obj = this.c;
-        View view = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                view.getViewTreeObserver().removeOnPreDrawListener(this);
-                xg1 xg1Var = ((ug1) obj2).n;
-                int measuredHeight = xg1Var.w.getMeasuredHeight();
-                int top = view.getTop();
-                view.getBottom();
-                if (top < 0) {
-                    i = -top;
-                }
-                int i2 = i;
-                int measuredHeight2 = view.getMeasuredHeight();
-                if (measuredHeight2 > measuredHeight) {
-                    measuredHeight2 = i2 + measuredHeight;
-                }
-                View view2 = ((od9) obj).a;
-                if (view2 instanceof ld2) {
-                    ((ld2) view).E3(i2, measuredHeight2 - i2, (xg1Var.Y.getHeightWithKeyboard() - ol.M(48.0f)) - xg1Var.w.getTop(), 0.0f, (view.getY() + xg1.w0(xg1Var).getMeasuredHeight()) - xg1Var.Y.getBackgroundTranslationY(), xg1Var.Y.getMeasuredWidth(), xg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
-                } else if ((view2 instanceof em1) && xg1.x0(xg1Var) != null && xg1Var.Y != null) {
-                    ((em1) view).k0((view.getY() + xg1.y0(xg1Var).getMeasuredHeight()) - xg1Var.Y.getBackgroundTranslationY(), xg1Var.Y.getBackgroundSizeY());
-                }
-                return true;
-            default:
-                final w22 w22Var = (w22) obj2;
-                w22Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
-                k22 k22Var = (k22) view;
-                if (w22Var.I1 == k22Var) {
-                    sr0 sr0Var = (sr0) obj;
-                    q52 q52Var = w22Var.i2;
-                    AnimatorSet animatorSet = w22Var.p2;
-                    if (animatorSet != null) {
-                        w22Var.p2 = null;
-                        animatorSet.cancel();
-                    }
-                    int currentItemTop = k22Var.getCurrentItemTop();
-                    if (currentItemTop != Integer.MAX_VALUE) {
-                        if (cn9.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
-                            z = true;
-                        }
-                    } else {
-                        z = q52Var.f;
-                    }
-                    final float f2 = q52Var.d;
-                    if (z) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    mva mvaVar = new mva(new on4(0.0f));
-                    mvaVar.b(new su3() {
-                        @Override
-                        public final void a(mva mvaVar2, float f3, float f4) {
-                            float f5 = f3 / 500.0f;
-                            w22 w22Var2 = w22.this;
-                            c22 c22Var = w22Var2.j1;
-                            k22 k22Var2 = w22Var2.H1;
-                            c22Var.getClass();
-                            c22Var.b(k22Var2, f5);
-                            w22Var2.i2.b(ol.S1(f2, f, f5));
-                            w22Var2.q1(w22Var2.H1, 0);
-                            w22Var2.q1(w22Var2.I1, 0);
-                        }
-                    });
-                    mvaVar.a(new v21(w22Var, sr0Var, (byte) 1));
-                    nva nvaVar = new nva(500.0f);
-                    mvaVar.m = nvaVar;
-                    nvaVar.a(1.0f);
-                    mvaVar.m.b(1000.0f);
-                    mvaVar.h();
-                    w22Var.z2 = mvaVar;
-                }
-                return true;
+    public final void I(long j) {
+        yg1 yg1Var = this.a.n;
+        if (j < 0) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            if (ah7.s1(yg1.n0(yg1Var)).C(bundle, yg1Var, null, null)) {
+                yg1Var.presentFragment(new cw1(bundle), true);
+            }
+        } else if (j != ygc.h(yg1.o0(yg1Var)).e()) {
+            Bundle k = x07.k(j, "user_id");
+            yg1Var.J0(k, j);
+            ProfileActivity profileActivity = new ProfileActivity(k, null);
+            profileActivity.y3(0);
+            yg1Var.presentFragment(profileActivity);
         }
+    }
+
+    @Override
+    public final long a() {
+        return -this.a.n.f.id;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final boolean i0(fm1 fm1Var, float f, float f2) {
+        yg1 yg1Var = this.a.n;
+        int i = yg1.R0;
+        return yg1Var.M0(fm1Var, 0.0f, 0.0f);
+    }
+
+    @Override
+    public final void n(fm1 fm1Var) {
+        yg1 yg1Var = this.a.n;
+        u87 messageObject = fm1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            yi1 yi1Var = new yi1(a());
+            yi1Var.m0 = yg1Var;
+            yg1Var.presentFragment(yi1Var);
+            return;
+        }
+        PhotoViewer.r0().T1(null, yg1Var, null);
+        TLRPC.PhotoSize x = qe4.x(messageObject.p0, 640, false, null, false);
+        if (x != null) {
+            PhotoViewer.r0().k1(x.location, er5.i(x, messageObject.k.action.photo), yg1Var.D0);
+            return;
+        }
+        PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, yg1Var.D0);
+    }
+
+    @Override
+    public final e w() {
+        return this.a.n;
+    }
+
+    @Override
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        Object obj;
+        yg1 yg1Var = this.a.n;
+        if (yg1Var.C0) {
+            return;
+        }
+        if (yg1Var.A0.containsKey(tL_chatInviteExported.link)) {
+            obj = yg1Var.A0.get(tL_chatInviteExported.link);
+        } else {
+            obj = null;
+        }
+        if (obj == null) {
+            TLRPC.TL_messages_getExportedChatInvite tL_messages_getExportedChatInvite = new TLRPC.TL_messages_getExportedChatInvite();
+            tL_messages_getExportedChatInvite.peer = yg1Var.getMessagesController().j1(-yg1Var.f.id);
+            tL_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
+            yg1Var.C0 = true;
+            final boolean[] zArr = new boolean[1];
+            qd qdVar = new qd(3, null, yg1Var.getParentActivity());
+            qdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    tg1.this.a.n.C0 = false;
+                    zArr[0] = true;
+                }
+            });
+            qdVar.q(300L);
+            yg1Var.getConnectionsManager().bindRequestToGuid(yg1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new zu0(this, tL_chatInviteExported, zArr, qdVar, (byte) 2)), yg1.p0(yg1Var));
+        } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
+            yg1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, yg1Var.B0);
+        } else {
+            zt2.v(null, 2131748656, c41.b0(yg1Var), 2131624080, 36);
+        }
+    }
+
+    @Override
+    public final void J(fm1 fm1Var) {
+    }
+
+    @Override
+    public final void b0(fm1 fm1Var) {
+    }
+
+    @Override
+    public final void i(fm1 fm1Var) {
+    }
+
+    @Override
+    public final void C(fm1 fm1Var, int i) {
+    }
+
+    @Override
+    public final void k(fm1 fm1Var, String str) {
+    }
+
+    @Override
+    public final void f0(fm1 fm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void m(fm1 fm1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void q(fm1 fm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void y(fm1 fm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

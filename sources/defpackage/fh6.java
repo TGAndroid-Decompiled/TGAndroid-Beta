@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.location.Location;
-import java.io.Serializable;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
+import java.util.ArrayList;
 public final class fh6 implements Runnable {
     public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Serializable d;
-    public final Object e;
-    public final Object f;
+    public final kh6 b;
+    public final jh6 c;
 
-    public fh6(oj7 oj7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
-        this.a = (byte) 2;
-        this.c = oj7Var;
-        this.d = str;
-        this.b = i;
-        this.e = objArr;
-        this.f = countDownLatch;
+    public fh6(kh6 kh6Var, jh6 jh6Var, byte b) {
+        this.a = b;
+        this.b = kh6Var;
+        this.c = jh6Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh6.run():void");
-    }
-
-    public fh6(og0 og0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
-        this.a = b;
-        this.c = og0Var;
-        this.d = serializable;
-        this.e = obj;
-        this.b = i;
-        this.f = serializable2;
-    }
-
-    public fh6(Locale locale, Location location, int i, Locale locale2, vg6 vg6Var) {
-        this.a = (byte) 0;
-        this.c = locale;
-        this.e = location;
-        this.b = i;
-        this.d = locale2;
-        this.f = vg6Var;
+        byte b = this.a;
+        jh6 jh6Var = this.c;
+        kh6 kh6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = kh6Var.J;
+                arrayList.remove(jh6Var);
+                kh6Var.K.l(jh6Var.a);
+                if (arrayList.isEmpty()) {
+                    kh6.s();
+                }
+                es7.e().k(284, new Object[0]);
+                return;
+            case 1:
+                ArrayList arrayList2 = kh6Var.J;
+                arrayList2.remove(jh6Var);
+                kh6Var.K.l(jh6Var.a);
+                if (arrayList2.isEmpty()) {
+                    kh6.s();
+                }
+                es7.e().k(284, new Object[0]);
+                return;
+            default:
+                ArrayList arrayList3 = kh6Var.J;
+                arrayList3.remove(jh6Var);
+                kh6Var.K.l(jh6Var.a);
+                if (arrayList3.isEmpty()) {
+                    kh6.s();
+                }
+                es7.e().k(284, new Object[0]);
+                return;
+        }
     }
 }

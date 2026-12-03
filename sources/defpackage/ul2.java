@@ -1,25 +1,15 @@
 package defpackage;
-public final class ul2 {
-    public final String a;
-    public final String b;
 
-    public ul2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
+public final class ul2 implements AutoCloseable {
+    public final PrismaHighlighter a;
+
+    public ul2(PrismaHighlighter prismaHighlighter) {
+        this.a = prismaHighlighter;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ul2) {
-            ul2 ul2Var = (ul2) obj;
-            if (this.a.equals(ul2Var.a) && this.b.equals(ul2Var.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final void close() {
+        this.a.close();
     }
 }

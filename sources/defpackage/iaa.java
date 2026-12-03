@@ -1,21 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class iaa extends FrameLayout {
-    public final float a;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class iaa extends View {
+    public final TL_stars.StarGift a;
+    public final float b;
 
-    public iaa(Context context, float f) {
+    public iaa(Context context, TL_stars.StarGift starGift, float f) {
         super(context);
-        this.a = f;
+        this.a = starGift;
+        this.b = f;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void onMeasure(int i, int i2) {
+        if (this.a == null) {
+            super.onMeasure(i, i2);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
+        }
     }
 }

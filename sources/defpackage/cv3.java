@@ -1,174 +1,36 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.logging.Logger;
-public final class cv3 extends qg0 {
-    public static final Logger p = Logger.getLogger(cv3.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public String j;
-    public int k;
-    public int l;
-    public nb3 m;
-    public ix9 n;
-    public ArrayList o;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+public final class cv3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
+
+    public cv3(Handler handler) {
+        this.a = handler;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        int i;
-        int i2;
-        this.d = uwe.f(byteBuffer);
-        int a = uwe.a(byteBuffer.get());
-        int i3 = a >>> 7;
-        this.e = i3;
-        this.f = (a >>> 6) & 1;
-        this.g = (a >>> 5) & 1;
-        this.h = a & 31;
-        if (i3 == 1) {
-            this.k = uwe.f(byteBuffer);
-        }
-        if (this.f == 1) {
-            int a2 = uwe.a(byteBuffer.get());
-            this.i = a2;
-            byte[] bArr = new byte[a2];
-            byteBuffer.get(bArr);
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
+    }
+
+    @Override
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
             try {
-                this.j = new String(bArr, "UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
             }
         }
-        if (this.g == 1) {
-            this.l = uwe.f(byteBuffer);
-        }
-        int i4 = this.c + 4;
-        int i5 = 0;
-        if (this.e == 1) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        int i6 = i4 + i;
-        if (this.f == 1) {
-            i2 = this.i + 1;
-        } else {
-            i2 = 0;
-        }
-        int i7 = i6 + i2;
-        if (this.g == 1) {
-            i5 = 2;
-        }
-        int i8 = i7 + i5;
-        int position = byteBuffer.position();
-        int a3 = a();
-        int i9 = i8 + 2;
-        Logger logger = p;
-        if (a3 > i9) {
-            qg0 a4 = vv7.a(-1, byteBuffer);
-            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
-            int a5 = a4.a();
-            byteBuffer.position(position + a5);
-            i8 += a5;
-            if (a4 instanceof nb3) {
-                this.m = (nb3) a4;
-            }
-        }
-        int position2 = byteBuffer.position();
-        if (a() > i8 + 2) {
-            qg0 a6 = vv7.a(-1, byteBuffer);
-            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
-            int a7 = a6.a();
-            byteBuffer.position(position2 + a7);
-            i8 += a7;
-            if (a6 instanceof ix9) {
-                this.n = (ix9) a6;
-            }
-        } else {
-            logger.warning("SLConfigDescriptor is missing!");
-        }
-        while (a() - i8 > 2) {
-            int position3 = byteBuffer.position();
-            qg0 a8 = vv7.a(-1, byteBuffer);
-            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
-            int a9 = a8.a();
-            byteBuffer.position(position3 + a9);
-            i8 += a9;
-            this.o.add(a8);
-        }
-    }
-
-    public final int c() {
-        int i;
-        if (this.e > 0) {
-            i = 7;
-        } else {
-            i = 5;
-        }
-        if (this.f > 0) {
-            i += this.i + 1;
-        }
-        if (this.g > 0) {
-            i += 2;
-        }
-        v40 v40Var = this.m.j;
-        int i2 = 0;
-        if (v40Var != null) {
-            if (v40Var.e == 2) {
-                i2 = 4;
-            } else {
-                qkc.e("can't serialize that yet");
-                return 0;
-            }
-        }
-        this.n.getClass();
-        return i2 + 15 + i + 3;
-    }
-
-    public final boolean equals(java.lang.Object r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cv3.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
-        String str = this.j;
-        int i5 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
-        nb3 nb3Var = this.m;
-        if (nb3Var != null) {
-            i2 = nb3Var.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        ix9 ix9Var = this.n;
-        if (ix9Var != null) {
-            i3 = ix9Var.d;
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        ArrayList arrayList = this.o;
-        if (arrayList != null) {
-            i5 = arrayList.hashCode();
-        }
-        return i8 + i5;
-    }
-
-    public final String toString() {
-        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

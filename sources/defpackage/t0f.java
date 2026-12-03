@@ -11,13 +11,13 @@ public abstract class t0f {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            String str2 = ((v7c) obj).a.g.t;
-            if (ik7.m(str2)) {
+            String str2 = ((w7c) obj).a.g.t;
+            if (jk7.m(str2)) {
                 return "video/mp4";
             }
-            if (ik7.i(str2)) {
+            if (jk7.i(str2)) {
                 z = true;
-            } else if (ik7.k(str2)) {
+            } else if (jk7.k(str2)) {
                 if (Objects.equals(str2, "image/heic")) {
                     str = "image/heif";
                 } else if (Objects.equals(str2, "image/avif")) {

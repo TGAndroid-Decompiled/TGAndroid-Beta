@@ -1,202 +1,84 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class a87 implements rtb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final TextPaint c;
-    public final Paint d;
-    public final Paint e;
-    public final s18 f;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class a87 extends lc9 {
+    public final Context c;
+    public final rm0 d;
+    public final m10 e;
+    public final boolean f;
+    public final t18 h;
 
-    public a87(s18 s18Var) {
-        this.f = s18Var;
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint();
-        this.b = textPaint2;
-        TextPaint textPaint3 = new TextPaint();
-        this.c = textPaint3;
-        new Paint(3);
-        this.d = new Paint(3);
-        Paint paint = new Paint(3);
-        this.e = paint;
-        textPaint.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
-        textPaint2.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
-        textPaint3.setTextSize(ol.M(15.0f));
-        textPaint3.setTypeface(ol.o());
-        paint.setColor(352321536);
+    public a87(t18 t18Var, Context context, rm0 rm0Var, m10 m10Var, boolean z) {
+        this.h = t18Var;
+        this.c = context;
+        this.d = rm0Var;
+        this.e = m10Var;
+        this.f = z;
     }
 
     @Override
-    public final boolean b() {
-        return this.f.D0;
+    public final boolean D(pd9 pd9Var) {
+        return true;
     }
 
     @Override
-    public final void c(float f, float f2, int i, int i2) {
-        wtb.q(f, f2, i, i2);
+    public final int b() {
+        return this.h.u0.size();
     }
 
     @Override
-    public final ColorFilter d() {
-        return wtb.v3;
+    public final int d(int i) {
+        ArrayList arrayList = this.h.u0;
+        return ((u87) arrayList.get((arrayList.size() - 1) - i)).U;
     }
 
     @Override
-    public final Paint e(String str) {
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1490966183:
-                if (str.equals("paintChatActionText2")) {
-                    c = 0;
-                    break;
+    public final void t(pd9 pd9Var, int i) {
+        boolean z;
+        boolean z2;
+        m87 d;
+        boolean z3;
+        t18 t18Var = this.h;
+        ArrayList arrayList = t18Var.u0;
+        u87 u87Var = (u87) arrayList.get((arrayList.size() - 1) - i);
+        View view = pd9Var.a;
+        if (view instanceof md2) {
+            md2 md2Var = (md2) view;
+            p87 p87Var = t18Var.v0;
+            if (p87Var != null && (d = p87Var.d(u87Var)) != null) {
+                if (d.c != 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
                 }
-                break;
-            case 1712385955:
-                if (str.equals("paintChatBotButton")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1790254137:
-                if (str.equals("paintChatActionBackgroundDarken")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 1897339317:
-                if (str.equals("paintChatActionBackgroundSelected")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 2030114297:
-                if (str.equals("paintChatActionText")) {
-                    c = 4;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return this.b;
-            case 1:
-                return this.c;
-            case 2:
-                return this.e;
-            case 3:
-                return this.d;
-            case 4:
-                return this.a;
-            default:
-                return wtb.T0(str);
+                z = z3;
+            } else {
+                z = false;
+            }
+            p87 p87Var2 = t18Var.v0;
+            if (p87Var2 != null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            md2Var.z3(u87Var, p87Var2, z2, z, false, false);
+        } else if (view instanceof fm1) {
+            ((fm1) view).setMessageObject(u87Var);
         }
     }
 
     @Override
-    public final boolean f() {
-        return lka.C0;
-    }
-
-    @Override
-    public final int g(int i) {
-        return i(i);
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        s18 s18Var = this.f;
-        a87 a87Var = s18Var.F0;
-        if (str.equals("drawableMsgIn")) {
-            r77 r77Var = s18Var.G0;
-            if (r77Var == null) {
-                r77 r77Var2 = new r77(0, false, false, a87Var);
-                s18Var.G0 = r77Var2;
-                return r77Var2;
-            }
-            return r77Var;
-        } else if (str.equals("drawableMsgInSelected")) {
-            r77 r77Var3 = s18Var.H0;
-            if (r77Var3 == null) {
-                r77 r77Var4 = new r77(0, false, true, a87Var);
-                s18Var.H0 = r77Var4;
-                return r77Var4;
-            }
-            return r77Var3;
-        } else if (str.equals("drawableMsgOut")) {
-            r77 r77Var5 = s18Var.I0;
-            if (r77Var5 == null) {
-                r77 r77Var6 = new r77(0, true, false, a87Var);
-                s18Var.I0 = r77Var6;
-                return r77Var6;
-            }
-            return r77Var5;
-        } else if (str.equals("drawableMsgOutSelected")) {
-            r77 r77Var7 = s18Var.J0;
-            if (r77Var7 == null) {
-                r77 r77Var8 = new r77(0, true, true, a87Var);
-                s18Var.J0 = r77Var8;
-                return r77Var8;
-            }
-            return r77Var7;
-        } else if (str.equals("drawableMsgInMedia")) {
-            r77 r77Var9 = s18Var.K0;
-            if (r77Var9 == null) {
-                r77Var9 = new r77(1, false, false, a87Var);
-                s18Var.K0 = r77Var9;
-            }
-            r77Var9.invalidateSelf();
-            return s18Var.K0;
-        } else if (str.equals("drawableMsgInMediaSelected")) {
-            r77 r77Var10 = s18Var.L0;
-            if (r77Var10 == null) {
-                r77 r77Var11 = new r77(1, false, true, a87Var);
-                s18Var.L0 = r77Var11;
-                return r77Var11;
-            }
-            return r77Var10;
-        } else if (str.equals("drawableMsgOutMedia")) {
-            r77 r77Var12 = s18Var.M0;
-            if (r77Var12 == null) {
-                r77 r77Var13 = new r77(1, true, false, a87Var);
-                s18Var.M0 = r77Var13;
-                return r77Var13;
-            }
-            return r77Var12;
-        } else if (str.equals("drawableMsgOutMediaSelected")) {
-            r77 r77Var14 = s18Var.N0;
-            if (r77Var14 == null) {
-                r77 r77Var15 = new r77(1, true, true, a87Var);
-                s18Var.N0 = r77Var15;
-                return r77Var15;
-            }
-            return r77Var14;
-        } else {
-            return wtb.P0(str);
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        c87 c87Var = this.h.F0;
+        Context context = this.c;
+        if (i == 1) {
+            return new pd9(new y77(this, context, c87Var));
         }
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final int i(int i) {
-        return this.f.E0.get(i, wtb.w0(null, i, false));
-    }
-
-    @Override
-    public final int k(int i) {
-        return i(i);
-    }
-
-    @Override
-    public final void j(int i, int i2) {
+        z77 z77Var = new z77(this, context, ygc.t0, c87Var);
+        z77Var.i6 = true;
+        return new pd9(z77Var);
     }
 }

@@ -1,11 +1,11 @@
 package defpackage;
-public final class ww9 extends iq6 {
+public final class ww9 extends sr4 {
     @Override
-    public final vb3 M(lq6 lq6Var, cr4 cr4Var, cr4 cr4Var2, boolean z) {
-        vb3 M = super.M(lq6Var, cr4Var, cr4Var2, z);
-        if (M.d == 1) {
-            return new vb3(lq6Var.a, cr4Var, cr4Var2, 3, 0);
-        }
-        return M;
+    public final void g(er4 er4Var) {
+        dr4 a = er4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = 8192;
+        super.g(new er4(a));
     }
 }

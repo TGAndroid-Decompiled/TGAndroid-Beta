@@ -1,32 +1,31 @@
 package defpackage;
-public final class y98 implements Runnable {
-    public final byte a;
-    public final Runnable b;
-    public final long c;
 
-    public y98(Runnable runnable, long j, byte b) {
+import android.animation.ValueAnimator;
+public final class y98 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ob8 b;
+
+    public y98(ob8 ob8Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = j;
+        this.b = ob8Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ob8 ob8Var = this.b;
+        switch (b) {
             case 0:
-                Runnable runnable = this.b;
-                ol.r(runnable);
-                ol.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ob8Var.B2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ob8Var.invalidate();
                 return;
             case 1:
-                Runnable runnable2 = this.b;
-                ol.r(runnable2);
-                ol.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ob8Var.n3 = floatValue;
+                ob8Var.l3.setTransitionProgress(floatValue);
                 return;
             default:
-                Runnable runnable3 = this.b;
-                ol.r(runnable3);
-                ol.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ob8Var.F0(valueAnimator);
                 return;
         }
     }

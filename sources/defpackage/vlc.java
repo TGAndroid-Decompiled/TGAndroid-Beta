@@ -1,38 +1,41 @@
 package defpackage;
 public final class vlc implements Runnable {
-    public final byte a;
-    public final pib b;
-    public final ob3 c;
+    public final byte a = 0;
+    public final qib b;
+    public final long c;
+    public final int d;
 
-    public vlc(pib pibVar, ob3 ob3Var, byte b) {
-        this.a = b;
-        this.b = pibVar;
-        this.c = ob3Var;
+    public vlc(qib qibVar, int i, long j) {
+        this.b = qibVar;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        qib qibVar = this.b;
+        switch (b) {
             case 0:
-                pib pibVar = this.b;
-                ob3 ob3Var = this.c;
-                String str = gic.a;
-                dc3 dc3Var = ((o84) ((wlc) pibVar.c)).a.s;
-                bk U = dc3Var.U();
-                dc3Var.V(U, 1015, new zb3(U, ob3Var, (byte) 24));
+                String str = hic.a;
+                ec3 ec3Var = ((p84) ((xlc) qibVar.c)).a.s;
+                ck R = ec3Var.R((t37) ec3Var.d.e);
+                ec3Var.V(R, 1018, new ac3(R, i, j));
                 return;
             default:
-                pib pibVar2 = this.b;
-                ob3 ob3Var2 = this.c;
-                synchronized (ob3Var2) {
-                }
-                String str2 = gic.a;
-                t84 t84Var = ((o84) ((wlc) pibVar2.c)).a;
-                dc3 dc3Var2 = t84Var.s;
-                bk R = dc3Var2.R((r37) dc3Var2.d.e);
-                dc3Var2.V(R, 1020, new dv2(R, ob3Var2, (byte) 17));
-                t84Var.S = null;
+                String str2 = hic.a;
+                ec3 ec3Var2 = ((p84) ((xlc) qibVar.c)).a.s;
+                ck R2 = ec3Var2.R((t37) ec3Var2.d.e);
+                ec3Var2.V(R2, 1021, new ac3(R2, j, i));
                 return;
         }
+    }
+
+    public vlc(qib qibVar, long j, int i) {
+        this.b = qibVar;
+        this.c = j;
+        this.d = i;
     }
 }

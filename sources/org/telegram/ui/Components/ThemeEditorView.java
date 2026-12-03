@@ -33,22 +33,22 @@ public class ThemeEditorView {
     public WindowManager j;
     public DecelerateInterpolator k;
     public SharedPreferences l;
-    public rn2 m;
+    public sn2 m;
     public EditorAlert n;
     public vtb o;
-    public final opa b = new opa(this, (byte) 9);
-    public final int g = ol.M(54.0f);
-    public final int h = ol.M(54.0f);
+    public final ppa b = new ppa(this, (byte) 9);
+    public final int g = pl.M(54.0f);
+    public final int h = pl.M(54.0f);
 
-    public class EditorAlert extends ky0 {
+    public class EditorAlert extends ly0 {
         public static final int C1 = 0;
         public boolean A1;
         public final b0 h1;
         public final v i1;
         public final FrameLayout j1;
-        public final e54 k1;
+        public final f54 k1;
         public final h0 l1;
-        public final u86 m1;
+        public final w86 m1;
         public final c0 n1;
         public final d0 o1;
         public final FrameLayout p1;
@@ -67,7 +67,7 @@ public class ThemeEditorView {
             super(context, true);
             this.r1 = new View[2];
             this.s1 = new AnimatorSet[2];
-            this.t1 = z00.e(context, 2131232748);
+            this.t1 = a10.e(context, 2131232748);
             u uVar = new u(this, context);
             this.b = uVar;
             uVar.setWillNotDraw(false);
@@ -84,18 +84,18 @@ public class ThemeEditorView {
             this.i1 = vVar;
             vVar.setSelectorDrawableColor(251658240);
             float f = 48.0f;
-            vVar.setPadding(0, 0, 0, ol.M(48.0f));
+            vVar.setPadding(0, 0, 0, pl.M(48.0f));
             vVar.setClipToPadding(false);
             getContext();
-            u86 u86Var = new u86();
-            this.m1 = u86Var;
-            vVar.setLayoutManager(u86Var);
+            w86 w86Var = new w86();
+            this.m1 = w86Var;
+            vVar.setLayoutManager(w86Var);
             vVar.setHorizontalScrollBarEnabled(false);
             vVar.setVerticalScrollBarEnabled(false);
             this.b.addView(vVar, sye.e(-1, -1, 51));
-            ?? rc9Var = new rc9();
-            rc9Var.d = new ArrayList();
-            rc9Var.c = context;
+            ?? sc9Var = new sc9();
+            sc9Var.d = new ArrayList();
+            sc9Var.c = context;
             HashMap hashMap = new HashMap();
             int size = arrayList.size();
             int i2 = 0;
@@ -107,7 +107,7 @@ public class ThemeEditorView {
                 if (arrayList2 == null) {
                     arrayList2 = new ArrayList();
                     hashMap.put(Integer.valueOf(i3), arrayList2);
-                    rc9Var.d.add(arrayList2);
+                    sc9Var.d.add(arrayList2);
                 }
                 arrayList2.add(wubVar);
                 i2++;
@@ -119,26 +119,26 @@ public class ThemeEditorView {
                 if (!hashMap.containsKey(Integer.valueOf(i4))) {
                     ArrayList arrayList3 = new ArrayList();
                     arrayList3.add(new wub((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i4));
-                    rc9Var.d.add(arrayList3);
+                    sc9Var.d.add(arrayList3);
                 }
             }
-            this.n1 = rc9Var;
-            vVar.setAdapter(rc9Var);
+            this.n1 = sc9Var;
+            vVar.setAdapter(sc9Var);
             this.o1 = new d0(this, context);
             this.i1.setGlowColor(-657673);
             this.i1.setItemAnimator(null);
             this.i1.setLayoutAnimation(null);
-            this.i1.setOnItemClickListener(new c99(this, (byte) 21));
+            this.i1.setOnItemClickListener(new d99(this, (byte) 21));
             this.i1.setOnScrollListener(new w(this));
-            e54 e54Var = new e54(context, null);
-            this.k1 = e54Var;
-            e54Var.setShowAtCenter(true);
-            e54Var.c();
-            e54Var.setText(of6.M0(2131747885, null));
-            this.i1.setEmptyView(e54Var);
-            this.b.addView(e54Var, sye.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
-            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, ol.f1(), 51);
-            layoutParams.topMargin = ol.M(58.0f);
+            f54 f54Var = new f54(context, null);
+            this.k1 = f54Var;
+            f54Var.setShowAtCenter(true);
+            f54Var.c();
+            f54Var.setText(qf6.M0(2131747885, null));
+            this.i1.setEmptyView(f54Var);
+            this.b.addView(f54Var, sye.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, pl.g1(), 51);
+            layoutParams.topMargin = pl.M(58.0f);
             this.r1[0] = new View(context);
             this.r1[0].setBackgroundColor(301989888);
             this.r1[0].setAlpha(0.0f);
@@ -149,8 +149,8 @@ public class ThemeEditorView {
             this.h1 = b0Var;
             b0Var.setVisibility(8);
             this.b.addView(b0Var, sye.e(-1, -1, 1));
-            FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-1, ol.f1(), 83);
-            layoutParams2.bottomMargin = ol.M(f3);
+            FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-1, pl.g1(), 83);
+            layoutParams2.bottomMargin = pl.M(f3);
             this.r1[1] = new View(context);
             this.r1[1].setBackgroundColor(301989888);
             this.b.addView(this.r1[1], layoutParams2);
@@ -163,9 +163,9 @@ public class ThemeEditorView {
             textView.setTextColor(-15095832);
             textView.setGravity(17);
             textView.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
-            textView.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-            textView.setText(of6.M0(2131751997, null).toUpperCase());
-            textView.setTypeface(ol.o());
+            textView.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+            textView.setText(qf6.M0(2131751997, null).toUpperCase());
+            textView.setTypeface(pl.o());
             frameLayout2.addView(textView, sye.e(-2, -1, 51));
             textView.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
@@ -227,9 +227,9 @@ public class ThemeEditorView {
             textView2.setTextColor(-15095832);
             textView2.setGravity(17);
             textView2.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
-            textView2.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-            textView2.setText(of6.M0(2131745647, null).toUpperCase());
-            textView2.setTypeface(ol.o());
+            textView2.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+            textView2.setText(qf6.M0(2131745645, null).toUpperCase());
+            textView2.setTypeface(pl.o());
             frameLayout2.addView(textView2, sye.e(-2, -1, 53));
             textView2.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
@@ -296,9 +296,9 @@ public class ThemeEditorView {
             textView3.setTextColor(-15095832);
             textView3.setGravity(17);
             textView3.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
-            textView3.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-            textView3.setText(of6.M0(2131752562, null).toUpperCase());
-            textView3.setTypeface(ol.o());
+            textView3.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+            textView3.setText(qf6.M0(2131752562, null).toUpperCase());
+            textView3.setTypeface(pl.o());
             frameLayout3.addView(textView3, sye.e(-2, -1, 51));
             textView3.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
@@ -363,9 +363,9 @@ public class ThemeEditorView {
             textView4.setTextColor(-15095832);
             textView4.setGravity(17);
             textView4.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
-            textView4.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-            textView4.setText(of6.M0(2131751557, null).toUpperCase());
-            textView4.setTypeface(ol.o());
+            textView4.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+            textView4.setText(qf6.M0(2131751557, null).toUpperCase());
+            textView4.setTypeface(pl.o());
             linearLayout.addView(textView4, sye.e(-2, -1, 51));
             textView4.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
@@ -427,9 +427,9 @@ public class ThemeEditorView {
             textView5.setTextColor(-15095832);
             textView5.setGravity(17);
             textView5.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
-            textView5.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-            textView5.setText(of6.M0(2131745661, null).toUpperCase());
-            textView5.setTypeface(ol.o());
+            textView5.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+            textView5.setText(qf6.M0(2131745659, null).toUpperCase());
+            textView5.setTypeface(pl.o());
             linearLayout.addView(textView5, sye.e(-2, -1, 51));
             textView5.setOnClickListener(new View.OnClickListener(this) {
                 public final ThemeEditorView.EditorAlert b;
@@ -490,7 +490,7 @@ public class ThemeEditorView {
 
         public final void A0(boolean z) {
             ?? r6;
-            e54 e54Var = this.k1;
+            f54 f54Var = this.k1;
             View[] viewArr = this.r1;
             FrameLayout frameLayout = this.j1;
             FrameLayout frameLayout2 = this.p1;
@@ -507,7 +507,7 @@ public class ThemeEditorView {
                 this.w1 = this.u1;
                 AnimatorSet animatorSet = new AnimatorSet();
                 Property property = View.ALPHA;
-                animatorSet.playTogether(ObjectAnimator.ofFloat(b0Var, property, 1.0f), ObjectAnimator.ofFloat(frameLayout3, property, 1.0f), ObjectAnimator.ofFloat(vVar, property, 0.0f), ObjectAnimator.ofFloat(frameLayout, property, 0.0f), ObjectAnimator.ofFloat(viewArr[0], property, 0.0f), ObjectAnimator.ofFloat(e54Var, property, 0.0f), ObjectAnimator.ofFloat(frameLayout2, property, 0.0f), ObjectAnimator.ofInt(this, "scrollOffsetY", vVar.getPaddingTop()));
+                animatorSet.playTogether(ObjectAnimator.ofFloat(b0Var, property, 1.0f), ObjectAnimator.ofFloat(frameLayout3, property, 1.0f), ObjectAnimator.ofFloat(vVar, property, 0.0f), ObjectAnimator.ofFloat(frameLayout, property, 0.0f), ObjectAnimator.ofFloat(viewArr[0], property, 0.0f), ObjectAnimator.ofFloat(f54Var, property, 0.0f), ObjectAnimator.ofFloat(frameLayout2, property, 0.0f), ObjectAnimator.ofInt(this, "scrollOffsetY", vVar.getPaddingTop()));
                 animatorSet.setDuration(150L);
                 animatorSet.setInterpolator(themeEditorView.k);
                 animatorSet.addListener(new y(this));
@@ -524,7 +524,7 @@ public class ThemeEditorView {
             }
             wtb.v1(themeEditorView.o, r6, r6, r6);
             if (vVar.getAdapter() == this.n1) {
-                ol.u1(getCurrentFocus());
+                pl.v1(getCurrentFocus());
             }
             this.x1 = true;
             vVar.setVisibility(r6);
@@ -555,7 +555,7 @@ public class ThemeEditorView {
             ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(view, property2, fArr5);
             float[] fArr6 = new float[1];
             fArr6[c] = 1.0f;
-            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(e54Var, property2, fArr6);
+            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(f54Var, property2, fArr6);
             float[] fArr7 = new float[1];
             fArr7[c] = 1.0f;
             ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(frameLayout2, property2, fArr7);
@@ -583,13 +583,13 @@ public class ThemeEditorView {
             if (vVar.getChildCount() > 0 && vVar.getVisibility() == 0 && !this.x1) {
                 int i = 0;
                 View childAt = vVar.getChildAt(0);
-                vb9 vb9Var = (vb9) vVar.H(childAt);
+                wb9 wb9Var = (wb9) vVar.H(childAt);
                 if (vVar.getVisibility() == 0 && !this.x1) {
-                    paddingTop = childAt.getTop() - ol.M(8.0f);
+                    paddingTop = childAt.getTop() - pl.M(8.0f);
                 } else {
                     paddingTop = vVar.getPaddingTop();
                 }
-                if (paddingTop > (-ol.M(1.0f)) && vb9Var != null && vb9Var.b() == 0) {
+                if (paddingTop > (-pl.M(1.0f)) && wb9Var != null && wb9Var.b() == 0) {
                     z0(false);
                     i = paddingTop;
                 } else {
@@ -606,7 +606,7 @@ public class ThemeEditorView {
             super.E();
             h0 h0Var = this.l1;
             if (h0Var.b.isFocused()) {
-                ol.u1(h0Var.b);
+                pl.v1(h0Var.b);
             }
         }
 
@@ -628,10 +628,10 @@ public class ThemeEditorView {
             if (vVar.getChildCount() != 0) {
                 int i = 0;
                 View childAt = vVar.getChildAt(0);
-                vb9 vb9Var = (vb9) vVar.H(childAt);
-                if (vb9Var != null) {
+                wb9 wb9Var = (wb9) vVar.H(childAt);
+                if (wb9Var != null) {
                     int paddingTop = vVar.getPaddingTop();
-                    if (vb9Var.b() == 0 && childAt.getTop() >= 0) {
+                    if (wb9Var.b() == 0 && childAt.getTop() >= 0) {
                         i = childAt.getTop();
                     }
                     return paddingTop - i;
@@ -692,18 +692,18 @@ public class ThemeEditorView {
         int i3;
         int round;
         if (z) {
-            i3 = ol.q.x;
+            i3 = pl.q.x;
         } else {
-            i3 = ol.q.y - i2;
+            i3 = pl.q.y - i2;
             i2 = org.telegram.ui.ActionBar.a.getCurrentActionBarHeight();
         }
         int i4 = i3 - i2;
         if (i == 0) {
-            round = ol.M(10.0f);
+            round = pl.M(10.0f);
         } else if (i == 1) {
-            round = i4 - ol.M(10.0f);
+            round = i4 - pl.M(10.0f);
         } else {
-            round = Math.round((i4 - ol.M(20.0f)) * f) + ol.M(10.0f);
+            round = Math.round((i4 - pl.M(20.0f)) * f) + pl.M(10.0f);
         }
         if (!z) {
             return org.telegram.ui.ActionBar.a.getCurrentActionBarHeight() + round;
@@ -719,7 +719,7 @@ public class ThemeEditorView {
                 this.j.removeViewImmediate(sVar);
                 this.c = null;
             } catch (Exception e) {
-                ue4.g(e, false);
+                ve4.g(e, false);
             }
             try {
                 EditorAlert editorAlert = this.n;
@@ -728,7 +728,7 @@ public class ThemeEditorView {
                     this.n = null;
                 }
             } catch (Exception e2) {
-                ue4.g(e2, true);
+                ve4.g(e2, true);
             }
             this.d = null;
             p = null;
@@ -738,7 +738,7 @@ public class ThemeEditorView {
     public final void c() {
         if (!this.a) {
             this.a = true;
-            ol.d3(this.b);
+            pl.e3(this.b);
         }
     }
 
@@ -768,14 +768,14 @@ public class ThemeEditorView {
             layoutParams2.gravity = 51;
             layoutParams2.type = 99;
             layoutParams2.flags = 16777736;
-            ol.t3(this.j, this.c, layoutParams2);
+            pl.u3(this.j, this.c, layoutParams2);
             this.j.addView(this.c, this.i);
-            this.m = new rn2(activity, (WallpapersListActivity) null, new t(this));
+            this.m = new sn2(activity, (WallpapersListActivity) null, new t(this));
             p = this;
             this.d = activity;
             e();
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 

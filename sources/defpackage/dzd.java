@@ -2,12 +2,12 @@ package defpackage;
 
 import android.os.Build;
 public abstract class dzd {
-    public static int a(gk0 gk0Var, fk0 fk0Var) {
-        byte b = gk0Var.d;
+    public static int a(hk0 hk0Var, gk0 gk0Var) {
+        byte b = hk0Var.d;
         if (b != 0) {
             return b;
         }
-        if (fk0Var != null) {
+        if (gk0Var != null) {
             return 15;
         }
         return 255;

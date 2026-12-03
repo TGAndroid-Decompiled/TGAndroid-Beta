@@ -1,35 +1,34 @@
 package defpackage;
-public final class h35 implements Runnable {
-    public final byte a;
-    public final r04 b;
-    public final int c;
 
-    public h35(r04 r04Var, int i, byte b) {
-        this.a = b;
-        this.b = r04Var;
-        this.c = i;
-    }
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+public final class h35 {
+    public static volatile h35 b;
+    public final HashSet a;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        r04 r04Var = this.b;
-        switch (b) {
-            case 0:
-                f07 f07Var = ((j35) ((no3) r04Var.f).d).d;
-                if (f07Var != null) {
-                    f07Var.j(i);
-                    return;
-                }
+    public h35(byte b2) {
+        switch (b2) {
+            case 1:
+                this.a = new HashSet();
                 return;
             default:
-                f07 f07Var2 = ((j35) ((no3) r04Var.f).d).d;
-                if (f07Var2 != null) {
-                    f07Var2.k(i);
-                    return;
-                }
+                this.a = new HashSet();
                 return;
         }
+    }
+
+    public final void a(te9 te9Var) {
+        for (int i = 0; i < te9Var.d; i++) {
+            this.a.add(new uea(((Integer) te9Var.get(i)).intValue()));
+        }
+    }
+
+    public final Set b() {
+        Set unmodifiableSet;
+        synchronized (this.a) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(this.a);
+        }
+        return unmodifiableSet;
     }
 }

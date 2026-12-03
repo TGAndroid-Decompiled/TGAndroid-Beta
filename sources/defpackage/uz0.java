@@ -1,46 +1,159 @@
 package defpackage;
-public final class uz0 implements sz0 {
-    public final c38 a;
-    public final int b;
-    public final int c;
-    public int d;
-    public short e;
 
-    public uz0(xl7 xl7Var) {
-        c38 c38Var = xl7Var.e;
-        this.a = c38Var;
-        c38Var.N(12);
-        this.c = c38Var.E() & 255;
-        this.b = c38Var.E();
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class uz0 implements omc {
+    public int a;
+    public boolean b;
+    public Object c;
+    public Object d;
+
+    public uz0(PhotoViewer photoViewer) {
+        this.d = photoViewer;
     }
 
-    @Override
-    public final int a() {
-        return -1;
+    public final wda a(tfa tfaVar) {
+        wda wdaVar;
+        synchronized (this.c) {
+            int d = d();
+            wdaVar = new wda(d, tfaVar);
+            if (this.b) {
+                wdaVar.o();
+            } else {
+                ((ct) this.d).put(Integer.valueOf(d), wdaVar);
+            }
+        }
+        return wdaVar;
     }
 
-    @Override
-    public final int b() {
-        return this.b;
+    public final void b(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        Object obj = pmc.g0;
+        if (i == 2) {
+            Drawable[] drawableArr = PhotoViewer.e9;
+            photoViewer.m();
+            boolean z = true;
+            if (photoViewer.d2 == 1) {
+                photoViewer.k();
+                photoViewer.b8 = -1L;
+            }
+            qh8 qh8Var = photoViewer.g0;
+            if (qh8Var != null && qh8Var.y) {
+                z = qh8Var.H;
+            } else {
+                mlc mlcVar = photoViewer.G2;
+                if (mlcVar == null || !mlcVar.c0()) {
+                    z = false;
+                }
+            }
+            this.b = z;
+            if (z) {
+                photoViewer.H2 = false;
+                photoViewer.p1();
+                photoViewer.f0.invalidate();
+            }
+        }
     }
 
-    @Override
-    public final int c() {
-        c38 c38Var = this.a;
-        int i = this.c;
-        if (i == 8) {
-            return c38Var.A();
+    public final void c(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        v58 v58Var = (v58) this.c;
+        if (v58Var != null) {
+            pl.r(v58Var);
+            ((v58) this.c).run();
         }
-        if (i == 16) {
-            return c38Var.H();
+        Drawable[] drawableArr = PhotoViewer.e9;
+        photoViewer.m();
+        int i2 = photoViewer.d2;
+        if (i2 == 1 && photoViewer.A2 != null) {
+            Object obj = pmc.g0;
+            if (i == 2) {
+                photoViewer.k();
+                photoViewer.b8 = photoViewer.B8;
+                if (photoViewer.c8 == this.a) {
+                    photoViewer.n();
+                    return;
+                }
+                return;
+            }
         }
-        int i2 = this.d;
-        this.d = i2 + 1;
-        if (i2 % 2 == 0) {
-            ?? A = c38Var.A();
-            this.e = A;
-            return (A & 240) >> 4;
+        if (i2 != 1 && !this.b) {
+            return;
         }
-        return this.e & 15;
+        photoViewer.H2 = false;
+        photoViewer.r1();
+    }
+
+    public final int d() {
+        int i;
+        synchronized (this.c) {
+            i = this.a;
+            this.a = i + 1;
+        }
+        return i;
+    }
+
+    public final void e(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        mlc mlcVar = photoViewer.G2;
+        if (mlcVar == null) {
+            return;
+        }
+        if (mlcVar.c0()) {
+            photoViewer.H2 = false;
+            photoViewer.G2.f0();
+            photoViewer.f0.invalidate();
+        }
+        g(2);
+        f(f);
+        photoViewer.q3.h(false, 1.0f);
+        photoViewer.Y7.setProgress(f);
+        photoViewer.P2();
+    }
+
+    public final void f(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        this.a = (int) (photoViewer.o8 * f);
+        if (mka.o() == 2) {
+            photoViewer.C1(this.a);
+            if (photoViewer.d2 == 1) {
+                long j = this.a;
+                photoViewer.d8 = j;
+                if (photoViewer.c8 != j) {
+                    photoViewer.c8 = -1L;
+                }
+            }
+            this.c = null;
+        } else if (((v58) this.c) == null) {
+            v58 v58Var = new v58(this, (byte) 15);
+            this.c = v58Var;
+            pl.f3(v58Var, 100L);
+        }
+    }
+
+    public final void g(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        if (photoViewer.d2 == 1) {
+            if (i != 0) {
+                if (photoViewer.D1 != null) {
+                    if (photoViewer.Y7.getLeftProgress() > photoViewer.C8 || photoViewer.Y7.getRightProgress() < photoViewer.C8) {
+                        photoViewer.D1.setVideoThumbVisible(false);
+                        float f = photoViewer.o8 * 1000.0f;
+                        if (i == 1) {
+                            photoViewer.B8 = photoViewer.Y7.getLeftProgress() * f;
+                        } else {
+                            photoViewer.B8 = photoViewer.Y7.getRightProgress() * f;
+                        }
+                        photoViewer.b8 = -1L;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            float progress = photoViewer.Y7.getProgress();
+            photoViewer.C8 = progress;
+            photoViewer.B8 = photoViewer.o8 * 1000.0f * progress;
+        }
     }
 }

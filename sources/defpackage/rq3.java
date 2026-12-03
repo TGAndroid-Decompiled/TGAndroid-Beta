@@ -1,65 +1,46 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.Iterator;
-public final class rq3 implements Handler.Callback {
-    public final byte a;
-    public final Object b;
+import java.io.EOFException;
+public final class rq3 implements v7c {
+    public final byte[] a = new byte[4096];
 
-    public rq3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final void b(d38 d38Var, int i, int i2) {
+        d38Var.O(i);
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vq3) obj).handleMessage(message);
-                return true;
-            case 1:
-                bc6 bc6Var = (bc6) obj;
-                zb6 zb6Var = bc6Var.c;
-                zb6Var.getClass();
-                Iterator it = bc6Var.d.iterator();
-                while (it.hasNext()) {
-                    ac6 ac6Var = (ac6) it.next();
-                    if (!ac6Var.d && ac6Var.c) {
-                        cn4 f = ac6Var.b.f();
-                        ac6Var.b = new l41();
-                        ac6Var.c = false;
-                        zb6Var.b(ac6Var.a, f);
-                    }
-                    smb smbVar = bc6Var.b;
-                    smbVar.getClass();
-                    if (smbVar.a.hasMessages(1)) {
-                        return true;
-                    }
-                }
-                return true;
-            default:
-                na0 na0Var = (na0) obj;
-                int i = message.what;
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i != 4) {
-                                return false;
-                            }
-                            ((tjb) na0Var.j).a();
-                        } else {
-                            ((sjb) na0Var.i).a();
-                        }
-                    } else {
-                        ((rjb) na0Var.h).a();
-                    }
-                } else {
-                    ((qjb) na0Var.g).a();
-                }
-                return true;
+    public final int c(z83 z83Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = z83Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
         }
+        return read;
+    }
+
+    @Override
+    public final void e(int i, d38 d38Var) {
+        zzb.b(this, d38Var, i);
+    }
+
+    @Override
+    public final int f(z83 z83Var, int i, boolean z) {
+        return c(z83Var, i, z);
+    }
+
+    @Override
+    public final void d(long j) {
+    }
+
+    @Override
+    public final void g(er4 er4Var) {
+    }
+
+    @Override
+    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
     }
 }

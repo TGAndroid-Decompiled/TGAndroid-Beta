@@ -1,46 +1,29 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class is9 implements zr7 {
-    public final int a;
-    public final String b;
-    public boolean c;
+public final class is9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public is9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        ds7.f(i).a(this, ds7.U1);
-        ds7.f(i).a(this, ds7.V1);
-        pe4.H(i).j0(false, 50331648, str, true);
-    }
-
-    public final void a() {
-        int i = this.a;
-        ds7.f(i).n(this, ds7.U1);
-        ds7.f(i).n(this, ds7.V1);
+    public is9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.U1) {
-            String str = (String) objArr[0];
-            if (!this.c && str.equals(this.b)) {
-                TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-                TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-                uploadringtone.file = inputFile;
-                uploadringtone.file_name = inputFile.name;
-                String E = pe4.E(new File(inputFile.name));
-                uploadringtone.mime_type = E;
-                if ("ogg".equals(E)) {
-                    uploadringtone.mime_type = "audio/ogg";
-                } else {
-                    uploadringtone.mime_type = "audio/mpeg";
-                }
-                ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new f55(this, (byte) 29));
-            }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.is9.run():void");
+    }
+
+    public is9(Object obj, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = tL_error;
+        this.c = tLObject;
     }
 }

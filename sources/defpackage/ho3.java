@@ -1,26 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.text.style.ClickableSpan;
+import android.view.View;
 public final class ho3 implements Runnable {
     public final byte a;
-    public final lo3 b;
 
-    public ho3(lo3 lo3Var, byte b) {
+    public ho3(byte b) {
         this.a = b;
-        this.b = lo3Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        lo3 lo3Var = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.M(lo3Var);
-                return;
-            default:
-                DictationAsr.M(lo3Var);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ho3.run():void");
+    }
+
+    public ho3(View view, pa6 pa6Var, ClickableSpan clickableSpan, byte b) {
+        this.a = b;
+    }
+
+    public ho3(Object obj, byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

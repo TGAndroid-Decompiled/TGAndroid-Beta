@@ -24,7 +24,7 @@ public abstract class xoe {
                     for (int size2 = l2fVar.size() - 1; size2 >= size; size2--) {
                         l2fVar.remove(size2);
                     }
-                    g7d.j(sb2);
+                    h7d.j(sb2);
                     return;
                 } else if (obj instanceof zte) {
                     l2fVar.e((zte) obj);
@@ -49,7 +49,7 @@ public abstract class xoe {
                     for (int size4 = list2.size() - 1; size4 >= size3; size4--) {
                         list2.remove(size4);
                     }
-                    g7d.j(sb4);
+                    h7d.j(sb4);
                     return;
                 }
                 list2.add(obj2);

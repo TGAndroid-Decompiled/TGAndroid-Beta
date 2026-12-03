@@ -6,7 +6,7 @@ import sun.misc.Unsafe;
 public abstract class rbf {
     public static final Unsafe a;
     public static final Class b;
-    public static final bgc c;
+    public static final cgc c;
     public static final boolean d;
     public static final boolean e;
     public static final long f;

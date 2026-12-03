@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class rbd extends c4 {
-    public static final Parcelable.Creator<rbd> CREATOR = new i17((byte) 25);
+    public static final Parcelable.Creator<rbd> CREATOR = new k17((byte) 25);
     public final String a;
 
     public rbd(String str) {

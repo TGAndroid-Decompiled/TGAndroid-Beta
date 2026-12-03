@@ -1,14 +1,28 @@
 package defpackage;
+public final class um6 {
+    public short a;
 
-import java.util.logging.Logger;
-public final class um6 extends e10 {
-    public static final Logger r = Logger.getLogger(um6.class.getName());
-
-    public um6(java.io.BufferedInputStream r28, long r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.um6.<init>(java.io.BufferedInputStream, long):void");
-    }
-
-    public static long b(defpackage.vm6 r29, long r30, defpackage.t21 r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.um6.b(vm6, long, t21):long");
+    public final void a(byte b) {
+        boolean z;
+        int i = 128;
+        do {
+            short s = this.a;
+            boolean z2 = false;
+            if ((32768 & s) == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if ((b & i) == 0) {
+                z2 = true;
+            }
+            short s2 = (short) (s << 1);
+            if (z ^ z2) {
+                this.a = (short) (s2 ^ 32773);
+            } else {
+                this.a = s2;
+            }
+            i >>>= 1;
+        } while (i != 0);
     }
 }

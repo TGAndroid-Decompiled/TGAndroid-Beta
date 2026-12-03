@@ -1,34 +1,41 @@
 package defpackage;
 public final class lb0 {
-    public final mb0 a;
-    public final ob0 b;
-    public final nb0 c;
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public lb0(mb0 mb0Var, ob0 ob0Var, nb0 nb0Var) {
-        this.a = mb0Var;
-        this.b = ob0Var;
-        this.c = nb0Var;
+    public lb0(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof lb0) {
-                lb0 lb0Var = (lb0) obj;
-                if (this.a.equals(lb0Var.a) && this.b.equals(lb0Var.b) && this.c.equals(lb0Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof lb0) {
+            lb0 lb0Var = (lb0) obj;
+            if (this.a == lb0Var.a && this.b == lb0Var.b && this.c == lb0Var.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = this.c;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3));
     }
 
     public final String toString() {
-        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
+        StringBuilder sb = new StringBuilder("StartupTime{epochMillis=");
+        sb.append(this.a);
+        sb.append(", elapsedRealtime=");
+        sb.append(this.b);
+        sb.append(", uptimeMillis=");
+        return x07.p(sb, this.c, "}");
     }
 }

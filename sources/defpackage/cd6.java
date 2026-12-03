@@ -1,19 +1,25 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class cd6 implements Comparator {
-    public final byte a;
+import android.view.View;
+public final class cd6 extends zd3 {
+    public final ba8 F;
 
-    public cd6(byte b) {
-        this.a = b;
+    public cd6(ba8 ba8Var) {
+        this.F = ba8Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd6.compare(java.lang.Object, java.lang.Object):int");
+    public final float A(View view) {
+        return 0.5f;
     }
 
-    public cd6(yg7 yg7Var, byte b) {
-        this.a = b;
+    @Override
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override
+    public final void P(pd9 pd9Var) {
+        this.F.c.invalidate();
     }
 }

@@ -1,19 +1,25 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class nq1 extends o04 {
-    public final bw1 M1;
+import org.telegram.tgnet.TLRPC;
+public final class nq1 extends bi8 {
+    public final cw1 a;
 
-    public nq1(bw1 bw1Var, e eVar, Activity activity, rtb rtbVar, ArrayList arrayList) {
-        super(eVar, activity, rtbVar, arrayList);
-        this.M1 = bw1Var;
+    public nq1(cw1 cw1Var) {
+        this.a = cw1Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.y6(false, true, 0.0f);
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            cw1 cw1Var = this.a;
+            if (i < cw1Var.hb.size()) {
+                cw1Var.zb((TLRPC.BotInlineResult) cw1Var.hb.get(i), z, i2, 0L);
+            }
+        }
+    }
+
+    @Override
+    public final defpackage.ii8 M(defpackage.u87 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nq1.M(u87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ii8");
     }
 }

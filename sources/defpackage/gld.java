@@ -16,13 +16,13 @@ public final class gld implements Runnable {
         cmd cmdVar = this.b;
         switch (b) {
             case 0:
-                ipb ipbVar = cmdVar.e;
-                h07 h07Var = (h07) ipbVar.c;
-                if (h07Var == null) {
-                    h07Var = h07.d((Context) ipbVar.b);
-                    ipbVar.c = h07Var;
+                jpb jpbVar = cmdVar.e;
+                i07 i07Var = (i07) jpbVar.c;
+                if (i07Var == null) {
+                    i07Var = i07.d((Context) jpbVar.b);
+                    jpbVar.c = i07Var;
                 }
-                h07Var.h(cmdVar);
+                i07Var.h(cmdVar);
                 return;
             default:
                 cmdVar.n();

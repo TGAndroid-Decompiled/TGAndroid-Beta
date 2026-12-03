@@ -1,78 +1,46 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.media.AudioManager;
-import android.os.PowerManager;
-import org.telegram.messenger.a;
-public final class ev3 implements SensorEventListener {
-    public byte E;
-    public int F;
-    public int G;
-    public long H;
-    public boolean J;
-    public boolean K;
-    public float M;
-    public final SensorManager a;
-    public final AudioManager b;
-    public final Sensor c;
-    public final Sensor d;
-    public final Sensor e;
-    public final Sensor f;
-    public final PowerManager.WakeLock h;
-    public boolean n;
-    public boolean r;
-    public llc s;
-    public boolean w;
-    public long x;
-    public int y;
-    public long I = 0;
-    public float L = -100.0f;
-    public final float[] N = new float[3];
-    public final float[] O = new float[3];
-    public final float[] P = new float[3];
+import java.nio.ByteBuffer;
+public final class ev3 extends f2 {
+    public static final gj4 n;
+    public static final gj4 r;
 
-    public ev3() {
-        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = sensorManager.getDefaultSensor(8);
-        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
-        this.e = defaultSensor;
-        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
-        this.f = defaultSensor2;
-        if (defaultSensor == null || defaultSensor2 == null) {
-            if (d21.a) {
-                ue4.b("gravity or linear sensor not found");
+    static {
+        va4 va4Var = new va4(ev3.class, "ESDescriptorBox.java");
+        va4Var.e(va4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        va4Var.e(va4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = va4Var.e(va4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = va4Var.e(va4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    }
+
+    public final boolean equals(Object obj) {
+        dq1.r(va4.c(n, this, this, obj));
+        if (this != obj) {
+            if (obj != null && ev3.class == obj.getClass()) {
+                ByteBuffer byteBuffer = this.e;
+                ByteBuffer byteBuffer2 = ((ev3) obj).e;
+                if (byteBuffer != null) {
+                    if (byteBuffer.equals(byteBuffer2)) {
+                        return true;
+                    }
+                    return false;
+                } else if (byteBuffer2 == null) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
-            this.d = sensorManager.getDefaultSensor(1);
-            this.e = null;
-            this.f = null;
+            return false;
         }
-        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
-        this.b = (AudioManager) a.b.getSystemService("audio");
+        return true;
     }
 
-    public final void a() {
-        int i;
-        llc llcVar = this.s;
-        if (llcVar == null) {
-            return;
+    public final int hashCode() {
+        dq1.r(va4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
         }
-        if (this.r) {
-            i = 0;
-        } else {
-            i = 3;
-        }
-        llcVar.w0(i);
-    }
-
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ev3.onSensorChanged(android.hardware.SensorEvent):void");
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+        return 0;
     }
 }

@@ -1,70 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class u99 extends FrameLayout {
-    public final bm a;
-    public final v99 b;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class u99 extends y6a {
+    public final w99 f2;
+    public final o6a[] g2;
+    public final x99 h2;
 
-    public u99(v99 v99Var, Context context) {
-        super(context);
-        this.b = v99Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        uub.X(textView, wtb.G6, v99Var.getResourceProvider());
-        textView.setText(of6.M0(2131751307, null));
-        addView(textView, sye.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new bm(ol.M(24.0f), this);
+    public u99(x99 x99Var, x99 x99Var2, Activity activity, Integer num, w99 w99Var, o6a[] o6aVarArr) {
+        super(x99Var2, activity, false, num, 2, null);
+        this.h2 = x99Var;
+        this.f2 = w99Var;
+        this.g2 = o6aVarArr;
     }
 
-    public final void a(boolean z) {
-        v99 v99Var = this.b;
-        String S = gw6.d0(v99.c0(v99Var)).S();
-        bm bmVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                bmVar.j(Long.parseLong(S.substring(9)), z);
-                return;
-            } catch (Exception unused) {
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        if (l != null) {
+            x99 x99Var = this.h2;
+            i = ((e) x99Var).currentAccount;
+            iw6 d0 = iw6.d0(i);
+            d0.d2("animated_" + l);
+            this.f2.a(true);
+            o6a o6aVar = this.g2[0];
+            if (o6aVar != null) {
+                x99Var.n = null;
+                o6aVar.dismiss();
             }
         }
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) gw6.d0(v99.d0(v99Var)).r.get(S);
-        if (tL_availableReaction != null) {
-            bmVar.i(tL_availableReaction.static_icon, z);
+    }
+
+    @Override
+    public final void q(h6a h6aVar, ga9 ga9Var) {
+        int i;
+        x99 x99Var = this.h2;
+        i = ((e) x99Var).currentAccount;
+        iw6.d0(i).d2(ga9Var.f);
+        this.f2.a(true);
+        o6a o6aVar = this.g2[0];
+        if (o6aVar != null) {
+            x99Var.n = null;
+            o6aVar.dismiss();
         }
-    }
-
-    public final void b() {
-        int width = getWidth();
-        bm bmVar = this.a;
-        bmVar.setBounds((width - bmVar.s) - ol.M(21.0f), (getHeight() - bmVar.s) / 2, getWidth() - ol.M(21.0f), (getHeight() + bmVar.s) / 2);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), 1073741824));
     }
 }

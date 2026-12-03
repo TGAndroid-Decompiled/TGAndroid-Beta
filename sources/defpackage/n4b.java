@@ -1,72 +1,69 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-public final class n4b extends aec {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class n4b extends bf0 {
+    public eva H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
 
-    static {
-        aec.h(new aec());
+    public n4b(Context context, Context context2) {
+        super(context);
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = a10.e(context2, 2131231617);
     }
 
     @Override
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        boolean z2;
-        int i;
-        int i2;
-        int i3;
-        o4b o4bVar = (o4b) view;
-        ImageView imageView = o4bVar.b;
-        un unVar = o4bVar.a;
-        int i4 = o4bVar.c;
-        int i5 = becVar.d;
-        if (i4 == i5) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final void dispatchDraw(Canvas canvas) {
+        n4b n4bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        eva evaVar = this.H;
+        if (evaVar == null) {
+            evaVar = eva.e(this);
+            this.H = evaVar;
         }
-        o4bVar.c = i5;
-        unVar.c(becVar.m, z2, true);
-        if (becVar.r) {
-            i = wtb.o6;
+        if (evaVar != null) {
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.I.rewind();
+            this.I.addRoundRect(rectF, pl.M(24.0f), pl.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            n4bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, n4bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
         } else {
-            i = wtb.G6;
+            n4bVar = this;
+            canvas2 = canvas;
         }
-        wtb.u0(i);
-        if (becVar.r) {
-            i2 = wtb.o6;
-        } else {
-            i2 = wtb.G6;
-        }
-        uub.U(unVar, i2, null);
-        if (becVar.r) {
-            i3 = wtb.o6;
-        } else {
-            i3 = wtb.G6;
-        }
-        uub.s(imageView, i3, null, PorterDuff.Mode.SRC_IN);
-        float f = 180.0f;
-        if (z2) {
-            ViewPropertyAnimator animate = imageView.animate();
-            if (becVar.f) {
-                f = 0.0f;
-            }
-            animate.rotation(f).setDuration(340L).setInterpolator(j63.h);
-        } else {
-            if (becVar.f) {
-                f = 0.0f;
-            }
-            imageView.setRotation(f);
-        }
-        o4bVar.d = z;
-        o4bVar.setWillNotDraw(!z);
+        int width = n4bVar.getWidth();
+        Drawable drawable = n4bVar.K;
+        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (n4bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + n4bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + n4bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
     @Override
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new o4b(context);
+    public final void onAttachedToWindow() {
+        eva evaVar = this.H;
+        if (evaVar != null) {
+            evaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        eva evaVar = this.H;
+        if (evaVar != null) {
+            evaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

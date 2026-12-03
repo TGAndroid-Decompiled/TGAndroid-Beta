@@ -26,7 +26,7 @@ public abstract class lxd {
         boolean z2;
         int i5;
         boolean z3;
-        us usVar;
+        vs vsVar;
         int i6;
         int i7;
         int i8;
@@ -72,8 +72,8 @@ public abstract class lxd {
         if (i == 2) {
             String string = typedArray.getString(i2);
             String string2 = typedArray.getString(i3);
-            p68[] c = d2f.c(string);
-            p68[] c2 = d2f.c(string2);
+            q68[] c = d2f.c(string);
+            q68[] c2 = d2f.c(string2);
             if (c == null) {
                 if (c2 == null) {
                     return null;
@@ -85,14 +85,14 @@ public abstract class lxd {
                 if (d2f.a(c, c2)) {
                     return PropertyValuesHolder.ofObject(str, (TypeEvaluator) obj, c, c2);
                 }
-                throw new InflateException(ig4.q(" Can't morph from ", string, " to ", string2));
+                throw new InflateException(en4.q(" Can't morph from ", string, " to ", string2));
             }
             return PropertyValuesHolder.ofObject(str, (TypeEvaluator) obj, c);
         }
         if (i == 3) {
-            usVar = us.a;
+            vsVar = vs.a;
         } else {
-            usVar = null;
+            vsVar = null;
         }
         if (z3) {
             if (z) {
@@ -150,8 +150,8 @@ public abstract class lxd {
             }
             propertyValuesHolder = PropertyValuesHolder.ofInt(str, i6);
         }
-        if (propertyValuesHolder != null && usVar != null) {
-            propertyValuesHolder.setEvaluator(usVar);
+        if (propertyValuesHolder != null && vsVar != null) {
+            propertyValuesHolder.setEvaluator(vsVar);
         }
         return propertyValuesHolder;
     }
@@ -179,8 +179,8 @@ public abstract class lxd {
         int i7;
         boolean z2;
         int i8;
-        TypedArray d = k8f.d(resources, theme, attributeSet, oe0.h);
-        TypedArray d2 = k8f.d(resources, theme, attributeSet, oe0.l);
+        TypedArray d = k8f.d(resources, theme, attributeSet, pe0.h);
+        TypedArray d2 = k8f.d(resources, theme, attributeSet, pe0.l);
         if (objectAnimator == null) {
             valueAnimator = new ValueAnimator();
         } else {

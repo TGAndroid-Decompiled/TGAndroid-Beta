@@ -1,4 +1,4 @@
 package defpackage;
 public abstract class cnd {
-    public static final hu5 a = new hu5("NULL");
+    public static final ju5 a = new ju5("NULL");
 }

@@ -77,16 +77,16 @@ public abstract class pod {
                     long d4 = d(40, bArr3);
                     if (b5 != 3) {
                         if (b6 != 4 && b6 != 5) {
-                            xt3.e(cn9.k(b6, "SNTP: Untrusted mode: "));
+                            yt3.e(ep9.j(b6, "SNTP: Untrusted mode: "));
                         } else if (i3 != 0 && i3 <= 15) {
                             if (d4 == 0) {
-                                xt3.e("SNTP: Zero transmitTime");
+                                yt3.e("SNTP: Zero transmitTime");
                             }
                         } else {
-                            xt3.e(cn9.k(i3, "SNTP: Untrusted stratum: "));
+                            yt3.e(ep9.j(i3, "SNTP: Untrusted stratum: "));
                         }
                     } else {
-                        xt3.e("SNTP: Unsynchronized server");
+                        yt3.e("SNTP: Unsynchronized server");
                     }
                     long j6 = (j5 + (((d4 - j5) + (d3 - d2)) / 2)) - elapsedRealtime2;
                     datagramSocket.close();

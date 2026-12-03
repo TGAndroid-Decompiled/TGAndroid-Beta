@@ -1,39 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
 import android.view.View;
-public final class ic0 extends View {
-    public gc0 a;
-    public final tm b;
-    public boolean c;
-    public boolean d;
-    public final x45 e;
-    public Drawable f;
-    public Drawable h;
-    public boolean n;
-    public Paint r;
-    public Paint s;
-    public boolean w;
-    public final lc0 x;
+import java.util.ArrayList;
+public final class ic0 extends mc9 {
+    public final ArrayList f3;
+    public final int g3;
+    public int h3;
+    public final wr i3;
+    public hc0 j3;
+    public final mc0 k3;
 
-    public ic0(lc0 lc0Var, Context context) {
-        super(context);
-        this.x = lc0Var;
-        tm tmVar = new tm(400L, ol.H);
-        this.b = tmVar;
-        this.e = new x45();
-        tmVar.a = this;
+    public ic0(mc0 mc0Var, Activity activity) {
+        super(activity, null);
+        this.k3 = mc0Var;
+        this.f3 = new ArrayList();
+        this.g3 = 200;
+        this.h3 = -1;
+        w86 w86Var = new w86();
+        w86Var.i1(0);
+        setLayoutManager(w86Var);
+        for (int i = 0; i < 7; i++) {
+            ?? obj = new Object();
+            int i2 = this.g3;
+            this.g3 = i2 + 1;
+            obj.a = i2;
+            int[] iArr = mc0.d0[i];
+            obj.c = iArr[0];
+            obj.d = iArr[1];
+            obj.e = iArr[2];
+            obj.f = iArr[3];
+            this.f3.add(obj);
+        }
+        for (int i3 = 0; i3 < 30; i3++) {
+            ?? obj2 = new Object();
+            int i4 = this.g3;
+            this.g3 = i4 + 1;
+            obj2.a = i4;
+            int[] iArr2 = mc0.e0[i3];
+            obj2.c = iArr2[0];
+            obj2.d = iArr2[1];
+            obj2.e = 0;
+            obj2.f = 0;
+            obj2.b = true;
+            this.f3.add(obj2);
+        }
+        setPadding(pl.M(4.0f), 0, pl.M(4.0f), 0);
+        setClipToPadding(false);
+        this.g1 = true;
+        setOnItemClickListener(new u(this, (byte) 6));
+        wr wrVar = new wr(this, (byte) 1);
+        this.i3 = wrVar;
+        setAdapter(wrVar);
+        setOverScrollMode(1);
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ic0.onDraw(android.graphics.Canvas):void");
+    public final void G1(hc0 hc0Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.f3;
+            if (i < arrayList.size()) {
+                if (((hc0) arrayList.get(i)).equals(hc0Var)) {
+                    this.h3 = ((hc0) arrayList.get(i)).a;
+                    break;
+                }
+                i++;
+            } else {
+                this.j3 = hc0Var;
+                this.h3 = 1;
+                break;
+            }
+        }
+        this.i3.f();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
+        int size = View.MeasureSpec.getSize(i) / this.i3.b();
+        mc0 mc0Var = this.k3;
+        mc0Var.Q = size;
+        if (size < pl.M(39.0f)) {
+            mc0Var.Q = pl.M(39.0f);
+        } else if (mc0Var.Q > pl.M(150.0f)) {
+            mc0Var.Q = pl.M(48.0f);
+        }
+        super.onMeasure(i, i2);
     }
 }

@@ -28,16 +28,16 @@ public abstract class hud {
         }
     }
 
-    public static mse b(int i, int i2, ej0 ej0Var, String str, kve kveVar) {
+    public static mse b(int i, int i2, fj0 fj0Var, String str, kve kveVar) {
         try {
             tte s = mue.s();
-            int i3 = ej0Var.a;
+            int i3 = fj0Var.a;
             s.b();
             mue.r((mue) s.b, i3);
-            String str2 = ej0Var.c;
+            String str2 = fj0Var.c;
             s.b();
             mue.o((mue) s.b, str2);
-            int i4 = ej0Var.b;
+            int i4 = fj0Var.b;
             if (i4 != 0) {
                 s.b();
                 mue.p((mue) s.b, i4);

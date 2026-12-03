@@ -1,80 +1,64 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 public final class vw6 {
-    public static final vw6 f = new vw6(new uw6());
-    public static final String g;
-    public static final String h;
     public static final String i;
     public static final String j;
     public static final String k;
-    public final long a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final float e;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final os5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final ks5 g;
+    public final byte[] h;
 
     static {
-        String str = gic.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
+        String str = hic.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
     public vw6(uw6 uw6Var) {
-        long j2 = uw6Var.a;
-        long j3 = uw6Var.b;
-        long j4 = uw6Var.c;
-        float f2 = uw6Var.d;
-        float f3 = uw6Var.e;
-        this.a = j2;
-        this.b = j3;
-        this.c = j4;
-        this.d = f2;
-        this.e = f3;
-    }
-
-    public final uw6 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        return obj;
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        vw6 vw6Var = f;
-        long j2 = vw6Var.a;
-        long j3 = this.a;
-        if (j3 != j2) {
-            bundle.putLong(g, j3);
+        boolean z;
+        byte[] bArr;
+        if (uw6Var.f && uw6Var.b == null) {
+            z = false;
+        } else {
+            z = true;
         }
-        long j4 = vw6Var.b;
-        long j5 = this.b;
-        if (j5 != j4) {
-            bundle.putLong(h, j5);
+        v2f.p(z);
+        UUID uuid = uw6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = uw6Var.b;
+        this.c = uw6Var.c;
+        this.d = uw6Var.d;
+        this.f = uw6Var.f;
+        this.e = uw6Var.e;
+        this.g = uw6Var.g;
+        byte[] bArr2 = uw6Var.h;
+        if (bArr2 != null) {
+            bArr = Arrays.copyOf(bArr2, bArr2.length);
+        } else {
+            bArr = null;
         }
-        long j6 = vw6Var.c;
-        long j7 = this.c;
-        if (j7 != j6) {
-            bundle.putLong(i, j7);
-        }
-        float f2 = vw6Var.d;
-        float f3 = this.d;
-        if (f3 != f2) {
-            bundle.putFloat(j, f3);
-        }
-        float f4 = vw6Var.e;
-        float f5 = this.e;
-        if (f5 != f4) {
-            bundle.putFloat(k, f5);
-        }
-        return bundle;
+        this.h = bArr;
     }
 
     public final boolean equals(Object obj) {
@@ -85,7 +69,7 @@ public final class vw6 {
             return false;
         }
         vw6 vw6Var = (vw6) obj;
-        if (this.a == vw6Var.a && this.b == vw6Var.b && this.c == vw6Var.c && this.d == vw6Var.d && this.e == vw6Var.e) {
+        if (this.a.equals(vw6Var.a) && Objects.equals(this.b, vw6Var.b) && Objects.equals(this.c, vw6Var.c) && this.d == vw6Var.d && this.f == vw6Var.f && this.e == vw6Var.e && this.g.equals(vw6Var.g) && Arrays.equals(this.h, vw6Var.h)) {
             return true;
         }
         return false;
@@ -93,22 +77,15 @@ public final class vw6 {
 
     public final int hashCode() {
         int i2;
-        long j2 = this.a;
-        long j3 = this.b;
-        long j4 = this.c;
-        int i3 = ((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31;
-        float f2 = this.d;
-        int i4 = 0;
-        if (f2 != 0.0f) {
-            i2 = Float.floatToIntBits(f2);
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        if (uri != null) {
+            i2 = uri.hashCode();
         } else {
             i2 = 0;
         }
-        int i5 = (i3 + i2) * 31;
-        float f3 = this.e;
-        if (f3 != 0.0f) {
-            i4 = Float.floatToIntBits(f3);
-        }
-        return i5 + i4;
+        int hashCode2 = this.c.hashCode();
+        int hashCode3 = this.g.hashCode();
+        return Arrays.hashCode(this.h) + ((hashCode3 + ((((((((hashCode2 + ((hashCode + i2) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
     }
 }

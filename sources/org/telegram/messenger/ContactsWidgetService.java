@@ -11,7 +11,7 @@ public class ContactsWidgetService extends RemoteViewsService {
         Context applicationContext = getApplicationContext();
         ?? obj = new Object();
         obj.a = new ArrayList();
-        obj.g = new zl6();
+        obj.g = new bm6();
         obj.b = applicationContext;
         wtb.S(applicationContext);
         boolean z = false;

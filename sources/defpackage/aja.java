@@ -1,47 +1,34 @@
 package defpackage;
+public final class aja extends lp {
+    public final byte c;
+    public final zja d;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class aja extends ed9 {
-    public final byte a;
-    public final yja b;
-
-    public aja(yja yjaVar, byte b) {
-        this.a = b;
-        this.b = yjaVar;
+    public aja(zja zjaVar, byte b) {
+        this.c = b;
+        this.d = zjaVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        x21 x21Var;
-        byte b = this.a;
-        yja yjaVar = this.b;
+    public final int i(int i) {
+        byte b = this.c;
+        zja zjaVar = this.d;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    yjaVar.P0();
-                    yjaVar.h2 = yjaVar.g2;
+                if (i != 0) {
+                    return 1;
                 }
-                t31 t31Var = t31.x;
-                if (t31Var != null && (x21Var = t31Var.e) != null && (x21Var.getParent() instanceof View) && ((View) t31.x.e.getParent()).getParent() == yjaVar.s1) {
-                    t31.e();
-                    return;
-                }
-                return;
+                return zjaVar.y1.J;
             case 1:
-                if (i2 != 0) {
-                    yjaVar.P0();
-                    yjaVar.h2 = yjaVar.g2;
-                    return;
+                wja wjaVar = zjaVar.D1;
+                if (i != wjaVar.x && i != wjaVar.y && i != wjaVar.E && i != wjaVar.G && wjaVar.d(i) != 0) {
+                    return 1;
                 }
-                return;
+                return 4;
             default:
-                if (i2 != 0) {
-                    yjaVar.P0();
-                    yjaVar.h2 = yjaVar.g2;
-                    return;
+                if (i != 0) {
+                    return 1;
                 }
-                return;
+                return zjaVar.z1.J;
         }
     }
 }

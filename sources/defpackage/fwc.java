@@ -1,42 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class fwc extends TextView {
-    public final hqc a;
-    public final y65 b;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class fwc implements View.OnAttachStateChangeListener {
+    public final xj5 a;
+    public final TL_wallet.walletTransaction[] b;
+    public final ewc c;
+    public final int d;
+    public final jic e;
+    public final mp7[] f;
+    public final String[] h;
+    public final boolean[] n;
 
-    public fwc(Context context, y65 y65Var) {
-        super(context);
-        this.b = y65Var;
-        this.a = new hqc(this, (byte) 12);
+    public fwc(xj5 xj5Var, TL_wallet.walletTransaction[] wallettransactionArr, ewc ewcVar, int i, jic jicVar, mp7[] mp7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = xj5Var;
+        this.b = wallettransactionArr;
+        this.c = ewcVar;
+        this.d = i;
+        this.e = jicVar;
+        this.f = mp7VarArr;
+        this.h = strArr;
+        this.n = zArr;
     }
 
-    public final void a() {
-        String M0;
-        hqc hqcVar = this.a;
-        removeCallbacks(hqcVar);
-        int k = this.b.k();
-        if (k > 0) {
-            M0 = of6.a0(null, null, 2131742577, y65.a(k));
-        } else {
-            M0 = of6.M0(2131742576, null);
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        ewc ewcVar = this.c;
+        if (ewcVar != null) {
+            int i = this.d;
+            es7.f(i).b(ewcVar, es7.c4);
+            es7.f(i).b(ewcVar, es7.d4);
         }
-        setText(M0);
-        if (k > 0 && isAttachedToWindow()) {
-            postDelayed(hqcVar, 1000L);
+        jic jicVar = this.e;
+        if (jicVar != null) {
+            this.f[0].n(new tyb(jicVar, this.h, this.n, (byte) 27));
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    public final void onViewDetachedFromWindow(View view) {
+        ewc ewcVar = this.c;
+        if (ewcVar != null) {
+            int i = this.d;
+            es7.f(i).n(ewcVar, es7.c4);
+            es7.f(i).n(ewcVar, es7.d4);
+        }
     }
 }

@@ -1,99 +1,99 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.Window;
-import java.lang.ref.WeakReference;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.RelativeLayout;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
-public final class a66 {
-    public final byte a = 1;
+public final class a66 extends RelativeLayout {
+    public gu5 a;
     public boolean b;
-    public boolean c;
-    public final Object d;
+    public final LaunchActivity c;
 
-    public a66(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    public a66(LaunchActivity launchActivity, LaunchActivity launchActivity2) {
+        super(launchActivity2);
+        this.c = launchActivity;
+        this.a = gu5.e;
+        p35 p35Var = new p35(this, (byte) 24);
+        WeakHashMap weakHashMap = knc.a;
+        cnc.i(this, p35Var);
     }
 
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                return;
-            default:
-                b(false);
-                this.c = true;
-                return;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        ActionBarLayout actionBarLayout = this.c.q0;
+        if (actionBarLayout != null) {
+            actionBarLayout.P(canvas, this);
         }
+        super.dispatchDraw(canvas);
     }
 
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        int i2 = 8;
-        Object obj = this.d;
-        int i3 = 1;
-        boolean z2 = true;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.C1;
-                        int i4 = launchActivity.B1;
-                        if (!z) {
-                            i3 = -1;
-                        }
-                        int i5 = i4 + i3;
-                        launchActivity.B1 = i5;
-                        z56 z56Var = launchActivity.v0;
-                        if (z56Var != null) {
-                            if (i5 <= 0) {
-                                i2 = 0;
-                            }
-                            z56Var.setVisibility(i2);
-                        }
-                        launchActivity.getWindow();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    cjc cjcVar = (cjc) obj;
-                    if (z) {
-                        i = cjcVar.b + 1;
-                        cjcVar.b = i;
-                    } else {
-                        i = cjcVar.b - 1;
-                        cjcVar.b = i;
-                    }
-                    if (i <= 0) {
-                        z2 = false;
-                    }
-                    if (cjcVar.a != z2) {
-                        cjcVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((dzb) cjcVar.c).b).get();
-                        if (window != null) {
-                            View decorView = window.getDecorView();
-                            if (!z2) {
-                                i2 = 0;
-                            }
-                            decorView.setVisibility(i2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredWidth = getMeasuredWidth();
+        getMeasuredHeight();
+        LaunchActivity launchActivity = this.c;
+        if (!launchActivity.N0) {
+            gu5 gu5Var = this.a;
+            int m1 = pl.m1(measuredWidth, gu5Var.a, gu5Var.c);
+            launchActivity.p0.getView().layout(0, 0, launchActivity.p0.getView().getMeasuredWidth(), launchActivity.p0.getView().getMeasuredHeight());
+            launchActivity.r0.getView().layout(m1, 0, launchActivity.r0.getView().getMeasuredWidth() + m1, launchActivity.r0.getView().getMeasuredHeight());
+        } else {
+            launchActivity.p0.getView().layout(0, 0, launchActivity.p0.getView().getMeasuredWidth(), launchActivity.p0.getView().getMeasuredHeight());
         }
+        int measuredWidth2 = (measuredWidth - launchActivity.q0.getView().getMeasuredWidth()) / 2;
+        int M = pl.M(8.0f) + this.a.b;
+        launchActivity.q0.getView().layout(measuredWidth2, M, launchActivity.q0.getView().getMeasuredWidth() + measuredWidth2, launchActivity.q0.getView().getMeasuredHeight() + M);
+        x91 x91Var = launchActivity.u0;
+        x91Var.layout(0, 0, x91Var.getMeasuredWidth(), launchActivity.u0.getMeasuredHeight());
+        FrameLayout frameLayout = launchActivity.t0;
+        frameLayout.layout(0, 0, frameLayout.getMeasuredWidth(), launchActivity.t0.getMeasuredHeight());
     }
 
-    public a66(cjc cjcVar) {
-        this.d = cjcVar;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        this.b = true;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        String str = LaunchActivity.C1;
+        boolean z2 = pl.E;
+        LaunchActivity launchActivity = this.c;
+        if (!z2 && (!pl.P1() || launchActivity.getResources().getConfiguration().orientation == 2)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z == launchActivity.N0 && !launchActivity.O0) {
+            launchActivity.O0 = true;
+            pl.e3(new sc5(this, (byte) 27));
+        }
+        if (!launchActivity.N0) {
+            gu5 gu5Var = this.a;
+            int m1 = pl.m1(size, gu5Var.a, gu5Var.c);
+            launchActivity.p0.getView().measure(View.MeasureSpec.makeMeasureSpec(m1, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+            launchActivity.r0.getView().measure(View.MeasureSpec.makeMeasureSpec(size - m1, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        } else {
+            launchActivity.p0.getView().measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        }
+        launchActivity.u0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        launchActivity.t0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        ViewGroup view = launchActivity.q0.getView();
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(500.0f), size - pl.M(16.0f)), 1073741824);
+        gu5 gu5Var2 = this.a;
+        view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(((size2 - gu5Var2.b) - gu5Var2.d) - pl.M(16.0f), 1073741824));
+        this.b = false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.b) {
+            return;
+        }
+        super.requestLayout();
     }
 }

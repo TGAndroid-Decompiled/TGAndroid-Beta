@@ -1,23 +1,35 @@
 package defpackage;
 
-import java.io.OutputStream;
-public final class f61 extends OutputStream {
-    public final String toString() {
-        return "ByteStreams.nullOutputStream()";
+import java.nio.ByteBuffer;
+import java.nio.channels.ByteChannel;
+public final class f61 implements ByteChannel {
+    public ByteBuffer a;
+
+    @Override
+    public final boolean isOpen() {
+        return true;
     }
 
     @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        v2f.n(i, i2 + i, bArr.length);
+    public final int read(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        ByteBuffer byteBuffer2 = this.a;
+        if (byteBuffer2.remaining() <= 0) {
+            return -1;
+        }
+        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
+        byteBuffer2.position(byteBuffer2.position() + remaining);
+        return remaining;
     }
 
     @Override
-    public final void write(byte[] bArr) {
-        bArr.getClass();
+    public final int write(ByteBuffer byteBuffer) {
+        int remaining = byteBuffer.remaining();
+        this.a.put(byteBuffer);
+        return remaining;
     }
 
     @Override
-    public final void write(int i) {
+    public final void close() {
     }
 }

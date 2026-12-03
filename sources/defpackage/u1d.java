@@ -1,13 +1,23 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.RectF;
-public final class u1d {
-    public final RectF a;
-    public final Matrix b;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class u1d extends BitmapDrawable {
+    public final List a;
 
-    public u1d(RectF rectF, Matrix matrix) {
-        this.a = rectF;
-        this.b = matrix;
+    public u1d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
+    }
+
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
+        }
+        if (list != null && !list.isEmpty()) {
+            return new u1d(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

@@ -1,76 +1,21 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.res.Configuration;
-import android.os.Bundle;
-public class ly6 extends rh3 {
-    public boolean B0 = false;
-    public pp C0;
-    public zz6 D0;
+import java.util.Comparator;
+public final class ly6 implements Comparator {
+    public static final ly6 b = new ly6((byte) 0);
+    public static final ly6 c = new ly6((byte) 1);
+    public static final ly6 d = new ly6((byte) 2);
+    public static final ly6 e = new ly6((byte) 3);
+    public static final ly6 f = new ly6((byte) 12);
+    public static final ly6 h = new ly6((byte) 13);
+    public final byte a;
 
-    public ly6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    public ly6(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final Dialog P() {
-        if (this.B0) {
-            hz6 hz6Var = new hz6(n());
-            this.C0 = hz6Var;
-            Q();
-            hz6Var.f(this.D0);
-        } else {
-            ky6 ky6Var = new ky6(n());
-            this.C0 = ky6Var;
-            Q();
-            ky6Var.h(this.D0);
-        }
-        return this.C0;
-    }
-
-    public final void Q() {
-        zz6 zz6Var = this.D0;
-        if (zz6Var == null) {
-            Bundle bundle = this.f;
-            if (bundle != null) {
-                zz6Var = zz6.b(bundle.getBundle("selector"));
-                this.D0 = zz6Var;
-            }
-            if (zz6Var == null) {
-                this.D0 = zz6.c;
-            }
-        }
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        int a;
-        this.V = true;
-        pp ppVar = this.C0;
-        if (ppVar == null) {
-            return;
-        }
-        int i = -2;
-        if (this.B0) {
-            hz6 hz6Var = (hz6) ppVar;
-            Context context = hz6Var.n;
-            if (!context.getResources().getBoolean(2131034115)) {
-                a = -1;
-            } else {
-                a = h0f.a(context);
-            }
-            if (!context.getResources().getBoolean(2131034115)) {
-                i = -1;
-            }
-            hz6Var.getWindow().setLayout(a, i);
-            return;
-        }
-        ky6 ky6Var = (ky6) ppVar;
-        ky6Var.getWindow().setLayout(h0f.a(ky6Var.getContext()), -2);
+    public final int compare(java.lang.Object r6, java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ly6.compare(java.lang.Object, java.lang.Object):int");
     }
 }

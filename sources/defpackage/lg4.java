@@ -4,162 +4,166 @@ import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
-public class lg4 extends u86 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final lc9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
+public class lg4 extends n95 {
+    public final SparseArray Q;
+    public int R;
     public int S;
-    public final boolean T;
+    public int T;
+    public final int U;
+    public final mc9 V;
+    public boolean W;
+    public boolean X;
 
-    public lg4(int i, int i2, lc9 lc9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = lc9Var;
-        this.M = i;
+    public lg4(int i, nc5 nc5Var) {
+        super(i, false);
+        this.Q = new SparseArray();
+        this.R = -1;
+        this.W = true;
+        this.X = true;
+        this.V = nc5Var;
+        this.U = 0;
     }
 
-    @Override
-    public final void O(View view) {
-        od9 U;
-        if (this.T) {
-            lc9 lc9Var = this.N;
-            View G = lc9Var.G(view);
-            if (G == null) {
-                U = null;
-            } else {
-                U = lc9Var.U(G);
-            }
-            if (U.b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((ad9) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
-        }
-        super.O(view);
+    public boolean A1() {
+        return true;
     }
 
     @Override
     public final void P() {
-        this.I.clear();
-        o1();
+        this.Q.clear();
+        z1();
     }
 
     @Override
     public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
+        super.U(recyclerView, i, i2);
+        z1();
     }
 
     @Override
     public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
+        this.Q.clear();
+        z1();
+        super.V(recyclerView);
     }
 
     @Override
     public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
+        super.W(recyclerView, i, i2);
+        z1();
     }
 
     @Override
     public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
+        super.X(recyclerView, i, i2);
+        z1();
     }
 
     @Override
     public final void Y() {
-        o1();
+        z1();
     }
 
     @Override
     public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
+        super.Z(recyclerView, i, i2, obj);
+        z1();
     }
 
     @Override
-    public final void c0(dj2 dj2Var, ld9 ld9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
+    public final void c0(ej2 ej2Var, md9 md9Var, int i, int i2) {
+        int i3 = this.S;
+        this.T = View.MeasureSpec.getSize(i);
         int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
+        this.S = size;
         if (i3 != size) {
-            o1();
+            z1();
         }
-        super.c0(dj2Var, ld9Var, i, i2);
+        super.c0(ej2Var, md9Var, i, i2);
     }
 
     @Override
     public final boolean e() {
-        return this.Q;
+        return this.X;
     }
 
-    public final void o1() {
-        lc9 lc9Var;
-        rc9 adapter;
-        if (this.K <= 0 || (adapter = (lc9Var = this.N).getAdapter()) == null) {
-            return;
+    @Override
+    public final void v1(int i, View view, boolean z) {
+        if (this.V.H(view).b() == A() - 1) {
+            ((ViewGroup.MarginLayoutParams) ((bd9) view.getLayoutParams())).height = Math.max(this.R, 0);
         }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            od9 od9Var = (od9) sparseArray.get(d, null);
-            if (od9Var == null) {
-                od9Var = adapter.a(lc9Var, d);
-                View view = od9Var.a;
-                sparseArray.put(d, od9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
-                }
-            }
-            View view2 = od9Var.a;
-            if (this.P) {
-                adapter.t(od9Var, i3);
-            }
-            ad9 ad9Var = (ad9) view2.getLayoutParams();
-            view2.measure(zc9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) ad9Var).leftMargin + ((ViewGroup.MarginLayoutParams) ad9Var).rightMargin, ((ViewGroup.MarginLayoutParams) ad9Var).width), zc9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) ad9Var).topMargin + ((ViewGroup.MarginLayoutParams) ad9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) ad9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (z) {
-                if (i >= i4 + i2) {
+        super.v1(i, view, z);
+    }
+
+    public final void z1() {
+        mc9 mc9Var;
+        sc9 adapter;
+        int i;
+        mc9 mc9Var2;
+        if (this.S > 0 && A1() && (adapter = (mc9Var = this.V).getAdapter()) != null) {
+            int i2 = this.J;
+            boolean z = true;
+            int b = adapter.b() - 1;
+            lp lpVar = this.O;
+            boolean z2 = true;
+            int i3 = 0;
+            int i4 = 0;
+            int i5 = 0;
+            while (true) {
+                i = this.U;
+                if (i3 < b) {
+                    int i6 = lpVar.i(i3);
+                    i4 += i6;
+                    if (i6 == i2 || i4 > i2) {
+                        z2 = z;
+                        i4 = i6;
+                    }
+                    if (!z2) {
+                        mc9Var2 = mc9Var;
+                    } else {
+                        int d = adapter.d(i3);
+                        SparseArray sparseArray = this.Q;
+                        pd9 pd9Var = (pd9) sparseArray.get(d, null);
+                        if (pd9Var == null) {
+                            pd9Var = adapter.a(mc9Var, d);
+                            View view = pd9Var.a;
+                            sparseArray.put(d, pd9Var);
+                            if (view.getLayoutParams() == null) {
+                                view.setLayoutParams(n());
+                            }
+                        }
+                        View view2 = pd9Var.a;
+                        if (this.W) {
+                            adapter.t(pd9Var, i3);
+                        }
+                        bd9 bd9Var = (bd9) view2.getLayoutParams();
+                        mc9Var2 = mc9Var;
+                        view2.measure(ad9.s(d(), this.T, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) bd9Var).leftMargin + ((ViewGroup.MarginLayoutParams) bd9Var).rightMargin, ((ViewGroup.MarginLayoutParams) bd9Var).width), ad9.s(this.X, this.S, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) bd9Var).topMargin + ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) bd9Var).height));
+                        i5 += view2.getMeasuredHeight();
+                        if (i5 >= (this.S - i) - mc9Var2.getPaddingBottom()) {
+                            break;
+                        }
+                        z2 = false;
+                    }
+                    i3++;
+                    mc9Var = mc9Var2;
+                    z = true;
+                } else {
+                    mc9Var2 = mc9Var;
                     break;
                 }
-            } else if (i >= i4) {
-                break;
             }
-        }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - lc9Var.getPaddingBottom()) + i2);
-        } else {
-            this.J = Math.max(i5, (i6 - this.M) - lc9Var.getPaddingBottom());
+            this.R = Math.max(0, ((this.S - i5) - i) - mc9Var2.getPaddingBottom());
         }
     }
 
-    public lg4(int i, lc9 lc9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = lc9Var;
-        this.M = i;
+    public lg4(int i, int i2, mc9 mc9Var) {
+        super(i);
+        this.Q = new SparseArray();
+        this.R = -1;
+        this.W = true;
+        this.X = true;
+        this.V = mc9Var;
+        this.U = i2;
     }
 }

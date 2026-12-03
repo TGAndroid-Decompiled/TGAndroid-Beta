@@ -6,9 +6,9 @@ public final class etf {
     public long d;
     public final byte e;
 
-    public etf(uj8 uj8Var) {
-        this.e = uj8Var.a;
-        this.a = (Integer) uj8Var.b;
-        this.c = (Boolean) uj8Var.c;
+    public etf(vj8 vj8Var) {
+        this.e = vj8Var.a;
+        this.a = (Integer) vj8Var.b;
+        this.c = (Boolean) vj8Var.c;
     }
 }

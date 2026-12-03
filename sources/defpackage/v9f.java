@@ -7,9 +7,9 @@ public abstract class v9f {
     public static void a(Window window) {
         int i = Build.VERSION.SDK_INT;
         if (i >= 35) {
-            cqa.t(window);
+            dqa.t(window);
         } else if (i >= 30) {
-            cqa.s(window);
+            dqa.s(window);
         } else {
             View decorView = window.getDecorView();
             decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);

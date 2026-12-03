@@ -64,7 +64,7 @@ public final class zjd extends c4 {
     }
 
     public final String toString() {
-        return z00.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
+        return a10.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
     }
 
     @Override

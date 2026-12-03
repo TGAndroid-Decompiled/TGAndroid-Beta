@@ -1,261 +1,301 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.SparseArray;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import j$.util.Objects;
 import java.util.ArrayList;
-public final class goa extends tb9 {
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class goa extends lc9 {
+    public int F;
+    public final uoa H;
     public final Context c;
-    public final byte d;
-    public boolean e;
-    public final toa f;
+    public final int d;
+    public boolean r;
+    public String x;
+    public ga9 y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public boolean s = false;
+    public int w = 0;
+    public int E = -1;
+    public final doa G = new doa(this, (byte) 1);
 
-    public goa(toa toaVar, Context context, int i) {
-        this.f = toaVar;
+    public goa(uoa uoaVar, Context context) {
+        this.H = uoaVar;
         this.c = context;
-        this.d = i;
+        this.d = uoaVar.y1.getCurrentAccount();
+        C(true);
     }
 
     @Override
-    public final boolean D(od9 od9Var) {
+    public final boolean D(pd9 pd9Var) {
         return true;
     }
 
-    @Override
-    public final String F(int i) {
-        ArrayList arrayList = this.f.w1[this.d].e;
-        if (!arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (i <= ((sna) arrayList.get(i2)).b) {
-                    return ((sna) arrayList.get(i2)).a;
+    public final void E(ga9 ga9Var, String str) {
+        long j;
+        String str2;
+        if (TextUtils.equals(str, this.x)) {
+            ga9 ga9Var2 = this.y;
+            if (ga9Var2 == null) {
+                if (ga9Var == null) {
+                    return;
+                }
+            } else if (ga9Var2.equals(ga9Var)) {
+                return;
+            }
+        }
+        this.x = str;
+        this.y = ga9Var;
+        int i = this.E;
+        int i2 = this.d;
+        if (i >= 0) {
+            ConnectionsManager.getInstance(i2).cancelRequest(this.E, true);
+            this.E = -1;
+        }
+        this.n.clear();
+        this.h.clear();
+        this.f.clear();
+        int i3 = 0;
+        this.w = 0;
+        this.s = false;
+        this.r = true;
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        if (this.y == null) {
+            xy9 F1 = ah7.s1(i2).F1();
+            int i4 = F1.a;
+            ArrayList arrayList2 = F1.j;
+            ArrayList arrayList3 = new ArrayList();
+            if (!TextUtils.isEmpty(str)) {
+                String K3 = pl.K3(str.toLowerCase());
+                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                    wy9 wy9Var = (wy9) arrayList2.get(i5);
+                    long j2 = wy9Var.a;
+                    String str3 = null;
+                    if (j2 == 2666000) {
+                        str2 = qf6.M0(2131754237, null);
+                    } else if (j2 == ygc.h(i4).e()) {
+                        str2 = qf6.M0(2131748046, null);
+                        str3 = qf6.M0(2131745614, null);
+                    } else if (wy9Var.a >= 0) {
+                        str2 = mhc.r(ah7.s1(i4).X1(Long.valueOf(wy9Var.a)));
+                    } else {
+                        TLRPC.Chat M0 = ah7.s1(i4).M0(Long.valueOf(-wy9Var.a));
+                        if (M0 != null) {
+                            str2 = M0.title;
+                        } else {
+                            str2 = "";
+                        }
+                    }
+                    if (str2 != null) {
+                        String K32 = pl.K3(str2.toLowerCase());
+                        if (!K32.startsWith(K3) && !K32.contains(" ".concat(K3))) {
+                            if (str3 != null) {
+                                String K33 = pl.K3(str3.toLowerCase());
+                                if (K33.startsWith(K3) || K33.contains(" ".concat(K3))) {
+                                    arrayList3.add(wy9Var);
+                                }
+                            }
+                        } else {
+                            arrayList3.add(wy9Var);
+                        }
+                    }
                 }
             }
-            return ((sna) z00.g(1, arrayList)).a;
+            arrayList.addAll(arrayList3);
         }
-        return "";
-    }
-
-    @Override
-    public final void G(lc9 lc9Var, float f, int[] iArr) {
-        int measuredHeight = lc9Var.getChildAt(0).getMeasuredHeight();
-        float e = f * ((e() * measuredHeight) - (lc9Var.getMeasuredHeight() - lc9Var.getPaddingTop()));
-        iArr[0] = (int) (e / measuredHeight);
-        iArr[1] = ((int) e) % measuredHeight;
-    }
-
-    @Override
-    public final void J(lc9 lc9Var) {
-        if (this.e) {
-            this.e = false;
-            int i = 0;
-            for (int i2 = 0; i2 < lc9Var.getChildCount() && (i = toa.Q(lc9Var.getChildAt(i2))) == 0; i2++) {
+        while (true) {
+            pna[] pnaVarArr = this.H.n0;
+            if (i3 >= pnaVarArr.length) {
+                break;
             }
-            if (i == 0) {
-                this.f.L(this.d, lc9Var, true);
+            pna pnaVar = pnaVarArr[i3];
+            if (pnaVar.F == 11) {
+                pnaVar.w.e(true, true);
             }
+            i3++;
         }
+        if (this.y == null) {
+            f();
+        }
+        doa doaVar = this.G;
+        pl.r(doaVar);
+        if (this.y != null) {
+            j = 60;
+        } else {
+            j = 600;
+        }
+        pl.f3(doaVar, j);
     }
 
-    @Override
-    public final void K() {
-        this.e = true;
-        nna P = this.f.P(this.d);
-        if (P != null) {
-            toa.m1(P, null, false);
+    public final void F() {
+        if (TextUtils.isEmpty(this.x) && this.y == null) {
+            this.r = false;
+            return;
         }
+        TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+        int i = this.d;
+        tL_messages_search.peer = ah7.s1(i).j1(ygc.h(i).e());
+        tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        tL_messages_search.q = this.x;
+        ga9 ga9Var = this.y;
+        if (ga9Var != null) {
+            tL_messages_search.flags |= 8;
+            tL_messages_search.saved_reaction.add(ga9Var.g());
+        }
+        ArrayList arrayList = this.h;
+        if (arrayList.size() > 0) {
+            tL_messages_search.offset_id = ((u87) a10.g(1, arrayList)).f1();
+        }
+        tL_messages_search.limit = 10;
+        this.s = false;
+        int i2 = this.F + 1;
+        this.F = i2;
+        q49 q49Var = new q49(this, i2, tL_messages_search, (byte) 10);
+        if (this.y != null) {
+            pj7 a0 = pj7.a0(i);
+            a0.a.b(new cj7(a0, this.x, 0L, this.y.g(), 100, this.n.size(), false, new x55(this, q49Var, (byte) 2)));
+            return;
+        }
+        q49Var.run();
+    }
+
+    public final void G(boolean z) {
+        ArrayList arrayList;
+        CharSequence a0;
+        CharSequence charSequence;
+        pna[] pnaVarArr = this.H.n0;
+        ArrayList arrayList2 = this.f;
+        arrayList2.clear();
+        HashSet hashSet = new HashSet();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            if (i >= arrayList3.size()) {
+                break;
+            }
+            u87 u87Var = (u87) arrayList3.get(i);
+            if (u87Var != null && !hashSet.contains(Integer.valueOf(u87Var.f1()))) {
+                hashSet.add(Integer.valueOf(u87Var.f1()));
+                arrayList2.add(u87Var);
+            }
+            i++;
+        }
+        int i2 = 0;
+        while (true) {
+            arrayList = this.n;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            u87 u87Var2 = (u87) arrayList.get(i2);
+            if (u87Var2 != null && !hashSet.contains(Integer.valueOf(u87Var2.f1()))) {
+                hashSet.add(Integer.valueOf(u87Var2.f1()));
+                arrayList2.add(u87Var2);
+            }
+            i2++;
+        }
+        if (!z || !arrayList.isEmpty()) {
+            for (int i3 = 0; i3 < pnaVarArr.length; i3++) {
+                if (pnaVarArr[i3].F == 11 && arrayList2.isEmpty() && this.e.isEmpty()) {
+                    lva lvaVar = pnaVarArr[i3].w.d;
+                    if (this.y != null && TextUtils.isEmpty(this.x)) {
+                        String M0 = qf6.M0(2131747882, null);
+                        ga9 ga9Var = this.y;
+                        Paint.FontMetricsInt fontMetricsInt = pnaVarArr[i3].w.d.getPaint().getFontMetricsInt();
+                        if (!TextUtils.isEmpty(ga9Var.f)) {
+                            charSequence = ga9Var.f;
+                        } else {
+                            SpannableString spannableString = new SpannableString("😀");
+                            spannableString.setSpan(new pm(ga9Var.g, fontMetricsInt), 0, spannableString.length(), 17);
+                            charSequence = spannableString;
+                        }
+                        a0 = pl.I2(M0, charSequence, "%s");
+                    } else {
+                        a0 = qf6.a0(null, null, 2131747884, this.x);
+                    }
+                    lvaVar.setText(a0);
+                    pnaVarArr[i3].w.f.setVisibility(8);
+                    pnaVarArr[i3].w.e(false, true);
+                }
+            }
+        }
+        f();
     }
 
     @Override
     public final int b() {
-        int i;
-        int i2;
-        ioa[] ioaVarArr = this.f.w1;
-        byte b = this.d;
-        ioa ioaVar = ioaVarArr[b];
-        if (ioaVar.o) {
-            return ioaVar.e();
-        }
-        if (ioaVar.a.size() == 0 && !ioaVarArr[b].g) {
-            return 1;
-        }
-        if (ioaVarArr[b].a.size() == 0) {
-            ioa ioaVar2 = ioaVarArr[b];
-            boolean[] zArr = ioaVar2.i;
-            if ((!zArr[0] || !zArr[1]) && ioaVar2.l) {
-                return 0;
-            }
-        }
-        if (ioaVarArr[b].e() == 0) {
-            int size = ioaVarArr[b].c().size() + ioaVarArr[b].d();
-            if (size != 0) {
-                ioa ioaVar3 = ioaVarArr[b];
-                boolean[] zArr2 = ioaVar3.i;
-                if (!zArr2[0] || !zArr2[1]) {
-                    boolean z = ioaVar3.r;
-                    if (z) {
-                        i = ioaVar3.u;
-                    } else {
-                        i = ioaVar3.n;
-                    }
-                    if (i != 0) {
-                        if (z) {
-                            i2 = ioaVar3.u;
-                        } else {
-                            i2 = ioaVar3.n;
-                        }
-                        return i2 + size;
-                    }
-                    return size + 1;
+        return this.f.size() + this.e.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        int hash;
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                hash = Objects.hash(1, Long.valueOf(((wy9) arrayList.get(i)).a));
+            } else {
+                i -= arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (i < arrayList2.size()) {
+                    hash = Objects.hash(2, Long.valueOf(((u87) arrayList2.get(i)).Q1()), Integer.valueOf(((u87) arrayList2.get(i)).f1()));
                 }
-                return size;
             }
-            return size;
+            return hash;
         }
-        return Math.max(ioaVarArr[b].e(), ioaVarArr[b].c().size() + ioaVarArr[b].d());
+        return i;
     }
 
     @Override
     public final int d(int i) {
-        ioa[] ioaVarArr = this.f.w1;
-        byte b = this.d;
-        if (ioaVarArr[b].c.size() == 0 && !ioaVarArr[b].g) {
-            return 9;
-        }
-        ioa ioaVar = ioaVarArr[b];
-        int i2 = ioaVar.m;
-        if (i >= i2 && i < ioaVar.a.size() + i2) {
-            if (b != 2 && b != 4) {
-                return 7;
-            }
-            return 10;
-        }
-        return 8;
+        return 23;
     }
 
     @Override
-    public final int e() {
-        return this.f.w1[this.d].e();
-    }
-
-    @Override
-    public final void t(od9 od9Var, int i) {
+    public final void t(pd9 pd9Var, int i) {
         boolean z;
-        char c;
-        boolean z2;
-        char c2;
-        toa toaVar = this.f;
-        long j = toaVar.m1;
-        SparseArray[] sparseArrayArr = toaVar.c1;
-        ioa ioaVar = toaVar.w1[this.d];
-        ArrayList arrayList = ioaVar.a;
-        int i2 = od9Var.f;
-        View view = od9Var.a;
-        boolean z3 = false;
-        if (i2 != 7) {
-            if (i2 == 10 && (view instanceof jka)) {
-                jka jkaVar = (jka) view;
-                s87 s87Var = (s87) arrayList.get(i - ioaVar.m);
-                if (i != arrayList.size() - 1) {
-                    z2 = true;
+        if (i >= 0) {
+            View view = pd9Var.a;
+            if (view instanceof nh3) {
+                nh3 nh3Var = (nh3) view;
+                if (i + 1 < b()) {
+                    z = true;
                 } else {
-                    z2 = false;
+                    z = false;
                 }
-                jkaVar.f(s87Var, z2);
-                if (toaVar.F1) {
-                    if (s87.B0(s87Var.k) == j) {
-                        c2 = 0;
-                    } else {
-                        c2 = 1;
-                    }
-                    if (sparseArrayArr[c2].indexOfKey(s87Var.e1()) >= 0) {
-                        z3 = true;
-                    }
-                    jkaVar.e(z3, !toaVar.e1);
+                nh3Var.t2 = z;
+                ArrayList arrayList = this.e;
+                if (i < arrayList.size()) {
+                    wy9 wy9Var = (wy9) arrayList.get(i);
+                    nh3Var.f0(wy9Var.a, wy9Var.d, wy9Var.c(), false, false);
                     return;
                 }
-                jkaVar.e(false, !toaVar.e1);
-            }
-        } else if (!(view instanceof nka)) {
-        } else {
-            nka nkaVar = (nka) view;
-            s87 s87Var2 = (s87) arrayList.get(i - ioaVar.m);
-            if (i != arrayList.size() - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            nkaVar.c(s87Var2, z);
-            if (toaVar.F1) {
-                if (s87.B0(s87Var2.k) == j) {
-                    c = 0;
-                } else {
-                    c = 1;
+                int size = i - arrayList.size();
+                ArrayList arrayList2 = this.f;
+                if (size < arrayList2.size()) {
+                    u87 u87Var = (u87) arrayList2.get(size);
+                    nh3Var.f0(u87Var.Q1(), u87Var, u87Var.k.date, false, false);
                 }
-                if (sparseArrayArr[c].indexOfKey(s87Var2.e1()) >= 0) {
-                    z3 = true;
-                }
-                nkaVar.b(z3, !toaVar.e1);
-                return;
             }
-            nkaVar.b(false, !toaVar.e1);
         }
     }
 
     @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View nj4Var;
-        toa toaVar = this.f;
-        kn4 kn4Var = toaVar.E;
-        ArrayList arrayList = toaVar.J0;
-        rtb rtbVar = toaVar.I1;
-        Context context = this.c;
-        if (i != 7) {
-            byte b = this.d;
-            if (i != 8) {
-                if (i != 9) {
-                    if (b == 4 && !arrayList.isEmpty()) {
-                        View view2 = (View) arrayList.get(0);
-                        arrayList.remove(0);
-                        ViewGroup viewGroup2 = (ViewGroup) view2.getParent();
-                        nj4Var = view2;
-                        if (viewGroup2 != null) {
-                            viewGroup2.removeView(view2);
-                            nj4Var = view2;
-                        }
-                    } else {
-                        nj4Var = new nj4(this, context, rtbVar, (byte) 2);
-                    }
-                    jka jkaVar = (jka) nj4Var;
-                    jkaVar.setGlobalGradientView(kn4Var);
-                    view = nj4Var;
-                    if (b == 4) {
-                        toaVar.K0.add(jkaVar);
-                        view = nj4Var;
-                    }
-                } else {
-                    ji G = toa.G(b, toaVar.m1, rtbVar, context);
-                    G.setLayoutParams(new ad9(-1, -1));
-                    return new od9(G);
-                }
-            } else {
-                kn4 kn4Var2 = new kn4(context, rtbVar);
-                if (b == 2) {
-                    kn4Var2.setViewType(4);
-                } else {
-                    kn4Var2.setViewType(3);
-                }
-                kn4Var2.x = false;
-                kn4Var2.setIsSingleCell(true);
-                kn4Var2.setGlobalGradientView(kn4Var);
-                view = kn4Var2;
-            }
-        } else {
-            nka nkaVar = new nka(0, rtbVar, context);
-            nkaVar.setGlobalGradientView(kn4Var);
-            view = nkaVar;
-        }
-        return my6.h(view, view, -1, -2);
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        ln3 ln3Var = new ln3((byte) 2, this.c, true);
+        uoa uoaVar = this.H;
+        ln3Var.setDialogCellDelegate(uoaVar);
+        ln3Var.s0 = true;
+        uub.h(wtb.d6, uoaVar.I1, ln3Var);
+        return new pd9(ln3Var);
     }
 }

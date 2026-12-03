@@ -1,24 +1,37 @@
 package defpackage;
-public final class c8b implements Runnable {
-    public final byte a;
-    public final d8b b;
 
-    public c8b(d8b d8bVar, byte b) {
-        this.a = b;
-        this.b = d8bVar;
+import android.net.Uri;
+import j$.util.Objects;
+public final class c8b {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final ks5 d;
+    public final ks5 e;
+
+    public c8b(int i, long j, Uri uri, te9 te9Var, te9 te9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = ks5.q(te9Var);
+        this.e = ks5.q(te9Var2);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        d8b d8bVar = this.b;
-        switch (b) {
-            case 0:
-                d8bVar.b();
-                return;
-            default:
-                d8bVar.b();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof c8b)) {
+            return false;
+        }
+        c8b c8bVar = (c8b) obj;
+        if (this.a == c8bVar.a && this.b == c8bVar.b && Objects.equals(this.c, c8bVar.c) && Objects.equals(this.d, c8bVar.d) && Objects.equals(this.e, c8bVar.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

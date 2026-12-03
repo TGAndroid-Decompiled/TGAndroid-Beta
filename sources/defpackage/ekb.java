@@ -1,4 +1,12 @@
 package defpackage;
-public interface ekb extends mb3 {
-    void b(long j);
+
+import java.util.List;
+public interface ekb {
+    int a(long j);
+
+    long d(int i);
+
+    List f(long j);
+
+    int g();
 }

@@ -24,9 +24,9 @@ public final class jcd implements Parcelable.Creator {
     public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                return new fqb[i];
+                return new gqb[i];
             case 1:
-                return new al7[i];
+                return new bl7[i];
             case 2:
                 return new icd[i];
             case 3:
@@ -34,15 +34,15 @@ public final class jcd implements Parcelable.Creator {
             case 4:
                 return new vcd[i];
             case 5:
-                return new bl7[i];
+                return new cl7[i];
             case 6:
-                return new ro[i];
+                return new so[i];
             case 7:
                 return new DataHolder[i];
             case 8:
                 return new GoogleSignInOptions[i];
             case 9:
-                return new b4d[i];
+                return new c4d[i];
             case 10:
                 return new ced[i];
             case 11:
@@ -50,7 +50,7 @@ public final class jcd implements Parcelable.Creator {
             case 12:
                 return new ked[i];
             case 13:
-                return new gk7[i];
+                return new hk7[i];
             case 14:
                 return new red[i];
             case 15:
@@ -58,29 +58,29 @@ public final class jcd implements Parcelable.Creator {
             case 16:
                 return new SignInAccount[i];
             case 17:
-                return new fi0[i];
-            case 18:
                 return new gi0[i];
+            case 18:
+                return new hi0[i];
             case 19:
-                return new bi0[i];
-            case 20:
                 return new ci0[i];
-            case 21:
+            case 20:
                 return new di0[i];
-            case 22:
+            case 21:
                 return new ei0[i];
+            case 22:
+                return new fi0[i];
             case 23:
                 return new SignInConfiguration[i];
             case 24:
-                return new oqa[i];
+                return new pqa[i];
             case 25:
                 return new Transport[i];
             case 26:
-                return new az[i];
+                return new bz[i];
             case 27:
                 return new z9[i];
             case 28:
-                return new je1[i];
+                return new ke1[i];
             default:
                 return new CameraPosition[i];
         }

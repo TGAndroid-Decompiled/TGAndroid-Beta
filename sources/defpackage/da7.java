@@ -1,41 +1,181 @@
 package defpackage;
-public final class da7 implements Runnable {
-    public final byte a;
-    public final sa7 b;
 
-    public da7(sa7 sa7Var, byte b) {
-        this.a = b;
-        this.b = sa7Var;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class da7 extends FrameLayout implements as7, ptb {
+    public static final aa7 n;
+    public static final aa7 r;
+    public final int a;
+    public final bf0 b;
+    public final ura c;
+    public final TextView d;
+    public final pc0 e;
+    public final v7b f;
+    public TLObject h;
+
+    static {
+        int i = wtb.y6;
+        n = new aa7(2131232242, i);
+        r = new aa7(2131231946, i);
+    }
+
+    public da7(Context context) {
+        super(context);
+        int i;
+        this.a = ygc.t0;
+        this.e = new pc0((stb) null);
+        bf0 bf0Var = new bf0(context);
+        this.b = bf0Var;
+        bf0Var.setRoundRadius(pl.M(18.0f));
+        ura uraVar = new ura(context);
+        this.c = uraVar;
+        uraVar.setTextSize(16);
+        uraVar.setEllipsizeByGradient(!qf6.a0);
+        uraVar.setImportantForAccessibility(2);
+        uub.W(uraVar, wtb.E8, null);
+        if (qf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        uraVar.setGravity(i);
+        this.f = new v7b(this);
+        uraVar.setDrawablePadding(pl.M(3.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        uub.X(textView, wtb.y6, null);
+        textView.setGravity(qf6.a0 ? 5 : 3);
+        if (qf6.a0) {
+            addView(bf0Var, sye.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+            addView(uraVar, sye.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
+            addView(textView, sye.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
+            return;
+        }
+        addView(bf0Var, sye.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+        addView(uraVar, sye.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
+        addView(textView, sye.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
+    }
+
+    public final void a(TLObject tLObject, int i, boolean z) {
+        aa7 aa7Var;
+        this.h = tLObject;
+        cm a = this.f.a(tLObject, wtb.w0(null, wtb.z9, false), false);
+        ura uraVar = this.c;
+        uraVar.i(a);
+        if (tLObject != null) {
+            pc0 pc0Var = this.e;
+            pc0Var.o(tLObject);
+            this.b.n(er5.m(this.a, 1, tLObject), "50_50", pc0Var, tLObject);
+            uraVar.l(jx2.o(tLObject), false);
+        }
+        TextView textView = this.d;
+        if (i <= 0) {
+            textView.setVisibility(8);
+            uraVar.setTranslationY(pl.M(9.0f));
+            return;
+        }
+        if (z) {
+            aa7Var = r;
+        } else {
+            aa7Var = n;
+        }
+        textView.setText(TextUtils.concat(aa7Var.a(getContext(), null), qf6.O(i)));
+        textView.setVisibility(0);
+        uraVar.setTranslationY(0.0f);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sa7 sa7Var = this.b;
-        switch (b) {
-            case 0:
-                sa7Var.l();
-                return;
-            case 1:
-                sa7Var.getClass();
-                dva.f(false);
-                dva dvaVar = sa7Var.i0;
-                if (dvaVar != null) {
-                    dvaVar.b(sa7Var.F);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.z9));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.User user;
+        if (i == es7.p5) {
+            TLRPC.User user2 = (TLRPC.User) objArr[0];
+            TLObject tLObject = this.h;
+            if (tLObject instanceof TLRPC.User) {
+                user = (TLRPC.User) tLObject;
+            } else {
+                user = null;
+            }
+            if (user != null && user2 != null && user.id == user2.id) {
+                this.h = user2;
+                this.c.i(this.f.a(user2, wtb.w0(null, wtb.z9, false), true));
+            }
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.a.a();
+        es7.f(this.a).b(this, es7.p5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a.b();
+        es7.f(this.a).n(this, es7.p5);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        String a0 = qf6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
+        TextView textView = this.d;
+        if (textView.getVisibility() == 0) {
+            StringBuilder l = a10.l(a0, " ");
+            l.append((Object) textView.getText());
+            a0 = l.toString();
+        }
+        accessibilityNodeInfo.setText(a0);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        boolean z;
+        v7b v7bVar = this.f;
+        if (v7bVar != null) {
+            try {
+                cm cmVar = v7bVar.a;
+                if (cmVar != null) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                ol.d3(new da7(sa7Var, (byte) 0));
-                return;
-            case 2:
-                dva.f(false);
-                dva dvaVar2 = sa7Var.i0;
-                if (dvaVar2 != null) {
-                    dvaVar2.b(sa7Var.F);
+                if (z) {
+                    int w0 = wtb.w0(null, wtb.z9, false);
+                    Integer num = cmVar.G;
+                    if (num != null && num.intValue() != w0) {
+                        cmVar.k(Integer.valueOf(w0));
+                        ura uraVar = this.c;
+                        if (uraVar != null) {
+                            uraVar.invalidate();
+                        }
+                    }
                 }
-                ol.d3(new da7(sa7Var, (byte) 3));
-                return;
-            default:
-                sa7Var.k();
-                return;
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
         }
     }
 }

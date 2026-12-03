@@ -3,11 +3,11 @@ package defpackage;
 import java.util.concurrent.Callable;
 public final class q8f implements Callable {
     public final byte a;
-    public final zoa b;
+    public final apa b;
 
-    public q8f(zoa zoaVar, byte b) {
+    public q8f(apa apaVar, byte b) {
         this.a = b;
-        this.b = zoaVar;
+        this.b = apaVar;
     }
 
     @Override

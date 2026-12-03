@@ -40,7 +40,7 @@ public final class ya extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.e) {
-            canvas.drawRect(ol.M(64.0f), getHeight() - Math.max(ol.M(0.66f), 1), getWidth(), getHeight(), this.d);
+            canvas.drawRect(pl.M(64.0f), getHeight() - Math.max(pl.M(0.66f), 1), getWidth(), getHeight(), this.d);
         }
     }
 

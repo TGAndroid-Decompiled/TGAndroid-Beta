@@ -1,33 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.widget.ImageView;
-public class l31 extends o21 {
-    public final ImageView a;
-    public final ma6 b;
-
-    public l31(Context context, rtb rtbVar) {
-        super(context, rtbVar);
-        int i = wtb.yj;
-        getThemedColor(i);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        uub.s(imageView, i, rtbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, sye.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
-        ma6 ma6Var = new ma6(context, null);
-        this.b = ma6Var;
-        ma6Var.setDisablePaddingsOffsetY(true);
-        ma6Var.setSingleLine();
-        uub.X(ma6Var, i, rtbVar);
-        ma6Var.setTypeface(Typeface.SANS_SERIF);
-        ma6Var.setTextSize(1, 15.0f);
-        addView(ma6Var, sye.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-    }
+import android.view.ViewPropertyAnimator;
+public final class l31 extends p21 {
+    public float a;
+    public k31 b;
+    public bf0 c;
+    public vn d;
+    public boolean e;
 
     @Override
     public CharSequence getAccessibilityText() {
-        return this.b.getText();
+        return this.d.getText();
+    }
+
+    public void setProgress(float f) {
+        boolean z;
+        float f2;
+        boolean z2 = this.e;
+        float f3 = 1.0f;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        boolean z3 = false;
+        if (i < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z2 != z) {
+            if (i < 0) {
+                z3 = true;
+            }
+            this.e = z3;
+            ViewPropertyAnimator animate = this.c.animate();
+            if (this.e) {
+                f2 = 0.78f;
+            } else {
+                f2 = 1.0f;
+            }
+            ViewPropertyAnimator scaleX = animate.scaleX(f2);
+            if (this.e) {
+                f3 = 0.78f;
+            }
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(k63.h).start();
+        }
+        this.a = f;
+        this.b.invalidate();
+    }
+
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
     }
 }

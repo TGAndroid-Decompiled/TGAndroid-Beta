@@ -22,10 +22,10 @@ public final class z9 extends c4 {
     public final String r;
     public final long s;
     public final String w;
-    public final djc x;
+    public final ejc x;
     public final JSONObject y;
 
-    public z9(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, djc djcVar) {
+    public z9(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, ejc ejcVar) {
         this.a = str;
         this.b = str2;
         this.c = j;
@@ -37,7 +37,7 @@ public final class z9 extends c4 {
         this.r = str8;
         this.s = j2;
         this.w = str9;
-        this.x = djcVar;
+        this.x = ejcVar;
         if (!TextUtils.isEmpty(str6)) {
             try {
                 this.y = new JSONObject(str6);
@@ -59,7 +59,7 @@ public final class z9 extends c4 {
         try {
             jSONObject.put("id", this.a);
             long j = this.c;
-            Pattern pattern = qe1.a;
+            Pattern pattern = re1.a;
             jSONObject.put("duration", j / 1000.0d);
             long j2 = this.s;
             if (j2 != -1) {
@@ -97,9 +97,9 @@ public final class z9 extends c4 {
             if (str7 != null) {
                 jSONObject.put("hlsSegmentFormat", str7);
             }
-            djc djcVar = this.x;
-            if (djcVar != null) {
-                jSONObject.put("vastAdsRequest", djcVar.b());
+            ejc ejcVar = this.x;
+            if (ejcVar != null) {
+                jSONObject.put("vastAdsRequest", ejcVar.b());
             }
         } catch (JSONException unused) {
         }
@@ -114,7 +114,7 @@ public final class z9 extends c4 {
             return false;
         }
         z9 z9Var = (z9) obj;
-        if (qe1.d(this.a, z9Var.a) && qe1.d(this.b, z9Var.b) && this.c == z9Var.c && qe1.d(this.d, z9Var.d) && qe1.d(this.e, z9Var.e) && qe1.d(this.f, z9Var.f) && qe1.d(this.h, z9Var.h) && qe1.d(this.n, z9Var.n) && qe1.d(this.r, z9Var.r) && this.s == z9Var.s && qe1.d(this.w, z9Var.w) && qe1.d(this.x, z9Var.x)) {
+        if (re1.d(this.a, z9Var.a) && re1.d(this.b, z9Var.b) && this.c == z9Var.c && re1.d(this.d, z9Var.d) && re1.d(this.e, z9Var.e) && re1.d(this.f, z9Var.f) && re1.d(this.h, z9Var.h) && re1.d(this.n, z9Var.n) && re1.d(this.r, z9Var.r) && this.s == z9Var.s && re1.d(this.w, z9Var.w) && re1.d(this.x, z9Var.x)) {
             return true;
         }
         return false;

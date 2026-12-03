@@ -1,63 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
-public final class kzc extends aec {
-    public static final int b = 0;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public final class kzc implements qic {
+    public final byte a;
+    public final nzc b;
+    public final k11 c;
 
-    static {
-        aec.h(new aec());
+    public kzc(nzc nzcVar, k11 k11Var, byte b) {
+        this.a = b;
+        this.b = nzcVar;
+        this.c = k11Var;
     }
 
     @Override
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        float f;
-        float f2;
-        lzc lzcVar = (lzc) view;
-        String charSequence = becVar.m.toString();
-        long j = becVar.C;
-        int i = becVar.A;
-        boolean z2 = becVar.r;
-        TextView textView = lzcVar.c;
-        TextView textView2 = lzcVar.b;
-        textView2.setText(gzc.a0(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) of6.M0(2131748522, null));
-            spannableStringBuilder.setSpan(new xe6(ol.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
+    public final void a(Object obj) {
+        byte b = this.a;
+        k11 k11Var = this.c;
+        nzc nzcVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                k11Var.c(false);
+                if (str != null) {
+                    c41.b0(nzcVar).f0(str, false);
+                    return;
+                }
+                so5 parentLayout = nzcVar.getParentLayout();
+                if (parentLayout == null) {
+                    nzcVar.finishFragment();
+                    return;
+                }
+                ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj2 = arrayList.get(i);
+                    i++;
+                    e eVar = (e) obj2;
+                    if ((eVar instanceof s0d) || (eVar instanceof vzc) || (eVar instanceof f1d) || (eVar instanceof nzc)) {
+                        ((ActionBarLayout) parentLayout).c0(eVar, false);
+                    }
+                }
+                nzcVar.finishFragment();
+                return;
+            default:
+                k11Var.c(false);
+                so5 parentLayout2 = nzcVar.getParentLayout();
+                if (parentLayout2 != null) {
+                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (i2 < size2) {
+                        Object obj3 = arrayList2.get(i2);
+                        i2++;
+                        e eVar2 = (e) obj3;
+                        if ((eVar2 instanceof s0d) || (eVar2 instanceof vzc) || (eVar2 instanceof f1d)) {
+                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
+                        }
+                    }
+                }
+                if (str != null) {
+                    c41.b0(nzcVar).f0(str, false);
+                    return;
+                }
+                u31 I = c41.b0(nzcVar).I(2131623990, qf6.M0(2131742826, null), qf6.M0(2131742824, null));
+                I.j = 5000;
+                I.j();
+                return;
         }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(of6.V(null, null, 2131742667, spannableStringBuilder, of6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        float f3 = 1.0f;
-        if (z2) {
-            f = 0.5f;
-        } else {
-            f = 1.0f;
-        }
-        textView2.setAlpha(f);
-        if (z2) {
-            f2 = 0.5f;
-        } else {
-            f2 = 1.0f;
-        }
-        textView.setAlpha(f2);
-        ImageView imageView = lzcVar.d;
-        if (z2) {
-            f3 = 0.5f;
-        }
-        imageView.setAlpha(f3);
-    }
-
-    @Override
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new lzc(context, rtbVar);
     }
 }

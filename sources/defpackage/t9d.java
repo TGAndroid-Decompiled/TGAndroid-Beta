@@ -24,7 +24,7 @@ public final class t9d {
         e = r7;
         ?? r9 = new Enum("STRING", 5);
         f = r9;
-        l61 l61Var = l61.c;
+        m61 m61Var = m61.c;
         ?? r11 = new Enum("BYTE_STRING", 6);
         h = r11;
         ?? r13 = new Enum("ENUM", 7);

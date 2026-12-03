@@ -1,7 +1,18 @@
 package defpackage;
-public final class q21 extends t31 {
-    @Override
-    public final t31 j() {
-        return this;
-    }
+public interface q21 {
+    boolean a();
+
+    void b(float f);
+
+    void c(u31 u31Var);
+
+    boolean d();
+
+    int e(int i);
+
+    boolean f(int i);
+
+    void g(u31 u31Var);
+
+    int h(int i);
 }

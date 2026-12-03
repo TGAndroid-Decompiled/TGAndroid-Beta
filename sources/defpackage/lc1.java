@@ -1,90 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class lc1 extends y57 {
-    public final byte W;
-    public final KeyEvent.Callback a0;
+import android.animation.ObjectAnimator;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class lc1 implements TextWatcher {
+    public int a;
+    public boolean b;
+    public final qc1 c;
 
-    public lc1(KeyEvent.Callback callback, Context context, long j, e eVar, rtb rtbVar, byte b) {
-        super(context, j, 0L, eVar, rtbVar);
-        this.W = b;
-        this.a0 = callback;
+    public lc1(qc1 qc1Var) {
+        this.c = qc1Var;
     }
 
     @Override
-    public final void f(Canvas canvas, Rect rect, float f) {
-        switch (this.W) {
-            case 0:
-                pc1 pc1Var = (pc1) this.a0;
-                Paint paint = pc1Var.e;
-                RectF rectF = pc1Var.z0;
-                rectF.set(rect);
-                boolean g = pc1Var.g();
-                um0 um0Var = pc1Var.U;
-                if (g) {
-                    pc1Var.h(um0Var, canvas, pc1Var.z0, f, false, -pc1Var.N.getX(), -pc1Var.N.getY(), false);
-                    return;
-                }
-                Paint c = um0Var.c(1.0f);
-                if (c == null) {
-                    paint.setAlpha(128);
-                    canvas.drawRoundRect(rectF, f, f, paint);
-                    return;
-                }
-                canvas.drawRoundRect(rectF, f, f, c);
-                paint.setAlpha(80);
-                canvas.drawRoundRect(rectF, f, f, paint);
-                return;
-            default:
-                super.f(canvas, rect, f);
-                return;
+    public final void afterTextChanged(Editable editable) {
+        String str;
+        int i;
+        boolean z;
+        qc1 qc1Var = this.c;
+        ic1 ic1Var = qc1Var.d0;
+        vn vnVar = qc1Var.w;
+        qc1Var.x = Character.codePointCount(editable, 0, editable.length());
+        int captionLimit = qc1Var.getCaptionLimit();
+        int i2 = qc1Var.x;
+        if (i2 + 25 > captionLimit) {
+            str = String.valueOf(captionLimit - i2);
+        } else {
+            str = null;
         }
-    }
-
-    @Override
-    public final boolean h() {
-        switch (this.W) {
-            case 0:
-                return true;
-            default:
-                return super.h();
+        vnVar.a();
+        vnVar.setText(str);
+        if (qc1Var.x >= captionLimit) {
+            i = -1280137;
+        } else {
+            i = -1;
         }
-    }
-
-    @Override
-    public final void i() {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.k0();
-                    return;
-                }
-                return;
-            default:
-                return;
+        vnVar.setTextColor(i);
+        if (qc1Var.x > captionLimit && !ygc.h(qc1Var.V).p() && qc1Var.x < qc1Var.getCaptionPremiumLimit() && qc1Var.x > this.a && (qc1Var.e() || ah7.s1(qc1Var.V).N3())) {
+            int i3 = -qc1Var.O;
+            qc1Var.O = i3;
+            pl.C3(i3, vnVar, null);
+            wx0.APP_ERROR.a();
         }
+        int i4 = qc1Var.x;
+        this.a = i4;
+        if (i4 > captionLimit) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.b) {
+            qc1Var.q(z);
+        }
+        this.b = z;
+        if (!qc1Var.W) {
+            pl.r(ic1Var);
+            pl.f3(ic1Var, 1500L);
+        }
+        qc1Var.W = false;
+        pl.e3(new ts0(this, (byte) 20));
     }
 
     @Override
-    public final void n(boolean z) {
-        switch (this.W) {
-            case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
-                if (chatAttachAlertPhotoLayout != null) {
-                    chatAttachAlertPhotoLayout.k0();
-                    return;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        qc1 qc1Var = this.c;
+        ObjectAnimator objectAnimator = qc1Var.g0;
+        if (objectAnimator != null && objectAnimator.isRunning()) {
+            return;
+        }
+        qc1Var.b0 = qc1Var.f.getEditText().getScrollY();
+        qc1Var.a0 = true;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        qc1 qc1Var = this.c;
+        kc1 kc1Var = qc1Var.f;
+        if (!kc1Var.getEditText().h) {
+            if (qc1Var.N == null) {
+                mc1 mc1Var = new mc1(qc1Var, qc1Var.getContext(), qc1Var.y, LaunchActivity.Q(), new x73(), (byte) 0);
+                qc1Var.N = mc1Var;
+                qc1Var.U = new vm0(qc1Var.P, mc1Var, 0, false);
+                qc1Var.N.p(new if9(qc1Var, (byte) 14));
+                jm0 jm0Var = qc1Var.h0;
+                if (jm0Var != null) {
+                    mc1 mc1Var2 = qc1Var.N;
+                    hm0 c = jm0Var.c(mc1Var2, null, false);
+                    c.q(h0e.i(qc1Var.a));
+                    mc1Var2.setBackgroundDrawable(c);
                 }
-                return;
-            default:
-                return;
+                qc1Var.b.addView(qc1Var.N, sye.e(-1, -1, 83));
+                qc1Var.w();
+            }
+            if (qc1Var.N.getAdapter() != null) {
+                q57 adapter = qc1Var.N.getAdapter();
+                ah7.s1(qc1Var.V).X1(Long.valueOf(qc1Var.y));
+                TLRPC.Chat M0 = ah7.s1(qc1Var.V).M0(Long.valueOf(-qc1Var.y));
+                adapter.getClass();
+                adapter.m0 = M0;
+                qc1Var.N.getAdapter().U(charSequence, kc1Var.getEditText().getSelectionStart(), null, false, false);
+            }
         }
     }
 }

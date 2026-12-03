@@ -1,26 +1,59 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jo4 extends AnimatorListenerAdapter {
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class jo4 extends FrameLayout {
     public final byte a;
-    public final po4 b;
+    public final ro4 b;
 
-    public jo4(po4 po4Var, byte b) {
+    public jo4(ro4 ro4Var, Activity activity, byte b) {
+        super(activity);
         this.a = b;
-        this.b = po4Var;
+        this.b = ro4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        po4 po4Var = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                po4Var.a.c(false, true);
+                super.dispatchDraw(canvas);
+                ro4 ro4Var = this.b;
+                n4a n4aVar = ro4Var.J;
+                if (n4aVar != null && n4aVar.a()) {
+                    ro4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    ro4Var.J.draw(canvas);
+                    return;
+                }
                 return;
             default:
-                po4Var.y = null;
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo4.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                ro4 ro4Var = this.b;
+                tkc tkcVar = ro4Var.I;
+                if (tkcVar.j) {
+                    tkcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    tkcVar.draw(canvas);
+                }
+                canvas.save();
+                canvas.translate(getLeft(), getTop());
+                ro4Var.b.w0(canvas, getRight() - getLeft(), getBottom() - getTop());
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
                 return;
         }
     }

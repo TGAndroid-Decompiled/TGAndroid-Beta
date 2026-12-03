@@ -1,16 +1,11 @@
 package defpackage;
-public enum l0c extends p2c {
+public enum l0c extends q2c {
     public l0c() {
-        super("ScriptDataEscapeStart", 19);
+        super("Data", 0);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        if (jl1Var.m('-')) {
-            zzbVar.f('-');
-            zzbVar.a(p2c.K);
-            return;
-        }
-        zzbVar.c = p2c.f;
+    public final void c(defpackage.a0c r7, defpackage.kl1 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l0c.c(a0c, kl1):void");
     }
 }

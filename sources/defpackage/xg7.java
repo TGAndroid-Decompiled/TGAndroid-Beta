@@ -1,5 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public abstract class xg7 extends TLRPC.Updates {
+import java.util.ArrayList;
+public final class xg7 {
+    public ArrayList a;
+    public Integer b;
+    public long c;
+    public boolean d;
 }

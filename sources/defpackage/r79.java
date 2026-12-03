@@ -1,123 +1,132 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.ui.Components.RadioButton;
-public class r79 extends FrameLayout {
+public final class r79 extends FrameLayout {
     public final TextView a;
-    public final RadioButton b;
-    public boolean c;
+    public final TextView b;
+    public final RadioButton c;
+    public boolean d;
 
-    public r79(Context context, rtb rtbVar) {
+    public r79(Context context, boolean z) {
         super(context);
         int i;
         int i2;
         int i3;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        uub.X(textView, wtb.G6, rtbVar);
-        np8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (of6.a0) {
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(pl.M(20.0f));
+        if (z) {
+            uub.O(radioButton, wtb.D5, wtb.E5, null);
+        } else {
+            uub.O(radioButton, wtb.g7, wtb.h7, null);
+        }
+        boolean z2 = qf6.a0;
+        if (z2) {
             i = 5;
         } else {
             i = 3;
         }
-        textView.setGravity(i | 16);
-        if (of6.a0) {
-            i2 = 5;
+        int i8 = i | 48;
+        if (z2) {
+            i2 = 0;
         } else {
-            i2 = 3;
+            i2 = 20;
         }
-        addView(textView, sye.d(-1, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(ol.M(20.0f));
-        uub.O(radioButton, wtb.g7, wtb.h7, rtbVar);
-        boolean z = of6.a0;
-        int i4 = (z ? 3 : 5) | 48;
+        addView(radioButton, sye.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
         if (z) {
-            i3 = 22;
+            uub.X(textView, wtb.j5, null);
         } else {
-            i3 = 0;
+            uub.X(textView, wtb.G6, null);
         }
-        addView(radioButton, sye.d(22, 22.0f, i4, i3, 14.0f, z ? 0 : 22, 0.0f));
+        op8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (qf6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView.setGravity(i3 | 16);
+        boolean z3 = qf6.a0;
+        if (z3) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i9 = i4 | 48;
+        if (z3) {
+            i5 = 23;
+        } else {
+            i5 = 61;
+        }
+        addView(textView, sye.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        if (z) {
+            uub.X(textView2, wtb.q5, null);
+        } else {
+            uub.X(textView2, wtb.z6, null);
+        }
+        textView2.setTextSize(1, 13.0f);
+        if (qf6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        textView2.setGravity(i6);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setPadding(0, 0, 0, pl.M(12.0f));
+        boolean z4 = qf6.a0;
+        int i10 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            i7 = 17;
+        } else {
+            i7 = 61;
+        }
+        addView(textView2, sye.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.b.a(z, z2);
+    public final void a(boolean z) {
+        this.c.a(z, true);
     }
 
-    public final void b(ArrayList arrayList, boolean z) {
-        float f;
-        float f2;
-        super.setEnabled(z);
-        RadioButton radioButton = this.b;
-        float f3 = 0.5f;
-        TextView textView = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = 0.5f;
-            }
-            float[] fArr = {f2};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
-            if (z) {
-                f3 = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(radioButton, property, f3));
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        textView.setAlpha(f);
-        if (z) {
-            f3 = 1.0f;
-        }
-        radioButton.setAlpha(f3);
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
+    public final void b(String str, String str2, boolean z, boolean z2) {
         this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+        this.b.setText(str2);
+        this.c.a(z2, false);
+        this.d = z;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (of6.a0) {
-                M = 0.0f;
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (qf6.a0) {
+                f = 0.0f;
             } else {
-                M = ol.M(20.0f);
+                f = 60.0f;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
+            float M = pl.M(f);
+            float height = getHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (of6.a0) {
-                i = ol.M(20.0f);
-            } else {
-                i = 0;
+            if (!qf6.a0) {
+                f2 = 0.0f;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
+            canvas.drawLine(M, height, measuredWidth - pl.M(f2), getHeight() - 1, wtb.j0);
         }
     }
 
@@ -126,26 +135,11 @@ public class r79 extends FrameLayout {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName("android.widget.RadioButton");
         accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+        accessibilityNodeInfo.setChecked(this.c.f);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(50.0f) + (this.c ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - ol.M(34.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(ol.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(22.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setRadioIcon(Drawable drawable) {
-        this.b.setIcon(drawable);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public r79(Context context) {
-        this(context, null);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
     }
 }

@@ -106,7 +106,7 @@ public abstract class r8f {
         }
         String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
         for (int i = 0; i < 100; i++) {
-            File file = new File(cacheDir, cn9.k(i, str));
+            File file = new File(cacheDir, ep9.j(i, str));
             if (file.createNewFile()) {
                 return file;
             }

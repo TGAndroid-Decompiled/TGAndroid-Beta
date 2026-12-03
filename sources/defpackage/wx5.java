@@ -1,34 +1,23 @@
 package defpackage;
 
-import android.graphics.Path;
+import android.content.Context;
 import android.view.View;
-public final class wx5 implements pic {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final View d;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class wx5 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final dy5 U;
 
-    public wx5(View view, float f, float f2, byte b) {
-        this.a = b;
-        this.d = view;
-        this.b = f;
-        this.c = f2;
+    public wx5(dy5 dy5Var, Context context, stb stbVar, int i) {
+        super(2131232587, i, stbVar, context);
+        this.U = dy5Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ((xx5) view).a(f2, f, (Path) obj);
-                return;
-            default:
-                Boolean bool = (Boolean) obj;
-                ((xoa) view).n(f2, f);
-                return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        dy5 dy5Var = this.U;
+        if (this == dy5Var.F && (i3 = dy5Var.i0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
+        super.onMeasure(i, i2);
     }
 }

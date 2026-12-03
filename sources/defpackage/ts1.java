@@ -1,21 +1,16 @@
 package defpackage;
-public final class ts1 extends d07 {
-    public final bw1 x;
 
-    public ts1(bw1 bw1Var, wr1 wr1Var, zr1 zr1Var) {
-        super(wr1Var, zr1Var);
-        this.x = bw1Var;
+import android.content.Context;
+public final class ts1 extends yfc {
+    public final cw1 O;
+
+    public ts1(cw1 cw1Var, Context context) {
+        super(context);
+        this.O = cw1Var;
     }
 
     @Override
-    public final void p(int i) {
-        if (this.x.pb) {
-            if (i == 0) {
-                i = 1;
-            } else if (i == 1) {
-                i = 0;
-            }
-        }
-        this.b = i;
+    public final stb getResourceProvider() {
+        return this.O.Da;
     }
 }

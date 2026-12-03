@@ -7,19 +7,19 @@ public class KeepAliveJob extends JobIntentService {
     public static volatile CountDownLatch a;
     public static volatile boolean b;
     public static final Object c = new Object();
-    public static final go3 d = new go3((byte) 18);
+    public static final ho3 d = new ho3((byte) 18);
 
     public static void a() {
         synchronized (c) {
             if (a != null) {
-                if (d21.a) {
-                    ue4.b("finish keep-alive job");
+                if (e21.a) {
+                    ve4.b("finish keep-alive job");
                 }
                 a.countDown();
             }
             if (b) {
-                if (d21.a) {
-                    ue4.b("finish queued keep-alive job");
+                if (e21.a) {
+                    ve4.b("finish queued keep-alive job");
                 }
                 b = false;
             }
@@ -33,10 +33,10 @@ public class KeepAliveJob extends JobIntentService {
                 return;
             }
             a = new CountDownLatch(1);
-            if (d21.a) {
-                ue4.b("started keep-alive job");
+            if (e21.a) {
+                ve4.b("started keep-alive job");
             }
-            Utilities.e.d(d, 60000L);
+            Utilities.e.c(d, 60000L);
             try {
                 a.await();
             } catch (Throwable unused) {
@@ -45,8 +45,8 @@ public class KeepAliveJob extends JobIntentService {
             synchronized (c) {
                 a = null;
             }
-            if (d21.a) {
-                ue4.b("ended keep-alive job");
+            if (e21.a) {
+                ve4.b("ended keep-alive job");
             }
         }
     }

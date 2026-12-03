@@ -13,12 +13,12 @@ public abstract class caf {
             }
             return false;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return true;
         }
     }
 
     public static boolean b() {
-        return !TextUtils.isEmpty(ol.k1("ro.miui.ui.version.name"));
+        return !TextUtils.isEmpty(pl.l1("ro.miui.ui.version.name"));
     }
 }

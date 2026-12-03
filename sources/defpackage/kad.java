@@ -1,4 +1,4 @@
 package defpackage;
-public final class kad extends q35 {
-    public static final ji0 l = new ji0("fpnvsdk", "InternalFpnvClient");
+public final class kad extends s35 {
+    public static final ki0 l = new ki0("fpnvsdk", "InternalFpnvClient");
 }

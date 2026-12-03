@@ -1,14 +1,30 @@
 package defpackage;
-public final class mz5 extends lv4 implements bv4 {
-    public static final mz5 a = new lv4(3, oz5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+public final class mz5 extends qj9 implements bv4 {
+    public lr7 b;
+    public oi2 c;
+    public byte d;
+    public Object e;
+    public final qz5 f;
+
+    public mz5(xy2 xy2Var, qz5 qz5Var) {
+        super(2, xy2Var);
+        this.f = qz5Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = oz5.c;
-        ((oz5) obj).getClass();
-        if (!(obj3 instanceof or2)) {
-            return obj3;
-        }
-        throw ((or2) obj3).a;
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        mz5 mz5Var = new mz5(xy2Var, this.f);
+        mz5Var.e = obj;
+        return mz5Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((mz5) create((tda) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mz5.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

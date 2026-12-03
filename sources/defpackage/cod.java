@@ -1,3 +1,3 @@
 package defpackage;
-public final class cod extends xs9 {
+public final class cod extends ys9 {
 }

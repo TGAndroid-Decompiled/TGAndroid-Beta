@@ -4,11 +4,11 @@ import android.view.View;
 import android.view.Window;
 public class e9d extends y9f {
     public final Window a;
-    public final xt8 b;
+    public final yt8 b;
 
-    public e9d(Window window, xt8 xt8Var) {
+    public e9d(Window window, yt8 yt8Var) {
         this.a = window;
-        this.b = xt8Var;
+        this.b = yt8Var;
     }
 
     @Override
@@ -18,7 +18,7 @@ public class e9d extends y9f {
                 if (i != 1) {
                     if (i != 2) {
                         if (i == 8) {
-                            ((xc9) this.b.b).o();
+                            ((yc9) this.b.b).o();
                         }
                     } else {
                         f(2);
@@ -56,7 +56,7 @@ public class e9d extends y9f {
                 if (i != 1) {
                     if (i != 2) {
                         if (i == 8) {
-                            ((xc9) this.b.b).q();
+                            ((yc9) this.b.b).q();
                         }
                     } else {
                         g(2);

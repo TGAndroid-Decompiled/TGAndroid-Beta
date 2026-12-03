@@ -1,50 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
+import java.util.ArrayDeque;
 public final class qu2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final int a;
-    public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
+    public final Object a;
+    public final uz0 b;
+    public vea d;
+    public fl8 e;
+    public boolean f;
+    public wxb h;
+    public d8c i;
+    public final ArrayDeque c = new ArrayDeque();
+    public fl8 g = fl8.b;
 
-    static {
-        String str = gic.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-    }
-
-    public qu2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static qu2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        v2f.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
-        }
-        return new qu2(i2, i3, string, i4, bundle2, i5);
+    public qu2(Object obj, uz0 uz0Var, vea veaVar, fl8 fl8Var, wxb wxbVar, d8c d8cVar) {
+        this.a = obj;
+        this.b = uz0Var;
+        this.d = veaVar;
+        this.e = fl8Var;
+        this.h = wxbVar;
+        this.i = d8cVar;
     }
 }

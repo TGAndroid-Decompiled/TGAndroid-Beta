@@ -74,7 +74,7 @@ public final class srf implements asf {
             }
             String name = cls.getName();
             String arrays = Arrays.toString(declaredFields);
-            StringBuilder l = ttb.l("Field ", str, " for ", name, " not found. Known fields are ");
+            StringBuilder l = zzb.l("Field ", str, " for ", name, " not found. Known fields are ");
             l.append(arrays);
             throw new RuntimeException(l.toString());
         }
@@ -99,8 +99,8 @@ public final class srf implements asf {
                         if (!t(cqfVar, cqfVar2, i2)) {
                             break;
                         } else {
-                            bgc bgcVar = nsf.c;
-                            if (Double.doubleToLongBits(bgcVar.k(cqfVar, j)) != Double.doubleToLongBits(bgcVar.k(cqfVar2, j))) {
+                            cgc cgcVar = nsf.c;
+                            if (Double.doubleToLongBits(cgcVar.k(cqfVar, j)) != Double.doubleToLongBits(cgcVar.k(cqfVar2, j))) {
                                 break;
                             } else {
                                 continue;
@@ -111,8 +111,8 @@ public final class srf implements asf {
                         if (!t(cqfVar, cqfVar2, i2)) {
                             break;
                         } else {
-                            bgc bgcVar2 = nsf.c;
-                            if (Float.floatToIntBits(bgcVar2.p(cqfVar, j)) != Float.floatToIntBits(bgcVar2.p(cqfVar2, j))) {
+                            cgc cgcVar2 = nsf.c;
+                            if (Float.floatToIntBits(cgcVar2.p(cqfVar, j)) != Float.floatToIntBits(cgcVar2.p(cqfVar2, j))) {
                                 break;
                             } else {
                                 continue;
@@ -153,8 +153,8 @@ public final class srf implements asf {
                         if (!t(cqfVar, cqfVar2, i2)) {
                             break;
                         } else {
-                            bgc bgcVar3 = nsf.c;
-                            if (bgcVar3.x(cqfVar, j) != bgcVar3.x(cqfVar2, j)) {
+                            cgc cgcVar3 = nsf.c;
+                            if (cgcVar3.x(cqfVar, j) != cgcVar3.x(cqfVar2, j)) {
                                 break;
                             } else {
                                 continue;
@@ -316,8 +316,8 @@ public final class srf implements asf {
                         case 0:
                             obj3 = obj;
                             if (u(i2, obj2)) {
-                                bgc bgcVar = nsf.c;
-                                bgcVar.v(obj3, j, bgcVar.k(obj2, j));
+                                cgc cgcVar = nsf.c;
+                                cgcVar.v(obj3, j, cgcVar.k(obj2, j));
                                 s(i2, obj3);
                                 continue;
                             }
@@ -326,8 +326,8 @@ public final class srf implements asf {
                         case 1:
                             obj3 = obj;
                             if (u(i2, obj2)) {
-                                bgc bgcVar2 = nsf.c;
-                                bgcVar2.w(obj3, j, bgcVar2.p(obj2, j));
+                                cgc cgcVar2 = nsf.c;
+                                cgcVar2.w(obj3, j, cgcVar2.p(obj2, j));
                                 s(i2, obj3);
                             } else {
                                 continue;
@@ -387,8 +387,8 @@ public final class srf implements asf {
                         case 7:
                             obj3 = obj;
                             if (u(i2, obj2)) {
-                                bgc bgcVar3 = nsf.c;
-                                bgcVar3.s(obj3, j, bgcVar3.x(obj2, j));
+                                cgc cgcVar3 = nsf.c;
+                                cgcVar3.s(obj3, j, cgcVar3.x(obj2, j));
                                 s(i2, obj3);
                             } else {
                                 continue;
@@ -524,10 +524,10 @@ public final class srf implements asf {
                             Object g2 = nsf.g(obj2, j);
                             if (g == null) {
                                 g2.getClass();
-                                qkc.c();
+                                rkc.c();
                                 return;
                             }
-                            qkc.c();
+                            rkc.c();
                             return;
                         case 51:
                         case 52:
@@ -573,7 +573,7 @@ public final class srf implements asf {
                 }
             }
         } else {
-            nf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
+            pf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
         }
     }
 
@@ -624,7 +624,7 @@ public final class srf implements asf {
                             if (l != 49) {
                                 if (l == 50) {
                                     nsf.g(obj, m & 1048575).getClass();
-                                    qkc.c();
+                                    rkc.c();
                                     return false;
                                 }
                             }
@@ -1050,7 +1050,7 @@ public final class srf implements asf {
                     case 50:
                         if (unsafe.getObject(obj, j) != null) {
                             srfVar.b[(i4 / 3) << 1].getClass();
-                            qkc.c();
+                            rkc.c();
                             return;
                         }
                         continue;
@@ -1298,7 +1298,7 @@ public final class srf implements asf {
             o.c(object2, object);
             return;
         }
-        g7d.f(this.a[i2], obj2);
+        h7d.f(this.a[i2], obj2);
     }
 
     public final void r(int i2, Object obj, Object obj2) {
@@ -1333,7 +1333,7 @@ public final class srf implements asf {
             o.c(object2, object);
             return;
         }
-        g7d.f(iArr[i2], obj2);
+        h7d.f(iArr[i2], obj2);
     }
 
     public final void s(int i2, Object obj) {

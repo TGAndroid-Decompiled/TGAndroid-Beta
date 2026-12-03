@@ -1,77 +1,95 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PrivacyControlActivity;
-public final class xm0 implements Runnable {
+import java.util.List;
+public final class xm0 implements fa4 {
     public final byte a;
-    public final int b;
-    public final long c;
+    public final bsa b;
 
-    public xm0(int i, long j, byte b) {
+    public xm0(byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        int i = this.b;
         switch (b) {
-            case 0:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(bw1.fa(i, j));
-                    return;
-                }
-                return;
             case 1:
-                cda.B(i).q0(ada.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                this.b = new bsa(35152, 2, "image/png");
                 return;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = oj7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
-                    executeFast.requery();
-                    executeFast.bindLong(1, j);
-                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
             default:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    if (j >= 0) {
-                        S2.presentFragment(new PrivacyControlActivity(10, false));
-                        return;
-                    }
-                    long j2 = -j;
-                    if (ne2.V(yg7.s1(i).M0(Long.valueOf(j2)))) {
-                        S2.presentFragment(new no8(j2));
-                        return;
-                    }
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", j2);
-                    bundle.putInt("type", 3);
-                    rh2 rh2Var = new rh2(bundle);
-                    rh2Var.B0(yg7.s1(i).N0(j2));
-                    S2.presentFragment(rh2Var);
-                    return;
-                }
+                this.b = new bsa(16973, 2, "image/bmp");
                 return;
         }
     }
 
-    public xm0(long j, int i, byte b) {
-        this.a = b;
-        this.c = j;
-        this.b = i;
+    @Override
+    public final fa4 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override
+    public final int b(ga4 ga4Var, u21 u21Var) {
+        byte b = this.a;
+        bsa bsaVar = this.b;
+        switch (b) {
+            case 0:
+                return bsaVar.b(ga4Var, u21Var);
+            default:
+                return bsaVar.b(ga4Var, u21Var);
+        }
+    }
+
+    @Override
+    public final boolean c(ga4 ga4Var) {
+        byte b = this.a;
+        bsa bsaVar = this.b;
+        switch (b) {
+            case 0:
+                return bsaVar.c(ga4Var);
+            default:
+                return bsaVar.c(ga4Var);
+        }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        bsa bsaVar = this.b;
+        switch (b) {
+            case 0:
+                bsaVar.d(j, j2);
+                return;
+            default:
+                bsaVar.d(j, j2);
+                return;
+        }
+    }
+
+    @Override
+    public final List e() {
+        byte b = this.a;
+        is5 is5Var = ks5.b;
+        return te9.e;
+    }
+
+    @Override
+    public final void f(ha4 ha4Var) {
+        byte b = this.a;
+        bsa bsaVar = this.b;
+        switch (b) {
+            case 0:
+                bsaVar.f(ha4Var);
+                return;
+            default:
+                bsaVar.f(ha4Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

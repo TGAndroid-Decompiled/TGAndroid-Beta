@@ -12,9 +12,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class cb extends FrameLayout implements otb {
-    public final rtb a;
-    public final af0 b;
+public final class cb extends FrameLayout implements ptb {
+    public final stb a;
+    public final bf0 b;
     public final LinearLayout c;
     public final FrameLayout.LayoutParams d;
     public final TextView e;
@@ -26,15 +26,15 @@ public final class cb extends FrameLayout implements otb {
     public final Paint w;
     public boolean x;
 
-    public cb(Context context, rtb rtbVar) {
+    public cb(Context context, stb stbVar) {
         super(context);
         this.w = new Paint(1);
-        this.a = rtbVar;
+        this.a = stbVar;
         d5f.b(this, 0.03f, 1.25f);
-        af0 af0Var = new af0(context);
-        this.b = af0Var;
-        af0Var.setRoundRadius(ol.M(6.0f));
-        addView(af0Var, sye.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        bf0 bf0Var = new bf0(context);
+        this.b = bf0Var;
+        bf0Var.setRoundRadius(pl.M(6.0f));
+        addView(bf0Var, sye.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
@@ -67,7 +67,7 @@ public final class cb extends FrameLayout implements otb {
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131230878);
         addView(imageView, sye.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
-        za zaVar = new za(this, getContext(), rtbVar, (byte) 0);
+        za zaVar = new za(this, getContext(), stbVar, (byte) 0);
         this.r = zaVar;
         zaVar.b(-1, wtb.d6, wtb.k7);
         zaVar.setDrawUnchecked(false);
@@ -85,13 +85,13 @@ public final class cb extends FrameLayout implements otb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.x) {
-            canvas.drawRect(ol.M(59.0f), getHeight() - Math.max(ol.M(0.66f), 1), getWidth(), getHeight(), this.w);
+            canvas.drawRect(pl.M(59.0f), getHeight() - Math.max(pl.M(0.66f), 1), getWidth(), getHeight(), this.w);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), 1073741824));
     }
 
     public void setChecked(boolean z) {
@@ -101,9 +101,9 @@ public final class cb extends FrameLayout implements otb {
     @Override
     public final void updateColors() {
         int i = wtb.d6;
-        rtb rtbVar = this.a;
-        int v0 = wtb.v0(i, rtbVar);
-        int v02 = wtb.v0(wtb.G6, rtbVar);
+        stb stbVar = this.a;
+        int v0 = wtb.v0(i, stbVar);
+        int v02 = wtb.v0(wtb.G6, stbVar);
         this.s = v02;
         this.e.setTextColor(v02);
         this.f.setTextColor(wtb.v(v0, wtb.p1(0.55f, v02)));

@@ -32,7 +32,7 @@ public final class t0e extends LinkedHashMap {
         } else if (!(obj instanceof oie)) {
             return obj.hashCode();
         } else {
-            g7d.b();
+            h7d.b();
             return 0;
         }
     }
@@ -41,7 +41,7 @@ public final class t0e extends LinkedHashMap {
         if (this.a) {
             return;
         }
-        g7d.b();
+        h7d.b();
     }
 
     @Override

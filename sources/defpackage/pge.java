@@ -30,7 +30,7 @@ public final class pge extends c4 {
         sb.append(",");
         sb.append(this.b);
         sb.append(", size=");
-        return z00.k(sb, obj, "]");
+        return a10.k(sb, obj, "]");
     }
 
     @Override

@@ -20,7 +20,7 @@ public abstract class pxe {
             iArr2[6] = 3;
         } catch (NoSuchFieldError unused3) {
         }
-        int[] iArr3 = new int[np8.G(4).length];
+        int[] iArr3 = new int[op8.G(4).length];
         a = iArr3;
         try {
             iArr3[3] = 1;

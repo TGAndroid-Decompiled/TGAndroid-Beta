@@ -1,52 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class qbc extends lc9 {
-    public final xbc f3;
-    public final acc g3;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class qbc extends n1a {
+    public final bcc f;
 
-    public qbc(acc accVar, Context context, xbc xbcVar) {
-        super(context, null);
-        this.g3 = accVar;
-        this.f3 = xbcVar;
+    public qbc(bcc bccVar, Context context, stb stbVar) {
+        super(context, 14.0f, stbVar);
+        this.f = bccVar;
     }
 
     @Override
-    public final boolean I0(float f) {
-        if (f >= ol.M(58.0f) + this.g3.F) {
-            return true;
+    public final void a(String str) {
+        uab uabVar = this.f.w;
+        tab tabVar = uabVar.T;
+        int i = uabVar.c;
+        if (uabVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.O, true);
+            uabVar.O = 0;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.g3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean d = this.f3.d(this, motionEvent);
-        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
-            return false;
+        if (uabVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.P, true);
+            uabVar.P = 0;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.g3.M != null) {
-            return false;
+        if (TextUtils.isEmpty(str)) {
+            uabVar.S = null;
+            uabVar.G.clear();
+            uabVar.J.clear();
+            uabVar.F.clear();
+            uabVar.e.b(false);
+            uabVar.f();
+        } else {
+            uabVar.S = str.toLowerCase();
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (!this.g3.I) {
-            super.requestLayout();
-        }
+        pl.r(tabVar);
+        pl.f3(tabVar, 300L);
     }
 }

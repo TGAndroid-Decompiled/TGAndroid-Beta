@@ -74,15 +74,15 @@ public final class ske implements ime {
             }
             String name = cls.getName();
             String arrays = Arrays.toString(declaredFields);
-            StringBuilder l = ttb.l("Field ", str, " for ", name, " not found. Known fields are ");
+            StringBuilder l = zzb.l("Field ", str, " for ", name, " not found. Known fields are ");
             l.append(arrays);
             throw new RuntimeException(l.toString(), e);
         }
     }
 
     @Override
-    public final void a(Object obj, byte[] bArr, int i, int i2, np6 np6Var) {
-        o(obj, bArr, i, i2, 0, np6Var);
+    public final void a(Object obj, byte[] bArr, int i, int i2, pp6 pp6Var) {
+        o(obj, bArr, i, i2, 0, pp6Var);
     }
 
     @Override
@@ -99,8 +99,8 @@ public final class ske implements ime {
                         if (!j(kdeVar, kdeVar2, i)) {
                             break;
                         } else {
-                            bgc bgcVar = uqe.c;
-                            if (Double.doubleToLongBits(bgcVar.k(kdeVar, j2)) != Double.doubleToLongBits(bgcVar.k(kdeVar2, j2))) {
+                            cgc cgcVar = uqe.c;
+                            if (Double.doubleToLongBits(cgcVar.k(kdeVar, j2)) != Double.doubleToLongBits(cgcVar.k(kdeVar2, j2))) {
                                 break;
                             } else {
                                 continue;
@@ -111,8 +111,8 @@ public final class ske implements ime {
                         if (!j(kdeVar, kdeVar2, i)) {
                             break;
                         } else {
-                            bgc bgcVar2 = uqe.c;
-                            if (Float.floatToIntBits(bgcVar2.p(kdeVar, j2)) != Float.floatToIntBits(bgcVar2.p(kdeVar2, j2))) {
+                            cgc cgcVar2 = uqe.c;
+                            if (Float.floatToIntBits(cgcVar2.p(kdeVar, j2)) != Float.floatToIntBits(cgcVar2.p(kdeVar2, j2))) {
                                 break;
                             } else {
                                 continue;
@@ -153,8 +153,8 @@ public final class ske implements ime {
                         if (!j(kdeVar, kdeVar2, i)) {
                             break;
                         } else {
-                            bgc bgcVar3 = uqe.c;
-                            if (bgcVar3.x(kdeVar, j2) != bgcVar3.x(kdeVar2, j2)) {
+                            cgc cgcVar3 = uqe.c;
+                            if (cgcVar3.x(kdeVar, j2) != cgcVar3.x(kdeVar2, j2)) {
                                 break;
                             } else {
                                 continue;
@@ -337,7 +337,7 @@ public final class ske implements ime {
                             if (r != 49) {
                                 if (r == 50 && !((yie) uqe.g(obj, s & 1048575)).isEmpty()) {
                                     w(i2).getClass();
-                                    qkc.c();
+                                    rkc.c();
                                     return false;
                                 }
                             }
@@ -476,7 +476,7 @@ public final class ske implements ime {
                                 } catch (IndexOutOfBoundsException e) {
                                     e = e;
                                     i10 = i11;
-                                    throw new nm2(i10, k7eVar.c, 1, e);
+                                    throw new om2(i10, k7eVar.c, 1, e);
                                 }
                             } catch (IndexOutOfBoundsException e2) {
                                 e = e2;
@@ -710,7 +710,7 @@ public final class ske implements ime {
                     case 50:
                         if (unsafe.getObject(obj, j2) != null) {
                             skeVar.w(i4).getClass();
-                            qkc.c();
+                            rkc.c();
                             return;
                         }
                         break;
@@ -781,7 +781,7 @@ public final class ske implements ime {
                             } catch (IndexOutOfBoundsException e4) {
                                 e = e4;
                                 i22 = i2;
-                                throw new nm2(i22, k7eVar3.c, 1, e);
+                                throw new om2(i22, k7eVar3.c, 1, e);
                             }
                         } else {
                             continue;
@@ -905,7 +905,7 @@ public final class ske implements ime {
             v.zzg(object2, object);
             return;
         }
-        g7d.f(this.a[i], obj2);
+        h7d.f(this.a[i], obj2);
     }
 
     public final void h(int i, Object obj, Object obj2) {
@@ -940,7 +940,7 @@ public final class ske implements ime {
             v.zzg(object2, object);
             return;
         }
-        g7d.f(iArr[i], obj2);
+        h7d.f(iArr[i], obj2);
     }
 
     public final void i(int i, Object obj) {
@@ -980,8 +980,8 @@ public final class ske implements ime {
         return false;
     }
 
-    public final int o(java.lang.Object r38, byte[] r39, int r40, int r41, int r42, defpackage.np6 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ske.o(java.lang.Object, byte[], int, int, int, np6):int");
+    public final int o(java.lang.Object r38, byte[] r39, int r40, int r41, int r42, defpackage.pp6 r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ske.o(java.lang.Object, byte[], int, int, int, pp6):int");
     }
 
     public final int q(int i, int i2) {
@@ -1175,8 +1175,8 @@ public final class ske implements ime {
                         case 0:
                             obj3 = obj;
                             if (k(i, obj2)) {
-                                bgc bgcVar = uqe.c;
-                                bgcVar.v(obj3, j2, bgcVar.k(obj2, j2));
+                                cgc cgcVar = uqe.c;
+                                cgcVar.v(obj3, j2, cgcVar.k(obj2, j2));
                                 i(i, obj3);
                                 continue;
                             }
@@ -1185,8 +1185,8 @@ public final class ske implements ime {
                         case 1:
                             obj3 = obj;
                             if (k(i, obj2)) {
-                                bgc bgcVar2 = uqe.c;
-                                bgcVar2.w(obj3, j2, bgcVar2.p(obj2, j2));
+                                cgc cgcVar2 = uqe.c;
+                                cgcVar2.w(obj3, j2, cgcVar2.p(obj2, j2));
                                 i(i, obj3);
                             } else {
                                 continue;
@@ -1246,8 +1246,8 @@ public final class ske implements ime {
                         case 7:
                             obj3 = obj;
                             if (k(i, obj2)) {
-                                bgc bgcVar3 = uqe.c;
-                                bgcVar3.s(obj3, j2, bgcVar3.x(obj2, j2));
+                                cgc cgcVar3 = uqe.c;
+                                cgcVar3.s(obj3, j2, cgcVar3.x(obj2, j2));
                                 i(i, obj3);
                             } else {
                                 continue;
@@ -1438,7 +1438,7 @@ public final class ske implements ime {
                 }
             }
         } else {
-            nf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
+            pf6.i("Mutating immutable message: ".concat(String.valueOf(obj)));
         }
     }
 }

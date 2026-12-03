@@ -1,28 +1,21 @@
 package defpackage;
+public enum zu3 implements sj {
+    ED256(-260),
+    ED512(-261),
+    ED25519(-8),
+    ES256(-7),
+    ECDH_HKDF_256(-25),
+    ES384(-35),
+    ES512(-36);
+    
+    public final short a;
 
-import java.nio.charset.Charset;
-import java.nio.charset.CharsetEncoder;
-import java.nio.charset.UnsupportedCharsetException;
-import java.util.ArrayList;
-public final class zu3 {
-    public static final ArrayList c = new ArrayList();
-    public final CharsetEncoder[] a;
-    public final int b;
-
-    static {
-        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
-        for (int i = 0; i < 20; i++) {
-            String str = strArr[i];
-            if (((kl1) kl1.d.get(str)) != null) {
-                try {
-                    c.add(Charset.forName(str).newEncoder());
-                } catch (UnsupportedCharsetException unused) {
-                }
-            }
-        }
+    zu3(int i) {
+        this.a = i;
     }
 
-    public zu3(java.lang.String r12, java.nio.charset.Charset r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zu3.<init>(java.lang.String, java.nio.charset.Charset):void");
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

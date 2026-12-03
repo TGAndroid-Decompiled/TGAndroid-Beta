@@ -1,11 +1,22 @@
 package defpackage;
-public final class j83 extends z5b {
-    public final Object b;
-    public final int c;
+public interface j83 {
+    boolean H();
 
-    public j83(int i, int i2, Object obj) {
-        super(i2);
-        this.b = obj;
-        this.c = i;
-    }
+    long Q();
+
+    long W(long j);
+
+    long Y(long j, long j2);
+
+    long f(long j);
+
+    long k(long j, long j2);
+
+    long l(long j, long j2);
+
+    long o(long j, long j2);
+
+    x79 v(long j);
+
+    long w(long j, long j2);
 }

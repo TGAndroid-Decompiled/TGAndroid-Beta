@@ -23,7 +23,7 @@ public abstract class srd {
         if (dataAvail <= 0) {
             return;
         }
-        throw new BadParcelableException(cn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+        throw new BadParcelableException(ep9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
     public static void c(Parcel parcel, Parcelable parcelable) {

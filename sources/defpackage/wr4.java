@@ -1,6 +1,11 @@
 package defpackage;
-public final class wr4 implements b76 {
-    @Override
-    public final void b(e76 e76Var, u66 u66Var) {
-    }
+public final class wr4 {
+    public float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public byte e;
+    public int[] f;
+    public float[] g;
+    public float[] h;
 }

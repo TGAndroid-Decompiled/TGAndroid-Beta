@@ -1,22 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-public final class mp {
-    public int a;
-    public int b;
-    public byte c;
-    public int d;
-    public lp e;
-    public View f;
-    public View g;
-    public c67 h;
-    public jb6 i;
-    public vy2 j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public Bundle p;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import androidx.appcompat.widget.ContentFrameLayout;
+public final class mp extends ContentFrameLayout {
+    public final op r;
+
+    public mp(op opVar, wy2 wy2Var) {
+        super(wy2Var);
+        this.r = opVar;
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (!this.r.i(keyEvent) && !super.dispatchKeyEvent(keyEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
+                op opVar = this.r;
+                opVar.h(opVar.o(0), true);
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void setBackgroundResource(int i) {
+        setBackgroundDrawable(vxd.a(getContext(), i));
+    }
 }

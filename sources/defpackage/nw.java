@@ -1,249 +1,145 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Stack;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.tl.TL_iv;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ArticleViewer$WindowView;
 import org.telegram.ui.o;
-public final class nw implements isb, tm7, nob {
-    public SpannableStringBuilder E;
-    public int F = -1;
-    public int G = -1;
-    public int H = -1;
-    public km I;
-    public ArrayList J;
-    public Stack K;
-    public AtomicReference L;
-    public View M;
-    public final rm5 a;
-    public View b;
-    public boolean c;
-    public StaticLayout d;
-    public ca6 e;
-    public ca6 f;
-    public ca6 h;
-    public TL_iv.PageBlock n;
-    public TL_iv.RichText r;
-    public int s;
-    public int w;
-    public int x;
-    public CharSequence y;
+public final class nw implements Runnable {
+    public final byte a;
+    public final o b;
 
-    public nw(rm5 rm5Var) {
-        this.a = rm5Var;
+    public nw(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
     @Override
-    public final Layout a() {
-        return this.d;
-    }
-
-    @Override
-    public final int b() {
-        return 0;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final void d(Canvas canvas, View view) {
-        float width;
-        Object obj;
-        TL_iv.RichText richText;
-        this.c = true;
-        this.b = view;
-        rm5 rm5Var = this.a;
-        float f = 0.0f;
-        if (!rm5Var.F.isEmpty()) {
-            ax axVar = (ax) rm5Var.F.get(rm5Var.H);
-            if (axVar.c == this.n && ((obj = axVar.b) == (richText = this.r) || ((obj instanceof String) && richText == null))) {
-                if (-1 != axVar.a) {
-                    ca6 ca6Var = new ca6(true);
-                    this.h = ca6Var;
-                    ca6Var.n = false;
-                    ca6Var.d(this.d, axVar.a, 0.0f);
-                    this.h.o = 0;
-                    StaticLayout staticLayout = this.d;
-                    int i = axVar.a;
-                    staticLayout.getSelectionPath(i, rm5Var.G.length() + i, this.h);
-                    this.h.n = true;
+    public final void run() {
+        ArticleViewer$WindowView articleViewer$WindowView;
+        zrb zrbVar;
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                if (oVar.L0 && (articleViewer$WindowView = oVar.g0) != null) {
+                    oVar.L0 = false;
+                    if (oVar.b != null) {
+                        try {
+                            articleViewer$WindowView.performHapticFeedback(0, 2);
+                        } catch (Exception unused) {
+                        }
+                        oVar.X(((nrb) oVar.b.i).b);
+                        oVar.b = null;
+                        oVar.d = null;
+                        View view = oVar.f;
+                        if (view != null) {
+                            view.invalidate();
+                            return;
+                        }
+                        return;
+                    }
+                    View view2 = oVar.f;
+                    if (view2 != null && oVar.Q0.e0(view2)) {
+                        if (oVar.f.getTag() != null && oVar.f.getTag() == "bottomSheet" && (zrbVar = oVar.R0) != null) {
+                            zrbVar.k0();
+                        } else {
+                            oVar.Q0.k0();
+                        }
+                        if (oVar.Q0.w()) {
+                            try {
+                                oVar.g0.performHapticFeedback(0, 2);
+                                return;
+                            } catch (Exception unused2) {
+                                return;
+                            }
+                        }
+                        return;
+                    } else if (oVar.d != null && oVar.f != null) {
+                        try {
+                            oVar.g0.performHapticFeedback(0, 2);
+                        } catch (Exception unused3) {
+                        }
+                        int[] iArr = new int[2];
+                        oVar.f.getLocationInWindow(iArr);
+                        int M = (iArr[1] + oVar.e) - pl.M(54.0f);
+                        if (M < 0) {
+                            M = 0;
+                        }
+                        oVar.f.invalidate();
+                        oVar.h = true;
+                        View view3 = oVar.f;
+                        m8 m8Var = oVar.I;
+                        if (m8Var != null && m8Var.isShowing()) {
+                            oVar.I.d(true);
+                        } else {
+                            if (oVar.C0 == null) {
+                                oVar.E0 = new Rect();
+                                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(oVar.M, null);
+                                oVar.C0 = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                                actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(pl.M(1.0f), pl.M(1.0f), pl.M(1.0f), pl.M(1.0f));
+                                oVar.C0.setBackgroundDrawable(oVar.M.getResources().getDrawable(2131231788));
+                                oVar.C0.setAnimationEnabled(false);
+                                oVar.C0.setOnTouchListener(new a7(oVar, (byte) 1));
+                                oVar.C0.setDispatchKeyEventListener(new kt(oVar));
+                                oVar.C0.setShownFromBottom(false);
+                                TextView textView = new TextView(oVar.M);
+                                oVar.D0 = textView;
+                                int i = wtb.i6;
+                                fg0 f0 = wtb.f0(wtb.w0(null, i, false), 2, -1);
+                                qub M2 = uub.M(i);
+                                textView.setBackground(f0);
+                                uub.j(textView, f0, null, M2, null);
+                                oVar.D0.setGravity(16);
+                                oVar.D0.setPadding(pl.M(20.0f), 0, pl.M(20.0f), 0);
+                                oVar.D0.setTextSize(1, 15.0f);
+                                oVar.D0.setTypeface(pl.o());
+                                oVar.D0.setText(qf6.M0(2131751724, null).toUpperCase());
+                                oVar.D0.setOnClickListener(new jt(oVar, (byte) 5));
+                                oVar.C0.addView(oVar.D0, sye.c(48.0f, -2));
+                                m8 m8Var2 = new m8(oVar.C0, -2, -2);
+                                oVar.I = m8Var2;
+                                m8Var2.b = false;
+                                m8Var2.setAnimationStyle(2131755192);
+                                oVar.I.setOutsideTouchable(true);
+                                oVar.I.setClippingEnabled(true);
+                                oVar.I.setInputMethodMode(2);
+                                oVar.I.setSoftInputMode(0);
+                                oVar.I.getContentView().setFocusableInTouchMode(true);
+                                oVar.I.setOnDismissListener(new x6(oVar, (byte) 1));
+                            }
+                            uub.X(oVar.D0, wtb.E8, null);
+                            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = oVar.C0;
+                            if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null) {
+                                uub.h(wtb.G8, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+                            }
+                            oVar.C0.measure(View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), Integer.MIN_VALUE));
+                            oVar.I.setFocusable(true);
+                            oVar.I.showAtLocation(view3, 48, 0, M);
+                            oVar.I.h();
+                        }
+                        oVar.v0[0].b.setLayoutFrozen(true);
+                        oVar.v0[0].b.setLayoutFrozen(false);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-            } else {
-                this.h = null;
-            }
-        } else {
-            this.h = null;
+                return;
+            default:
+                nw nwVar = oVar.M0;
+                if (nwVar == null) {
+                    nwVar = new nw(oVar, (byte) 0);
+                    oVar.M0 = nwVar;
+                }
+                ArticleViewer$WindowView articleViewer$WindowView2 = oVar.g0;
+                if (articleViewer$WindowView2 != null) {
+                    articleViewer$WindowView2.postDelayed(nwVar, ViewConfiguration.getLongPressTimeout() - ViewConfiguration.getTapTimeout());
+                    return;
+                }
+                return;
         }
-        ca6 ca6Var2 = this.h;
-        if (ca6Var2 != null) {
-            canvas.drawPath(ca6Var2, o.A1);
-        }
-        ca6 ca6Var3 = this.e;
-        if (ca6Var3 != null) {
-            canvas.drawPath(ca6Var3, o.z1);
-        }
-        ca6 ca6Var4 = this.f;
-        if (ca6Var4 != null) {
-            canvas.drawPath(ca6Var4, o.B1);
-        }
-        if (rm5Var.c.h(canvas, this)) {
-            view.invalidate();
-        }
-        if (rm5Var.d == this && rm5Var.b == null && rm5Var.h) {
-            int lineCount = this.d.getLineCount();
-            StaticLayout staticLayout2 = this.d;
-            if (lineCount == 1) {
-                width = staticLayout2.getLineWidth(0);
-                f = this.d.getLineLeft(0);
-            } else {
-                width = staticLayout2.getWidth();
-            }
-            canvas.drawRect((-ol.M(2.0f)) + f, 0.0f, f + width + ol.M(2.0f), this.d.getHeight(), o.y1);
-        }
-        ArrayList arrayList = this.J;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            eva.h(view, false, this.d.getPaint().getColor(), 0, this.L, 0, this.d, this.J, canvas, false);
-        } else {
-            this.d.draw(canvas);
-        }
-        this.c = false;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final View f() {
-        View view = this.M;
-        if (view != null) {
-            return view;
-        }
-        return this.b;
-    }
-
-    @Override
-    public final String g() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return this.y;
-    }
-
-    @Override
-    public final int getRow() {
-        return this.x;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        return this.d.getText();
-    }
-
-    @Override
-    public final int getX() {
-        return this.s;
-    }
-
-    @Override
-    public final int getY() {
-        return this.w;
-    }
-
-    @Override
-    public final void h(View view) {
-        if (view == null) {
-            view = this.M;
-        }
-        om.release(view, this.I);
-        this.M = null;
-    }
-
-    @Override
-    public final void i(int i) {
-        this.x = i;
-    }
-
-    @Override
-    public final void j(int i) {
-        this.w = i;
-    }
-
-    @Override
-    public final void k(View view) {
-        this.M = view;
-        StaticLayout staticLayout = this.d;
-        if (staticLayout != null) {
-            this.I = om.update(0, view, false, this.I, staticLayout);
-        }
-    }
-
-    @Override
-    public final void l(int i) {
-        this.s = i;
-    }
-
-    public final int m() {
-        int i = this.F;
-        if (i != -1) {
-            return i;
-        }
-        this.F = this.d.getWidth();
-        int i2 = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            int i3 = this.F;
-            if (i2 < lineCount) {
-                this.F = Math.min(i3, (int) this.d.getLineLeft(i2));
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int n() {
-        int i = this.G;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        this.G = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            int i3 = this.G;
-            if (i2 < lineCount) {
-                this.G = Math.max(i3, (int) this.d.getLineRight(i2));
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int o() {
-        int i = this.H;
-        if (i != -1) {
-            return i;
-        }
-        this.H = 0;
-        if (this.d.getLineCount() > 0) {
-            int i2 = this.H;
-            StaticLayout staticLayout = this.d;
-            this.H = Math.max(i2, (int) staticLayout.getLineRight(staticLayout.getLineCount() - 1));
-        }
-        return this.H;
     }
 }

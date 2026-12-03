@@ -1,15 +1,15 @@
 package defpackage;
-public final class fke implements wv7 {
+public final class fke implements xv7 {
     public static final fke a = new Object();
 
     static {
-        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)), 4)));
+        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            xv7 xv7Var = (xv7) obj2;
+            yv7 yv7Var = (yv7) obj2;
             throw null;
         }
         throw new ClassCastException();

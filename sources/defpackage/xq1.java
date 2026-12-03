@@ -1,19 +1,22 @@
 package defpackage;
 
 import android.app.Activity;
-public final class xq1 extends em1 {
-    public final bw1 z2;
+import org.telegram.tgnet.TLRPC;
+public final class xq1 extends ob2 {
+    public final cw1 N;
 
-    public xq1(bw1 bw1Var, rtb rtbVar, Activity activity) {
-        super(rtbVar, activity, false);
-        this.z2 = bw1Var;
+    public xq1(cw1 cw1Var, Activity activity, int i, TLRPC.Document document, stb stbVar) {
+        super(activity, i, document, stbVar);
+        this.N = cw1Var;
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         float y = getY();
-        bw1 bw1Var = this.z2;
-        k0(bw1Var.g1.getY() + y, bw1Var.m1.getBackgroundSizeY());
+        cw1 cw1Var = this.N;
+        float y2 = cw1Var.g1.getY() + y;
+        this.K = cw1Var.m1.getBackgroundSizeY();
+        this.J = y2;
     }
 }

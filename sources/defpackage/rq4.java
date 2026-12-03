@@ -1,17 +1,47 @@
 package defpackage;
 
-import android.graphics.Typeface;
-public final class rq4 {
-    public final Typeface a;
-    public final int b;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+public final class rq4 implements Callable {
+    public final byte a;
+    public final String b;
+    public final Context c;
+    public final int d;
+    public final Object e;
 
-    public rq4(int i) {
-        this.a = null;
-        this.b = i;
+    public rq4(String str, Context context, Object obj, int i, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
     }
 
-    public rq4(Typeface typeface) {
-        this.a = typeface;
-        this.b = 0;
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = {(oq4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return uq4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
+            default:
+                try {
+                    return uq4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new tq4(-3);
+                }
+        }
     }
 }

@@ -1,15 +1,5 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
-public final class kt9 {
-    public final boolean a;
-    public final ByteBuffer b;
-    public final MediaCodec.BufferInfo c;
-
-    public kt9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = z;
-        this.b = byteBuffer;
-        this.c = bufferInfo;
-    }
+import java.io.IOException;
+public final class kt9 extends IOException {
 }

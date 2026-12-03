@@ -2,140 +2,90 @@ package defpackage;
 
 import android.os.Handler;
 import android.os.Looper;
-import android.os.Message;
 import android.os.Process;
 import android.os.SystemClock;
+import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
-public class vq3 extends Thread {
-    private static final int THREAD_PRIORITY_DEFAULT = -1000;
-    private static int indexPointer;
-    public final int index;
-    private long lastTaskTime;
-    private int threadPriority;
-    private volatile Handler handler = null;
-    private CountDownLatch syncLatch = new CountDownLatch(1);
+public final class vq3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public vq3(String str, boolean z) {
-        int i = indexPointer;
-        indexPointer = i + 1;
-        this.index = i;
-        this.threadPriority = -1000;
+    public vq3(String str) {
         setName(str);
-        if (z) {
-            start();
-        }
+        start();
     }
 
-    public void cancelRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacks(runnable);
-        } catch (Exception e) {
-            ue4.g(e, false);
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
         }
-    }
-
-    public void cancelRunnables(Runnable[] runnableArr) {
-        try {
-            this.syncLatch.await();
-            for (Runnable runnable : runnableArr) {
-                this.handler.removeCallbacks(runnable);
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    if (((uq3) this.c.get(size)).b == runnable) {
+                        this.c.remove(size);
+                    }
+                }
+                return;
             }
-        } catch (Exception e) {
-            ue4.g(e, false);
+            this.a.removeCallbacks(runnable);
         }
     }
 
-    public void cleanupQueue() {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacksAndMessages(null);
-        } catch (Exception e) {
-            ue4.g(e, false);
+    public final void b(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        c(runnable, 0L);
+    }
+
+    public final boolean c(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            if (j <= 0) {
+                return handler.post(runnable);
+            }
+            return handler.postDelayed(runnable, j);
         }
-    }
-
-    public Handler getHandler() {
-        return this.handler;
-    }
-
-    public long getLastTaskTime() {
-        return this.lastTaskTime;
-    }
-
-    public boolean isReady() {
-        if (this.syncLatch.getCount() == 0) {
-            return true;
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                arrayList.add(new uq3(0, max, runnable));
+                return true;
+            }
+            return this.a.postAtTime(runnable, max);
         }
-        return false;
-    }
-
-    public boolean postRunnable(Runnable runnable, long j) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ue4.g(e, false);
-        }
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        Handler handler = this.handler;
-        if (i <= 0) {
-            return handler.post(runnable);
-        }
-        return handler.postDelayed(runnable, j);
-    }
-
-    public boolean postToFrontRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            ue4.g(e, false);
-        }
-        return this.handler.postAtFrontOfQueue(runnable);
-    }
-
-    public void recycle() {
-        this.handler.getLooper().quit();
     }
 
     @Override
-    public void run() {
+    public final void run() {
         Looper.prepare();
-        this.handler = new Handler(Looper.myLooper(), new rq3(this, (byte) 0));
-        this.syncLatch.countDown();
-        int i = this.threadPriority;
-        if (i != -1000) {
-            Process.setThreadPriority(i);
+        Handler handler = new Handler(Looper.myLooper(), new Object());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                uq3 uq3Var = (uq3) this.c.get(i);
+                boolean z = uq3Var.a;
+                if (!z) {
+                    handler.postAtTime(uq3Var.b, uq3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(uq3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, uq3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
         }
         Looper.loop();
-    }
-
-    public void sendMessage(Message message, int i) {
-        try {
-            this.syncLatch.await();
-            Handler handler = this.handler;
-            if (i <= 0) {
-                handler.sendMessage(message);
-            } else {
-                handler.sendMessageDelayed(message, i);
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public void handleMessage(Message message) {
-    }
-
-    public boolean postRunnable(Runnable runnable) {
-        this.lastTaskTime = SystemClock.elapsedRealtime();
-        return postRunnable(runnable, 0L);
-    }
-
-    public vq3(String str, int i) {
-        int i2 = indexPointer;
-        indexPointer = i2 + 1;
-        this.index = i2;
-        this.threadPriority = i;
-        setName(str);
-        start();
     }
 }

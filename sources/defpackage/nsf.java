@@ -6,7 +6,7 @@ import sun.misc.Unsafe;
 public abstract class nsf {
     public static final Unsafe a;
     public static final Class b;
-    public static final bgc c;
+    public static final cgc c;
     public static final boolean d;
     public static final boolean e;
     public static final long f;
@@ -46,18 +46,18 @@ public abstract class nsf {
     }
 
     public static void c(Object obj, long j, byte b2) {
-        bgc bgcVar = c;
+        cgc cgcVar = c;
         long j2 = (-4) & j;
-        int i = bgcVar.a.getInt(obj, j2);
+        int i = cgcVar.a.getInt(obj, j2);
         int i2 = ((~((int) j)) & 3) << 3;
-        bgcVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
+        cgcVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
     }
 
     public static void d(Object obj, long j, byte b2) {
-        bgc bgcVar = c;
+        cgc cgcVar = c;
         long j2 = (-4) & j;
         int i = (((int) j) & 3) << 3;
-        bgcVar.a.putInt(obj, j2, (bgcVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
+        cgcVar.a.putInt(obj, j2, (cgcVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
     }
 
     public static int e(Object obj, long j) {

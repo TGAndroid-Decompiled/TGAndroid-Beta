@@ -1,17 +1,16 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
 public final class r25 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+    public final q25 a;
+    public final q25 b;
+    public float c;
+    public float d;
 
-    public r25(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    static {
+        q25 q25Var = q25.c;
+    }
+
+    public r25(q25 q25Var, q25 q25Var2) {
+        this.a = q25Var;
+        this.b = q25Var2;
     }
 }

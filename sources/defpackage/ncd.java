@@ -8,35 +8,35 @@ public final class ncd extends ycd {
     public final Object c;
     public final Object d;
 
-    public ncd(ocd ocdVar, xcd xcdVar, ru2 ru2Var) {
+    public ncd(ocd ocdVar, xcd xcdVar, su2 su2Var) {
         super(xcdVar);
-        this.c = ru2Var;
+        this.c = su2Var;
         this.d = ocdVar;
     }
 
     @Override
     public final void a() {
-        qm5 madVar;
+        sm5 madVar;
         byte b = this.b;
         Object obj = this.d;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                ((ocd) obj).c.g((ru2) obj2);
+                ((ocd) obj).c.g((su2) obj2);
                 return;
             default:
                 rcd rcdVar = (rcd) obj2;
                 ked kedVar = (ked) obj;
                 if (rcdVar.i(0)) {
-                    ru2 ru2Var = kedVar.b;
-                    if (ru2Var.c()) {
+                    su2 su2Var = kedVar.b;
+                    if (su2Var.c()) {
                         ted tedVar = kedVar.c;
                         u2f.h(tedVar);
-                        ru2 ru2Var2 = tedVar.c;
-                        if (!ru2Var2.c()) {
-                            String valueOf = String.valueOf(ru2Var2);
+                        su2 su2Var2 = tedVar.c;
+                        if (!su2Var2.c()) {
+                            String valueOf = String.valueOf(su2Var2);
                             Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(valueOf), new Exception());
-                            rcdVar.g(ru2Var2);
+                            rcdVar.g(su2Var2);
                             return;
                         }
                         rcdVar.E = true;
@@ -46,8 +46,8 @@ public final class ncd extends ycd {
                         } else {
                             int i = f5.b;
                             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                            if (queryLocalInterface instanceof qm5) {
-                                madVar = (qm5) queryLocalInterface;
+                            if (queryLocalInterface instanceof sm5) {
+                                madVar = (sm5) queryLocalInterface;
                             } else {
                                 madVar = new mad(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                             }
@@ -58,12 +58,12 @@ public final class ncd extends ycd {
                         rcdVar.H = tedVar.e;
                         rcdVar.b();
                         return;
-                    } else if (rcdVar.x && !ru2Var.b()) {
+                    } else if (rcdVar.x && !su2Var.b()) {
                         rcdVar.f();
                         rcdVar.b();
                         return;
                     } else {
-                        rcdVar.g(ru2Var);
+                        rcdVar.g(su2Var);
                         return;
                     }
                 }

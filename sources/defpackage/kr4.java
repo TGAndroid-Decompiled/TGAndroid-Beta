@@ -1,156 +1,58 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-public final class kr4 {
-    public final ld2 a;
-    public final t51 d;
-    public int f;
-    public eg0 g;
-    public ue6 h;
-    public final Path b = new Path();
-    public final Rect c = new Rect();
-    public final RectF e = new RectF();
+import android.graphics.drawable.Drawable;
+public final class kr4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
 
-    public kr4(ld2 ld2Var) {
-        this.a = ld2Var;
-        this.d = new t51(ld2Var, 0.8f, 1.4f);
-    }
-
-    public final void a(Canvas canvas, boolean z) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        eg0 eg0Var = this.g;
-        Rect rect = this.c;
-        if (eg0Var != null) {
-            eg0Var.setBounds(rect);
-            this.g.draw(canvas);
-        }
-        ue6 ue6Var = this.h;
-        if (z) {
-            if (ue6Var == null) {
-                ue6 ue6Var2 = new ue6();
-                this.h = ue6Var2;
-                ue6Var2.D = true;
-            } else if (ue6Var.c() || this.h.d()) {
-                ue6 ue6Var3 = this.h;
-                ue6Var3.b = -1L;
-                ue6Var3.c = -1L;
-            }
-        } else if (ue6Var != null && !ue6Var.d() && !this.h.c()) {
-            this.h.a();
-        }
-        canvas.restore();
-        ue6 ue6Var4 = this.h;
-        if (ue6Var4 != null && !ue6Var4.c()) {
-            this.h.l(this.b);
-            this.h.g(wtb.p1(0.7f, this.f), wtb.p1(1.3f, this.f), wtb.p1(1.5f, this.f), wtb.p1(2.0f, this.f));
-            this.h.setBounds(rect);
-            canvas.save();
-            this.h.draw(canvas);
-            canvas.restore();
-            this.a.invalidate();
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
         }
     }
 
-    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
-        float B;
-        float f;
-        float M;
-        int M2 = ol.M(4.0f) + (((int) wtb.X2.getTextSize()) << 1);
-        float max = Math.max(0, Math.min(6, lka.T0) - 1);
-        float min = Math.min(9, lka.T0);
-        float min2 = Math.min(3, lka.T0);
-        float f2 = -ol.M(z00.B(min, 9.0f, 2.66f, 4.0f));
-        float f3 = -ol.M(3.0f);
-        float M3 = ol.M(5.0f) + M2;
-        float lineWidth = staticLayoutArr[0].getLineWidth(0) + ol.M(B);
-        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + ol.M(B);
-        this.b.rewind();
-        if (!z) {
-            max = lka.T0 / 2.0f;
-        }
-        float M4 = ol.M(max) << 1;
-        RectF rectF = this.e;
-        rectF.set(f2, f3, f2 + M4, M4 + f3);
-        this.b.arcTo(rectF, 180.0f, 90.0f);
-        float f4 = lineWidth - lineWidth2;
-        float f5 = min2 + min;
-        if (Math.abs(f4) < ol.M(f5)) {
-            f = Math.max(lineWidth, lineWidth2);
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        Drawable drawable = this.a;
+        if (i == 0) {
+            drawable.setBounds(bounds);
         } else {
-            f = lineWidth;
+            drawable.setBounds((int) ep9.w(bounds.width(), 2.0f, f, bounds.centerX()), (int) ep9.w(bounds.height(), 2.0f, f, bounds.centerY()), (int) a10.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) a10.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
-        if (Math.abs(f4) > ol.M(f5)) {
-            float M5 = ol.M(min2) << 1;
-            if (lineWidth < lineWidth2) {
-                float A = ig4.A(M3, f3, 0.45f, f3);
-                M = ol.M(min) << 1;
-                rectF.set(f - M, f3, f, f3 + M);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(lineWidth, A - M5, M5 + lineWidth, A);
-                this.b.arcTo(rectF, 180.0f, -90.0f);
-                float f6 = lineWidth2 - (M3 - A);
-                rectF.set(f6, A, lineWidth2, M3);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                rectF.set(f6, A, lineWidth2, M3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-            } else {
-                float A2 = ig4.A(M3, f3, 0.55f, f3);
-                float f7 = A2 - f3;
-                rectF.set(f - f7, f3, f, A2);
-                this.b.arcTo(rectF, 270.0f, 90.0f);
-                M = ol.M(min) << 1;
-                rectF.set(lineWidth - f7, f3, lineWidth, A2);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-                rectF.set(lineWidth2, A2, lineWidth2 + M5, M5 + A2);
-                this.b.arcTo(rectF, 270.0f, -90.0f);
-                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
-                this.b.arcTo(rectF, 0.0f, 90.0f);
-            }
-        } else {
-            M = ol.M(min) << 1;
-            float f8 = f - M;
-            rectF.set(f8, f3, f, f3 + M);
-            this.b.arcTo(rectF, 270.0f, 90.0f);
-            rectF.set(f8, M3 - M, f, M3);
-            this.b.arcTo(rectF, 0.0f, 90.0f);
-        }
-        rectF.set(f2, M3 - M, M + f2, M3);
-        this.b.arcTo(rectF, 90.0f, 90.0f);
-        this.b.close();
-        this.c.set((int) f2, (int) f3, (int) Math.max(lineWidth, lineWidth2), (int) M3);
+        drawable.draw(canvas);
     }
 
-    public final void c(int i) {
-        if (this.f != i) {
-            eg0 eg0Var = this.g;
-            if (eg0Var == null) {
-                this.g = wtb.f0(i, 2, -1);
-            } else {
-                wtb.F1(eg0Var, i, true);
-            }
-            this.g.setCallback(this.a);
-            this.f = i;
+    @Override
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
         }
+        return null;
     }
 
-    public final void d(boolean z) {
-        eg0 eg0Var;
-        Rect rect = this.c;
-        float centerX = rect.centerX();
-        float centerY = rect.centerY();
-        this.d.c(z);
-        if (z && (eg0Var = this.g) != null) {
-            eg0Var.setHotspot(centerX, centerY);
-        }
-        eg0 eg0Var2 = this.g;
-        if (eg0Var2 != null) {
-            eg0Var2.setState(z ? new int[]{16842910, 16842919} : new int[0]);
-        }
-        this.a.invalidate();
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,66 +1,52 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class rbc extends kg4 {
-    public final acc Y;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class rbc extends mc9 {
+    public final ybc f3;
+    public final bcc g3;
 
-    public rbc(acc accVar, int i, qbc qbcVar) {
-        super(5, i, qbcVar);
-        this.Y = accVar;
+    public rbc(bcc bccVar, Context context, ybc ybcVar) {
+        super(context, null);
+        this.g3 = bccVar;
+        this.f3 = ybcVar;
     }
 
     @Override
-    public final boolean A1() {
-        acc accVar = this.Y;
-        if (accVar.n.getAdapter() == accVar.w) {
+    public final boolean I0(float f) {
+        if (f >= pl.M(58.0f) + this.g3.F) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final boolean X0() {
-        return of6.a0;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.g3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
-        int i2;
-        View m;
-        acc accVar = this.Y;
-        if (accVar.O) {
-            return super.n0(i, dj2Var, ld9Var);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean d = this.f3.d(this, motionEvent);
+        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
+            return false;
         }
-        int i3 = 0;
-        if (accVar.M != null) {
-            return 0;
-        }
-        if (accVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                qbc qbcVar = accVar.n;
-                View q = q(i3);
-                qbcVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = accVar.r.m(i2)) != null && m.getTop() - i > ol.M(58.0f)) {
-                i = m.getTop() - ol.M(58.0f);
-            }
-        }
-        return super.n0(i, dj2Var, ld9Var);
+        return true;
     }
 
     @Override
-    public final boolean x0() {
-        return false;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.g3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.g3.I) {
+            super.requestLayout();
+        }
     }
 }

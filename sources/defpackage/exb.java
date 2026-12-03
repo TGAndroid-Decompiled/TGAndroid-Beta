@@ -1,5 +1,5 @@
 package defpackage;
-public final class exb implements fp4 {
+public final class exb implements hp4 {
     public final Throwable a;
 
     public exb(Throwable th) {
@@ -7,7 +7,7 @@ public final class exb implements fp4 {
     }
 
     @Override
-    public final Object c(Object obj, wy2 wy2Var) {
+    public final Object c(Object obj, xy2 xy2Var) {
         throw this.a;
     }
 }

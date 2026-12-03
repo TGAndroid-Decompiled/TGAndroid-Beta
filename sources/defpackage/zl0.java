@@ -1,131 +1,20 @@
 package defpackage;
+public interface zl0 {
+    float B0();
 
-import android.graphics.Color;
-public class zl0 implements yl0 {
-    public final rtb a;
-    public final int b;
-    public final float c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+    int Q1();
 
-    public zl0(rtb rtbVar, int i, float f) {
-        this.n = -1;
-        this.r = uub.b;
-        this.a = rtbVar;
-        this.b = i;
-        this.c = f;
-        d();
-    }
+    int V();
 
-    @Override
-    public final float B0() {
-        if (b()) {
-            return ol.O(2.25f);
-        }
-        return -1.0f;
-    }
+    int m0();
 
-    @Override
-    public int Q1() {
-        a();
-        return this.d;
-    }
+    float m1();
 
-    @Override
-    public int V() {
-        a();
-        if (b() && Color.alpha(wtb.v0(this.n, this.a)) != 0) {
-            return 0;
-        }
-        return this.f;
-    }
+    int p1();
 
-    public final void a() {
-        if (this.r != uub.b) {
-            d();
-        }
-    }
+    int v0();
 
-    public final boolean b() {
-        if (this.n >= 0 && wtb.g1(this.a)) {
-            return true;
-        }
-        return false;
-    }
+    float x0();
 
-    public boolean c() {
-        if (ol.B(wtb.v0(this.b, this.a)) < 0.721f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        this.r = uub.b;
-        this.d = wtb.p1(this.c, wtb.v0(this.b, this.a));
-        if (c()) {
-            this.f = 687865855;
-            this.h = 352321535;
-            this.e = 0;
-            return;
-        }
-        this.f = -1;
-        this.h = -1;
-        this.e = 536870912;
-    }
-
-    @Override
-    public final int m0() {
-        if (b()) {
-            return wtb.v0(this.n, this.a);
-        }
-        return 0;
-    }
-
-    @Override
-    public final float m1() {
-        return ol.O(0.6f);
-    }
-
-    @Override
-    public final int p1() {
-        if (b()) {
-            return wtb.v0(wtb.ya, this.a);
-        }
-        return 0;
-    }
-
-    @Override
-    public int v0() {
-        a();
-        if (b() && Color.alpha(wtb.v0(this.n, this.a)) != 0) {
-            return 0;
-        }
-        return this.h;
-    }
-
-    @Override
-    public final float x0() {
-        if (b()) {
-            return ol.O(1.0f);
-        }
-        return -1.0f;
-    }
-
-    @Override
-    public int x1() {
-        a();
-        if (b()) {
-            return wtb.v0(wtb.xa, this.a);
-        }
-        return this.e;
-    }
-
-    public zl0(int i, rtb rtbVar) {
-        this(rtbVar, i, fc6.e(262144) ? 0.85f : 0.76f);
-    }
+    int x1();
 }

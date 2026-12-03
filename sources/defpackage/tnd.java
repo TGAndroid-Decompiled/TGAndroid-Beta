@@ -17,7 +17,7 @@ public abstract class tnd {
         }
     }
 
-    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.vz8 r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tnd.b(android.content.Context, java.util.concurrent.Executor, vz8, boolean):void");
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.xz8 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tnd.b(android.content.Context, java.util.concurrent.Executor, xz8, boolean):void");
     }
 }

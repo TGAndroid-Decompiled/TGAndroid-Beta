@@ -42,10 +42,10 @@ public final class uvb extends AnimatorListenerAdapter {
             }
             return;
         }
-        q1d[] q1dVarArr = mwbVar.L0;
+        r1d[] r1dVarArr = mwbVar.L0;
         if (this.d) {
             c = 0;
         }
-        q1dVarArr[c].setVisibility(4);
+        r1dVarArr[c].setVisibility(4);
     }
 }

@@ -1,28 +1,22 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class ds5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
-
-    public ds5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
+public abstract class ds5 {
+    public static int b(int i, int i2) {
+        if (i2 >= 0) {
+            if (i2 <= i) {
+                return i;
+            }
+            int i3 = i + (i >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
+            }
+            if (i3 < 0) {
+                return Integer.MAX_VALUE;
+            }
+            return i3;
+        }
+        pf6.i("cannot store more than MAX_VALUE elements");
+        return 0;
     }
 
-    @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    public abstract ds5 a(Object obj);
 }

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgress2;
-public final class kwb extends kc9 {
+public final class kwb extends lc9 {
     public final Context c;
     public final mwb d;
 
@@ -21,7 +21,7 @@ public final class kwb extends kc9 {
     }
 
     @Override
-    public final boolean D(od9 od9Var) {
+    public final boolean D(pd9 pd9Var) {
         return false;
     }
 
@@ -40,12 +40,12 @@ public final class kwb extends kc9 {
     }
 
     @Override
-    public final void t(od9 od9Var, int i) {
+    public final void t(pd9 pd9Var, int i) {
         BlendMode blendMode;
-        q68 q68Var = (q68) od9Var.a;
+        r68 r68Var = (r68) pd9Var.a;
         mwb mwbVar = this.d;
-        q68Var.setPattern((TLRPC.TL_wallPaper) mwbVar.W0.get(i));
-        q68Var.getImageReceiver().p1 = new PorterDuffColorFilter(mwbVar.l1, mwbVar.u1);
+        r68Var.setPattern((TLRPC.TL_wallPaper) mwbVar.W0.get(i));
+        r68Var.getImageReceiver().p1 = new PorterDuffColorFilter(mwbVar.l1, mwbVar.u1);
         if (Build.VERSION.SDK_INT >= 29) {
             int i2 = 0;
             if (mwbVar.b == 1) {
@@ -59,7 +59,7 @@ public final class kwb extends kc9 {
                 } else {
                     i2 = i3;
                 }
-            } else if (mwbVar.D1 instanceof n2d) {
+            } else if (mwbVar.D1 instanceof o2d) {
                 i2 = mwbVar.e1;
             }
             if (i2 != 0 && mwbVar.n1 >= 0.0f) {
@@ -68,28 +68,28 @@ public final class kwb extends kc9 {
                 imageReceiver.P(blendMode);
                 return;
             }
-            q68Var.getImageReceiver().P(null);
+            r68Var.getImageReceiver().P(null);
         }
     }
 
     @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
+    public final pd9 x(ViewGroup viewGroup, int i) {
         int i2 = this.d.J1;
         jwb jwbVar = new jwb(this);
-        ?? af0Var = new af0(this.c);
-        af0Var.H = new RectF();
-        int i3 = xgc.t0;
-        af0Var.K = i3;
-        af0Var.setRoundRadius(ol.M(6.0f));
-        af0Var.V = i2;
-        af0Var.U = jwbVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(af0Var, null);
-        af0Var.I = radialProgress2;
-        radialProgress2.p(ol.M(30.0f), ol.M(30.0f), ol.M(70.0f), ol.M(70.0f));
-        af0Var.R = new Paint(3);
-        af0Var.T = ms3.q(i3).k();
-        af0Var.setOutlineProvider(new fj((byte) 7));
-        af0Var.setClipToOutline(true);
-        return new od9(af0Var);
+        ?? bf0Var = new bf0(this.c);
+        bf0Var.H = new RectF();
+        int i3 = ygc.t0;
+        bf0Var.K = i3;
+        bf0Var.setRoundRadius(pl.M(6.0f));
+        bf0Var.V = i2;
+        bf0Var.U = jwbVar;
+        RadialProgress2 radialProgress2 = new RadialProgress2(bf0Var, null);
+        bf0Var.I = radialProgress2;
+        radialProgress2.p(pl.M(30.0f), pl.M(30.0f), pl.M(70.0f), pl.M(70.0f));
+        bf0Var.R = new Paint(3);
+        bf0Var.T = ns3.q(i3).k();
+        bf0Var.setOutlineProvider(new gj((byte) 7));
+        bf0Var.setClipToOutline(true);
+        return new pd9(bf0Var);
     }
 }

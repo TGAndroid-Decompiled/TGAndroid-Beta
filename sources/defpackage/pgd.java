@@ -10,14 +10,14 @@ public final class pgd implements IInterface {
         this.a = iBinder;
     }
 
-    public final void a(xyd xydVar, oy4 oy4Var) {
+    public final void a(xyd xydVar, qy4 qy4Var) {
         Parcel obtain = Parcel.obtain();
         Parcel obtain2 = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
             obtain.writeStrongBinder(xydVar);
             obtain.writeInt(1);
-            kbf.a(oy4Var, obtain, 0);
+            kbf.a(qy4Var, obtain, 0);
             this.a.transact(46, obtain, obtain2, 0);
             obtain2.readException();
         } finally {

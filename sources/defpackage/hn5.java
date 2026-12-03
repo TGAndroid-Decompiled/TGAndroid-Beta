@@ -1,3 +1,4 @@
 package defpackage;
-public interface hn5 {
+public abstract class hn5 extends lad implements in5 {
+    public static final int b = 0;
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface xpf {
-    dy zza();
+    ey zza();
 }

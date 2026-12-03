@@ -1,56 +1,56 @@
 package defpackage;
 
-import android.net.Uri;
+import android.graphics.Typeface;
 import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class fec extends URLSpan {
-    public final boolean a;
-    public final osb b;
-    public TLObject c;
-    public String d;
+import android.text.style.MetricAffectingSpan;
+public final class fec extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final psb e;
 
-    public fec(String str, osb osbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = osbVar;
+    public fec(CharSequence charSequence, int i, int i2, byte b, psb psbVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = psbVar;
+    }
+
+    public final void a() {
+        pl.g(this.a.subSequence(this.b, this.c).toString());
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            k11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(pl.M(mka.R0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(wtb.w0(null, wtb.Wc, false));
+        } else {
+            textPaint.setColor(wtb.w0(null, wtb.Vc, false));
+        }
+        psb psbVar = this.e;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
             return;
         }
-        k11.u(view.getContext(), url);
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        osb osbVar = this.b;
-        if (osbVar != null) {
-            osbVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
-            z = true;
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(pl.M(mka.R0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        psb psbVar = this.e;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
         } else {
-            z = false;
+            textPaint.setTypeface(Typeface.MONOSPACE);
         }
-        textPaint.setUnderlineText(z);
-    }
-
-    public fec(String str, int i) {
-        this(str, (osb) null);
-        this.a = true;
-    }
-
-    public fec(String str) {
-        this(str, (osb) null);
     }
 }

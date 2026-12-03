@@ -1,86 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-public final class o12 extends View {
-    public final byte a;
-    public final w22 b;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class o12 extends bi8 {
+    public final ms6 a;
+    public final x22 b;
 
-    public o12(w22 w22Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = w22Var;
+    public o12(x22 x22Var, ms6 ms6Var) {
+        this.b = x22Var;
+        this.a = ms6Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.draw(canvas);
-                w22 w22Var = this.b;
-                j25 j25Var = w22Var.c1;
-                if (j25Var != null) {
-                    canvas.save();
-                    canvas.translate(-getLeft(), -getTop());
-                    w22Var.b4.a(canvas, w22Var.f3);
-                    canvas.translate(getLeft(), getTop());
-                    j25Var.draw(canvas);
-                    w22Var.d1.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.draw(canvas);
-                return;
+    public final void L(int i, pkc pkcVar, final boolean z, final int i2, int i3, final boolean z2) {
+        x22 x22Var = this.b;
+        x22Var.u4 = true;
+        if (x22Var.d3 == null) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.hasOverlappingRendering();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                w22 w22Var = this.b;
-                String format = String.format("%d", Integer.valueOf(Math.max(1, w22Var.H1.getSelectedItemsCount())));
-                TextPaint textPaint = w22Var.S1;
-                int ceil = (int) Math.ceil(textPaint.measureText(format));
-                int max = Math.max(ol.M(16.0f) + ceil, ol.M(24.0f));
-                int measuredWidth = getMeasuredWidth() / 2;
-                int i = wtb.C5;
-                rtb rtbVar = w22Var.a;
-                int v0 = wtb.v0(i, rtbVar);
-                textPaint.setColor(lo2.o(v0, (int) (((w22Var.e2 * 0.42d) + 0.58d) * Color.alpha(v0))));
-                Paint paint = w22Var.U1;
-                paint.setColor(wtb.v0(wtb.h5, rtbVar));
-                RectF rectF = w22Var.T1;
-                int i2 = max / 2;
-                int i3 = measuredWidth - i2;
-                int i4 = i2 + measuredWidth;
-                rectF.set(i3, 0.0f, i4, getMeasuredHeight());
-                canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), paint);
-                paint.setColor(wtb.v0(wtb.W9, rtbVar));
-                rectF.set(ol.M(2.0f) + i3, ol.M(2.0f), i4 - ol.M(2.0f), getMeasuredHeight() - ol.M(2.0f));
-                canvas.drawRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), paint);
-                canvas.drawText(format, measuredWidth - (ceil / 2), ol.M(16.2f), textPaint);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+        final ms6 ms6Var = this.a;
+        ms6Var.s = pkcVar;
+        rj.X(x22Var.N2, 0L, x22Var.f0() + 1, new qic() {
+            @Override
+            public final void a(Object obj) {
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.M1;
+                arrayList.clear();
+                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
+                hashMap.clear();
+                arrayList.add(0);
+                hashMap.put(0, ms6Var);
+                o12.this.b.d3.t0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+            }
+        });
     }
 }

@@ -18,7 +18,7 @@ public final class kgd extends c4 {
         if (!(obj instanceof kgd)) {
             return false;
         }
-        return qe1.d(this.a, ((kgd) obj).a);
+        return re1.d(this.a, ((kgd) obj).a);
     }
 
     public final int hashCode() {

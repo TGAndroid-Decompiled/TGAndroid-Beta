@@ -1,25 +1,21 @@
 package defpackage;
 
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class dw8 extends ai8 {
-    public final ProfileActivity a;
+public final class dw8 extends zja {
+    public final ProfileActivity Q2;
 
-    public dw8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public dw8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = profileActivity;
     }
 
     @Override
-    public final void F() {
-        this.a.f0.getImageReceiver().v0(true, true);
-    }
-
-    @Override
-    public final defpackage.hi8 M(defpackage.s87 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dw8.M(s87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):hi8");
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.r0.p(str, str2, z);
+    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        pl.f3(new ns8(this, bm6Var, i, (byte) 16), 250L);
     }
 }

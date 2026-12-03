@@ -3,18 +3,18 @@ package defpackage;
 import android.graphics.Point;
 public final class vvb extends jzd {
     public final byte a;
-    public final zr7 b;
+    public final as7 b;
 
-    public vvb(zr7 zr7Var, byte b) {
+    public vvb(as7 as7Var, byte b) {
         this.a = b;
-        this.b = zr7Var;
+        this.b = as7Var;
     }
 
     @Override
     public final void a() {
         switch (this.a) {
             case 1:
-                ((pqc) this.b).w.invalidate();
+                ((qqc) this.b).w.invalidate();
                 return;
             default:
                 return;
@@ -26,7 +26,7 @@ public final class vvb extends jzd {
         boolean z;
         switch (this.a) {
             case 0:
-                Point point = ol.q;
+                Point point = pl.q;
                 boolean z2 = false;
                 if (point.x <= point.y) {
                     z = true;

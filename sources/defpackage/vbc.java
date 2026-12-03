@@ -1,43 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class vbc implements kab {
-    public final TLRPC.InputStickerSet a;
-    public final acc b;
+    public final bcc a;
 
-    public vbc(acc accVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = accVar;
-        this.a = inputStickerSet;
+    public vbc(bcc bccVar) {
+        this.a = bccVar;
     }
 
     @Override
-    public final void a() {
-        acc accVar = this.b;
-        rc9 adapter = accVar.n.getAdapter();
-        zbc zbcVar = accVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == zbcVar) {
-            while (i < zbcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) zbcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    zbcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        tab tabVar = accVar.w;
-        ArrayList arrayList = tabVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                tabVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
-        }
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.a.b.c();
+    }
+
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, q87 q87Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

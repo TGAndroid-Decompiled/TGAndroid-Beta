@@ -1,16 +1,40 @@
 package defpackage;
 public final class ya0 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public Object i;
+    public final String a;
+    public final String b;
 
-    public final void a(defpackage.qb0 r45, int r46) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ya0.a(qb0, int):void");
+    public ya0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            h7d.j("Null version");
+            throw null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ya0) {
+                ya0 ya0Var = (ya0) obj;
+                if (this.a.equals(ya0Var.a) && this.b.equals(ya0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return a10.k(sb, this.b, "}");
     }
 }

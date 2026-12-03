@@ -1,58 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class hma extends kn4 {
-    public final ula V;
-    public final toa W;
+import android.graphics.Point;
+import org.telegram.ui.ActionBar.e;
+public final class hma implements dc9 {
+    public final wla a;
+    public final uoa b;
 
-    public hma(toa toaVar, Context context, ula ulaVar) {
-        super(context, null);
-        this.W = toaVar;
-        this.V = ulaVar;
+    public hma(uoa uoaVar, wla wlaVar) {
+        this.b = uoaVar;
+        this.a = wlaVar;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.W.p1[toa.j0(this.V.F) ? 1 : 0];
-    }
-
-    @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.V.F;
-        if (i == 0 || i == 5) {
-            return 2;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.W.L0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (toa.j0(i)) {
-                    return 27;
-                }
-                return 1;
+    public final void g() {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = pl.q;
+            if (point.x > point.y) {
+                eVar.finishPreviewFragment();
             }
         }
-        return 6;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        toa toaVar = this.W;
-        Paint paint = toaVar.W0;
-        paint.setColor(toaVar.c0(wtb.d6));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final boolean mo17h(float r17, float r18, int r19, android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hma.mo17h(float, float, int, android.view.View):boolean");
+    }
+
+    @Override
+    public final void l(float f) {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = pl.q;
+            if (point.x > point.y) {
+                eVar.movePreviewFragment(f);
+            }
+        }
     }
 }

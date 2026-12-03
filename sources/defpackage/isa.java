@@ -1,48 +1,23 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-public final class isa extends View {
+public final class isa implements Runnable {
     public final byte a;
-    public final osa b;
+    public final psa b;
 
-    public isa(osa osaVar, Context context, byte b) {
-        super(context);
+    public isa(psa psaVar, byte b) {
         this.a = b;
-        this.b = osaVar;
+        this.b = psaVar;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        psa psaVar = this.b;
+        switch (b) {
             case 0:
-                super.invalidate();
-                this.b.T();
+                psaVar.F();
                 return;
             default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.isa.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                ksa ksaVar = this.b.N;
-                if (ksaVar != null) {
-                    ksaVar.b();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
+                psaVar.X();
                 return;
         }
     }

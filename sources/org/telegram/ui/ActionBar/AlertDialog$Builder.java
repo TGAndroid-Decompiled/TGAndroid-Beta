@@ -7,23 +7,23 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 public class AlertDialog$Builder {
-    public final pd a;
+    public final qd a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, rtb rtbVar, Context context) {
+    public AlertDialog$Builder(int i, stb stbVar, Context context) {
         this.b = new boolean[3];
-        if (context == null && (context = ol.X(LaunchActivity.H1)) == null) {
+        if (context == null && (context = pl.X(LaunchActivity.H1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, rtbVar, context);
+        this.a = a(i, stbVar, context);
     }
 
-    public pd a(int i, rtb rtbVar, Context context) {
-        return new pd(i, rtbVar, context);
+    public qd a(int i, stb stbVar, Context context) {
+        return new qd(i, stbVar, context);
     }
 
     public final void b() {
-        int i = pd.k1;
+        int i = qd.k1;
         this.a.getClass();
     }
 
@@ -42,35 +42,35 @@ public class AlertDialog$Builder {
     }
 
     public final void e(CharSequence[] charSequenceArr, DialogInterface.OnClickListener onClickListener) {
-        pd pdVar = this.a;
-        pdVar.Q = charSequenceArr;
-        pdVar.N = onClickListener;
+        qd qdVar = this.a;
+        qdVar.Q = charSequenceArr;
+        qdVar.N = onClickListener;
     }
 
     public final void f(CharSequence charSequence) {
         this.a.U = charSequence;
     }
 
-    public final void g(String str, md mdVar) {
-        pd pdVar = this.a;
-        pdVar.o0 = str;
-        pdVar.p0 = mdVar;
+    public final void g(String str, nd ndVar) {
+        qd qdVar = this.a;
+        qdVar.o0 = str;
+        qdVar.p0 = ndVar;
     }
 
-    public final void h(String str, md mdVar) {
-        pd pdVar = this.a;
-        pdVar.s0 = str;
-        pdVar.t0 = mdVar;
+    public final void h(String str, nd ndVar) {
+        qd qdVar = this.a;
+        qdVar.s0 = str;
+        qdVar.t0 = ndVar;
     }
 
     public final void i(DialogInterface.OnDismissListener onDismissListener) {
         this.a.setOnDismissListener(onDismissListener);
     }
 
-    public final void j(CharSequence charSequence, md mdVar) {
-        pd pdVar = this.a;
-        pdVar.m0 = charSequence;
-        pdVar.n0 = mdVar;
+    public final void j(CharSequence charSequence, nd ndVar) {
+        qd qdVar = this.a;
+        qdVar.m0 = charSequence;
+        qdVar.n0 = ndVar;
     }
 
     public final void k(CharSequence charSequence) {
@@ -78,56 +78,56 @@ public class AlertDialog$Builder {
     }
 
     public final void l(int i, int i2, int i3, HashMap hashMap) {
-        pd pdVar = this.a;
-        pdVar.Y = i;
-        pdVar.Z = i2;
-        pdVar.T0 = false;
-        pdVar.d0 = i3;
-        pdVar.e0 = -1;
-        pdVar.a0 = hashMap;
+        qd qdVar = this.a;
+        qdVar.Y = i;
+        qdVar.Z = i2;
+        qdVar.T0 = false;
+        qdVar.d0 = i3;
+        qdVar.e0 = -1;
+        qdVar.a0 = hashMap;
     }
 
-    public final void m(int i, rtb rtbVar) {
-        pd pdVar = this.a;
-        pdVar.e0 = i;
-        pdVar.f0 = rtbVar;
-        pdVar.d0 = wtb.v0(i, rtbVar);
+    public final void m(int i, stb stbVar) {
+        qd qdVar = this.a;
+        qdVar.e0 = i;
+        qdVar.f0 = stbVar;
+        qdVar.d0 = wtb.v0(i, stbVar);
     }
 
     public final void n(View view) {
-        pd pdVar = this.a;
-        pdVar.b = view;
-        pdVar.e = -2;
+        qd qdVar = this.a;
+        qdVar.b = view;
+        qdVar.e = -2;
     }
 
-    public final pd o() {
+    public final qd o() {
         TextView textView;
-        pd pdVar = this.a;
-        pdVar.show();
+        qd qdVar = this.a;
+        qdVar.show();
         int i = 0;
         while (true) {
             boolean[] zArr = this.b;
             if (i < zArr.length) {
-                if (zArr[i] && (textView = (TextView) pdVar.c(-(i + 1))) != null) {
-                    uub.X(textView, wtb.q7, pdVar.j1);
+                if (zArr[i] && (textView = (TextView) qdVar.c(-(i + 1))) != null) {
+                    uub.X(textView, wtb.q7, qdVar.j1);
                 }
                 i++;
             } else {
-                return pdVar;
+                return qdVar;
             }
         }
     }
 
     public AlertDialog$Builder setTopImage(int i, int i2) {
-        pd pdVar = this.a;
-        pdVar.V = i;
-        pdVar.d0 = i2;
-        pdVar.e0 = -1;
+        qd qdVar = this.a;
+        qdVar.V = i;
+        qdVar.d0 = i2;
+        qdVar.e0 = -1;
         return this;
     }
 
-    public AlertDialog$Builder(Context context, rtb rtbVar) {
-        this(0, rtbVar, context);
+    public AlertDialog$Builder(Context context, stb stbVar) {
+        this(0, stbVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

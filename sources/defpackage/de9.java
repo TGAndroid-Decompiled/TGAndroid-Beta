@@ -1,19 +1,10 @@
 package defpackage;
-
-import java.io.Serializable;
-import java.util.regex.Pattern;
-public final class de9 implements Serializable {
-    public final Pattern a;
-
-    public de9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
-    }
-
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
+public final class de9 {
+    public static String a(lv4 lv4Var) {
+        String obj = lv4Var.getClass().getGenericInterfaces()[0].toString();
+        if (obj.startsWith("kotlin.jvm.functions.")) {
+            return obj.substring(21);
+        }
+        return obj;
     }
 }

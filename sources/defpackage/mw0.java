@@ -1,13 +1,44 @@
 package defpackage;
-public final class mw0 {
-    public long a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
 
-    public final void a() {
-        this.b = true;
-        ((wbb) this.c).g0(this.a, false);
+import org.json.JSONObject;
+public final class mw0 {
+    public final String a;
+    public final String b;
+    public final int c;
+
+    public mw0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString("type");
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = wtb.q7;
+                    break;
+                }
+                break;
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = qf6.M0(2131752562, null);
+                    return;
+                }
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = qf6.M0(2131747545, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = qf6.M0(2131751998, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
+                break;
+        }
+        this.b = jSONObject.getString("text");
     }
 }

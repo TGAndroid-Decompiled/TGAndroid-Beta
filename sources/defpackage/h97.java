@@ -1,40 +1,30 @@
 package defpackage;
+public final class h97 implements Runnable {
+    public final byte a;
+    public final q97 b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class h97 extends a8 {
-    public final byte W;
-
-    public h97(Context context, int i, boolean z, boolean z2, rtb rtbVar, byte b) {
-        super(i, rtbVar, context, z, z2);
-        this.W = b;
+    public h97(q97 q97Var, byte b) {
+        this.a = b;
+        this.b = q97Var;
     }
 
     @Override
-    public final void l() {
-        switch (this.W) {
+    public final void run() {
+        byte b = this.a;
+        q97 q97Var = this.b;
+        switch (b) {
             case 0:
-                setBackground(null);
+                boolean z = q97Var.d0.d.r;
+                su suVar = q97Var.f;
+                if (z) {
+                    suVar.B0(-suVar.computeVerticalScrollOffset(), 250, qc2.V);
+                    return;
+                }
+                suVar.B0(suVar.computeVerticalScrollRange() - (suVar.computeVerticalScrollExtent() + suVar.computeVerticalScrollOffset()), 250, qc2.V);
                 return;
             default:
-                setBackground(null);
+                q97Var.g(true, false);
                 return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.W) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    return super.onTouchEvent(motionEvent);
-                }
-                return false;
         }
     }
 }

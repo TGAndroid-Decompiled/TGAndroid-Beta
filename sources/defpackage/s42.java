@@ -1,12 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface s42 {
-    void T();
+import android.content.Context;
+import android.view.View;
+public final class s42 extends x86 {
+    public final z32 r;
 
-    void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2);
+    public s42(z32 z32Var, Context context) {
+        super(context);
+        this.r = z32Var;
+    }
 
-    void n(ArrayList arrayList, boolean z, int i, long j);
+    @Override
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        d52 d52Var = (d52) this.r.V;
+        return ep9.f(56.0f, d52Var.K.getPaddingTop() - d52Var.d.T.c, k);
+    }
 
-    void z();
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
+    }
 }

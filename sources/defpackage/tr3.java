@@ -1,28 +1,35 @@
 package defpackage;
-public final class tr3 extends pl1 {
-    public float[] l;
+
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+public final class tr3 extends kh0 {
+    public yr3 d;
 
     @Override
-    public final void e() {
-        super.e();
-        int size = this.d.size();
-        long j = 0;
-        for (int i = 0; i < size; i++) {
-            long j2 = ((ol1) this.d.get(i)).e;
-            if (j2 > j) {
-                j = j2;
-            }
+    public final sc9 a() {
+        yr3 yr3Var = new yr3(ygc.t0, this.a);
+        this.d = yr3Var;
+        yr3Var.r = this;
+        return yr3Var;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        yr3 yr3Var = this.d;
+        Context context = getContext();
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ArrayList arrayList = yr3Var.f;
+        as3 as3Var = new as3(context, yr3Var.c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            as3Var.a((zr3) arrayList.get(i4));
+            as3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight, Integer.MIN_VALUE));
+            ((zr3) arrayList.get(i4)).e = i3;
+            i3 += as3Var.getMeasuredHeight();
         }
-        this.l = new float[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            long j3 = ((ol1) this.d.get(i2)).e;
-            int i3 = (j > j3 ? 1 : (j == j3 ? 0 : -1));
-            float[] fArr = this.l;
-            if (i3 == 0) {
-                fArr[i2] = 1.0f;
-            } else {
-                fArr[i2] = (float) (j / j3);
-            }
-        }
+        yr3Var.n = i3;
     }
 }

@@ -20,17 +20,17 @@ public final class ukd implements Parcelable.Creator {
     public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                return new e53[i];
+                return new f53[i];
             case 1:
-                return new k39[i];
-            case 2:
                 return new l39[i];
+            case 2:
+                return new m39[i];
             case 3:
                 return new xkd[i];
             case 4:
                 return new dld[i];
             case 5:
-                return new zi9[i];
+                return new aj9[i];
             case 6:
                 return new mld[i];
             case 7:
@@ -40,15 +40,15 @@ public final class ukd implements Parcelable.Creator {
             case 9:
                 return new yzb[i];
             case 10:
-                return new cz[i];
+                return new dz[i];
             case 11:
                 return new UserAddress[i];
             case 12:
-                return new n74[i];
+                return new o74[i];
             case 13:
                 return new cgd[i];
             case 14:
-                return new wf0[i];
+                return new xf0[i];
             case 15:
                 return new fgd[i];
             case 16:
@@ -56,23 +56,23 @@ public final class ukd implements Parcelable.Creator {
             case 17:
                 return new ryd[i];
             case 18:
-                return new ab4[i];
+                return new bb4[i];
             case 19:
                 return new aa[i];
             case 20:
-                return new thc[i];
-            case 21:
                 return new uhc[i];
+            case 21:
+                return new vhc[i];
             case 22:
-                return new wic[i];
-            case 23:
                 return new xic[i];
+            case 23:
+                return new yic[i];
             case 24:
                 return new fod[i];
             case 25:
                 return new ypd[i];
             case 26:
-                return new b66[i];
+                return new d66[i];
             case 27:
                 return new brd[i];
             case 28:

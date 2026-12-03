@@ -1,57 +1,47 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.RandomAccessFile;
-public abstract class e10 {
-    public String a;
-    public long b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public short g;
-    public String h;
-    public String i;
-    public short j;
-    public short k;
-    public String l;
-    public String m;
-    public String n;
-    public Bitmap o;
-    public Bitmap p;
-    public File q;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.Handler;
+import j$.util.Objects;
+public final class e10 {
+    public final byte a;
+    public final AudioManager.OnAudioFocusChangeListener b;
+    public final Handler c;
+    public final o00 d;
+    public final boolean e;
+    public final Object f;
 
-    public static e10 a(File file) {
-        byte b;
-        try {
-            byte[] bArr = new byte[12];
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-            randomAccessFile.readFully(bArr, 0, 8);
-            randomAccessFile.close();
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
-            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
-                return new lm6(bufferedInputStream);
-            }
-            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
-                ez7 ez7Var = new ez7(file);
-                if (!ez7Var.s) {
-                    return ez7Var;
-                }
-                return null;
-            } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
-                ez7 ez7Var2 = new ez7(file);
-                if (!ez7Var2.s) {
-                    return ez7Var2;
-                }
-                return null;
-            } else {
-                return new um6(bufferedInputStream, file.length());
-            }
-        } catch (Exception unused) {
-            return null;
+    public e10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, o00 o00Var, boolean z, boolean z2) {
+        this.a = i;
+        this.c = handler;
+        this.d = o00Var;
+        this.e = z;
+        if (Build.VERSION.SDK_INT < 26) {
+            this.b = new d10(onAudioFocusChangeListener, handler);
+            this.f = null;
+            return;
         }
+        this.b = onAudioFocusChangeListener;
+        this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(o00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof e10) {
+                e10 e10Var = (e10) obj;
+                if (this.a == e10Var.a && this.e == e10Var.e && Objects.equals(this.b, e10Var.b) && this.c.equals(e10Var.c) && Objects.equals(this.d, e10Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

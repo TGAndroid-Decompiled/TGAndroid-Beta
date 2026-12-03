@@ -1,81 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gw0 extends WebViewClient {
-    public final WebView a;
-    public final hw0 b;
+import android.view.KeyEvent;
+import android.view.View;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
+public final class gw0 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public gw0(hw0 hw0Var, WebView webView) {
-        this.b = hw0Var;
-        this.a = webView;
+    public gw0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        rtb rtbVar;
-        Integer valueOf;
-        Boolean valueOf2;
-        int i = Build.VERSION.SDK_INT;
-        kw0 kw0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            if (renderProcessGoneDetail == null) {
-                valueOf = null;
-            } else {
-                valueOf = Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit());
-            }
-            sb.append(valueOf);
-            sb.append(" didCrash=");
-            if (renderProcessGoneDetail == null) {
-                valueOf2 = null;
-            } else {
-                valueOf2 = Boolean.valueOf(renderProcessGoneDetail.didCrash());
-            }
-            sb.append(valueOf2);
-            kw0Var.b(sb.toString());
-        } else {
-            kw0Var.b("newWebView.onRenderProcessGone");
-        }
-        try {
-            if (!ol.L1(kw0Var.getContext())) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
+        switch (b) {
+            case 0:
+                if (i != 6) {
+                    return false;
+                }
+                boolean[] zArr = (boolean[]) obj4;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ((JsPromptResult) obj3).confirm(((aw3) obj2).getText().toString());
+                    ((qd) obj).dismiss();
+                }
                 return true;
-            }
-            Context context = kw0Var.getContext();
-            ow0 ow0Var = kw0Var.R;
-            if (ow0Var == null) {
-                rtbVar = null;
-            } else {
-                rtbVar = ow0Var.e;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rtbVar, context);
-            pd pdVar = alertDialog$Builder.a;
-            pdVar.S = of6.M0(2131752061, null);
-            pdVar.U = ol.O2(of6.M0(2131752062, null), -1, 0, new ss0(this, (byte) 3), null);
-            alertDialog$Builder.j(of6.M0(2131747545, null), null);
-            pdVar.setOnDismissListener(new o1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            ue4.g(e, true);
-            return false;
+            default:
+                az8 az8Var = (az8) obj4;
+                if (i != 6) {
+                    return false;
+                }
+                String obj5 = az8Var.getText().toString();
+                if (obj5.length() > 0 && obj5.length() <= 12) {
+                    ((qic) obj3).a(obj5);
+                    qd qdVar = ((qd[]) obj2)[0];
+                    if (qdVar != null) {
+                        qdVar.dismiss();
+                    }
+                    View view = (View) obj;
+                    if (view != null) {
+                        view.requestFocus();
+                    }
+                } else {
+                    pl.B3(az8Var);
+                }
+                return true;
         }
-    }
-
-    @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        ow0 ow0Var = this.b.e.R;
-        if (ow0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = ow0.R0;
-            ow0Var.E(parse, null, !ow0Var.p0, false, false);
-            this.a.destroy();
-        }
-        return true;
     }
 }

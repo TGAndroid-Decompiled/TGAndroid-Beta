@@ -1,64 +1,78 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class na0 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e = new txb();
-    public Object f;
-    public Object g;
-    public Object h;
-    public Object i;
-    public Object j;
+    public final Integer a;
+    public final Object b;
+    public final wr8 c;
+    public final hb0 d;
 
-    public na0(t84 t84Var, o84 o84Var, qmb qmbVar, int i, int i2, int i3, int i4) {
-        this.a = t84Var;
-        this.c = o84Var;
-        this.d = qmbVar;
-        this.f = qmbVar.a(t84Var.t, new rq3(this, (byte) 2));
-        this.g = new qjb(this, i);
-        this.h = new rjb(this, i2);
-        this.i = new sjb(this, i3);
-        this.j = new tjb(this, i4);
-        y30 y30Var = new y30(this, (byte) 3);
-        this.b = y30Var;
-        t84Var.m.a(y30Var);
+    public na0(Integer num, Object obj, wr8 wr8Var, hb0 hb0Var) {
+        this.a = num;
+        if (obj != null) {
+            this.b = obj;
+            this.c = wr8Var;
+            this.d = hb0Var;
+            return;
+        }
+        h7d.j("Null payload");
+        throw null;
     }
 
-    public final void a(String str, String str2) {
-        HashMap hashMap = (HashMap) this.h;
-        if (hashMap != null) {
-            hashMap.put(str, str2);
-        } else {
-            jnb.g("Property \"autoMetadata\" has not been set");
-        }
+    public static na0 a(Object obj) {
+        return new na0(null, obj, wr8.a, null);
     }
 
-    public final oa0 b() {
-        String str;
-        if (((String) this.a) == null) {
-            str = " transportName";
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof na0) {
+                na0 na0Var = (na0) obj;
+                Integer num = na0Var.a;
+                Integer num2 = this.a;
+                if (num2 == null) {
+                    if (num != null) {
+                        return false;
+                    }
+                } else if (!num2.equals(num)) {
+                    return false;
+                }
+                if (this.b.equals(na0Var.b) && this.c.equals(na0Var.c)) {
+                    hb0 hb0Var = na0Var.d;
+                    hb0 hb0Var2 = this.d;
+                    if (hb0Var2 == null) {
+                        if (hb0Var == null) {
+                            return true;
+                        }
+                        return false;
+                    } else if (hb0Var2.equals(hb0Var)) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Integer num = this.a;
+        if (num == null) {
+            hashCode = 0;
         } else {
-            str = "";
+            hashCode = num.hashCode();
         }
-        if (((m54) this.e) == null) {
-            str = str.concat(" encodedPayload");
+        int hashCode2 = (((((hashCode ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        hb0 hb0Var = this.d;
+        if (hb0Var != null) {
+            i = hb0Var.hashCode();
         }
-        if (((Long) this.f) == null) {
-            str = str.concat(" eventMillis");
-        }
-        if (((Long) this.g) == null) {
-            str = str.concat(" uptimeMillis");
-        }
-        if (((HashMap) this.h) == null) {
-            str = str.concat(" autoMetadata");
-        }
-        if (str.isEmpty()) {
-            return new oa0((String) this.a, (Integer) this.c, (m54) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
-        }
-        jnb.g("Missing required properties:".concat(str));
-        return null;
+        return (hashCode2 ^ i) * 1000003;
+    }
+
+    public final String toString() {
+        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
     }
 }

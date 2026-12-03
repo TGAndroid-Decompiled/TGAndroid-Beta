@@ -1,66 +1,142 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.BubbleActivity;
-public final class j53 extends View {
-    public final Paint a;
-    private final Path b;
-    public final RectF c;
-    public final Matrix d;
-    public final Matrix e;
-    public final Matrix f;
-    public final Matrix h;
-    public final Matrix n;
-    public final Matrix r;
-    public final k53 s;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
+public final class j53 implements s53 {
+    public final byte a;
+    public final FrameLayout b;
 
-    public j53(k53 k53Var, Context context) {
-        super(context);
-        this.s = k53Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = new Matrix();
-        this.e = new Matrix();
-        this.f = new Matrix();
-        this.h = new Matrix();
-        this.n = new Matrix();
-        this.r = new Matrix();
-    }
-
-    private float getContainerHeight() {
-        float f;
-        if (!(getContext() instanceof BubbleActivity)) {
-            f = ol.m;
-        } else {
-            f = 0.0f;
-        }
-        return ((getHeight() - f) - this.s.f.E) - ol.M(32.0f);
-    }
-
-    private float getContainerWidth() {
-        return getWidth() - ol.M(32.0f);
-    }
-
-    public final void a(android.graphics.Matrix r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j53.a(android.graphics.Matrix, boolean):void");
-    }
-
-    public final void b(android.graphics.Canvas r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j53.b(android.graphics.Canvas, boolean):void");
+    public j53(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.s.y == null) {
-            return;
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                l53 l53Var = (l53) frameLayout;
+                l53Var.d.invalidate();
+                return l53Var.f.j();
+            case 1:
+                q53 q53Var = (q53) frameLayout;
+                q53Var.e.invalidate();
+                return q53Var.h.j();
+            default:
+                jd8 jd8Var = ((kd8) frameLayout).a;
+                if (jd8Var != null) {
+                    PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                    Drawable[] drawableArr = PhotoViewer.e9;
+                    return photoViewer.K();
+                }
+                return false;
         }
-        b(canvas, false);
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((l53) frameLayout).f.o();
+                return;
+            case 1:
+                ((q53) frameLayout).h.o();
+                return;
+            default:
+                ((kd8) frameLayout).b.o();
+                return;
+        }
+    }
+
+    @Override
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((l53) frameLayout).f.a.g(1, true);
+                return;
+            case 1:
+                ((q53) frameLayout).h.a.g(1, true);
+                return;
+            default:
+                ((kd8) frameLayout).b.a.g(1, true);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                l53 l53Var = (l53) frameLayout;
+                i53 i53Var = l53Var.f;
+                boolean m = i53Var.m(-90.0f);
+                i53Var.i();
+                l53Var.d.invalidate();
+                return m;
+            case 1:
+                q53 q53Var = (q53) frameLayout;
+                i53 i53Var2 = q53Var.h;
+                boolean m2 = i53Var2.m(-90.0f);
+                i53Var2.i();
+                q53Var.e.invalidate();
+                return m2;
+            default:
+                jd8 jd8Var = ((kd8) frameLayout).a;
+                if (jd8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.L(-90.0f, false, null);
+        }
+    }
+
+    @Override
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((l53) frameLayout).f.k();
+                return;
+            case 1:
+                ((q53) frameLayout).h.k();
+                return;
+            default:
+                ((kd8) frameLayout).b.k();
+                return;
+        }
+    }
+
+    @Override
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((l53) frameLayout).f.setRotation(f);
+                return;
+            case 1:
+                ((q53) frameLayout).h.setRotation(f);
+                return;
+            default:
+                kd8 kd8Var = (kd8) frameLayout;
+                kd8Var.b.setRotation(f);
+                jd8 jd8Var = kd8Var.a;
+                if (jd8Var != null) {
+                    ((vf8) jd8Var).b(false);
+                    return;
+                }
+                return;
+        }
     }
 }

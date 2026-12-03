@@ -1,93 +1,91 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class u36 implements ll3 {
-    public final byte a = 0;
+public final class u36 implements qic {
+    public final byte a;
     public final LaunchActivity b;
-    public final TLRPC.User c;
-    public final String d;
-    public final int e;
+    public final pk5 c;
+    public final Long d;
 
-    public u36(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
+    public u36(LaunchActivity launchActivity, pk5 pk5Var, Long l, byte b) {
+        this.a = b;
         this.b = launchActivity;
-        this.d = str;
-        this.e = i;
-        this.c = user;
+        this.c = pk5Var;
+        this.d = l;
     }
 
     @Override
-    public final boolean F() {
+    public final void a(Object obj) {
         byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
-        byte b = this.a;
-        int i3 = this.e;
-        String str = this.d;
-        TLRPC.User user = this.c;
+        Long l = this.d;
+        pk5 pk5Var = this.c;
         LaunchActivity launchActivity = this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.C1;
-                long j = ((nj7) arrayList.get(0)).a;
-                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
-                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
-                tL_inputMediaGame.id = tL_inputGameShortName;
-                tL_inputGameShortName.short_name = str;
-                tL_inputGameShortName.bot_id = yg7.s1(i3).q1(user);
-                cda.B(i3).o0(yg7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
-                Bundle l = wt2.l("scrollToTopOnResume", true);
-                if (uh3.B(j)) {
-                    l.putInt("enc_id", (int) (j & 4294967295L));
-                } else if (uh3.D(j)) {
-                    l.putLong("user_id", j);
+                String str = LaunchActivity.C1;
+                try {
+                    pk5Var.run();
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+                e Q = LaunchActivity.Q();
+                if (storyItem == null) {
+                    c41 Y = c41.Y();
+                    if (Y != null) {
+                        zt2.v(null, 2131744244, Y, 2131624233, 36);
+                        return;
+                    }
+                    return;
+                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+                    c41 Y2 = c41.Y();
+                    if (Y2 != null) {
+                        zt2.v(null, 2131744244, Y2, 2131624232, 36);
+                        return;
+                    }
+                    return;
+                } else if (Q != null) {
+                    storyItem.dialogId = l.longValue();
+                    hib createOverlayStoryViewer = Q.createOverlayStoryViewer();
+                    createOverlayStoryViewer.z();
+                    createOverlayStoryViewer.J(launchActivity, storyItem, null);
+                    return;
                 } else {
-                    l.putLong("chat_id", -j);
+                    return;
                 }
-                if (yg7.s1(i3).C(l, rl3Var, null, null)) {
-                    ds7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).U(new bw1(l), true, false);
-                }
-                return true;
             default:
-                String str3 = LaunchActivity.C1;
-                long j2 = ((nj7) arrayList.get(0)).a;
-                Bundle l2 = wt2.l("scrollToTopOnResume", true);
-                if (uh3.B(j2)) {
-                    l2.putInt("enc_id", (int) (j2 & 4294967295L));
-                } else if (uh3.D(j2)) {
-                    l2.putLong("user_id", j2);
+                String str2 = LaunchActivity.C1;
+                try {
+                    pk5Var.run();
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                }
+                e Q2 = LaunchActivity.Q();
+                if (storyItem == null) {
+                    c41 Y3 = c41.Y();
+                    if (Y3 != null) {
+                        zt2.v(null, 2131744244, Y3, 2131624233, 36);
+                        return;
+                    }
+                    return;
+                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
+                    c41 Y4 = c41.Y();
+                    if (Y4 != null) {
+                        zt2.v(null, 2131744244, Y4, 2131624232, 36);
+                        return;
+                    }
+                    return;
+                } else if (Q2 != null) {
+                    storyItem.dialogId = l.longValue();
+                    hib createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
+                    createOverlayStoryViewer2.z();
+                    createOverlayStoryViewer2.J(launchActivity, storyItem, null);
+                    return;
                 } else {
-                    l2.putLong("chat_id", -j2);
+                    return;
                 }
-                l2.putString("attach_bot", lhc.p(user));
-                if (str != null) {
-                    l2.putString("attach_bot_start_command", str);
-                }
-                if (yg7.s1(i3).C(l2, rl3Var, null, null)) {
-                    ds7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).U(new bw1(l2), true, false);
-                }
-                return true;
         }
-    }
-
-    @Override
-    public final boolean t(rl3 rl3Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    public u36(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
-        this.b = launchActivity;
-        this.c = user;
-        this.d = str;
-        this.e = i;
     }
 }

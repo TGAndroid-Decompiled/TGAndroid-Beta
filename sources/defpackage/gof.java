@@ -9,7 +9,7 @@ public final class gof extends cnf implements Runnable {
 
     @Override
     public final String a() {
-        return ig4.y("task=[", this.n.toString(), "]");
+        return en4.x("task=[", this.n.toString(), "]");
     }
 
     @Override

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.DialogInterface;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class yg4 implements DialogInterface.OnDismissListener {
+public final class yg4 implements DialogInterface.OnShowListener {
     public final byte a;
     public final EditTextBoldCursor b;
 
@@ -12,21 +12,24 @@ public final class yg4 implements DialogInterface.OnDismissListener {
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
         EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                ol.u1(editTextBoldCursor);
+                pl.e3(new l(editTextBoldCursor, (byte) 1));
                 return;
             case 1:
-                ol.u1(editTextBoldCursor);
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
                 return;
             case 2:
-                ol.u1(editTextBoldCursor);
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
                 return;
             default:
-                ol.u1(editTextBoldCursor);
+                pl.e3(new l(editTextBoldCursor, (byte) 7));
                 return;
         }
     }

@@ -13,14 +13,14 @@ public final class g8f implements x8f {
     }
 
     @Override
-    public final void a(dy dyVar) {
+    public final void a(ey eyVar) {
         ArrayList arrayList = this.a;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((x8f) obj).a(dyVar);
+            ((x8f) obj).a(eyVar);
         }
     }
 }

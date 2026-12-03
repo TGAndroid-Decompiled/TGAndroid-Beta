@@ -7,15 +7,15 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Looper;
 import android.text.TextUtils;
-public final class ehd extends m35 {
+public final class ehd extends o35 {
     public final Context F;
     public final byte G;
     public final String H;
     public final boolean I;
     public final boolean J;
 
-    public ehd(int i, yf4 yf4Var, t35 t35Var, u35 u35Var, Context context, Looper looper) {
-        super(4, yf4Var, t35Var, u35Var, context, looper);
+    public ehd(int i, ag4 ag4Var, v35 v35Var, w35 w35Var, Context context, Looper looper) {
+        super(4, ag4Var, v35Var, w35Var, context, looper);
         this.F = context;
         this.G = i;
         this.H = null;
@@ -50,7 +50,7 @@ public final class ehd extends m35 {
     }
 
     @Override
-    public final ab4[] f() {
+    public final bb4[] f() {
         return uvd.b;
     }
 

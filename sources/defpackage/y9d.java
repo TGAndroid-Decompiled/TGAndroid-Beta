@@ -111,7 +111,7 @@ public abstract class y9d {
             if (context == null) {
                 return false;
             }
-            if (ds.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
+            if (es.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
                 z = true;
             }
             e = Boolean.valueOf(z);

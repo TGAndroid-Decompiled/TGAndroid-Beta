@@ -1,13 +1,8 @@
 package defpackage;
 
 import android.app.Notification;
-import android.app.Person;
 public abstract class us7 {
-    public static Notification.MessagingStyle a(Person person) {
-        return new Notification.MessagingStyle(person);
-    }
-
-    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
-        return messagingStyle.setGroupConversation(z);
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addHistoricMessage(message);
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.content.SharedPreferences;
 import java.util.function.IntSupplier;
 import org.telegram.tgnet.TLRPC;
-public final class yt2 extends tt2 {
+public final class yt2 extends ut2 {
     public final IntSupplier d;
     public final int e;
     public final int f;
@@ -78,7 +78,7 @@ public final class yt2 extends tt2 {
             }
             this.i = false;
         } catch (ClassCastException e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             this.i = false;
         }
     }

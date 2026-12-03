@@ -1,151 +1,67 @@
 package defpackage;
 
-import java.util.List;
-public final class f83 extends wxb {
-    public final long e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final y73 l;
-    public final bx6 m;
-    public final vw6 n;
+import java.io.IOException;
+public final class f83 implements me6 {
+    public final i83 a;
 
-    public f83(long j, long j2, long j3, int i, long j4, long j5, long j6, y73 y73Var, bx6 bx6Var, vw6 vw6Var) {
-        boolean z;
-        boolean z2 = y73Var.d;
-        if (vw6Var != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.p(z2 == z);
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = i;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = y73Var;
-        this.m = bx6Var;
-        this.n = vw6Var;
+    public f83(i83 i83Var) {
+        this.a = i83Var;
     }
 
-    @Override
-    public final int b(Object obj) {
-        int intValue;
-        if (!(obj instanceof Integer) || (intValue = ((Integer) obj).intValue() - this.h) < 0 || intValue >= h()) {
-            return -1;
-        }
-        return intValue;
-    }
-
-    @Override
-    public final txb f(int i, txb txbVar, boolean z) {
-        String str;
-        Integer num;
-        v2f.j(i, h());
-        y73 y73Var = this.l;
-        if (z) {
-            str = y73Var.b(i).a;
-            num = Integer.valueOf(this.h + i);
-        } else {
-            str = null;
-            num = null;
-        }
-        long d = y73Var.d(i);
-        long T = gic.T(y73Var.b(i).b - y73Var.b(0).b) - this.i;
-        ea eaVar = ea.c;
-        txbVar.h(str, num, 0, d, T, false);
-        return txbVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.l.l.size();
-    }
-
-    @Override
-    public final Object l(int i) {
-        v2f.j(i, h());
-        return Integer.valueOf(this.h + i);
-    }
-
-    @Override
-    public final vxb m(int i, vxb vxbVar, long j) {
-        boolean z;
-        long j2;
-        boolean z2;
-        boolean z3;
-        long j3;
-        i83 b;
-        v2f.j(i, 1);
-        y73 y73Var = this.l;
-        boolean z4 = y73Var.d;
-        long j4 = this.k;
-        if (z4 && y73Var.e != -9223372036854775807L && y73Var.b == -9223372036854775807L) {
-            long j5 = 0;
-            if (j > 0) {
-                j4 += j;
-                if (j4 > this.j) {
-                    z = true;
-                    z2 = false;
-                    j4 = -9223372036854775807L;
-                    j2 = -9223372036854775807L;
-                    Object obj = vxb.p;
-                    if (!y73Var.d && y73Var.e != j2 && y73Var.b == j2) {
-                        z3 = z;
-                    } else {
-                        z3 = z2;
-                    }
-                    vxbVar.b(obj, this.m, y73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return vxbVar;
-                }
+    public final void a() {
+        long j;
+        i83 i83Var = this.a;
+        synchronized (pod.b) {
+            if (pod.c) {
+                j = pod.d;
+            } else {
+                j = -9223372036854775807L;
             }
-            long j6 = this.i + j4;
-            long d = y73Var.d(0);
-            int i2 = 0;
-            while (i2 < y73Var.l.size() - 1 && j6 >= d) {
-                j6 -= d;
-                i2++;
-                d = y73Var.d(i2);
-            }
-            ub8 b2 = y73Var.b(i2);
-            List list = b2.c;
-            z = true;
-            int size = list.size();
-            j2 = -9223372036854775807L;
-            int i3 = 0;
-            while (true) {
-                if (i3 < size) {
-                    j3 = j5;
-                    if (((fa) list.get(i3)).b == 2) {
-                        break;
-                    }
-                    i3++;
-                    j5 = j3;
-                } else {
-                    j3 = j5;
-                    i3 = -1;
-                    break;
-                }
-            }
-            if (i3 != -1 && (b = ((eh9) ((fa) b2.c.get(i3)).c.get(0)).b()) != null && b.W(d) != j3) {
-                j4 = (b.f(b.w(j6, d)) + j4) - j6;
-            }
-        } else {
-            z = true;
-            j2 = -9223372036854775807L;
         }
-        z2 = false;
-        Object obj2 = vxb.p;
-        if (!y73Var.d) {
-        }
-        z3 = z2;
-        vxbVar.b(obj2, this.m, y73Var, this.e, this.f, this.g, true, z3, this.n, j4, this.j, 0, h() - 1, this.i);
-        return vxbVar;
+        i83Var.N = j;
+        i83Var.z(true);
+    }
+
+    @Override
+    public final ne6 c2(pe6 pe6Var, long j, long j2, IOException iOException, int i) {
+        i38 i38Var = (i38) pe6Var;
+        i83 i83Var = this.a;
+        xp xpVar = i83Var.r;
+        je6 je6Var = new je6(i38Var.a, i38Var.b, j);
+        u7b u7bVar = i38Var.d;
+        je6Var.d = u7bVar.c;
+        je6Var.e = u7bVar.d;
+        je6Var.f = j2;
+        je6Var.g = u7bVar.b;
+        xpVar.s(new ke6(je6Var), i38Var.c, iOException, true);
+        i83Var.n.getClass();
+        i83Var.y(iOException);
+        return p17.y;
+    }
+
+    @Override
+    public final void f0(pe6 pe6Var, long j, long j2) {
+        i38 i38Var = (i38) pe6Var;
+        i83 i83Var = this.a;
+        je6 je6Var = new je6(i38Var.a, i38Var.b, j);
+        u7b u7bVar = i38Var.d;
+        je6Var.d = u7bVar.c;
+        je6Var.e = u7bVar.d;
+        je6Var.f = j2;
+        je6Var.g = u7bVar.b;
+        ke6 ke6Var = new ke6(je6Var);
+        i83Var.n.getClass();
+        i83Var.r.p(ke6Var, i38Var.c);
+        i83Var.N = ((Long) i38Var.f).longValue() - j;
+        i83Var.z(true);
+    }
+
+    @Override
+    public final void w(pe6 pe6Var, long j, long j2, boolean z) {
+        this.a.x((i38) pe6Var, j, j2);
+    }
+
+    @Override
+    public final void R0(pe6 pe6Var, long j, long j2, int i) {
     }
 }

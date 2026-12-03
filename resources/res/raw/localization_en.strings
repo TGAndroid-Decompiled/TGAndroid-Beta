@@ -983,6 +983,7 @@ You can customize notifications for a chat by opening its profile and choosing '
 "SuggestionAgreementDeclinedYouComment" = "❌ **%s** rejected your message with the comment.";
 "AddContactShareNumberInfo" = "Turn this off to prevent %s from seeing your phone number.";
 "BoostingBoostAgain" = "Boost Again";
+"#res_302823637" = "Discard changes?";
 "SwipeToReplyHint" = "Swipe to Reply";
 "UnlockFingerprint" = "Unlock with Fingerprint";
 "Gift2ChannelProfileVisible3" = "This gift is visible in your channel's Gifts. **Hide >**";
@@ -8838,6 +8839,7 @@ no one else has access.";
 "BoostingGiveawayGroupStarted" = "Group started a giveaway";
 "PeerRequirementChannelCreatorTrue" = "You should be the owner of the channel.";
 "SharingOfferEnableHeaderShortYou" = "You suggest to enable sharing in this chat";
+"#res_-1237161200" = "The new order will not be saved.";
 "HideSendersName" = "Hide sender’s name";
 "DebugMenuCheckAppUpdate" = "Check app update";
 "TooManyCommunitiesHintCreate" = "Sorry, you are a member of too many groups or channels. Please leave some before creating a new one.";

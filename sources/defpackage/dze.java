@@ -31,7 +31,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
             if (i2 < iArr.length) {
                 System.arraycopy(iArr, i, iArr, i + 1, i2 - i);
             } else {
-                int[] iArr2 = new int[my6.y(i2, 3, 2, 1)];
+                int[] iArr2 = new int[x07.y(i2, 3, 2, 1)];
                 System.arraycopy(iArr, 0, iArr2, 0, i);
                 System.arraycopy(this.b, i, iArr2, i + 1, this.c - i);
                 this.b = iArr2;
@@ -41,7 +41,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
             ((AbstractList) this).modCount++;
             return;
         }
-        xt3.g(k(i));
+        yt3.g(k(i));
     }
 
     @Override
@@ -122,7 +122,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
         int i2 = this.c;
         int[] iArr = this.b;
         if (i2 == iArr.length) {
-            int[] iArr2 = new int[my6.y(i2, 3, 2, 1)];
+            int[] iArr2 = new int[x07.y(i2, 3, 2, 1)];
             System.arraycopy(iArr, 0, iArr2, 0, i2);
             this.b = iArr2;
             iArr = iArr2;
@@ -151,7 +151,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
         if (i >= 0 && i < this.c) {
             return;
         }
-        xt3.g(k(i));
+        yt3.g(k(i));
     }
 
     public final String k(int i) {
@@ -189,7 +189,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
             ((AbstractList) this).modCount++;
             return;
         }
-        xt3.g("toIndex < fromIndex");
+        yt3.g("toIndex < fromIndex");
     }
 
     @Override
@@ -213,7 +213,7 @@ public final class dze extends vpe implements f7f, RandomAccess {
         if (i >= this.c) {
             return new dze(Arrays.copyOf(this.b, i), this.c);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

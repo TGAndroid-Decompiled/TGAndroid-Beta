@@ -15,7 +15,7 @@ public final class iyd extends vtd {
         for (int i = 0; i < 1; i++) {
             mrd mrdVar = gtd.n;
             if (objArr[i] == null) {
-                g7d.j(cn9.k(i, "at index "));
+                h7d.j(ep9.j(i, "at index "));
                 return null;
             }
         }
@@ -50,11 +50,11 @@ public final class iyd extends vtd {
 
     @Override
     public final String toString() {
-        return ig4.y("[", this.s.toString(), "]");
+        return en4.x("[", this.s.toString(), "]");
     }
 
     @Override
-    public final ufc u() {
+    public final vfc u() {
         return new pvd(this.s);
     }
 }

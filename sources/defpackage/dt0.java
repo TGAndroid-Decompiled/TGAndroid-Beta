@@ -1,78 +1,37 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class dt0 implements bm1 {
-    @Override
-    public final long a() {
-        return 0L;
+public final class dt0 implements as7 {
+    public final long a;
+    public final as7[] b;
+    public final int c;
+    public final at0 d;
+
+    public dt0(long j, as7[] as7VarArr, int i, at0 at0Var) {
+        this.a = j;
+        this.b = as7VarArr;
+        this.c = i;
+        this.d = at0Var;
     }
 
     @Override
-    public final long c() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
-    }
-
-    @Override
-    public final boolean i0(em1 em1Var, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final e w() {
-        return null;
-    }
-
-    @Override
-    public final void I(long j) {
-    }
-
-    @Override
-    public final void J(em1 em1Var) {
-    }
-
-    @Override
-    public final void b0(em1 em1Var) {
-    }
-
-    @Override
-    public final void i(em1 em1Var) {
-    }
-
-    @Override
-    public final void n(em1 em1Var) {
-    }
-
-    @Override
-    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void C(em1 em1Var, int i) {
-    }
-
-    @Override
-    public final void k(em1 em1Var, String str) {
-    }
-
-    @Override
-    public final void f0(em1 em1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void m(em1 em1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void q(em1 em1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void y(em1 em1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        bm6 bm6Var;
+        int i3 = es7.w0;
+        if (i == i3 && (bm6Var = (bm6) objArr[0]) != null) {
+            long j = this.a;
+            if (bm6Var.d(j)) {
+                TLRPC.WebPage webPage = (TLRPC.WebPage) bm6Var.f(j);
+                as7[] as7VarArr = this.b;
+                if (as7VarArr[0] != null) {
+                    es7.f(this.c).n(as7VarArr[0], i3);
+                    as7VarArr[0] = null;
+                }
+                if (!(webPage instanceof TLRPC.TL_webPage)) {
+                    webPage = null;
+                }
+                this.d.a(webPage);
+            }
+        }
     }
 }

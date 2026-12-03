@@ -1,44 +1,53 @@
 package defpackage;
 public final class s25 {
-    public byte a;
-    public final int[] b = new int[8];
-    public float c;
-    public float d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
+    public final float a;
+    public final int b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-    public static long b(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+    public s25(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    public final long a() {
-        int i;
-        long b = b(this.a, -3750763034362895579L);
-        for (int i2 : this.b) {
-            b = b(i2, b);
+    public final boolean a() {
+        if (this.e > 0.05f && (this.f >>> 24) != 0) {
+            if (this.g > 0.0f || this.h > 0.0f || this.i > 0.0f) {
+                return true;
+            }
+            return false;
         }
-        long b2 = b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b));
-        int i3 = -1;
-        if (this.j) {
-            i = -1;
-        } else {
-            i = this.h;
+        return false;
+    }
+
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        if (f == f2 && this.h == f2) {
+            return true;
         }
-        long b3 = b(i, b2);
-        if (!this.k) {
-            i3 = this.i;
-        }
-        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(i3, b3)))))));
+        return false;
+    }
+
+    public s25(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

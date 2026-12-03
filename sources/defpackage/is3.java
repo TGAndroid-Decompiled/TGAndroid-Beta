@@ -1,71 +1,66 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
+import java.util.Locale;
+import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
 public final class is3 implements Runnable {
     public final byte a;
-    public final ms3 b;
+    public final ns3 b;
+    public final u87 c;
 
-    public is3(ms3 ms3Var, byte b) {
+    public is3(ns3 ns3Var, u87 u87Var, byte b) {
         this.a = b;
-        this.b = ms3Var;
+        this.b = ns3Var;
+        this.c = u87Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ms3 ms3Var = this.b;
+        u87 u87Var = this.c;
+        ns3 ns3Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
                 try {
-                    ms3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    SQLiteCursor queryFinalized = ms3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
-                    while (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        int intValue = queryFinalized.intValue(1);
-                        if (byteBufferValue != null) {
-                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, xgc.h(ms3Var.currentAccount).n);
-                                s87 s87Var = new s87(ms3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(s87Var);
-                                if (intValue == 0) {
-                                    arrayList.add(s87Var);
-                                } else {
-                                    arrayList2.add(s87Var);
-                                }
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
+                    SQLitePreparedStatement executeFast = ns3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
+                    executeFast.bindInteger(1, u87Var.F0().dc_id);
+                    executeFast.bindLong(2, u87Var.F0().id);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
                 } catch (Exception e) {
-                    ue4.g(e, true);
+                    ve4.g(e, true);
+                    return;
                 }
-                ms3Var.getFileLoader().m(arrayList);
-                ms3Var.getFileLoader().m(arrayList2);
-                ol.d3(new dx2(ms3Var, arrayList, arrayList2, (byte) 13));
-                return;
             case 1:
-                ms3Var.getNotificationCenter().a(ms3Var, 144);
-                ms3Var.getNotificationCenter().a(ms3Var, 143);
-                ms3Var.getNotificationCenter().a(ms3Var, 142);
-                ms3Var.getNotificationCenter().a(ms3Var, 141);
-                ms3Var.getNotificationCenter().a(ms3Var, 136);
-                ms3Var.getNotificationCenter().a(ms3Var, 137);
-                ms3Var.s(false);
-                return;
-            default:
                 try {
-                    ms3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
+                    Locale locale = Locale.ENGLISH;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    int i = u87Var.F0().dc_id;
+                    long j = u87Var.F0().id;
+                    ns3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + currentTimeMillis + " WHERE hash = " + i + " AND id = " + j).stepThis().dispose();
+                    ns3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
                     return;
                 } catch (Exception e2) {
-                    ue4.g(e2, true);
+                    ve4.g(e2, true);
+                    return;
+                }
+            default:
+                try {
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(u87Var.k.getObjectSize());
+                    u87Var.k.serializeToStream(nativeByteBuffer);
+                    SQLitePreparedStatement executeFast2 = ns3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
+                    executeFast2.bindInteger(2, u87Var.F0().dc_id);
+                    executeFast2.bindLong(3, u87Var.F0().id);
+                    executeFast2.bindInteger(4, 0);
+                    executeFast2.bindLong(5, System.currentTimeMillis());
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    nativeByteBuffer.reuse();
+                    return;
+                } catch (Exception e3) {
+                    ve4.g(e3, true);
                     return;
                 }
         }

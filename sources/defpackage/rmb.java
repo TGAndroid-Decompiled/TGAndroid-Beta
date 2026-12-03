@@ -1,24 +1,11 @@
 package defpackage;
 
-import android.os.Message;
-import java.util.ArrayList;
+import android.os.Handler;
+import android.os.Looper;
 public final class rmb {
-    public Message a;
+    public static final rmb a = new Object();
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = smb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
-    }
-
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
+    public final tmb a(Looper looper, Handler.Callback callback) {
+        return new tmb(new Handler(looper, callback));
     }
 }

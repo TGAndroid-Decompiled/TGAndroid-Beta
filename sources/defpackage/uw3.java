@@ -1,112 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class uw3 extends FrameLayout {
-    public ue0 a;
-    public ue0 b;
-    public Drawable c;
-    public Drawable d;
-    public final Drawable e;
-    public Paint f;
-    public RectF h;
-    public final ViewGroup[] n;
-    public final vw3 r;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class uw3 extends gy5 {
+    public boolean e;
+    public final ww3 f;
 
-    public uw3(vw3 vw3Var, Context context) {
-        super(context);
-        this.r = vw3Var;
-        this.f = new Paint(1);
-        this.h = new RectF();
-        this.n = new ViewGroup[2];
-        int i = 0;
-        setWillNotDraw(false);
-        setPadding(0, ol.M(24.0f), 0, ol.M(24.0f));
-        LinearLayout j = cn9.j(context, 1);
-        addView(j, sye.e(-2, -2, 17));
-        em1 em1Var = new em1(context);
-        em1Var.setCustomText(of6.M0(2131742413, null));
-        j.addView(em1Var, sye.t(-2, -2, 17, 0, 0, 0, 4));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setBackgroundResource(2131232888);
-        j.addView(linearLayout, sye.t(-2, -2, 17, 10, 0, 10, 0));
-        vw3Var.d = new ImageView(context);
-        int i2 = vw3Var.x;
-        if (i2 == 0) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) vw3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
-                linearLayout.addView(this.n[i], sye.o(-1, -2));
-                i++;
+    public uw3(ww3 ww3Var) {
+        this.f = ww3Var;
+    }
+
+    @Override
+    public final void a(RecyclerView recyclerView, pd9 pd9Var) {
+        super.a(recyclerView, pd9Var);
+        pd9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2) {
+        boolean z;
+        boolean z2 = false;
+        if (pd9Var.f != pd9Var2.f) {
+            return false;
+        }
+        int b = pd9Var.b();
+        int b2 = pd9Var2.b();
+        ww3 ww3Var = this.f;
+        tw3 tw3Var = ww3Var.a;
+        ww3 ww3Var2 = tw3Var.f;
+        int i = ww3Var2.n;
+        ArrayList arrayList = ww3Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = ww3Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, (Long) arrayList.get(i2));
+            tw3Var.j(b, b2);
+            wg5 wg5Var = (wg5) pd9Var.a;
+            if (b2 != ww3Var.r - 1) {
+                z = true;
+            } else {
+                z = false;
             }
-            linearLayout.addView(vw3Var.d, sye.r(218, 160, 17));
-            vw3Var.d.setImageResource(2131231008);
-        } else if (i2 == 1) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) vw3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
-                linearLayout.addView(this.n[i], sye.o(160, -2));
-                i++;
+            wg5Var.setDrawDivider(z);
+            wg5 wg5Var2 = (wg5) pd9Var2.a;
+            if (b != ww3Var.r - 1) {
+                z2 = true;
             }
-            linearLayout.addView(vw3Var.d, sye.r(160, 160, 17));
-            vw3Var.d.setImageResource(2131231036);
+            wg5Var2.setDrawDivider(z2);
+            this.e = true;
         }
-        a();
-        this.e = wtb.W0(context, 2131231236, wtb.b7);
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uw3.a():void");
+        return true;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ue0 ue0Var = this.a;
-        if (ue0Var != null) {
-            ue0Var.dispose();
-            this.a = null;
+    public final void q(pd9 pd9Var, int i) {
+        ww3 ww3Var = this.f;
+        if (i != 0) {
+            ww3Var.b.M0(false);
+            pd9Var.a.setPressed(true);
+        } else if (this.e) {
+            vw3 vw3Var = ww3Var.f;
+            if (vw3Var != null) {
+                vw3Var.a();
+            }
+            this.e = false;
         }
-        ue0 ue0Var2 = this.b;
-        if (ue0Var2 != null) {
-            ue0Var2.dispose();
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uw3.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(264.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
     }
 }

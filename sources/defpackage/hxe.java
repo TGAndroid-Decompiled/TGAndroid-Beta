@@ -1,7 +1,7 @@
 package defpackage;
 public abstract class hxe {
-    public static final void a(a8c a8cVar, String str) {
-        a8cVar.l(a8cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+    public static final void a(b8c b8cVar, String str) {
+        b8cVar.l(b8cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
         throw null;
     }
 

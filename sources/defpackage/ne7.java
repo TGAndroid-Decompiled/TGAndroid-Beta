@@ -1,38 +1,17 @@
 package defpackage;
-public final class ne7 implements Runnable {
+public final class ne7 implements jic {
     public final byte a;
-    public final yg7 b;
-    public final long c;
-    public final Runnable d;
+    public final Object b;
+    public final Object c;
 
-    public ne7(yg7 yg7Var, long j, Runnable runnable, byte b) {
+    public ne7(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = yg7Var;
-        this.c = j;
-        this.d = runnable;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        yg7 yg7Var = this.b;
-        switch (b) {
-            case 0:
-                yg7Var.d3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                yg7Var.d3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+    public final void a(java.lang.Object r31, java.lang.Object r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ne7.a(java.lang.Object, java.lang.Object):void");
     }
 }

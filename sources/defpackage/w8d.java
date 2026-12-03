@@ -14,12 +14,12 @@ public class w8d extends v8d {
     }
 
     @Override
-    public dr3 e() {
+    public er3 e() {
         DisplayCutout displayCutout = this.c.getDisplayCutout();
         if (displayCutout == null) {
             return null;
         }
-        return new dr3(displayCutout);
+        return new er3(displayCutout);
     }
 
     @Override

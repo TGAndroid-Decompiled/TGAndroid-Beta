@@ -1,27 +1,69 @@
 package defpackage;
-public final class h06 implements Runnable {
-    public final byte a;
-    public final j06 b;
-    public final boolean c;
 
-    public h06(j06 j06Var, boolean z, byte b) {
-        this.a = b;
-        this.b = j06Var;
-        this.c = z;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+public final class h06 extends ly0 {
+    public static final int p1 = 0;
+    public int h1;
+    public final String i1;
+    public final e j1;
+    public final TLRPC.ChatInvite k1;
+    public final TLRPC.Chat l1;
+    public final TextView m1;
+    public final RadialProgressView n1;
+    public c41 o1;
+
+    public h06(android.content.Context r33, org.telegram.tgnet.TLObject r34, java.lang.String r35, org.telegram.ui.ActionBar.e r36, defpackage.stb r37) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h06.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, stb):void");
+    }
+
+    public static CharSequence y0(TextView textView, TLRPC.ChatInvite chatInvite, int i) {
+        String str = chatInvite.participants.get(i).first_name;
+        if (str == null) {
+            str = "";
+        }
+        return TextUtils.ellipsize(str.trim(), textView.getPaint(), pl.M(120.0f), TextUtils.TruncateAt.END);
+    }
+
+    public static void z0(Context context, e eVar, c41 c41Var, boolean z) {
+        String M0;
+        if (context == null) {
+            if (eVar != null) {
+                eVar.getContext();
+                return;
+            }
+            return;
+        }
+        if (c41Var == null) {
+            c41Var = c41.b0(eVar);
+        }
+        r31 r31Var = new r31(context, eVar.getResourceProvider());
+        r31Var.a.f(2131624289, 28, 28, null);
+        r31Var.b.setText(qf6.M0(2131745873, null));
+        if (z) {
+            M0 = qf6.M0(2131745883, null);
+        } else {
+            M0 = qf6.M0(2131745879, null);
+        }
+        r31Var.c.setText(M0);
+        c41Var.b(r31Var, 2750).j();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        j06 j06Var = this.b;
-        switch (b) {
-            case 0:
-                ol.d3(new h06(j06Var, z, (byte) 1));
-                return;
-            default:
-                j06Var.setJoinRequest(z);
-                return;
+    public final void l0() {
+        int v0;
+        super.l0();
+        try {
+            if (this.F0 == this.h1 && (v0 = wtb.v0(wtb.d6, this.H0)) != this.F0) {
+                H(v0);
+                this.h1 = this.F0;
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

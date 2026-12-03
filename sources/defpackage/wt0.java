@@ -1,53 +1,91 @@
 package defpackage;
 
 import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-public final class wt0 extends noc {
-    public final xt0[] a = new xt0[3];
-    public final Context b;
-    public final pc9 c;
-    public final yt0 d;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wt0 extends EditTextBoldCursor {
+    public final byte N1;
 
-    public wt0(yt0 yt0Var, Context context, pc9 pc9Var) {
-        this.d = yt0Var;
-        this.b = context;
-        this.c = pc9Var;
+    public wt0(n1a n1aVar, Context context) {
+        super(context);
+        this.N1 = (byte) 5;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        this.c.K(view);
-    }
-
-    @Override
-    public final View d(int i) {
-        xt0[] xt0VarArr = this.a;
-        if (xt0VarArr[i] == null) {
-            xt0VarArr[i] = new xt0(this.d, this.b, i);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 4:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return xt0VarArr[i];
     }
 
     @Override
-    public final int e() {
-        return this.a.length;
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int i2;
-        if (i == 1) {
-            i2 = 2131744562;
-        } else if (i == 2) {
-            i2 = 2131744561;
-        } else {
-            i2 = 2131744563;
+    public final void onDetachedFromWindow() {
+        switch (this.N1) {
+            case 0:
+                super.onDetachedFromWindow();
+                pl.v1(this);
+                return;
+            case 1:
+                super.onDetachedFromWindow();
+                pl.v1(this);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
         }
-        return of6.M0(i2, null);
     }
 
     @Override
-    public final int h(int i) {
-        return i;
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(64.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 2:
+                if (!isEnabled()) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            case 3:
+            case 4:
+            default:
+                return super.onTouchEvent(motionEvent);
+            case 5:
+                if (!isEnabled()) {
+                    return false;
+                }
+                motionEvent.getAction();
+                return super.onTouchEvent(motionEvent);
+            case 6:
+                if (motionEvent.getAction() == 0 && !pl.G3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+            case 7:
+                if (motionEvent.getAction() == 0 && !pl.G3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public wt0(Context context, byte b) {
+        super(context);
+        this.N1 = b;
     }
 }

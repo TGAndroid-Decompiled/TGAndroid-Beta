@@ -1,8 +1,6 @@
 package defpackage;
-public final class jy4 {
-    public final b43 a;
-
-    public jy4(b43 b43Var) {
-        this.a = b43Var;
+public final class jy4 extends iy4 {
+    public jy4(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_INTERRUPTED");
     }
 }

@@ -1,37 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.os.SystemClock;
 import org.telegram.ui.Components.r;
-public final class nu5 extends af0 {
-    public final gf1 H;
-    public final Paint I;
-    public final r J;
+public final class nu5 implements Runnable {
+    public final byte a;
+    public final r b;
 
-    public nu5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new gf1();
+    public nu5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.J.o0) {
-            return;
+    public final void run() {
+        su9 su9Var;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                su9 su9Var2 = rVar.S;
+                if (su9Var2 != null && su9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                return;
+            default:
+                int i2 = r.N0;
+                tu9 tu9Var = rVar.Q;
+                if (tu9Var != null && (su9Var = rVar.S) != null) {
+                    if (su9Var.a == 3) {
+                        rVar.r();
+                        return;
+                    } else if (su9Var.e) {
+                        tu9Var.p();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
         }
-        float min = Math.min(getWidth(), getHeight()) * 0.5f;
-        RectF rectF = ol.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, min, min, this.I);
-        rectF.inset(ol.M(1.0f), ol.M(1.0f));
-        int width = getWidth();
-        gf1 gf1Var = this.H;
-        gf1Var.f = width;
-        gf1Var.a(min, canvas, rectF, null);
-        invalidate();
     }
 }

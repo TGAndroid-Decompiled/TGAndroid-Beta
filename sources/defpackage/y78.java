@@ -1,13 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public interface y78 {
-    void a(TL_account.Password password);
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.p;
+public final class y78 extends ClickableSpan {
+    public final p a;
 
-    void b();
+    public y78(p pVar) {
+        this.a = pVar;
+    }
 
-    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
+    @Override
+    public final void onClick(View view) {
+        p pVar = this.a;
+        pVar.presentFragment(new pdc(6, pVar.b0));
+    }
 
-    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+    }
 }

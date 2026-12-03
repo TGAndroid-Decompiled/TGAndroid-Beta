@@ -1,52 +1,116 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class uk2 extends c4 {
-    public static final Parcelable.Creator<uk2> CREATOR = new i17((byte) 28);
-    public final int a;
-    public final String b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.StateSet;
+import android.view.MotionEvent;
+public final class uk2 extends vn {
+    public final Rect s;
+    public Drawable w;
+    public boolean x;
 
-    public uk2(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public uk2(Context context) {
+        super(context, false, false, false);
+        this.s = new Rect();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof uk2)) {
-            return false;
-        }
-        uk2 uk2Var = (uk2) obj;
-        if (uk2Var.a == this.a && p1f.a(uk2Var.b, this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
+    public Rect getClickBounds() {
+        return this.s;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.l(parcel, 2, this.b);
-        v4f.s(parcel, r);
+    public final void onDraw(Canvas canvas) {
+        if (this.w != null) {
+            Rect bounds = getDrawable().getBounds();
+            Rect rect = this.s;
+            rect.set(bounds);
+            int ceil = (int) Math.ceil(getDrawable().c());
+            if (getDrawable().b == 3) {
+                rect.right = rect.left + ceil;
+            } else if (getDrawable().b == 5) {
+                rect.left = rect.right - ceil;
+            } else if (getDrawable().b == 17) {
+                int i = (rect.left + rect.right) / 2;
+                int i2 = ceil / 2;
+                rect.left = i - i2;
+                rect.right = i + i2;
+            }
+            rect.left -= getPaddingLeft();
+            rect.top -= getPaddingTop();
+            rect.right = getPaddingRight() + rect.right;
+            rect.bottom = getPaddingBottom() + rect.bottom;
+            this.w.setBounds(rect);
+            this.w.draw(canvas);
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (motionEvent.getAction() == 0 && contains) {
+            this.x = true;
+            Drawable drawable = this.w;
+            if (drawable != null) {
+                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
+                this.w.setState(new int[]{16842919, 16842910});
+            }
+            invalidate();
+            return contains;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (this.x && contains) {
+                callOnClick();
+            }
+            this.x = false;
+            Drawable drawable2 = this.w;
+            if (drawable2 != null) {
+                drawable2.setState(StateSet.NOTHING);
+                return contains;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x = false;
+            Drawable drawable3 = this.w;
+            if (drawable3 != null) {
+                drawable3.setState(StateSet.NOTHING);
+            }
+        }
+        return contains;
+    }
+
+    @Override
+    public void setBackground(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.w && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

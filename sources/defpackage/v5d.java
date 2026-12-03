@@ -1,12 +1,10 @@
 package defpackage;
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
 import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-public interface v5d {
-    String[] O0();
+public final class v5d {
+    public final WebViewProviderBoundaryInterface a;
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    public v5d(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
+        this.a = webViewProviderBoundaryInterface;
+    }
 }

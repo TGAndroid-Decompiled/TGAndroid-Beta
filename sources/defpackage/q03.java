@@ -1,47 +1,40 @@
 package defpackage;
 
-import android.util.Log;
+import j$.util.DesugarCollections;
 import j$.util.Objects;
 import java.io.File;
-import java.util.Collections;
-import java.util.List;
-public final class q03 {
-    public final o83 a;
-    public final n17 b;
+import java.io.FilenameFilter;
+import java.util.ArrayList;
+public final class q03 implements FilenameFilter {
+    public final byte a;
 
-    public q03(o83 o83Var, yf4 yf4Var) {
-        this.a = o83Var;
-        this.b = new n17(yf4Var);
+    public q03(byte b) {
+        this.a = b;
     }
 
-    public final String a(String str) {
-        String substring;
-        n17 n17Var = this.b;
-        synchronized (n17Var) {
-            if (Objects.equals((String) n17Var.c, str)) {
-                return (String) n17Var.d;
-            }
-            p03 p03Var = n17.n;
-            File file = new File((File) ((yf4) n17Var.b).d, str);
-            file.mkdirs();
-            List g = yf4.g(file.listFiles(p03Var));
-            if (g.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(g, n17.r)).getName().substring(4);
-            }
-            return substring;
-        }
-    }
-
-    public final void b(String str) {
-        n17 n17Var = this.b;
-        synchronized (n17Var) {
-            if (!Objects.equals((String) n17Var.c, str)) {
-                n17.g0((yf4) n17Var.b, str, (String) n17Var.d);
-                n17Var.c = str;
-            }
+    @Override
+    public final boolean accept(File file, String str) {
+        switch (this.a) {
+            case 0:
+                return str.startsWith("aqs.");
+            case 1:
+                return str.startsWith(".ae");
+            case 2:
+                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i = 0; i < 2; i++) {
+                    Object obj = objArr[i];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+            case 3:
+                return str.startsWith("event");
+            default:
+                if (!str.startsWith("event") || str.endsWith("_")) {
+                    return false;
+                }
+                return true;
         }
     }
 }

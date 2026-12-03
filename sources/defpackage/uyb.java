@@ -128,7 +128,7 @@ public final class uyb {
             return "";
         }
         if (z) {
-            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, of6.D0().y);
+            String displayName = of.getRules().getOffset(Instant.now()).getDisplayName(TextStyle.FULL, qf6.D0().y);
             str2 = "GMT";
             if (displayName.length() != 1 || displayName.charAt(0) != 'Z') {
                 str2 = "GMT".concat(displayName);
@@ -149,7 +149,7 @@ public final class uyb {
         if (!this.b && !this.c) {
             this.b = true;
             int i = this.a;
-            SharedPreferences sharedPreferences = yg7.s1(i).Y3;
+            SharedPreferences sharedPreferences = ah7.s1(i).a4;
             TLRPC.help_timezonesList help_timezoneslist = null;
             String string = sharedPreferences.getString("timezones", null);
             int i2 = 0;
@@ -162,13 +162,13 @@ public final class uyb {
             if (help_timezoneslist != null) {
                 arrayList.addAll(help_timezoneslist.timezones);
             }
-            ds7.f(i).k(ds7.s3, new Object[0]);
+            es7.f(i).k(es7.s3, new Object[0]);
             TLRPC.TL_help_getTimezonesList tL_help_getTimezonesList = new TLRPC.TL_help_getTimezonesList();
             if (help_timezoneslist != null) {
                 i2 = help_timezoneslist.hash;
             }
             tL_help_getTimezonesList.hash = i2;
-            ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new yxa(this, sharedPreferences, (byte) 16));
+            ConnectionsManager.getInstance(i).sendRequest(tL_help_getTimezonesList, new zxa(this, sharedPreferences, (byte) 16));
         }
     }
 }

@@ -1,38 +1,99 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-public enum c66 {
-    DEFAULT("DefaultIcon", 2131231496, 2131558426, 2131754222, false),
-    VINTAGE("VintageIcon", 2131231491, 2131558419, 2131754218, false),
-    AQUA("AquaIcon", 2131231485, 2131558426, 2131754224, false),
-    PREMIUM("PremiumIcon", 2131231482, 2131558407, 2131754220, true),
-    TURBO("TurboIcon", 2131231488, 2131558414, 2131754219, true),
-    NOX("NoxIcon", 2131558402, 2131558426, 2131754221, true);
-    
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
+import android.view.View;
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
+public final class c66 {
+    public final byte a = 1;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    c66(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public c66(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName == null) {
-            String packageName = context.getPackageName();
-            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
-            this.f = componentName2;
-            return componentName2;
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
+                return;
+            default:
+                b(false);
+                this.c = true;
+                return;
         }
-        return componentName;
+    }
+
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        int i2 = 8;
+        Object obj = this.d;
+        int i3 = 1;
+        boolean z2 = true;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.C1;
+                        int i4 = launchActivity.B1;
+                        if (!z) {
+                            i3 = -1;
+                        }
+                        int i5 = i4 + i3;
+                        launchActivity.B1 = i5;
+                        b66 b66Var = launchActivity.v0;
+                        if (b66Var != null) {
+                            if (i5 <= 0) {
+                                i2 = 0;
+                            }
+                            b66Var.setVisibility(i2);
+                        }
+                        launchActivity.getWindow();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    djc djcVar = (djc) obj;
+                    if (z) {
+                        i = djcVar.b + 1;
+                        djcVar.b = i;
+                    } else {
+                        i = djcVar.b - 1;
+                        djcVar.b = i;
+                    }
+                    if (i <= 0) {
+                        z2 = false;
+                    }
+                    if (djcVar.a != z2) {
+                        djcVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((dzb) djcVar.c).b).get();
+                        if (window != null) {
+                            View decorView = window.getDecorView();
+                            if (!z2) {
+                                i2 = 0;
+                            }
+                            decorView.setVisibility(i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    public c66(djc djcVar) {
+        this.d = djcVar;
     }
 }

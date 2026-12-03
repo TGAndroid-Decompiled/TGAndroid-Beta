@@ -1,34 +1,27 @@
 package defpackage;
-public final class upb extends rpb {
-    public final Runnable c;
 
-    public upb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
-    }
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class upb {
+    public final bb4[] a;
+    public final boolean b;
+    public final char c;
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(kb3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
+    public upb(bb4[] bb4VarArr, boolean z, int i) {
+        this.a = bb4VarArr;
+        boolean z2 = false;
+        if (bb4VarArr != null && z) {
+            z2 = true;
         }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+        this.b = z2;
+        this.c = i;
     }
+
+    public static tpb b() {
+        ?? obj = new Object();
+        obj.b = true;
+        obj.d = (char) 0;
+        return obj;
+    }
+
+    public abstract void c(o35 o35Var, TaskCompletionSource taskCompletionSource);
 }

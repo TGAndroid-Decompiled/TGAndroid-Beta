@@ -41,7 +41,7 @@ public abstract class odf {
                         }
                         break;
                     default:
-                        u95.g();
+                        w95.h();
                         return 0;
                 }
                 return i3 + i5;

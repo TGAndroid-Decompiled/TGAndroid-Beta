@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class l26 extends yf9 {
-    public final Bitmap F;
-    public final jh8 G;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class l26 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final u26 b;
 
-    public l26(jh8 jh8Var, Context context, l28 l28Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, l28Var, bitmap, null, null);
-        this.G = jh8Var;
-        this.F = bitmap2;
+    public l26(u26 u26Var, byte b) {
+        this.a = b;
+        this.b = u26Var;
     }
 
     @Override
-    public final void g(t11 t11Var) {
-        int indexOf = t11.a.indexOf(t11Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.F != null) {
-            indexOf = i;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        u26 u26Var = this.b;
+        switch (b) {
+            case 0:
+                u26Var.d2.setTranslationY(0.0f);
+                return;
+            default:
+                u26Var.g2 = false;
+                u26Var.d2.setTranslationY(0.0f);
+                u26Var.l0();
+                return;
         }
-        jh8 jh8Var = this.G;
-        jh8Var.n1.b(indexOf);
-        jh8Var.s(t11Var);
     }
 }

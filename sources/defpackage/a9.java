@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
-public final class a9 extends xp implements c9 {
+public final class a9 extends yp implements c9 {
     public final b9 d;
 
     public a9(b9 b9Var, Context context) {

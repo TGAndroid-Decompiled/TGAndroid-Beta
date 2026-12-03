@@ -1,48 +1,46 @@
 package defpackage;
 
-import android.widget.EditText;
-import androidx.recyclerview.widget.RecyclerView;
-public final class e6c extends ed9 {
-    public final int a;
-    public final long b;
-    public final k6c c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class e6c extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final l6c d;
 
-    public e6c(k6c k6cVar, int i, long j) {
-        this.c = k6cVar;
-        this.a = i;
-        this.b = j;
+    public e6c(l6c l6cVar, int i) {
+        this.d = l6cVar;
+        this.c = i;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        EditText editText = this.c.w;
-        if (i == 1 && editText.hasFocus()) {
-            ol.u1(editText);
-            editText.clearFocus();
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int v0 = wtb.v0(wtb.O5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        canvas.drawRoundRect(rectF, height, height, paint);
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        k6c k6cVar = this.c;
-        k6cVar.o();
-        u86 u86Var = (u86) recyclerView.getLayoutManager();
-        if (u86Var != null && u86Var.M0() >= k6cVar.s.c.size() - 3) {
-            if (k6cVar.i()) {
-                k6cVar.j();
-                return;
-            }
-            boolean z = k6cVar.d;
-            int i3 = this.a;
-            if (z) {
-                yg7.s1(i3).F1().g(false);
-                return;
-            }
-            p4c p4cVar = yg7.s1(i3).h4;
-            long j = -this.b;
-            if (!p4cVar.e(j)) {
-                p4cVar.o(j);
-            }
-        }
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

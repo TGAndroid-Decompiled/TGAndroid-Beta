@@ -1,337 +1,332 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.NumberTextView;
-public final class an0 extends mfc {
-    public db f;
-    public final kt h;
-    public final gt n;
-    public r7 r;
-    public r7 s;
-    public String w;
-    public NumberTextView x;
-    public final db e = new db(null, this.currentAccount, new e00(this, (byte) 15));
-    public final HashSet y = new HashSet();
-    public final HashSet E = new HashSet();
+public final class an0 extends n7 {
+    public final byte a;
+    public Object b;
+    public final Object c;
 
-    public an0(kt ktVar, gt gtVar) {
-        this.h = ktVar;
-        this.n = gtVar;
+    public an0(bn0 bn0Var) {
+        this.a = (byte) 0;
+        this.c = bn0Var;
+        this.b = new f00(this, (byte) 16);
     }
 
-    public static boolean k0(String str, String str2) {
-        if (str == null || str2 == null) {
-            return false;
-        }
-        String lowerCase = str.toLowerCase();
-        String lowerCase2 = str2.toLowerCase();
-        if (!lowerCase.startsWith(lowerCase2) && !cn9.t(" ", lowerCase2, lowerCase) && !cn9.t(".", lowerCase2, lowerCase)) {
-            String J3 = ol.J3(lowerCase);
-            String J32 = ol.J3(lowerCase2);
-            if (!J3.startsWith(J32) && !J3.contains(" ".concat(J32)) && !J3.contains(".".concat(J32))) {
+    public static boolean n(String str, String str2) {
+        if (str != null && str2 != null) {
+            String lowerCase = str.toLowerCase();
+            String lowerCase2 = str2.toLowerCase();
+            if (!lowerCase.startsWith(lowerCase2) && !ep9.s(" ", lowerCase2, lowerCase) && !ep9.s(".", lowerCase2, lowerCase)) {
+                String K3 = pl.K3(lowerCase);
+                String K32 = pl.K3(lowerCase2);
+                if (K3.startsWith(K32) || K3.contains(" ".concat(K32)) || K3.contains(".".concat(K32))) {
+                    return true;
+                }
                 return false;
             }
+            return true;
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final void Z(ArrayList arrayList, kfc kfcVar) {
-        CharSequence charSequence;
-        TLRPC.WebPage webPage;
-        String str;
-        String str2;
-        TLRPC.MessageMedia messageMedia;
-        HashSet hashSet = this.E;
-        hashSet.clear();
-        boolean isEmpty = TextUtils.isEmpty(this.w);
-        db dbVar = this.e;
-        if (isEmpty) {
-            ArrayList arrayList2 = dbVar.a;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                s87 s87Var = (s87) obj;
-                String a = fb.a(s87Var);
-                if (!TextUtils.isEmpty(a) && !a.startsWith("#") && !a.startsWith("$") && !a.startsWith("@")) {
-                    hashSet.add(a);
-                    int i2 = bb.b;
-                    bec L = bec.L(bb.class);
-                    L.A = 3;
-                    L.r = false;
-                    L.I = s87Var;
-                    L.M(i0(s87Var));
-                    arrayList.add(L);
-                }
-            }
-            charSequence = null;
-            if (!dbVar.f) {
-                arrayList.add(bec.q(arrayList.size(), 32));
-                arrayList.add(bec.q(arrayList.size(), 32));
-                arrayList.add(bec.q(arrayList.size(), 32));
-            }
-        } else {
-            charSequence = null;
-            ArrayList arrayList3 = dbVar.a;
-            int size2 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList3.get(i3);
-                i3++;
-                s87 s87Var2 = (s87) obj2;
-                String a2 = fb.a(s87Var2);
-                if (!TextUtils.isEmpty(a2) && !a2.startsWith("#") && !a2.startsWith("$") && !a2.startsWith("@")) {
-                    hashSet.add(a2);
-                    String K0 = ol.K0(a2, true);
-                    n4d b = ja4.c().b(K0);
-                    TLRPC.Message message = s87Var2.k;
-                    if (message != null && (messageMedia = message.media) != null) {
-                        webPage = messageMedia.webpage;
-                    } else {
-                        webPage = null;
-                    }
-                    if (webPage != null && !TextUtils.isEmpty(webPage.site_name)) {
-                        str = webPage.site_name;
-                    } else if (b != null && !TextUtils.isEmpty(b.d)) {
-                        str = b.d;
-                    } else {
-                        str = null;
-                    }
-                    if (webPage != null && !TextUtils.isEmpty(webPage.title)) {
-                        str2 = webPage.title;
-                    } else {
-                        str2 = null;
-                    }
-                    if (k0(K0, this.w) || k0(str, this.w) || k0(str2, this.w)) {
-                        String str3 = this.w;
-                        int i4 = bb.b;
-                        bec L2 = bec.L(bb.class);
-                        L2.A = 3;
-                        L2.r = false;
-                        L2.I = s87Var2;
-                        L2.n = str3;
-                        L2.M(i0(s87Var2));
-                        arrayList.add(L2);
-                    }
-                }
-            }
-            ArrayList arrayList4 = this.f.a;
-            int size3 = arrayList4.size();
-            int i5 = 0;
-            while (i5 < size3) {
-                Object obj3 = arrayList4.get(i5);
-                i5++;
-                s87 s87Var3 = (s87) obj3;
-                String a3 = fb.a(s87Var3);
-                if (!TextUtils.isEmpty(a3) && !a3.startsWith("#") && !a3.startsWith("$") && !a3.startsWith("@")) {
-                    hashSet.add(a3);
-                    String str4 = this.w;
-                    int i6 = bb.b;
-                    bec L3 = bec.L(bb.class);
-                    L3.A = 3;
-                    L3.r = false;
-                    L3.I = s87Var3;
-                    L3.n = str4;
-                    L3.M(i0(s87Var3));
-                    arrayList.add(L3);
-                }
-            }
-            if (!this.f.f) {
-                arrayList.add(bec.q(arrayList.size(), 32));
-                arrayList.add(bec.q(arrayList.size(), 32));
-                arrayList.add(bec.q(arrayList.size(), 32));
-            }
-        }
-        if (!arrayList.isEmpty()) {
-            arrayList.add(bec.D(charSequence));
+    public final boolean b() {
+        switch (this.a) {
+            case 3:
+                ((ke8) this.c).finishFragment();
+                return false;
+            default:
+                return super.b();
         }
     }
 
     @Override
-    public final void b0(bec becVar, View view) {
-        if (becVar.I(bb.class)) {
-            if (this.actionBar.B()) {
-                g0(becVar, view);
+    public final void h() {
+        int i;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                bn0 bn0Var = (bn0) obj;
+                bn0Var.w = null;
+                pl.r((f00) this.b);
+                db dbVar = bn0Var.f;
+                if (dbVar != null) {
+                    dbVar.c();
+                    bn0Var.f = null;
+                }
+                wa waVar = bn0Var.a;
+                if (waVar != null) {
+                    waVar.g3.O(true);
+                    bn0Var.a.f3.g1(0, 0);
+                    return;
+                }
                 return;
-            }
-            finishFragment();
-            this.n.a(fb.a((s87) becVar.I));
+            case 1:
+                tw4 tw4Var = (tw4) obj;
+                su suVar = tw4Var.d;
+                y62 y62Var = tw4Var.G;
+                AnimatorSet animatorSet = (AnimatorSet) this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                ArrayList arrayList = new ArrayList();
+                y62Var.setVisibility(0);
+                Property property = View.SCALE_X;
+                arrayList.add(ObjectAnimator.ofFloat(y62Var, property, 1.0f));
+                Property property2 = View.SCALE_Y;
+                arrayList.add(ObjectAnimator.ofFloat(y62Var, property2, 1.0f));
+                Property property3 = View.ALPHA;
+                arrayList.add(ObjectAnimator.ofFloat(y62Var, property3, 1.0f));
+                EditTextBoldCursor searchField = tw4Var.H.getSearchField();
+                if (searchField != null) {
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property, 0.8f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property2, 0.8f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property3, 0.0f));
+                }
+                suVar.setVisibility(0);
+                arrayList.add(ObjectAnimator.ofFloat(suVar, property3, 1.0f));
+                suVar.setFastScrollVisible(true);
+                arrayList.add(ObjectAnimator.ofFloat(tw4Var.h, property3, 0.0f));
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new jw4(this, (byte) 1));
+                arrayList.add(ofFloat);
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.b = animatorSet2;
+                animatorSet2.setDuration(320L);
+                ((AnimatorSet) this.b).setInterpolator(k63.h);
+                ((AnimatorSet) this.b).playTogether(arrayList);
+                ((AnimatorSet) this.b).addListener(new v5(this, searchField, (byte) 24));
+                ((AnimatorSet) this.b).start();
+                return;
+            case 2:
+                jk5 jk5Var = (jk5) obj;
+                jk5Var.r = null;
+                jk5Var.n = false;
+                pl.r((sc5) this.b);
+                wa waVar2 = jk5Var.a;
+                if (waVar2 != null) {
+                    waVar2.g3.O(true);
+                    jk5Var.a.f3.g1(0, 0);
+                }
+                lva lvaVar = jk5Var.y.d;
+                if (TextUtils.isEmpty(jk5Var.r)) {
+                    i = 2131742460;
+                } else {
+                    i = 2131742459;
+                }
+                lvaVar.setText(qf6.M0(i, null));
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final boolean c0(bec becVar, View view) {
-        if (becVar.I(bb.class)) {
-            g0(becVar, view);
-            return true;
+    public final void i() {
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                tw4 tw4Var = (tw4) this.c;
+                su suVar = tw4Var.d;
+                FrameLayout frameLayout = tw4Var.h;
+                y62 y62Var = tw4Var.G;
+                AnimatorSet animatorSet = (AnimatorSet) this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                ArrayList arrayList = new ArrayList();
+                Property property = View.SCALE_X;
+                arrayList.add(ObjectAnimator.ofFloat(y62Var, property, 0.8f));
+                Property property2 = View.SCALE_Y;
+                arrayList.add(ObjectAnimator.ofFloat(y62Var, property2, 0.8f));
+                Property property3 = View.ALPHA;
+                arrayList.add(ObjectAnimator.ofFloat(y62Var, property3, 0.0f));
+                EditTextBoldCursor searchField = tw4Var.H.getSearchField();
+                if (searchField != null) {
+                    searchField.setVisibility(0);
+                    searchField.setHandlesColor(-1);
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property2, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(searchField, property3, 1.0f));
+                }
+                frameLayout.setVisibility(0);
+                arrayList.add(ObjectAnimator.ofFloat(suVar, property3, 0.0f));
+                suVar.setFastScrollVisible(false);
+                arrayList.add(ObjectAnimator.ofFloat(frameLayout, property3, 1.0f));
+                tw4Var.s.setVisibility(0);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new jw4(this, (byte) 0));
+                arrayList.add(ofFloat);
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.b = animatorSet2;
+                animatorSet2.setDuration(320L);
+                ((AnimatorSet) this.b).setInterpolator(k63.h);
+                ((AnimatorSet) this.b).playTogether(arrayList);
+                ((AnimatorSet) this.b).addListener(new fi2(this, (byte) 26));
+                ((AnimatorSet) this.b).start();
+                return;
+            case 2:
+            default:
+                return;
         }
-        return false;
     }
 
     @Override
-    public final View createView(Context context) {
-        this.fragmentView = super.createView(context);
-        a aVar = this.actionBar;
-        int i = wtb.d6;
-        uub.h(i, getResourceProvider(), aVar);
-        this.actionBar.setActionModeColor(wtb.w0(null, i, false));
-        this.actionBar.setBackButtonImage(2131231246);
-        a aVar2 = this.actionBar;
-        int i2 = wtb.G6;
-        uub.l(aVar2, 5, i2, getResourceProvider());
-        uub.l(this.actionBar, 3, wtb.z8, getResourceProvider());
-        uub.l(this.actionBar, 1, i2, getResourceProvider());
-        uub.b(this.actionBar, i2, getResourceProvider(), true);
-        this.actionBar.setCastShadows(true);
-        this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 7));
-        r6 t = this.actionBar.t(null);
-        NumberTextView numberTextView = new NumberTextView(t.getContext());
-        this.x = numberTextView;
-        numberTextView.setTextSize(18);
-        this.x.setTypeface(ol.o());
-        this.x.setTextColor(getThemedColor(wtb.y8));
-        this.x.setOnTouchListener(new p8((byte) 16));
-        t.addView(this.x, sye.m(1.0f, 0, -1, 65, 0, 0));
-        this.s = t.h(2131296500, 2131232232, ol.M(54.0f), of6.M0(2131754873, null));
-        t.h(2131296496, 2131232116, ol.M(54.0f), of6.M0(2131751555, null));
-        r7 b = this.actionBar.w().b(0, 2131232506, getResourceProvider());
-        b.N();
-        b.I = new zm0(this);
-        this.r = b;
-        b.setSearchFieldHint(of6.M0(2131745551, null));
-        this.r.setContentDescription(of6.M0(2131745551, null));
-        EditTextBoldCursor searchField = this.r.getSearchField();
-        uub.X(searchField, i2, getResourceProvider());
-        uub.D(searchField, wtb.Jj, getResourceProvider());
-        uub.v(searchField, i2, getResourceProvider());
-        this.a.j(new y(this, (byte) 6));
-        s8b s8bVar = new s8b(context, null, 1, null);
-        s8bVar.d.setText(of6.M0(2131742463, null));
-        s8bVar.e.setVisibility(8);
-        s8bVar.e(false, false);
-        s8bVar.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(s8bVar, sye.c(-1.0f, -1));
-        this.a.setEmptyView(s8bVar);
-        return this.fragmentView;
-    }
-
-    public final void g0(bec becVar, View view) {
-        cb cbVar = (cb) view;
-        s87 s87Var = (s87) becVar.I;
-        boolean i0 = i0(s87Var);
-        HashSet hashSet = this.y;
-        boolean z = false;
-        if (i0) {
-            if (s87Var != null) {
-                hashSet.remove(Integer.valueOf(s87Var.e1()));
-            }
-            cbVar.setChecked(false);
-        } else {
-            if (s87Var != null) {
-                hashSet.add(Integer.valueOf(s87Var.e1()));
-            }
-            cbVar.setChecked(true);
+    public final void k(EditTextBoldCursor editTextBoldCursor) {
+        switch (this.a) {
+            case 3:
+                ((ke8) this.c).g0(editTextBoldCursor);
+                return;
+            default:
+                return;
         }
-        this.x.a(hashSet.size(), true);
-        boolean isEmpty = hashSet.isEmpty();
-        a aVar = this.actionBar;
-        if (isEmpty) {
-            aVar.A();
-        } else {
-            aVar.V(null, null);
-        }
-        r7 r7Var = this.s;
-        if (hashSet.size() == 1) {
-            z = true;
-        }
-        ol.Q3(r7Var, z, true);
-    }
-
-    public final void h0() {
-        HashSet hashSet = this.y;
-        if (hashSet.size() != 1) {
-            return;
-        }
-        long e = xgc.h(this.currentAccount).e();
-        int intValue = ((Integer) hashSet.iterator().next()).intValue();
-        finishFragment();
-        kt ktVar = this.h;
-        if (ktVar != null) {
-            ktVar.run();
-        }
-        ol.e3(new xm0(e, intValue, (byte) 0), 80L);
-    }
-
-    public final boolean i0(s87 s87Var) {
-        if (s87Var != null) {
-            if (this.y.contains(Integer.valueOf(s87Var.e1()))) {
-                return true;
-            }
-            return false;
-        }
-        return false;
     }
 
     @Override
-    public final boolean isLightStatusBar() {
-        if (ol.B(getThemedColor(wtb.d6)) > 0.721f) {
-            return true;
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                bn0 bn0Var = (bn0) obj;
+                boolean z = !TextUtils.isEmpty(bn0Var.w);
+                String obj2 = editTextBoldCursor.getText().toString();
+                if (!TextUtils.equals(bn0Var.w, obj2)) {
+                    bn0Var.w = obj2;
+                    db dbVar = bn0Var.f;
+                    if (dbVar != null) {
+                        dbVar.c();
+                    }
+                    db dbVar2 = new db(obj2, bn0.f0(bn0Var), new f00(bn0Var, (byte) 15));
+                    bn0Var.f = dbVar2;
+                    dbVar2.a();
+                    f00 f00Var = (f00) this.b;
+                    pl.r(f00Var);
+                    pl.f3(f00Var, 500L);
+                }
+                wa waVar = bn0Var.a;
+                if (waVar != null) {
+                    waVar.g3.O(true);
+                    if (z != (!TextUtils.isEmpty(obj2))) {
+                        bn0Var.a.f3.g1(0, 0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                String obj3 = editTextBoldCursor.getText().toString();
+                lw4 lw4Var = ((tw4) obj).r;
+                vl4 vl4Var = lw4Var.w;
+                if (!TextUtils.equals(lw4Var.f, obj3)) {
+                    if (lw4Var.e != -1) {
+                        ConnectionsManager.getInstance(lw4Var.x.a).cancelRequest(lw4Var.e, true);
+                        lw4Var.e = -1;
+                    }
+                    lw4Var.d = false;
+                    lw4Var.h = null;
+                }
+                lw4Var.f = obj3;
+                pl.r(vl4Var);
+                if (TextUtils.isEmpty(obj3)) {
+                    lw4Var.c.clear();
+                    lw4Var.F(false);
+                    lw4Var.f();
+                    return;
+                }
+                lw4Var.F(true);
+                pl.f3(vl4Var, 1500L);
+                return;
+            case 2:
+                jk5 jk5Var = (jk5) obj;
+                boolean z2 = !TextUtils.isEmpty(jk5Var.r);
+                String obj4 = editTextBoldCursor.getText().toString();
+                if (!TextUtils.equals(jk5Var.r, obj4)) {
+                    jk5Var.r = obj4;
+                    jk5Var.n = true;
+                    sc5 sc5Var = (sc5) this.b;
+                    pl.r(sc5Var);
+                    pl.f3(sc5Var, 500L);
+                    lva lvaVar = jk5Var.y.d;
+                    if (TextUtils.isEmpty(obj4)) {
+                        i = 2131742460;
+                    } else {
+                        i = 2131742459;
+                    }
+                    lvaVar.setText(qf6.M0(i, null));
+                }
+                wa waVar2 = jk5Var.a;
+                if (waVar2 != null) {
+                    waVar2.g3.O(true);
+                    if (z2 != (!TextUtils.isEmpty(obj4))) {
+                        jk5Var.a.f3.g1(0, 0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                v58 v58Var = (v58) this.b;
+                ke8 ke8Var = (ke8) obj;
+                if (editTextBoldCursor.getText().length() == 0) {
+                    ke8Var.f.clear();
+                    ke8Var.h.clear();
+                    ke8Var.w = null;
+                    ke8Var.s = true;
+                    ke8Var.r = false;
+                    if (ke8Var.y != 0) {
+                        i2 = ((e) ke8Var).currentAccount;
+                        ConnectionsManager.getInstance(i2).cancelRequest(ke8Var.y, true);
+                        ke8Var.y = 0;
+                    }
+                    ke8Var.O.d.setText(qf6.M0(2131747887, null));
+                    ke8Var.O.e(false, true);
+                    ke8Var.o0();
+                    return;
+                }
+                pl.r(v58Var);
+                pl.f3(v58Var, 1200L);
+                return;
         }
-        return false;
     }
 
-    public final void j0(HashSet hashSet) {
-        yg7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, xgc.h(this.currentAccount).e(), 0, true, 0);
-        this.e.b(new ArrayList(hashSet));
-        db dbVar = this.f;
-        if (dbVar != null) {
-            dbVar.b(new ArrayList(hashSet));
-        }
-        this.y.clear();
-        this.actionBar.A();
-        this.a.g3.O(true);
+    public an0(tw4 tw4Var) {
+        this.a = (byte) 1;
+        this.c = tw4Var;
     }
 
-    @Override
-    public final boolean onFragmentCreate() {
-        this.e.a();
-        return super.onFragmentCreate();
+    public an0(jk5 jk5Var) {
+        this.a = (byte) 2;
+        this.c = jk5Var;
+        this.b = new sc5(this, (byte) 11);
     }
 
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        this.e.c();
+    public an0(ke8 ke8Var) {
+        this.a = (byte) 3;
+        this.c = ke8Var;
+        this.b = new v58(this, (byte) 12);
     }
 
-    @Override
-    public final void onThemeColorsChanged() {
-        try {
-            super.onThemeColorsChanged();
-            a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.setActionModeColor(wtb.w0(null, wtb.d6, false));
-            }
-            NumberTextView numberTextView = this.x;
-            if (numberTextView != null) {
-                numberTextView.setTextColor(getThemedColor(wtb.y8));
-            }
-            r7 r7Var = this.r;
-            if (r7Var != null && r7Var.getSearchField() != null) {
-                this.r.getSearchField().setCursorColor(getThemedColor(wtb.G6));
-            }
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
+    private final void o() {
+    }
+
+    private final void p() {
+    }
+
+    private final void q() {
     }
 }

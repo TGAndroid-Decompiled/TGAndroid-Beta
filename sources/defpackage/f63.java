@@ -1,28 +1,16 @@
 package defpackage;
 
 import android.media.MediaCodec;
-import android.os.Build;
 public final class f63 {
-    public byte[] a;
-    public byte[] b;
-    public byte c;
-    public int[] d;
-    public int[] e;
-    public int f;
-    public int g;
-    public int h;
-    public final MediaCodec.CryptoInfo i;
-    public final e63 j;
+    public final MediaCodec.CryptoInfo a;
+    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
 
-    public f63() {
-        e63 e63Var;
-        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
-        this.i = cryptoInfo;
-        if (Build.VERSION.SDK_INT >= 24) {
-            e63Var = new e63(cryptoInfo);
-        } else {
-            e63Var = null;
-        }
-        this.j = e63Var;
+    public f63(MediaCodec.CryptoInfo cryptoInfo) {
+        this.a = cryptoInfo;
+    }
+
+    public final void a(int i, int i2) {
+        this.b.set(i, i2);
+        this.a.setPattern(this.b);
     }
 }

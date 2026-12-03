@@ -1,68 +1,87 @@
 package defpackage;
 
 import android.view.View;
-import java.util.List;
 public final class s86 {
-    public boolean a;
+    public rt2 a;
     public int b;
     public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public List k;
-    public boolean l;
+    public boolean d;
+    public boolean e;
 
-    public final void a(View view) {
-        int b;
-        int size = this.k.size();
-        View view2 = null;
-        int i = Integer.MAX_VALUE;
-        for (int i2 = 0; i2 < size; i2++) {
-            View view3 = ((od9) this.k.get(i2)).a;
-            ad9 ad9Var = (ad9) view3.getLayoutParams();
-            if (view3 != view && !ad9Var.a.j() && (b = (ad9Var.b() - this.d) * this.e) >= 0 && b < i) {
-                view2 = view3;
-                if (b == 0) {
-                    break;
-                }
-                i = b;
-            }
-        }
-        if (view2 == null) {
-            this.d = -1;
+    public final void a() {
+        int j;
+        boolean z = this.d;
+        rt2 rt2Var = this.a;
+        if (z) {
+            j = rt2Var.f();
         } else {
-            this.d = ((ad9) view2.getLayoutParams()).b();
+            j = rt2Var.j();
         }
+        this.c = j;
     }
 
-    public final boolean b(ld9 ld9Var) {
-        int i = this.d;
-        if (i >= 0 && i < ld9Var.b()) {
-            return true;
+    public final void b(int i, View view) {
+        int k;
+        rt2 rt2Var = this.a;
+        int i2 = 0;
+        if (Integer.MIN_VALUE == rt2Var.a) {
+            k = 0;
+        } else {
+            k = rt2Var.k() - rt2Var.a;
         }
-        return false;
-    }
-
-    public final View c(dj2 dj2Var) {
-        List list = this.k;
-        if (list != null) {
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                View view = ((od9) this.k.get(i)).a;
-                ad9 ad9Var = (ad9) view.getLayoutParams();
-                if (!ad9Var.a.j() && this.d == ad9Var.b()) {
-                    a(view);
-                    return view;
+        if (k >= 0) {
+            boolean z = this.d;
+            rt2 rt2Var2 = this.a;
+            if (z) {
+                int a = rt2Var2.a(view);
+                rt2 rt2Var3 = this.a;
+                if (Integer.MIN_VALUE != rt2Var3.a) {
+                    i2 = rt2Var3.k() - rt2Var3.a;
                 }
+                this.c = i2 + a;
+            } else {
+                this.c = rt2Var2.d(view);
             }
-            return null;
+            this.b = i;
+            return;
         }
-        View view2 = dj2Var.k(this.d, Long.MAX_VALUE).a;
-        this.d += this.e;
-        return view2;
+        this.b = i;
+        boolean z2 = this.d;
+        rt2 rt2Var4 = this.a;
+        if (z2) {
+            int f = (rt2Var4.f() - k) - this.a.a(view);
+            this.c = this.a.f() - f;
+            if (f > 0) {
+                int b = this.c - this.a.b(view);
+                int j = this.a.j();
+                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
+                if (min < 0) {
+                    this.c = Math.min(f, -min) + this.c;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int d = rt2Var4.d(view);
+        int j2 = d - this.a.j();
+        this.c = d;
+        if (j2 > 0) {
+            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+            if (f2 < 0) {
+                this.c -= Math.min(j2, -f2);
+            }
+        }
+    }
+
+    public final void c() {
+        this.b = -1;
+        this.c = Integer.MIN_VALUE;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

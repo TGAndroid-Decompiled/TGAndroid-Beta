@@ -1,29 +1,48 @@
 package defpackage;
 
-import android.net.Uri;
 import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class dec extends URLSpan {
-    public final osb a;
+public final class dec extends gec {
+    public static boolean h = true;
+    public final int e;
+    public final psb f;
 
-    public dec(String str, osb osbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = osbVar;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        k11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    public dec(String str, int i, psb psbVar) {
+        super(str, (psb) null);
+        this.e = i;
+        this.f = psbVar;
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        int i2;
         super.updateDrawState(textPaint);
-        osb osbVar = this.a;
-        if (osbVar != null) {
-            osbVar.a(textPaint);
+        int i3 = this.e;
+        if (i3 == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i3 == 1) {
+                if (z) {
+                    i2 = wtb.Yc;
+                } else {
+                    i2 = wtb.Wc;
+                }
+                textPaint.setColor(wtb.w0(null, i2, false));
+            } else {
+                if (z) {
+                    i = wtb.Xc;
+                } else {
+                    i = wtb.Vc;
+                }
+                textPaint.setColor(wtb.w0(null, i, false));
+            }
         }
-        textPaint.setUnderlineText(true);
+        psb psbVar = this.f;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

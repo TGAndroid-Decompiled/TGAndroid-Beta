@@ -13,14 +13,14 @@ public final class ecf implements wbf {
     }
 
     @Override
-    public final void a(pib pibVar) {
+    public final void a(qib qibVar) {
         ArrayList arrayList = this.a;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((wbf) obj).a(pibVar);
+            ((wbf) obj).a(qibVar);
         }
     }
 }

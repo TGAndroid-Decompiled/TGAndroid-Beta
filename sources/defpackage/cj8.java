@@ -1,36 +1,30 @@
 package defpackage;
-
-import android.view.View;
-public final class cj8 implements View.OnClickListener {
+public final class cj8 implements Runnable {
     public final byte a;
-    public final dj8 b;
-    public final Runnable c;
+    public final ej8 b;
 
-    public cj8(dj8 dj8Var, Runnable runnable, byte b) {
+    public cj8(ej8 ej8Var, byte b) {
         this.a = b;
-        this.b = dj8Var;
-        this.c = runnable;
+        this.b = ej8Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        dj8 dj8Var = this.b;
+        ej8 ej8Var = this.b;
         switch (b) {
             case 0:
-                jra jraVar = dj8Var.d;
-                if (jraVar.I) {
-                    dj8Var.I = runnable;
-                    jraVar.a(true);
-                    return;
-                }
+                ej8Var.d.a(false);
                 return;
             default:
-                jra jraVar2 = dj8Var.d;
-                if (jraVar2.I) {
-                    dj8Var.I = runnable;
-                    jraVar2.a(true);
+                Runnable runnable = ej8Var.I;
+                ej8Var.I = null;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                Runnable runnable2 = ej8Var.J;
+                if (runnable2 != null) {
+                    runnable2.run();
                     return;
                 }
                 return;

@@ -20,7 +20,7 @@ public class EncryptionKeyEmojifier {
             }
             return strArr;
         }
-        nf6.i("sha256 needs to be exactly 32 bytes");
+        pf6.i("sha256 needs to be exactly 32 bytes");
         return null;
     }
 

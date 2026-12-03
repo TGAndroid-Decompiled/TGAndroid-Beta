@@ -1,9 +1,9 @@
 package defpackage;
-public final class kyb extends sz9 implements Runnable {
+public final class kyb extends tz9 implements Runnable {
     public final long f;
 
-    public kyb(long j, wy2 wy2Var) {
-        super(wy2Var, wy2Var.getContext());
+    public kyb(long j, xy2 xy2Var) {
+        super(xy2Var, xy2Var.getContext());
         this.f = j;
     }
 

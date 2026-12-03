@@ -1,16 +1,16 @@
 package defpackage;
-public final class k6f implements wv7 {
+public final class k6f implements xv7 {
     public static final k6f a = new Object();
-    public static final kd4 b = new kd4("errorCode", z00.n(ttb.p(ptd.class, new krd(1))));
-    public static final kd4 c = new kd4("durationMs", z00.n(ttb.p(ptd.class, new krd(2))));
-    public static final kd4 d = new kd4("subjectSegmenterOptions", z00.n(ttb.p(ptd.class, new krd(3))));
+    public static final ld4 b = new ld4("errorCode", a10.n(zzb.p(ptd.class, new krd(1))));
+    public static final ld4 c = new ld4("durationMs", a10.n(zzb.p(ptd.class, new krd(2))));
+    public static final ld4 d = new ld4("subjectSegmenterOptions", a10.n(zzb.p(ptd.class, new krd(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
         tmf tmfVar = (tmf) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, tmfVar.a);
-        xv7Var.a(c, tmfVar.b);
-        xv7Var.a(d, tmfVar.c);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, tmfVar.a);
+        yv7Var.a(c, tmfVar.b);
+        yv7Var.a(d, tmfVar.c);
     }
 }

@@ -1,28 +1,35 @@
 package defpackage;
 
 import java.util.Comparator;
-public abstract class fr2 {
-    public static final dr2 a = new Object();
-    public static final er2 b = new er2(-1);
-    public static final er2 c = new er2(1);
+public final class fr2 extends gr2 {
+    public final int d;
 
-    public fr2 a(int i, int i2) {
-        return dr2.f(Integer.compare(i, i2));
+    public fr2(int i) {
+        this.d = i;
     }
 
-    public fr2 b(Object obj, Object obj2, Comparator comparator) {
-        return dr2.f(comparator.compare(obj, obj2));
+    @Override
+    public final int e() {
+        return this.d;
     }
 
-    public fr2 c(boolean z, boolean z2) {
-        return dr2.f(Boolean.compare(z, z2));
+    @Override
+    public final gr2 a(int i, int i2) {
+        return this;
     }
 
-    public fr2 d(boolean z, boolean z2) {
-        return dr2.f(Boolean.compare(z2, z));
+    @Override
+    public final gr2 c(boolean z, boolean z2) {
+        return this;
     }
 
-    public int e() {
-        return 0;
+    @Override
+    public final gr2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override
+    public final gr2 b(Object obj, Object obj2, Comparator comparator) {
+        return this;
     }
 }

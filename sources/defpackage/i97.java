@@ -1,87 +1,80 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class i97 extends zrb {
-    public final o97 w0;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+public final class i97 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final FrameLayout c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public i97(o97 o97Var) {
-        this.w0 = o97Var;
-        this.g0 = o97Var.d0.G;
+    public i97(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = z;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
     }
 
     @Override
-    public final void H(int i, int i2, s87 s87Var) {
-        qv1 qv1Var;
-        s87 s87Var2;
-        o97 o97Var = this.w0;
-        i97 i97Var = o97Var.e;
-        int i3 = i97Var.v - i97Var.u;
-        u97 u97Var = o97Var.d0;
-        if (i3 > yg7.s1(u97Var.x).l4.X1.f()) {
-            o97Var.f();
-            return;
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                q97 q97Var = (q97) frameLayout;
+                Context context = (Context) obj3;
+                v97 v97Var = (v97) obj2;
+                v97 v97Var2 = (v97) obj;
+                w97 w97Var = q97Var.d0;
+                y87 y87Var = w97Var.d;
+                if (!z) {
+                    new c41(w97Var, w97Var.G).Q(2131624213, 36, pl.P2(qf6.M0(2131750535, null), -1, 0, new g97(q97Var, context, (byte) 0), null)).j();
+                    return;
+                }
+                boolean z2 = y87Var.k;
+                y87Var.k = !z2;
+                w97Var.y = false;
+                if (z2) {
+                    y87Var.l = false;
+                    if (v97Var != null) {
+                        v97Var.a(false, true);
+                    }
+                }
+                v97Var2.a(y87Var.k, true);
+                q97Var.i();
+                q97Var.l(true);
+                return;
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj3;
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj2;
+                dy5 dy5Var = (dy5) obj;
+                sla slaVar = ((lz8) frameLayout).a;
+                if (!z) {
+                    s2b s2bVar = slaVar.e;
+                    int i = tL_starGiftCollection.collection_id;
+                    s2bVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(savedStarGift);
+                    s2bVar.a(i, arrayList);
+                    c41.b0(slaVar.a).R(savedStarGift.gift.getDocument(), pl.U2(qf6.a0(null, null, 2131750346, q0b.o1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                } else {
+                    slaVar.e.k(tL_starGiftCollection.collection_id, savedStarGift);
+                    c41.b0(slaVar.a).R(savedStarGift.gift.getDocument(), pl.U2(qf6.a0(null, null, 2131749987, q0b.o1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                }
+                dy5Var.v();
+                slaVar.q();
+                return;
         }
-        w87 w87Var = u97Var.d;
-        w87Var.e = i97Var.u;
-        w87Var.f = i97Var.v;
-        s87 a = o97Var.a(s87Var);
-        if (a != null && ((qv1Var = u97Var.d.d) == null || qv1Var.m || (s87Var2 = qv1Var.a) == null || s87Var2.e1() != a.e1())) {
-            u97Var.d.d = qv1.b(i, i2, a);
-        }
-        u97Var.b();
-        u97Var.a(true);
-    }
-
-    @Override
-    public final boolean a() {
-        s87 a;
-        TLRPC.Message message;
-        o97 o97Var = this.w0;
-        if (o97Var.a == 0 && (a = o97Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
-            return false;
-        }
-        w87 w87Var = o97Var.d0.d;
-        if (w87Var != null && w87Var.s) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        s87 a;
-        TLRPC.Message message;
-        o97 o97Var = this.w0;
-        int i = o97Var.a;
-        if (i == 0 && !o97Var.d0.d.i) {
-            if (i != 0 || (a = o97Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || uq9.c(o97Var.a(null))) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final rtb p() {
-        return this.g0;
-    }
-
-    @Override
-    public final void v() {
-        super.v();
-        ru ruVar = this.w0.f;
-        if (ruVar != null) {
-            ruVar.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean y(s87 s87Var) {
-        o97 o97Var = this.w0;
-        if (o97Var.a == 0 && !o97Var.d0.d.i && w()) {
-            return true;
-        }
-        return false;
     }
 }

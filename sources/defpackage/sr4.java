@@ -1,104 +1,43 @@
 package defpackage;
+public abstract class sr4 implements v7c {
+    public final v7c a;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class sr4 extends FrameLayout implements sa4, otb {
-    public ShapeDrawable a;
-    public final rtb b;
-    public final q8b c;
-    public final TextView d;
-    public final cn0 e;
-
-    public sr4(Context context, rtb rtbVar) {
-        super(context);
-        this.e = new cn0(0, this, j63.h, 380L, false);
-        this.b = rtbVar;
-        q8b q8bVar = new q8b(rtbVar, context, false);
-        this.c = q8bVar;
-        addView(q8bVar, sye.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 10.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        addView(textView, sye.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
-        updateColors();
+    public sr4(v7c v7cVar) {
+        this.a = v7cVar;
     }
 
     @Override
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            shapeDrawable.setAlpha((int) (f * 255.0f));
-        }
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z && this.a == null) {
-            this.a = wtb.b0(ol.M(10.0f), lo2.o(wtb.v0(wtb.Nl, this.b), 25));
-        }
-        cn0 cn0Var = this.e;
-        if (cn0Var.f == z && !z2) {
-            return;
-        }
-        cn0Var.a(z, z2);
+    public void a(long j, int i, int i2, int i3, u7c u7cVar) {
+        this.a.a(j, i, i2, i3, u7cVar);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.Nl));
+    public void b(d38 d38Var, int i, int i2) {
+        this.a.b(d38Var, i, i2);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            cn0 cn0Var = this.e;
-            if (cn0Var.e > 0.0f) {
-                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
-                ct3.b(canvas, this.a, ol.S1(0.9f, 1.0f, cn0Var.e));
-            }
-        }
-        super.dispatchDraw(canvas);
+    public int c(z83 z83Var, int i, boolean z) {
+        return this.a.c(z83Var, i, z);
     }
 
     @Override
-    public final boolean isSelected() {
-        return this.e.f;
-    }
-
-    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        TLRPC.Document document;
-        this.d.setText(tL_messages_stickerSet.set.short_name);
-        if (!tL_messages_stickerSet.documents.isEmpty()) {
-            document = tL_messages_stickerSet.documents.get(0);
-        } else {
-            document = null;
-        }
-        this.c.d(document, null, null, null, false, false);
+    public final void d(long j) {
+        this.a.d(j);
     }
 
     @Override
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.a;
-        rtb rtbVar = this.b;
-        if (shapeDrawable != null) {
-            wtb.A1(lo2.o(wtb.v0(wtb.Nl, rtbVar), 25), shapeDrawable);
-            this.a.setAlpha((int) (this.e.e * 255.0f));
-            invalidate();
-        }
-        this.d.setTextColor(lo2.o(wtb.v0(wtb.Nl, rtbVar), 229));
+    public void e(int i, d38 d38Var) {
+        this.a.e(i, d38Var);
     }
 
     @Override
-    public final void G(float f, int i) {
+    public int f(z83 z83Var, int i, boolean z) {
+        return this.a.f(z83Var, i, z);
+    }
+
+    @Override
+    public void g(er4 er4Var) {
+        this.a.g(er4Var);
     }
 }

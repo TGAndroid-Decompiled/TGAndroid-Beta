@@ -1,3 +1,5 @@
 package defpackage;
-public interface e38 {
+
+import java.util.ArrayList;
+public final class e38 extends ArrayList {
 }

@@ -1,16 +1,18 @@
 package defpackage;
-public abstract class lx5 extends wh0 {
-    static {
-        hi6.a(lx5.class);
+public final class lx5 extends gz5 {
+    public final nu4 e;
+
+    public lx5(nu4 nu4Var) {
+        this.e = nu4Var;
     }
 
-    public static byte[] d(String str) {
-        byte[] bArr = new byte[4];
-        if (str != null) {
-            for (int i = 0; i < Math.min(4, str.length()); i++) {
-                bArr[i] = (byte) str.charAt(i);
-            }
-        }
-        return bArr;
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

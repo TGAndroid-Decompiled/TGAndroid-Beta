@@ -1,7 +1,7 @@
 package defpackage;
 
 import com.google.android.gms.common.api.Status;
-public final class hod implements sj9 {
+public final class hod implements tj9 {
     public final byte a;
     public final Status b;
 

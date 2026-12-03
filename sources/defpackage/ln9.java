@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class ln9 extends yrb {
+public final class ln9 extends zrb {
     public final vn9 F0;
     public final xn9 G0;
 
@@ -68,9 +68,9 @@ public final class ln9 extends yrb {
         ArrayList arrayList = xn9Var.t3;
         boolean z = false;
         if (!arrayList.isEmpty() && ln9Var.w() && ln9Var.p0 == 0 && ln9Var.q0 == 0 && ln9Var.r0 <= 0 && ln9Var.s0 == (size = arrayList.size() - 1)) {
-            jl0 jl0Var = (jl0) arrayList.get(size);
-            if (tr9.n(jl0Var.b)) {
-                str = vr9.l(tr9.h(jl0Var.b));
+            kl0 kl0Var = (kl0) arrayList.get(size);
+            if (ur9.n(kl0Var.b)) {
+                str = wr9.l(ur9.h(kl0Var.b));
             } else {
                 str = "";
             }
@@ -79,7 +79,7 @@ public final class ln9 extends yrb {
                 if (i == 1) {
                     length = str.length();
                 } else {
-                    length = tr9.y(jl0Var.b).length();
+                    length = ur9.y(kl0Var.b).length();
                 }
                 if (ln9Var.u0 >= length) {
                     z = true;

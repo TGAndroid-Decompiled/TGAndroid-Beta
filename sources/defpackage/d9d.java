@@ -35,23 +35,23 @@ public final class d9d {
         }
     }
 
-    public static eu5 e(eu5 eu5Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, eu5Var.a - i);
-        int max2 = Math.max(0, eu5Var.b - i2);
-        int max3 = Math.max(0, eu5Var.c - i3);
-        int max4 = Math.max(0, eu5Var.d - i4);
+    public static gu5 e(gu5 gu5Var, int i, int i2, int i3, int i4) {
+        int max = Math.max(0, gu5Var.a - i);
+        int max2 = Math.max(0, gu5Var.b - i2);
+        int max3 = Math.max(0, gu5Var.c - i3);
+        int max4 = Math.max(0, gu5Var.d - i4);
         if (max == i && max2 == i2 && max3 == i3 && max4 == i4) {
-            return eu5Var;
+            return gu5Var;
         }
-        return eu5.b(max, max2, max3, max4);
+        return gu5.b(max, max2, max3, max4);
     }
 
     public static d9d h(View view, WindowInsets windowInsets) {
         windowInsets.getClass();
         d9d d9dVar = new d9d(windowInsets);
         if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = jnc.a;
-            d9d a = cnc.a(view);
+            WeakHashMap weakHashMap = knc.a;
+            d9d a = dnc.a(view);
             a9d a9dVar = d9dVar.a;
             a9dVar.r(a);
             a9dVar.d(view.getRootView());
@@ -98,7 +98,7 @@ public final class d9d {
         } else {
             p8dVar = new p8d(this);
         }
-        p8dVar.g(eu5.b(i, i2, i3, i4));
+        p8dVar.g(gu5.b(i, i2, i3, i4));
         return p8dVar.b();
     }
 

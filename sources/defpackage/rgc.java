@@ -1,44 +1,17 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class rgc extends qp5 {
-    public final String b;
-    public final String c;
-
-    public rgc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && rgc.class == obj.getClass()) {
-                rgc rgcVar = (rgc) obj;
-                if (this.a.equals(rgcVar.a) && Objects.equals(this.b, rgcVar.b) && this.c.equals(rgcVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int j = wt2.j(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return this.c.hashCode() + ((j + i) * 31);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rgc extends c4 {
+    public static final Parcelable.Creator<rgc> CREATOR = new yse((byte) 29);
+    public String a;
+    public String b;
 
     @Override
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.l(parcel, 3, this.b);
+        v4f.s(parcel, r);
     }
 }

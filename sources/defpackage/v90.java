@@ -1,19 +1,15 @@
 package defpackage;
-
-import java.util.List;
 public final class v90 extends i13 {
-    public final String a;
-    public final String b;
-    public final List c;
-    public final i13 d;
-    public final int e;
+    public final long a;
+    public final long b;
+    public final String c;
+    public final String d;
 
-    public v90(String str, String str2, List list, i13 i13Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = i13Var;
-        this.e = i;
+    public v90(String str, String str2, long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+        this.d = str2;
     }
 
     public final boolean equals(Object obj) {
@@ -22,19 +18,11 @@ public final class v90 extends i13 {
         }
         if (obj instanceof i13) {
             v90 v90Var = (v90) ((i13) obj);
-            if (this.a.equals(v90Var.a)) {
-                String str = v90Var.b;
-                String str2 = this.b;
+            if (this.a == v90Var.a && this.b == v90Var.b && this.c.equals(v90Var.c)) {
+                String str = v90Var.d;
+                String str2 = this.d;
                 if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(v90Var.c)) {
-                        i13 i13Var = v90Var.d;
-                        i13 i13Var2 = this.d;
-                        if (i13Var2 != null ? i13Var2.equals(i13Var) : i13Var == null) {
-                            if (this.e == v90Var.e) {
-                                return true;
-                            }
-                        }
-                    }
+                    return true;
                 }
             }
         }
@@ -43,32 +31,26 @@ public final class v90 extends i13 {
 
     public final int hashCode() {
         int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
-        int i = 0;
-        String str = this.b;
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        String str = this.d;
         if (str == null) {
             hashCode = 0;
         } else {
             hashCode = str.hashCode();
         }
-        int hashCode3 = (((hashCode2 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003;
-        i13 i13Var = this.d;
-        if (i13Var != null) {
-            i = i13Var.hashCode();
-        }
-        return ((hashCode3 ^ i) * 1000003) ^ this.e;
+        return hashCode2 ^ hashCode;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
+        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
         sb.append(this.a);
-        sb.append(", reason=");
+        sb.append(", size=");
         sb.append(this.b);
-        sb.append(", frames=");
+        sb.append(", name=");
         sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return cn9.l(sb, this.e, "}");
+        sb.append(", uuid=");
+        return a10.k(sb, this.d, "}");
     }
 }

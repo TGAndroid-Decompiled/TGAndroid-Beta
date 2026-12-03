@@ -1,15 +1,13 @@
 package defpackage;
+public final class i7a extends zd3 {
+    public final n7a F;
 
-import android.view.View;
-public final class i7a implements View.OnLayoutChangeListener {
-    public final m7a a;
-
-    public i7a(m7a m7aVar) {
-        this.a = m7aVar;
+    public i7a(n7a n7aVar) {
+        this.F = n7aVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.V0();
+    public final void P(pd9 pd9Var) {
+        this.F.V0();
     }
 }

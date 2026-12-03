@@ -8,7 +8,7 @@ public abstract class vyb extends ContextWrapper {
     public static void a(Context context) {
         if (!(context.getResources() instanceof wyb)) {
             context.getResources();
-            int i = sjc.a;
+            int i = tjc.a;
         }
     }
 }

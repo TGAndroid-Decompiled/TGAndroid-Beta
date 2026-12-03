@@ -1,31 +1,22 @@
 package defpackage;
-public final class t44 implements at5 {
-    public final boolean a;
-
-    public t44(boolean z) {
-        this.a = z;
-    }
+public final class t44 extends zm6 {
+    public final byte g;
 
     @Override
-    public final kr7 b() {
-        return null;
-    }
-
-    @Override
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Empty{");
-        if (this.a) {
-            str = "Active";
-        } else {
-            str = "New";
+    public final void a(axd axdVar) {
+        switch (this.g) {
+            case 0:
+                axdVar.e(this);
+                return;
+            case 1:
+                axdVar.r(this);
+                return;
+            case 2:
+                axdVar.t(this);
+                return;
+            default:
+                axdVar.u(this);
+                return;
         }
-        sb.append(str);
-        sb.append('}');
-        return sb.toString();
     }
 }

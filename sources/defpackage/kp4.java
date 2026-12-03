@@ -1,15 +1,14 @@
 package defpackage;
-public final class kp4 extends xy2 {
+public final class kp4 extends yy2 {
     public Object a;
     public int b;
-    public final dm4 c;
-    public dm4 d;
-    public fp4 e;
-    public px9 f;
+    public final lp4 c;
+    public Object d;
+    public hp4 e;
 
-    public kp4(dm4 dm4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = dm4Var;
+    public kp4(lp4 lp4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = lp4Var;
     }
 
     @Override

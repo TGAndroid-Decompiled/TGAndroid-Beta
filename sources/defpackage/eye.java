@@ -6,9 +6,9 @@ import android.os.Parcelable;
 public final class eye extends c4 {
     public static final Parcelable.Creator<eye> CREATOR = new yse((byte) 17);
     public Bundle a;
-    public ab4[] b;
+    public bb4[] b;
     public int c;
-    public tu2 d;
+    public uu2 d;
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {

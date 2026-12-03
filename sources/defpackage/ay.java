@@ -1,41 +1,52 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
 import android.os.Handler;
-import android.os.Message;
-public final class ay implements MediaCodec.OnFrameRenderedListener {
-    public final byte a;
-    public final yq6 b;
+import android.os.Looper;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class ay implements Runnable {
+    public static Handler f;
+    public final efd e;
+    public volatile int b = 1;
+    public final AtomicBoolean c = new AtomicBoolean();
+    public final AtomicBoolean d = new AtomicBoolean();
+    public final zk7 a = new zk7(this, new yk7(this, (byte) 0));
 
-    public ay(hq6 hq6Var, yq6 yq6Var, byte b) {
-        this.a = b;
-        this.b = yq6Var;
+    public ay(efd efdVar) {
+        this.e = efdVar;
+    }
+
+    public final void a() {
+        efd efdVar = this.e;
+        int i = 0;
+        for (x35 x35Var : efdVar.j) {
+            if (x35Var.a(efdVar)) {
+                i++;
+            }
+        }
+        try {
+            efdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final void b(Object obj) {
+        Handler handler;
+        synchronized (ay.class) {
+            handler = f;
+            if (handler == null) {
+                handler = new Handler(Looper.getMainLooper());
+                f = handler;
+            }
+        }
+        handler.post(new cxd((Object) this, obj, false, (byte) 7));
     }
 
     @Override
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        yq6 yq6Var = this.b;
-        switch (b) {
-            case 0:
-                Handler handler = yq6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    yq6Var.a(j);
-                    return;
-                }
-            default:
-                Handler handler2 = yq6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    yq6Var.a(j);
-                    return;
-                }
-        }
+    public final void run() {
+        this.e.a();
     }
 }

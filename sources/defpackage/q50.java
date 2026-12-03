@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 public abstract class q50 {
-    public static int a(BiometricPrompt.AuthenticationResult authenticationResult) {
-        return authenticationResult.getAuthenticationType();
+    public static BiometricPrompt$AuthenticationCallback a(s50 s50Var) {
+        return new p50(s50Var);
     }
 }

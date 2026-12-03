@@ -1,34 +1,63 @@
 package defpackage;
-public enum i1c extends p2c {
+public enum i1c extends q2c {
     public i1c() {
-        super("AfterAttributeValue_quoted", 40);
+        super("AttributeValue_unquoted", 39);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        a1c a1cVar = p2c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                k0c k0cVar = p2c.a;
-                if (d != '>') {
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        String h = kl1Var.h(q2c.I0);
+        if (h.length() > 0) {
+            a0cVar.i.w(h);
+        }
+        char d = kl1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '`') {
+                    l0c l0cVar = q2c.a;
                     if (d != 65535) {
-                        zzbVar.m(this);
-                        jl1Var.q();
-                        zzbVar.c = a1cVar;
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            if (d != '&') {
+                                if (d != '\'') {
+                                    switch (d) {
+                                        case '<':
+                                        case '=':
+                                            break;
+                                        case '>':
+                                            a0cVar.k();
+                                            a0cVar.c = l0cVar;
+                                            return;
+                                        default:
+                                            a0cVar.i.v(d);
+                                            return;
+                                    }
+                                }
+                            } else {
+                                int[] c = a0cVar.c('>', true);
+                                uzb uzbVar = a0cVar.i;
+                                if (c != null) {
+                                    uzbVar.x(c);
+                                    return;
+                                } else {
+                                    uzbVar.v('&');
+                                    return;
+                                }
+                            }
+                        }
+                    } else {
+                        a0cVar.l(this);
+                        a0cVar.c = l0cVar;
                         return;
                     }
-                    zzbVar.l(this);
-                    zzbVar.c = k0cVar;
-                    return;
                 }
-                zzbVar.k();
-                zzbVar.c = k0cVar;
+                a0cVar.m(this);
+                a0cVar.i.v(d);
                 return;
             }
-            zzbVar.c = p2c.f0;
+            a0cVar.c = q2c.X;
             return;
         }
-        zzbVar.c = a1cVar;
+        a0cVar.m(this);
+        a0cVar.i.v((char) 65533);
     }
 }

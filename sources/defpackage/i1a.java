@@ -1,9 +1,13 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class i1a extends jka {
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+public final class i1a extends FrameLayout {
+    public oka a;
+
     @Override
-    public final boolean d(s87 s87Var) {
-        return MediaController.y().U(s87Var);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
     }
 }

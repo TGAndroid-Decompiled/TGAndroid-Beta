@@ -24,20 +24,20 @@ public abstract class due {
             }
             return obj;
         }
-        jnb.g(a6f.a("Future was expected to be done: %s", future));
+        knb.g(a6f.a("Future was expected to be done: %s", future));
         return null;
     }
 
-    public static vr5 b(RuntimeException runtimeException) {
+    public static xr5 b(RuntimeException runtimeException) {
         ?? obj = new Object();
         obj.m(runtimeException);
         return obj;
     }
 
-    public static wr5 c(Object obj) {
+    public static yr5 c(Object obj) {
         if (obj == null) {
-            return wr5.b;
+            return yr5.b;
         }
-        return new wr5(obj);
+        return new yr5(obj);
     }
 }

@@ -1,35 +1,113 @@
 package defpackage;
-
-import android.view.View;
-public final class ac3 implements yb6, bc9 {
+public final class ac3 implements ac6 {
     public final byte a;
-    public final Object b;
-
-    public ac3(bk bkVar, int i, hl8 hl8Var, hl8 hl8Var2) {
-        this.b = bkVar;
-        this.a = i;
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        p99 p99Var;
-        q99 q99Var = (q99) this.b;
-        if (this.a == 5 || (p99Var = q99Var.h0) == null || !(view instanceof o99)) {
-            return false;
-        }
-        p99Var.k(q99Var, ((o99) view).e, true, false);
-        return true;
-    }
 
     @Override
     public final void invoke(Object obj) {
-        ck ckVar = (ck) obj;
-        ckVar.getClass();
-        ckVar.y((bk) this.b, this.a);
+        dk dkVar = (dk) obj;
+        switch (this.a) {
+            case 0:
+                dkVar.getClass();
+                return;
+            case 1:
+                dkVar.getClass();
+                return;
+            case 2:
+                dkVar.getClass();
+                return;
+            case 3:
+                dkVar.getClass();
+                return;
+            case 4:
+                dkVar.getClass();
+                return;
+            case 5:
+                dkVar.getClass();
+                return;
+            case 6:
+                dkVar.getClass();
+                return;
+            case 7:
+                dkVar.getClass();
+                return;
+            case 8:
+                dkVar.getClass();
+                return;
+            case 9:
+                dkVar.getClass();
+                return;
+            case 10:
+                dkVar.getClass();
+                return;
+            case 11:
+                dkVar.getClass();
+                return;
+            case 12:
+                dkVar.getClass();
+                return;
+            case 13:
+                dkVar.getClass();
+                return;
+            case 14:
+                dkVar.getClass();
+                return;
+            case 15:
+                dkVar.getClass();
+                return;
+            case 16:
+                dkVar.getClass();
+                return;
+            case 17:
+                dkVar.getClass();
+                return;
+            case 18:
+                dkVar.getClass();
+                return;
+            case 19:
+                dkVar.getClass();
+                return;
+            case 20:
+                dkVar.getClass();
+                return;
+            case 21:
+                dkVar.getClass();
+                return;
+            case 22:
+                dkVar.getClass();
+                return;
+            case 23:
+                dkVar.getClass();
+                return;
+            case 24:
+                dkVar.getClass();
+                return;
+            case 25:
+                dkVar.getClass();
+                return;
+            case 26:
+                dkVar.getClass();
+                return;
+            case 27:
+                dkVar.getClass();
+                return;
+            case 28:
+                dkVar.getClass();
+                return;
+            default:
+                dkVar.getClass();
+                return;
+        }
     }
 
-    public ac3(q99 q99Var, int i) {
-        this.b = q99Var;
-        this.a = i;
+    public ac3(ck ckVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public ac3(ck ckVar, byte b) {
+        this.a = b;
+    }
+
+    public ac3(ck ckVar, Object obj, Object obj2, byte b) {
+        this.a = b;
     }
 }

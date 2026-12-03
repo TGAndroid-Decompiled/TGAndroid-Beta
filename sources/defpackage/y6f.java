@@ -1670,8 +1670,8 @@ public abstract class y6f {
         iArr[wtb.Nk] = -1839878;
         iArr[wtb.Ok] = -15436801;
         iArr[wtb.Pk] = -4167942;
-        iArr[wtb.Lk] = lo2.o(-1, 90);
-        iArr[wtb.Qk] = lo2.o(-1, 90);
+        iArr[wtb.Lk] = mo2.o(-1, 90);
+        iArr[wtb.Qk] = mo2.o(-1, 90);
         iArr[wtb.Rk] = -10773017;
         iArr[wtb.Sk] = -5535779;
         iArr[wtb.Tk] = -1600322;

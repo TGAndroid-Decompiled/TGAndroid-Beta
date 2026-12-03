@@ -1,79 +1,122 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class oi1 extends FrameLayout implements otb {
-    public final rtb a;
-    public final mub b;
-    public final u86 c;
-    public final int d;
-    public int e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public final class oi1 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    private final Path e;
+    private final Path f;
+    public boolean h;
+    public boolean n;
+    public final u51 r;
+    public boolean s;
+    public final um w;
+    public final pi1 x;
 
-    public oi1(int i, rtb rtbVar, Activity activity) {
+    public oi1(pi1 pi1Var, Activity activity) {
         super(activity);
-        this.d = i;
-        this.a = rtbVar;
-        mub mubVar = new mub(activity, rtbVar, (byte) 1);
-        this.b = mubVar;
-        mubVar.setPadding(ol.M(6.0f), ol.M(5.0f), ol.M(6.0f), 0);
-        mubVar.setClipToPadding(false);
-        mubVar.setAdapter(new mi1(this, activity, rtbVar, i));
-        u86 u86Var = new u86();
-        this.c = u86Var;
-        u86Var.i1(0);
-        mubVar.setLayoutManager(u86Var);
-        addView(mubVar, sye.c(-1.0f, -1));
+        this.x = pi1Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Path();
+        this.f = new Path();
+        this.r = new u51(this);
+        this.w = new um(this, 0L, 320L, k63.h);
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(int i, boolean z) {
-        pg7 pg7Var = yg7.s1(this.d).F3;
-        int i2 = 0;
-        if (pg7Var != null) {
-            ArrayList arrayList = pg7Var.c;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                } else if (((og7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                } else {
-                    i3++;
-                }
-            }
+    public final void a(qg7 qg7Var) {
+        boolean o;
+        boolean z;
+        stb stbVar = this.x.a;
+        if (stbVar != null) {
+            o = stbVar.b();
+        } else {
+            o = wtb.I.o();
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (ol.q.x - ol.M(56.0f)) / 2);
-            }
-            ol.e0(this.b, new sa((byte) 1, this, z));
+        boolean z2 = false;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        if (o && qg7Var.g() != qg7Var.f() && qg7Var.i() == qg7Var.f()) {
+            paint2.setColor(qg7Var.e(1, stbVar));
+            paint.setColor(qg7Var.e(0, stbVar));
+        } else {
+            paint2.setColor(qg7Var.e(0, stbVar));
+            paint.setColor(qg7Var.e(1, stbVar));
         }
+        this.d.setColor(qg7Var.e(2, stbVar));
+        if (qg7Var.g() != qg7Var.f()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h = z;
+        if (qg7Var.i() != qg7Var.f()) {
+            z2 = true;
+        }
+        this.n = z2;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        float a = this.r.a(0.05f);
+        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        canvas.save();
+        canvas.clipPath(this.e);
+        canvas.drawPaint(this.b);
+        if (this.h) {
+            canvas.drawPath(this.f, this.c);
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        canvas.restore();
+        if (this.n) {
+            canvas.save();
+            RectF rectF = pl.P;
+            rectF.set((getMeasuredWidth() - pl.M(12.4f)) / 2.0f, (getMeasuredHeight() - pl.M(12.4f)) / 2.0f, (pl.M(12.4f) + getMeasuredWidth()) / 2.0f, (pl.M(12.4f) + getMeasuredHeight()) / 2.0f);
+            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            canvas.drawRoundRect(rectF, pl.M(2.33f), pl.M(2.33f), this.d);
+            canvas.restore();
+        }
+        float d = this.w.d(this.s);
+        if (d > 0.0f) {
+            float O = pl.O(2.0f);
+            Paint paint = this.a;
+            paint.setStrokeWidth(O);
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, pl.T1((paint.getStrokeWidth() * 0.5f) + pl.M(20.0f), pl.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
+        }
+        canvas.restore();
     }
 
     @Override
-    public final void updateColors() {
-        ol.e0(this.b, new y0(this, yg7.s1(this.d).F3, (byte) 15));
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(pl.M(56.0f), pl.M(56.0f));
+        this.e.rewind();
+        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, pl.M(20.0f), Path.Direction.CW);
+        this.f.rewind();
+        this.f.moveTo(getMeasuredWidth(), 0.0f);
+        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
+        this.f.lineTo(0.0f, getMeasuredHeight());
+        this.f.close();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void setBackgroundColor(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
     }
 }

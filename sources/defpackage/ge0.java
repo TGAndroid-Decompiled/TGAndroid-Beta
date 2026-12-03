@@ -1,53 +1,42 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.MotionEvent;
 import android.widget.ImageView;
-public final class ge0 extends FrameLayout {
-    public final fe0 a;
-    public boolean b;
-    public boolean c;
-    public pic d;
+public final class ge0 extends ImageView {
+    public long a;
+    public final he0 b;
 
-    public ge0(Activity activity, rtb rtbVar) {
+    public ge0(he0 he0Var, Activity activity) {
         super(activity);
-        int w0;
-        fe0 fe0Var = new fe0(this, activity);
-        this.a = fe0Var;
-        fe0Var.setHapticFeedbackEnabled(true);
-        fe0Var.setImageResource(2131232759);
-        uub.s(fe0Var, wtb.Jf, rtbVar, PorterDuff.Mode.MULTIPLY);
-        fe0Var.setScaleType(ImageView.ScaleType.CENTER);
-        fe0Var.setContentDescription(of6.M0(2131754916, null));
-        fe0Var.setFocusable(true);
-        fe0Var.setOnClickListener(new v10((byte) 1));
-        addView(fe0Var, sye.e(36, 36, 17));
-        int w02 = wtb.w0(null, wtb.i6, false);
-        int M = ol.M(36.0f);
-        int i = wtb.d6;
-        if (rtbVar != null) {
-            w0 = rtbVar.i(i);
-        } else {
-            w0 = wtb.w0(null, i, false);
-        }
-        eg0 h0 = wtb.h0(M, w0, w02);
-        qub M2 = uub.M(i);
-        fe0Var.setBackground(h0);
-        uub.j(fe0Var, h0, M2, null, rtbVar);
-        fe0Var.setOutlineProvider(new ms9(18));
-        fe0Var.setElevation(ol.M(1.0f));
-        fe0Var.setClipToOutline(true);
-        setClickable(true);
+        this.b = he0Var;
+        this.a = 0L;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(42.0f), 1073741824));
-    }
-
-    public void setOnBackspace(pic picVar) {
-        this.d = picVar;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        qic qicVar;
+        int action = motionEvent.getAction();
+        he0 he0Var = this.b;
+        if (action == 0) {
+            if (System.currentTimeMillis() < this.a + 350) {
+                return false;
+            }
+            this.a = System.currentTimeMillis();
+            he0Var.b = true;
+            he0Var.c = false;
+            pl.f3(new he(he0Var, 350, (byte) 8), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            he0Var.b = false;
+            if (!he0Var.c && (qicVar = he0Var.d) != null) {
+                qicVar.a(Boolean.FALSE);
+                try {
+                    he0Var.a.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

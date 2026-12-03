@@ -4,13 +4,13 @@ import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 public final class un9 {
-    public final jl0 a;
+    public final kl0 a;
     public final int b;
     public final xn9 c;
 
-    public un9(xn9 xn9Var, jl0 jl0Var, int i) {
+    public un9(xn9 xn9Var, kl0 kl0Var, int i) {
         this.c = xn9Var;
-        this.a = jl0Var;
+        this.a = kl0Var;
         this.b = i;
     }
 
@@ -27,16 +27,16 @@ public final class un9 {
             }
             if (z || d.buttons.size() < 8) {
                 xn9 xn9Var = this.c;
-                km9 km9Var = xn9Var.R3;
-                if (km9Var != null) {
-                    km9Var.d();
+                lm9 lm9Var = xn9Var.R3;
+                if (lm9Var != null) {
+                    lm9Var.d();
                 }
                 if (z) {
                     pageButton = d.buttons.get(i);
                 } else {
                     pageButton = new TL_keyboard.PageButton();
                 }
-                pageButton.text = vr9.f(str);
+                pageButton.text = wr9.f(str);
                 pageButton.type = inlineButtonType;
                 if (pageButton.style == null) {
                     pageButton.style = new TL_keyboard.RichButtonStyle();
@@ -45,9 +45,9 @@ public final class un9 {
                     d.buttons.add(pageButton);
                 }
                 xn9Var.g3.O(false);
-                km9 km9Var2 = xn9Var.R3;
-                if (km9Var2 != null) {
-                    km9Var2.h();
+                lm9 lm9Var2 = xn9Var.R3;
+                if (lm9Var2 != null) {
+                    lm9Var2.h();
                 }
                 xn9Var.p3.onContentChanged();
             }
@@ -59,15 +59,15 @@ public final class un9 {
         TL_iv.pageBlockButtonRow d = d();
         if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
             xn9 xn9Var = this.c;
-            km9 km9Var = xn9Var.R3;
-            if (km9Var != null) {
-                km9Var.d();
+            lm9 lm9Var = xn9Var.R3;
+            if (lm9Var != null) {
+                lm9Var.d();
             }
             d.buttons.remove(i);
             xn9Var.g3.O(false);
-            km9 km9Var2 = xn9Var.R3;
-            if (km9Var2 != null) {
-                km9Var2.h();
+            lm9 lm9Var2 = xn9Var.R3;
+            if (lm9Var2 != null) {
+                lm9Var2.h();
             }
             xn9Var.p3.onContentChanged();
         }
@@ -83,9 +83,9 @@ public final class un9 {
     }
 
     public final TL_iv.pageBlockButtonRow d() {
-        jl0 jl0Var = this.a;
-        if (jl0Var != null) {
-            TL_iv.PageBlock pageBlock = jl0Var.b;
+        kl0 kl0Var = this.a;
+        if (kl0Var != null) {
+            TL_iv.PageBlock pageBlock = kl0Var.b;
             if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
                 return (TL_iv.pageBlockButtonRow) pageBlock;
             }

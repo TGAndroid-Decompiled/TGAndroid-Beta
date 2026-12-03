@@ -2,31 +2,25 @@ package defpackage;
 
 import android.widget.Toast;
 import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 public final class bg2 implements ResultCallback {
-    public final qg2 a;
-    public final eg2 b;
+    public final rg2 a;
+    public final fg2 b;
 
-    public bg2(eg2 eg2Var, qg2 qg2Var) {
-        this.b = eg2Var;
-        this.a = qg2Var;
+    public bg2(fg2 fg2Var, rg2 rg2Var) {
+        this.b = fg2Var;
+        this.a = rg2Var;
     }
 
     @Override
     public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        qg2 qg2Var = this.a;
-        if (qg2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        ArrayList d = qg2Var.d(i | 5);
-        eg2 eg2Var = this.b;
-        ds7.f(eg2Var.a).d(new xb2(this, d, (byte) 9));
-        eg2Var.Q1 = false;
+        List list = (List) obj;
+        ArrayList d = this.a.d(7);
+        fg2 fg2Var = this.b;
+        es7.f(fg2Var.a).d(new yb2(this, d, (byte) 8));
+        fg2Var.Q1 = false;
     }
 
     @Override

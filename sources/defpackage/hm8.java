@@ -1,139 +1,122 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
-import android.view.View;
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgress2;
-public final class hm8 extends em8 {
-    public final String b;
-    public final Uri c;
-    public final String d;
-    public final long e;
-    public final String f;
-    public final Drawable h;
-    public final StaticLayout n;
+public final class hm8 extends Drawable {
+    public final TextPaint a;
+    public final TextPaint b;
+    public RadialProgress2 c;
+    public boolean d;
+    public StaticLayout g;
+    public StaticLayout h;
+    public String e = "";
+    public CharSequence f = "";
+    public int m = -1;
+    public final int i = pl.M(64.0f);
+    public final int j = pl.M(10.66f);
+    public final int k = pl.M(12.0f);
+    public final int l = pl.M(4.0f);
 
-    public hm8(String str) {
-        long j;
-        String str2;
-        this.b = str;
-        this.c = null;
-        File file = new File(str);
-        try {
-            j = file.length();
-        } catch (Throwable unused) {
-            j = 0;
-        }
-        this.e = j;
-        String name = file.getName();
-        this.d = name;
-        String[] split = name.split("\\.");
-        if (split.length > 1) {
-            str2 = split[split.length - 1];
-        } else {
-            str2 = "?";
-        }
-        this.f = str2;
-        int m1 = ol.m1(name, false);
-        if (m1 != 0) {
-            this.h = a.b.getResources().getDrawable(m1);
-        } else {
-            this.h = null;
-        }
-        if (!TextUtils.isEmpty(str2)) {
-            TextPaint textPaint = new TextPaint(1);
-            cn9.p(textPaint, ol.M(13.0f));
-            textPaint.setColor(wtb.w0(null, wtb.sj, false));
-            this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, ol.M(34.0f), TextUtils.TruncateAt.END), textPaint, ol.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-            return;
-        }
-        this.n = null;
-    }
-
-    public static gm8 d(View view, String str, String str2, TLRPC.Document document, s87 s87Var) {
-        gm8 gm8Var = new gm8();
-        gm8Var.a.setColor(wtb.w0(null, wtb.G6, false));
-        gm8Var.b.setColor(wtb.w0(null, wtb.y6, false));
-        gm8Var.d = true;
-        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
-        gm8Var.c = radialProgress2;
-        radialProgress2.setCircleRadius(ol.M(21.0f));
-        gm8Var.c.g(wtb.Ze, wtb.af, wtb.ld, wtb.md);
-        if (s87.J3(document)) {
-            if (s87.W2(document)) {
-                TLRPC.PhotoSize x = pe4.x(document.thumbs, ol.M(22.0f), true, null, false);
-                gm8Var.c.j(pe4.x(document.thumbs, ol.M(44.0f), true, x, true), x, document, s87Var);
-            } else {
-                String t0 = s87.t0(document, true);
-                boolean isEmpty = TextUtils.isEmpty(t0);
-                RadialProgress2 radialProgress22 = gm8Var.c;
-                if (!isEmpty) {
-                    radialProgress22.h(t0);
-                } else {
-                    radialProgress22.i(null, null, null);
-                }
-            }
-            gm8Var.c.setIcon(0, false, false);
-        } else {
-            gm8Var.c.setIcon(5, false, false);
-        }
-        if (str == null) {
-            str = "";
-        }
-        gm8Var.e = str;
-        gm8Var.f = str2;
-        gm8Var.m = -1;
-        gm8Var.g = null;
-        gm8Var.h = null;
-        gm8Var.invalidateSelf();
-        view.addOnAttachStateChangeListener(new fm8(gm8Var));
-        return gm8Var;
+    public hm8() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(pl.M(15.0f));
+        textPaint.setTypeface(pl.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        textPaint2.setTextSize(pl.M(13.0f));
     }
 
     @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        Drawable drawable = this.h;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, i, i2);
-            drawable.draw(canvas);
+    public final void draw(Canvas canvas) {
+        boolean z = this.d;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
+        if (z) {
+            int alpha = textPaint2.getAlpha();
+            int alpha2 = textPaint.getAlpha();
+            textPaint2.setColor(wtb.w0(null, wtb.G6, false));
+            textPaint2.setAlpha(alpha);
+            textPaint.setColor(wtb.w0(null, wtb.y6, false));
+            textPaint.setAlpha(alpha2);
+        }
+        int width = getBounds().width();
+        int i = this.i;
+        if (width > 0 && (width != this.m || this.g == null || this.h == null)) {
+            this.m = width;
+            int i2 = (width - i) - this.k;
+            if (i2 <= 0) {
+                this.g = null;
+                this.h = null;
+            } else {
+                float f = i2;
+                CharSequence ellipsize = TextUtils.ellipsize(this.e, textPaint2, f, TextUtils.TruncateAt.MIDDLE);
+                CharSequence ellipsize2 = TextUtils.ellipsize(this.f, textPaint, f, TextUtils.TruncateAt.END);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.g = new StaticLayout(ellipsize, textPaint2, i2, alignment, 1.0f, 0.0f, false);
+                this.h = new StaticLayout(ellipsize2, textPaint, i2, alignment, 1.0f, 0.0f, false);
+            }
+        }
+        if (this.g != null && this.h != null) {
+            Rect bounds = getBounds();
+            float f2 = bounds.left + i;
+            float f3 = bounds.top + this.j;
+            this.c.p(pl.M(10.0f) + bounds.left, pl.M(9.0f) + bounds.top, pl.M(42.0f) + pl.M(10.0f) + bounds.left, pl.M(42.0f) + pl.M(9.0f) + bounds.top);
             canvas.save();
-            canvas.translate((i - ol.M(34.0f)) / 2.0f, ol.M(15.0f));
-            this.n.draw(canvas);
+            canvas.translate(f2, f3);
+            this.g.draw(canvas);
             canvas.restore();
+            canvas.save();
+            canvas.translate(f2, this.g.getHeight() + f3 + this.l);
+            this.h.draw(canvas);
+            canvas.restore();
+            this.c.draw(canvas);
         }
     }
 
-    public hm8(Uri uri) {
-        this.b = null;
-        this.c = uri;
-        String x = MediaController.x(uri);
-        this.d = x;
-        String[] split = x.split("\\.");
-        String str = split.length > 1 ? split[split.length - 1] : "?";
-        this.f = str;
-        this.e = 0L;
-        int m1 = ol.m1(x, false);
-        if (m1 != 0) {
-            this.h = a.b.getResources().getDrawable(m1);
-        } else {
-            this.h = null;
-        }
-        if (!TextUtils.isEmpty(str)) {
-            TextPaint textPaint = new TextPaint(1);
-            cn9.p(textPaint, ol.M(13.0f));
-            textPaint.setColor(wtb.w0(null, wtb.sj, false));
-            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, ol.M(34.0f), TextUtils.TruncateAt.END), textPaint, ol.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-            return;
-        }
-        this.n = null;
+    @Override
+    public final int getIntrinsicHeight() {
+        Paint.FontMetricsInt fontMetricsInt = this.a.getFontMetricsInt();
+        int i = fontMetricsInt.descent - fontMetricsInt.ascent;
+        int i2 = this.j;
+        int i3 = i + i2 + this.l;
+        Paint.FontMetricsInt fontMetricsInt2 = this.b.getFontMetricsInt();
+        return (fontMetricsInt2.descent - fontMetricsInt2.ascent) + i3 + i2;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.m = -1;
+        this.g = null;
+        this.h = null;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c.E = i / 255.0f;
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

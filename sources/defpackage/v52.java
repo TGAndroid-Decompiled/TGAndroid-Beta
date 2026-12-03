@@ -1,29 +1,30 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class v52 implements oj {
+public final class v52 implements Runnable {
     public final byte a;
-    public final c62 b;
-    public final TLRPC.TL_messageMediaVenue c;
+    public final d62 b;
+    public final tn5 c;
 
-    public v52(c62 c62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+    public v52(d62 d62Var, tn5 tn5Var, byte b) {
         this.a = b;
-        this.b = c62Var;
-        this.c = tL_messageMediaVenue;
+        this.b = d62Var;
+        this.c = tn5Var;
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
+    public final void run() {
         byte b = this.a;
-        c62 c62Var = this.b;
+        tn5 tn5Var = this.c;
+        d62 d62Var = this.b;
         switch (b) {
             case 0:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.W(true);
+                try {
+                    ((sn2) tn5Var).w();
+                } catch (Exception unused) {
+                }
+                pl.e3(new v52(d62Var, tn5Var, (byte) 1));
                 return;
             default:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.W(true);
+                d62Var.i0(tn5Var);
                 return;
         }
     }

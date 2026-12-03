@@ -1,41 +1,38 @@
 package defpackage;
-public final class iz0 extends tc9 {
-    public final tc9 a;
-    public final jz0 b;
 
-    public iz0(jz0 jz0Var, tc9 tc9Var) {
-        this.b = jz0Var;
-        this.a = tc9Var;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+public final class iz0 extends a {
+    public final psa I1;
+    public final mz0 J1;
+
+    public iz0(mz0 mz0Var, Context context, psa psaVar) {
+        super(context, null);
+        this.J1 = mz0Var;
+        this.I1 = psaVar;
     }
 
     @Override
-    public final void a() {
-        this.a.a();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        mz0 mz0Var = this.J1;
+        if (mz0Var.B1 && mz0Var.C1) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.I1.invalidate();
+        }
     }
 
     @Override
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2, obj);
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        int i3 = !((lz0) this.b.f).F1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
+    public final void setTag(Object obj) {
+        super.setTag(obj);
+        this.J1.Q0();
     }
 }

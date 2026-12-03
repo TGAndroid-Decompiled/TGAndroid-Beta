@@ -1,5 +1,5 @@
 package defpackage;
-public final class hxb implements xj7 {
+public final class hxb implements yj7 {
     public final long a;
 
     public hxb(long j) {
@@ -7,7 +7,7 @@ public final class hxb implements xj7 {
     }
 
     @Override
-    public final cr4 a() {
+    public final er4 a() {
         return null;
     }
 
@@ -35,6 +35,6 @@ public final class hxb implements xj7 {
     }
 
     @Override
-    public final void b(hx6 hx6Var) {
+    public final void b(jx6 jx6Var) {
     }
 }

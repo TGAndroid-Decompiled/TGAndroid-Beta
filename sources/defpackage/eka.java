@@ -1,12 +1,8 @@
 package defpackage;
 public final class eka {
-    public final dka[] a;
-    public final String b;
-    public final String[] c;
+    public final String a;
 
-    public eka(dka[] dkaVarArr, String str, String[] strArr) {
-        this.a = dkaVarArr;
-        this.b = str;
-        this.c = strArr;
+    public eka(String str) {
+        this.a = str;
     }
 }

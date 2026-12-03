@@ -1,15 +1,15 @@
 package defpackage;
-public final class bdd implements me0 {
-    public final w35 a;
+public final class bdd implements ne0 {
+    public final y35 a;
 
-    public bdd(w35 w35Var) {
-        this.a = w35Var;
+    public bdd(y35 y35Var) {
+        this.a = y35Var;
     }
 
     @Override
     public final void a(boolean z) {
         Boolean valueOf = Boolean.valueOf(z);
-        ke9 ke9Var = this.a.y;
-        ke9Var.sendMessage(ke9Var.obtainMessage(1, valueOf));
+        le9 le9Var = this.a.y;
+        le9Var.sendMessage(le9Var.obtainMessage(1, valueOf));
     }
 }

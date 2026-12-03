@@ -1,43 +1,56 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
-public abstract class yr5 extends ms5 {
-    public static yr5 g(HashMap hashMap) {
-        int i;
-        Set entrySet = hashMap.entrySet();
-        if (entrySet != null) {
-            i = entrySet.size();
-        } else {
-            i = 4;
-        }
-        ?? wpVar = new wp(i);
-        wpVar.G(entrySet);
-        return wpVar.E();
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class yr5 implements wb6 {
+    public static final yr5 b = new yr5(null);
+    public static final h66 c = new h66(yr5.class, (byte) 0);
+    public final Object a;
+
+    public yr5(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final cs5 f() {
-        re9 re9Var = ((re9) this).n;
-        us5 us5Var = re9Var.b;
-        if (us5Var == null) {
-            ve9 d = re9Var.d();
-            re9Var.b = d;
-            return d;
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            Logger a = c.a();
+            Level level = Level.SEVERE;
+            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
-        return us5Var;
     }
 
     @Override
-    public final Collection values() {
-        re9 re9Var = ((re9) this).n;
-        us5 us5Var = re9Var.b;
-        if (us5Var == null) {
-            ve9 d = re9Var.d();
-            re9Var.b = d;
-            return d;
-        }
-        return us5Var;
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

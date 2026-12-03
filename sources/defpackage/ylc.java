@@ -1,23 +1,41 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class ylc extends po2 {
-    public final zlc E;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class ylc extends vx {
+    private final Path h;
+    public final amc n;
 
-    public ylc(zlc zlcVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.E = zlcVar;
+    public ylc(amc amcVar, Context context) {
+        super(context);
+        this.n = amcVar;
+        this.h = new Path();
     }
 
     @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        zlc zlcVar = this.E;
-        boolean z = zlcVar.d;
-        float f = zlcVar.N;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.h);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        RectF rectF;
+        super.onMeasure(i, i2);
+        this.h.reset();
+        amc amcVar = this.n;
+        if (amcVar.d) {
+            rectF = pl.P;
+            rectF.set(0.0f, -amcVar.N, getMeasuredWidth(), getMeasuredHeight());
         } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
+            rectF = pl.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + amcVar.N));
         }
+        float M = amcVar.N - pl.M(3.0f);
+        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

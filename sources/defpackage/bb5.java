@@ -1,45 +1,24 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.VoIPService;
-public final class bb5 implements fy0 {
-    public final dd5 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class bb5 extends qc0 {
+    public final fd5 V;
 
-    public bb5(dd5 dd5Var) {
-        this.a = dd5Var;
+    public bb5(fd5 fd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.V = fd5Var;
     }
 
     @Override
-    public final void a() {
-        CountDownLatch groupCallBottomSheetLatch;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
-            groupCallBottomSheetLatch.countDown();
+    public final void c() {
+        fd5 fd5Var = this.V;
+        k5 k5Var = fd5Var.j1;
+        cb5 cb5Var = fd5Var.h1;
+        long dialogId = cb5Var.getDialogId();
+        if (dialogId > 0) {
+            TLRPC.User X1 = ah7.s1(k5Var.a).X1(Long.valueOf(dialogId));
+            cb5Var.H(null, er5.m(k5Var.a, 0, X1), er5.m(k5Var.a, 1, X1), false);
         }
-        dd5 dd5Var = this.a;
-        if (dd5Var.v3 == 6) {
-            SharedPreferences e1 = yg7.e1();
-            if (!e1.getBoolean("reminderhint", false)) {
-                e1.edit().putBoolean("reminderhint", true).commit();
-                if (dd5Var.c2 == null) {
-                    fk5 fk5Var = new fk5(dd5Var.getContext(), 8);
-                    dd5Var.c2 = fk5Var;
-                    fk5Var.setAlpha(0.0f);
-                    dd5Var.c2.setVisibility(4);
-                    dd5Var.c2.setShowingDuration(4000L);
-                    dd5Var.b.addView(dd5Var.c2, sye.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                    dd5Var.c2.setText(of6.M0(2131743076, null));
-                    dd5Var.c2.b();
-                }
-                dd5Var.c2.setExtraTranslationY(-ol.m);
-                dd5Var.c2.c(dd5Var.r1);
-            }
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
     }
 }

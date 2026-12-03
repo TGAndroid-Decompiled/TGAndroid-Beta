@@ -1,42 +1,31 @@
 package defpackage;
+public final class u44 implements ct5 {
+    public final boolean a;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public abstract class u44 implements Application.ActivityLifecycleCallbacks {
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    public u44(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public void onActivityDestroyed(Activity activity) {
-        activity.getClass();
+    public final lr7 b() {
+        return null;
     }
 
     @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
+    public final boolean isActive() {
+        return this.a;
     }
 
-    @Override
-    public void onActivityResumed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Empty{");
+        if (this.a) {
+            str = "Active";
+        } else {
+            str = "New";
+        }
+        sb.append(str);
+        sb.append('}');
+        return sb.toString();
     }
 }

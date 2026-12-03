@@ -1,14 +1,14 @@
 package defpackage;
 public abstract class hle {
-    public static final uy2 a(jz2 jz2Var) {
-        if (jz2Var.get(jj5.c) == null) {
-            jz2Var = jz2Var.plus(new cz5());
+    public static final vy2 a(kz2 kz2Var) {
+        if (kz2Var.get(lj5.c) == null) {
+            kz2Var = kz2Var.plus(new ez5());
         }
-        return new uy2(jz2Var);
+        return new vy2(kz2Var);
     }
 
-    public static final Object b(zu4 zu4Var, wy2 wy2Var) {
-        sz9 sz9Var = new sz9(wy2Var, wy2Var.getContext());
-        return v8f.a(sz9Var, sz9Var, zu4Var);
+    public static final Object b(bv4 bv4Var, xy2 xy2Var) {
+        tz9 tz9Var = new tz9(xy2Var, xy2Var.getContext());
+        return v8f.a(tz9Var, tz9Var, bv4Var);
     }
 }

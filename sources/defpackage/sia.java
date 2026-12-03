@@ -1,67 +1,96 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.KeyEvent;
 import android.view.View;
-import android.view.WindowInsets;
-public final class sia implements z15, kw7, k8, a25 {
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
+public final class sia implements View.OnClickListener {
     public final byte a;
-    public final yja b;
+    public final zja b;
 
-    public sia(yja yjaVar, byte b) {
+    public sia(zja zjaVar, byte b) {
         this.a = b;
-        this.b = yjaVar;
+        this.b = zjaVar;
     }
 
     @Override
-    public final int g() {
-        return wtb.v0(wtb.d6, this.b.H0);
-    }
-
-    @Override
-    public final void j(KeyEvent keyEvent) {
-        m8 m8Var;
-        m8 m8Var2;
+    public final void onClick(View view) {
         byte b = this.a;
-        yja yjaVar = this.b;
+        zja zjaVar = this.b;
         switch (b) {
+            case 0:
+                zjaVar.K0(true);
+                return;
+            case 1:
+                ei2 ei2Var = zjaVar.V1;
+                ei2Var.a(!ei2Var.a.q, true);
+                zjaVar.Q0();
+                return;
             case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = yjaVar.A2) != null && m8Var.isShowing()) {
-                    yjaVar.A2.d(true);
+                m8 m8Var = zjaVar.A2;
+                if (m8Var != null && m8Var.isShowing()) {
+                    zjaVar.A2.d(true);
+                }
+                zjaVar.K0(false);
+                return;
+            case 3:
+                m8 m8Var2 = zjaVar.A2;
+                if (m8Var2 != null && m8Var2.isShowing()) {
+                    zjaVar.A2.d(true);
+                }
+                zjaVar.K0(true);
+                return;
+            case 4:
+                String[] strArr = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr[0] != null) {
+                        zjaVar.dismiss();
+                        PhotoViewer.r0().z(true, false);
+                        if (strArr[0] == null && zjaVar.c2) {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), qf6.M0(2131748522, null), 0).show();
+                            return;
+                        }
+                        zjaVar.getContext();
+                        zjaVar.A0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                String[] strArr2 = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr2[0] != null) {
+                        zjaVar.dismiss();
+                        if (strArr2[0] == null && zjaVar.c2) {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), qf6.M0(2131748522, null), 0).show();
+                            return;
+                        }
+                        zjaVar.getContext();
+                        zjaVar.A0();
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var2 = yjaVar.A2) != null && m8Var2.isShowing()) {
-                    yjaVar.A2.d(true);
+                String[] strArr3 = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr3[0] != null) {
+                        zjaVar.dismiss();
+                        if (strArr3[0] == null && zjaVar.c2) {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), qf6.M0(2131748522, null), 0).show();
+                            return;
+                        }
+                        zjaVar.getContext();
+                        zjaVar.A0();
+                        return;
+                    }
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final void o(int i) {
-        yja yjaVar = this.b;
-        us3 us3Var = yjaVar.F2;
-        if (Build.VERSION.SDK_INT >= 31 && us3Var != null) {
-            if (a0e.a(i, 4)) {
-                us3Var.h(yjaVar.V0.e());
-            }
-            us3Var.e(yjaVar.K2, yjaVar.b.getWidth(), yjaVar.b.getHeight());
-        }
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        WindowInsets g = d9dVar.g();
-        yja yjaVar = this.b;
-        yjaVar.m0(g);
-        eu5 f = d9dVar.a.f(519);
-        if (!yjaVar.x2.equals(f)) {
-            yjaVar.x2 = f;
-            yjaVar.c.requestLayout();
-        }
-        return d9d.b;
     }
 }

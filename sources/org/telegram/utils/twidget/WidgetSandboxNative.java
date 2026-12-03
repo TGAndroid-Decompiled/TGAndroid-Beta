@@ -1,6 +1,7 @@
 package org.telegram.utils.twidget;
 final class WidgetSandboxNative {
     private static final boolean LOADED = load();
+    private static String loadError;
 
     private WidgetSandboxNative() {
     }
@@ -29,9 +30,17 @@ final class WidgetSandboxNative {
         try {
             System.loadLibrary("twidget");
             return true;
-        } catch (Throwable unused) {
+        } catch (Throwable th) {
+            loadError = String.valueOf(th);
             return false;
         }
+    }
+
+    public static String loadError() {
+        if (LOADED) {
+            return null;
+        }
+        return loadError;
     }
 
     public static native void prepare(byte[] bArr);

@@ -22,13 +22,13 @@ public final class oyb extends Drawable {
     public Drawable g;
     public int h;
     public final Context i;
-    public final rtb j;
+    public final stb j;
     public boolean k;
     public boolean l;
     public boolean m;
     public ColorFilter n;
 
-    public oyb(Context context, rtb rtbVar) {
+    public oyb(Context context, stb stbVar) {
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         this.b = new Paint(1);
@@ -37,9 +37,9 @@ public final class oyb extends Drawable {
         this.e = 0;
         this.f = -1;
         this.i = context;
-        this.j = rtbVar;
-        textPaint.setTypeface(ol.o1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(ol.M(1.0f));
+        this.j = stbVar;
+        textPaint.setTypeface(pl.p1("fonts/rcondensedbold.ttf"));
+        paint.setStrokeWidth(pl.M(1.0f));
         paint.setStyle(Paint.Style.STROKE);
     }
 
@@ -74,52 +74,52 @@ public final class oyb extends Drawable {
             if (i3 >= 1 && i3 < 60) {
                 valueOf = String.valueOf(i);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(of6.M0(2131745403, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745401, null));
                 }
             } else if (i3 >= 60 && i3 < 3600) {
                 valueOf = String.valueOf(i / 60);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(of6.M0(2131745405, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745403, null));
                 }
             } else if (i3 >= 3600 && i3 < 86400) {
                 valueOf = String.valueOf((i / 60) / 60);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(of6.M0(2131745406, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745404, null));
                 }
             } else if (i3 >= 86400 && i3 < 604800) {
                 valueOf = String.valueOf(((i / 60) / 60) / 24);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(of6.M0(2131745407, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745405, null));
                 }
             } else if (i3 < 2678400) {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(of6.M0(2131745402, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745400, null));
                 } else if (valueOf.length() > 2) {
                     valueOf = "c";
                 }
             } else if (i3 < 31449600) {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(of6.M0(2131745404, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745402, null));
                 }
             } else {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(of6.M0(2131745401, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745399, null));
                 }
             }
             String str = valueOf;
             TextPaint textPaint = this.a;
-            textPaint.setTextSize(ol.M(11.0f));
+            textPaint.setTextSize(pl.M(11.0f));
             float measureText = textPaint.measureText(str);
             this.d = measureText;
-            if (measureText > ol.M(13.0f)) {
-                textPaint.setTextSize(ol.M(9.0f));
+            if (measureText > pl.M(13.0f)) {
+                textPaint.setTextSize(pl.M(9.0f));
                 this.d = textPaint.measureText(str);
             }
-            if (this.d > ol.M(13.0f)) {
-                textPaint.setTextSize(ol.M(6.0f));
+            if (this.d > pl.M(13.0f)) {
+                textPaint.setTextSize(pl.M(6.0f));
                 this.d = textPaint.measureText(str);
             }
             try {
@@ -128,7 +128,7 @@ public final class oyb extends Drawable {
                 this.e = staticLayout.getHeight();
             } catch (Exception e) {
                 this.c = null;
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
             invalidateSelf();
         }
@@ -136,27 +136,27 @@ public final class oyb extends Drawable {
 
     @Override
     public final void draw(Canvas canvas) {
-        int M = ol.M(23.0f);
-        int M2 = ol.M(23.0f);
+        int M = pl.M(23.0f);
+        int M2 = pl.M(23.0f);
         boolean z = this.m;
         Paint paint = this.b;
         int i = -1;
         TextPaint textPaint = this.a;
-        rtb rtbVar = this.j;
+        stb stbVar = this.j;
         if (z) {
             textPaint.setColor(-1);
         } else if (!this.l) {
             if (!this.k) {
-                paint.setColor(wtb.v0(wtb.s8, rtbVar));
+                paint.setColor(wtb.v0(wtb.s8, stbVar));
             }
-            textPaint.setColor(wtb.v0(wtb.A8, rtbVar));
+            textPaint.setColor(wtb.v0(wtb.A8, stbVar));
         } else {
-            textPaint.setColor(wtb.v0(wtb.F8, rtbVar));
+            textPaint.setColor(wtb.v0(wtb.F8, stbVar));
         }
         if (this.g != null) {
             if (!this.l && !this.m) {
                 canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int v0 = wtb.v0(wtb.A8, rtbVar);
+                int v0 = wtb.v0(wtb.A8, stbVar);
                 if (this.h != v0) {
                     this.h = v0;
                     this.g.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
@@ -166,14 +166,14 @@ public final class oyb extends Drawable {
                 this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
                 this.g.draw(canvas);
             } else {
-                Rect rect = ol.Q;
-                rect.set(getBounds().centerX() - ol.M(10.5f), getBounds().centerY() - ol.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - ol.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - ol.M(10.5f)));
+                Rect rect = pl.Q;
+                rect.set(getBounds().centerX() - pl.M(10.5f), getBounds().centerY() - pl.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - pl.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - pl.M(10.5f)));
                 this.g.setBounds(rect);
                 this.g.draw(canvas);
             }
         }
         if (this.f != 0 && this.c != null) {
-            if (ol.p != 3.0f) {
+            if (pl.p != 3.0f) {
                 i = 0;
             }
             canvas.save();
@@ -190,12 +190,12 @@ public final class oyb extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return ol.M(23.0f);
+        return pl.M(23.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return ol.M(23.0f);
+        return pl.M(23.0f);
     }
 
     @Override

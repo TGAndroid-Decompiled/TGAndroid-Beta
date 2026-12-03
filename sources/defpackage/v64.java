@@ -1,48 +1,39 @@
 package defpackage;
 
-import java.util.UUID;
-public final class v64 implements kt3 {
-    public final jt3 a;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
+public class v64 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    public v64(jt3 jt3Var) {
-        this.a = jt3Var;
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 
     @Override
-    public final UUID a() {
-        return m61.b;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final int e() {
-        return 1;
-    }
-
-    @Override
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override
-    public final jt3 g() {
-        return this.a;
-    }
-
-    @Override
-    public final fu4 h() {
-        return null;
-    }
-
-    @Override
-    public final void c(nt3 nt3Var) {
-    }
-
-    @Override
-    public final void d(nt3 nt3Var) {
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog == null) {
+            setShowsDialog(false);
+            AlertDialog alertDialog2 = this.c;
+            if (alertDialog2 == null) {
+                Activity activity = getActivity();
+                u2f.h(activity);
+                AlertDialog create = new AlertDialog.Builder(activity).create();
+                this.c = create;
+                return create;
+            }
+            return alertDialog2;
+        }
+        return alertDialog;
     }
 }

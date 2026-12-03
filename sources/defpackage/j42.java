@@ -1,390 +1,245 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class j42 extends k22 implements otb, zr7, sa4 {
-    public final cn0 J;
-    public final FrameLayout K;
-    public final ru L;
-    public final y32 M;
-    public final HashMap N;
-    public final ArrayList O;
-    public boolean P;
-    public final d42 Q;
-    public final f42 R;
-    public final e54 S;
-    public final u22 T;
-    public final o22 U;
-    public a42 V;
-    public boolean W;
+public final class j42 extends FrameLayout {
+    public final bf0 a;
+    public final dg0 b;
+    public final ura c;
+    public final ei2 d;
+    public final pc0 e;
+    public TLRPC.User f;
+    public int h;
+    public CharSequence n;
+    public CharSequence r;
+    public TLRPC.User s;
+    public String w;
+    public boolean x;
 
-    public j42(w22 w22Var, rtb rtbVar, Context context) {
-        super(w22Var, rtbVar, context);
-        this.J = new cn0(0, this, j63.h, 380L, false);
-        this.N = new HashMap();
-        this.O = new ArrayList();
-        this.P = false;
-        this.R = new f42(this, context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.K = frameLayout;
-        o22 o22Var = new o22(this.d, rtbVar, context);
-        this.U = o22Var;
-        u22 u22Var = new u22(context, this.d, new re1(o22Var, (byte) 20));
-        this.T = u22Var;
-        o22Var.setPadding(ol.M(4.0f), ol.M(4.0f), ol.M(4.0f), ol.M(4.0f));
-        String M0 = of6.M0(2131745482, null);
-        l7 l7Var = o22Var.r;
-        l7Var.setHint(M0);
-        l7Var.addTextChangedListener(new b7(this, (byte) 8));
-        frameLayout.addView(u22Var, sye.g());
-        FrameLayout.LayoutParams d = sye.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
-        ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
-        frameLayout.addView(o22Var, d);
-        e54 e54Var = new e54(context, rtbVar);
-        this.S = e54Var;
-        e54Var.c();
-        e54Var.setText(of6.M0(2131747941, null));
-        addView(e54Var, sye.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
-        ru ruVar = new ru(this, context, rtbVar, (byte) 8);
-        this.L = ruVar;
-        setBlur3Capture(ruVar);
-        this.r = true;
-        this.n = true;
-        ruVar.y1();
-        ruVar.setClipToPadding(false);
-        getContext();
-        y32 y32Var = new y32(this, ol.M(9.0f), ruVar, (byte) 0);
-        this.M = y32Var;
-        ruVar.setLayoutManager(y32Var);
-        y32Var.P = false;
-        ruVar.setHorizontalScrollBarEnabled(false);
-        ruVar.setVerticalScrollBarEnabled(false);
-        ruVar.setClipToPadding(false);
-        addView(ruVar, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        d42 d42Var = new d42(this, context);
-        this.Q = d42Var;
-        ruVar.setAdapter(d42Var);
-        uub.l(ruVar, 21, wtb.A5, rtbVar);
-        ruVar.setOnItemClickListener(new l0(this, rtbVar, (byte) 9));
-        ruVar.setOnScrollListener(new y(this, (byte) 19));
-        ruVar.setOnItemLongClickListener(new v32(this));
-        FrameLayout.LayoutParams e = sye.e(-1, 60, 51);
-        ((ViewGroup.MarginLayoutParams) e).height += this.d.T.c;
-        addView(frameLayout, e);
-        ds7.f(this.d.N2).b(this, ds7.N);
-        f0();
-    }
-
-    public int getCurrentTop() {
-        ru ruVar = this.L;
-        if (ruVar.getChildCount() != 0) {
-            int i = 0;
-            View childAt = ruVar.getChildAt(0);
-            vb9 vb9Var = (vb9) ruVar.H(childAt);
-            if (vb9Var != null) {
-                int paddingTop = ruVar.getPaddingTop();
-                if (vb9Var.b() == 0 && childAt.getTop() >= 0) {
-                    i = childAt.getTop();
-                }
-                return paddingTop - i;
-            }
-            return -1000;
-        }
-        return -1000;
-    }
-
-    @Override
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        if (i == 0) {
-            this.T.setFadeAlpha(f);
-        }
-    }
-
-    @Override
-    public final void N(int i, int i2) {
-        int i3;
-        w22 w22Var = this.d;
-        if (w22Var.y2.R() > ol.M(20.0f)) {
-            i3 = ol.M(8.0f);
-            w22Var.J = false;
-        } else {
-            if (w22Var.l()) {
-                i3 = (int) (i2 / 3.5f);
-            } else {
-                i3 = (i2 / 5) << 1;
-            }
-            w22Var.J = true;
-        }
-        this.L.x1(0, i3 + w22Var.T.c, 0, this.f);
-    }
-
-    @Override
-    public final void T(k22 k22Var) {
-        this.M.g1(0, 0);
-    }
-
-    @Override
-    public final void V() {
-        this.L.C0(0);
-    }
-
-    @Override
-    public final boolean W(final boolean z, final int i, int i2, final long j, final boolean z2) {
-        HashMap hashMap = this.N;
-        int i3 = 0;
-        if ((hashMap.size() == 0 && this.V == null) || this.P) {
-            return false;
-        }
-        this.P = true;
-        final ArrayList arrayList = new ArrayList(hashMap.size());
-        ArrayList arrayList2 = this.O;
-        int size = arrayList2.size();
-        while (i3 < size) {
-            Object obj = arrayList2.get(i3);
-            i3++;
-            arrayList.add(e0(hashMap.get((z32) obj)));
-        }
-        w22 w22Var = this.d;
-        return qj.Y(w22Var.N2, w22Var.k0(), w22Var.f0() + arrayList.size(), new pic() {
-            @Override
-            public final void a(Object obj2) {
-                j42 j42Var = j42.this;
-                a42 a42Var = j42Var.V;
-                w22 w22Var2 = j42Var.d;
-                String obj3 = w22Var2.j0().getText().toString();
-                ((Long) obj2).getClass();
-                a42Var.a(arrayList, obj3, z, i, j, z2);
-                w22Var2.dismiss();
-            }
-        }, 0L);
-    }
-
-    @Override
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.U7));
-        hashSet.add(Integer.valueOf(wtb.T7));
-        hashSet.add(Integer.valueOf(wtb.S7));
-        hashSet.add(Integer.valueOf(wtb.R7));
-        hashSet.add(Integer.valueOf(wtb.Q7));
-        hashSet.add(Integer.valueOf(wtb.P7));
-        hashSet.add(Integer.valueOf(wtb.O7));
-        hashSet.add(Integer.valueOf(wtb.J7));
-        hashSet.add(Integer.valueOf(wtb.q5));
-        hashSet.add(Integer.valueOf(wtb.d7));
-        hashSet.add(Integer.valueOf(wtb.i6));
-    }
-
-    public final void d0(i42 i42Var, Object obj) {
-        boolean z;
-        HashMap hashMap = this.N;
-        if (hashMap.isEmpty() && !this.W) {
-            String a0 = of6.a0("AttachContactsSlowMode", null, 2131753963, new Object[0]);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
-            String M0 = of6.M0(2131689472, null);
-            pd pdVar = alertDialog$Builder.a;
-            pdVar.S = M0;
-            pdVar.U = a0;
-            z00.u(null, 2131747545, alertDialog$Builder, null);
-            return;
-        }
-        z32 a = z32.a(obj);
-        boolean containsKey = hashMap.containsKey(a);
-        ArrayList arrayList = this.O;
-        int i = 1;
-        if (containsKey) {
-            hashMap.remove(a);
-            arrayList.remove(a);
-            z = false;
-        } else {
-            hashMap.put(a, obj);
-            arrayList.add(a);
-            z = true;
-        }
-        di2 di2Var = i42Var.d;
-        if (di2Var.getVisibility() != 0) {
-            di2Var.setVisibility(0);
-        }
-        di2Var.a(z, true);
-        if (!z) {
-            i = 2;
-        }
-        this.d.m1(i);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        d42 d42Var;
-        if (i == ds7.N && (d42Var = this.Q) != null) {
-            d42Var.f();
-        }
-    }
-
-    public final org.telegram.tgnet.TLRPC.TL_userContact_old2 e0(java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j42.e0(java.lang.Object):org.telegram.tgnet.TLRPC$TL_userContact_old2");
-    }
-
-    public final void f0() {
-        boolean z;
-        int i = 0;
-        if (this.L.getAdapter().b() == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!z) {
-            i = 8;
-        }
-        this.S.setVisibility(i);
-        g0();
-    }
-
-    public final void g0() {
-        View childAt;
-        e54 e54Var = this.S;
-        if (e54Var.getVisibility() != 0 || (childAt = this.L.getChildAt(0)) == null) {
-            return;
-        }
-        e54Var.setTranslationY((childAt.getTop() + (e54Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
-    }
-
-    @Override
-    public int getCurrentItemTop() {
+    public j42(Context context, stb stbVar) {
+        super(context);
         int i;
-        ru ruVar = this.L;
-        if (ruVar.getChildCount() <= 0) {
-            return Integer.MAX_VALUE;
-        }
-        View childAt = ruVar.getChildAt(0);
-        vb9 vb9Var = (vb9) ruVar.H(childAt);
-        int top = (childAt.getTop() - this.d.T.c) - ol.M(8.0f);
-        if (top > 0 && vb9Var != null && vb9Var.b() == 0) {
-            i = top;
+        float f;
+        float f2;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        this.e = new pc0(stbVar);
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        bf0Var.setRoundRadius(pl.M(23.0f));
+        boolean z = qf6.a0;
+        if (z) {
+            i = 5;
         } else {
-            i = 0;
+            i = 3;
         }
-        cn0 cn0Var = this.J;
-        if (top >= 0 && vb9Var != null && vb9Var.b() == 0) {
-            cn0Var.a(false, true);
+        int i6 = i | 48;
+        if (z) {
+            f = 0.0f;
         } else {
-            cn0Var.a(true, true);
-            top = i;
+            f = 14.0f;
         }
-        this.K.setTranslationY(top);
-        return ol.M(12.0f) + top;
-    }
-
-    @Override
-    public int getFirstOffset() {
-        return ol.M(4.0f) + getListTopPadding();
-    }
-
-    @Override
-    public int getListTopPadding() {
-        return this.L.getPaddingTop();
-    }
-
-    public ArrayList<TLRPC.User> getSelected() {
-        HashMap hashMap = this.N;
-        ArrayList<TLRPC.User> arrayList = new ArrayList<>(hashMap.size());
-        ArrayList arrayList2 = this.O;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            arrayList.add(e0(hashMap.get((z32) obj)));
+        if (z) {
+            f2 = 14.0f;
+        } else {
+            f2 = 0.0f;
         }
-        return arrayList;
-    }
-
-    @Override
-    public int getSelectedItemsCount() {
-        return this.N.size();
-    }
-
-    @Override
-    public ArrayList<wub> getThemeDescriptions() {
-        ArrayList<wub> arrayList = new ArrayList<>();
-        arrayList.add(new wub(this.S, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.c7));
-        arrayList.add(new wub(this.S, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.h6));
-        int i = wtb.q5;
-        arrayList.add(new wub(this.L, 0, new Class[]{i42.class}, new String[]{"nameTextView"}, (Drawable[]) null, (vub) null, i));
-        return arrayList;
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.S);
-        super.j(arrayList);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        g0();
-    }
-
-    @Override
-    public final boolean r() {
-        if (this.U.h()) {
-            return true;
+        addView(bf0Var, sye.d(46, 46.0f, i6, f, 9.0f, f2, 0.0f));
+        dg0 dg0Var = new dg0(context, (byte) 1);
+        this.b = dg0Var;
+        es7.i(dg0Var);
+        uub.W(dg0Var, wtb.j5, stbVar);
+        dg0Var.setTypeface(pl.o());
+        dg0Var.setTextSize(16);
+        if (qf6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
+        dg0Var.setGravity(i2 | 48);
+        boolean z2 = qf6.a0;
+        if (z2) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i7 = i3 | 48;
+        if (z2) {
+            f3 = 28.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 28.0f;
+        }
+        addView(dg0Var, sye.d(-1, 20.0f, i7, f3, 12.0f, f4, 0.0f));
+        ura uraVar = new ura(context);
+        this.c = uraVar;
+        uraVar.setTextSize(13);
+        uub.W(uraVar, wtb.q5, stbVar);
+        if (qf6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        uraVar.setGravity(i4 | 48);
+        boolean z3 = qf6.a0;
+        if (z3) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i8 = i5 | 48;
+        if (z3) {
+            f5 = 28.0f;
+        } else {
+            f5 = 72.0f;
+        }
+        if (z3) {
+            f6 = 72.0f;
+        } else {
+            f6 = 28.0f;
+        }
+        addView(uraVar, sye.d(-1, 20.0f, i8, f5, 36.0f, f6, 0.0f));
+        ei2 ei2Var = new ei2(21, stbVar, context);
+        this.d = ei2Var;
+        ei2Var.b(-1, wtb.d6, wtb.k7);
+        ei2Var.setDrawUnchecked(false);
+        ei2Var.setDrawBackgroundAsArc(3);
+        boolean z4 = qf6.a0;
+        int i9 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            f7 = 0.0f;
+        } else {
+            f7 = 44.0f;
+        }
+        if (z4) {
+            f8 = 44.0f;
+        } else {
+            f8 = 0.0f;
+        }
+        addView(ei2Var, sye.d(24, 24.0f, i9, f7, 37.0f, f8, 0.0f));
+    }
+
+    public final void a(TLRPC.User user, CharSequence charSequence, i42 i42Var, boolean z) {
+        bf0 bf0Var = this.a;
+        dg0 dg0Var = this.b;
+        String str = "";
+        if (user == null && charSequence == null) {
+            this.r = null;
+            this.n = null;
+            dg0Var.l("", false);
+            this.c.l("", false);
+            bf0Var.setImageDrawable(null);
+        } else {
+            this.r = null;
+            this.n = charSequence;
+            this.f = user;
+            this.x = z;
+            setWillNotDraw(!z);
+            pc0 pc0Var = this.e;
+            TLRPC.User user2 = this.f;
+            if (user2 != null) {
+                pc0Var.q(user2);
+                TLRPC.UserStatus userStatus = this.f.status;
+            } else {
+                CharSequence charSequence2 = this.n;
+                long j = this.h;
+                if (charSequence2 != null) {
+                    pc0Var.j(j, charSequence2.toString(), null, null);
+                } else {
+                    pc0Var.j(j, "#", null, null);
+                }
+            }
+            CharSequence charSequence3 = this.n;
+            if (charSequence3 != null) {
+                dg0Var.l(charSequence3, false);
+            } else {
+                TLRPC.User user3 = this.f;
+                if (user3 != null) {
+                    str = mhc.r(user3);
+                }
+                dg0Var.l(str, false);
+            }
+            setStatus(this.r);
+            TLRPC.User user4 = this.f;
+            if (user4 != null) {
+                bf0Var.g(user4, pc0Var);
+            } else {
+                bf0Var.setImageDrawable(pc0Var);
+            }
+        }
+        Utilities.e.b(new gz1(this, i42Var, (byte) 12));
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
         return false;
     }
 
-    public void setDelegate(a42 a42Var) {
-        this.V = a42Var;
-    }
-
-    public void setMultipleSelectionAllowed(boolean z) {
-        this.W = z;
-    }
-
     @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-    }
-
-    public void setupBlurredSearchField(im0 im0Var) {
-        o22 o22Var = this.U;
-        if (o22Var != null) {
-            o22Var.setupBlurredBackground(im0Var.c(o22Var, h0e.a(this.c), false));
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            o22 o22Var = this.U;
-            if (o22Var != null) {
-                o22Var.updateColors();
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.x) {
+            if (qf6.a0) {
+                M = 0.0f;
+            } else {
+                M = pl.M(70.0f);
             }
-        } catch (Exception e) {
-            ue4.g(e, true);
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (qf6.a0) {
+                i = pl.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
         }
     }
 
     @Override
-    public final void v() {
-        ds7.f(this.d.N2).n(this, ds7.N);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(64.0f) + (this.x ? 1 : 0), 1073741824));
     }
 
-    @Override
-    public final void G(float f, int i) {
+    public void setCurrentId(int i) {
+        this.h = i;
+    }
+
+    public void setStatus(CharSequence charSequence) {
+        String str;
+        this.r = charSequence;
+        if (charSequence != null) {
+            this.c.l(charSequence, false);
+            return;
+        }
+        TLRPC.User user = this.f;
+        if (user != null) {
+            if (TextUtils.isEmpty(user.phone)) {
+                this.c.l(qf6.M0(2131747546, null), false);
+            } else if (this.s != this.f && (str = this.w) != null) {
+                this.c.l(str, false);
+            } else {
+                this.c.l("", false);
+                Utilities.e.b(new h42(this, (byte) 0));
+            }
+        }
     }
 }

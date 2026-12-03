@@ -4,15 +4,15 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 public final class qxb extends h2 {
-    public static final fj4 f;
-    public static final fj4 h;
+    public static final gj4 f;
+    public static final gj4 h;
     public List e;
 
     static {
-        ua4 ua4Var = new ua4(qxb.class, "TimeToSampleBox.java");
-        ua4Var.e(ua4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
-        f = ua4Var.e(ua4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
-        h = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
+        va4 va4Var = new va4(qxb.class, "TimeToSampleBox.java");
+        va4Var.e(va4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
+        f = va4Var.e(va4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
+        h = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
     }
 
     @Override
@@ -41,9 +41,9 @@ public final class qxb extends h2 {
     }
 
     public final String toString() {
-        c5d b = ua4.b(h, this, this);
-        jh9.a().getClass();
-        jh9.b(b);
+        d5d b = va4.b(h, this, this);
+        kh9.a().getClass();
+        kh9.b(b);
         return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
     }
 }

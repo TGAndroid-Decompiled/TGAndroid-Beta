@@ -1,33 +1,33 @@
 package defpackage;
 
 import java.util.List;
-public final class h4 implements ea4 {
+public final class h4 implements fa4 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final c38 b = new c38(16384);
+    public final d38 b = new d38(16384);
     public boolean c;
 
     @Override
-    public final int b(fa4 fa4Var, t21 t21Var) {
-        c38 c38Var = this.b;
-        int read = ((bd3) fa4Var).read(c38Var.a, 0, 16384);
+    public final int b(ga4 ga4Var, u21 u21Var) {
+        d38 d38Var = this.b;
+        int read = ((cd3) ga4Var).read(d38Var.a, 0, 16384);
         if (read == -1) {
             return -1;
         }
-        c38Var.N(0);
-        c38Var.M(read);
+        d38Var.N(0);
+        d38Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(c38Var);
+        g4Var.b(d38Var);
         return 0;
     }
 
     @Override
-    public final boolean c(defpackage.fa4 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(fa4):boolean");
+    public final boolean c(defpackage.ga4 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(ga4):boolean");
     }
 
     @Override
@@ -38,19 +38,19 @@ public final class h4 implements ea4 {
 
     @Override
     public final List e() {
-        gs5 gs5Var = is5.b;
-        return se9.e;
+        is5 is5Var = ks5.b;
+        return te9.e;
     }
 
     @Override
-    public final void f(ga4 ga4Var) {
-        this.a.h(ga4Var, new icc(0, 1));
-        ga4Var.B();
-        ga4Var.m0(new nd0(-9223372036854775807L));
+    public final void f(ha4 ha4Var) {
+        this.a.h(ha4Var, new jcc(0, 1));
+        ha4Var.B();
+        ha4Var.m0(new od0(-9223372036854775807L));
     }
 
     @Override
-    public final ea4 a() {
+    public final fa4 a() {
         return this;
     }
 

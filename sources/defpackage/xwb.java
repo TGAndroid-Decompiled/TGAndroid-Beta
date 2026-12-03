@@ -28,16 +28,16 @@ public final class xwb extends FrameLayout {
         float M;
         int i;
         if (this.c) {
-            if (of6.a0) {
+            if (qf6.a0) {
                 M = 0.0f;
             } else {
-                M = ol.M(20.0f);
+                M = pl.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (of6.a0) {
-                i = ol.M(20.0f);
+            if (qf6.a0) {
+                i = pl.M(20.0f);
             } else {
                 i = 0;
             }
@@ -47,7 +47,7 @@ public final class xwb extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f) + (this.c ? 1 : 0), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f) + (this.c ? 1 : 0), 1073741824));
     }
 
     public void setTypeChecked(boolean z) {

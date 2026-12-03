@@ -1,42 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 import org.telegram.ui.o;
 public final class qt implements Runnable {
-    public final byte a = 1;
-    public final TLObject b;
-    public final int c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final byte a;
+    public final float b;
+    public final as7 c;
+    public final Object d;
 
-    public qt(j11 j11Var, pd[] pdVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = j11Var;
-        this.f = pdVarArr;
-        this.b = tLObject;
-        this.c = i;
-        this.h = uri;
-        this.n = context;
-        this.d = z;
+    public qt(as7 as7Var, Object obj, float f, byte b) {
+        this.a = b;
+        this.c = as7Var;
+        this.d = obj;
+        this.b = f;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt.run():void");
-    }
-
-    public qt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, s87 s87Var, boolean z, String str) {
-        this.e = oVar;
-        this.b = tLObject;
-        this.c = i;
-        this.f = webPage;
-        this.h = s87Var;
-        this.d = z;
-        this.n = str;
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.d;
+        as7 as7Var = this.c;
+        switch (b) {
+            case 0:
+                o oVar = (o) as7Var;
+                dy5 dy5Var = (dy5) obj;
+                oVar.i0.N.c(true, 0.0f);
+                dy5Var.p = new vt(oVar, f, (byte) 0);
+                dy5Var.c0();
+                return;
+            default:
+                MediaController mediaController = (MediaController) as7Var;
+                u87 u87Var = (u87) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
+                    if (mediaController.K(u87Var)) {
+                        mediaController.k0(mediaController.v0, f);
+                    }
+                    mediaController.j0.g0();
+                    return;
+                }
+                return;
+        }
     }
 }

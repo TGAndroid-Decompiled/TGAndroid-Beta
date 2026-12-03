@@ -1,39 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cv2 implements Runnable {
-    public final byte a;
-    public final iic b;
-    public final TLObject c;
-    public final TLRPC.TL_error d;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.ConnectionsManager;
+public final class cv2 implements OnSuccessListener, OnFailureListener {
+    public final int a;
+    public final long b;
+    public final int c;
+    public final String d;
 
-    public cv2(iic iicVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = iicVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public cv2(int i, long j, String str, int i2) {
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = str;
     }
 
     @Override
-    public final void run() {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        iic iicVar = this.b;
-        switch (b) {
-            case 0:
-                iicVar.a(tLObject, tL_error);
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    tL_starsRevenueStatus = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
-                } else {
-                    tL_starsRevenueStatus = null;
-                }
-                iicVar.a(tL_starsRevenueStatus, tL_error);
-                return;
-        }
+    public final void onFailure(Exception exc) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
     }
 }

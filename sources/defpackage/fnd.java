@@ -5,12 +5,12 @@ import org.json.JSONObject;
 public final class fnd extends yod {
     public final byte r;
     public final double s;
-    public final ef9 t;
+    public final ff9 t;
 
-    public fnd(ef9 ef9Var, double d, byte b) {
-        super(ef9Var, false);
+    public fnd(ff9 ff9Var, double d, byte b) {
+        super(ff9Var, false);
         this.r = b;
-        this.t = ef9Var;
+        this.t = ff9Var;
         this.s = d;
     }
 
@@ -18,10 +18,10 @@ public final class fnd extends yod {
     public final void n() {
         byte b = this.r;
         double d = this.s;
-        ef9 ef9Var = this.t;
+        ff9 ff9Var = this.t;
         switch (b) {
             case 0:
-                jkd jkdVar = ef9Var.c;
+                jkd jkdVar = ff9Var.c;
                 qkd o = o();
                 jkdVar.getClass();
                 if (!Double.isInfinite(d) && !Double.isNaN(d)) {
@@ -42,7 +42,7 @@ public final class fnd extends yod {
                 }
                 throw new IllegalArgumentException("Volume cannot be " + d);
             default:
-                jkd jkdVar2 = ef9Var.c;
+                jkd jkdVar2 = ff9Var.c;
                 qkd o2 = o();
                 if (jkdVar2.f != null) {
                     JSONObject jSONObject3 = new JSONObject();

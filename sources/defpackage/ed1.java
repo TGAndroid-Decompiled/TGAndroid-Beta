@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public interface ed1 {
-    long G();
+import android.text.TextPaint;
+public final class ed1 implements kxc {
+    public final byte a;
+    public final TextPaint b;
 
-    void H(kd1 kd1Var);
+    public ed1(TextPaint textPaint, byte b) {
+        this.a = b;
+        this.b = textPaint;
+    }
 
-    void M(long j);
+    public final float a(CharSequence charSequence) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        switch (b) {
+            case 0:
+                return textPaint.measureText(charSequence, 0, charSequence.length());
+            default:
+                return textPaint.measureText(charSequence, 0, charSequence.length());
+        }
+    }
 
-    void N(j64 j64Var);
-
-    void f(boolean z);
-
-    FrameLayout k();
-
-    rtb l();
-
-    kd1 m();
-
-    kd1 p();
-
-    long r();
-
-    FrameLayout y();
-
-    long z();
+    @Override
+    public final void b(float f, float f2, int i) {
+        this.b.setShadowLayer(f, 0.0f, f2, i);
+    }
 }

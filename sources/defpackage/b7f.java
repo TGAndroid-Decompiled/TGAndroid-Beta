@@ -1,32 +1,32 @@
 package defpackage;
 public abstract class b7f {
-    public static final Object a(long j, zu4 zu4Var, wy2 wy2Var) {
-        Object or2Var;
+    public static final Object a(long j, bv4 bv4Var, xy2 xy2Var) {
+        Object pr2Var;
         Object C;
         if (j > 0) {
-            kyb kybVar = new kyb(j, wy2Var);
-            cxe.c(kybVar, true, new gr3(yoe.b(kybVar.e.getContext()).a(kybVar.f, kybVar, kybVar.d)));
+            kyb kybVar = new kyb(j, xy2Var);
+            cxe.c(kybVar, true, new hr3(yoe.b(kybVar.e.getContext()).a(kybVar.f, kybVar, kybVar.d)));
             try {
-                qdc.a(2, zu4Var);
-                or2Var = zu4Var.invoke(kybVar, kybVar);
+                rdc.a(2, bv4Var);
+                pr2Var = bv4Var.invoke(kybVar, kybVar);
             } catch (Throwable th) {
-                or2Var = new or2(th, false);
+                pr2Var = new pr2(th, false);
             }
-            Object obj = sz2.a;
-            if (or2Var != obj && (C = kybVar.C(or2Var)) != vld.b) {
-                if (C instanceof or2) {
-                    Throwable th2 = ((or2) C).a;
+            Object obj = tz2.a;
+            if (pr2Var != obj && (C = kybVar.C(pr2Var)) != vld.b) {
+                if (C instanceof pr2) {
+                    Throwable th2 = ((pr2) C).a;
                     if ((th2 instanceof jyb) && ((jyb) th2).a == kybVar) {
-                        if (or2Var instanceof or2) {
-                            throw ((or2) or2Var).a;
+                        if (pr2Var instanceof pr2) {
+                            throw ((pr2) pr2Var).a;
                         }
                     } else {
                         throw th2;
                     }
                 } else {
-                    or2Var = vld.a(C);
+                    pr2Var = vld.a(C);
                 }
-                return or2Var;
+                return pr2Var;
             }
             return obj;
         }

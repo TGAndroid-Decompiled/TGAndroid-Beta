@@ -1,71 +1,36 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class itb implements SensorEventListener {
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (!a.x && a.w) {
-            if (f > 500.0f) {
-                ceil = 1.0f;
-                wtb.h = 1.0f;
-            } else {
-                ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-                wtb.h = ceil;
-            }
-            long j = 1800;
-            if (ceil <= wtb.q) {
-                MediaController y = MediaController.y();
-                if (y.J) {
-                    if (!y.H()) {
-                        s87 s87Var = y.v0;
-                        if (s87Var != null && (s87.Q4(s87Var.k) || y.v0.g4())) {
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-                if (wtb.j) {
-                    wtb.j = false;
-                    ol.r(wtb.l);
-                }
-                if (!wtb.k) {
-                    wtb.k = true;
-                    ew ewVar = wtb.m;
-                    if (Math.abs(wtb.i - SystemClock.elapsedRealtime()) < 12000) {
-                        j = 12000;
-                    }
-                    ol.e3(ewVar, j);
-                    return;
-                }
-                return;
-            }
-            if (wtb.k) {
-                wtb.k = false;
-                ol.r(wtb.m);
-            }
-            if (!wtb.j) {
-                wtb.j = true;
-                ew ewVar2 = wtb.l;
-                if (Math.abs(wtb.i - SystemClock.elapsedRealtime()) < 12000) {
-                    j = 12000;
-                }
-                ol.e3(ewVar2, j);
-            }
-        }
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class itb extends Drawable {
+    public final int a;
+    public final int b;
+
+    public itb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int i = this.a;
+        int i2 = this.b;
+        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, wtb.z);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

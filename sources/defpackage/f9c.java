@@ -2,13 +2,12 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class f9c extends o9c {
-    public final ho1 P1;
+public final class f9c extends p9c {
+    public final Runnable P1;
 
-    public f9c(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, ho1 ho1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = ho1Var;
+    public f9c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.P1 = runnable;
     }
 
     @Override

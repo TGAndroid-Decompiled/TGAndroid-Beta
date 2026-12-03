@@ -1,9 +1,17 @@
 package defpackage;
 
-import java.util.concurrent.ThreadFactory;
-public final class gh9 implements ThreadFactory {
+import android.os.Process;
+public final class gh9 extends Thread {
+    public final byte a;
+
+    public gh9(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = (byte) 10;
+    }
+
     @Override
-    public final Thread newThread(Runnable runnable) {
-        return new fh9(runnable);
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
     }
 }

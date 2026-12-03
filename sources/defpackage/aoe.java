@@ -110,7 +110,7 @@ public final class aoe extends tfe implements Cloneable {
                 byteBuffer.put(b);
                 return;
             }
-            throw new nm2(byteBuffer.position(), byteBuffer.limit());
+            throw new om2(byteBuffer.position(), byteBuffer.limit());
         }
     }
 
@@ -136,7 +136,7 @@ public final class aoe extends tfe implements Cloneable {
             }
             return aoeVar;
         } catch (CloneNotSupportedException e) {
-            a37.c(e);
+            c37.c(e);
             return null;
         }
     }

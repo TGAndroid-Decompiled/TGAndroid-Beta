@@ -1,25 +1,198 @@
 package defpackage;
-public final class xq2 extends zq2 {
-    public final byte f;
-    public final br2 h;
 
-    public xq2(br2 br2Var, byte b) {
-        super(br2Var);
-        this.f = b;
-        this.h = br2Var;
+import android.text.SpannableStringBuilder;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.ui.ActionBar.e;
+public abstract class xq2 {
+    public static SpannableStringBuilder a(u87 u87Var, String str, String str2, boolean z, boolean z2) {
+        boolean z3;
+        boolean z4;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        TLRPC.Message message = u87Var.k;
+        TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
+        if (vh3.n(message.peer_id) == vh3.n(message.from_id)) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (tL_messageActionChangeCommunity.community_id == 0) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (z3) {
+            if (z4) {
+                if (z2) {
+                    i6 = 2131751825;
+                } else if (z) {
+                    i6 = 2131751819;
+                } else {
+                    i6 = 2131751813;
+                }
+                return pl.U2(qf6.M0(i6, null));
+            }
+            if (z2) {
+                i5 = 2131751827;
+            } else if (z) {
+                i5 = 2131751821;
+            } else {
+                i5 = 2131751815;
+            }
+            return pl.U2(qf6.a0(null, null, i5, str));
+        } else if (u87Var.O3()) {
+            if (z4) {
+                if (z2) {
+                    i4 = 2131751823;
+                } else if (z) {
+                    i4 = 2131751817;
+                } else {
+                    i4 = 2131751811;
+                }
+                return pl.U2(qf6.M0(i4, null));
+            }
+            if (z2) {
+                i3 = 2131751824;
+            } else if (z) {
+                i3 = 2131751818;
+            } else {
+                i3 = 2131751812;
+            }
+            return pl.U2(qf6.a0(null, null, i3, str));
+        } else if (z4) {
+            if (z2) {
+                i2 = 2131751826;
+            } else if (z) {
+                i2 = 2131751820;
+            } else {
+                i2 = 2131751814;
+            }
+            return pl.U2(qf6.a0(null, null, i2, str2));
+        } else {
+            if (z2) {
+                i = 2131751828;
+            } else if (z) {
+                i = 2131751822;
+            } else {
+                i = 2131751816;
+            }
+            return pl.U2(qf6.a0(null, null, i, str2, str));
+        }
     }
 
-    @Override
-    public final Object a(int i) {
-        byte b = this.f;
-        br2 br2Var = this.h;
-        switch (b) {
-            case 0:
-                return br2Var.g(i);
-            case 1:
-                return new ar2(br2Var, i);
-            default:
-                return br2Var.l(i);
+    public static int b(int i, long j) {
+        TLRPC.Chat M0;
+        long j2;
+        TLRPC.User user;
+        TLRPC.ChatFull N0;
+        ArrayList<TL_communities.CommunityPeer> arrayList;
+        TLRPC.Dialog dialog = null;
+        if (j > 0) {
+            TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(j));
+            if (X1 == null) {
+                return 0;
+            }
+            j2 = X1.linked_community_id;
+            user = X1;
+            M0 = null;
+        } else {
+            M0 = ah7.s1(i).M0(Long.valueOf(-j));
+            if (M0 == null) {
+                return 0;
+            }
+            j2 = M0.linked_community_id;
+            user = null;
         }
+        if (j2 != 0 && (N0 = ah7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
+                i2++;
+                TL_communities.CommunityPeer communityPeer2 = communityPeer;
+                if (vh3.n(communityPeer2.peer) == j) {
+                    if (user != null) {
+                        dialog = ah7.s1(i).S0(user.id);
+                    }
+                    return c(M0, dialog, user, communityPeer2);
+                }
+            }
+        }
+        return 0;
+    }
+
+    public static int c(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
+        if (user != null) {
+            if (dialog == null) {
+                return 2;
+            }
+        } else if (chat != null) {
+            if (!oe2.j0(chat)) {
+                if (!oe2.t0(chat) && !communityPeer.can_view_history) {
+                    if (a0e.a(communityPeer.flags, 1) && !communityPeer.visible) {
+                        return 4;
+                    }
+                    return 3;
+                }
+                return 2;
+            }
+        } else {
+            return 0;
+        }
+        return 1;
+    }
+
+    public static void d(int r8, long r9, org.telegram.ui.ActionBar.e r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xq2.d(int, long, org.telegram.ui.ActionBar.e):void");
+    }
+
+    public static void e(qd[] qdVarArr, e eVar, int i, TLRPC.Chat chat) {
+        if (qdVarArr[0] != null) {
+            return;
+        }
+        ah7 s1 = ah7.s1(i);
+        f fVar = new f(qdVarArr, eVar, i, chat, (byte) 5);
+        TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
+        tL_channels_getAdminedPublicChannels.for_community_peer = true;
+        int sendRequestTyped = s1.getConnectionsManager().sendRequestTyped(tL_channels_getAdminedPublicChannels, new qc((byte) 0), new hg2(s1, fVar, (byte) 28));
+        ConnectionsManager.getInstance(i).bindRequestToGuid(sendRequestTyped, eVar.getClassGuid());
+        qd qdVar = new qd(3, null, eVar.getContext());
+        qdVarArr[0] = qdVar;
+        qdVar.q(500L);
+        qdVarArr[0].setOnCancelListener(new pq2(i, sendRequestTyped, qdVarArr, (byte) 0));
+    }
+
+    public static void f(c41 c41Var, int i, boolean z) {
+        int i2;
+        int i3;
+        String M0;
+        int i4;
+        if (i == 2) {
+            i2 = 2131624290;
+            i3 = 24;
+        } else {
+            i2 = 2131623990;
+            i3 = 36;
+        }
+        if (i == 0) {
+            M0 = qf6.M0(2131751900, null);
+        } else if (i == 1) {
+            if (z) {
+                i4 = 2131751899;
+            } else {
+                i4 = 2131751898;
+            }
+            M0 = qf6.M0(i4, null);
+        } else {
+            M0 = qf6.M0(2131751897, null);
+        }
+        c41Var.G(i2, i3, M0).j();
     }
 }

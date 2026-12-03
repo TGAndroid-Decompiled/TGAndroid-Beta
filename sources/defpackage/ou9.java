@@ -1,15 +1,11 @@
 package defpackage;
+public enum ou9 {
+    FPS_30(30),
+    FPS_60(60);
+    
+    public final byte a;
 
-import java.io.File;
-public final class ou9 {
-    public final long a;
-    public final File b;
-    public volatile long c;
-    public volatile boolean d;
-    public volatile boolean e;
-
-    public ou9(long j, File file) {
-        this.a = j;
-        this.b = file;
+    ou9(int i) {
+        this.a = i;
     }
 }

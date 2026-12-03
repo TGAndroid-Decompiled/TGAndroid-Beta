@@ -1,82 +1,34 @@
 package defpackage;
+public final class oga {
+    public final nha a;
+    public final nha b;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-public final class oga extends AbstractSet {
-    public final us5 a;
-    public final us5 b;
-
-    public oga(us5 us5Var, us5 us5Var2) {
-        this.a = us5Var;
-        this.b = us5Var2;
+    public oga(nha nhaVar, nha nhaVar2) {
+        nhaVar.getClass();
+        nhaVar2.getClass();
+        this.a = nhaVar;
+        this.b = nhaVar2;
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.a.contains(obj) && this.b.contains(obj)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new iy5(this);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int size() {
-        int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.contains(obj)) {
-                i++;
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
             }
         }
-        return i;
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
+    }
+
+    public final java.lang.Object b(defpackage.yy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oga.b(yy2):java.lang.Object");
     }
 }

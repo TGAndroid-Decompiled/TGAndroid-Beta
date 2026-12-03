@@ -1,44 +1,38 @@
 package defpackage;
-public final class nn1 implements Runnable {
-    public final byte a;
-    public final bw1 b;
-    public final vz9 c;
-    public final String d;
 
-    public nn1(bw1 bw1Var, vz9 vz9Var, String str, byte b) {
+import android.view.View;
+import java.util.ArrayList;
+public final class nn1 implements View.OnClickListener {
+    public final byte a;
+    public final cw1 b;
+    public final ArrayList c;
+
+    public nn1(cw1 cw1Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = bw1Var;
-        this.c = vz9Var;
-        this.d = str;
+        this.b = cw1Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        vz9 vz9Var = this.c;
-        bw1 bw1Var = this.b;
-        switch (b) {
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                vz9Var.dismiss();
-                ol.g(str);
-                b41.b0(bw1Var).i(of6.M0(2131746049, null)).j();
-                return;
-            case 1:
-                bw1Var.getClass();
-                vz9Var.dismiss();
-                ol.g(str);
-                b41.b0(bw1Var).i(of6.M0(2131742838, null)).j();
-                return;
-            case 2:
-                vz9Var.dismiss();
-                ol.g(str);
-                b41.b0(bw1Var).i(of6.M0(2131752526, null)).j();
+                cw1 cw1Var = this.b;
+                if (cw1Var.getParentActivity() != null && cw1Var.getParentActivity() != null) {
+                    new p04(cw1Var, cw1Var.getParentActivity(), cw1Var.Da, this.c).show();
+                    cw1Var.M5(true);
+                    return;
+                }
                 return;
             default:
-                vz9Var.dismiss();
-                ol.g("@".concat(str));
-                b41.b0(bw1Var).i(of6.M0(2131743306, null)).j();
+                cw1 cw1Var2 = this.b;
+                uq1 uq1Var = new uq1(cw1Var2, cw1Var2, cw1Var2.getParentActivity(), cw1Var2.Da, this.c);
+                boolean X7 = cw1Var2.X7();
+                uq1Var.g0 = X7;
+                uq1Var.h = X7;
+                uq1Var.n0 = false;
+                cw1Var2.M5(false);
+                cw1Var2.showDialog(uq1Var);
                 return;
         }
     }

@@ -6,19 +6,19 @@ import com.google.android.gms.identitycredentials.GetCredentialRequest;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
-public final class mhe implements bf9, ofa, OnCompleteListener {
+public final class mhe implements cf9, pfa, OnCompleteListener {
     public final byte a;
     public final Object b;
 
-    public mhe(id4 id4Var, String[] strArr) {
+    public mhe(jd4 jd4Var, String[] strArr) {
         this.a = (byte) 0;
         this.b = strArr;
     }
 
     @Override
-    public final void a(hea heaVar, int i) {
+    public final void a(iea ieaVar, int i) {
         l3f l3fVar = (l3f) this.b;
-        l3fVar.h = (me1) heaVar;
+        l3fVar.h = (ne1) ieaVar;
         l3f.a(l3fVar, i);
     }
 
@@ -42,32 +42,32 @@ public final class mhe implements bf9, ofa, OnCompleteListener {
                 int i = hsd.a;
                 obtain.writeStrongBinder(zxeVar);
                 obtain.writeInt(1);
-                ((it5) obj3).writeToParcel(obtain, 0);
+                ((kt5) obj3).writeToParcel(obtain, 0);
                 ((x9e) ((hbf) obj).k()).a(obtain, 1);
                 return;
             default:
-                mv5 mv5Var = new mv5((TaskCompletionSource) obj2, (byte) 1);
-                uo uoVar = new uo(new sr2(-1, -1, 0, true), false);
-                uoVar.c = false;
+                ov5 ov5Var = new ov5((TaskCompletionSource) obj2, (byte) 1);
+                vo voVar = new vo(new tr2(-1, -1, 0, true), false);
+                voVar.c = false;
                 Parcel obtain2 = Parcel.obtain();
                 obtain2.writeInterfaceToken("com.google.android.gms.identitycredentials.internal.IIdentityCredentialService");
                 int i2 = zrd.a;
-                obtain2.writeStrongBinder(mv5Var);
+                obtain2.writeStrongBinder(ov5Var);
                 zrd.b(obtain2, (GetCredentialRequest) obj3);
-                zrd.b(obtain2, uoVar);
-                ((en5) ((gn5) ((vp5) obj).k())).a(obtain2, 1);
+                zrd.b(obtain2, voVar);
+                ((gn5) ((in5) ((xp5) obj).k())).a(obtain2, 1);
                 return;
         }
     }
 
     @Override
-    public final void b(hea heaVar) {
-        ii6 ii6Var = l3f.j;
-        ii6Var.b("onSessionStarting", new Object[0]);
+    public final void b(iea ieaVar) {
+        ki6 ki6Var = l3f.j;
+        ki6Var.b("onSessionStarting", new Object[0]);
         l3f l3fVar = (l3f) this.b;
-        l3fVar.h = (me1) heaVar;
+        l3fVar.h = (ne1) ieaVar;
         if (l3fVar.g != null) {
-            Log.w(ii6Var.a, ii6Var.d("Start a session while there's already an active session. Create a new one.", new Object[0]));
+            Log.w(ki6Var.a, ki6Var.d("Start a session while there's already an active session. Create a new one.", new Object[0]));
         }
         l3fVar.d();
         mbf mbfVar = l3fVar.c;
@@ -83,10 +83,10 @@ public final class mhe implements bf9, ofa, OnCompleteListener {
     }
 
     @Override
-    public final void c(hea heaVar, int i) {
+    public final void c(iea ieaVar, int i) {
         l3f.j.b("onSessionSuspended with reason = %d", Integer.valueOf(i));
         l3f l3fVar = (l3f) this.b;
-        l3fVar.h = (me1) heaVar;
+        l3fVar.h = (ne1) ieaVar;
         l3fVar.c();
         u2f.h(l3fVar.g);
         l3fVar.a.a(l3fVar.c.a(l3fVar.g, i), 225);
@@ -95,15 +95,15 @@ public final class mhe implements bf9, ofa, OnCompleteListener {
     }
 
     @Override
-    public final void d(hea heaVar) {
-        ((l3f) this.b).h = (me1) heaVar;
+    public final void d(iea ieaVar) {
+        ((l3f) this.b).h = (ne1) ieaVar;
     }
 
     @Override
-    public final void f(hea heaVar, boolean z) {
+    public final void f(iea ieaVar, boolean z) {
         l3f.j.b("onSessionResumed with wasSuspended = %b", Boolean.valueOf(z));
         l3f l3fVar = (l3f) this.b;
-        l3fVar.h = (me1) heaVar;
+        l3fVar.h = (ne1) ieaVar;
         l3fVar.c();
         u2f.h(l3fVar.g);
         eff b = l3fVar.c.b(l3fVar.g);
@@ -118,29 +118,29 @@ public final class mhe implements bf9, ofa, OnCompleteListener {
     }
 
     @Override
-    public final void j(hea heaVar, int i) {
+    public final void j(iea ieaVar, int i) {
         l3f l3fVar = (l3f) this.b;
-        l3fVar.h = (me1) heaVar;
+        l3fVar.h = (ne1) ieaVar;
         l3f.a(l3fVar, i);
     }
 
     @Override
-    public final void k(hea heaVar, int i) {
+    public final void k(iea ieaVar, int i) {
         l3f l3fVar = (l3f) this.b;
-        l3fVar.h = (me1) heaVar;
+        l3fVar.h = (ne1) ieaVar;
         l3f.a(l3fVar, i);
     }
 
     @Override
-    public final void m(defpackage.hea r10, java.lang.String r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mhe.m(hea, java.lang.String):void");
+    public final void m(defpackage.iea r10, java.lang.String r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mhe.m(iea, java.lang.String):void");
     }
 
     @Override
-    public final void o(hea heaVar, String str) {
+    public final void o(iea ieaVar, String str) {
         l3f.j.b("onSessionStarted with sessionId = %s", str);
         l3f l3fVar = (l3f) this.b;
-        l3fVar.h = (me1) heaVar;
+        l3fVar.h = (ne1) ieaVar;
         l3fVar.c();
         u7f u7fVar = l3fVar.g;
         u7fVar.f = str;
@@ -151,7 +151,7 @@ public final class mhe implements bf9, ofa, OnCompleteListener {
 
     @Override
     public final void onComplete(Task task) {
-        me1.h((me1) ((bhd) this.b).c, "joinApplication", task);
+        ne1.h((ne1) ((bhd) this.b).c, "joinApplication", task);
     }
 
     public mhe(Object obj, byte b) {

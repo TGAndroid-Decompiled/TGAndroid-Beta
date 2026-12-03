@@ -1,36 +1,20 @@
 package defpackage;
-public final class s83 {
-    public final r83 a;
-    public final r83 b;
-    public final double c;
+public enum s83 implements hv7 {
+    COLLECTION_UNKNOWN(0),
+    COLLECTION_SDK_NOT_INSTALLED(1),
+    COLLECTION_ENABLED(2),
+    COLLECTION_DISABLED(3),
+    COLLECTION_DISABLED_REMOTE(4),
+    COLLECTION_SAMPLED(5);
+    
+    public final byte a;
 
-    public s83(r83 r83Var, r83 r83Var2, double d) {
-        this.a = r83Var;
-        this.b = r83Var2;
-        this.c = d;
+    s83(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof s83) {
-                s83 s83Var = (s83) obj;
-                if (this.a != s83Var.a || this.b != s83Var.b || Double.compare(this.c, s83Var.c) != 0) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = this.b.hashCode();
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
-    }
-
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

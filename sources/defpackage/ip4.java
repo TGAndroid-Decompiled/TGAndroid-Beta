@@ -1,20 +1,16 @@
 package defpackage;
-public final class ip4 extends xy2 {
-    public Object a;
-    public int b;
-    public final jp4 c;
-    public Object d;
-    public fp4 e;
-
-    public ip4(jp4 jp4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = jp4Var;
-    }
+public final class ip4 extends yy2 {
+    public hp4 a;
+    public bu8 b;
+    public x11 c;
+    public boolean d;
+    public Object e;
+    public int f;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+        this.e = obj;
+        this.f |= Integer.MIN_VALUE;
+        return gte.a(null, null, false, this);
     }
 }

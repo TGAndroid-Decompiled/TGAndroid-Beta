@@ -1,12 +1,10 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class n57 {
-    public final TLRPC.Document a;
-    public final Object b;
+    public final String a;
+    public final long b;
 
-    public n57(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    public n57(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

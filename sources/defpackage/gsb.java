@@ -1,8 +1,12 @@
 package defpackage;
+public interface gsb {
+    int getBottom();
 
-import android.text.Layout;
-public interface gsb extends fsb {
-    Layout getStaticTextLayout();
+    int getTop();
 
-    CharSequence getText();
+    float getX();
+
+    float getY();
+
+    void invalidate();
 }

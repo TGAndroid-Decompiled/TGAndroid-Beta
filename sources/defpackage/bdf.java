@@ -6,50 +6,50 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 public final class bdf implements wbf {
-    public final e66 a;
+    public final g66 a;
     public final sbf b;
 
     public bdf(Context context, sbf sbfVar) {
         this.b = sbfVar;
-        o61 o61Var = o61.e;
-        fbc.b(context);
-        dbc c = fbc.a().c(o61Var);
-        if (o61.d.contains(new q54("json"))) {
-            new e66(new r9f(c, (byte) 2));
+        p61 p61Var = p61.e;
+        gbc.b(context);
+        ebc c = gbc.a().c(p61Var);
+        if (p61.d.contains(new r54("json"))) {
+            new g66(new r9f(c, (byte) 2));
         }
-        this.a = new e66(new r9f(c, (byte) 3));
+        this.a = new g66(new r9f(c, (byte) 3));
     }
 
     @Override
-    public final void a(pib pibVar) {
+    public final void a(qib qibVar) {
         ijd ijdVar;
-        wv7 wv7Var;
+        xv7 xv7Var;
         sbf sbfVar = this.b;
         sbfVar.getClass();
-        ebc ebcVar = (ebc) this.a.get();
+        fbc fbcVar = (fbc) this.a.get();
         sbfVar.getClass();
         qdf qdfVar = qdf.n;
-        myd mydVar = (myd) pibVar.b;
-        ((w3f) pibVar.c).h = false;
-        w3f w3fVar = (w3f) pibVar.c;
+        myd mydVar = (myd) qibVar.b;
+        ((w3f) qibVar.c).h = false;
+        w3f w3fVar = (w3f) qibVar.c;
         w3fVar.f = Boolean.FALSE;
         mydVar.b = new w7f(w3fVar);
         try {
             qdf.O3();
             mxe mxeVar = new mxe(mydVar);
-            a29 a29Var = new a29();
-            qdfVar.m(a29Var);
-            HashMap hashMap = new HashMap(a29Var.a);
-            HashMap hashMap2 = new HashMap(a29Var.b);
+            b29 b29Var = new b29();
+            qdfVar.m(b29Var);
+            HashMap hashMap = new HashMap(b29Var.a);
+            HashMap hashMap2 = new HashMap(b29Var.b);
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             try {
                 ijdVar = new ijd(byteArrayOutputStream, hashMap, hashMap2);
-                wv7Var = (wv7) hashMap.get(mxe.class);
+                xv7Var = (xv7) hashMap.get(mxe.class);
             } catch (IOException unused) {
             }
-            if (wv7Var != null) {
-                wv7Var.a(mxeVar, ijdVar);
-                ebcVar.a(new ma0(null, byteArrayOutputStream.toByteArray(), vr8.b, null), new jnb((byte) 20));
+            if (xv7Var != null) {
+                xv7Var.a(mxeVar, ijdVar);
+                fbcVar.a(new na0(null, byteArrayOutputStream.toByteArray(), wr8.b, null), new knb((byte) 20));
                 return;
             }
             throw new RuntimeException("No encoder for ".concat(String.valueOf(mxe.class)));

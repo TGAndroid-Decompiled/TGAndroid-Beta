@@ -1,33 +1,157 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class lkc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public mkc b;
-    public byte c;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class lkc extends TextureView implements TextureView.SurfaceTextureListener {
+    public mlc a;
+    public mi4 b;
+    public final jb9 c;
+    public int d;
+    public int e;
+    public vdb f;
+    public kkc h;
+    public int n;
+    public int r;
+    public rm0 s;
+
+    public lkc(mlc mlcVar, Context context) {
+        super(context);
+        this.c = new Object();
+        this.a = mlcVar;
+        setSurfaceTextureListener(this);
+    }
+
+    public final void a(float f, float f2, float f3, float f4) {
+        jb9 jb9Var = this.c;
+        jb9Var.a = f;
+        jb9Var.b = f2;
+        jb9Var.c = f3;
+        jb9Var.d = f4;
+    }
+
+    public Bitmap getUiBlurBitmap() {
+        wm0 wm0Var;
+        mi4 mi4Var = this.b;
+        if (mi4Var == null || (wm0Var = mi4Var.J) == null) {
+            return null;
+        }
+        synchronized (wm0Var.n) {
+            if (!wm0Var.q) {
+                return null;
+            }
+            return wm0Var.p;
+        }
+    }
+
+    public int getVideoHeight() {
+        return this.e;
+    }
+
+    public int getVideoWidth() {
+        return this.d;
+    }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int i3;
+        if (this.b == null && surfaceTexture != null && this.a != null) {
+            mi4 mi4Var = new mi4(surfaceTexture, new dzb(this, (byte) 9), this.f, this.s, i, i2);
+            this.b = mi4Var;
+            mi4Var.f(this.n, this.r);
+            mi4 mi4Var2 = this.b;
+            rm0 rm0Var = this.s;
+            wm0 wm0Var = mi4Var2.J;
+            if (wm0Var != null) {
+                rm0 rm0Var2 = wm0Var.t;
+                if (rm0Var2 != null && rm0Var2.m != null) {
+                    rm0Var2.m = null;
+                }
+                wm0Var.t = rm0Var;
+                if (rm0Var != null && rm0Var.m != wm0Var) {
+                    rm0Var.m = wm0Var;
+                    rm0Var.d();
+                }
+            }
+            int i4 = this.d;
+            if (i4 != 0 && (i3 = this.e) != 0) {
+                mi4 mi4Var3 = this.b;
+                mi4Var3.getClass();
+                mi4Var3.postRunnable(new ii4(mi4Var3, i4, i3, (byte) 0));
+            }
+            this.b.b(true, true, false);
+            kkc kkcVar = this.h;
+            if (kkcVar != null) {
+                kkcVar.a(this.b);
+            }
         }
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (!TextUtils.isEmpty(this.a)) {
-            outputSerializedData.writeString(this.a);
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        mi4 mi4Var = this.b;
+        if (mi4Var != null) {
+            mi4Var.postRunnable(new ki4(mi4Var, (byte) 0));
+            this.b = null;
+            return true;
         }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        mi4 mi4Var = this.b;
+        if (mi4Var != null) {
+            mi4Var.postRunnable(new ii4(mi4Var, i, i2, (byte) 1));
+            this.b.b(false, true, false);
+            this.b.postRunnable(new byb(this, (byte) 18));
+        }
+    }
+
+    public void setDelegate(kkc kkcVar) {
+        this.h = kkcVar;
+        mi4 mi4Var = this.b;
+        if (mi4Var != null) {
+            if (kkcVar == null) {
+                mi4Var.c(null);
+            } else {
+                kkcVar.a(mi4Var);
+            }
+        }
+    }
+
+    public void setHDRInfo(vdb vdbVar) {
+        this.f = vdbVar;
+        mi4 mi4Var = this.b;
+        if (mi4Var != null) {
+            mi4Var.postRunnable(new ji4(mi4Var, vdbVar, (byte) 0));
+        }
+    }
+
+    @Override
+    public void setTransform(Matrix matrix) {
+        super.setTransform(matrix);
+        mi4 mi4Var = this.b;
+        if (mi4Var != null) {
+            int width = getWidth();
+            int height = getHeight();
+            wm0 wm0Var = mi4Var.J;
+            if (wm0Var != null) {
+                Matrix matrix2 = wm0Var.v;
+                matrix.invert(matrix2);
+                float f = width;
+                float f2 = height;
+                matrix2.preScale(f, f2);
+                matrix2.postScale(1.0f / f, 1.0f / f2);
+                wm0Var.c(matrix2);
+                mi4Var.b(false, false, false);
+            }
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

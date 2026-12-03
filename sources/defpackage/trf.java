@@ -54,13 +54,13 @@ public final class trf implements asf {
 
     @Override
     public final boolean f(Object obj) {
-        wt2.u(obj);
+        zt2.u(obj);
         throw null;
     }
 
     @Override
     public final void g(Object obj, gxd gxdVar) {
-        wt2.u(obj);
+        zt2.u(obj);
         throw null;
     }
 

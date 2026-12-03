@@ -1,16 +1,55 @@
 package defpackage;
 
-import android.widget.EditText;
-import java.lang.ref.WeakReference;
-public final class d14 extends gz3 {
-    public final WeakReference a;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class d14 extends wqe {
+    public final c14 a;
 
-    public d14(EditText editText) {
-        this.a = new WeakReference(editText);
+    public d14(TextView textView) {
+        this.a = new c14(textView);
     }
 
     @Override
-    public final void a() {
-        e14.a((EditText) this.a.get(), 1);
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        boolean z;
+        if (kz3.j != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z) {
+            return inputFilterArr;
+        }
+        return this.a.a(inputFilterArr);
+    }
+
+    @Override
+    public final void b(boolean z) {
+        boolean z2;
+        if (kz3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z2) {
+            return;
+        }
+        this.a.b(z);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        boolean z2;
+        if (kz3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        c14 c14Var = this.a;
+        if (!z2) {
+            c14Var.c = z;
+        } else {
+            c14Var.c(z);
+        }
     }
 }

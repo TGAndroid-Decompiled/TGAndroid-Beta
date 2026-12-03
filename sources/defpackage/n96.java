@@ -1,29 +1,29 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class n96 extends EditText {
+public final class n96 implements Runnable {
     public final byte a;
+    public final u96 b;
 
-    public n96(Context context, byte b) {
-        super(context);
+    public n96(u96 u96Var, byte b) {
         this.a = b;
+        this.b = u96Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        u96 u96Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                l11.u(u96Var.getParentActivity(), qf6.M0(2131745868, null));
+                return;
+            case 1:
+                u96Var.r.d.requestFocus();
+                pl.G3(u96Var.r.d);
+                return;
             default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                u96Var.r.d.clearFocus();
+                pl.v1(u96Var.r.d);
+                return;
         }
     }
 }

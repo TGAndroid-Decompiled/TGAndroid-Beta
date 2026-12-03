@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class w28 {
+public interface w28 {
 }

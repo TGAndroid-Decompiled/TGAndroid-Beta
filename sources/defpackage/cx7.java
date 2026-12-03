@@ -1,4 +1,8 @@
 package defpackage;
-public interface cx7 {
-    yx2 a(yx2 yx2Var);
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface cx7 {
+    w66 value();
 }

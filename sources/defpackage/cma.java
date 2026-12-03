@@ -1,34 +1,52 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class cma implements qg5 {
-    public final toa a;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class cma extends zc9 {
+    public final wla a;
 
-    public cma(toa toaVar) {
-        this.a = toaVar;
+    public cma(wla wlaVar) {
+        this.a = wlaVar;
     }
 
     @Override
-    public final void a(rg5 rg5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        rg5Var.presentFragment(new bw1(bundle), true);
-        gna gnaVar = this.a.S;
-        e eVar = gnaVar.r.y1;
-        if (gnaVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(gnaVar.n, true);
-            gnaVar.n = 0;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+        boolean z;
+        boolean z2;
+        if (view instanceof yoa) {
+            yoa yoaVar = (yoa) view;
+            wla wlaVar = this.a;
+            wlaVar.n.getClass();
+            int S = RecyclerView.S(yoaVar);
+            int i = wlaVar.r.J;
+            boolean z3 = true;
+            if (S < i) {
+                z = true;
+            } else {
+                z = false;
+            }
+            yoaVar.b0 = z;
+            int i2 = S % i;
+            if (i2 == 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            yoaVar.W = z2;
+            if (i2 != i - 1) {
+                z3 = false;
+            }
+            yoaVar.a0 = z3;
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
         }
-        gnaVar.d.clear();
-        gnaVar.e = false;
-        gnaVar.h = false;
-        gnaVar.E(0L);
-        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(gnaVar.F()));
-        if (X1 != null) {
-            eVar.getMessagesController().e3(X1, eVar.getClassGuid(), true, null);
-        }
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

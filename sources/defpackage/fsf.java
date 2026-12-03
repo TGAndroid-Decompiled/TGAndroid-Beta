@@ -11,11 +11,11 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.internal.BinderWrapper;
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicLong;
-public final class fsf extends m35 {
-    public static final ii6 X = new ii6("CastClientImpl", null);
+public final class fsf extends o35 {
+    public static final ki6 X = new ki6("CastClientImpl", null);
     public static final Object Y = new Object();
     public static final Object Z = new Object();
-    public is F;
+    public js F;
     public final CastDevice G;
     public final btf H;
     public final HashMap I;
@@ -34,8 +34,8 @@ public final class fsf extends m35 {
     public Bundle V;
     public final HashMap W;
 
-    public fsf(Context context, Looper looper, yf4 yf4Var, CastDevice castDevice, btf btfVar, Bundle bundle, t35 t35Var, u35 u35Var) {
-        super(10, yf4Var, t35Var, u35Var, context, looper);
+    public fsf(Context context, Looper looper, ag4 ag4Var, CastDevice castDevice, btf btfVar, Bundle bundle, v35 v35Var, w35 w35Var) {
+        super(10, ag4Var, v35Var, w35Var, context, looper);
         this.G = castDevice;
         this.H = btfVar;
         this.J = bundle;
@@ -61,12 +61,12 @@ public final class fsf extends m35 {
     }
 
     public final void C(int i, long j) {
-        ih0 ih0Var;
+        jh0 jh0Var;
         synchronized (this.W) {
-            ih0Var = (ih0) this.W.remove(Long.valueOf(j));
+            jh0Var = (jh0) this.W.remove(Long.valueOf(j));
         }
-        if (ih0Var != null) {
-            ih0Var.a(new Status(i, null, null, null));
+        if (jh0Var != null) {
+            jh0Var.a(new Status(i, null, null, null));
         }
     }
 
@@ -98,8 +98,8 @@ public final class fsf extends m35 {
     @Override
     public final void c() {
         Object[] objArr = {this.K, Boolean.valueOf(q())};
-        ii6 ii6Var = X;
-        ii6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
+        ki6 ki6Var = X;
+        ki6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
         orf orfVar = this.K;
         fsf fsfVar = null;
         this.K = null;
@@ -125,12 +125,12 @@ public final class fsf extends m35 {
                         super.c();
                     }
                 } catch (RemoteException | IllegalStateException e) {
-                    ii6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
+                    ki6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
                 }
                 return;
             }
         }
-        ii6Var.b("already disposed, so short-circuiting", new Object[0]);
+        ki6Var.b("already disposed, so short-circuiting", new Object[0]);
     }
 
     @Override
@@ -185,8 +185,8 @@ public final class fsf extends m35 {
     }
 
     @Override
-    public final void s(ru2 ru2Var) {
-        super.s(ru2Var);
+    public final void s(su2 su2Var) {
+        super.s(su2Var);
         B();
     }
 

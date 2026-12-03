@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class t implements f2d {
+public final class t implements g2d {
     public final ThemeEditorView a;
 
     public t(ThemeEditorView themeEditorView) {
@@ -46,7 +46,7 @@ public final class t implements f2d {
         if (bitmap != null) {
             wtb.e0 = new BitmapDrawable(bitmap);
             wtb.v1(vtbVar, false, false, false);
-            int[] q = ol.q(wtb.e0);
+            int[] q = pl.q(wtb.e0);
             int i = q[0];
             wtb.b0 = i;
             wtb.W = i;
@@ -55,7 +55,7 @@ public final class t implements f2d {
             wtb.a0 = i2;
             wtb.h();
             wtb.g(wtb.d0);
-            ds7.e().k(ds7.C4, new Object[0]);
+            es7.e().k(es7.C4, new Object[0]);
             return;
         }
         wtb.e0 = null;

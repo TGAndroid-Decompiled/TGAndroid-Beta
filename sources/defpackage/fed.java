@@ -17,7 +17,7 @@ public abstract class fed {
 
     public abstract void b(RuntimeException runtimeException);
 
-    public abstract void c(pib pibVar, boolean z);
+    public abstract void c(qib qibVar, boolean z);
 
     public abstract void d(cdd cddVar);
 }

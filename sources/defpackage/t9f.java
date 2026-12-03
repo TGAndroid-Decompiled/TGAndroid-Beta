@@ -9,14 +9,14 @@ public abstract class t9f {
     public static InvocationHandler a() {
         ClassLoader classLoader;
         if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = so.v();
+            classLoader = to.v();
         } else {
             try {
                 Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
                 declaredMethod.setAccessible(true);
                 classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
             } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                jnb.h(e);
+                knb.h(e);
                 return null;
             }
         }

@@ -30,13 +30,13 @@ public abstract class cqf extends qof {
         try {
             return method.invoke(cqfVar, objArr);
         } catch (IllegalAccessException e) {
-            qkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
+            rkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
             if (!(cause instanceof RuntimeException)) {
                 if (!(cause instanceof Error)) {
-                    qkc.f("Unexpected exception thrown by generated accessor method.", cause);
+                    rkc.f("Unexpected exception thrown by generated accessor method.", cause);
                     return null;
                 }
                 throw ((Error) cause);
@@ -58,7 +58,7 @@ public abstract class cqf extends qof {
                 Class.forName(cls.getName(), true, cls.getClassLoader());
                 cqfVar = (cqf) map.get(cls);
             } catch (ClassNotFoundException e) {
-                xt3.f("Class initialization cannot fail.", e);
+                yt3.f("Class initialization cannot fail.", e);
                 return null;
             }
         }
@@ -69,10 +69,10 @@ public abstract class cqf extends qof {
                     map.put(cls, cqfVar2);
                     return cqfVar2;
                 }
-                jnb.c();
+                knb.c();
                 return null;
             } catch (InstantiationException e2) {
-                bqa.k(e2);
+                cqa.k(e2);
                 return null;
             }
         }
@@ -86,7 +86,7 @@ public abstract class cqf extends qof {
             if (d >= 0) {
                 return d;
             }
-            jnb.g(cn9.k(d, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(d, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & Integer.MAX_VALUE;
@@ -96,7 +96,7 @@ public abstract class cqf extends qof {
                 this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
                 return d2;
             }
-            jnb.g(cn9.k(d2, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(d2, "serialized size must be non-negative, was "));
             return 0;
         }
         return i;
@@ -148,7 +148,7 @@ public abstract class cqf extends qof {
             if (d >= 0) {
                 return d;
             }
-            jnb.g(cn9.k(d, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(d, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & Integer.MAX_VALUE;
@@ -160,7 +160,7 @@ public abstract class cqf extends qof {
             this.zzd = (this.zzd & Integer.MIN_VALUE) | d2;
             return d2;
         }
-        jnb.g(cn9.k(d2, "serialized size must be non-negative, was "));
+        knb.g(ep9.j(d2, "serialized size must be non-negative, was "));
         return 0;
     }
 

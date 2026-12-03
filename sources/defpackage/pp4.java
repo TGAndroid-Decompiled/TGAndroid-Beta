@@ -1,20 +1,19 @@
 package defpackage;
-public final class pp4 extends xy2 {
+public final class pp4 extends yy2 {
     public qp4 a;
     public Object b;
-    public Object c;
-    public final qp4 d;
-    public int e;
+    public final qp4 c;
+    public int d;
 
-    public pp4(qp4 qp4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.d = qp4Var;
+    public pp4(qp4 qp4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = qp4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.c(null, this);
     }
 }

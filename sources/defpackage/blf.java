@@ -27,8 +27,8 @@ public final class blf extends cqf {
                 }
                 return new cqf();
             }
-            jj5 jj5Var = jj5.w;
-            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", jj5Var, "zzf", jj5Var});
+            lj5 lj5Var = lj5.w;
+            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", lj5Var, "zzf", lj5Var});
         }
         return (byte) 1;
     }

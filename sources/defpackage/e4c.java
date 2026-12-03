@@ -1,45 +1,27 @@
 package defpackage;
-
-import android.content.SharedPreferences;
 public final class e4c implements Runnable {
     public final byte a;
-    public final p4c b;
+    public final q4c b;
+    public final long c;
 
-    public e4c(p4c p4cVar, byte b) {
+    public e4c(q4c q4cVar, long j, byte b) {
         this.a = b;
-        this.b = p4cVar;
+        this.b = q4cVar;
+        this.c = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        p4c p4cVar = this.b;
+        long j = this.c;
+        q4c q4cVar = this.b;
         switch (b) {
             case 0:
-                ds7 f = ds7.f(p4cVar.currentAccount);
-                int i = yg7.s5;
-                f.k(2, 512);
+                q4cVar.c.put(j, 0);
+                q4cVar.getNotificationCenter().k(323, Long.valueOf(j), Boolean.FALSE);
                 return;
             default:
-                p4cVar.a.b();
-                p4cVar.b.b();
-                p4cVar.d.clear();
-                SharedPreferences.Editor edit = p4cVar.getUserConfig().j().edit();
-                for (String str : p4cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
+                q4cVar.n(0, j, false);
                 return;
         }
     }

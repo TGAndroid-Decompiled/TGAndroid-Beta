@@ -18,7 +18,7 @@ public final class zgd {
     public final Object d = new Object();
     public final Object f = new Object();
     public final ArrayList g = new ArrayList();
-    public final s63 c = new s63(this, (byte) 2);
+    public final t63 c = new t63(this, (byte) 2);
 
     public zgd(ContentResolver contentResolver, Uri uri) {
         this.a = contentResolver;

@@ -1,13 +1,19 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ee9 extends c4 {
-    public static final Parcelable.Creator<ee9> CREATOR = new i17((byte) 14);
+import java.io.Serializable;
+import java.util.regex.Pattern;
+public final class ee9 implements Serializable {
+    public final Pattern a;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        v4f.s(parcel, v4f.r(parcel, 20293));
+    public ee9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
+    }
+
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

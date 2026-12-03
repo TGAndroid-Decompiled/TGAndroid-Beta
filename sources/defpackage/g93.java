@@ -1,15 +1,8 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-public interface g93 extends y83 {
-    void addTransferListener(s8c s8cVar);
+import java.io.Closeable;
+public interface g93 extends Closeable {
+    long position();
 
-    void close();
-
-    Map getResponseHeaders();
-
-    Uri getUri();
-
-    long open(m93 m93Var);
+    void m10position();
 }

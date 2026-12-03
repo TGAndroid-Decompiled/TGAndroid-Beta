@@ -50,7 +50,7 @@ public final class m9 implements Runnable {
                                 } else {
                                     activity.recreate();
                                 }
-                                handler.post(new ov4(application, o9Var, (byte) 2));
+                                handler.post(new qv4(application, o9Var, (byte) 2));
                                 return;
                             }
                         } catch (Throwable unused) {
@@ -62,19 +62,19 @@ public final class m9 implements Runnable {
                 return;
             case 1:
                 int i2 = ChatActivityEnterView.Y7;
-                ol.L3(activity);
+                pl.M3(activity);
                 return;
             case 2:
-                k11.u(activity, "https://promote.telegram.org/guidelines");
+                l11.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 3:
-                k11.u(activity, "https://promote.telegram.org/guidelines");
+                l11.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 4:
-                k11.u(activity, "https://promote.telegram.org/guidelines");
+                l11.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             default:
-                k11.u(activity, of6.M0(2131744609, null));
+                l11.u(activity, qf6.M0(2131744607, null));
                 return;
         }
     }

@@ -1,26 +1,20 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class q2a extends ed9 {
-    public final byte a;
-    public final yk3 b;
+import android.app.Activity;
+public final class q2a extends zi5 {
+    public final zk3 f0;
 
-    public q2a(yk3 yk3Var, byte b) {
-        this.a = b;
-        this.b = yk3Var;
+    public q2a(zk3 zk3Var, mc9 mc9Var, Activity activity, int i) {
+        super(mc9Var, activity, i);
+        this.f0 = zk3Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        yk3 yk3Var = this.b;
-        switch (b) {
-            case 0:
-                yk3Var.S();
-                return;
-            default:
-                yk3Var.S();
-                return;
-        }
+    public final void O(boolean z) {
+        super.O(z);
+        m2a m2aVar = this.f0.v0;
+        m2aVar.e(false, z);
+        m2aVar.d.setText(qf6.M0(2131747885, null));
+        m2aVar.e.setVisibility(8);
     }
 }

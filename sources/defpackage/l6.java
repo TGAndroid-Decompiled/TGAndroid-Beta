@@ -79,13 +79,13 @@ public final class l6 implements Runnable {
             num2 = num;
         }
         if (actionBarLayout.I != null && num != null && num2 != null) {
-            int f3 = lo2.f(yze.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), num.intValue(), num2.intValue());
+            int f3 = mo2.f(yze.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), num.intValue(), num2.intValue());
             k6 k6Var = actionBarLayout.H;
             if (k6Var != null && k6Var.sheetsStack != null) {
                 for (int i = 0; i < actionBarLayout.H.sheetsStack.size(); i++) {
-                    xg0 xg0Var = actionBarLayout.H.sheetsStack.get(i);
-                    if (xg0Var.w()) {
-                        f3 = xg0Var.e(f3);
+                    yg0 yg0Var = actionBarLayout.H.sheetsStack.get(i);
+                    if (yg0Var.w()) {
+                        f3 = yg0Var.e(f3);
                     }
                 }
             }
@@ -95,7 +95,7 @@ public final class l6 implements Runnable {
             if (z2) {
                 interpolation = actionBarLayout.N.getInterpolation(actionBarLayout.L0);
             } else {
-                interpolation = j63.h.getInterpolation(actionBarLayout.L0);
+                interpolation = k63.h.getInterpolation(actionBarLayout.L0);
             }
         } else {
             interpolation = actionBarLayout.M.getInterpolation(actionBarLayout.L0);
@@ -110,8 +110,8 @@ public final class l6 implements Runnable {
                 actionBarLayout.s.setScaleY(f4);
                 if (actionBarLayout.K != null) {
                     float f5 = 1.0f - interpolation;
-                    actionBarLayout.s.setTranslationY(ol.M(40.0f) * f5);
-                    actionBarLayout.K.setTranslationY((-ol.M(70.0f)) * f5);
+                    actionBarLayout.s.setTranslationY(pl.M(40.0f) * f5);
+                    actionBarLayout.K.setTranslationY((-pl.M(70.0f)) * f5);
                     float f6 = (interpolation * 0.05f) + 0.95f;
                     actionBarLayout.K.setScaleX(f6);
                     actionBarLayout.K.setScaleY(f6);
@@ -121,7 +121,7 @@ public final class l6 implements Runnable {
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();
             } else {
-                bVar.setTranslationX((1.0f - interpolation) * ol.M(48.0f));
+                bVar.setTranslationX((1.0f - interpolation) * pl.M(48.0f));
             }
         } else {
             float f7 = 1.0f - interpolation;
@@ -139,7 +139,7 @@ public final class l6 implements Runnable {
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();
             } else {
-                bVar2.setTranslationX(ol.M(48.0f) * interpolation);
+                bVar2.setTranslationX(pl.M(48.0f) * interpolation);
             }
         }
         if (actionBarLayout.L0 < 1.0f) {

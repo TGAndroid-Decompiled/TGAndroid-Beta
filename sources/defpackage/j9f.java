@@ -4,10 +4,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 public abstract class j9f {
-    public static unc a(View view, wnc wncVar) {
-        unc uncVar = wncVar.b;
-        if (uncVar != null) {
-            return uncVar;
+    public static vnc a(View view, xnc xncVar) {
+        vnc vncVar = xncVar.b;
+        if (vncVar != null) {
+            return vncVar;
         }
         View rootView = view.getRootView();
         if (view != rootView) {
@@ -15,22 +15,22 @@ public abstract class j9f {
                 return null;
             }
             ViewGroup viewGroup = (ViewGroup) rootView;
-            unc uncVar2 = (unc) viewGroup.getTag(2131296698);
-            if (uncVar2 == null) {
-                no4 no4Var = new no4(viewGroup.getContext());
-                unc uncVar3 = new unc(no4Var);
-                viewGroup.setTag(2131296698, uncVar3);
+            vnc vncVar2 = (vnc) viewGroup.getTag(2131296698);
+            if (vncVar2 == null) {
+                po4 po4Var = new po4(viewGroup.getContext());
+                vnc vncVar3 = new vnc(po4Var);
+                viewGroup.setTag(2131296698, vncVar3);
                 if (viewGroup instanceof FrameLayout) {
-                    viewGroup.addView(no4Var, new FrameLayout.LayoutParams(1, 1, 17));
+                    viewGroup.addView(po4Var, new FrameLayout.LayoutParams(1, 1, 17));
                 } else {
-                    viewGroup.addView(no4Var, new ViewGroup.LayoutParams(1, 1));
+                    viewGroup.addView(po4Var, new ViewGroup.LayoutParams(1, 1));
                 }
-                uncVar2 = uncVar3;
+                vncVar2 = vncVar3;
             }
-            wncVar.b = uncVar2;
-            return uncVar2;
+            xncVar.b = vncVar2;
+            return vncVar2;
         }
-        nf6.i("Cannot add OnPostDrawListener to root view");
+        pf6.i("Cannot add OnPostDrawListener to root view");
         return null;
     }
 }

@@ -1,8 +1,12 @@
 package defpackage;
-public interface c16 {
-    void b(z30 z30Var, Object obj);
+public interface c16 extends a16, cv4 {
+    boolean isExternal();
 
-    Object c(prf prfVar);
+    boolean isInfix();
 
-    aea d();
+    boolean isInline();
+
+    boolean isOperator();
+
+    boolean isSuspend();
 }

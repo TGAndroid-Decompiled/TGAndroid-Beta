@@ -1,32 +1,100 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class oe0 {
-    public static ExecutorService a;
-    public static final int[] b = {16842755, 16843041, 16843093, 16843097, 16843551, 16843754, 16843771, 16843778, 16843779};
-    public static final int[] c = {16842755, 16843189, 16843190, 16843556, 16843557, 16843558, 16843866, 16843867};
-    public static final int[] d = {16842755, 16843780, 16843781, 16843782, 16843783, 16843784, 16843785, 16843786, 16843787, 16843788, 16843789, 16843979, 16843980, 16844062};
-    public static final int[] e = {16842755, 16843781, 16844062};
-    public static final int[] f = {16843161};
-    public static final int[] g = {16842755, 16843213};
-    public static final int[] h = {16843073, 16843160, 16843198, 16843199, 16843200, 16843486, 16843487, 16843488};
-    public static final int[] i = {16843490};
-    public static final int[] j = {16843486, 16843487, 16843488, 16843489};
-    public static final int[] k = {16842788, 16843073, 16843488, 16843992};
-    public static final int[] l = {16843489, 16843781, 16843892, 16843893};
+import android.app.Activity;
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class oe0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
+    public static final oe0 e = new oe0();
+    public final AtomicBoolean a = new AtomicBoolean();
+    public final AtomicBoolean b = new AtomicBoolean();
+    public final ArrayList c = new ArrayList();
+    public boolean d = false;
 
-    public static synchronized Executor a() {
-        ExecutorService executorService;
-        synchronized (oe0.class) {
-            executorService = a;
-            if (executorService == null) {
-                String str = gic.a;
-                executorService = Executors.newSingleThreadExecutor(new gt2("ExoPlayer:BackgroundExecutor", (byte) 1));
-                a = executorService;
+    public static void b(Application application) {
+        oe0 oe0Var = e;
+        synchronized (oe0Var) {
+            if (!oe0Var.d) {
+                application.registerActivityLifecycleCallbacks(oe0Var);
+                application.registerComponentCallbacks(oe0Var);
+                oe0Var.d = true;
             }
         }
-        return executorService;
+    }
+
+    public final void a(ne0 ne0Var) {
+        synchronized (e) {
+            this.c.add(ne0Var);
+        }
+    }
+
+    public final void c(boolean z) {
+        synchronized (e) {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ne0) obj).a(z);
+            }
+        }
+    }
+
+    @Override
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        boolean compareAndSet = this.a.compareAndSet(true, false);
+        this.b.set(true);
+        if (compareAndSet) {
+            c(false);
+        }
+    }
+
+    @Override
+    public final void onTrimMemory(int i) {
+        if (i == 20 && this.a.compareAndSet(false, true)) {
+            this.b.set(true);
+            c(true);
+        }
+    }
+
+    @Override
+    public final void onLowMemory() {
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

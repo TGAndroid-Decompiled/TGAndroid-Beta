@@ -1,18 +1,23 @@
 package defpackage;
-public final class fx9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
 
-    static {
-        String str = gic.a;
-        c = "0";
-        d = "1";
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class fx9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
+
+    public fx9(List list) {
+        this.a = list;
     }
 
-    public fx9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
     }
 }

@@ -1,12 +1,9 @@
 package defpackage;
-public enum ci6 implements u19 {
-    REASON_UNKNOWN(0),
-    MESSAGE_TOO_OLD(1),
-    CACHE_FULL(2),
-    PAYLOAD_TOO_BIG(3),
-    MAX_RETRIES_REACHED(4),
-    INVALID_PAYLOD(5),
-    SERVER_ERROR(6);
+public enum ci6 implements hv7 {
+    LOG_ENVIRONMENT_UNKNOWN(0),
+    LOG_ENVIRONMENT_AUTOPUSH(1),
+    LOG_ENVIRONMENT_STAGING(2),
+    LOG_ENVIRONMENT_PROD(3);
     
     public final byte a;
 

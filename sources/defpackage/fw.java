@@ -1,63 +1,178 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import org.telegram.ui.o;
-public final class fw extends HorizontalScrollView {
-    public final rm5 a;
-    public final gw b;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Trace;
+import android.util.SparseIntArray;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
+public final class fw implements Runnable {
+    public static final fw b = new fw((byte) 14);
+    public final byte a;
 
-    public fw(gw gwVar, Activity activity, rm5 rm5Var) {
-        super(activity);
-        this.b = gwVar;
-        this.a = rm5Var;
+    public fw(yt8 yt8Var, int i) {
+        this.a = (byte) 1;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
-        this.b.e.getMeasuredWidth();
-        getMeasuredWidth();
-        Typeface typeface = ol.a;
-        return onInterceptTouchEvent;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        vob vobVar = this.b.e;
-        vobVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), vobVar.getMeasuredHeight());
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        rm5 rm5Var = this.a;
-        if (rm5Var.d != null) {
-            rm5Var.d = null;
-            rm5Var.f = null;
+    public final void run() {
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                return;
+            case 6:
+                ArrayList arrayList = xq3.j;
+                if (arrayList != null && !arrayList.isEmpty()) {
+                    ArrayList arrayList2 = xq3.j;
+                    xq3.j = null;
+                    if (xq3.k == null) {
+                        int max = Math.max(1, Runtime.getRuntime().availableProcessors());
+                        ?? obj = new Object();
+                        obj.a = new ArrayList(10);
+                        obj.b = new SparseIntArray();
+                        obj.c = new ArrayList(10);
+                        obj.i = new p1(obj, (byte) 26);
+                        obj.d = max;
+                        obj.f = Utilities.b.nextInt();
+                        xq3.k = obj;
+                    }
+                    Utilities.e.b(new af(arrayList2, (byte) 4));
+                    return;
+                }
+                xq3.j = null;
+                return;
+            case 7:
+                try {
+                    int i = l7c.a;
+                    Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
+                    if (kz3.j == null) {
+                        z = false;
+                    }
+                    if (z) {
+                        kz3.a().c();
+                    }
+                    Trace.endSection();
+                    return;
+                } catch (Throwable th) {
+                    int i2 = l7c.a;
+                    Trace.endSection();
+                    throw th;
+                }
+            case 8:
+                return;
+            case 9:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                return;
+            case 10:
+                Utilities.b.nextInt();
+                z45[] z45VarArr = ocb.a;
+                es7.f(ygc.t0).k(2, 0);
+                pl.f3(ocb.o, 1000L);
+                LaunchActivity.Q().getFragmentView();
+                return;
+            case 11:
+                wtb.j = false;
+                wtb.l(false);
+                return;
+            case 12:
+                wtb.k = false;
+                wtb.l(true);
+                return;
+            case 13:
+                hrc hrcVar = hrc.U;
+                if (hrcVar != null) {
+                    grc grcVar = hrcVar.b;
+                    int i3 = grc.h;
+                    pl.r(grcVar.f.O);
+                    return;
+                }
+                return;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            default:
+                return;
         }
-        this.b.a();
-        yrb yrbVar = ((o) rm5Var).Q0;
-        if (yrbVar != null && yrbVar.w()) {
-            yrbVar.v();
-        }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - ol.M(36.0f)) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    public fw(p73 p73Var, String str, Bundle bundle, byte b2) {
+        this.a = b2;
     }
 
-    @Override
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        o.R(this.a);
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
+    public fw(Binder binder, Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public fw(Object obj, byte b2) {
+        this.a = b2;
+    }
+
+    public fw(byte b2) {
+        this.a = b2;
+    }
+
+    public fw(p73 p73Var, int i, Bundle bundle) {
+        this.a = (byte) 2;
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i() {
+    }
+
+    private final void j() {
+    }
+
+    private final void k() {
+    }
+
+    private final void l() {
+    }
+
+    private final void m() {
+    }
+
+    private final void n() {
+    }
+
+    private final void o() {
+    }
+
+    private final void p() {
     }
 }

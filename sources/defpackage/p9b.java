@@ -1,151 +1,152 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.RectF;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public class p9b extends j64 {
-    public final TLRPC.Document s0;
-    public final Object t0;
-    public final int u0;
-    public boolean v0;
-    public final tm w0;
-    public final fsa x0;
-    public final z56 y0;
-    public final ImageReceiver z0;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class p9b extends FrameLayout {
+    public static int H;
+    public float E;
+    public boolean F;
+    public float G;
+    public final byte a;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public final bf0 e;
+    public final ImageView f;
+    public final m69 h;
+    public final View n;
+    public boolean r;
+    public final int s;
+    public cmb w;
+    public boolean x;
+    public ValueAnimator y;
 
-    public p9b(Context context, PointF pointF, float f, float f2, fsa fsaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF);
-        this.u0 = -1;
-        this.v0 = false;
-        this.z0 = new ImageReceiver(null);
-        setRotation(f);
-        setScale(f2);
-        this.s0 = document;
-        this.x0 = fsaVar;
-        this.t0 = obj;
-        int i = 0;
-        while (true) {
-            if (i >= document.attributes.size()) {
-                break;
-            }
-            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                TLRPC.TL_maskCoords tL_maskCoords = documentAttribute.mask_coords;
-                if (tL_maskCoords != null) {
-                    this.u0 = tL_maskCoords.n;
-                }
+    public p9b(Context context, int i) {
+        super(context);
+        this.a = i;
+        int i2 = H;
+        H = i2 + 1;
+        this.s = i2;
+        if (i == 2) {
+            bf0 bf0Var = new bf0(getContext());
+            this.e = bf0Var;
+            bf0Var.setLayerNum(1);
+            bf0Var.setAspectFit(false);
+            bf0Var.setRoundRadius(pl.M(6.0f));
+            addView(bf0Var, sye.e(26, 26, 17));
+            this.n = bf0Var;
+        } else if (i == 1) {
+            ImageView imageView = new ImageView(context);
+            this.f = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            addView(imageView, sye.e(24, 24, 17));
+            this.n = imageView;
+        } else {
+            bf0 bf0Var2 = new bf0(getContext());
+            this.e = bf0Var2;
+            bf0Var2.setLayerNum(1);
+            bf0Var2.setAspectFit(true);
+            bf0Var2.setRoundRadius(pl.M(6.0f));
+            addView(bf0Var2, sye.e(26, 26, 17));
+            this.n = bf0Var2;
+        }
+        m69 m69Var = new m69(context, (byte) 5);
+        this.h = m69Var;
+        m69Var.addOnLayoutChangeListener(new rl1(this, (byte) 10));
+        m69Var.setLines(1);
+        m69Var.setEllipsize(TextUtils.TruncateAt.END);
+        m69Var.setTextSize(1, 11.0f);
+        m69Var.setGravity(1);
+        uub.X(m69Var, wtb.G6, null);
+        addView(m69Var, sye.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
+        m69Var.setVisibility(8);
+    }
+
+    public final void a(float f) {
+        float f2;
+        float f3;
+        byte b = this.a;
+        if (b == 2) {
+            return;
+        }
+        boolean z = this.r;
+        View view = this.n;
+        if (z) {
+            if (b == 1) {
+                f2 = 24.0f;
+                f3 = 38.0f;
             } else {
-                i++;
+                f2 = 26.0f;
+                f3 = 44.0f;
             }
+            int i = h0a.u0;
+            float f4 = 1.0f - f;
+            view.setTranslationY((((pl.M(36.0f - f2) / 2.0f) - (pl.M(86.0f - f3) / 2.0f)) * f4) - (pl.M(8.0f) * f));
+            view.setTranslationX(((pl.M(33.0f - f2) / 2.0f) - (pl.M(64.0f - f3) / 2.0f)) * f4);
+            float max = Math.max(0.0f, (f - 0.5f) / 0.5f);
+            m69 m69Var = this.h;
+            m69Var.setAlpha(max);
+            m69Var.setTranslationY((-pl.M(40.0f)) * f4);
+            m69Var.setTranslationX((-pl.M(12.0f)) * f4);
+            view.setPivotX(0.0f);
+            view.setPivotY(0.0f);
+            float f5 = ((f2 / f3) * f4) + f;
+            view.setScaleX(f5);
+            view.setScaleY(f5);
+            return;
         }
-        z56 z56Var = new z56(this, context);
-        this.y0 = z56Var;
-        addView(z56Var, sye.c(-1.0f, -1));
-        this.w0 = new tm(z56Var, 0L, 500L, j63.h);
-        ImageReceiver imageReceiver = this.z0;
-        imageReceiver.S0 = true;
-        imageReceiver.K0 = true;
-        imageReceiver.p0(z56Var);
-        this.z0.b0(cr5.b(document), null, cr5.c(pe4.x(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
-        this.z0.h1 = new woa(this, (byte) 14);
-        k();
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+        view.setScaleX(1.0f);
+        view.setScaleY(1.0f);
     }
 
-    @Override
-    public final i64 a() {
-        a99 a99Var = new a99(this, getContext(), (byte) 2);
-        a99Var.r = new RectF();
-        return a99Var;
+    public float getTextWidth() {
+        return this.G;
     }
 
-    public int getAnchor() {
-        return this.u0;
-    }
-
-    public fsa getBaseSize() {
-        return this.x0;
-    }
-
-    public long getDuration() {
-        ImageReceiver imageReceiver = this.z0;
-        k79 y = imageReceiver.y();
-        if (y != null) {
-            return y.n();
-        }
-        sm m = imageReceiver.m();
-        if (m != null) {
-            return m.d[4];
-        }
-        return 0L;
-    }
-
-    public Object getParentObject() {
-        return this.t0;
-    }
-
-    @Override
-    public ib9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.5f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new ib9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.s0;
-    }
-
-    @Override
-    public final void k() {
-        fsa fsaVar = this.x0;
-        setX(getPositionX() - (fsaVar.a / 2.0f));
-        setY(getPositionY() - (fsaVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.z0.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.z0.K();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        fsa fsaVar = this.x0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) fsaVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) fsaVar.b, 1073741824));
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.v0;
-        this.v0 = z2;
-        if (!z) {
-            this.w0.f(z2, true);
-        }
-        this.y0.invalidate();
-    }
-
-    public void q(k79 k79Var) {
-    }
-
-    public p9b(Context context, p9b p9bVar, PointF pointF) {
-        this(context, pointF, p9bVar.getRotation(), p9bVar.getScale(), p9bVar.x0, p9bVar.s0, p9bVar.t0);
-        if (p9bVar.v0) {
-            r(false);
+    public void setExpanded(boolean z) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        byte b = this.a;
+        if (b != 2) {
+            this.r = z;
+            if (b == 1) {
+                f = 24.0f;
+                f2 = 38.0f;
+            } else {
+                f = 26.0f;
+                f2 = 44.0f;
+            }
+            View view = this.n;
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (z) {
+                f3 = f2;
+            } else {
+                f3 = f;
+            }
+            layoutParams.width = pl.M(f3);
+            ViewGroup.LayoutParams layoutParams2 = view.getLayoutParams();
+            if (z) {
+                f = f2;
+            }
+            layoutParams2.height = pl.M(f);
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            this.h.setVisibility(i);
+            if (b != 1 && this.x) {
+                this.e.setRoundRadius(pl.M(view.getLayoutParams().width / 2.0f));
+            }
         }
     }
 }

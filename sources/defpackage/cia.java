@@ -1,79 +1,45 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
 public final class cia {
-    public static final Matrix e = new Matrix();
-    public static final float[] f = new float[4];
-    public final Shader.TileMode a;
-    public WeakReference b;
-    public boolean c;
-    public BitmapShader d;
+    public int a;
+    public HashMap b;
 
-    public cia(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    public static boolean a(float f2) {
-        if (Math.abs(f2 - 1.0f) <= 1.0E-4f) {
-            return true;
+    public static w59 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && e21.a) {
+            ve4.d(GLES20.glGetShaderInfoLog(glCreateShader));
         }
-        return false;
+        int i2 = iArr[0];
+        w59 w59Var = new w59((byte) 5);
+        w59Var.b = glCreateShader;
+        w59Var.c = i2;
+        return w59Var;
     }
 
-    public static void d(Matrix matrix, float[] fArr) {
-        Matrix matrix2 = e;
-        matrix.invert(matrix2);
-        float[] fArr2 = f;
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 1.0f;
-        matrix2.mapPoints(fArr2);
-        fArr[0] = fArr2[2] - fArr2[0];
-        fArr[1] = fArr2[3] - fArr2[1];
-        fArr[2] = fArr2[0];
-        fArr[3] = fArr2[1];
-    }
-
-    public final void b(boolean z) {
-        int i;
-        if (this.c != z) {
-            this.c = z;
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
-                if (z) {
-                    i = 1;
-                } else {
-                    i = 2;
-                }
-                bitmapShader.setFilterMode(i);
-            }
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
         }
     }
 
-    public final boolean c(Bitmap bitmap) {
-        int i;
-        WeakReference weakReference;
-        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
-            return false;
-        }
-        this.b = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (this.c) {
-                i = 1;
-            } else {
-                i = 2;
-            }
-            bitmapShader.setFilterMode(i);
-        }
-        return true;
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

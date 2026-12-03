@@ -1,7 +1,7 @@
 package defpackage;
 public abstract class jxe {
-    public static final Class a(zj2 zj2Var) {
-        Class a = zj2Var.a();
+    public static final Class a(ak2 ak2Var) {
+        Class a = ak2Var.a();
         if (a.isPrimitive()) {
             String name = a.getName();
             switch (name.hashCode()) {

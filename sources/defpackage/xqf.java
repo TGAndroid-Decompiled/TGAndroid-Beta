@@ -144,7 +144,7 @@ public final class xqf extends sof implements RandomAccess, zqf {
             arrayList.addAll(list);
             return new xqf(arrayList);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

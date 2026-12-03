@@ -1,6 +1,4 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public interface lic {
-    void g(Object obj, TLRPC.Document document, Boolean bool);
+    void a(Object obj, Object obj2, Object obj3);
 }

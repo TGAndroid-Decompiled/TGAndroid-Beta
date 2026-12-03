@@ -1,35 +1,60 @@
 package defpackage;
 
+import android.os.Handler;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class o34 implements View.OnClickListener {
-    public final boolean[] a;
-    public final rfd b;
-    public final g6 c;
+public final class o34 implements View.OnTouchListener {
+    public final byte a;
+    public final Object b;
 
-    public o34(g6 g6Var, boolean[] zArr, rfd rfdVar) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = rfdVar;
+    public o34(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onClick(View view) {
-        r34 r34Var = (r34) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                s44 s44Var = ((s34) obj).G;
+                if (motionEvent.getAction() == 0) {
+                    s44Var.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    s44Var.f = false;
+                }
+                return false;
+            case 1:
+                s44 s44Var2 = ((g44) obj).H;
+                if (motionEvent.getAction() == 0) {
+                    s44Var2.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    s44Var2.f = false;
+                }
+                return false;
+            case 2:
+                s44 s44Var3 = ((n44) obj).R;
+                if (motionEvent.getAction() == 0) {
+                    s44Var3.f = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    s44Var3.f = false;
+                }
+                return false;
+            default:
+                rb6 rb6Var = (rb6) obj;
+                pb6 pb6Var = rb6Var.H;
+                Handler handler = rb6Var.L;
+                aq aqVar = rb6Var.P;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && aqVar != null && aqVar.isShowing() && x >= 0 && x < aqVar.getWidth() && y >= 0 && y < aqVar.getHeight()) {
+                    handler.postDelayed(pb6Var, 250L);
+                } else if (action == 1) {
+                    handler.removeCallbacks(pb6Var);
+                }
+                return false;
         }
-        zArr[0] = true;
-        pd[] pdVarArr = {new pd(3, null, r34Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        r44 r44Var = r34Var.G;
-        String str = r34Var.x;
-        if (str == null) {
-            str = r44Var.X0[0];
-        }
-        tL_messages_getEmojiURL.lang_code = str;
-        ol.e3(new ej7(this, pdVarArr, ConnectionsManager.getInstance(r44Var.d1).sendRequest(tL_messages_getEmojiURL, new co0(this, pdVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

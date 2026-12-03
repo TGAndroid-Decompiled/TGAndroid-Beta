@@ -21,7 +21,7 @@ public abstract class jod {
         return attributeValue;
     }
 
-    public static eka b(XmlResourceParser xmlResourceParser) {
+    public static fka b(XmlResourceParser xmlResourceParser) {
         String a2 = a(xmlResourceParser, "targetClass");
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
@@ -42,7 +42,7 @@ public abstract class jod {
                         a(xmlResourceParser, "path");
                         a(xmlResourceParser, "pathPattern");
                         a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new dka(a(xmlResourceParser, "mimeType")));
+                        arrayList.add(new eka(a(xmlResourceParser, "mimeType")));
                     }
                 } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
                     break;
@@ -52,13 +52,13 @@ public abstract class jod {
             }
         }
         if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
-            return new eka((dka[]) arrayList.toArray(new dka[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+            return new fka((eka[]) arrayList.toArray(new eka[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
         }
         return null;
     }
 
     public static ArrayList c(Context context) {
-        eka b2;
+        fka b2;
         ArrayList arrayList = new ArrayList();
         Intent intent = new Intent("android.intent.action.MAIN");
         intent.addCategory("android.intent.category.LAUNCHER");
@@ -87,7 +87,7 @@ public abstract class jod {
                         loadXmlMetaData.close();
                         arrayList.addAll(arrayList2);
                     } else {
-                        k32.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        l32.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
                         return null;
                     }
                 }

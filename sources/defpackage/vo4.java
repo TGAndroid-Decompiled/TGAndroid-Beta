@@ -1,40 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-public final class vo4 extends ArrayAdapter {
-    public final bp4 a;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+import android.widget.RelativeLayout;
+public final class vo4 extends Animation {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final float d;
+    public final dp4 e;
 
-    public vo4(bp4 bp4Var, Context context) {
-        super(context, 0);
-        this.a = bp4Var;
+    public vo4(dp4 dp4Var, int i, int i2, float f, byte b) {
+        this.a = b;
+        this.e = dp4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f;
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        bp4 bp4Var = this.a;
-        ap4 ap4Var = bp4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = bp4Var.I.getWidth();
-        boolean z = false;
-        if (view != null) {
-            int i2 = ap4Var.b;
-            if (ap4Var.e.Q.j != null) {
-                z = true;
-            }
-            dp4.e(view, menuItem, z);
-        } else {
-            dp4 dp4Var = ap4Var.e.Q;
-            Context context = ap4Var.d;
-            qo4 qo4Var = dp4.p;
-            view = dp4Var.b(context, menuItem, true, false, false);
-            int i3 = ap4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        float f2 = this.d;
+        dp4 dp4Var = this.e;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                int i3 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout = dp4Var.f;
+                dp4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
+                if (dp4Var.M) {
+                    RelativeLayout relativeLayout2 = dp4Var.f;
+                    relativeLayout2.setY(f2 - relativeLayout2.getHeight());
+                    dp4Var.g();
+                    return;
+                }
+                return;
+            case 1:
+                RelativeLayout relativeLayout3 = dp4Var.f;
+                dp4.l(relativeLayout3, ((int) (f * (i2 - i))) + i, relativeLayout3.getLayoutParams().height);
+                RelativeLayout relativeLayout4 = dp4Var.f;
+                relativeLayout4.setX(f2 - relativeLayout4.getWidth());
+                dp4Var.g.setX(relativeLayout4.getWidth() - i);
+                dp4Var.h.setX(relativeLayout4.getWidth() - i2);
+                return;
+            case 2:
+                int i4 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout5 = dp4Var.f;
+                dp4.l(relativeLayout5, relativeLayout5.getLayoutParams().width, i4 + i);
+                if (dp4Var.M) {
+                    RelativeLayout relativeLayout6 = dp4Var.f;
+                    relativeLayout6.setY(f2 - (relativeLayout6.getHeight() - i));
+                    dp4Var.g();
+                    return;
+                }
+                return;
+            default:
+                RelativeLayout relativeLayout7 = dp4Var.f;
+                dp4.l(relativeLayout7, ((int) (f * (i2 - i))) + i, relativeLayout7.getLayoutParams().height);
+                RelativeLayout relativeLayout8 = dp4Var.f;
+                relativeLayout8.setX(f2 - relativeLayout8.getWidth());
+                dp4Var.g.setX(relativeLayout8.getWidth() - i2);
+                dp4Var.h.setX(relativeLayout8.getWidth() - i);
+                return;
         }
-        view.setMinimumWidth(width);
-        return view;
+    }
+
+    public vo4(dp4 dp4Var, int i, int i2, float f, float f2, byte b) {
+        this.a = b;
+        this.e = dp4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f2;
     }
 }

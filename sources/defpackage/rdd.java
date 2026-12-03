@@ -1,16 +1,16 @@
 package defpackage;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
-public final class rdd extends tpb {
-    public final spb d;
+public final class rdd extends upb {
+    public final tpb d;
 
-    public rdd(spb spbVar, ab4[] ab4VarArr, boolean z, int i) {
-        super(ab4VarArr, z, i);
-        this.d = spbVar;
+    public rdd(tpb tpbVar, bb4[] bb4VarArr, boolean z, int i) {
+        super(bb4VarArr, z, i);
+        this.d = tpbVar;
     }
 
     @Override
-    public final void c(m35 m35Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(m35Var, taskCompletionSource);
+    public final void c(o35 o35Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(o35Var, taskCompletionSource);
     }
 }

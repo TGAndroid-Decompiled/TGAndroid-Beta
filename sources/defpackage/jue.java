@@ -7,8 +7,8 @@ public abstract class jue {
         if (z) {
             return;
         }
-        gs5 gs5Var = is5.b;
-        throw new o15(str, se9.e);
+        is5 is5Var = ks5.b;
+        throw new q15(str, te9.e);
     }
 
     public static boolean b(String str) {
@@ -23,6 +23,6 @@ public abstract class jue {
             }
             return true;
         }
-        throw new o15("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), is5.u(Integer.valueOf(eglGetError)));
+        throw new q15("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), ks5.u(Integer.valueOf(eglGetError)));
     }
 }

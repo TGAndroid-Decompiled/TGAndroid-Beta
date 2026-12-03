@@ -17,14 +17,14 @@ public final class ca {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final bx6[] c;
+    public final dx6[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final da[] g;
 
     static {
-        String str = gic.a;
+        String str = hic.a;
         h = "0";
         i = "1";
         j = "2";
@@ -39,11 +39,11 @@ public final class ca {
         s = "b";
     }
 
-    public ca(int i2, int[] iArr, bx6[] bx6VarArr, long[] jArr, String[] strArr, da[] daVarArr) {
+    public ca(int i2, int[] iArr, dx6[] dx6VarArr, long[] jArr, String[] strArr, da[] daVarArr) {
         boolean z;
         Uri uri;
         int i3 = 0;
-        if (iArr.length == bx6VarArr.length) {
+        if (iArr.length == dx6VarArr.length) {
             z = true;
         } else {
             z = false;
@@ -52,19 +52,19 @@ public final class ca {
         v2f.f(iArr.length == daVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = bx6VarArr;
+        this.c = dx6VarArr;
         this.e = jArr;
-        this.b = new Uri[bx6VarArr.length];
+        this.b = new Uri[dx6VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 < uriArr.length) {
-                bx6 bx6Var = bx6VarArr[i3];
-                if (bx6Var == null) {
+                dx6 dx6Var = dx6VarArr[i3];
+                if (dx6Var == null) {
                     uri = null;
                 } else {
-                    ww6 ww6Var = bx6Var.b;
-                    ww6Var.getClass();
-                    uri = ww6Var.a;
+                    yw6 yw6Var = dx6Var.b;
+                    yw6Var.getClass();
+                    uri = yw6Var.a;
                 }
                 uriArr[i3] = uri;
                 i3++;

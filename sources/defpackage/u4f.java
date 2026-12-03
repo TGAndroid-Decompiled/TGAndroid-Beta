@@ -19,7 +19,7 @@ public abstract class u4f {
         sb.append(i2);
         sb.append(" got ");
         sb.append(x);
-        throw new pr2(my6.o(" (0x", hexString, ")", sb), parcel);
+        throw new qr2(x07.o(" (0x", hexString, ")", sb), parcel);
     }
 
     public static void B(Parcel parcel, int i, int i2) {
@@ -34,7 +34,7 @@ public abstract class u4f {
         sb.append(i2);
         sb.append(" got ");
         sb.append(i);
-        throw new pr2(my6.o(" (0x", hexString, ")", sb), parcel);
+        throw new qr2(x07.o(" (0x", hexString, ")", sb), parcel);
     }
 
     public static Bundle a(Parcel parcel, int i) {
@@ -184,7 +184,7 @@ public abstract class u4f {
         StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 26);
         sb.append("Overread allowed size end=");
         sb.append(i);
-        throw new pr2(sb.toString(), parcel);
+        throw new qr2(sb.toString(), parcel);
     }
 
     public static boolean n(Parcel parcel, int i) {
@@ -290,8 +290,8 @@ public abstract class u4f {
             sb.append(dataPosition);
             sb.append(" end=");
             sb.append(i);
-            throw new pr2(sb.toString(), parcel);
+            throw new qr2(sb.toString(), parcel);
         }
-        throw new pr2("Expected object header. Got 0x".concat(String.valueOf(Integer.toHexString(readInt))), parcel);
+        throw new qr2("Expected object header. Got 0x".concat(String.valueOf(Integer.toHexString(readInt))), parcel);
     }
 }

@@ -4,60 +4,59 @@ import java.util.ArrayList;
 import java.util.Collections;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class hh2 implements kh2 {
-    public final rh2 a;
+public final class hh2 implements lh2 {
+    public final sh2 a;
 
-    public hh2(rh2 rh2Var) {
-        this.a = rh2Var;
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
-        this.a.w0(user);
-    }
-
-    @Override
-    public final void b(long j) {
-        rh2 rh2Var = this.a;
-        yg7 messagesController = rh2Var.getMessagesController();
-        ArrayList arrayList = rh2Var.F;
-        zl6 zl6Var = rh2Var.K;
-        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
-        if (X1 != null) {
-            ol.e3(new xb2(this, X1, (byte) 15), 200L);
-        }
-        if (zl6Var.f(j) == null) {
-            lh2 A0 = rh2Var.A0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_channelParticipantAdmin.peer = tL_peerUser;
-            tL_peerUser.user_id = X1.id;
-            tL_channelParticipantAdmin.date = rh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = xgc.h(rh2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            zl6Var.k(X1.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new ta((byte) 26));
-            rh2Var.D0(A0);
-        }
+    public hh2(sh2 sh2Var) {
+        this.a = sh2Var;
     }
 
     @Override
     public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            rh2 rh2Var = this.a;
-            zl6 zl6Var = rh2Var.K;
-            ArrayList arrayList = rh2Var.F;
-            if (zl6Var.f(j) == null) {
-                lh2 A0 = rh2Var.A0();
-                arrayList.add(tLObject);
-                rh2Var.K.k(j, tLObject);
-                Collections.sort(arrayList, new ta((byte) 26));
-                rh2Var.D0(A0);
-            }
+        sh2 sh2Var = this.a;
+        bm6 bm6Var = sh2Var.K;
+        ArrayList arrayList = sh2Var.F;
+        if (bm6Var.f(j) == null) {
+            mh2 A0 = sh2Var.A0();
+            arrayList.add(tLObject);
+            sh2Var.K.k(j, tLObject);
+            Collections.sort(arrayList, new yg2(sh2Var, sh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            sh2Var.D0(A0);
         }
     }
 
     @Override
     public final void d(long j) {
+        sh2 sh2Var = this.a;
+        bm6 bm6Var = sh2Var.K;
+        ArrayList arrayList = sh2Var.F;
+        if (bm6Var.f(j) == null) {
+            mh2 A0 = sh2Var.A0();
+            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
+            if (j > 0) {
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_channelParticipantBanned.peer = tL_peerUser;
+                tL_peerUser.user_id = j;
+            } else {
+                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                tL_channelParticipantBanned.peer = tL_peerChannel;
+                tL_peerChannel.channel_id = -j;
+            }
+            tL_channelParticipantBanned.date = sh2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantBanned.kicked_by = ygc.h(sh2Var.getAccountInstance().a).n;
+            sh2Var.r.kicked_count++;
+            arrayList.add(tL_channelParticipantBanned);
+            sh2Var.K.k(j, tL_channelParticipantBanned);
+            Collections.sort(arrayList, new yg2(sh2Var, sh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            sh2Var.D0(A0);
+        }
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
+    }
+
+    @Override
+    public final void b(long j) {
     }
 }

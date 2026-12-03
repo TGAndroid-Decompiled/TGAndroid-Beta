@@ -31,7 +31,7 @@ public abstract class e2f {
                             noteProxyOpNoThrow = appOpsManager.checkOpNoThrow(permissionToOp, callingUid, str2);
                         }
                         if (noteProxyOpNoThrow == 0) {
-                            String i4 = ds.i(context);
+                            String i4 = es.i(context);
                             if (appOpsManager != null) {
                                 i3 = appOpsManager.checkOpNoThrow(permissionToOp, i2, i4);
                             }

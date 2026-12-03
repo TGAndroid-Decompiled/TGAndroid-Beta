@@ -1,30 +1,44 @@
 package defpackage;
 
-import org.telegram.ui.o;
-public final class ku extends u6f {
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class ku extends Drawable {
     public final byte a;
-    public final o b;
+    public final Bitmap b;
+    public final Paint c;
 
-    public ku(o oVar, byte b) {
+    public ku(Bitmap bitmap, Paint paint, byte b) {
         this.a = b;
-        this.b = oVar;
+        this.b = bitmap;
+        this.c = paint;
     }
 
     @Override
-    public final void a(boolean z) {
+    public final void draw(Canvas canvas) {
         byte b = this.a;
-        o oVar = this.b;
+        Paint paint = this.c;
+        Bitmap bitmap = this.b;
         switch (b) {
             case 0:
-                if (z) {
-                    oVar.i0.h(false);
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
                     return;
                 }
                 return;
             default:
-                ky0 ky0Var = oVar.J;
-                if (ky0Var != null) {
-                    ky0Var.C0 = z;
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
                     return;
                 }
                 return;
@@ -32,16 +46,50 @@ public final class ku extends u6f {
     }
 
     @Override
-    public final void b() {
+    public final int getIntrinsicHeight() {
         switch (this.a) {
             case 0:
-                if (ol.D3()) {
-                    new b41(this.b.h0, null).i(of6.M0(2131743833, null)).j();
-                    return;
-                }
-                return;
+                return pl.M(24.0f);
             default:
-                return;
+                return pl.M(24.0f);
         }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return pl.M(24.0f);
+            default:
+                return pl.M(24.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
     }
 }

@@ -16,7 +16,7 @@ public abstract class uwe {
         try {
             return new String(bArr, "ISO-8859-1");
         } catch (UnsupportedEncodingException e) {
-            jnb.h(e);
+            knb.h(e);
             return null;
         }
     }
@@ -56,7 +56,7 @@ public abstract class uwe {
         if (g >= 0) {
             return g(byteBuffer) + g;
         }
-        dl4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        el4.i("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
         return 0L;
     }
 

@@ -27,7 +27,7 @@ public final class fyb {
     public fyb(hyb hybVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
         this.n = hybVar;
         this.h = z;
-        Utilities.i.c(new Runnable() {
+        Utilities.i.b(new Runnable() {
             @Override
             public final void run() {
                 throw new UnsupportedOperationException("Method not decompiled: defpackage.dyb.run():void");
@@ -37,10 +37,10 @@ public final class fyb {
 
     public final void a() {
         this.i = true;
-        int i = 0;
-        Utilities.i.a(new cyb(this, (byte) 0));
+        Utilities.i.a(new byb(this, (byte) 1));
         ArrayList arrayList = this.d;
         int size = arrayList.size();
+        int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
@@ -56,7 +56,7 @@ public final class fyb {
                 mediaMetadataRetriever.release();
             } catch (Exception e) {
                 this.e = null;
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }
@@ -65,8 +65,8 @@ public final class fyb {
         if (!this.k && this.e != null && this.d.size() < this.c) {
             this.k = true;
             this.j += this.b;
-            Utilities.i.a(new cyb(this, (byte) 0));
-            Utilities.i.c(new cyb(this, (byte) 0));
+            Utilities.i.a(new byb(this, (byte) 1));
+            Utilities.i.b(new byb(this, (byte) 1));
         }
     }
 
@@ -99,8 +99,8 @@ public final class fyb {
                 bitmap = createBitmap;
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
-        ol.d3(new heb(this, bitmap, (byte) 17));
+        pl.e3(new ieb(this, bitmap, (byte) 17));
     }
 }

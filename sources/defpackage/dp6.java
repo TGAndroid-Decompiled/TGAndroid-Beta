@@ -1,71 +1,61 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.RemoteException;
 public final class dp6 {
-    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
-    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
-    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
-    public final ArrayList a = new ArrayList(0);
-    public bm5 b = new bm5("", 0, Collections.EMPTY_MAP, null);
-    public boolean c;
-    public boolean d;
+    public final sgd a;
 
-    public dp6(wgf wgfVar, gl2 gl2Var) {
+    public dp6(sgd sgdVar) {
+        u2f.h(sgdVar);
+        this.a = sgdVar;
     }
 
-    public static Map a(tzb tzbVar) {
-        boolean z;
-        ez ezVar = tzbVar.m;
-        int i = ezVar.a;
-        if (i > 0) {
-            HashMap hashMap = new HashMap(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 < ezVar.a) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    String str = ezVar.c[i2];
-                    String str2 = ezVar.b[i2];
-                    if (str == null) {
-                        str = "";
-                    }
-                    ?? obj = new Object();
-                    if (str2 != null) {
-                        obj.a = str2.trim();
-                        if (str2.length() != 0) {
-                            obj.b = str;
-                            obj.c = ezVar;
-                            i2++;
-                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
-                        } else {
-                            nf6.i("String must not be empty");
-                            return null;
-                        }
-                    } else {
-                        nf6.i("Object must not be null");
-                        return null;
-                    }
-                } else {
-                    return DesugarCollections.unmodifiableMap(hashMap);
-                }
-            }
-        } else {
-            return Collections.EMPTY_MAP;
+    public final void a(ls9 ls9Var) {
+        try {
+            ysf ysfVar = (ysf) this.a;
+            Parcel R = ysfVar.R();
+            bsd.c(R, (wo5) ls9Var.b);
+            ysfVar.V(R, 18);
+        } catch (RemoteException e) {
+            h7d.k(e);
         }
     }
 
-    public final void b(java.lang.Appendable r17, java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dp6.b(java.lang.Appendable, java.lang.String):void");
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof dp6)) {
+            return false;
+        }
+        try {
+            sgd sgdVar = this.a;
+            sgd sgdVar2 = ((dp6) obj).a;
+            ysf ysfVar = (ysf) sgdVar;
+            Parcel R = ysfVar.R();
+            bsd.c(R, sgdVar2);
+            Parcel Q = ysfVar.Q(R, 16);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            h7d.k(e);
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        try {
+            ysf ysfVar = (ysf) this.a;
+            Parcel Q = ysfVar.Q(ysfVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            h7d.k(e);
+            return 0;
+        }
     }
 }

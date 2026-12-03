@@ -46,7 +46,7 @@ public final class osd extends c4 {
         sb.append("' } ");
         String str = this.d;
         if (str != null) {
-            np8.z("{ objectSameAs: '", str, "' } ", sb);
+            op8.z("{ objectSameAs: '", str, "' } ", sb);
         }
         vmd vmdVar = this.e;
         if (vmdVar != null) {
@@ -56,7 +56,7 @@ public final class osd extends c4 {
         }
         String str2 = this.f;
         if (str2 != null) {
-            np8.z("{ actionStatus: '", str2, "' } ", sb);
+            op8.z("{ actionStatus: '", str2, "' } ", sb);
         }
         Bundle bundle = this.h;
         if (!bundle.isEmpty()) {

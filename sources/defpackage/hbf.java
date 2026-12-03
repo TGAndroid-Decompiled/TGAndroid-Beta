@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.IBinder;
 import android.os.IInterface;
-public final class hbf extends m35 {
+public final class hbf extends o35 {
     @Override
     public final IInterface b(IBinder iBinder) {
         iBinder.getClass();
@@ -14,7 +14,7 @@ public final class hbf extends m35 {
     }
 
     @Override
-    public final ab4[] f() {
+    public final bb4[] f() {
         return gqd.c;
     }
 

@@ -1,141 +1,92 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
+import android.graphics.drawable.NinePatchDrawable;
 public final class em0 extends e0e {
-    public final float a = ol.O(0.55f);
-    public final Outline b = new Outline();
+    public NinePatchDrawable d;
+    public long e;
+    public final hm0 g;
+    public final nkb a = new Object();
+    public final Paint b = new Paint(1);
     public final Rect c = new Rect();
-    public final RenderNode d;
-    public final RenderNode e;
-    public final Paint f;
-    public ta6 g;
-    public boolean h;
-    public boolean i;
-    public final RectF j;
-    public final gm0 k;
+    public final Bitmap[] f = new Bitmap[1];
 
-    public em0(gm0 gm0Var) {
-        this.k = gm0Var;
-        RenderNode renderNode = new RenderNode("BlurredNode");
-        this.d = renderNode;
-        this.e = new RenderNode("BlurredFill");
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = true;
-        this.i = true;
-        this.j = new RectF();
-        renderNode.setClipToOutline(true);
-        renderNode.setClipToBounds(true);
-        paint.setColor(0);
+    public em0(hm0 hm0Var) {
+        this.g = hm0Var;
     }
 
     @Override
-    public final void a() {
-        this.d.discardDisplayList();
-        this.e.discardDisplayList();
-        this.h = true;
-    }
-
-    @Override
-    public final void b(Canvas canvas, v25 v25Var) {
-        gm0 gm0Var = this.k;
-        fm0 fm0Var = gm0Var.S;
-        if (!this.d.hasDisplayList() || this.h) {
-            e();
-        }
-        int p1 = wtb.p1(this.d.getAlpha() * gm0Var.X, gm0Var.x);
-        int alpha = Color.alpha(p1);
-        Paint paint = this.f;
-        if (alpha != 0) {
-            paint.setShadowLayer(gm0Var.V, 0.0f, gm0Var.W, p1);
-            fm0Var.d(canvas, paint, gm0Var.U);
-        }
-        int p12 = wtb.p1(this.d.getAlpha() * gm0Var.X, gm0Var.G);
-        if (Color.alpha(p12) != 0) {
-            paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
-            fm0Var.d(canvas, paint, gm0Var.U);
-        }
-        Rect rect = fm0Var.m;
-        canvas.save();
-        if (fm0Var.e()) {
-            canvas.clipPath(fm0Var.k);
-        }
-        canvas.translate(rect.left, rect.top);
-        canvas.drawRenderNode(this.d);
-        canvas.restore();
-    }
-
-    public final boolean c() {
-        return this.d.hasDisplayList();
-    }
-
-    public final void d() {
-        fm0 fm0Var = this.k.S;
-        Rect rect = fm0Var.m;
-        int width = rect.width();
-        int height = rect.height();
-        Rect rect2 = this.c;
-        boolean z = false;
-        rect2.set(0, 0, width, height);
-        float[] fArr = fm0Var.b;
-        Outline outline = this.b;
-        gm0.l(outline, rect2, fArr);
-        outline.setAlpha(1.0f);
-        if (!rect.isEmpty()) {
-            this.e.setPosition(0, 0, rect.width(), rect.height());
-            this.d.setPosition(0, 0, rect.width(), rect.height());
-            this.d.setOutline(outline);
-            RenderNode renderNode = this.d;
-            if (this.i && !fm0Var.e()) {
-                z = true;
-            }
-            renderNode.setClipToOutline(z);
-            this.h = true;
-        }
-    }
-
-    public final void e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.em0.e():void");
-    }
-
-    public final void f(float f) {
-        this.d.setAlpha(f);
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        this.i = z;
-        RenderNode renderNode = this.d;
-        if (z && !this.k.S.e()) {
-            z2 = true;
+    public final void b(Canvas canvas, x25 x25Var) {
+        int i;
+        x25 w = hm0.w(x25Var);
+        hm0 hm0Var = this.g;
+        if (Color.alpha(hm0Var.y) != 255 && (w instanceof z25)) {
+            i = ((z25) w).b;
         } else {
-            z2 = false;
+            i = 0;
         }
-        renderNode.setClipToOutline(z2);
+        c(canvas, mo2.k(hm0Var.y, i));
     }
 
-    public final void h(boolean z) {
-        boolean z2;
-        if (this.g != null) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final void c(Canvas canvas, int i) {
+        long j;
+        int i2;
+        hm0 hm0Var = this.g;
+        gm0 gm0Var = hm0Var.S;
+        if (Color.alpha(i) == 0 && Color.alpha(hm0Var.x) == 0) {
+            return;
         }
-        if (z != z2 && Build.VERSION.SDK_INT >= 33) {
-            if (z) {
-                this.g = new ta6(this.e);
+        if (gm0Var.e()) {
+            float f = hm0Var.c / 255.0f;
+            int p1 = wtb.p1(f, i);
+            Paint paint = this.b;
+            paint.setColor(p1);
+            int p12 = wtb.p1(f * hm0Var.X, hm0Var.x);
+            if (Color.alpha(p12) != 0) {
+                paint.setShadowLayer(hm0Var.V, 0.0f, hm0Var.W, p12);
             } else {
-                this.g = null;
-                this.e.setRenderEffect(null);
+                paint.clearShadowLayer();
             }
-            this.h = true;
+            canvas.drawPath(gm0Var.k, paint);
+            return;
         }
+        nkb nkbVar = this.a;
+        nkbVar.a = 0L;
+        nkbVar.b = false;
+        nkbVar.a(i);
+        nkbVar.a(hm0Var.x);
+        for (float f2 : gm0Var.b) {
+            nkbVar.c(f2);
+        }
+        nkbVar.c(hm0Var.V);
+        nkbVar.c(0.0f);
+        nkbVar.c(hm0Var.W);
+        if (nkbVar.b) {
+            j = -1;
+        } else {
+            j = nkbVar.a;
+        }
+        NinePatchDrawable ninePatchDrawable = this.d;
+        Rect rect = this.c;
+        if (ninePatchDrawable == null || this.e != j) {
+            this.e = j;
+            if (Color.alpha(i) == 255) {
+                i2 = i;
+            } else {
+                i2 = 1;
+            }
+            NinePatchDrawable b = h1f.b(this.f, i, gm0Var.b, hm0Var.V, hm0Var.x, hm0Var.W, i2);
+            this.d = b;
+            b.getPadding(rect);
+        }
+        NinePatchDrawable ninePatchDrawable2 = this.d;
+        Rect rect2 = gm0Var.m;
+        ninePatchDrawable2.setBounds(rect2.left - rect.left, rect2.top - rect.top, rect2.right + rect.right, rect2.bottom + rect.bottom);
+        ninePatchDrawable2.setAlpha(hm0Var.c);
+        ninePatchDrawable2.draw(canvas);
     }
 }

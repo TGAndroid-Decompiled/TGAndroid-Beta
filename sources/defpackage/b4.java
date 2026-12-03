@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class b4 implements ub6 {
+public abstract class b4 implements wb6 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
     public static final wwd f;
@@ -110,10 +110,10 @@ public abstract class b4 implements ub6 {
         throw cancellationException2;
     }
 
-    public static Object h(ub6 ub6Var) {
+    public static Object h(wb6 wb6Var) {
         Object obj;
-        if (ub6Var instanceof b4) {
-            Object obj2 = ((b4) ub6Var).a;
+        if (wb6Var instanceof b4) {
+            Object obj2 = ((b4) wb6Var).a;
             if (obj2 instanceof u3) {
                 u3 u3Var = (u3) obj2;
                 if (u3Var.a) {
@@ -126,7 +126,7 @@ public abstract class b4 implements ub6 {
             }
             return obj2;
         }
-        boolean isCancelled = ub6Var.isCancelled();
+        boolean isCancelled = wb6Var.isCancelled();
         boolean z = true;
         if ((!d) & isCancelled) {
             return u3.d;
@@ -135,7 +135,7 @@ public abstract class b4 implements ub6 {
         while (true) {
             try {
                 try {
-                    obj = ub6Var.get();
+                    obj = wb6Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -147,7 +147,7 @@ public abstract class b4 implements ub6 {
                 }
             } catch (CancellationException e2) {
                 if (!isCancelled) {
-                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + ub6Var, e2));
+                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + wb6Var, e2));
                 }
                 return new u3(false, e2);
             } catch (ExecutionException e3) {
@@ -257,9 +257,9 @@ public abstract class b4 implements ub6 {
                 if (!(obj instanceof y3)) {
                     break;
                 }
-                ub6 ub6Var = ((y3) obj).b;
-                if (ub6Var instanceof b4) {
-                    this = (b4) ub6Var;
+                wb6 wb6Var = ((y3) obj).b;
+                if (wb6Var instanceof b4) {
+                    this = (b4) wb6Var;
                     obj = this.a;
                     if (obj == null) {
                         z3 = true;
@@ -271,7 +271,7 @@ public abstract class b4 implements ub6 {
                     }
                     z4 = true;
                 } else {
-                    ub6Var.cancel(z);
+                    wb6Var.cancel(z);
                     break;
                 }
             } else {
@@ -294,13 +294,13 @@ public abstract class b4 implements ub6 {
         Object obj = this.a;
         if (obj instanceof y3) {
             StringBuilder sb = new StringBuilder("setFuture=[");
-            ub6 ub6Var = ((y3) obj).b;
-            if (ub6Var == this) {
+            wb6 wb6Var = ((y3) obj).b;
+            if (wb6Var == this) {
                 valueOf = "this future";
             } else {
-                valueOf = String.valueOf(ub6Var);
+                valueOf = String.valueOf(wb6Var);
             }
-            return z00.k(sb, valueOf, "]");
+            return a10.k(sb, valueOf, "]");
         } else if (this instanceof ScheduledFuture) {
             return "remaining delay=[" + ((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
         } else {
@@ -385,7 +385,7 @@ public abstract class b4 implements ub6 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                np8.z("PENDING, info=[", str, "]", sb);
+                op8.z("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {

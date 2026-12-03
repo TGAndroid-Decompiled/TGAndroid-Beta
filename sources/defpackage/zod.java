@@ -5,14 +5,14 @@ import android.content.Context;
 import android.content.Intent;
 public abstract class zod {
     public static final Object a = new Object();
-    public static suc b;
+    public static tuc b;
 
     public static void a(Context context) {
         if (b == null) {
-            suc sucVar = new suc(context);
-            b = sucVar;
-            synchronized (sucVar.a) {
-                sucVar.g = true;
+            tuc tucVar = new tuc(context);
+            b = tucVar;
+            synchronized (tucVar.a) {
+                tucVar.g = true;
             }
         }
     }

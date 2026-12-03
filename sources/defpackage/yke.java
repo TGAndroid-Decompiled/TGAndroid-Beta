@@ -10,7 +10,7 @@ public final class yke implements ime {
     }
 
     @Override
-    public final void a(Object obj, byte[] bArr, int i, int i2, np6 np6Var) {
+    public final void a(Object obj, byte[] bArr, int i, int i2, pp6 pp6Var) {
         kde kdeVar = (kde) obj;
         if (kdeVar.zzc == ppe.f) {
             kdeVar.zzc = ppe.b();
@@ -48,7 +48,7 @@ public final class yke implements ime {
                 int b = k7e.b(ppeVar.b[i3] >>> 3) + k7e.b(16);
                 int b2 = k7e.b(24);
                 int j = ((h6e) ppeVar.c[i3]).j();
-                i2 += (k7e.b(8) << 1) + b + ttb.g(j, j, b2);
+                i2 += (k7e.b(8) << 1) + b + zzb.g(j, j, b2);
             }
             ppeVar.d = i2;
             return i2;

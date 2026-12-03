@@ -1,85 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class tc8 extends osa {
-    public int q0;
-    public boolean r0;
-    public final vc8 s0;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class tc8 implements ie8 {
+    public final byte a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final wc8 d;
 
-    public tc8(vc8 vc8Var, Context context) {
-        super(context, null);
-        this.s0 = vc8Var;
+    public tc8(wc8 wc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = wc8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tc8.onLayout(boolean, int, int, int, int):void");
+    public final void b() {
+        byte b = this.a;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        tc8 tc8Var;
-        int i3;
-        float f;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = ol.M(20.0f);
-        int i4 = 0;
-        vc8 vc8Var = this.s0;
-        if (M >= 0) {
-            if (!ol.E) {
-                size2 -= vc8Var.P.getEmojiPadding();
-                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-            }
-        } else {
-            this.r0 = true;
-            vc8Var.P.k();
-            this.r0 = false;
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final void j(Editable editable) {
+        byte b = this.a;
+        wc8 wc8Var = this.d;
+        switch (b) {
+            case 0:
+                ow3 ow3Var = wc8Var.P;
+                wc8Var.a = editable;
+                ow3Var.setText(editable);
+                return;
+            default:
+                ow3 ow3Var2 = wc8Var.P;
+                wc8Var.a = editable;
+                ow3Var2.setText(editable);
+                return;
         }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                nw3 nw3Var = vc8Var.P;
-                if (nw3Var != null && nw3Var.n(childAt)) {
-                    if (!ol.E && !ol.P1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (ol.P1()) {
-                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                        if (ol.P1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(f), this.getPaddingTop() + (size2 - ol.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - ol.m), 1073741824));
-                    }
-                } else {
-                    tc8Var = this;
-                    i3 = i;
-                    tc8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = tc8Var;
-                    i = i3;
+    }
+
+    @Override
+    public final void q() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void s(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        wc8 wc8Var = this.d;
+        switch (b) {
+            case 0:
+                wc8Var.removeSelfFromStack();
+                if (!z) {
+                    wc8Var.a0(hashMap, arrayList, z2, i);
+                    return;
                 }
-            }
-            tc8Var = this;
-            i3 = i;
-            i4++;
-            this = tc8Var;
-            i = i3;
+                return;
+            default:
+                wc8Var.removeSelfFromStack();
+                if (!z) {
+                    wc8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.r0) {
-            return;
-        }
-        super.requestLayout();
+    private final void a() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
     }
 }

@@ -15,7 +15,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-public final class prf implements fg9, OnSuccessListener {
+public final class prf implements gg9, OnSuccessListener {
     public static prf e;
     public int a;
     public final Object b;
@@ -25,19 +25,19 @@ public final class prf implements fg9, OnSuccessListener {
     public prf(byte b) {
         switch (b) {
             case 3:
-                tn tnVar = new tn(true, true, true);
-                this.d = tnVar;
+                un unVar = new un(true, true, true);
+                this.d = unVar;
                 Paint paint = new Paint(1);
-                tnVar.w(ol.M(13.0f));
-                tnVar.u(-1);
-                tnVar.x(ol.o());
-                paint.setColor(lo2.o(-16777216, 58));
+                unVar.w(pl.M(13.0f));
+                unVar.u(-1);
+                unVar.x(pl.o());
+                paint.setColor(mo2.o(-16777216, 58));
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 this.b = spannableStringBuilder;
-                spannableStringBuilder.append((CharSequence) " ").setSpan(new kh3(ol.M(1.0f)), 0, 1, 0);
+                spannableStringBuilder.append((CharSequence) " ").setSpan(new lh3(pl.M(1.0f)), 0, 1, 0);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
                 this.c = spannableStringBuilder2;
-                spannableStringBuilder2.append((CharSequence) " ").setSpan(new kh3(ol.M(1.0f)), 0, 1, 0);
+                spannableStringBuilder2.append((CharSequence) " ").setSpan(new lh3(pl.M(1.0f)), 0, 1, 0);
                 return;
             default:
                 this.b = new Object();
@@ -53,45 +53,45 @@ public final class prf implements fg9, OnSuccessListener {
         synchronized (prf.class) {
             prfVar = e;
             if (prfVar == null) {
-                prfVar = new prf(context, Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1, new hv7("MessengerIpcClient"))));
+                prfVar = new prf(context, Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1, new iv7("MessengerIpcClient"))));
                 e = prfVar;
             }
         }
         return prfVar;
     }
 
-    public final prf a(aea aeaVar) {
+    public final prf a(bea beaVar) {
         byte b;
-        aeaVar.getClass();
-        l06 l06Var = (l06) this.b;
-        cad b2 = z9f.b(l06Var, aeaVar);
-        a8c a8cVar = (a8c) this.d;
-        wp wpVar = (wp) a8cVar.c;
-        int i = wpVar.b + 1;
-        wpVar.b = i;
-        Object[] objArr = (Object[]) wpVar.c;
+        beaVar.getClass();
+        n06 n06Var = (n06) this.b;
+        cad b2 = z9f.b(n06Var, beaVar);
+        b8c b8cVar = (b8c) this.d;
+        xp xpVar = (xp) b8cVar.c;
+        int i = xpVar.b + 1;
+        xpVar.b = i;
+        Object[] objArr = (Object[]) xpVar.c;
         if (i == objArr.length) {
             int i2 = i << 1;
-            wpVar.c = Arrays.copyOf(objArr, i2);
-            wpVar.d = Arrays.copyOf((int[]) wpVar.d, i2);
+            xpVar.c = Arrays.copyOf(objArr, i2);
+            xpVar.d = Arrays.copyOf((int[]) xpVar.d, i2);
         }
-        ((Object[]) wpVar.c)[i] = aeaVar;
-        a8cVar.h(b2.a);
-        String str = (String) a8cVar.f;
-        int i3 = a8cVar.b;
+        ((Object[]) xpVar.c)[i] = beaVar;
+        b8cVar.h(b2.a);
+        String str = (String) b8cVar.f;
+        int i3 = b8cVar.b;
         while (true) {
-            int r = a8cVar.r(i3);
+            int r = b8cVar.r(i3);
             b = 10;
             if (r != -1) {
                 char charAt = str.charAt(r);
                 if (charAt != '\t' && charAt != '\n' && charAt != '\r' && charAt != ' ') {
-                    a8cVar.b = r;
+                    b8cVar.b = r;
                     b = owd.a(charAt);
                     break;
                 }
                 i3 = r + 1;
             } else {
-                a8cVar.b = r;
+                b8cVar.b = r;
                 break;
             }
         }
@@ -101,37 +101,37 @@ public final class prf implements fg9, OnSuccessListener {
                 if (((cad) this.c) == b2) {
                     return this;
                 }
-                return new prf(l06Var, b2, a8cVar, aeaVar);
+                return new prf(n06Var, b2, b8cVar, beaVar);
             }
-            return new prf(l06Var, b2, a8cVar, aeaVar);
+            return new prf(n06Var, b2, b8cVar, beaVar);
         }
-        a8c.m(a8cVar, "Unexpected leading comma", 0, 6);
+        b8c.m(b8cVar, "Unexpected leading comma", 0, 6);
         throw null;
     }
 
-    public final int b(aea aeaVar) {
+    public final int b(bea beaVar) {
         Object obj;
         boolean z;
-        l06 l06Var = (l06) this.b;
-        a8c a8cVar = (a8c) this.d;
-        aeaVar.getClass();
+        n06 n06Var = (n06) this.b;
+        b8c b8cVar = (b8c) this.d;
+        beaVar.getClass();
         cad cadVar = (cad) this.c;
         int ordinal = cadVar.ordinal();
         boolean z2 = false;
         int i = -1;
         if (ordinal != 0) {
             if (ordinal != 2) {
-                boolean u = a8cVar.u();
-                if (a8cVar.e()) {
+                boolean u = b8cVar.u();
+                if (b8cVar.e()) {
                     int i2 = this.a;
                     if (i2 != -1 && !u) {
-                        a8c.m(a8cVar, "Expected end of the array or comma", 0, 6);
+                        b8c.m(b8cVar, "Expected end of the array or comma", 0, 6);
                         throw null;
                     }
                     i = i2 + 1;
                     this.a = i;
                 } else if (u) {
-                    hxe.a(a8cVar, "array");
+                    hxe.a(b8cVar, "array");
                     throw null;
                 }
             } else {
@@ -143,51 +143,51 @@ public final class prf implements fg9, OnSuccessListener {
                 }
                 if (z) {
                     if (i3 != -1) {
-                        z2 = a8cVar.u();
+                        z2 = b8cVar.u();
                     }
                 } else {
-                    a8cVar.h(':');
+                    b8cVar.h(':');
                 }
-                if (a8cVar.e()) {
+                if (b8cVar.e()) {
                     if (z) {
                         int i4 = this.a;
-                        int i5 = a8cVar.b;
+                        int i5 = b8cVar.b;
                         if (i4 == -1) {
                             if (z2) {
-                                a8c.m(a8cVar, "Unexpected leading comma", i5, 4);
+                                b8c.m(b8cVar, "Unexpected leading comma", i5, 4);
                                 throw null;
                             }
                         } else if (!z2) {
-                            a8c.m(a8cVar, "Expected comma after the key-value pair", i5, 4);
+                            b8c.m(b8cVar, "Expected comma after the key-value pair", i5, 4);
                             throw null;
                         }
                     }
                     i = this.a + 1;
                     this.a = i;
                 } else if (z2) {
-                    hxe.a(a8cVar, "object");
+                    hxe.a(b8cVar, "object");
                     throw null;
                 }
             }
         } else {
-            boolean u2 = a8cVar.u();
-            if (a8cVar.e()) {
-                String g = a8cVar.g();
-                a8cVar.h(':');
-                aeaVar.getClass();
+            boolean u2 = b8cVar.u();
+            if (b8cVar.e()) {
+                String g = b8cVar.g();
+                b8cVar.h(':');
+                beaVar.getClass();
                 g.getClass();
-                wld.a(l06Var, aeaVar);
-                int d = aeaVar.d(g);
+                wld.a(n06Var, beaVar);
+                int d = beaVar.d(g);
                 if (d != -3) {
                     i = d;
                 } else {
-                    hf9 hf9Var = l06Var.c;
-                    n43 n43Var = new n43(aeaVar, l06Var, (byte) 2);
-                    ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) hf9Var.b;
-                    Map map = (Map) concurrentHashMap.get(aeaVar);
-                    jj5 jj5Var = wld.a;
+                    if9 if9Var = n06Var.c;
+                    o43 o43Var = new o43(beaVar, n06Var, (byte) 2);
+                    ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) if9Var.b;
+                    Map map = (Map) concurrentHashMap.get(beaVar);
+                    lj5 lj5Var = wld.a;
                     if (map != null) {
-                        obj = map.get(jj5Var);
+                        obj = map.get(lj5Var);
                     } else {
                         obj = null;
                     }
@@ -195,13 +195,13 @@ public final class prf implements fg9, OnSuccessListener {
                         obj = null;
                     }
                     if (obj == null) {
-                        obj = n43Var.invoke();
-                        Object obj2 = concurrentHashMap.get(aeaVar);
+                        obj = o43Var.invoke();
+                        Object obj2 = concurrentHashMap.get(beaVar);
                         if (obj2 == null) {
                             obj2 = new ConcurrentHashMap(2);
-                            concurrentHashMap.put(aeaVar, obj2);
+                            concurrentHashMap.put(beaVar, obj2);
                         }
-                        ((Map) obj2).put(jj5Var, obj);
+                        ((Map) obj2).put(lj5Var, obj);
                     }
                     Integer num = (Integer) ((Map) obj).get(g);
                     if (num != null) {
@@ -211,31 +211,31 @@ public final class prf implements fg9, OnSuccessListener {
                     }
                 }
                 if (i == -3) {
-                    String obj3 = ((String) a8cVar.f).subSequence(0, a8cVar.b).toString();
+                    String obj3 = ((String) b8cVar.f).subSequence(0, b8cVar.b).toString();
                     obj3.getClass();
-                    a8cVar.l(obj3.lastIndexOf(g, obj3.length() - 1), "Encountered an unknown key '" + g + '\'', "Use 'ignoreUnknownKeys = true' in 'Json {}' builder to ignore unknown keys.");
+                    b8cVar.l(obj3.lastIndexOf(g, obj3.length() - 1), "Encountered an unknown key '" + g + '\'', "Use 'ignoreUnknownKeys = true' in 'Json {}' builder to ignore unknown keys.");
                     throw null;
                 }
             } else if (u2) {
-                hxe.a(a8cVar, "object");
+                hxe.a(b8cVar, "object");
                 throw null;
             }
         }
         if (cadVar != cad.e) {
-            wp wpVar = (wp) a8cVar.c;
-            ((int[]) wpVar.d)[wpVar.b] = i;
+            xp xpVar = (xp) b8cVar.c;
+            ((int[]) xpVar.d)[xpVar.b] = i;
         }
         return i;
     }
 
     public final int c() {
-        a8c a8cVar = (a8c) this.d;
-        long i = a8cVar.i();
+        b8c b8cVar = (b8c) this.d;
+        long i = b8cVar.i();
         int i2 = (int) i;
         if (i == i2) {
             return i2;
         }
-        a8c.m(a8cVar, "Failed to parse int for input '" + i + '\'', 0, 6);
+        b8c.m(b8cVar, "Failed to parse int for input '" + i + '\'', 0, 6);
         throw null;
     }
 
@@ -245,29 +245,29 @@ public final class prf implements fg9, OnSuccessListener {
     }
 
     @Override
-    public final void e(gg9 gg9Var) {
+    public final void e(hg9 hg9Var) {
         q();
     }
 
-    public final int f(aea aeaVar, int i) {
-        aeaVar.getClass();
+    public final int f(bea beaVar, int i) {
+        beaVar.getClass();
         return c();
     }
 
     public final long g() {
-        return ((a8c) this.d).i();
+        return ((b8c) this.d).i();
     }
 
-    public final long h(aea aeaVar, int i) {
-        aeaVar.getClass();
+    public final long h(bea beaVar, int i) {
+        beaVar.getClass();
         return g();
     }
 
     public final boolean i() {
         boolean z;
-        a8c a8cVar = (a8c) this.d;
-        int r = a8cVar.r(a8cVar.t());
-        String str = (String) a8cVar.f;
+        b8c b8cVar = (b8c) this.d;
+        int r = b8cVar.r(b8cVar.t());
+        String str = (String) b8cVar.f;
         int length = str.length() - r;
         if (length >= 4 && r != -1) {
             int i = 0;
@@ -278,7 +278,7 @@ public final class prf implements fg9, OnSuccessListener {
                     }
                     i++;
                 } else if (length <= 4 || owd.a(str.charAt(r + 4)) != 0) {
-                    a8cVar.b = r + 4;
+                    b8cVar.b = r + 4;
                     z = true;
                 }
             }
@@ -290,98 +290,98 @@ public final class prf implements fg9, OnSuccessListener {
         return false;
     }
 
-    public final Object j(aea aeaVar, int i, c16 c16Var, Object obj) {
-        aeaVar.getClass();
-        c16Var.getClass();
-        if (!c16Var.d().c() && !i()) {
+    public final Object j(bea beaVar, int i, e16 e16Var, Object obj) {
+        beaVar.getClass();
+        e16Var.getClass();
+        if (!e16Var.d().c() && !i()) {
             return null;
         }
-        return l(c16Var);
+        return l(e16Var);
     }
 
-    public final Object k(aea aeaVar, int i, c16 c16Var, Object obj) {
+    public final Object k(bea beaVar, int i, e16 e16Var, Object obj) {
         boolean z;
-        wp wpVar = (wp) ((a8c) this.d).c;
-        aeaVar.getClass();
-        c16Var.getClass();
+        xp xpVar = (xp) ((b8c) this.d).c;
+        beaVar.getClass();
+        e16Var.getClass();
         if (((cad) this.c) == cad.e && (i & 1) == 0) {
             z = true;
         } else {
             z = false;
         }
         if (z) {
-            int i2 = wpVar.b;
-            if (((int[]) wpVar.d)[i2] == -2) {
-                ((Object[]) wpVar.c)[i2] = wk7.c;
+            int i2 = xpVar.b;
+            if (((int[]) xpVar.d)[i2] == -2) {
+                ((Object[]) xpVar.c)[i2] = xk7.c;
             }
         }
-        Object l = l(c16Var);
+        Object l = l(e16Var);
         if (z) {
-            int[] iArr = (int[]) wpVar.d;
-            int i3 = wpVar.b;
+            int[] iArr = (int[]) xpVar.d;
+            int i3 = xpVar.b;
             if (iArr[i3] != -2) {
                 int i4 = i3 + 1;
-                wpVar.b = i4;
-                Object[] objArr = (Object[]) wpVar.c;
+                xpVar.b = i4;
+                Object[] objArr = (Object[]) xpVar.c;
                 if (i4 == objArr.length) {
                     int i5 = i4 << 1;
-                    wpVar.c = Arrays.copyOf(objArr, i5);
-                    iArr = Arrays.copyOf((int[]) wpVar.d, i5);
-                    wpVar.d = iArr;
+                    xpVar.c = Arrays.copyOf(objArr, i5);
+                    iArr = Arrays.copyOf((int[]) xpVar.d, i5);
+                    xpVar.d = iArr;
                 }
             }
-            int i6 = wpVar.b;
-            ((Object[]) wpVar.c)[i6] = l;
+            int i6 = xpVar.b;
+            ((Object[]) xpVar.c)[i6] = l;
             iArr[i6] = -2;
         }
         return l;
     }
 
-    public final Object l(c16 c16Var) {
-        c16Var.getClass();
+    public final Object l(e16 e16Var) {
+        e16Var.getClass();
         try {
-            return c16Var.c(this);
-        } catch (nk7 e2) {
+            return e16Var.c(this);
+        } catch (ok7 e2) {
             String message = e2.getMessage();
             message.getClass();
-            if (zib.f(0, 2, message, "at path") >= 0) {
+            if (ajb.f(0, 2, message, "at path") >= 0) {
                 throw e2;
             }
             String message2 = e2.getMessage();
-            String m = ((wp) ((a8c) this.d).c).m();
-            throw new nk7(e2.a, message2 + " at path: " + m, e2);
+            String m = ((xp) ((b8c) this.d).c).m();
+            throw new ok7(e2.a, message2 + " at path: " + m, e2);
         }
     }
 
     public final String m() {
-        return ((a8c) this.d).j();
+        return ((b8c) this.d).j();
     }
 
-    public final String n(aea aeaVar, int i) {
-        aeaVar.getClass();
+    public final String n(bea beaVar, int i) {
+        beaVar.getClass();
         return m();
     }
 
-    public final void o(aea aeaVar) {
-        a8c a8cVar = (a8c) this.d;
-        aeaVar.getClass();
-        if (!a8cVar.u()) {
-            a8cVar.h(((cad) this.c).b);
-            wp wpVar = (wp) a8cVar.c;
-            int i = wpVar.b;
-            int[] iArr = (int[]) wpVar.d;
+    public final void o(bea beaVar) {
+        b8c b8cVar = (b8c) this.d;
+        beaVar.getClass();
+        if (!b8cVar.u()) {
+            b8cVar.h(((cad) this.c).b);
+            xp xpVar = (xp) b8cVar.c;
+            int i = xpVar.b;
+            int[] iArr = (int[]) xpVar.d;
             if (iArr[i] == -2) {
                 iArr[i] = -1;
                 i--;
-                wpVar.b = i;
+                xpVar.b = i;
             }
             if (i != -1) {
-                wpVar.b = i - 1;
+                xpVar.b = i - 1;
                 return;
             }
             return;
         }
-        hxe.a(a8cVar, "");
+        hxe.a(b8cVar, "");
         throw null;
     }
 
@@ -416,12 +416,12 @@ public final class prf implements fg9, OnSuccessListener {
     public final void q() {
         float[] fArr = (float[]) this.b;
         Arrays.fill(fArr, 0.0f);
-        Iterator it = ((gg9) this.d).iterator();
+        Iterator it = ((hg9) this.d).iterator();
         while (it.hasNext()) {
-            va6 va6Var = (va6) it.next();
-            fArr[((Integer) va6Var.a).intValue()] = va6Var.c();
+            xa6 xa6Var = (xa6) it.next();
+            fArr[((Integer) xa6Var.a).intValue()] = xa6Var.c();
         }
-        ((in1) this.c).run();
+        ((jn1) this.c).run();
     }
 
     public final void r() {
@@ -450,7 +450,7 @@ public final class prf implements fg9, OnSuccessListener {
         this.a = b;
         int numberOfLeadingZeros2 = 31 - Integer.numberOfLeadingZeros(b);
         if (numberOfLeadingZeros != numberOfLeadingZeros2) {
-            ((gg9) this.d).h(Integer.valueOf(numberOfLeadingZeros2), z2);
+            ((hg9) this.d).h(Integer.valueOf(numberOfLeadingZeros2), z2);
         }
     }
 
@@ -473,18 +473,18 @@ public final class prf implements fg9, OnSuccessListener {
         this.b = context.getApplicationContext();
     }
 
-    public prf(in1 in1Var) {
+    public prf(jn1 jn1Var) {
         this.b = new float[32];
         this.a = 1;
-        this.d = new gg9(this, ho.a, 240L);
-        this.c = in1Var;
+        this.d = new hg9(this, io.a, 240L);
+        this.c = jn1Var;
     }
 
-    public prf(l06 l06Var, cad cadVar, a8c a8cVar, aea aeaVar) {
-        aeaVar.getClass();
-        this.b = l06Var;
+    public prf(n06 n06Var, cad cadVar, b8c b8cVar, bea beaVar) {
+        beaVar.getClass();
+        this.b = n06Var;
         this.c = cadVar;
-        this.d = a8cVar;
+        this.d = b8cVar;
         this.a = -1;
     }
 

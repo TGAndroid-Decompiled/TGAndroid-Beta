@@ -1,37 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class d2b implements RequestDelegate {
-    public final byte a;
-    public final b3b b;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+public final class d2b implements Runnable {
+    public final byte a = 0;
+    public final boolean b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final TLObject h;
+    public final TLObject n;
+    public final Object r;
 
-    public d2b(b3b b3bVar, byte b) {
-        this.a = b;
-        this.b = b3bVar;
+    public d2b(c3b c3bVar, boolean[] zArr, TL_stars.StarGift starGift, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, aaa aaaVar) {
+        this.e = c3bVar;
+        this.f = zArr;
+        this.h = starGift;
+        this.b = z;
+        this.d = z2;
+        this.c = j;
+        this.n = tL_textWithEntities;
+        this.r = aaaVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        b3b b3bVar = this.b;
-        switch (b) {
-            case 0:
-                ol.d3(new g1b(b3bVar, tLObject, (byte) 1));
-                return;
-            case 1:
-                ol.d3(new g1b(b3bVar, tLObject, (byte) 2));
-                return;
-            case 2:
-                ol.d3(new g1b(b3bVar, tLObject, (byte) 3));
-                return;
-            case 3:
-                ol.d3(new g1b(b3bVar, tLObject, (byte) 4));
-                return;
-            default:
-                ol.d3(new g1b(b3bVar, tLObject, (byte) 0));
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d2b.run():void");
+    }
+
+    public d2b(ohb ohbVar, TLObject tLObject, TL_stories.TL_startLive tL_startLive, boolean z, long j, boolean z2, TLRPC.TL_error tL_error, jcb jcbVar) {
+        this.e = ohbVar;
+        this.f = tLObject;
+        this.h = tL_startLive;
+        this.b = z;
+        this.c = j;
+        this.d = z2;
+        this.n = tL_error;
+        this.r = jcbVar;
     }
 }

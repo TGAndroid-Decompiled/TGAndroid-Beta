@@ -43,23 +43,23 @@ public final class nn9 extends u6f {
                     xn9 xn9Var2 = nn9.this.b;
                     for (int i4 = 0; i4 < xn9Var2.getChildCount(); i4++) {
                         View childAt = xn9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof tr9;
+                        boolean z3 = childAt instanceof ur9;
                         float f3 = f;
                         float f4 = f2;
                         if (z3) {
-                            tr9 tr9Var = (tr9) childAt;
-                            if (!xn9.o4(tr9Var.getEditText(), f3, f4)) {
-                                if (tr9Var.l() && xn9.o4(tr9Var.getAuthorEditText(), f3, f4)) {
+                            ur9 ur9Var = (ur9) childAt;
+                            if (!xn9.o4(ur9Var.getEditText(), f3, f4)) {
+                                if (ur9Var.l() && xn9.o4(ur9Var.getAuthorEditText(), f3, f4)) {
                                     return;
                                 }
                             } else {
                                 return;
                             }
-                        } else if (childAt instanceof tk9) {
-                            if (xn9.o4(((tk9) childAt).getCaptionEditText(), f3, f4)) {
+                        } else if (childAt instanceof uk9) {
+                            if (xn9.o4(((uk9) childAt).getCaptionEditText(), f3, f4)) {
                                 return;
                             }
-                        } else if ((childAt instanceof al9) && xn9.o4(((al9) childAt).getEditText(), f3, f4)) {
+                        } else if ((childAt instanceof bl9) && xn9.o4(((bl9) childAt).getEditText(), f3, f4)) {
                             return;
                         }
                     }
@@ -70,11 +70,11 @@ public final class nn9 extends u6f {
                 }
             });
         } else if (i >= 0) {
-            xn9Var.post(new ym2(this, i, i3, i2, (byte) 3));
+            xn9Var.post(new zm2(this, i, i3, i2, (byte) 3));
         } else {
             View findFocus = xn9Var.findFocus();
-            if (findFocus instanceof ml9) {
-                xn9Var.post(new hl9((ml9) findFocus, (byte) 2));
+            if (findFocus instanceof nl9) {
+                xn9Var.post(new il9((nl9) findFocus, (byte) 2));
             }
         }
     }

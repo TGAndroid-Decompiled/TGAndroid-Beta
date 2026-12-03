@@ -1,108 +1,88 @@
 package defpackage;
 
-import java.util.List;
-public final class qa6 implements aea {
-    public final aea a;
-    public final aea b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class qa6 extends j64 {
+    public final Paint n;
+    private Path r;
 
-    public qa6(aea aeaVar, aea aeaVar2) {
-        aeaVar.getClass();
-        aeaVar2.getClass();
-        this.a = aeaVar;
-        this.b = aeaVar2;
+    public qa6(ra6 ra6Var, Context context) {
+        super(ra6Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        Integer b = gjb.b(str);
-        if (b != null) {
-            return b.intValue();
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
         }
-        nf6.i(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override
-    public final h5f e() {
-        return pjb.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof qa6) {
-                qa6 qa6Var = (qa6) obj;
-                if (!ov5.a(this.a, qa6Var.a) || !ov5.a(this.b, qa6Var.b)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return 2;
-    }
-
-    @Override
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return a54.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        if (i >= 0) {
-            return a54.a;
-        }
-        bqa.h(ig4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override
-    public final aea i(int i) {
-        if (i >= 0) {
-            int i2 = i % 2;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    return this.b;
-                }
-                jnb.g("Unreached");
-                return null;
-            }
-            return this.a;
-        }
-        bqa.h(ig4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
+        float O = pl.O(5.66f);
+        float M = pl.M(2.0f) + O + pl.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = pl.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = pl.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - pl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - pl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (pl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + pl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

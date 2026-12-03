@@ -22,7 +22,7 @@ public final class pgf implements ServiceConnection {
         this.e = fefVar;
     }
 
-    public final ru2 a(String str) {
+    public final su2 a(String str) {
         try {
             Intent a = jid.a(this.h.b, this.e);
             this.b = (byte) 3;
@@ -32,21 +32,21 @@ public final class pgf implements ServiceConnection {
             }
             try {
                 rkf rkfVar = this.h;
-                uu2 uu2Var = rkfVar.d;
+                vu2 vu2Var = rkfVar.d;
                 Context context = rkfVar.b;
                 fef fefVar = this.e;
-                boolean N = uu2Var.N(context, str, a, this, 4225);
+                boolean N = vu2Var.N(context, str, a, this, 4225);
                 this.c = N;
                 if (N) {
                     rkfVar.c.sendMessageDelayed(rkfVar.c.obtainMessage(1, fefVar), rkfVar.f);
-                    return ru2.f;
+                    return su2.f;
                 }
                 this.b = (byte) 2;
                 try {
                     rkfVar.d.L(rkfVar.b, this);
                 } catch (IllegalArgumentException unused) {
                 }
-                return new ru2(16, null, null);
+                return new su2(16, null, null);
             } finally {
                 StrictMode.setVmPolicy(vmPolicy);
             }

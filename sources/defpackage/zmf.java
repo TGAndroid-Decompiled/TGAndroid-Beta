@@ -27,12 +27,12 @@ public final class zmf extends sff {
                 f = unsafe.objectFieldOffset(anf.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                jnb.h(e2);
+                knb.h(e2);
             } catch (RuntimeException e3) {
                 throw e3;
             }
         } catch (PrivilegedActionException e4) {
-            qkc.f("Could not initialize intrinsics", e4.getCause());
+            rkc.f("Could not initialize intrinsics", e4.getCause());
         }
     }
 

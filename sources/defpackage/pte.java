@@ -1,6 +1,6 @@
 package defpackage;
 public abstract class pte {
-    public static final java.io.Serializable a(defpackage.ep4 r4, defpackage.fp4 r5, defpackage.wy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pte.a(ep4, fp4, wy2):java.io.Serializable");
+    public static final java.io.Serializable a(defpackage.gp4 r4, defpackage.hp4 r5, defpackage.xy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pte.a(gp4, hp4, xy2):java.io.Serializable");
     }
 }

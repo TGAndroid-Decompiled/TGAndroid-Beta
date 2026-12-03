@@ -1,48 +1,24 @@
 package defpackage;
 
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicLong;
-public abstract class uic {
-    public static final ExecutorService a;
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+public final class uic {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static uic c;
+    public final khe a;
 
-    static {
-        ve3 ve3Var = new ve3(new AtomicLong(1L), (byte) 1);
-        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), ve3Var, discardPolicy));
-        Runtime.getRuntime().addShutdownHook(new Thread(new s74(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
-        a = unconfigurableExecutorService;
+    public uic(khe kheVar) {
+        this.a = kheVar;
     }
 
-    public static void a(Task task) {
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        task.continueWith(a, new dzb(countDownLatch, (byte) 8));
-        Looper mainLooper = Looper.getMainLooper();
-        Looper myLooper = Looper.myLooper();
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        if (mainLooper == myLooper) {
-            countDownLatch.await(3000L, timeUnit);
-        } else {
-            countDownLatch.await(4000L, timeUnit);
-        }
-        if (task.isSuccessful()) {
-            task.getResult();
-        } else if (!task.isCanceled()) {
-            if (task.isComplete()) {
-                bqa.k(task.getException());
-                return;
+    public final boolean a(gb0 gb0Var) {
+        if (!TextUtils.isEmpty(gb0Var.c)) {
+            this.a.getClass();
+            if (gb0Var.f + gb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
+                return true;
             }
-            throw new TimeoutException();
-        } else {
-            throw new CancellationException("Task is already canceled");
+            return false;
         }
+        return true;
     }
 }

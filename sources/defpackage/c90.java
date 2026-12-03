@@ -1,72 +1,46 @@
 package defpackage;
 
 import java.util.List;
-public final class c90 extends y03 {
-    public final int a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final String h;
-    public final List i;
+public final class c90 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public long g;
+    public String h;
+    public List i;
+    public byte j;
 
-    public c90(int i, String str, int i2, int i3, long j, long j2, long j3, String str2, List list) {
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = str2;
-        this.i = list;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final d90 a() {
+        String str;
+        if (this.j == 63 && (str = this.b) != null) {
+            return new d90(this.a, str, this.c, this.d, this.e, this.f, this.g, this.h, this.i);
         }
-        if (obj instanceof y03) {
-            c90 c90Var = (c90) ((y03) obj);
-            if (this.a == c90Var.a && this.b.equals(c90Var.b) && this.c == c90Var.c && this.d == c90Var.d && this.e == c90Var.e && this.f == c90Var.f && this.g == c90Var.g) {
-                String str = c90Var.h;
-                String str2 = this.h;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    List list = c90Var.i;
-                    List list2 = this.i;
-                    if (list2 != null ? list2.equals(list) : list == null) {
-                        return true;
-                    }
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" pid");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        long j = this.e;
-        long j2 = this.f;
-        long j3 = this.g;
-        int hashCode2 = (((((((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ this.d) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003;
-        int i = 0;
-        String str = this.h;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+        if (this.b == null) {
+            sb.append(" processName");
         }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        List list = this.i;
-        if (list != null) {
-            i = list.hashCode();
+        if ((this.j & 2) == 0) {
+            sb.append(" reasonCode");
         }
-        return i2 ^ i;
-    }
-
-    public final String toString() {
-        return "ApplicationExitInfo{pid=" + this.a + ", processName=" + this.b + ", reasonCode=" + this.c + ", importance=" + this.d + ", pss=" + this.e + ", rss=" + this.f + ", timestamp=" + this.g + ", traceFile=" + this.h + ", buildIdMappingForArch=" + this.i + "}";
+        if ((this.j & 4) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.j & 8) == 0) {
+            sb.append(" pss");
+        }
+        if ((this.j & 16) == 0) {
+            sb.append(" rss");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" timestamp");
+        }
+        knb.g(zt2.n("Missing required properties:", sb));
+        return null;
     }
 }

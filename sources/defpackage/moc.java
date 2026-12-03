@@ -1,30 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class moc extends AnimatorListenerAdapter {
-    public boolean a;
-    public final View b;
-    public final float c;
-    public final voc d;
+import android.content.Context;
+public final class moc extends voc {
+    public final woc u0;
 
-    public moc(voc vocVar, View view, float f) {
-        this.d = vocVar;
-        this.b = view;
-        this.c = f;
+    public moc(woc wocVar, Context context, boolean z, int i, stb stbVar) {
+        super(i, stbVar, context, z);
+        this.u0 = wocVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        if (!this.a) {
-            this.d.E(this.b, this.c);
+    public final void f(float f, int i, int i2) {
+        int i3;
+        boolean z;
+        super.f(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
         }
+        if (i < i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.u0.y(i3, z);
     }
 }

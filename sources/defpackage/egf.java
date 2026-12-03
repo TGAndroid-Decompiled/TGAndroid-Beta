@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 import java.util.ArrayList;
-public final class egf extends c4 implements sj9 {
+public final class egf extends c4 implements tj9 {
     public static final Parcelable.Creator<egf> CREATOR = new kbf((byte) 12);
     public Status a;
     public ArrayList b;

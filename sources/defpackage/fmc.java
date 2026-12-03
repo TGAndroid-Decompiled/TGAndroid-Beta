@@ -1,9 +1,12 @@
 package defpackage;
-public final class fmc extends Exception {
-    public final cr4 a;
+public interface fmc {
+    public static final jqf C = new jqf((byte) 28);
 
-    public fmc(Exception exc, cr4 cr4Var) {
-        super(exc);
-        this.a = cr4Var;
-    }
+    void a(imc imcVar);
+
+    void onFirstFrameRendered();
+
+    void p();
+
+    void y();
 }

@@ -25,24 +25,24 @@ public abstract class l5f {
         return true;
     }
 
-    public static pga b(Set set, uo8 uo8Var) {
+    public static qga b(Set set, vo8 vo8Var) {
         if (set instanceof SortedSet) {
             SortedSet sortedSet = (SortedSet) set;
-            if (sortedSet instanceof pga) {
-                pga pgaVar = (pga) sortedSet;
-                uo8 uo8Var2 = pgaVar.b;
-                uo8Var2.getClass();
-                return new pga((SortedSet) pgaVar.a, new vo8(Arrays.asList(uo8Var2, uo8Var)));
+            if (sortedSet instanceof qga) {
+                qga qgaVar = (qga) sortedSet;
+                vo8 vo8Var2 = qgaVar.b;
+                vo8Var2.getClass();
+                return new qga((SortedSet) qgaVar.a, new wo8(Arrays.asList(vo8Var2, vo8Var)));
             }
-            return new pga(sortedSet, uo8Var);
-        } else if (set instanceof pga) {
-            pga pgaVar2 = (pga) set;
-            uo8 uo8Var3 = pgaVar2.b;
-            uo8Var3.getClass();
-            return new pga(pgaVar2.a, new vo8(Arrays.asList(uo8Var3, uo8Var)));
+            return new qga(sortedSet, vo8Var);
+        } else if (set instanceof qga) {
+            qga qgaVar2 = (qga) set;
+            vo8 vo8Var3 = qgaVar2.b;
+            vo8Var3.getClass();
+            return new qga(qgaVar2.a, new wo8(Arrays.asList(vo8Var3, vo8Var)));
         } else {
             set.getClass();
-            return new pga(set, uo8Var);
+            return new qga(set, vo8Var);
         }
     }
 
@@ -60,9 +60,9 @@ public abstract class l5f {
         return i2;
     }
 
-    public static oga d(us5 us5Var, us5 us5Var2) {
-        v2f.l(us5Var, "set1");
-        v2f.l(us5Var2, "set2");
-        return new oga(us5Var, us5Var2);
+    public static pga d(ws5 ws5Var, ws5 ws5Var2) {
+        v2f.l(ws5Var, "set1");
+        v2f.l(ws5Var2, "set2");
+        return new pga(ws5Var, ws5Var2);
     }
 }

@@ -1,65 +1,130 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class j31 extends FrameLayout {
-    public final tm a;
-    public final tm b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final k31 f;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
+public final class j31 extends GestureDetector.SimpleOnGestureListener {
+    public final y21 a;
+    public final k21 b;
 
-    public j31(k31 k31Var, Activity activity) {
-        super(activity);
-        this.f = k31Var;
-        j63 j63Var = j63.h;
-        this.a = new tm(320L, this, j63Var);
-        this.b = new tm(320L, this, j63Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(ol.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public j31(k21 k21Var, y21 y21Var) {
+        this.b = k21Var;
+        this.a = y21Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final boolean onDown(MotionEvent motionEvent) {
+        k21 k21Var = this.b;
+        if (k21Var.s) {
+            return false;
+        }
+        on4 on4Var = y21.IN_OUT_OFFSET_Y;
+        y21 y21Var = this.a;
+        k21Var.w = y21Var.c(true);
+        k21Var.x = y21Var.c(false);
+        return true;
+    }
+
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
         boolean z;
-        int i;
-        k31 k31Var = this.f;
-        float e = this.a.e(false, k31Var.a);
-        if (k31Var.a >= 1.0f) {
+        if (Math.abs(f) <= 2000.0f) {
+            return false;
+        }
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        k21 k21Var = this.b;
+        if ((i < 0 && k21Var.w) || (f > 0.0f && k21Var.x)) {
             z = true;
         } else {
             z = false;
         }
-        float d = this.b.d(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        RectF rectF = this.d;
-        rectF.set(width - ol.O(13.0f), height - ol.O(13.0f), ol.O(13.0f) + width, ol.O(13.0f) + height);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() - this.e)) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i2 = 0; i2 < 4; i2++) {
-            xa4 xa4Var = sj2.h;
-            xa4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
-            max += xa4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
+        float signum = Math.signum(f);
+        y21 y21Var = this.a;
+        nva nvaVar = new nva(y21Var, nva.o, signum * y21Var.getWidth() * 2.0f);
+        if (!z) {
+            nvaVar.a(new su3(this) {
+                public final j31 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(nva nvaVar2, boolean z2, float f3, float f4) {
+                    byte b = r2;
+                    j31 j31Var = this.b;
+                    switch (b) {
+                        case 0:
+                            j31Var.b.E.b();
+                            return;
+                        default:
+                            j31Var.b.E.b();
+                            return;
+                    }
+                }
+            });
+            nvaVar.b(new g20(y21Var, (byte) 2));
         }
-        int p1 = wtb.p1((1.0f - d) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
-        if (e < 1.0f && d < 1.0f) {
-            invalidate();
+        nvaVar.m.a(1.0f);
+        nvaVar.m.b(100.0f);
+        nvaVar.a = f;
+        nvaVar.h();
+        if (z) {
+            nva nvaVar2 = new nva((Object) y21Var, (on4) nva.v, 0.0f);
+            nvaVar2.a(new su3(this) {
+                public final j31 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void a(nva nvaVar22, boolean z2, float f3, float f4) {
+                    byte b = r2;
+                    j31 j31Var = this.b;
+                    switch (b) {
+                        case 0:
+                            j31Var.b.E.b();
+                            return;
+                        default:
+                            j31Var.b.E.b();
+                            return;
+                    }
+                }
+            });
+            nvaVar2.b(new Object());
+            nvaVar.m.a(1.0f);
+            nvaVar.m.b(10.0f);
+            nvaVar.a = f;
+            nvaVar2.h();
         }
-        super.onDraw(canvas);
+        k21Var.s = true;
+        return true;
+    }
+
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        k21 k21Var = this.b;
+        float f3 = k21Var.h + f;
+        k21Var.h = f3;
+        float f4 = k21Var.n + f2;
+        k21Var.n = f4;
+        if (Utilities.t(0.0f, 0.0f, f3, f4) > pl.e) {
+            k21Var.r = true;
+        }
+        if (!k21Var.d) {
+            return false;
+        }
+        float f5 = k21Var.f - f;
+        k21Var.f = f5;
+        y21 y21Var = this.a;
+        y21Var.setTranslationX(f5);
+        float f6 = k21Var.f;
+        int i = (f6 > 0.0f ? 1 : (f6 == 0.0f ? 0 : -1));
+        if (i != 0 && ((f6 >= 0.0f || !k21Var.w) && (i <= 0 || !k21Var.x))) {
+            return true;
+        }
+        y21Var.setAlpha(1.0f - (Math.abs(f6) / y21Var.getWidth()));
+        return true;
     }
 }

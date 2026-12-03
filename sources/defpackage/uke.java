@@ -1,10 +1,10 @@
 package defpackage;
 public abstract class uke {
-    public static final void a(jz2 jz2Var, Throwable th) {
+    public static final void a(kz2 kz2Var, Throwable th) {
         Throwable runtimeException;
-        for (lk lkVar : nz2.a) {
+        for (mk mkVar : oz2.a) {
             try {
-                lkVar.c(th);
+                mkVar.c(th);
             } catch (Throwable th2) {
                 if (th == th2) {
                     runtimeException = th;
@@ -17,7 +17,7 @@ public abstract class uke {
             }
         }
         try {
-            gre.a(th, new yg3(jz2Var));
+            gre.a(th, new zg3(kz2Var));
         } catch (Throwable unused) {
         }
         Thread currentThread2 = Thread.currentThread();

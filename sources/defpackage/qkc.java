@@ -1,50 +1,35 @@
 package defpackage;
 
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.a;
-public final class qkc implements md, y1d {
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+public final class qkc implements Runnable {
     public final byte a;
+    public final VideoEncodingService b;
 
-    public static AudioRecordingConfiguration b(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
-
-    public static void c() {
-        throw new ClassCastException();
-    }
-
-    public static void d(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static void e(String str) {
-        throw new UnsupportedOperationException(str);
-    }
-
-    public static void f(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static void g(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
+    public qkc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
     @Override
-    public final InputStream a() {
-        return a.b.getResources().openRawResource(2131623998);
-    }
-
-    @Override
-    public final void n(pd pdVar, int i) {
-        switch (this.a) {
-            case 4:
-                pdVar.dismiss();
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
                 return;
             default:
-                pdVar.dismiss();
-                return;
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                rs6 rs6Var = MediaController.z().b0;
+                if (rs6Var != null) {
+                    videoEncodingService.a(rs6Var);
+                    return;
+                } else {
+                    videoEncodingService.stopSelf();
+                    return;
+                }
         }
     }
 }

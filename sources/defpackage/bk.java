@@ -1,46 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.content.Context;
+import java.util.ArrayList;
 public final class bk {
-    public final long a;
-    public final wxb b;
-    public final int c;
-    public final r37 d;
-    public final long e;
-    public final wxb f;
-    public final int g;
-    public final r37 h;
-    public final long i;
-    public final long j;
+    public volatile Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public bk(long j, wxb wxbVar, int i, r37 r37Var, long j2, wxb wxbVar2, int i2, r37 r37Var2, long j3, long j4) {
-        this.a = j;
-        this.b = wxbVar;
-        this.c = i;
-        this.d = r37Var;
-        this.e = j2;
-        this.f = wxbVar2;
-        this.g = i2;
-        this.h = r37Var2;
-        this.i = j3;
-        this.j = j4;
+    public bk(yy7 yy7Var) {
+        qaf qafVar = new qaf((byte) 18);
+        lj5 lj5Var = new lj5((byte) 28);
+        this.c = qafVar;
+        this.b = new ArrayList();
+        this.a = lj5Var;
+        yy7Var.a(new jg(this));
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && bk.class == obj.getClass()) {
-                bk bkVar = (bk) obj;
-                if (this.a == bkVar.a && this.c == bkVar.c && this.e == bkVar.e && this.g == bkVar.g && this.i == bkVar.i && this.j == bkVar.j && this.b.equals(bkVar.b) && Objects.equals(this.d, bkVar.d) && Objects.equals(this.f, bkVar.f) && Objects.equals(this.h, bkVar.h)) {
-                    return true;
-                }
-                return false;
-            }
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            gsd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
             return false;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), this.b, Integer.valueOf(this.c), this.d, Long.valueOf(this.e), this.f, Integer.valueOf(this.g), this.h, Long.valueOf(this.i), Long.valueOf(this.j));
+    public bk(Object obj) {
+        this.b = obj;
     }
 }

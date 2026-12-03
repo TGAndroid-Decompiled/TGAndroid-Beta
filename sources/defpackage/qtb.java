@@ -1,74 +1,24 @@
 package defpackage;
+public enum qtb {
+    DEFAULT(wtb.rg, wtb.sg, wtb.tg, wtb.Gg, wtb.Hg, wtb.Ig),
+    PRIMARY(wtb.ug, wtb.vg, wtb.wg, wtb.Jg, wtb.Kg, wtb.Lg),
+    DANGER(wtb.xg, wtb.yg, wtb.zg, wtb.Mg, wtb.Ng, wtb.Og),
+    SUCCESS(wtb.Ag, wtb.Bg, wtb.Cg, wtb.Pg, wtb.Qg, wtb.Rg),
+    DEFAULT_IN_TEXT(wtb.Dg, wtb.Eg, wtb.Fg, wtb.Sg, wtb.Tg, wtb.Ug);
+    
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class qtb {
-    public String a = "";
-    public String b = "";
-    public String c = "";
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public float k;
-    public long l;
-    public long m;
-    public long n;
-    public boolean o;
-    public vtb p;
-    public utb q;
-    public float r;
-    public ArrayList s;
-    public TLRPC.WallPaper t;
-
-    public final void a() {
-        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
-        r1d.e(this.a).delete();
-        r1d.e(this.b).delete();
-    }
-
-    public final String b() {
-        utb utbVar = this.q;
-        vtb vtbVar = this.p;
-        if (utbVar != null) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(vtbVar.a);
-            sb.append("_");
-            return cn9.l(sb, this.q.a, "_owp");
-        }
-        return z00.k(new StringBuilder(), vtbVar.a, "_owp");
-    }
-
-    public final void c() {
-        try {
-            String b = b();
-            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("wall", this.a);
-            jSONObject.put("owall", this.b);
-            jSONObject.put("pColor", this.d);
-            jSONObject.put("pGrColor", this.e);
-            jSONObject.put("pGrColor2", this.f);
-            jSONObject.put("pGrColor3", this.g);
-            jSONObject.put("pGrAngle", this.h);
-            String str = this.c;
-            if (str == null) {
-                str = "";
-            }
-            jSONObject.put("wallSlug", str);
-            jSONObject.put("wBlur", this.i);
-            jSONObject.put("wMotion", this.j);
-            jSONObject.put("pIntensity", this.k);
-            edit.putString(b, jSONObject.toString());
-            edit.commit();
-        } catch (Throwable th) {
-            ue4.g(th, true);
-        }
+    qtb(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

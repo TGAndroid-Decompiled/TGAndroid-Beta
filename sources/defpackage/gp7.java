@@ -1,76 +1,163 @@
 package defpackage;
 
-import android.util.SparseArray;
-public enum gp7 {
-    UNKNOWN_MOBILE_SUBTYPE(0),
-    GPRS(1),
-    EDGE(2),
-    UMTS(3),
-    CDMA(4),
-    EVDO_0(5),
-    EVDO_A(6),
-    RTT(7),
-    HSDPA(8),
-    HSUPA(9),
-    HSPA(10),
-    IDEN(11),
-    EVDO_B(12),
-    LTE_CA(13),
-    TD_SCDMA(14),
-    IWLAN(15),
-    LTE_CA(16),
-    TD_SCDMA(17),
-    IWLAN(18),
-    LTE_CA(19),
-    COMBINED(100);
-    
-    public static final SparseArray a;
+import android.content.Context;
+import android.view.View;
+public abstract class gp7 extends psa implements ep7, View.OnLayoutChangeListener {
+    public final w59 q0;
+    public View r0;
+    public fp7 s0;
+    public jy0 t0;
+    public int u0;
+    public boolean v0;
 
-    static {
-        gp7 gp7Var;
-        gp7 gp7Var2;
-        gp7 gp7Var3;
-        gp7 gp7Var4;
-        gp7 gp7Var5;
-        gp7 gp7Var6;
-        gp7 gp7Var7;
-        gp7 gp7Var8;
-        gp7 gp7Var9;
-        gp7 gp7Var10;
-        gp7 gp7Var11;
-        gp7 gp7Var12;
-        gp7 gp7Var13;
-        gp7 gp7Var14;
-        gp7 gp7Var15;
-        gp7 gp7Var16;
-        gp7 gp7Var17;
-        gp7 gp7Var18;
-        gp7 gp7Var19;
-        gp7 gp7Var20;
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, gp7Var);
-        sparseArray.put(1, gp7Var2);
-        sparseArray.put(2, gp7Var3);
-        sparseArray.put(3, gp7Var4);
-        sparseArray.put(4, gp7Var5);
-        sparseArray.put(5, gp7Var6);
-        sparseArray.put(6, gp7Var7);
-        sparseArray.put(7, gp7Var8);
-        sparseArray.put(8, gp7Var9);
-        sparseArray.put(9, gp7Var10);
-        sparseArray.put(10, gp7Var11);
-        sparseArray.put(11, gp7Var12);
-        sparseArray.put(12, gp7Var13);
-        sparseArray.put(13, gp7Var14);
-        sparseArray.put(14, gp7Var15);
-        sparseArray.put(15, gp7Var16);
-        sparseArray.put(16, gp7Var17);
-        sparseArray.put(17, gp7Var18);
-        sparseArray.put(18, gp7Var19);
-        sparseArray.put(19, gp7Var20);
+    public gp7(Context context) {
+        super(context, null);
+        this.q0 = new w59((byte) 3);
     }
 
-    gp7(int i) {
+    public final void Z() {
+        View view = this.r0;
+        if (view != null && this.s0 != null) {
+            this.u0 = (view.getMeasuredHeight() - this.r0.getPaddingBottom()) - this.s0.getMeasuredHeight();
+        }
+    }
+
+    @Override
+    public final void k(int i, View view) {
+        this.q0.b = 0;
+        jy0 jy0Var = this.t0;
+        if (jy0Var != null) {
+            jy0Var.onStopNestedScroll(view);
+        }
+    }
+
+    @Override
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        fp7 fp7Var;
+        if (view == this.r0 && (fp7Var = this.s0) != null && ((v81) fp7Var).getListView() != null) {
+            mc9 listView = ((v81) this.s0).getListView();
+            if (this.s0.getTop() == this.u0) {
+                iArr[1] = i4;
+                listView.scrollBy(0, i4);
+            }
+        }
+    }
+
+    @Override
+    public final boolean n(View view, View view2, int i, int i2) {
+        if (view.isAttachedToWindow() && i == 2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0 = true;
+        fp7 fp7Var = this.s0;
+        if (fp7Var != null) {
+            fp7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0 = false;
+        fp7 fp7Var = this.s0;
+        if (fp7Var != null) {
+            fp7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Z();
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Z();
+    }
+
+    @Override
+    public final void q(View view, View view2, int i, int i2) {
+        this.q0.b = i;
+    }
+
+    @Override
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        fp7 fp7Var;
+        int max;
+        if (view == this.r0 && (fp7Var = this.s0) != null && ((v81) fp7Var).getListView() != null) {
+            int top = this.s0.getTop();
+            if (i2 < 0) {
+                if (top <= this.u0) {
+                    mc9 listView = ((v81) this.s0).getListView();
+                    int K0 = ((w86) listView.getLayoutManager()).K0();
+                    int i4 = -1;
+                    if (K0 != -1) {
+                        pd9 L = listView.L(K0);
+                        if (L != null) {
+                            i4 = L.a.getTop();
+                        }
+                        int paddingTop = listView.getPaddingTop();
+                        if (i4 != paddingTop || K0 != 0) {
+                            if (K0 != 0) {
+                                max = i2;
+                            } else {
+                                max = Math.max(i2, i4 - paddingTop);
+                            }
+                            iArr[1] = max;
+                            listView.scrollBy(0, i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                } else if (this.t0 != null && !this.r0.canScrollVertically(i2)) {
+                    this.t0.onNestedScroll(view, 0, 0, i, i2);
+                    return;
+                } else {
+                    return;
+                }
+            }
+            jy0 jy0Var = this.t0;
+            if (jy0Var != null) {
+                jy0Var.onNestedPreScroll(view, i, i2, iArr);
+            }
+        }
+    }
+
+    public void setBottomSheetContainerView(jy0 jy0Var) {
+        this.t0 = jy0Var;
+    }
+
+    public void setChildLayout(fp7 fp7Var) {
+        if (this.s0 != fp7Var) {
+            this.s0 = fp7Var;
+            if (this.v0 && fp7Var != null) {
+                v81 v81Var = (v81) fp7Var;
+                if (v81Var.getListView() != null) {
+                    v81Var.getListView().addOnLayoutChangeListener(this);
+                }
+            }
+        }
+        Z();
+    }
+
+    public void setTargetListView(View view) {
+        this.r0 = view;
+        Z();
+    }
+
+    @Override
+    public final void onStopNestedScroll(View view) {
+    }
+
+    @Override
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

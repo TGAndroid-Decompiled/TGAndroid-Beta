@@ -1,127 +1,88 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
-public final class kdc implements TextWatcher {
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class kdc implements Runnable {
     public final byte a;
-    public final odc b;
+    public final pdc b;
+    public final TLRPC.TL_error c;
 
-    public kdc(odc odcVar, byte b) {
+    public kdc(pdc pdcVar, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = odcVar;
+        this.b = pdcVar;
+        this.c = tL_error;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        k79 k79Var;
+    public final void run() {
+        String G;
+        String G2;
         byte b = this.a;
-        odc odcVar = this.b;
+        TLRPC.TL_error tL_error = this.c;
+        pdc pdcVar = this.b;
         switch (b) {
             case 0:
-                if (!odcVar.N) {
-                    byte b2 = odcVar.P;
-                    if (b2 == 0) {
-                        k79 animatedDrawable = odcVar.a.getAnimatedDrawable();
-                        if (odcVar.n.length() > 0) {
-                            TransformationMethod transformationMethod = odcVar.n.getTransformationMethod();
-                            k79[] k79VarArr = odcVar.g0;
-                            if (transformationMethod == null) {
-                                if (animatedDrawable != k79VarArr[3] && animatedDrawable != (k79Var = k79VarArr[5])) {
-                                    odcVar.a.setAnimation(k79Var);
-                                    odcVar.g0[5].P(false, 0.0f);
-                                    odcVar.a.d();
-                                    return;
-                                }
-                                return;
-                            } else if (animatedDrawable != k79VarArr[3]) {
-                                k79 k79Var2 = k79VarArr[2];
-                                if (animatedDrawable != k79Var2) {
-                                    odcVar.a.setAnimation(k79Var2);
-                                    odcVar.g0[2].L(49);
-                                    odcVar.g0[2].P(false, 0.0f);
-                                    odcVar.a.d();
-                                    return;
-                                } else if (k79Var2.b0 < 49) {
-                                    k79Var2.L(49);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        }
-                        if (animatedDrawable != odcVar.g0[3] || odcVar.n.getTransformationMethod() != null) {
-                            k79[] k79VarArr2 = odcVar.g0;
-                            if (animatedDrawable != k79VarArr2[5]) {
-                                k79VarArr2[2].L(-1);
-                                k79 k79Var3 = odcVar.g0[2];
-                                if (animatedDrawable != k79Var3) {
-                                    odcVar.a.setAnimation(k79Var3);
-                                    odcVar.g0[2].J(49, false, false);
-                                }
-                                odcVar.a.d();
-                                return;
-                            }
-                        }
-                        odcVar.a.setAnimation(odcVar.g0[4]);
-                        odcVar.g0[4].P(false, 0.0f);
-                        odcVar.a.d();
-                        return;
-                    } else if (b2 == 1) {
-                        try {
-                            odcVar.g0[6].L((int) ((Math.min(1.0f, odcVar.n.getLayout().getLineWidth(0) / odcVar.n.getWidth()) * 142.0f) + 18.0f));
-                            odcVar.a.d();
-                            return;
-                        } catch (Exception e) {
-                            ue4.g(e, true);
-                            return;
-                        }
-                    } else if (b2 == 8 && editable.length() > 0) {
-                        odcVar.M0(true);
-                        return;
-                    } else {
+                pdcVar.B0();
+                if (tL_error == null) {
+                    pdcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
+                    alertDialog$Builder.j(qf6.M0(2131747545, null), new gdc(pdcVar, (byte) 3));
+                    String M0 = qf6.M0(2131747150, null);
+                    qd qdVar = alertDialog$Builder.a;
+                    qdVar.U = M0;
+                    qdVar.S = qf6.M0(2131743570, null);
+                    Dialog showDialog = pdcVar.showDialog(qdVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
                         return;
                     }
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue = Utilities.z(tL_error.text).intValue();
+                    if (intValue < 60) {
+                        G = qf6.G(intValue, "Seconds", new Object[0]);
+                    } else {
+                        G = qf6.G(intValue / 60, "Minutes", new Object[0]);
+                    }
+                    pdcVar.L0(qf6.M0(2131743570, null), qf6.a0("FloodWaitTime", null, 2131750638, G));
+                    return;
+                } else {
+                    pdcVar.L0(qf6.M0(2131743570, null), tL_error.text);
+                    return;
                 }
+            case 1:
+                pdcVar.B0();
+                if (tL_error == null) {
+                    if (pdcVar.getParentActivity() != null) {
+                        pdcVar.l0(new fdc(pdcVar, (byte) 5));
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("CODE_INVALID")) {
+                    pdcVar.D0();
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue2 = Utilities.z(tL_error.text).intValue();
+                    if (intValue2 < 60) {
+                        G2 = qf6.G(intValue2, "Seconds", new Object[0]);
+                    } else {
+                        G2 = qf6.G(intValue2 / 60, "Minutes", new Object[0]);
+                    }
+                    pdcVar.L0(qf6.M0(2131689472, null), qf6.a0("FloodWaitTime", null, 2131750638, G2));
+                    return;
+                } else {
+                    pdcVar.L0(qf6.M0(2131689472, null), tL_error.text);
+                    return;
+                }
+            case 2:
+                pdcVar.w0(tL_error);
                 return;
             default:
-                if (odcVar.G) {
-                    if (odcVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        ol.U3(odcVar.F, true, 0.1f, true, true);
-                        return;
-                    } else if (odcVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        ol.U3(odcVar.F, false, 0.1f, true, true);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
+                pdcVar.r0(tL_error);
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

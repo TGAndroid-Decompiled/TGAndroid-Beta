@@ -1,105 +1,217 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.style.CharacterStyle;
-import android.view.Surface;
-public final class c01 implements n01, yv3, kv2 {
+import java.util.ArrayList;
+public final class c01 {
     public final byte a;
-    public final Object b;
+    public final w01 b;
     public final int c;
-    public final int d;
-    public final Object e;
 
-    public c01(zv3 zv3Var, int i, int i2, b92 b92Var) {
-        this.a = (byte) 2;
-        this.b = zv3Var;
+    public c01(w01 w01Var, int i, byte b) {
+        this.a = b;
+        this.b = w01Var;
         this.c = i;
-        this.d = i2;
-        this.e = b92Var;
     }
 
-    @Override
-    public final void a(String str) {
-        zv3 zv3Var = (zv3) this.b;
-        b92 b92Var = (b92) this.e;
-        Editable text = zv3Var.getText();
-        int i = this.c;
-        int i2 = this.d;
-        CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
-        if (characterStyleArr != null && characterStyleArr.length > 0) {
-            for (CharacterStyle characterStyle : characterStyleArr) {
-                if (!(characterStyle instanceof om) && !(characterStyle instanceof z69)) {
-                    int spanStart = text.getSpanStart(characterStyle);
-                    int spanEnd = text.getSpanEnd(characterStyle);
-                    text.removeSpan(characterStyle);
-                    if (spanStart < i) {
-                        text.setSpan(characterStyle, spanStart, i, 33);
-                    }
-                    if (spanEnd > i2) {
-                        text.setSpan(characterStyle, i2, spanEnd, 33);
-                    }
-                }
-            }
-        }
-        try {
-            text.setSpan(zv3Var.C(str), i, i2, 33);
-        } catch (Exception unused) {
-        }
-        xv3 xv3Var = zv3Var.U1;
-        if (xv3Var != null) {
-            xv3Var.o();
-        }
-        if (b92Var != null) {
-            b92Var.run();
-        }
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        o37 o37Var = (o37) this.b;
-        Surface surface = (Surface) this.e;
-        tl8 tl8Var = (tl8) obj;
-        ((u17) o37Var.a.get()).getClass();
-        if (surface == null) {
-            tl8Var.Q(null);
-            o37Var.n = null;
-            return;
-        }
-        m37 m37Var = new m37(surface, this.c, this.d);
-        o37Var.n = m37Var;
-        tl8Var.Q(m37Var);
-    }
-
-    @Override
-    public final void b(m01 m01Var) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.b;
-        switch (b) {
+    public final void a(final long j) {
+        switch (this.a) {
             case 0:
-                v01 v01Var = (v01) obj2;
-                v01Var.a.j(new f01(v01Var, this.c, (l01) obj, this.d, m01Var, (byte) 1), 0L);
+                final w01 w01Var = this.b;
+                l01 l01Var = w01Var.a;
+                final int i = this.c;
+                l01Var.j(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        long j2 = j;
+                        int i2 = i;
+                        w01 w01Var2 = w01Var;
+                        switch (b) {
+                            case 0:
+                                ArrayList arrayList = w01Var2.P;
+                                l01 l01Var2 = w01Var2.a;
+                                if (i2 == w01Var2.b && w01Var2.c == 1) {
+                                    if (j2 <= 0) {
+                                        w01.d(w01Var2.m);
+                                        w01Var2.m = l01Var2.j(new f01(w01Var2, (byte) 0), 1000L);
+                                        return;
+                                    }
+                                    w01Var2.j = j2;
+                                    w01Var2.k = l01Var2.h();
+                                    long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(w01Var2.i * 1000, 1000L) + 3000)), j2 - 1000);
+                                    if (min <= 0) {
+                                        w01.d(w01Var2.m);
+                                        w01Var2.m = l01Var2.j(new f01(w01Var2, (byte) 0), 1000L);
+                                        return;
+                                    }
+                                    w01Var2.c = (byte) 2;
+                                    long j3 = w01Var2.f;
+                                    if (j3 < 0) {
+                                        StringBuilder o = op8.o(j2, "edge ", ", starting at ");
+                                        o.append(min);
+                                        l01Var2.c(o.toString());
+                                        w01Var2.g = min;
+                                        w01Var2.e = w01.m(min);
+                                    } else if (!w01Var2.F && j2 < j3 - 30000) {
+                                        StringBuilder o2 = op8.o(j2, "edge ", " behind the buffer at ");
+                                        o2.append(w01Var2.f);
+                                        o2.append(": a new timeline, starting at ");
+                                        o2.append(min);
+                                        l01Var2.c(o2.toString());
+                                        w01Var2.e(true);
+                                        int size = arrayList.size();
+                                        int i3 = 0;
+                                        while (i3 < size) {
+                                            Object obj = arrayList.get(i3);
+                                            i3++;
+                                            w01Var2.f((r01) obj);
+                                        }
+                                        arrayList.clear();
+                                        w01Var2.h = false;
+                                        w01Var2.g = min;
+                                        w01Var2.e = w01.m(min);
+                                    } else if (min <= j3) {
+                                        w01Var2.e = Math.max(w01Var2.e, w01Var2.b());
+                                        StringBuilder o3 = op8.o(j2, "edge ", ", anchor ");
+                                        o3.append(min);
+                                        o3.append(" inside the buffer, continuing at ");
+                                        o3.append(w01Var2.e);
+                                        l01Var2.c(o3.toString());
+                                    } else {
+                                        StringBuilder o4 = op8.o(j2, "edge ", ", jumping to ");
+                                        o4.append(min);
+                                        l01Var2.c(o4.toString());
+                                        w01Var2.e(true);
+                                        int size2 = arrayList.size();
+                                        int i4 = 0;
+                                        while (i4 < size2) {
+                                            Object obj2 = arrayList.get(i4);
+                                            i4++;
+                                            w01Var2.f((r01) obj2);
+                                        }
+                                        arrayList.clear();
+                                        w01Var2.h = false;
+                                        w01Var2.g = min;
+                                        w01Var2.e = w01.m(min);
+                                    }
+                                    w01Var2.w();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (i2 == w01Var2.b) {
+                                    w01Var2.s = false;
+                                    if (w01Var2.c == 2 && j2 > 0) {
+                                        w01Var2.j = j2;
+                                        w01Var2.k = w01Var2.a.h();
+                                        w01Var2.E();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, 0L);
                 return;
             default:
-                v01 v01Var2 = (v01) obj2;
-                v01Var2.a.j(new f01(v01Var2, this.c, (q01) obj, this.d, m01Var, (byte) 0), 0L);
+                final w01 w01Var2 = this.b;
+                l01 l01Var2 = w01Var2.a;
+                final int i2 = this.c;
+                l01Var2.j(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        long j2 = j;
+                        int i22 = i2;
+                        w01 w01Var22 = w01Var2;
+                        switch (b) {
+                            case 0:
+                                ArrayList arrayList = w01Var22.P;
+                                l01 l01Var22 = w01Var22.a;
+                                if (i22 == w01Var22.b && w01Var22.c == 1) {
+                                    if (j2 <= 0) {
+                                        w01.d(w01Var22.m);
+                                        w01Var22.m = l01Var22.j(new f01(w01Var22, (byte) 0), 1000L);
+                                        return;
+                                    }
+                                    w01Var22.j = j2;
+                                    w01Var22.k = l01Var22.h();
+                                    long min = Math.min(Math.max(j2 - 30000, j2 - (Math.min(w01Var22.i * 1000, 1000L) + 3000)), j2 - 1000);
+                                    if (min <= 0) {
+                                        w01.d(w01Var22.m);
+                                        w01Var22.m = l01Var22.j(new f01(w01Var22, (byte) 0), 1000L);
+                                        return;
+                                    }
+                                    w01Var22.c = (byte) 2;
+                                    long j3 = w01Var22.f;
+                                    if (j3 < 0) {
+                                        StringBuilder o = op8.o(j2, "edge ", ", starting at ");
+                                        o.append(min);
+                                        l01Var22.c(o.toString());
+                                        w01Var22.g = min;
+                                        w01Var22.e = w01.m(min);
+                                    } else if (!w01Var22.F && j2 < j3 - 30000) {
+                                        StringBuilder o2 = op8.o(j2, "edge ", " behind the buffer at ");
+                                        o2.append(w01Var22.f);
+                                        o2.append(": a new timeline, starting at ");
+                                        o2.append(min);
+                                        l01Var22.c(o2.toString());
+                                        w01Var22.e(true);
+                                        int size = arrayList.size();
+                                        int i3 = 0;
+                                        while (i3 < size) {
+                                            Object obj = arrayList.get(i3);
+                                            i3++;
+                                            w01Var22.f((r01) obj);
+                                        }
+                                        arrayList.clear();
+                                        w01Var22.h = false;
+                                        w01Var22.g = min;
+                                        w01Var22.e = w01.m(min);
+                                    } else if (min <= j3) {
+                                        w01Var22.e = Math.max(w01Var22.e, w01Var22.b());
+                                        StringBuilder o3 = op8.o(j2, "edge ", ", anchor ");
+                                        o3.append(min);
+                                        o3.append(" inside the buffer, continuing at ");
+                                        o3.append(w01Var22.e);
+                                        l01Var22.c(o3.toString());
+                                    } else {
+                                        StringBuilder o4 = op8.o(j2, "edge ", ", jumping to ");
+                                        o4.append(min);
+                                        l01Var22.c(o4.toString());
+                                        w01Var22.e(true);
+                                        int size2 = arrayList.size();
+                                        int i4 = 0;
+                                        while (i4 < size2) {
+                                            Object obj2 = arrayList.get(i4);
+                                            i4++;
+                                            w01Var22.f((r01) obj2);
+                                        }
+                                        arrayList.clear();
+                                        w01Var22.h = false;
+                                        w01Var22.g = min;
+                                        w01Var22.e = w01.m(min);
+                                    }
+                                    w01Var22.w();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (i22 == w01Var22.b) {
+                                    w01Var22.s = false;
+                                    if (w01Var22.c == 2 && j2 > 0) {
+                                        w01Var22.j = j2;
+                                        w01Var22.k = w01Var22.a.h();
+                                        w01Var22.E();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                }, 0L);
                 return;
         }
-    }
-
-    public c01(v01 v01Var, int i, Object obj, int i2, byte b) {
-        this.a = b;
-        this.b = v01Var;
-        this.c = i;
-        this.e = obj;
-        this.d = i2;
-    }
-
-    public c01(o37 o37Var, Surface surface, int i, int i2) {
-        this.a = (byte) 3;
-        this.b = o37Var;
-        this.e = surface;
-        this.c = i;
-        this.d = i2;
     }
 }

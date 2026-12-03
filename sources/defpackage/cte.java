@@ -15,7 +15,7 @@ public final class cte extends c4 {
     }
 
     public final String toString() {
-        return z00.k(ttb.l("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
+        return a10.k(zzb.l("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
     }
 
     @Override

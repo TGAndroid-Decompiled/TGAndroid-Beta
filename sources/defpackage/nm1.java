@@ -1,35 +1,50 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class nm1 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.DialogInterface;
+public final class nm1 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final bw1 b;
-    public final em1 c;
+    public final cw1 b;
 
-    public nm1(bw1 bw1Var, em1 em1Var, byte b) {
+    public nm1(cw1 cw1Var, byte b) {
         this.a = b;
-        this.b = bw1Var;
-        this.c = em1Var;
+        this.b = cw1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        em1 em1Var = this.c;
-        bw1 bw1Var = this.b;
+        cw1 cw1Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bw1Var.Z9 = ol.M(30.0f) * floatValue;
-                bw1Var.N7();
-                em1Var.setAlpha(floatValue);
+                is1 is1Var = cw1Var.m2;
+                if (is1Var != null) {
+                    is1Var.c(false);
+                    return;
+                }
+                return;
+            case 1:
+                cw1Var.D9();
+                return;
+            case 2:
+                cw1Var.y6(false, true, 0.0f);
+                return;
+            case 3:
+                cw1Var.y6(false, true, 0.0f);
+                return;
+            case 4:
+                cw1Var.y6(false, true, 0.0f);
+                return;
+            case 5:
+                cw1Var.y6(false, true, 0.0f);
+                return;
+            case 6:
+                cw1Var.y6(false, true, 0.0f);
+                return;
+            case 7:
+                cw1Var.zc = null;
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bw1Var.Z9 = ol.M(30.0f) * floatValue2;
-                bw1Var.N7();
-                bw1Var.P7();
-                em1Var.setAlpha(floatValue2);
+                cw1Var.y6(false, true, 0.0f);
                 return;
         }
     }

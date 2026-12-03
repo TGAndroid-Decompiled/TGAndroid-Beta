@@ -2,55 +2,42 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
-public final class l39 extends c4 {
-    public static final Parcelable.Creator<l39> CREATOR = new ukd((byte) 2);
-    public final xle a;
-    public final String b;
-    public final String c;
-    public final String d;
+public final class l39 implements Parcelable {
+    l39 EF5;
+    public static final l39[] a = {new Enum("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<l39> CREATOR = new ukd((byte) 1);
 
-    public l39(String str, byte[] bArr, String str2, String str3) {
-        u2f.h(bArr);
-        this.a = xle.o(bArr.length, bArr);
-        u2f.h(str);
-        this.b = str;
-        this.c = str2;
-        u2f.h(str3);
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof l39) {
-            l39 l39Var = (l39) obj;
-            if (p1f.a(this.a, l39Var.a) && p1f.a(this.b, l39Var.b) && p1f.a(this.c, l39Var.c) && p1f.a(this.d, l39Var.d)) {
-                return true;
+    public static l39 a(String str) {
+        l39[] values;
+        for (l39 l39Var : values()) {
+            l39Var.getClass();
+            if (str.equals("public-key")) {
+                return l39Var;
             }
-            return false;
         }
-        return false;
+        throw new Exception(en4.x("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    public static l39 valueOf(String str) {
+        return (l39) Enum.valueOf(l39.class, str);
     }
 
+    public static l39[] values() {
+        return (l39[]) a.clone();
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
     public final String toString() {
-        StringBuilder p = np8.p("PublicKeyCredentialUserEntity{\n id=", kzd.b(this.a.p()), ", \n name='");
-        p.append(this.b);
-        p.append("', \n icon='");
-        p.append(this.c);
-        p.append("', \n displayName='");
-        return z00.k(p, this.d, "'}");
+        return "public-key";
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.c(parcel, 2, this.a.p());
-        v4f.l(parcel, 3, this.b);
-        v4f.l(parcel, 4, this.c);
-        v4f.l(parcel, 5, this.d);
-        v4f.s(parcel, r);
+        parcel.writeString("public-key");
     }
 }

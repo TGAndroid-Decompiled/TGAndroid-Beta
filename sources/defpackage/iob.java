@@ -1,26 +1,43 @@
 package defpackage;
-public final class iob extends mob {
-    public int d;
+public final class iob {
+    public final byte a;
 
-    @Override
-    public final int a(vob vobVar, oob oobVar, hob hobVar, int i, boolean z) {
-        return Math.max(0, this.a - hobVar.a(oobVar, i));
+    public iob(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public final int a(pob pobVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
+        }
     }
 
-    @Override
-    public final void c() {
-        super.c();
-        this.d = Integer.MIN_VALUE;
+    public final int b(pob pobVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
     }
 
-    @Override
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

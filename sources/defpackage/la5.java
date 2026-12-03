@@ -1,20 +1,17 @@
 package defpackage;
+public final class la5 extends zd3 {
+    public final fd5 F;
 
-import android.view.animation.OvershootInterpolator;
-import org.telegram.ui.LaunchActivity;
-public final class la5 extends fd5 {
-    public final OvershootInterpolator d;
-    public int e;
-    public final dd5 f;
-
-    public la5(dd5 dd5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = dd5Var;
-        this.d = new OvershootInterpolator(1.5f);
+    public la5(fd5 fd5Var) {
+        this.F = fd5Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.la5.dispatchDraw(android.graphics.Canvas):void");
+    public final void P(pd9 pd9Var) {
+        fd5 fd5Var = this.F;
+        fd5Var.F1.invalidate();
+        fd5Var.P3.invalidate();
+        fd5Var.b.invalidate();
+        fd5Var.A1();
     }
 }

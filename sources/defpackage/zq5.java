@@ -1,11 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.BitmapDrawable;
 public final class zq5 {
-    public TLRPC.Document a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public boolean e;
+    public final BitmapDrawable a;
+    public final String b;
+
+    public zq5(String str, BitmapDrawable bitmapDrawable) {
+        this.b = str;
+        this.a = bitmapDrawable;
+    }
 }

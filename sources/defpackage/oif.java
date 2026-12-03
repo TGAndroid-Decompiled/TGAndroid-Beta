@@ -40,6 +40,6 @@ public final class oif implements Iterator {
             this.a = null;
             return;
         }
-        jnb.g("no calls to next() since the last call to remove()");
+        knb.g("no calls to next() since the last call to remove()");
     }
 }

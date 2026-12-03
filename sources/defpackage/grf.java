@@ -27,7 +27,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
             if (i2 < jArr.length) {
                 System.arraycopy(jArr, i, jArr, i3, i2 - i);
             } else {
-                long[] jArr2 = new long[my6.y(i2, 3, 2, 1)];
+                long[] jArr2 = new long[x07.y(i2, 3, 2, 1)];
                 System.arraycopy(jArr, 0, jArr2, 0, i);
                 System.arraycopy(this.b, i, jArr2, i3, this.c - i);
                 this.b = jArr2;
@@ -37,7 +37,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
             ((AbstractList) this).modCount++;
             return;
         }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
     }
 
     @Override
@@ -119,7 +119,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
         if (i >= 0 && i < this.c) {
             return;
         }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
     }
 
     @Override
@@ -162,7 +162,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
             ((AbstractList) this).modCount++;
             return;
         }
-        xt3.g("toIndex < fromIndex");
+        yt3.g("toIndex < fromIndex");
     }
 
     @Override
@@ -186,7 +186,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
         if (i >= this.c) {
             return new grf(Arrays.copyOf(this.b, i), this.c, true);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 
@@ -197,7 +197,7 @@ public final class grf extends sof implements RandomAccess, iqf, wrf {
         int i = this.c;
         long[] jArr = this.b;
         if (i == jArr.length) {
-            long[] jArr2 = new long[my6.y(i, 3, 2, 1)];
+            long[] jArr2 = new long[x07.y(i, 3, 2, 1)];
             System.arraycopy(jArr, 0, jArr2, 0, i);
             this.b = jArr2;
             jArr = jArr2;

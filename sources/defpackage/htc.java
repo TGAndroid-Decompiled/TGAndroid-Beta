@@ -1,71 +1,82 @@
 package defpackage;
 
-import android.graphics.Rect;
-import java.util.Arrays;
-public final class htc {
-    public boolean d;
-    public boolean e;
-    public int[] f;
-    public int g;
-    public int h;
-    public Rect i;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public final int[] a = new int[4];
-    public int j = -1;
-    public int k = -1;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class htc extends FrameLayout {
+    public final mpc a;
+    public gtc b;
+    public int c;
+    public final TextView d;
+    public final TextView e;
+    public int f;
 
-    public static int a(int[] iArr, int i) {
-        if (i >= 0 && i < iArr.length) {
-            return iArr[i];
-        }
-        return iArr[0];
+    public htc(Activity activity, mpc mpcVar) {
+        super(activity);
+        this.a = mpcVar;
+        setWillNotDraw(true);
+        gtc gtcVar = new gtc(activity, mpcVar);
+        this.b = gtcVar;
+        addView(gtcVar, sye.a(53.5f, 53.5f, 1));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setGravity(1);
+        textView.setTextSize(1, 11.0f);
+        textView.setTextColor(-1);
+        textView.setImportantForAccessibility(2);
+        addView(textView, sye.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setGravity(1);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setTextColor(-1);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, sye.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        textView.setVisibility(8);
+        textView2.setVisibility(8);
     }
 
-    public static int c(int i, int i2) {
-        return (i & 16777215) | ((i2 * 17) << 24);
+    public final void a(int i) {
+        this.b.a = new l79(2131623946, i, i, true, null);
+        this.b.b = new l79(2131623946, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
     }
 
-    public final void b(ze1 ze1Var, boolean z, Rect rect, int[] iArr) {
-        int i;
-        int i2;
-        int width = rect.width();
-        int height = rect.height();
-        int i3 = !z ? 1 : 0;
-        int i4 = i3 * width;
-        while (true) {
-            int i5 = 0;
-            do {
-                int i6 = 0;
-                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
-                    if (ze1Var.b() < 4) {
-                        i = -1;
-                        i2 = 0;
-                        break;
-                    }
-                    i6 = (i6 << 4) | ze1Var.f(4);
-                }
-                i = i6 & 3;
-                if (i6 < 4) {
-                    i2 = width;
-                } else {
-                    i2 = i6 >> 2;
-                }
-                int min = Math.min(i2, width - i5);
-                if (min > 0) {
-                    int i8 = i4 + min;
-                    Arrays.fill(iArr, i4, i8, this.a[i]);
-                    i5 += min;
-                    i4 = i8;
-                    continue;
-                }
-            } while (i5 < width);
-            i3 += 2;
-            if (i3 >= height) {
-                return;
-            }
-            i4 = i3 * width;
-            ze1Var.c();
+    public final void b(int i, int i2, int i3, boolean z) {
+        gtc gtcVar = new gtc(getContext(), this.a);
+        if (i == 2131623963) {
+            l79 l79Var = new l79(i, i2, i2, true, null);
+            gtcVar.c = l79Var;
+            l79Var.N(gtcVar);
+        } else {
+            gtcVar.a = new l79(i, i2, i2, true, null);
+            l79 l79Var2 = new l79(i, i2, i2, true, null);
+            gtcVar.b = l79Var2;
+            l79Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
         }
+        gtcVar.a(i3, z, false);
+        gtcVar.setAlpha(0.0f);
+        gtcVar.setOnBtnClickedListener(this.b.y);
+        addView(gtcVar, sye.a(53.5f, 53.5f, 1));
+        gtc gtcVar2 = this.b;
+        this.b = gtcVar;
+        gtcVar.animate().alpha(1.0f).setDuration(250L).start();
+        gtcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new aj8((Object) this, (Object) gtcVar2, (byte) 24)).start();
+    }
+
+    public final void c(int i) {
+        this.b.a = new l79(2131624202, i, i, true, null);
+        this.b.b = new l79(2131624202, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void d(int r17, boolean r18, boolean r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.htc.d(int, boolean, boolean):void");
+    }
+
+    public void setOnBtnClickedListener(ftc ftcVar) {
+        this.b.setOnBtnClickedListener(ftcVar);
     }
 }

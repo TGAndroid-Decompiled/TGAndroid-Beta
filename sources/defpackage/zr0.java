@@ -1,35 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class zr0 extends kn4 {
-    public final Paint V;
-    public final ds0 W;
+public final class zr0 extends ds0 {
+    public final es0 w;
 
-    public zr0(ds0 ds0Var, Context context) {
-        super(context, null);
-        this.W = ds0Var;
-        this.V = new Paint();
+    public zr0(es0 es0Var, Context context) {
+        super(es0Var, context);
+        this.w = es0Var;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.W.d;
-    }
-
-    @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int v0 = wtb.v0(wtb.d6, this.W.a0.c);
-        Paint paint = this.V;
-        paint.setColor(v0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final void f() {
+        boolean z;
+        super.f();
+        es0 es0Var = this.w;
+        if (es0Var.r.getVisibility() == 0) {
+            es0Var.x.f();
+        }
+        t8b t8bVar = es0Var.E;
+        if (t8bVar != null) {
+            kbb kbbVar = this.e;
+            if (kbbVar != null && kbbVar.C) {
+                z = true;
+            } else {
+                z = false;
+            }
+            t8bVar.e(z, true);
+        }
     }
 }

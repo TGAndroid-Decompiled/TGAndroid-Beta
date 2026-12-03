@@ -1,32 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
-public final class ew2 extends u0a {
-    public final ContactsActivity L;
+import java.nio.charset.Charset;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
+public final class ew2 implements nd, NativeLifecycleLock.NativeDisposer, w8c, ac6 {
+    public final byte a;
 
-    public ew2(ContactsActivity contactsActivity, Context context, zl6 zl6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = zl6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        b1a b1aVar = new b1a(true);
-        this.f = b1aVar;
-        b1aVar.a = new s0a(this);
+    @Override
+    public final Object apply(Object obj) {
+        pa3.b.getClass();
+        return b23.a.P((z13) obj).getBytes(Charset.forName("UTF-8"));
     }
 
     @Override
-    public final void F() {
-        if (!this.E && !this.f.e() && b() == 0) {
-            this.L.c.e(false, true);
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        dk dkVar = (dk) obj;
+        switch (this.a) {
+            case 17:
+                dkVar.getClass();
+                return;
+            case 18:
+                dkVar.getClass();
+                return;
+            case 19:
+                dkVar.getClass();
+                return;
+            case 20:
+                dkVar.getClass();
+                return;
+            case 21:
+                dkVar.getClass();
+                return;
+            case 22:
+                dkVar.getClass();
+                return;
+            case 23:
+                dkVar.getClass();
+                return;
+            case 24:
+                dkVar.getClass();
+                return;
+            case 25:
+                dkVar.getClass();
+                return;
+            case 26:
+                dkVar.getClass();
+                return;
+            case 27:
+                dkVar.getClass();
+                return;
+            case 28:
+                dkVar.getClass();
+                return;
+            default:
+                dkVar.getClass();
+                return;
         }
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        qdVar.dismiss();
+    }
+
+    public ew2(byte b) {
+        this.a = b;
+    }
+
+    public ew2(ck ckVar, String str, long j, long j2) {
+        this.a = (byte) 23;
     }
 }

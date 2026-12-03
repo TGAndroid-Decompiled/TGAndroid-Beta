@@ -55,10 +55,10 @@ public final class nid extends c4 {
             bArr = xleVar3.p();
         }
         String b3 = kzd.b(bArr);
-        StringBuilder l = ttb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
+        StringBuilder l = zzb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
         l.append(b3);
         l.append(", getPinUvAuthProtocol=");
-        return cn9.l(l, this.d, "}");
+        return ep9.k(l, this.d, "}");
     }
 
     @Override

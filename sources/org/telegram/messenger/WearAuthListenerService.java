@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.util.Log;
-public class WearAuthListenerService extends Service implements ph1 {
+public class WearAuthListenerService extends Service implements qh1 {
     public static final int r = 0;
     public ComponentName a;
     public cef b;

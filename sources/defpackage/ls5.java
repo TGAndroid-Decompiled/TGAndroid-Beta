@@ -1,25 +1,75 @@
 package defpackage;
-public final class ls5 {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public ls5(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public class ls5 extends hh0 implements Serializable {
+    public final transient ye9 e;
+    public final transient int f;
+
+    public ls5(ye9 ye9Var, int i) {
+        this.e = ye9Var;
+        this.f = i;
     }
 
-    public final IllegalArgumentException a() {
-        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
-        Object obj = this.a;
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.b);
-        sb.append(" and ");
-        sb.append(obj);
-        sb.append("=");
-        sb.append(this.c);
-        return new IllegalArgumentException(sb.toString());
+    @Override
+    public final boolean c(Object obj) {
+        if (obj != null && super.c(obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Collection e() {
+        return new qs5(this);
+    }
+
+    @Override
+    public final Collection g() {
+        return (es5) super.g();
+    }
+
+    @Override
+    public final Iterator h() {
+        return new ps5(this);
+    }
+
+    @Override
+    public final Collection i(Object obj) {
+        ks5 ks5Var = (ks5) this.e.get(obj);
+        if (ks5Var == null) {
+            is5 is5Var = ks5.b;
+            return te9.e;
+        }
+        return ks5Var;
+    }
+
+    @Override
+    public final Set j() {
+        ye9 ye9Var = this.e;
+        ws5 ws5Var = ye9Var.b;
+        if (ws5Var == null) {
+            we9 d = ye9Var.d();
+            ye9Var.b = d;
+            return d;
+        }
+        return ws5Var;
+    }
+
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int l() {
+        return this.f;
+    }
+
+    @Override
+    public os5 a() {
+        return this.e;
     }
 }

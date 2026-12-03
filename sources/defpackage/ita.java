@@ -1,65 +1,97 @@
 package defpackage;
 
-import java.util.Iterator;
 import java.util.Map;
-public final class ita implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final gta d;
+public final class ita implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final hta c;
 
-    public ita(gta gtaVar) {
-        this.d = gtaVar;
-    }
-
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
-        }
-        return it;
+    public ita(hta htaVar, Comparable comparable, Object obj) {
+        this.c = htaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
     @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        gta gtaVar = this.d;
-        if (i < gtaVar.a.size() || (!gtaVar.b.isEmpty() && a().hasNext())) {
-            return true;
-        }
-        return false;
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((ita) obj).a);
     }
 
     @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        gta gtaVar = this.d;
-        if (i < gtaVar.a.size()) {
-            return (Map.Entry) gtaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
-    }
-
-    @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = gta.f;
-            gta gtaVar = this.d;
-            gtaVar.c();
-            if (this.a < gtaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                gtaVar.i(i2);
-                return;
+    public final boolean equals(Object obj) {
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
+                    }
+                } else {
+                    equals = comparable.equals(key);
+                }
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
+                    }
+                    if (equals2) {
+                    }
+                }
             }
-            a().remove();
-            return;
+            return false;
         }
-        jnb.g("remove() was called before next()");
+        return true;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
+        }
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

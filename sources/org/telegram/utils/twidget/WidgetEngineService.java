@@ -22,7 +22,7 @@ import java.util.zip.ZipFile;
 public class WidgetEngineService extends Service {
     public static volatile String b;
     public static String c;
-    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new u30((byte) 11));
+    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new v30((byte) 11));
     public static volatile boolean e;
     public static boolean f;
     public static volatile boolean h;
@@ -58,7 +58,7 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         } else {
-            nf6.i("Invalid bundle path");
+            pf6.i("Invalid bundle path");
             return null;
         }
     }
@@ -88,12 +88,18 @@ public class WidgetEngineService extends Service {
         return str.contains(":widgets");
     }
 
-    public static void e(String str) {
+    public static String e() {
+        return "Widget engine: libtwidget did not load: " + WidgetSandboxNative.loadError();
+    }
+
+    public static native void exitNow(int i);
+
+    public static void f(String str) {
         SystemClock.uptimeMillis();
         if (WidgetSandboxNative.available()) {
             ZipFile zipFile = new ZipFile(str);
             try {
-                f(new dzb(zipFile, (byte) 21));
+                g(new dzb(zipFile, (byte) 21));
                 zipFile.close();
                 String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
                 for (int i = 0; i < 6; i++) {
@@ -113,12 +119,12 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         }
-        jnb.g("libtwidget is missing");
+        knb.g("libtwidget is missing");
     }
 
-    public static native void exitNow(int i);
+    public static native void fileGate(IBinder iBinder);
 
-    public static synchronized String f(dzb dzbVar) {
+    public static synchronized String g(dzb dzbVar) {
         String[] strArr;
         int i;
         dzb dzbVar2 = dzbVar;
@@ -131,7 +137,7 @@ public class WidgetEngineService extends Service {
                 try {
                     InputStream i2 = dzbVar2.i("manifest.txt");
                     try {
-                        String a = o7d.a(i2);
+                        String a = p7d.a(i2);
                         i2.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -213,13 +219,14 @@ public class WidgetEngineService extends Service {
         }
     }
 
-    public static native void fileGate(IBinder iBinder);
-
     private static native int installSeccomp(boolean z, boolean z2, boolean z3, int i);
 
     @Override
     public final IBinder onBind(Intent intent) {
         boolean z;
+        if (!WidgetSandboxNative.available()) {
+            return this.a;
+        }
         if (Build.VERSION.SDK_INT >= 29 && !intent.getBooleanExtra("shared", true)) {
             z = false;
         } else {
@@ -234,7 +241,7 @@ public class WidgetEngineService extends Service {
                 cpd.a();
                 d.prestartCoreThread();
                 try {
-                    f(new dzb(assets, (byte) 22));
+                    g(new dzb(assets, (byte) 22));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }
@@ -263,11 +270,10 @@ public class WidgetEngineService extends Service {
     public final void onCreate() {
         super.onCreate();
         SystemClock.uptimeMillis();
-        if (WidgetSandboxNative.available()) {
-            SystemClock.uptimeMillis();
-        } else {
-            jnb.g("libtwidget is missing");
+        if (!WidgetSandboxNative.available()) {
+            Log.e("WidgetEngine", e());
         }
+        SystemClock.uptimeMillis();
     }
 
     @Override

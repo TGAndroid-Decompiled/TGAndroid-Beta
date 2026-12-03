@@ -1,23 +1,53 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-public final class jg6 implements InputFilter {
+import androidx.recyclerview.widget.RecyclerView;
+public final class jg6 extends fd9 {
     public final byte a;
+    public final wg6 b;
+
+    public jg6(wg6 wg6Var, byte b) {
+        this.a = b;
+        this.b = wg6Var;
+    }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        boolean z = true;
+        wg6 wg6Var = this.b;
+        switch (b) {
             case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
+                if (i == 1 && wg6Var.u0 && wg6Var.v0) {
+                    pl.v1(wg6Var.getParentActivity().getCurrentFocus());
+                    return;
                 }
-                return null;
+                return;
             default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+                if (i == 0) {
+                    z = false;
+                }
+                wg6Var.N = z;
+                if (!z && wg6Var.I != null) {
+                    wg6Var.I = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                wg6 wg6Var = this.b;
+                wg6Var.N0(false);
+                if (wg6Var.I != null) {
+                    wg6Var.K += i2;
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

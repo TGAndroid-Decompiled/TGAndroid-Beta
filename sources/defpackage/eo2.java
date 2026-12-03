@@ -1,127 +1,166 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
 import android.view.View;
-public final class eo2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public byte c;
-    public int d;
-    public final jo2 e;
+public final class eo2 extends ooc {
+    public final byte a;
+    public final Object b;
 
-    public eo2(jo2 jo2Var, Context context) {
-        super(context);
-        this.e = jo2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(ol.M(3.0f));
-    }
-
-    public final void a() {
-        int argb;
-        int argb2;
-        byte b = this.c;
-        jo2 jo2Var = this.e;
-        if (b != 1) {
-            int i = jo2Var.l1;
-            if (b != 2) {
-                argb = Color.argb(255, 0, Color.green(i), Color.blue(jo2Var.l1));
-                argb2 = Color.argb(255, 255, Color.green(jo2Var.l1), Color.blue(jo2Var.l1));
-            } else {
-                argb = Color.argb(255, Color.red(i), Color.green(jo2Var.l1), 0);
-                argb2 = Color.argb(255, Color.red(jo2Var.l1), Color.green(jo2Var.l1), 255);
-            }
-        } else {
-            argb = Color.argb(255, Color.red(jo2Var.l1), 0, Color.blue(jo2Var.l1));
-            argb2 = Color.argb(255, Color.red(jo2Var.l1), 255, Color.blue(jo2Var.l1));
-        }
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        int argb;
-        float M = ol.M(6.0f);
-        float a = yze.a(((f - M) + (ol.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        byte b = this.c;
-        jo2 jo2Var = this.e;
-        if (b != 1) {
-            int i = jo2Var.l1;
-            if (b != 2) {
-                argb = Color.argb(255, (int) (a * 255.0f), Color.green(i), Color.blue(jo2Var.l1));
-            } else {
-                argb = Color.argb(255, Color.red(i), Color.green(jo2Var.l1), (int) (a * 255.0f));
-            }
-        } else {
-            argb = Color.argb(255, Color.red(jo2Var.l1), (int) (a * 255.0f), Color.blue(jo2Var.l1));
-        }
-        jo2Var.z0(lo2.o(argb, Color.alpha(jo2Var.l1)), 4);
-        invalidate();
+    public eo2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int green;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = ol.M(6.0f);
-        RectF rectF = ol.P;
-        rectF.set(M, height - M, getWidth() - M, height + M);
-        canvas.drawRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), this.a);
-        byte b = this.c;
-        jo2 jo2Var = this.e;
-        if (b != 1) {
-            int i = jo2Var.l1;
-            if (b != 2) {
-                green = Color.red(i);
-            } else {
-                green = Color.blue(i);
-            }
-        } else {
-            green = Color.green(jo2Var.l1);
-        }
-        float f = green / 255.0f;
-        float M2 = ol.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        d08.H1(max, height, strokeWidth, this.d, canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
-                    }
+    public final void b(View view, int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                ((mq2) view).getClass();
+                return;
+            case 2:
+                xa3 xa3Var = (xa3) view;
+                xa3Var.g3 = i;
+                xa3Var.n3.clear();
+                if (xa3Var.G1(6) + xa3Var.I1(6) <= 0) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-            } else {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
-            }
-            return true;
+                xa3Var.u3 = z;
+                xa3Var.J1();
+                xa3Var.K1(false);
+                xa3Var.z0(0);
+                return;
+            case 3:
+            default:
+                return;
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+    }
+
+    @Override
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ii2 ii2Var = (ii2) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return (ho2) ii2Var.b;
+                    }
+                    return (jo2) ii2Var.d;
+                }
+                return (go2) ii2Var.c;
+            case 1:
+                oq2 oq2Var = (oq2) obj;
+                if (i == 2) {
+                    return oq2Var.s1;
+                }
+                if (i == 0) {
+                    return oq2Var.q1;
+                }
+                return oq2Var.r1;
+            case 2:
+                ab3 ab3Var = (ab3) obj;
+                xa3 xa3Var = new xa3(ab3Var, ab3Var.getParentActivity());
+                ab3Var.e.add(xa3Var);
+                return xa3Var;
+            case 3:
+                return (View) ((vo7) obj).i1.get(i);
+            default:
+                h98 h98Var = (h98) obj;
+                if (i == 1) {
+                    return h98Var.h;
+                }
+                if (i == 0) {
+                    return h98Var.n;
+                }
+                return null;
+        }
+    }
+
+    @Override
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                if (!((oq2) obj).D1) {
+                    return 3;
+                }
+                return 1;
+            case 2:
+                return 4;
+            case 3:
+                return ((vo7) obj).i1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                if (i != 1) {
+                    if (i != 2) {
+                        return qf6.M0(2131747383, null).toUpperCase();
+                    }
+                    return qf6.M0(2131747382, null).toUpperCase();
+                }
+                return qf6.M0(2131747377, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                if (i != 0) {
+                    if (i != 1) {
+                        if (i != 2) {
+                            if (i != 3) {
+                                return "";
+                            }
+                            return qf6.M0(2131748038, null);
+                        }
+                        return qf6.M0(2131748036, null);
+                    }
+                    return qf6.M0(2131748039, null);
+                }
+                return qf6.M0(2131748040, null);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((oq2) this.b).D1 || i == 2) {
+                    return 2;
+                }
+                if (i == 0) {
+                    return 0;
+                }
+                return 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
+    }
+
+    private final void i(View view, int i, int i2) {
+    }
+
+    private final void j(View view, int i, int i2) {
+    }
+
+    private final void k(View view, int i, int i2) {
     }
 }

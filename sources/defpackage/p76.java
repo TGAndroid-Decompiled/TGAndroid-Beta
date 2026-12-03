@@ -1,3 +1,12 @@
 package defpackage;
-public interface p76 {
+
+import android.animation.ValueAnimator;
+import java.util.ArrayList;
+public final class p76 {
+    public boolean a;
+    public final ArrayList b = new ArrayList();
+    public float c;
+    public boolean d;
+    public float e;
+    public ValueAnimator f;
 }

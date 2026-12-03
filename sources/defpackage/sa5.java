@@ -1,24 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class sa5 extends TextView {
-    public final RectF a;
-    public final dd5 b;
+import org.telegram.tgnet.ConnectionsManager;
+public final class sa5 implements Runnable {
+    public final fd5 a;
 
-    public sa5(dd5 dd5Var, Context context) {
-        super(context);
-        this.b = dd5Var;
-        this.a = new RectF();
+    public sa5(fd5 fd5Var) {
+        this.a = fd5Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), this.b.V2);
-        super.onDraw(canvas);
+    public final void run() {
+        int i;
+        fd5 fd5Var = this.a;
+        ura uraVar = fd5Var.J1;
+        mc5 mc5Var = fd5Var.K1;
+        if (mc5Var != null && !fd5Var.I) {
+            me2 me2Var = fd5Var.P2;
+            if (me2Var != null) {
+                i = me2Var.b.schedule_date;
+            } else {
+                i = fd5Var.Y3;
+            }
+            if (i != 0) {
+                int currentTime = i - ConnectionsManager.getInstance(fd5Var.j1.a).getCurrentTime();
+                if (currentTime >= 86400) {
+                    mc5Var.l(qf6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+                } else {
+                    mc5Var.l(pl.k0(Math.abs(currentTime)), false);
+                    if (currentTime < 0 && uraVar.getTag() == null) {
+                        uraVar.setTag(1);
+                        uraVar.l(qf6.M0(2131743077, null), false);
+                    }
+                }
+                fd5Var.L1.l(qf6.W(3, i, true), false);
+                pl.f3(fd5Var.k4, 1000L);
+            }
+        }
     }
 }

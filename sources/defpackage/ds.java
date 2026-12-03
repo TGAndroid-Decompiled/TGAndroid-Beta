@@ -1,240 +1,86 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.app.RemoteInput;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.content.LocusId;
-import android.graphics.Insets;
-import android.media.AudioAttributes;
-import android.media.AudioFormat;
-import android.media.AudioTrack;
-import android.media.MediaCodecInfo;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Process;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.List;
-import java.util.concurrent.Executor;
-public abstract class ds {
-    public static int a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
-        boolean z;
-        int i3;
-        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints();
-        if (supportedPerformancePoints != null && !supportedPerformancePoints.isEmpty()) {
-            wl1.n();
-            MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(i, i2, (int) d);
-            int i4 = 0;
-            while (true) {
-                z = true;
-                if (i4 < supportedPerformancePoints.size()) {
-                    if (nf6.e(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
-                        i3 = 2;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    i3 = 1;
-                    break;
-                }
-            }
-            if (i3 == 1 && c0f.a == null) {
-                int i5 = Build.VERSION.SDK_INT;
-                if (i5 < 37) {
-                    int d2 = d(true);
-                    if (i5 < 35) {
-                        c0f.a = Boolean.valueOf(z);
-                        if (!z) {
-                        }
-                    } else {
-                        c0f.a = Boolean.valueOf(z);
-                        if (!z) {
-                        }
-                    }
-                }
-                z = false;
-                c0f.a = Boolean.valueOf(z);
-                if (!z) {
-                }
-            }
-            return i3;
-        }
-        return 0;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class ds extends s5f {
+    public final byte a;
+
+    public ds(byte b) {
+        this.a = b;
     }
 
-    public static int b(Context context, String str) {
-        if (str != null) {
-            if (Build.VERSION.SDK_INT < 33 && TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) {
-                if (new it7(context).a()) {
-                    return 0;
+    public static h74 c(d38 d38Var) {
+        String v = d38Var.v();
+        v.getClass();
+        String v2 = d38Var.v();
+        v2.getClass();
+        return new h74(v, v2, d38Var.u(), d38Var.u(), Arrays.copyOfRange(d38Var.a, d38Var.b, d38Var.c));
+    }
+
+    @Override
+    public final ak7 b(ck7 ck7Var, ByteBuffer byteBuffer) {
+        switch (this.a) {
+            case 0:
+                if (byteBuffer.get() != 116) {
+                    return null;
                 }
-                return -1;
-            }
-            return context.checkPermission(str, Process.myPid(), Process.myUid());
-        }
-        g7d.j("permission must be non-null");
-        return 0;
-    }
-
-    public static LocusId c(String str) {
-        return new LocusId(str);
-    }
-
-    public static int d(boolean z) {
-        MediaCodecInfo.VideoCapabilities videoCapabilities;
-        List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
-        try {
-            br4 br4Var = new br4();
-            br4Var.s = ik7.n("video/avc");
-            cr4 cr4Var = new cr4(br4Var);
-            if (cr4Var.t != null) {
-                se9 g = uq6.g(cr4Var, z, false);
-                for (int i = 0; i < g.d; i++) {
-                    if (((lq6) g.get(i)).d != null && (videoCapabilities = ((lq6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
-                        wl1.n();
-                        MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
-                        for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
-                            if (nf6.e(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
-                                return 2;
+                af1 af1Var = new af1(byteBuffer.limit(), byteBuffer.array());
+                af1Var.n(12);
+                int d = (af1Var.d() + af1Var.f(12)) - 4;
+                af1Var.n(44);
+                af1Var.o(af1Var.f(12));
+                af1Var.n(16);
+                ArrayList arrayList = new ArrayList();
+                while (af1Var.d() < d) {
+                    af1Var.n(48);
+                    int f = af1Var.f(8);
+                    af1Var.n(4);
+                    int d2 = af1Var.d() + af1Var.f(12);
+                    String str = null;
+                    String str2 = null;
+                    while (af1Var.d() < d2) {
+                        int f2 = af1Var.f(8);
+                        int f3 = af1Var.f(8);
+                        int d3 = af1Var.d() + f3;
+                        if (f2 == 2) {
+                            int f4 = af1Var.f(16);
+                            af1Var.n(8);
+                            if (f4 == 3) {
+                                while (af1Var.d() < d3) {
+                                    int f5 = af1Var.f(8);
+                                    Charset charset = StandardCharsets.US_ASCII;
+                                    byte[] bArr = new byte[f5];
+                                    af1Var.i(f5, bArr);
+                                    String str3 = new String(bArr, charset);
+                                    int f6 = af1Var.f(8);
+                                    for (int i = 0; i < f6; i++) {
+                                        af1Var.o(af1Var.f(8));
+                                    }
+                                    str = str3;
+                                }
                             }
+                        } else if (f2 == 21) {
+                            Charset charset2 = StandardCharsets.US_ASCII;
+                            byte[] bArr2 = new byte[f3];
+                            af1Var.i(f3, bArr2);
+                            str2 = new String(bArr2, charset2);
                         }
-                        return 1;
+                        af1Var.l(d3 << 3);
+                    }
+                    af1Var.l(d2 << 3);
+                    if (str != null && str2 != null) {
+                        arrayList.add(new cs(f, str.concat(str2)));
                     }
                 }
-            }
-        } catch (rq6 unused) {
-        }
-        return 0;
-    }
-
-    public static android.content.res.ColorStateList e(android.content.Context r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds.e(android.content.Context, int):android.content.res.ColorStateList");
-    }
-
-    public static se9 f(n00 n00Var) {
-        fs5 p = is5.p();
-        ms5 ms5Var = q00.h;
-        us5 us5Var = ms5Var.b;
-        if (us5Var == null) {
-            us5Var = ms5Var.d();
-            ms5Var.b = us5Var;
-        }
-        ufc n = us5Var.n();
-        while (n.hasNext()) {
-            Integer num = (Integer) n.next();
-            int intValue = num.intValue();
-            if (Build.VERSION.SDK_INT >= gic.s(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), n00Var.b())) {
-                p.c(num);
-            }
-        }
-        p.c(2);
-        return p.f();
-    }
-
-    public static Executor g(Context context) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return so.i(context);
-        }
-        return new xj0(new Handler(context.getMainLooper()), (byte) 2);
-    }
-
-    public static int h(int i, int i2, n00 n00Var) {
-        for (int i3 = 10; i3 > 0; i3--) {
-            int t = gic.t(i3);
-            if (t != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(t).build(), n00Var.b())) {
-                return i3;
-            }
-        }
-        return 0;
-    }
-
-    public static String i(Context context) {
-        return context.getOpPackageName();
-    }
-
-    public static void j(android.content.Context r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ds.j(android.content.Context):void");
-    }
-
-    public static boolean k(Context context) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
-                if ("com.google.android.gms".equals(((NotificationManager) context.getSystemService(NotificationManager.class)).getNotificationDelegate())) {
-                    if (Log.isLoggable("FirebaseMessaging", 3)) {
-                        Log.d("FirebaseMessaging", "GMS core is set for proxying");
-                        return true;
-                    }
-                    return true;
+                if (arrayList.isEmpty()) {
+                    return null;
                 }
-            } else {
-                Log.e("FirebaseMessaging", "error retrieving notification delegate for package " + context.getPackageName());
-                return false;
-            }
-        } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Platform doesn't support proxying.");
+                return new ak7(arrayList);
+            default:
+                return new ak7(c(new d38(byteBuffer.limit(), byteBuffer.array())));
         }
-        return false;
-    }
-
-    public static String l(Context context) {
-        String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-        if (e2f.b(context, str) != 0) {
-            if (Build.VERSION.SDK_INT >= 29) {
-                str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-                if (e2f.b(context, str) == 0) {
-                    return str;
-                }
-            }
-            dl4.i(ig4.y("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
-            return null;
-        }
-        return str;
-    }
-
-    public static Insets m(int i, int i2, int i3, int i4) {
-        return Insets.of(i, i2, i3, i4);
-    }
-
-    public static void n(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            ju5.g(context, broadcastReceiver, intentFilter, 2);
-        } else if (i >= 26) {
-            g10.h(context, broadcastReceiver, intentFilter, 2);
-        } else {
-            context.registerReceiver(broadcastReceiver, intentFilter, null, null);
-        }
-    }
-
-    public static void o(Notification.Builder builder, boolean z) {
-        builder.setAllowSystemGeneratedContextualActions(z);
-    }
-
-    public static void p(AudioAttributes.Builder builder, int i) {
-        builder.setAllowedCapturePolicy(i);
-    }
-
-    public static void q(Notification.Builder builder, Notification.BubbleMetadata bubbleMetadata) {
-        builder.setBubbleMetadata(bubbleMetadata);
-    }
-
-    public static void r(Notification.Action.Builder builder) {
-        builder.setContextual(false);
-    }
-
-    public static void s(RemoteInput.Builder builder) {
-        builder.setEditChoicesBeforeSending(0);
-    }
-
-    public static void t(AudioAttributes.Builder builder, boolean z) {
-        builder.setHapticChannelsMuted(z);
-    }
-
-    public static void u(Notification.Builder builder, Object obj) {
-        builder.setLocusId((LocusId) obj);
     }
 }

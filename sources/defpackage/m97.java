@@ -1,37 +1,56 @@
 package defpackage;
+public final class m97 extends qc2 {
+    public int W;
+    public Runnable X;
+    public final q97 Y;
 
-import android.content.Context;
-public final class m97 extends ld2 {
-    public final vr Pd;
-
-    public m97(vr vrVar, Context context, int i, n17 n17Var, rtb rtbVar) {
-        super(context, i, false, n17Var, rtbVar);
-        this.Pd = vrVar;
+    public m97(q97 q97Var, su suVar, stb stbVar) {
+        super(null, suVar, stbVar);
+        this.Y = q97Var;
+        this.W = -1;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        ((o97) this.Pd.d).f.invalidate();
+    public final void N() {
+        super.N();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pl.r(runnable);
+        }
+        l97 l97Var = new l97(this, (byte) 0);
+        this.X = l97Var;
+        pl.e3(l97Var);
+        q97 q97Var = this.Y;
+        if (q97Var.W) {
+            q97Var.W = false;
+            pl.e3(new l97(this, (byte) 1));
+        }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = o97.e0;
-        ((o97) this.Pd.d).h(this);
+    public final void V() {
+        w97 w97Var = this.Y.d0;
+        pl.r(w97Var.E);
+        w97Var.E.run();
+        if (this.W == -1) {
+            this.W = es7.f(w97Var.x).p(null, this.W, false);
+        }
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pl.r(runnable);
+            this.X = null;
+        }
     }
 
     @Override
-    public final void z3(s87 s87Var, n87 n87Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.z3(s87Var, n87Var, z, z2, z3, z4);
-        int i = o97.e0;
-        ((o97) this.Pd.d).h(this);
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((o97) this.Pd.d).f.invalidate();
+    public final void g() {
+        super.g();
+        Runnable runnable = this.X;
+        if (runnable != null) {
+            pl.r(runnable);
+        }
+        l97 l97Var = new l97(this, (byte) 2);
+        this.X = l97Var;
+        pl.e3(l97Var);
     }
 }

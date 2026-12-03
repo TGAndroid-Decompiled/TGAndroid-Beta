@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class dea extends IllegalArgumentException {
+public final class dea extends h5f {
+    public static final dea b = new h5f();
+    public static final dea c = new h5f();
 }

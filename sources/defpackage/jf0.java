@@ -1,27 +1,43 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class jf0 extends l86 {
-    public final rtb q;
-    public final Paint r;
-    public int s;
-
-    public jf0(ol1 ol1Var, rtb rtbVar) {
-        super(ol1Var, false, null);
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = 0;
-        this.q = rtbVar;
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+import android.graphics.Canvas;
+import java.util.ArrayList;
+public final class jf0 extends ng0 {
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
     }
 
     @Override
-    public final void a() {
-        super.a();
-        this.s = lo2.f(0.3f, wtb.v0(wtb.d6, this.q), this.m);
+    public final void k(android.graphics.Canvas r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jf0.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 < this.n0) {
+                l(canvas, (tl1) arrayList.get(i2));
+                p(canvas, (tl1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void o(Canvas canvas) {
     }
 }

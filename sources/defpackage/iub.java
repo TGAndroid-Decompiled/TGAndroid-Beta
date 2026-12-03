@@ -21,8 +21,8 @@ public final class iub extends View {
     public final void onDraw(Canvas canvas) {
         float measuredWidth = getMeasuredWidth() * 0.5f;
         float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = ol.M(5.0f);
-        float M2 = ol.M(20.0f) - M;
+        float M = pl.M(5.0f);
+        float M2 = pl.M(20.0f) - M;
         Paint.Style style = Paint.Style.FILL;
         Paint paint = this.a;
         paint.setStyle(style);
@@ -41,13 +41,13 @@ public final class iub extends View {
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(of6.M0(2131751972, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setText(qf6.M0(2131751972, "ColorPickerMainColor"));
         accessibilityNodeInfo.setClassName(Button.class.getName());
         accessibilityNodeInfo.setEnabled(true);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(62.0f), 1073741824));
     }
 }

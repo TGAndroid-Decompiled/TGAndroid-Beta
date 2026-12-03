@@ -1,39 +1,20 @@
 package defpackage;
+public enum u64 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final u64[] e;
+    public final byte a;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
-public class u64 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
-
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    static {
+        u64 u64Var;
+        u64 u64Var2 = L;
+        e = new u64[]{M, u64Var2, H, u64Var};
     }
 
-    @Override
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog == null) {
-            setShowsDialog(false);
-            AlertDialog alertDialog2 = this.c;
-            if (alertDialog2 == null) {
-                Activity activity = getActivity();
-                u2f.h(activity);
-                AlertDialog create = new AlertDialog.Builder(activity).create();
-                this.c = create;
-                return create;
-            }
-            return alertDialog2;
-        }
-        return alertDialog;
+    u64(int i) {
+        this.a = i;
     }
 }

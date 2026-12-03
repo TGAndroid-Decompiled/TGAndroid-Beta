@@ -1,5 +1,5 @@
 package defpackage;
 public abstract class vod {
-    public static final hu5 a = new hu5("NONE");
-    public static final hu5 b = new hu5("PENDING");
+    public static final ju5 a = new ju5("NONE");
+    public static final ju5 b = new ju5("PENDING");
 }

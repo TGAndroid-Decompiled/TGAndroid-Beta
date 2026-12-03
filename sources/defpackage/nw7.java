@@ -1,24 +1,50 @@
 package defpackage;
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-public final class nw7 {
-    public static final nw7 a = new Object();
+import java.util.ListIterator;
+public final class nw7 extends y26 implements lu4 {
+    public final byte b;
+    public final tw7 c;
 
-    public final OnBackInvokedCallback a(ju4 ju4Var) {
-        ju4Var.getClass();
-        return new gp(ju4Var, (byte) 1);
+    public nw7(tw7 tw7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = tw7Var;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override
+    public final Object invoke() {
+        ?? r3;
+        byte b = this.b;
+        gfc gfcVar = gfc.a;
+        tw7 tw7Var = this.c;
+        switch (b) {
+            case 0:
+                tw7Var.a();
+                return gfcVar;
+            case 1:
+                vs4 vs4Var = tw7Var.c;
+                if (vs4Var == null) {
+                    xs xsVar = tw7Var.b;
+                    ListIterator listIterator = xsVar.listIterator(xsVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            r3 = listIterator.previous();
+                            if (((vs4) r3).a) {
+                            }
+                        } else {
+                            r3 = 0;
+                        }
+                    }
+                    vs4Var = r3;
+                }
+                tw7Var.c = null;
+                if (vs4Var != null) {
+                    vs4Var.a();
+                }
+                return gfcVar;
+            default:
+                tw7Var.a();
+                return gfcVar;
+        }
     }
 }

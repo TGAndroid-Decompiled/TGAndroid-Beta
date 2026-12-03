@@ -1,44 +1,41 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 import org.telegram.ui.ContactsActivity;
-public final class gw2 extends ed9 {
-    public boolean a;
-    public boolean b;
-    public final ContactsActivity c;
+public final class gw2 extends lw2 {
+    public final ContactsActivity P;
 
-    public gw2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
+    public gw2(ContactsActivity contactsActivity, Context context, int i, boolean z, bm6 bm6Var, int i2) {
+        super(context, i, z, bm6Var, i2);
+        this.P = contactsActivity;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ContactsActivity contactsActivity = this.c;
-            if (contactsActivity.E && contactsActivity.y) {
-                ol.u1(contactsActivity.getParentActivity().getCurrentFocus());
+    public final int R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gw2.R():int");
+    }
+
+    @Override
+    public final void f() {
+        boolean z = false;
+        X(false);
+        ContactsActivity contactsActivity = this.P;
+        mc9 mc9Var = contactsActivity.d;
+        if (mc9Var != null && mc9Var.getAdapter() == this) {
+            int b = b();
+            boolean z2 = contactsActivity.G;
+            mc9 mc9Var2 = contactsActivity.d;
+            if (z2) {
+                if (b != 2) {
+                    z = true;
+                }
+                mc9Var2.setFastScrollVisible(z);
+                return;
             }
-            this.b = true;
-            return;
-        }
-        this.b = false;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s != null && !contactsActivity.E) {
-            if (i2 > 0) {
+            if (b != 0) {
                 z = true;
-            } else {
-                z = false;
             }
-            if (i2 != 0 && this.a && (z || this.b)) {
-                contactsActivity.w = !z;
-                contactsActivity.f0();
-            }
-            this.a = true;
+            mc9Var2.setFastScrollVisible(z);
         }
     }
 }

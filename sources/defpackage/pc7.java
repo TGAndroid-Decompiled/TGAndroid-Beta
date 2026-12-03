@@ -1,44 +1,42 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class pc7 implements Runnable {
     public final byte a;
-    public final yg7 b;
-    public final o64 c;
+    public final ah7 b;
+    public final TLRPC.Chat c;
 
-    public pc7(yg7 yg7Var, o64 o64Var, byte b) {
+    public pc7(ah7 ah7Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = yg7Var;
-        this.c = o64Var;
+        this.b = ah7Var;
+        this.c = chat;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        o64 o64Var = this.c;
-        yg7 yg7Var = this.b;
+        TLRPC.Chat chat = this.c;
+        ah7 ah7Var = this.b;
         switch (b) {
             case 0:
-                zl6 zl6Var = o64Var.c;
-                int m = zl6Var.m();
-                for (int i = 0; i < m; i++) {
-                    yg7Var.getNotificationCenter().k(50, Long.valueOf(zl6Var.j(i)), zl6Var.n(i), Boolean.FALSE);
-                }
+                ah7Var.getNotificationCenter().k(91, chat);
                 return;
             case 1:
-                zl6 zl6Var2 = o64Var.c;
-                int m2 = zl6Var2.m();
-                for (int i2 = 0; i2 < m2; i2++) {
-                    yg7Var.getNotificationCenter().k(50, Long.valueOf(zl6Var2.j(i2)), zl6Var2.n(i2), Boolean.FALSE);
-                }
+                ah7Var.E(chat.id, true);
+                return;
+            case 2:
+                ah7Var.getNotificationCenter().k(91, chat);
+                return;
+            case 3:
+                ah7Var.getNotificationCenter().k(324, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
+                return;
+            case 4:
+                ah7Var.i5(null);
+                ah7Var.getNotificationCenter().k(352, Long.valueOf(chat.id), Boolean.valueOf(chat.collapsed_in_dialogs));
+                ah7Var.getNotificationCenter().k(3, new Object[0]);
                 return;
             default:
-                zl6 zl6Var3 = o64Var.c;
-                if (!zl6Var3.i()) {
-                    int m3 = zl6Var3.m();
-                    for (int i3 = 0; i3 < m3; i3++) {
-                        yg7Var.getNotificationCenter().k(1, Long.valueOf(zl6Var3.j(i3)), zl6Var3.n(i3), Boolean.FALSE, 0);
-                    }
-                    return;
-                }
+                ah7Var.g(chat);
                 return;
         }
     }

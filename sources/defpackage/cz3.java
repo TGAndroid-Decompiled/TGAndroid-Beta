@@ -1,232 +1,189 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public class cz3 extends ky0 implements zr7 {
-    public static int y1 = 1;
-    public String h1;
-    public int i1;
-    public final zx3 j1;
-    public final ay3 k1;
-    public final is1 l1;
-    public final bz3 m1;
-    public float n1;
-    public final boolean o1;
-    public final boolean p1;
-    public boolean q1;
-    public int r1;
-    public yw4 s1;
-    public float t1;
-    public lic u1;
-    public x41 v1;
-    public qic w1;
-    public final ArrayList x1;
+import org.telegram.messenger.Utilities;
+public final class cz3 extends View {
+    public final RectF E;
+    public final RectF F;
+    public float G;
+    public zx3 H;
+    public int I;
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public StaticLayout r;
+    public float s;
+    public float w;
+    public final RectF x;
+    public final RectF y;
 
-    public cz3(rtb rtbVar, Context context, boolean z, boolean z2) {
-        super(1, rtbVar, context, true);
-        int i;
-        this.h1 = null;
-        this.i1 = -1;
-        this.j1 = new TLRPC.Document();
-        this.k1 = new TLRPC.Document();
-        this.n1 = -1.0f;
-        this.x1 = new ArrayList();
-        this.o1 = z;
-        this.p1 = z2;
-        this.F = true;
-        H(wtb.v0(wtb.h5, rtbVar));
-        this.r1 = this.F0;
-        this.w = true;
-        v0(false);
-        this.b = new cy3(this, context);
-        is1 is1Var = new is1((byte) 2, context, this);
-        this.l1 = is1Var;
-        if (z) {
-            i = 0;
+    public cz3(Context context) {
+        super(context);
+        this.a = new TextPaint(1);
+        this.b = new Paint(1);
+        this.x = new RectF();
+        this.y = new RectF();
+        this.E = new RectF();
+        this.F = new RectF();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        RectF rectF2;
+        canvas.drawColor(-14737633);
+        Paint paint = this.b;
+        paint.setColor(-13224394);
+        float f = this.G;
+        int i = (int) f;
+        RectF rectF3 = this.E;
+        RectF rectF4 = this.y;
+        RectF rectF5 = this.x;
+        if (i <= 0) {
+            rectF = rectF5;
+        } else if (i == 1) {
+            rectF = rectF4;
         } else {
-            i = y1;
+            rectF = rectF3;
         }
-        is1Var.b = i;
-        is1Var.setAdapter(new by3(this, z, context));
-        this.b.addView(is1Var, sye.e(-1, -1, 87));
-        new m16(this.b, false, new yx3(this, (byte) 0));
-        if (!z) {
-            bz3 bz3Var = new bz3(context);
-            this.m1 = bz3Var;
-            bz3Var.H = new yx3(this, (byte) 1);
-            bz3Var.G = is1Var.b;
-            bz3Var.invalidate();
-            this.b.addView(bz3Var, sye.e(-1, -2, 87));
+        int ceil = (int) Math.ceil(f);
+        if (ceil <= 0) {
+            rectF2 = rectF5;
+        } else if (ceil == 1) {
+            rectF2 = rectF4;
+        } else {
+            rectF2 = rectF3;
         }
-        ds7.f(this.a).b(this, ds7.x0);
-        ds7.f(this.a).b(this, ds7.B0);
-        boolean z3 = ue4.j;
-        if (!z) {
-            gw6.d0(this.a).D(5);
-            gw6.d0(this.a).y();
-            gw6.d0(this.a).Y0(true, true, false, 0);
+        float f2 = this.G;
+        RectF rectF6 = this.F;
+        pl.X1(f2 - ((int) f2), rectF, rectF2, rectF6);
+        canvas.drawRoundRect(rectF6, pl.M(20.0f), pl.M(20.0f), paint);
+        StaticLayout staticLayout = this.c;
+        TextPaint textPaint = this.a;
+        if (staticLayout != null) {
+            canvas.save();
+            canvas.translate((rectF5.left + pl.M(12.0f)) - this.e, dq1.z(rectF5.height(), this.c.getHeight(), 2.0f, rectF5.top));
+            textPaint.setColor(mo2.f(Utilities.i(1.0f - Math.abs(this.G - 0.0f), 1.0f, 0.0f), -8158333, -1));
+            this.c.draw(canvas);
+            canvas.restore();
         }
-        gw6.d0(this.a).D(0);
-        gw6.d0(this.a).Y0(false, true, false, 0);
-        gw6.d0(this.a).Y0(false, true, false, 2);
-        gw6.d0(this.a).Y0(false, true, false, 7);
+        if (this.f != null) {
+            canvas.save();
+            canvas.translate((rectF4.left + pl.M(12.0f)) - this.n, dq1.z(rectF4.height(), this.f.getHeight(), 2.0f, rectF4.top));
+            textPaint.setColor(mo2.f(Utilities.i(1.0f - Math.abs(this.G - 1.0f), 1.0f, 0.0f), -8158333, -1));
+            this.f.draw(canvas);
+            canvas.restore();
+        }
+        if (this.r != null) {
+            canvas.save();
+            canvas.translate((rectF3.left + pl.M(12.0f)) - this.w, dq1.z(rectF3.height(), this.r.getHeight(), 2.0f, rectF3.top));
+            textPaint.setColor(mo2.f(Utilities.i(1.0f - Math.abs(this.G - 2.0f), 1.0f, 0.0f), -8158333, -1));
+            this.r.draw(canvas);
+            canvas.restore();
+        }
     }
 
-    public boolean A0(Runnable runnable) {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(40.0f) + pl.n);
+        if (getMeasuredWidth() != this.I || this.c == null) {
+            TextPaint textPaint = this.a;
+            textPaint.setTextSize(pl.M(14.0f));
+            textPaint.setTypeface(pl.o());
+            String N0 = qf6.N0("Emoji");
+            int measuredWidth = getMeasuredWidth();
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            float f6 = 0.0f;
+            if (staticLayout.getLineCount() >= 1) {
+                f = this.c.getLineWidth(0);
+            } else {
+                f = 0.0f;
+            }
+            this.d = f;
+            if (this.c.getLineCount() >= 1) {
+                f2 = this.c.getLineLeft(0);
+            } else {
+                f2 = 0.0f;
+            }
+            this.e = f2;
+            StaticLayout staticLayout2 = new StaticLayout(qf6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.f = staticLayout2;
+            if (staticLayout2.getLineCount() >= 1) {
+                f3 = this.f.getLineWidth(0);
+            } else {
+                f3 = 0.0f;
+            }
+            this.h = f3;
+            if (this.f.getLineCount() >= 1) {
+                f4 = this.f.getLineLeft(0);
+            } else {
+                f4 = 0.0f;
+            }
+            this.n = f4;
+            StaticLayout staticLayout3 = new StaticLayout(qf6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.r = staticLayout3;
+            if (staticLayout3.getLineCount() >= 1) {
+                f5 = this.r.getLineWidth(0);
+            } else {
+                f5 = 0.0f;
+            }
+            this.s = f5;
+            if (this.r.getLineCount() >= 1) {
+                f6 = this.r.getLineLeft(0);
+            }
+            this.w = f6;
+            float M = pl.M(14.0f) / 2.0f;
+            float M2 = pl.M(66.0f) / 2.0f;
+            float measuredWidth2 = (getMeasuredWidth() - ((((((pl.M(12.0f) + this.d) + pl.M(36.0f)) + this.h) + pl.M(36.0f)) + this.s) + pl.M(12.0f))) / 2.0f;
+            this.x.set(measuredWidth2, M, this.d + measuredWidth2 + pl.M(24.0f), M2);
+            float M3 = this.d + pl.M(36.0f) + measuredWidth2;
+            this.y.set(M3, M, this.h + M3 + pl.M(24.0f), M2);
+            float M4 = this.h + pl.M(36.0f) + M3;
+            this.E.set(M4, M, this.s + M4 + pl.M(24.0f), M2);
+            pl.M(36.0f);
+        }
+        this.I = getMeasuredWidth();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            if (motionEvent.getAction() == 1 && this.H != null) {
+                if (this.x.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.H.a(0);
+                    return true;
+                }
+                if (this.y.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.H.a(1);
+                    return true;
+                }
+                if (this.E.contains(motionEvent.getX(), motionEvent.getY())) {
+                    this.H.a(2);
+                }
+            } else {
+                return super.onTouchEvent(motionEvent);
+            }
+        }
         return true;
-    }
-
-    public final void B0() {
-        View[] viewPages;
-        vy3 vy3Var;
-        this.d = false;
-        this.c.animate().translationY(0.0f).setDuration(250L).setInterpolator(hb.w).start();
-        for (View view : this.l1.getViewPages()) {
-            if (view instanceof ry3) {
-                vy3 vy3Var2 = ((ry3) view).f;
-                if (vy3Var2 != null) {
-                    ol.u1(vy3Var2.e);
-                }
-            } else if ((view instanceof ly3) && (vy3Var = ((ly3) view).d) != null) {
-                ol.u1(vy3Var.e);
-            }
-        }
-    }
-
-    public final void C0(int i) {
-        if (y0(Integer.valueOf(i))) {
-            if ((i != 1 || A0(new en3(this, i, (byte) 4))) && ((Boolean) this.w1.a(Integer.valueOf(i))).booleanValue()) {
-                dismiss();
-            }
-        }
-    }
-
-    public final void D0() {
-        boolean z;
-        ArrayList arrayList = this.x1;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            az3 az3Var = (az3) obj;
-            boolean z0 = az3Var.f.z0(6);
-            ArrayList arrayList2 = az3Var.c;
-            int size2 = arrayList2.size();
-            int i2 = -1;
-            int i3 = 0;
-            while (true) {
-                z = true;
-                if (i3 >= arrayList2.size()) {
-                    break;
-                }
-                byte b = ((wy3) arrayList2.get(i3)).a;
-                if (b == 6) {
-                    i2 = i3;
-                }
-                if (size2 == arrayList2.size() && (b == 1 || b == 2 || b == 3)) {
-                    size2 = i3;
-                }
-                i3++;
-            }
-            if (i2 < 0) {
-                z = false;
-            }
-            if (z0 != z) {
-                if (z0) {
-                    arrayList2.add(size2, new xy3(az3Var, 6, 2131231193, of6.M0(2131744083, null)));
-                } else {
-                    arrayList2.remove(i2);
-                }
-                az3Var.requestLayout();
-                az3Var.invalidate();
-            }
-        }
-    }
-
-    public final void E0(qic qicVar) {
-        View[] viewPages;
-        this.w1 = qicVar;
-        for (View view : this.l1.getViewPages()) {
-            if (view instanceof ry3) {
-                qy3 qy3Var = ((ry3) view).c;
-                if (qy3Var.I == null) {
-                    qy3Var.D(null);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final int L() {
-        if (this.b.getMeasuredHeight() <= 0) {
-            return ol.q.y;
-        }
-        return (int) (this.b.getMeasuredHeight() - this.l1.getY());
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        View[] viewPages;
-        int i3 = ds7.x0;
-        int i4 = ds7.B0;
-        if (i == i3 || i == i4) {
-            for (View view : this.l1.getViewPages()) {
-                if (view instanceof ry3) {
-                    ry3 ry3Var = (ry3) view;
-                    if (i == i4 || ((ry3Var.a == 0 && ((Integer) objArr[0]).intValue() == 5) || (ry3Var.a == 1 && ((Integer) objArr[0]).intValue() == 0))) {
-                        qy3 qy3Var = ry3Var.c;
-                        if (qy3Var.I == null) {
-                            qy3Var.D(null);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        ds7.f(this.a).n(this, ds7.x0);
-        ds7.f(this.a).n(this, ds7.B0);
-        B0();
-        super.dismiss();
-        boolean z = ue4.j;
-    }
-
-    @Override
-    public final void l0() {
-        int v0;
-        super.l0();
-        try {
-            if (this.E0 < 0 && this.F0 == this.r1 && (v0 = wtb.v0(wtb.h5, this.H0)) != this.F0) {
-                this.F0 = v0;
-                this.r1 = v0;
-                t0(v0);
-            }
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    public boolean y0(Integer num) {
-        return true;
-    }
-
-    @Override
-    public final boolean z() {
-        if (this.l1.getTranslationY() >= ((int) this.n1)) {
-            return true;
-        }
-        return false;
-    }
-
-    public boolean z0(Integer num) {
-        if (num.intValue() != 6) {
-            return true;
-        }
-        return false;
     }
 }

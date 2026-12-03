@@ -9,8 +9,8 @@ public abstract class add {
     public static final ExecutorService a;
 
     static {
-        hv7 hv7Var = new hv7();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), hv7Var);
+        iv7 iv7Var = new iv7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), iv7Var);
         threadPoolExecutor.allowCoreThreadTimeOut(true);
         a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }

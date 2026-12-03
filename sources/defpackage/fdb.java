@@ -1,10 +1,6 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface fdb {
-    void c(ArrayList arrayList);
-
-    void e(long j, long j2, boolean z);
-
-    void h();
+public final class fdb {
+    public String a;
+    public int[] b;
+    public boolean c;
 }

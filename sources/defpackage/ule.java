@@ -1,15 +1,15 @@
 package defpackage;
-public final class ule implements wv7 {
+public final class ule implements xv7 {
     public static final ule a = new Object();
 
     static {
-        ttb.y(ttb.q(tvd.class, new lud(1)));
+        zzb.y(zzb.q(tvd.class, new lud(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            xv7 xv7Var = (xv7) obj2;
+            yv7 yv7Var = (yv7) obj2;
             throw null;
         }
         throw new ClassCastException();

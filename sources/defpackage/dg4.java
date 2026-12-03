@@ -1,26 +1,51 @@
 package defpackage;
+
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 public final class dg4 implements Runnable {
     public final byte a;
-    public final fg4 b;
-    public final int[] c;
+    public final hg4 b;
 
-    public dg4(fg4 fg4Var, int[] iArr, byte b) {
+    public dg4(hg4 hg4Var, byte b) {
         this.a = b;
-        this.b = fg4Var;
-        this.c = iArr;
+        this.b = hg4Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int[] iArr = this.c;
-        fg4 fg4Var = this.b;
+        int i = 0;
+        int i2 = 1;
+        hg4 hg4Var = this.b;
         switch (b) {
             case 0:
-                fg4Var.q.add(Integer.valueOf(iArr[0]));
+                hg4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                hg4Var.i = a.p();
+                if (e21.a) {
+                    ve4.b("start upload on slow network = " + hg4Var.i);
+                }
+                if (!hg4Var.i) {
+                    i2 = 8;
+                }
+                while (i < i2) {
+                    hg4Var.d();
+                    i++;
+                }
+                hg4Var.e();
+                return;
+            case 1:
+                SparseIntArray sparseIntArray = hg4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(hg4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
+                return;
+            case 2:
+                hg4Var.q.clear();
                 return;
             default:
-                fg4Var.q.remove(Integer.valueOf(iArr[0]));
+                hg4Var.e();
                 return;
         }
     }

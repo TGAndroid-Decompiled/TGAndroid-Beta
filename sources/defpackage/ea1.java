@@ -2,90 +2,167 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.text.SpannableString;
+import android.text.style.ImageSpan;
+import android.view.View;
 import android.widget.ImageView;
-import org.telegram.ui.Components.CheckBoxBase;
-public final class ea1 extends FrameLayout {
-    public final int a;
-    public final gd0 b;
-    public final ImageView c;
-    public final k09 d;
-    public final di2 e;
-    public Drawable f;
-    public Drawable h;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ea1 extends bec {
+    public static final int b = 0;
 
-    public ea1(Context context, int i) {
-        super(context);
+    static {
+        bec.h(new bec());
+    }
+
+    @Override
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        int i;
+        String str;
+        byte b2;
+        boolean z2;
+        SpannableString spannableString;
         int i2;
-        int M;
-        float f;
+        boolean z3;
+        ?? r12;
         int i3;
-        int i4;
-        this.a = i;
-        k09 k09Var = new k09(context, null);
-        this.d = k09Var;
-        k09Var.O0 = true;
-        k09Var.G0 = true;
-        if (of6.a0) {
-            i2 = ol.M(32.0f);
+        ga1 ga1Var = (ga1) cecVar.H;
+        fa1 fa1Var = (fa1) view;
+        View.OnClickListener onClickListener = cecVar.E;
+        int i4 = fa1Var.a;
+        hd0 hd0Var = fa1Var.b;
+        m09 m09Var = fa1Var.d;
+        ImageView imageView = fa1Var.c;
+        boolean z4 = ga1Var.e;
+        ArrayList arrayList = ga1Var.c;
+        ArrayList arrayList2 = ga1Var.b;
+        if (z4) {
+            i = 2131231922;
         } else {
-            i2 = 0;
+            i = 2131231778;
         }
-        if (of6.a0) {
-            M = 0;
+        imageView.setImageResource(i);
+        TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
+        if (qf6.a0) {
+            str = "\u202b";
         } else {
-            M = ol.M(32.0f);
+            str = "";
         }
-        k09Var.setPadding(i2, 0, M, 0);
-        if (of6.a0) {
-            f = 2.0f;
+        if (arrayList.size() == 1) {
+            StringBuilder l = a10.l(str, "  ");
+            b2 = 1;
+            l.append(qf6.t(message.date));
+            spannableString = new SpannableString(l.toString());
+            z2 = false;
         } else {
-            f = -2.0f;
+            b2 = 1;
+            z2 = false;
+            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), qf6.t(message.date)));
         }
-        k09Var.c0 = ol.M(f);
-        k09Var.d0 = -ol.M(7.0f);
-        addView(k09Var, sye.c(-1.0f, -1));
-        gd0 gd0Var = new gd0(context, false);
-        this.b = gd0Var;
-        gd0Var.setAvatarsTextSize(ol.M(18.0f));
-        gd0Var.setStepFactor(0.4f);
-        gd0Var.setSize(ol.M(29.0f));
-        gd0Var.setCentered(true);
-        gd0Var.setVisibility(8);
-        if (of6.a0) {
-            i3 = 5;
+        byte b3 = ga1Var.d;
+        Object obj = null;
+        if (b3 != 0) {
+            if (b3 != b2) {
+                if (b3 != 2) {
+                    if (b3 == 3) {
+                        Drawable mutate = fa1Var.getContext().getResources().getDrawable(2131231942).mutate();
+                        boolean z5 = z2;
+                        mutate.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                        mutate.setColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.r7, z5), PorterDuff.Mode.MULTIPLY));
+                        spannableString.setSpan(new ImageSpan(mutate, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
+                    }
+                } else {
+                    Drawable mutate2 = fa1Var.getContext().getResources().getDrawable(2131231940).mutate();
+                    mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                    mutate2.setColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.r7, false), PorterDuff.Mode.MULTIPLY));
+                    spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
+                }
+            } else {
+                if (fa1Var.h == null) {
+                    Drawable mutate3 = fa1Var.getContext().getResources().getDrawable(2131231940).mutate();
+                    i3 = 0;
+                    mutate3.setBounds(0, 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
+                    uub.x(m09Var, mutate3, wtb.A6, null, PorterDuff.Mode.MULTIPLY);
+                    fa1Var.h = mutate3;
+                } else {
+                    i3 = 0;
+                }
+                spannableString.setSpan(new ImageSpan(fa1Var.h, i3), str.length(), str.length() + 1, 33);
+            }
+            obj = null;
         } else {
-            i3 = 3;
+            if (fa1Var.f == null) {
+                Drawable mutate4 = fa1Var.getContext().getResources().getDrawable(2131231942).mutate();
+                i2 = 0;
+                mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
+                obj = null;
+                uub.x(m09Var, mutate4, wtb.A6, null, PorterDuff.Mode.MULTIPLY);
+                fa1Var.f = mutate4;
+            } else {
+                i2 = 0;
+                obj = null;
+            }
+            spannableString.setSpan(new ImageSpan(fa1Var.f, i2), str.length(), str.length() + 1, 33);
         }
-        addView(gd0Var, sye.d(72, -1.0f, i3, -2.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        uub.s(imageView, wtb.Zl, null, PorterDuff.Mode.SRC_IN);
-        int i5 = wtb.i6;
-        eg0 f0 = wtb.f0(wtb.w0(null, i5, false), 1, -1);
-        qub M2 = uub.M(i5);
-        imageView.setBackground(f0);
-        uub.j(imageView, f0, null, M2, null);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setContentDescription(of6.M0(2131752607, null));
-        if (of6.a0) {
-            i4 = 3;
+        if (ga1Var.a != 0) {
+            StringBuilder sb = new StringBuilder();
+            for (int i5 = 0; i5 < Math.min(3, arrayList2.size()); i5++) {
+                if (i5 > 0) {
+                    sb.append(", ");
+                }
+                sb.append(vh3.t((TLObject) arrayList2.get(i5)));
+            }
+            if (arrayList2.size() > 3) {
+                sb.append(" ");
+                r12 = 0;
+                sb.append(qf6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
+            } else {
+                r12 = 0;
+            }
+            ArrayList arrayList3 = new ArrayList(arrayList2);
+            arrayList3.add(ygc.h(i4).f());
+            m09Var.setAllowEmojiStatus(r12);
+            m09 m09Var2 = fa1Var.d;
+            if (!arrayList2.isEmpty()) {
+                obj = arrayList2.get(r12);
+            }
+            m09Var2.y(obj, null, sb.toString(), spannableString, false, false);
+            hd0Var.setVisibility(r12);
+            m09Var.r.f();
+            m09Var.f = true;
+            int min = Math.min(3, arrayList3.size());
+            for (int i6 = 0; i6 < min; i6++) {
+                hd0Var.b(i6, i4, (TLObject) arrayList3.get(i6));
+            }
+            z3 = false;
+            hd0Var.a(false);
         } else {
-            i4 = 5;
+            SpannableString spannableString2 = spannableString;
+            z3 = false;
+            m09Var.setAllowEmojiStatus(true);
+            m09 m09Var3 = fa1Var.d;
+            if (!arrayList2.isEmpty()) {
+                obj = arrayList2.get(0);
+            }
+            m09Var3.y(obj, null, null, spannableString2, false, false);
+            hd0Var.setVisibility(8);
+            m09Var.f = false;
         }
-        addView(imageView, sye.d(48, 48.0f, i4 | 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        di2 di2Var = new di2(21, null, context);
-        this.e = di2Var;
-        CheckBoxBase checkBoxBase = di2Var.getCheckBoxBase();
-        int w0 = wtb.w0(null, wtb.Yl, false);
-        if (checkBoxBase.x != w0) {
-            checkBoxBase.x = w0;
-            checkBoxBase.b();
+        imageView.setTag(ga1Var);
+        imageView.setOnClickListener(onClickListener);
+        boolean z6 = cecVar.e;
+        ei2 ei2Var = fa1Var.e;
+        if (ei2Var == null) {
+            return;
         }
-        di2Var.b(-1, wtb.d6, wtb.k7);
-        di2Var.setDrawUnchecked(false);
-        di2Var.setDrawBackgroundAsArc(3);
-        addView(di2Var, sye.d(24, 24.0f, (of6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
+        ei2Var.a(z6, z3);
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new fa1(context, i);
     }
 }

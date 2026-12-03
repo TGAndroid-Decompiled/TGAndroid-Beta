@@ -1,11 +1,12 @@
 package defpackage;
 public final class fsa {
-    public float a;
-    public float b;
-    public boolean c;
+    public static final fsa b;
+    public final oz3 a = new oz3((byte) 4);
 
-    public fsa(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    static {
+        fsa fsaVar = new fsa();
+        synchronized (fsa.class) {
+            b = fsaVar;
+        }
     }
 }

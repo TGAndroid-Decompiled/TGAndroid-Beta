@@ -1,23 +1,32 @@
 package defpackage;
 
-import java.util.List;
-public final class wi0 implements zi0, q39 {
+import java.util.Collections;
+public final class wi0 implements Runnable {
     public final byte a;
-    public final aj0 b;
+    public final bj0 b;
 
-    public wi0(aj0 aj0Var, byte b) {
+    public wi0(bj0 bj0Var, byte b) {
         this.a = b;
-        this.b = aj0Var;
+        this.b = bj0Var;
     }
 
     @Override
-    public final void a(ej0 ej0Var, List list) {
-        this.b.m(ej0Var, list, null);
-    }
-
-    @Override
-    public final void f(ej0 ej0Var, List list) {
+    public final void run() {
         byte b = this.a;
-        this.b.n(ej0Var, list);
+        bj0 bj0Var = this.b;
+        switch (b) {
+            case 0:
+                bj0Var.getClass();
+                try {
+                    bj0Var.o(Collections.singletonList(bj0.k), new xi0(bj0Var, (byte) 0));
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                bj0Var.q();
+                return;
+        }
     }
 }

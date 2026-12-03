@@ -5,7 +5,7 @@ public final class cad {
     public static final cad e;
     public static final cad f;
     public static final cad[] h;
-    public static final l64 n;
+    public static final m64 n;
     public final char a;
     public final char b;
 
@@ -20,7 +20,7 @@ public final class cad {
         f = cadVar4;
         cad[] cadVarArr = {cadVar, cadVar2, cadVar3, cadVar4};
         h = cadVarArr;
-        n = new l64(cadVarArr);
+        n = new m64(cadVarArr);
     }
 
     public cad(String str, int i, char c2, char c3) {

@@ -1,26 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class qi8 extends AnimatorListenerAdapter {
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class qi8 implements Runnable {
     public final byte a;
-    public final ri8 b;
+    public final si8 b;
 
-    public qi8(ri8 ri8Var, byte b) {
+    public qi8(si8 si8Var, byte b) {
         this.a = b;
-        this.b = ri8Var;
+        this.b = si8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        ri8 ri8Var = this.b;
+        si8 si8Var = this.b;
         switch (b) {
             case 0:
-                ri8Var.a.n.setVisibility(8);
+                qh8 qh8Var = si8Var.a;
+                RadialProgressView radialProgressView = qh8Var.n;
+                a8 a8Var = qh8Var.r;
+                radialProgressView.setVisibility(4);
+                if (qh8Var.G) {
+                    qh8Var.G = false;
+                    qh8Var.setPlaybackSpeed(qh8Var.F);
+                }
+                a8Var.setEnabled(true);
+                a8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = qh8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.s();
+                    return;
+                }
                 return;
             default:
-                ri8Var.a.h.setVisibility(8);
+                si8Var.a.h.setVisibility(4);
                 return;
         }
     }

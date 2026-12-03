@@ -1,97 +1,79 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class xh1 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public int g;
-    public TL_stories.TL_premium_myBoosts h;
-    public int i = 0;
-    public long j;
-    public TLRPC.Chat k;
-    public boolean l;
-    public boolean m;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class xh1 implements Runnable {
+    public final byte a = 1;
+    public final TLObject b;
+    public final TLRPC.TL_error c;
+    public final qic d;
 
-    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
-        this.h = tL_premium_myBoosts;
-        this.i = 0;
-        this.g = 0;
-        this.d = false;
-        this.a = false;
-        this.e = false;
-        this.c = 0L;
-        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
-            this.b = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            if (this.j == uh3.n(tL_myBoost.peer)) {
-                this.i++;
-            }
-        }
-        if (this.i > 0) {
-            this.d = true;
-        }
-        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size2) {
-                break;
-            }
-            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
-            i2++;
-            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
-            if (tL_myBoost3.peer == null) {
-                this.g = tL_myBoost3.slot;
-                break;
-            }
-        }
-        if (this.g == 0) {
-            ArrayList arrayList3 = new ArrayList();
-            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
-            int size3 = arrayList4.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
-                i3++;
-                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
-                TLRPC.Peer peer = tL_myBoost5.peer;
-                if (peer != null && uh3.n(peer) != (-this.k.id)) {
-                    arrayList3.add(tL_myBoost5);
+    public xh1(c3b c3bVar, TLObject tLObject, TLRPC.TL_error tL_error, qic qicVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = qicVar;
+    }
+
+    @Override
+    public final void run() {
+        String str;
+        byte b = this.a;
+        qic qicVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject != null) {
+                    qicVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
+                    return;
                 }
-            }
-            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
-                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                this.c = uh3.n(tL_myBoost6.peer);
-                this.g = tL_myBoost6.slot;
-                this.a = true;
-            } else if (arrayList3.size() >= 1) {
-                this.e = true;
-                if (!lo0.k()) {
-                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
-                    this.c = uh3.n(tL_myBoost7.peer);
-                    this.g = tL_myBoost7.slot;
+                e Q = LaunchActivity.Q();
+                if (tL_error != null && Q != null && "CHANNEL_PRIVATE".equals(tL_error.text)) {
+                    LaunchActivity launchActivity = LaunchActivity.H1;
+                    if (launchActivity == null || !launchActivity.isFinishing()) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+                        String M0 = qf6.M0(2131689472, null);
+                        qd qdVar = alertDialog$Builder.a;
+                        qdVar.S = M0;
+                        HashMap hashMap = new HashMap();
+                        int i = wtb.L5;
+                        hashMap.put("info1", Integer.valueOf(wtb.w0(null, i, false)));
+                        hashMap.put("info2", Integer.valueOf(wtb.w0(null, i, false)));
+                        alertDialog$Builder.l(2131624110, 52, wtb.w0(null, i, false), hashMap);
+                        qdVar.X = true;
+                        qdVar.S = qf6.M0(2131752291, null);
+                        qdVar.U = qf6.M0(2131752407, null);
+                        a10.u(null, 2131751998, alertDialog$Builder, null);
+                    }
+                } else {
+                    c41.Y().g0(tL_error, false);
                 }
-                this.a = true;
-            } else {
-                this.a = false;
-            }
-        } else {
-            this.a = true;
+                qicVar.a(null);
+                return;
+            default:
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    if (tL_error == null) {
+                        str = "NO_PAYMENT_FORM";
+                    } else {
+                        str = tL_error.text;
+                    }
+                    c3b.c(str);
+                    qicVar.a(null);
+                    return;
+                }
+                qicVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                return;
         }
-        if (this.m) {
-            this.a = false;
-        }
+    }
+
+    public xh1(TLObject tLObject, qic qicVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = qicVar;
+        this.c = tL_error;
     }
 }

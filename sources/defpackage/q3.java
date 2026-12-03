@@ -24,19 +24,19 @@ public final class q3 extends AbstractCollection {
                 ((r3) obj).b();
                 return;
             case 1:
-                ((gn7) obj).b();
+                ((hn7) obj).b();
                 return;
             case 2:
-                ((br2) obj).clear();
+                ((cr2) obj).clear();
                 return;
             case 3:
                 ((AbstractMap) obj).clear();
                 return;
             case 4:
-                ((br2) obj).clear();
+                ((cr2) obj).clear();
                 return;
             case 5:
-                ((br2) obj).clear();
+                ((cr2) obj).clear();
                 return;
             case 6:
                 ((e3) obj).clear();
@@ -65,7 +65,7 @@ public final class q3 extends AbstractCollection {
                 }
                 return true;
             case 1:
-                return ((gn7) obj2).c(obj);
+                return ((hn7) obj2).c(obj);
             case 2:
             case 4:
             case 5:
@@ -104,30 +104,30 @@ public final class q3 extends AbstractCollection {
             case 0:
                 return ((r3) obj).h();
             case 1:
-                return new b3((gn7) obj, (byte) 0);
+                return new b3((hn7) obj, (byte) 0);
             case 2:
-                br2 br2Var = (br2) obj;
-                Map d = br2Var.d();
+                cr2 cr2Var = (cr2) obj;
+                Map d = cr2Var.d();
                 if (d != null) {
                     return d.values().iterator();
                 }
-                return new xq2(br2Var, (byte) 2);
+                return new yq2(cr2Var, (byte) 2);
             case 3:
-                return new u8c(((AbstractMap) obj).entrySet().iterator());
+                return new v8c(((AbstractMap) obj).entrySet().iterator());
             case 4:
-                br2 br2Var2 = (br2) obj;
-                Map m = br2Var2.m();
+                cr2 cr2Var2 = (cr2) obj;
+                Map m = cr2Var2.m();
                 if (m != null) {
                     return m.values().iterator();
                 }
-                return new dhd(br2Var2, (byte) 2);
+                return new dhd(cr2Var2, (byte) 2);
             case 5:
-                br2 br2Var3 = (br2) obj;
-                Map n = br2Var3.n();
+                cr2 cr2Var3 = (cr2) obj;
+                Map n = cr2Var3.n();
                 if (n != null) {
                     return n.values().iterator();
                 }
-                return new tjd(br2Var3, (byte) 2);
+                return new tjd(cr2Var3, (byte) 2);
             case 6:
                 return new ond(((e3) obj).entrySet().iterator(), (byte) 0);
             default:
@@ -314,15 +314,15 @@ public final class q3 extends AbstractCollection {
             case 0:
                 return ((r3) obj).l();
             case 1:
-                return ((gn7) obj).f;
+                return ((hn7) obj).f;
             case 2:
-                return ((br2) obj).size();
+                return ((cr2) obj).size();
             case 3:
                 return ((AbstractMap) obj).size();
             case 4:
-                return ((br2) obj).size();
+                return ((cr2) obj).size();
             case 5:
-                return ((br2) obj).size();
+                return ((cr2) obj).size();
             case 6:
                 return ((e3) obj).size();
             default:

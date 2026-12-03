@@ -1,35 +1,180 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class pn0 implements Runnable {
-    public final byte a = 0;
-    public final TLRPC.Chat b;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.scilab.forge.jlatexmath.ParseException;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.webrtc.CallSessionFileRotatingLogSink;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.audio.JavaAudioDeviceModule;
+public final class pn0 implements bv7, nd, pic, pra, qra, k01, rsa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, of9, lqa, xoc, zb9, lm0, pj, jr5 {
+    public final byte a;
 
-    public pn0(p0b p0bVar, TLRPC.Chat chat) {
-        this.b = chat;
+    public static RenderNode g(Object obj) {
+        return (RenderNode) obj;
+    }
+
+    public static Shader.TileMode h() {
+        return Shader.TileMode.DECAL;
+    }
+
+    public static void j(String str) {
+        throw new ParseException(str);
     }
 
     @Override
-    public final void run() {
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        Drawable t = imageReceiver.t();
+        if (t instanceof l79) {
+            l79 l79Var = (l79) t;
+            l79Var.L(0);
+            l79Var.stop();
+            l79Var.P(false, 0.0f);
+        }
+    }
+
+    @Override
+    public final void a(View view, RectF rectF) {
+        view.invalidate();
+    }
+
+    @Override
+    public final float b(RecyclerView recyclerView) {
+        return nqa.j(recyclerView);
+    }
+
+    @Override
+    public final String c(int i) {
+        return String.format("%02d", Integer.valueOf(i * 5));
+    }
+
+    @Override
+    public final void mo19call() {
+        throw null;
+    }
+
+    @Override
+    public final void d(Object obj, float f) {
+        vx0 vx0Var = (vx0) obj;
+        vx0Var.c = f;
+        vx0Var.f.invalidate();
+        vx0Var.Y.setAlpha(f);
+        vx0Var.J();
+        vx0Var.H();
+    }
+
+    @Override
+    public final void dispose(long j) {
+        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
+    }
+
+    @Override
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
-        TLRPC.Chat chat = this.b;
-        switch (b) {
-            case 0:
-                if (chat != null) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    LaunchActivity.Q().showAsSheet(new ip0(-chat.id), obj);
-                    return;
-                }
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final float get(Object obj) {
+        return ((vx0) obj).c;
+    }
+
+    @Override
+    public final RecyclerView i(View view) {
+        return ((ek1) view).a;
+    }
+
+    @Override
+    public final void k(int i) {
+        if (i == 0) {
+            mka.z(3);
+        } else if (i == 1) {
+            mka.z(0);
+        } else if (i == 2) {
+            mka.z(1);
+        } else if (i == 3) {
+            mka.z(2);
+        }
+    }
+
+    @Override
+    public final int l(stb stbVar, boolean z) {
+        return Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        switch (this.a) {
+            case 1:
+                qdVar.dismiss();
+                return;
+            case 2:
+                qdVar.dismiss();
+                return;
+            case 6:
+                qdVar.dismiss();
+                return;
+            case 7:
+                qdVar.dismiss();
+                return;
+            case 14:
+                qdVar.dismiss();
                 return;
             default:
-                p0b.b2(o7b.e0(chat, true));
+                qdVar.dismiss();
                 return;
         }
     }
 
-    public pn0(TLRPC.Chat chat) {
-        this.b = chat;
+    @Override
+    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
+        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
+    }
+
+    @Override
+    public final void q(RecyclerView recyclerView) {
+        ep9.d(recyclerView);
+    }
+
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        switch (this.a) {
+            case 27:
+                MediaController.z().F0(1, i, z, false);
+                return;
+            default:
+                MediaController.z().F0(1, i, z, false);
+                return;
+        }
+    }
+
+    public pn0(byte b) {
+        this.a = b;
+    }
+
+    public pn0(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void cancel() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void w(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void H(int i, Drawable drawable) {
     }
 }

@@ -1,19 +1,28 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class ps5 extends ufc {
-    public int b;
+import java.util.Map;
+public final class ps5 extends vfc {
+    public final vfc b;
     public Object c;
-    public final ufc d;
+    public vfc d;
 
-    public ps5(ufc ufcVar) {
+    public ps5(ls5 ls5Var) {
         super((byte) 0);
-        this.d = ufcVar;
+        ye9 ye9Var = ls5Var.e;
+        ws5 ws5Var = ye9Var.a;
+        if (ws5Var == null) {
+            ws5Var = ye9Var.c();
+            ye9Var.a = ws5Var;
+        }
+        this.b = ws5Var.n();
+        this.c = null;
+        this.d = my5.e;
     }
 
     @Override
     public final boolean hasNext() {
-        if (this.b <= 0 && !this.d.hasNext()) {
+        if (!this.d.hasNext() && !this.b.hasNext()) {
             return false;
         }
         return true;
@@ -21,16 +30,13 @@ public final class ps5 extends ufc {
 
     @Override
     public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            sv7 sv7Var = (sv7) this.d.next();
-            this.c = sv7Var.a;
-            i = sv7Var.a();
-            this.b = i;
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((es5) entry.getValue()).n();
         }
-        this.b = i - 1;
         Object obj = this.c;
         Objects.requireNonNull(obj);
-        return obj;
+        return new fs5(obj, this.d.next());
     }
 }

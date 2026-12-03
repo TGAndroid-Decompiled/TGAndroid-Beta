@@ -2,105 +2,45 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import android.widget.ToggleButton;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.a;
-public final class b51 extends ImageView {
-    public final byte a;
+import android.widget.FrameLayout;
+public final class b51 extends FrameLayout {
+    public int a;
+    public final Rect b;
+    public final um c;
+    public final f51 d;
 
-    public b51(nw3 nw3Var, Context context) {
+    public b51(f51 f51Var, Context context) {
         super(context);
-        this.a = (byte) 1;
+        this.d = f51Var;
+        this.a = -1;
+        this.b = new Rect();
+        this.c = new um(220L, this, k63.h);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 3:
-                super.onDraw(canvas);
-                invalidate();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 5:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
-                accessibilityNodeInfo.setCheckable(true);
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float width = getWidth() / 2.0f;
+        f51 f51Var = this.d;
+        float e = this.c.e(false, f51Var.n.getWidth()) / 2.0f;
+        float y = f51Var.n.getY();
+        float scaleY = 1.0f - f51Var.n.getScaleY();
+        Rect rect = this.b;
+        rect.set((int) (width - (f51Var.n.getScaleX() * e)), (int) ((scaleY * f51Var.n.getHeight()) + y), (int) ((f51Var.n.getScaleX() * e) + width), (int) (f51Var.n.getY() + f51Var.n.getHeight()));
+        f51Var.r.setBounds(rect);
+        f51Var.r.draw(canvas);
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                Matrix imageMatrix = getImageMatrix();
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
-                int intrinsicWidth = getDrawable().getIntrinsicWidth();
-                int intrinsicHeight = getDrawable().getIntrinsicHeight();
-                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
-                    f = measuredHeight;
-                    f2 = intrinsicHeight;
-                } else {
-                    f = measuredWidth;
-                    f2 = intrinsicWidth;
-                }
-                float f3 = f / f2;
-                imageMatrix.setScale(f3, f3);
-                setImageMatrix(imageMatrix);
-                return;
-            case 1:
-            case 3:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-                return;
-            case 4:
-                int size = View.MeasureSpec.getSize(i);
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-                return;
+        f51 f51Var = this.d;
+        f51Var.n.measure(i, i2);
+        invalidate();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, pl.M(36.0f) + f51Var.n.getMeasuredHeight()), 1073741824));
+        if (this.a < 0) {
+            this.a = getMeasuredHeight();
         }
-    }
-
-    public b51(Context context, byte b) {
-        super(context);
-        this.a = b;
     }
 }

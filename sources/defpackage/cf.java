@@ -1,26 +1,26 @@
 package defpackage;
 public final class cf implements Runnable {
     public final byte a;
-    public final pic b;
-    public final long c;
+    public final gj7 b;
 
-    public cf(pic picVar, long j, byte b) {
+    public cf(gj7 gj7Var, byte b) {
         this.a = b;
-        this.b = picVar;
-        this.c = j;
+        this.b = gj7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        pic picVar = this.b;
+        gj7 gj7Var = this.b;
         switch (b) {
             case 0:
-                picVar.a(Long.valueOf(j));
+                gj7Var.i(false);
+                return;
+            case 1:
+                gj7Var.i(false);
                 return;
             default:
-                picVar.a(Long.valueOf(j));
+                gj7Var.i(true);
                 return;
         }
     }

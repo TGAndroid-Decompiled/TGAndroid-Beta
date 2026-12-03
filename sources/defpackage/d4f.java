@@ -44,7 +44,7 @@ public abstract class d4f {
                     longSparseArray = null;
                 }
                 if (longSparseArray != null) {
-                    jj9.a(longSparseArray);
+                    kj9.a(longSparseArray);
                 }
             }
         }

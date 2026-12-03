@@ -24,19 +24,19 @@ public final class k5 {
         return k5Var2;
     }
 
-    public final yg7 b() {
-        return yg7.s1(this.a);
+    public final ah7 b() {
+        return ah7.s1(this.a);
     }
 
-    public final ds7 c() {
-        return ds7.f(this.a);
+    public final es7 c() {
+        return es7.f(this.a);
     }
 
     public final SharedPreferences d() {
-        return yg7.s1(this.a).X3;
+        return ah7.s1(this.a).Z3;
     }
 
-    public final xgc e() {
-        return xgc.h(this.a);
+    public final ygc e() {
+        return ygc.h(this.a);
     }
 }

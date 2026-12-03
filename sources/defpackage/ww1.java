@@ -1,146 +1,60 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
 public final class ww1 implements Runnable {
     public final byte a = 1;
-    public final long b;
+    public final int b;
     public final boolean c;
-    public final int d;
+    public final long d;
     public final int e;
     public final Object f;
-    public final Object h;
 
-    public ww1(oj7 oj7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = oj7Var;
-        this.b = j;
-        this.h = arrayList;
+    public ww1(int i, int i2, long j, String str, boolean z) {
+        this.f = str;
+        this.b = i;
         this.c = z;
-        this.d = i;
+        this.d = j;
         this.e = i2;
     }
 
     @Override
     public final void run() {
-        int[] iArr;
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
-        Object obj = this.h;
-        Object obj2 = this.f;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
-                CharSequence charSequence = (CharSequence) obj;
                 int i = ChatActivityEnterView.Y7;
-                chatActivityEnterView.g0 = null;
-                chatActivityEnterView.R0(true);
-                vy1 vy1Var = chatActivityEnterView.F0;
-                if (vy1Var != null) {
-                    vy1Var.setText("");
-                }
-                zz1 zz1Var = chatActivityEnterView.O3;
-                if (zz1Var != null) {
-                    zz1Var.w(charSequence, this.c, this.d, this.e, this.b);
-                    return;
-                }
-                return;
-            case 1:
-                ((oj7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                ((ChatActivityEnterView) obj).E1(this.c, this.b, this.e, this.d, false);
                 return;
             default:
-                TLObject tLObject = (TLObject) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
-                int i2 = this.d;
-                if (z) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    yg7.s1(i2).i4(tL_payments_uniqueStarGift.users, false);
-                    yg7.s1(i2).b4(tL_payments_uniqueStarGift.chats, false);
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                final String str = (String) obj;
+                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+                getuniquestargift.slug = str;
+                final int i2 = this.b;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                final int i3 = this.e;
+                final long j = this.d;
+                final boolean z = this.c;
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        pl.e3(new xw1(tLObject, i2, z, j, i3, str));
                     }
-                }
-                boolean z2 = this.c;
-                long j = this.b;
-                if (tL_starGiftUnique == null || fy7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(wj.b).b != j)) {
-                    int i3 = this.e + 1;
-                    if (i3 < fy7.b.length) {
-                        ol.e3(new vw1(i2, i3, j, str, z2), iArr[i3]);
-                        return;
-                    }
-                }
-                if (tL_starGiftUnique != null) {
-                    c.D(i2).B().i(tL_starGiftUnique);
-                    b3b.v(i2, false).b0(tL_starGiftUnique);
-                    ArrayList arrayList = xi9.c0;
-                    if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                        boolean n = fy7.n(tL_starGiftUnique);
-                        ArrayList arrayList2 = new ArrayList(arrayList);
-                        int size = arrayList2.size();
-                        int i4 = 0;
-                        while (i4 < size) {
-                            Object obj3 = arrayList2.get(i4);
-                            i4++;
-                            WeakReference weakReference = (WeakReference) obj3;
-                            oi9 oi9Var = (oi9) weakReference.get();
-                            if (oi9Var == null) {
-                                arrayList.remove(weakReference);
-                            } else {
-                                ArrayList arrayList3 = oi9Var.e;
-                                if (oi9Var.a == i2) {
-                                    if (oi9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
-                                        int i5 = 0;
-                                        while (true) {
-                                            if (i5 < arrayList3.size()) {
-                                                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
-                                                if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
-                                                    i5++;
-                                                } else if (fy7.n(tL_starGiftUnique2)) {
-                                                    if (!n) {
-                                                        oi9Var.q(tL_starGiftUnique2);
-                                                    } else {
-                                                        arrayList3.set(i5, tL_starGiftUnique);
-                                                        pic picVar = oi9Var.d;
-                                                        if (picVar != null) {
-                                                            picVar.a(Boolean.FALSE);
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
+                });
                 return;
         }
     }
 
-    public ww1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
-        this.f = tLObject;
-        this.d = i;
-        this.c = z;
-        this.b = j;
-        this.e = i2;
-        this.h = str;
-    }
-
-    public ww1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
+    public ww1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
         this.f = chatActivityEnterView;
-        this.h = charSequence;
         this.c = z;
-        this.d = i;
+        this.b = i;
         this.e = i2;
-        this.b = j;
+        this.d = j;
     }
 }

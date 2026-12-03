@@ -2,23 +2,13 @@ package defpackage;
 
 import android.content.Context;
 import android.view.ActionMode;
-import android.view.Menu;
-public final class xm8 extends en8 {
-    public final zm8 G;
+import java.util.ArrayList;
+public final class xm8 extends fn8 {
+    public final an8 G;
 
-    public xm8(zm8 zm8Var, Context context, int i) {
+    public xm8(an8 an8Var, Context context, int i) {
         super(context, i, null, null);
-        this.G = zm8Var;
-    }
-
-    @Override
-    public final void h(oz ozVar, ActionMode actionMode) {
-        if (ozVar.isFocused() && ozVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                bw1.E6(menu, this.G.d.f.h, false, true, true, true);
-            }
-        }
+        this.G = an8Var;
     }
 
     @Override
@@ -27,7 +17,35 @@ public final class xm8 extends en8 {
     }
 
     @Override
-    public final void k(en8 en8Var) {
-        this.G.d.p0(en8Var);
+    public final void k(fn8 fn8Var) {
+        this.G.d.p0(fn8Var);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        cn8 cn8Var = this.G.d;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        pz pzVar = this.d;
+        pzVar.getText().replace(pzVar.getSelectionStart(), pzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+        int i = 0;
+        while (!arrayList.isEmpty() && i < cn8Var.n) {
+            for (int length = cn8Var.w.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = cn8Var.w;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            cn8Var.w[i] = (CharSequence) arrayList.remove(0);
+            cn8Var.E++;
+            i++;
+        }
+        cn8Var.v0();
+        cn8Var.h0 = (cn8Var.o0 + i) - 1;
+        cn8Var.b.f();
+        return true;
+    }
+
+    @Override
+    public final void h(pz pzVar, ActionMode actionMode) {
     }
 }

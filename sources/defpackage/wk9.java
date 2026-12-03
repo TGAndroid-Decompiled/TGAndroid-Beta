@@ -1,10 +1,4 @@
 package defpackage;
-public final class wk9 {
-    public static long a = 1;
-
-    public static long a() {
-        long j = a;
-        a = 1 + j;
-        return j;
-    }
+public interface wk9 {
+    dy5 e(nl9 nl9Var);
 }

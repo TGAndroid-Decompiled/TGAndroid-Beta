@@ -1,52 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 public final class yaa implements Runnable {
-    public final TL_stories.StoryItem E;
-    public final maa F;
-    public final long G;
-    public final boolean H;
-    public final long I;
-    public final bba J;
-    public final pn8 a;
-    public final ArrayList b;
-    public final long c;
-    public final k5 d;
-    public final CharSequence e;
-    public final boolean f;
-    public final ArrayList h;
-    public final s87 n;
-    public final s87 r;
-    public final s87 s;
+    public final byte a;
+    public final dda b;
+    public final TLObject c;
+    public final u87 d;
+    public final String e;
+    public final pca f;
+    public final boolean h;
+    public final pca n;
+    public final Object r;
+    public final HashMap s;
     public final boolean w;
-    public final int x;
-    public final int y;
 
-    public yaa(pn8 pn8Var, ArrayList arrayList, long j, k5 k5Var, CharSequence charSequence, boolean z, ArrayList arrayList2, s87 s87Var, s87 s87Var2, s87 s87Var3, boolean z2, int i, int i2, TL_stories.StoryItem storyItem, maa maaVar, long j2, boolean z3, long j3, bba bbaVar) {
-        this.a = pn8Var;
-        this.b = arrayList;
-        this.c = j;
-        this.d = k5Var;
-        this.e = charSequence;
-        this.f = z;
-        this.h = arrayList2;
-        this.n = s87Var;
-        this.r = s87Var2;
-        this.s = s87Var3;
+    public yaa(dda ddaVar, TLObject tLObject, u87 u87Var, String str, pca pcaVar, boolean z, pca pcaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
+        this.a = b;
+        this.b = ddaVar;
+        this.c = tLObject;
+        this.d = u87Var;
+        this.e = str;
+        this.f = pcaVar;
+        this.h = z;
+        this.n = pcaVar2;
+        this.r = obj;
+        this.s = hashMap;
         this.w = z2;
-        this.x = i;
-        this.y = i2;
-        this.E = storyItem;
-        this.F = maaVar;
-        this.G = j2;
-        this.H = z3;
-        this.I = j3;
-        this.J = bbaVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yaa.run():void");
+        switch (this.a) {
+            case 0:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+            case 1:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+            default:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+        }
     }
 }

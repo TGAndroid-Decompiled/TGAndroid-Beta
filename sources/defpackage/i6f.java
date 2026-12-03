@@ -2,16 +2,16 @@ package defpackage;
 
 import java.io.Serializable;
 public abstract class i6f {
-    public static hlb a(hlb hlbVar) {
-        if (!(hlbVar instanceof jlb)) {
-            if (hlbVar instanceof ilb) {
-                return hlbVar;
+    public static ilb a(ilb ilbVar) {
+        if (!(ilbVar instanceof klb)) {
+            if (ilbVar instanceof jlb) {
+                return ilbVar;
             }
-            if (hlbVar instanceof Serializable) {
-                return new ilb(hlbVar);
+            if (ilbVar instanceof Serializable) {
+                return new jlb(ilbVar);
             }
-            return new jlb(hlbVar);
+            return new klb(ilbVar);
         }
-        return hlbVar;
+        return ilbVar;
     }
 }

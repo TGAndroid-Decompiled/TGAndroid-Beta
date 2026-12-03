@@ -1,61 +1,75 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-public final class dz1 implements View.OnKeyListener {
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class dz1 implements iz4 {
     public final byte a;
-    public final hz4 b;
+    public final c b;
+    public final FrameLayout c;
 
-    public dz1(hz4 hz4Var, byte b) {
+    public dz1(c cVar, FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.b = hz4Var;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+    public final void a(Canvas canvas) {
         byte b = this.a;
-        hz4 hz4Var = this.b;
+        xr1 xr1Var = null;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
         switch (b) {
             case 0:
-                if (i != 4) {
-                    return false;
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                frameLayout.getLocationInWindow(iArr);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                psa psaVar = chatActivityEnterView.b2;
+                psaVar.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
+                Drawable backgroundImage = psaVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
                 }
-                if (keyEvent.getAction() == 1 && !hz4Var.d()) {
-                    hz4Var.c(null);
+                cw1 cw1Var = chatActivityEnterView.E3;
+                if (cw1Var != null) {
+                    xr1Var = cw1Var.A0;
                 }
-                return true;
-            case 1:
-                if (i != 4) {
-                    return false;
+                if (xr1Var != null && xr1Var.getWidth() > 0) {
+                    canvas.translate(xr1Var.getX(), xr1Var.getY());
+                    xr1Var.draw(canvas);
                 }
-                if (keyEvent.getAction() == 1 && !hz4Var.d()) {
-                    hz4Var.c(null);
-                }
-                return true;
-            case 2:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1 && !hz4Var.d()) {
-                    hz4Var.c(null);
-                }
-                return true;
-            case 3:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1) {
-                    hz4Var.c(null);
-                }
-                return true;
+                canvas.restore();
+                return;
             default:
-                if (i != 4) {
-                    return false;
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                frameLayout.getLocationInWindow(iArr3);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                psa psaVar2 = chatActivityEnterView2.b2;
+                psaVar2.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
+                Drawable backgroundImage2 = psaVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
                 }
-                if (keyEvent.getAction() == 1) {
-                    hz4Var.c(null);
+                cw1 cw1Var2 = chatActivityEnterView2.E3;
+                if (cw1Var2 != null) {
+                    xr1Var = cw1Var2.A0;
                 }
-                return true;
+                if (xr1Var != null && xr1Var.getWidth() > 0) {
+                    canvas.translate(xr1Var.getX(), xr1Var.getY());
+                    xr1Var.draw(canvas);
+                }
+                canvas.restore();
+                return;
         }
     }
 }

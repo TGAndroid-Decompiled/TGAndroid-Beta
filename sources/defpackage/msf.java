@@ -1,7 +1,7 @@
 package defpackage;
 
 import sun.misc.Unsafe;
-public final class msf extends bgc {
+public final class msf extends cgc {
     public final byte b;
 
     public msf(Unsafe unsafe, byte b) {

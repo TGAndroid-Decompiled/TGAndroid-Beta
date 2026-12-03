@@ -13,14 +13,14 @@ public final class wef implements fff {
     }
 
     @Override
-    public final void a(dy dyVar) {
+    public final void a(ey eyVar) {
         ArrayList arrayList = this.a;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((fff) obj).a(dyVar);
+            ((fff) obj).a(eyVar);
         }
     }
 }

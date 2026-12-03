@@ -1,114 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class c5b extends noc {
-    public final Context a;
-    public final int b;
-    public final boolean c;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
+public final class c5b extends FrameLayout implements as7 {
+    public final qfc a;
+    public final stb b;
+    public final int c;
     public final int d;
-    public final rtb e;
+    public final boolean e;
     public final long f;
-    public pc9 g;
-    public d25 h;
-    public final ArrayList i = new ArrayList();
+    public final b5b h;
+    public i8c n;
+    public String r;
 
-    public c5b(Context context, int i, boolean z, long j, int i2, rtb rtbVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = rtbVar;
+    public c5b(Context context, boolean z, long j, int i, int i2, int i3, stb stbVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
         this.f = j;
-        i();
+        this.b = stbVar;
+        this.h = new b5b(i2, i, j, z);
+        qfc qfcVar = new qfc(context, i2, i3, true, new rn8(this, (byte) 29), new xoa(this, (byte) 10), null, stbVar);
+        this.a = qfcVar;
+        addView(qfcVar, sye.c(-1.0f, -1));
+        qfcVar.setOnScrollListener(new mu7(this, (byte) 29));
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        pc9 pc9Var = this.g;
-        if (pc9Var != null) {
-            pc9Var.K(view);
-        }
-    }
-
-    @Override
-    public final View d(int i) {
-        b5b b5bVar = new b5b(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            b5bVar.setClipChildren(false);
-            b5bVar.setClipToPadding(false);
-            pfc pfcVar = b5bVar.a;
-            pfcVar.setClipToPadding(false);
-            pfcVar.z1(ol.M(12.0f), ol.M(16.0f), false);
-            pfcVar.g3.r = false;
-            pfcVar.setCaptureSectionsDecoratorAllowed(true);
-            pfcVar.setOverScrollMode(0);
-            d25 d25Var = this.h;
-            if (d25Var != null) {
-                d25Var.b(pfcVar);
-            }
-        }
-        return b5bVar;
-    }
-
-    @Override
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                if (h != 2) {
-                    return "";
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = es7.A3;
+        qfc qfcVar = this.a;
+        if (i == i3) {
+            qfcVar.g3.O(true);
+            if (qfcVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < qfcVar.getChildCount(); i4++) {
+                    if (!(qfcVar.getChildAt(i4) instanceof mn4)) {
+                    }
                 }
-                return of6.M0(2131744561, null);
-            }
-            return of6.M0(2131744562, null);
-        }
-        return of6.M0(2131744563, null);
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return ((bec) arrayList.get(i)).A;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        if (i == 0) {
-            b3b v = b3b.v(i2, this.c);
-            arrayList.add(bec.E(0));
-            if (v.K(1)) {
-                arrayList.add(bec.E(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(bec.E(2));
                 return;
             }
+            this.h.run();
+        } else if (i == es7.E3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                qfcVar.g3.O(true);
+            }
+        } else if (i == es7.c4 && this.n != null && !TextUtils.equals(this.r, c.D(this.c).y())) {
+            qfcVar.g3.O(true);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            es7.f(i2).b(this, es7.E3);
+        } else {
+            es7.f(i2).b(this, es7.A3);
+            if (this.e) {
+                es7.f(i2).b(this, es7.c4);
+            }
+        }
+        this.a.g3.O(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            es7.f(i2).n(this, es7.E3);
             return;
         }
-        iu0 g = iu0.g(i2);
-        arrayList.add(bec.E(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(bec.E(1));
-        }
-        if (!g.k(j).a[2].isEmpty()) {
-            arrayList.add(bec.E(2));
+        es7.f(i2).n(this, es7.A3);
+        if (this.e) {
+            es7.f(i2).n(this, es7.c4);
         }
     }
 }

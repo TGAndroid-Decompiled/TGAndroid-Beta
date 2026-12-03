@@ -1,33 +1,21 @@
 package defpackage;
-public final class k8c implements Runnable {
-    public final byte a;
-    public final s87 b;
-    public final long c;
-    public final String d;
 
-    public k8c(s87 s87Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = s87Var;
-        this.c = j;
-        this.d = str;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class k8c extends c4 {
+    public static final Parcelable.Creator<k8c> CREATOR = new dgd((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        s87 s87Var = this.b;
-        switch (b) {
-            case 0:
-                ds7 f = ds7.f(s87Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(116, s87Var, valueOf, str, bool, bool);
-                return;
-            default:
-                r8c.h(s87Var, j, str);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        int i2 = this.a;
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        v4f.l(parcel, 2, this.b);
+        v4f.l(parcel, 3, this.c);
+        v4f.s(parcel, r);
     }
 }

@@ -17,9 +17,9 @@ public abstract class xwe {
         if (iterable instanceof List) {
             List list = (List) iterable;
             if (!list.isEmpty()) {
-                return cq1.m(1, list);
+                return dq1.n(1, list);
             }
-            u95.m();
+            w95.o();
             return null;
         }
         Iterator it = iterable.iterator();
@@ -29,9 +29,9 @@ public abstract class xwe {
         return next;
     }
 
-    public static void c(List list, uo8 uo8Var, int i, int i2) {
+    public static void c(List list, vo8 vo8Var, int i, int i2) {
         for (int size = list.size() - 1; size > i2; size--) {
-            if (uo8Var.apply(list.get(size))) {
+            if (vo8Var.apply(list.get(size))) {
                 list.remove(size);
             }
         }

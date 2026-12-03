@@ -21,9 +21,9 @@ public abstract class dp9 {
     public static ArrayList b(CharSequence charSequence) {
         Spanned spanned;
         int i;
-        zl2 zl2Var;
-        a79 a79Var;
-        a79 a79Var2;
+        am2 am2Var;
+        b79 b79Var;
+        b79 b79Var2;
         int i2;
         boolean z;
         boolean z2;
@@ -64,26 +64,26 @@ public abstract class dp9 {
                 i = length;
             }
             if (spanned == null) {
-                zl2Var = null;
+                am2Var = null;
             } else {
-                zl2Var = (zl2) a(spanned, i6, i, zl2.class);
+                am2Var = (am2) a(spanned, i6, i, am2.class);
             }
-            if (spanned != null && zl2Var == null) {
-                a79Var = (a79) a(spanned, i6, i, a79.class);
+            if (spanned != null && am2Var == null) {
+                b79Var = (b79) a(spanned, i6, i, b79.class);
             } else {
-                a79Var = null;
+                b79Var = null;
             }
-            if (zl2Var == null) {
-                if (a79Var == null) {
+            if (am2Var == null) {
+                if (b79Var == null) {
                     CharSequence subSequence = charSequence.subSequence(i6, i);
                     TL_iv.pageBlockParagraph pageblockparagraph2 = new TL_iv.pageBlockParagraph();
-                    pageblockparagraph2.text = vr9.f(subSequence);
+                    pageblockparagraph2.text = wr9.f(subSequence);
                     arrayList.add(pageblockparagraph2);
                 } else {
-                    a79Var2 = a79Var;
+                    b79Var2 = b79Var;
                 }
             } else {
-                a79Var2 = zl2Var;
+                b79Var2 = am2Var;
             }
             while (true) {
                 if (i5 < size) {
@@ -96,12 +96,12 @@ public abstract class dp9 {
                     } else {
                         i2 = length;
                     }
-                    if (zl2Var != null) {
-                        a = a(spanned, i7, length, zl2.class);
+                    if (am2Var != null) {
+                        a = a(spanned, i7, length, am2.class);
                     } else {
-                        a = a(spanned, i7, length, a79.class);
+                        a = a(spanned, i7, length, b79.class);
                     }
-                    if (a != a79Var2) {
+                    if (a != b79Var2) {
                         break;
                     }
                     i = length;
@@ -115,10 +115,10 @@ public abstract class dp9 {
                 }
             }
             CharSequence subSequence2 = charSequence.subSequence(i6, i);
-            if (zl2Var != null) {
+            if (am2Var != null) {
                 TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
-                pageblockpreformatted.text = vr9.f(subSequence2);
-                String str = zl2Var.a;
+                pageblockpreformatted.text = wr9.f(subSequence2);
+                String str = am2Var.a;
                 if (str == null) {
                     str = "";
                 }
@@ -126,9 +126,9 @@ public abstract class dp9 {
                 arrayList.add(pageblockpreformatted);
             } else {
                 TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.text = vr9.f(subSequence2);
+                pageblockblockquote.text = wr9.f(subSequence2);
                 pageblockblockquote.caption = new TL_iv.textEmpty();
-                if (a79Var != null && a79Var.e) {
+                if (b79Var != null && b79Var.e) {
                     z2 = z;
                 } else {
                     z2 = false;
@@ -178,17 +178,17 @@ public abstract class dp9 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                jl0 jl0Var = (jl0) obj;
-                if (jl0Var == null) {
+                kl0 kl0Var = (kl0) obj;
+                if (kl0Var == null) {
                     z = false;
                     continue;
                 } else {
-                    ArrayList arrayList2 = jl0Var.k;
-                    if (!jl0Var.i && jl0Var.c <= 0) {
-                        TL_iv.PageBlock pageBlock = jl0Var.b;
+                    ArrayList arrayList2 = kl0Var.k;
+                    if (!kl0Var.i && kl0Var.c <= 0) {
+                        TL_iv.PageBlock pageBlock = kl0Var.b;
                         if (!(pageBlock instanceof TL_iv.pageBlockPullquote)) {
                             boolean z2 = pageBlock instanceof TL_iv.pageBlockBlockquote;
-                            if (arrayList2.size() + (z2 ? 1 : 0) <= 1 && (!z2 || (richText = ((TL_iv.pageBlockBlockquote) pageBlock).caption) == null || (richText instanceof TL_iv.textEmpty) || vr9.l(richText).isEmpty())) {
+                            if (arrayList2.size() + (z2 ? 1 : 0) <= 1 && (!z2 || (richText = ((TL_iv.pageBlockBlockquote) pageBlock).caption) == null || (richText instanceof TL_iv.textEmpty) || wr9.l(richText).isEmpty())) {
                                 if (hashMap != null && !arrayList2.isEmpty()) {
                                     int size2 = arrayList2.size();
                                     int i2 = 0;
@@ -196,7 +196,7 @@ public abstract class dp9 {
                                         Object obj2 = arrayList2.get(i2);
                                         i2++;
                                         TL_iv.RichText richText2 = (TL_iv.RichText) hashMap.get((Long) obj2);
-                                        if (richText2 != null && !(richText2 instanceof TL_iv.textEmpty) && !vr9.l(richText2).isEmpty()) {
+                                        if (richText2 != null && !(richText2 instanceof TL_iv.textEmpty) && !wr9.l(richText2).isEmpty()) {
                                             break;
                                         }
                                     }
@@ -219,25 +219,25 @@ public abstract class dp9 {
         return false;
     }
 
-    public static SpannableStringBuilder e(jl0 jl0Var, boolean z) {
+    public static SpannableStringBuilder e(kl0 kl0Var, boolean z) {
         SpannableStringBuilder r;
         TL_iv.RichText richText = null;
         if (z) {
-            TL_iv.PageBlock pageBlock = jl0Var.b;
+            TL_iv.PageBlock pageBlock = kl0Var.b;
             if (pageBlock != null) {
                 richText = pageBlock.text;
             }
-            r = vr9.r(richText, pageBlock, false);
+            r = wr9.r(richText, pageBlock, false);
         } else {
-            TL_iv.PageBlock pageBlock2 = jl0Var.b;
+            TL_iv.PageBlock pageBlock2 = kl0Var.b;
             if (pageBlock2 != null) {
                 richText = pageBlock2.text;
             }
-            r = vr9.r(richText, pageBlock2, true);
+            r = wr9.r(richText, pageBlock2, true);
         }
-        if (jl0Var.b instanceof TL_iv.pageBlockPreformatted) {
+        if (kl0Var.b instanceof TL_iv.pageBlockPreformatted) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(r);
-            spannableStringBuilder.setSpan(new zl2(((TL_iv.pageBlockPreformatted) jl0Var.b).language, spannableStringBuilder.toString(), true), 0, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.setSpan(new am2(((TL_iv.pageBlockPreformatted) kl0Var.b).language, spannableStringBuilder.toString(), true), 0, spannableStringBuilder.length(), 33);
             return spannableStringBuilder;
         }
         return r;
@@ -248,39 +248,39 @@ public abstract class dp9 {
         ArrayList arrayList2 = new ArrayList();
         int i = 0;
         while (arrayList != null && i < arrayList.size()) {
-            jl0 jl0Var = (jl0) arrayList.get(i);
-            if (!jl0Var.k.isEmpty()) {
-                long longValue = ((Long) jl0Var.k.get(0)).longValue();
+            kl0 kl0Var = (kl0) arrayList.get(i);
+            if (!kl0Var.k.isEmpty()) {
+                long longValue = ((Long) kl0Var.k.get(0)).longValue();
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 int i2 = i;
-                while (i2 < arrayList.size() && !((jl0) arrayList.get(i2)).k.isEmpty() && ((Long) ((jl0) arrayList.get(i2)).k.get(0)).longValue() == longValue) {
+                while (i2 < arrayList.size() && !((kl0) arrayList.get(i2)).k.isEmpty() && ((Long) ((kl0) arrayList.get(i2)).k.get(0)).longValue() == longValue) {
                     if (i2 > i) {
                         spannableStringBuilder.append('\n');
                     }
-                    spannableStringBuilder.append((CharSequence) e((jl0) arrayList.get(i2), z));
+                    spannableStringBuilder.append((CharSequence) e((kl0) arrayList.get(i2), z));
                     i2++;
                 }
                 if (spannableStringBuilder.length() > 0) {
-                    a79.d(spannableStringBuilder, 0, spannableStringBuilder.length(), false);
+                    b79.d(spannableStringBuilder, 0, spannableStringBuilder.length(), false);
                 }
                 arrayList2.add(spannableStringBuilder);
                 i = i2;
             } else {
-                TL_iv.PageBlock pageBlock = jl0Var.b;
+                TL_iv.PageBlock pageBlock = kl0Var.b;
                 if (!(pageBlock instanceof TL_iv.pageBlockBlockquote) && !(pageBlock instanceof TL_iv.pageBlockPullquote)) {
-                    arrayList2.add(e(jl0Var, z));
+                    arrayList2.add(e(kl0Var, z));
                 } else {
                     boolean z2 = true;
                     if (z) {
-                        r = vr9.r(pageBlock.text, pageBlock, false);
+                        r = wr9.r(pageBlock.text, pageBlock, false);
                     } else {
-                        r = vr9.r(pageBlock.text, pageBlock, true);
+                        r = wr9.r(pageBlock.text, pageBlock, true);
                     }
                     SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(r);
-                    TL_iv.PageBlock pageBlock2 = jl0Var.b;
+                    TL_iv.PageBlock pageBlock2 = kl0Var.b;
                     z2 = ((pageBlock2 instanceof TL_iv.pageBlockBlockquote) && ((TL_iv.pageBlockBlockquote) pageBlock2).collapsed) ? false : false;
                     if (spannableStringBuilder2.length() > 0) {
-                        a79.d(spannableStringBuilder2, 0, spannableStringBuilder2.length(), z2);
+                        b79.d(spannableStringBuilder2, 0, spannableStringBuilder2.length(), z2);
                     }
                     arrayList2.add(spannableStringBuilder2);
                 }
@@ -300,11 +300,11 @@ public abstract class dp9 {
     public static SpannableStringBuilder g(ArrayList arrayList) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(f(arrayList, true));
         int length = spannableStringBuilder.length();
-        vr9.o(spannableStringBuilder, 0, length, 65536, false, null);
-        vr9.o(spannableStringBuilder, 0, length, 16384, false, null);
-        vr9.o(spannableStringBuilder, 0, length, 32768, false, null);
-        for (lp6 lp6Var : (lp6[]) spannableStringBuilder.getSpans(0, length, lp6.class)) {
-            spannableStringBuilder.removeSpan(lp6Var);
+        wr9.o(spannableStringBuilder, 0, length, 65536, false, null);
+        wr9.o(spannableStringBuilder, 0, length, 16384, false, null);
+        wr9.o(spannableStringBuilder, 0, length, 32768, false, null);
+        for (np6 np6Var : (np6[]) spannableStringBuilder.getSpans(0, length, np6.class)) {
+            spannableStringBuilder.removeSpan(np6Var);
         }
         return spannableStringBuilder;
     }

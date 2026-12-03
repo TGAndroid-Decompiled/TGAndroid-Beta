@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class sqa {
+public interface sqa {
 }

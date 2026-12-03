@@ -112,7 +112,7 @@ public final class RLottieNative {
                 Trace.endSection();
             }
         }
-        jnb.g("Called method on a recycled RLottie instance");
+        knb.g("Called method on a recycled RLottie instance");
         return 0;
     }
 

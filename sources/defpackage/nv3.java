@@ -1,104 +1,120 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class nv3 extends nw3 {
-    public final rtb d0;
-    public final boolean e0;
-    public final qv3 f0;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public class nv3 extends View {
+    public final nqb a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public hm0 f;
 
-    public nv3(qv3 qv3Var, Context context, osa osaVar, rtb rtbVar, boolean z) {
-        super(context, osaVar, null, 4, true, null);
-        this.f0 = qv3Var;
-        this.d0 = rtbVar;
-        this.e0 = z;
+    public nv3(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(pl.M(22.66f));
+        this.a = new nqb(str, 14.0f, pl.o());
+        Drawable e = a10.e(context, 2131230875);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    }
+
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize x = qe4.x(photo.sizes, pl.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = qe4.x(photo.sizes, pl.M(24.0f), false, x, false);
+        this.c.Z(er5.i(x, photo), "24_24", er5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
     @Override
-    public final boolean a() {
-        if (this.f0.r && super.a()) {
-            return true;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && motionEvent.getAction() == 0) {
+            return false;
         }
-        return false;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean b() {
-        return this.f0.s;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
     }
 
     @Override
-    public final int i() {
-        return this.f0.a();
-    }
-
-    @Override
-    public final void j(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        menu.add(2131296498, 2131296510, 6, of6.M0(2131744905, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(of6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new ydc(ol.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(of6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new ydc(ol.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(of6.M0(2131744076, null));
-        ?? obj = new Object();
-        obj.a |= 8;
-        spannableStringBuilder3.setSpan(new psb(obj, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(2131296498, 2131296511, 9, spannableStringBuilder3);
-        menu.add(2131296498, 2131296505, 10, of6.M0(2131746051, null));
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         float f;
-        int i;
-        canvas.save();
-        int i2 = 0;
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        qv3 qv3Var = this.f0;
-        tn tnVar = qv3Var.y;
-        sl slVar = qv3Var.w;
-        if (slVar != null) {
-            if (qv3Var.x <= 0) {
-                i = wtb.p7;
-            } else {
-                i = wtb.P5;
-            }
-            tnVar.u(slVar.a(wtb.v0(i, this.d0), false));
-        }
-        int min = Math.min(ol.M(48.0f), getHeight());
-        boolean z = this.e0;
-        if (z) {
-            f = 0.0f;
+        int M;
+        ImageReceiver imageReceiver = this.c;
+        boolean B = imageReceiver.B();
+        if (B) {
+            f = 30.33f;
         } else {
-            f = -ol.M(1.0f);
+            f = 11.33f;
         }
-        float scrollX = getScrollX();
-        float height = (getHeight() + f) - min;
-        int width = getWidth() + getScrollX();
-        if (!z) {
-            i2 = 44;
+        int M2 = pl.M(19.0f) + ((int) Math.ceil(this.a.c)) + pl.M(f);
+        int M3 = pl.M(24.0f);
+        int width = (getWidth() - M2) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M3 / 2);
+        int i2 = M2 + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M3 + i);
+        rect.inset(-pl.M(4.0f), -pl.M(4.0f));
+        hm0 hm0Var = this.f;
+        if (hm0Var != null) {
+            hm0Var.setBounds(rect);
+            this.f.draw(canvas);
         }
-        tnVar.o(scrollX, height, width - ol.M(i2 + 12), f + getHeight());
-        tnVar.draw(canvas);
+        if (B) {
+            float f2 = height;
+            float M4 = (pl.M(22.66f) / 2.0f) + f2;
+            RectF rectF = this.e;
+            rectF.set(pl.M(0.66f) + width, f2 - (pl.M(22.66f) / 2.0f), pl.M(23.32f) + width, M4);
+            imageReceiver.k0(rectF);
+            imageReceiver.h(canvas, null);
+        }
+        this.a.c(width + M, height, 1.0f, -1, canvas);
+        Drawable drawable = this.b;
+        drawable.setBounds(i2 - pl.M(17.0f), height - pl.M(6.0f), i2 - pl.M(5.0f), pl.M(6.0f) + height);
+        drawable.draw(canvas);
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f0.y && !super.verifyDrawable(drawable)) {
-            return false;
+    public void setBlurredBackgroundDrawable(hm0 hm0Var) {
+        hm0Var.r(pl.M(4.0f));
+        hm0Var.s(pl.M(11.0f));
+        this.f = hm0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.b(new vi3(this, str, (byte) 22));
         }
-        return true;
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.f0(bitmap);
+        invalidate();
     }
 }

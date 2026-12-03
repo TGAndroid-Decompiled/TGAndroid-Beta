@@ -1,45 +1,115 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.List;
 public final class w7c {
-    public static final String c;
-    public static final String d;
-    public final q7c a;
-    public final is5 b;
+    public final n7c a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-    static {
-        String str = gic.a;
-        c = "0";
-        d = "1";
+    public w7c(n7c n7cVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        boolean z2;
+        boolean z3;
+        if (iArr.length == jArr2.length) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        v2f.f(z2);
+        if (jArr.length == jArr2.length) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        v2f.f(z3);
+        v2f.f(iArr2.length == jArr2.length);
+        this.a = n7cVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | 536870912;
+        }
     }
 
-    public w7c(q7c q7cVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= q7cVar.a)) {
-            throw new IndexOutOfBoundsException();
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
-        this.a = q7cVar;
-        this.b = is5.q(list);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        int i = 0;
+        if (this.j) {
+            return hic.f(jArr, j, false);
         }
-        if (obj != null && w7c.class == obj.getClass()) {
-            w7c w7cVar = (w7c) obj;
-            if (this.a.equals(w7cVar.a) && this.b.equals(w7cVar.b)) {
-                return true;
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int g = op8.g(length, i, 2, i);
+            if (jArr[iArr[g]] <= j) {
+                i = g + 1;
+                i2 = g;
+            } else {
+                length = g - 1;
             }
         }
-        return false;
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
     }
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public w7c(q7c q7cVar, int i) {
-        this(q7cVar, is5.u(Integer.valueOf(i)));
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        if (this.j) {
+            return hic.b(jArr, j, true);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int g = op8.g(length, i, 2, i);
+            if (jArr[iArr[g]] >= j) {
+                length = g - 1;
+                i2 = g;
+            } else {
+                i = g + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

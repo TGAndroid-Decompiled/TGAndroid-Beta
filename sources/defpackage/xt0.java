@@ -1,96 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class xt0 extends FrameLayout {
-    public final int a;
-    public final ArrayList b;
-    public final pfc c;
-    public String d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final ss0 n;
-    public final yt0 r;
+import android.view.View;
+public final class xt0 extends ooc {
+    public final yt0[] a = new yt0[3];
+    public final Context b;
+    public final qc9 c;
+    public final zt0 d;
 
-    public xt0(yt0 yt0Var, Context context, int i) {
-        super(context);
-        int i2;
-        rtb rtbVar;
-        d25 d25Var;
-        this.r = yt0Var;
-        this.b = new ArrayList();
-        this.d = "";
-        this.n = new ss0(this, (byte) 1);
-        this.a = i;
-        setClipChildren(false);
-        setClipToPadding(false);
-        i2 = ((e) yt0Var).currentAccount;
-        int classGuid = yt0Var.getClassGuid();
-        c cVar = new c(this, (byte) 18);
-        ah0 ah0Var = new ah0(this, (byte) 13);
-        rtbVar = ((e) yt0Var).resourceProvider;
-        pfc pfcVar = new pfc(context, i2, classGuid, true, cVar, ah0Var, null, rtbVar);
-        this.c = pfcVar;
-        pfcVar.z1(ol.M(12.0f), ol.M(16.0f), false);
-        pfcVar.g3.r = false;
-        pfcVar.setCaptureSectionsDecoratorAllowed(true);
-        pfcVar.setClipToPadding(false);
-        pfcVar.setOverScrollMode(0);
-        addView(pfcVar, sye.c(-1.0f, -1));
-        d25Var = ((e) yt0Var).glassEngine;
-        d25Var.b(pfcVar);
-        pfcVar.j(new y(this, (byte) 8));
+    public xt0(zt0 zt0Var, Context context, qc9 qc9Var) {
+        this.d = zt0Var;
+        this.b = context;
+        this.c = qc9Var;
     }
 
-    public final void a() {
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        yt0 yt0Var = this.r;
-        if (!yt0Var.P && !this.e && !this.f && !this.h) {
-            boolean z2 = true;
-            this.e = true;
-            TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
-            tL_payments_getStarsTransactions.ton = true;
-            int i4 = this.a;
-            if (i4 == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tL_payments_getStarsTransactions.inbound = z;
-            if (i4 != 2) {
-                z2 = false;
-            }
-            tL_payments_getStarsTransactions.outbound = z2;
-            i = ((e) yt0Var).currentAccount;
-            tL_payments_getStarsTransactions.peer = yg7.s1(i).j1(yt0Var.b);
-            String str = this.d;
-            tL_payments_getStarsTransactions.offset = str;
-            tL_payments_getStarsTransactions.limit = 20;
-            this.c.g3.O(false);
-            i2 = ((e) yt0Var).currentAccount;
-            int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsTransactions, new xl(this, str, (byte) 6));
-            i3 = ((e) yt0Var).currentAccount;
-            ConnectionsManager.getInstance(i3).bindRequestToGuid(sendRequest, yt0Var.getClassGuid());
+    @Override
+    public final void b(View view, int i, int i2) {
+        this.c.K(view);
+    }
+
+    @Override
+    public final View d(int i) {
+        yt0[] yt0VarArr = this.a;
+        if (yt0VarArr[i] == null) {
+            yt0VarArr[i] = new yt0(this.d, this.b, i);
         }
+        return yt0VarArr[i];
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        post(this.n);
+    public final int e() {
+        return this.a.length;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.n);
-        super.onDetachedFromWindow();
+    public final CharSequence g(int i) {
+        int i2;
+        if (i == 1) {
+            i2 = 2131744560;
+        } else if (i == 2) {
+            i2 = 2131744559;
+        } else {
+            i2 = 2131744561;
+        }
+        return qf6.M0(i2, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
     }
 }

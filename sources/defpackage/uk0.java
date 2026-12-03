@@ -1,73 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-public final class uk0 extends nra {
-    public final Context r;
-    public final int s;
+public final class uk0 {
+    public Context a;
 
-    public uk0(Context context) {
-        super(new rb3[1], new sk0[1]);
-        this.r = context;
-        this.s = -1;
+    public static int b(defpackage.er4 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk0.b(er4):int");
     }
 
-    @Override
-    public final tb3 g() {
-        return new sk0(this);
-    }
-
-    @Override
-    public final String getName() {
-        return "BitmapFactoryImageDecoder";
-    }
-
-    @Override
-    public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        boolean z2;
-        sk0 sk0Var = (sk0) tb3Var;
-        ByteBuffer byteBuffer = rb3Var.c;
-        byteBuffer.getClass();
-        v2f.p(byteBuffer.hasArray());
-        if (byteBuffer.arrayOffset() == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final u73 a() {
+        Context context = this.a;
+        if (context != null) {
+            ?? obj = new Object();
+            obj.a = sr3.a(skd.a);
+            oz3 oz3Var = new oz3(context, (byte) 13);
+            obj.b = oz3Var;
+            obj.c = sr3.a(new up4(oz3Var, new z33(oz3Var, (byte) 0), (byte) 11));
+            oz3 oz3Var2 = obj.b;
+            obj.d = new yc9(oz3Var2, (byte) 5);
+            e29 a = sr3.a(new em4(obj.d, sr3.a(new z33(oz3Var2, (byte) 1)), (byte) 23));
+            obj.e = a;
+            qdf qdfVar = new qdf((byte) 25);
+            oz3 oz3Var3 = obj.b;
+            ys9 ys9Var = new ys9(oz3Var3, a, qdfVar, (byte) 3);
+            e29 e29Var = obj.a;
+            e29 e29Var2 = obj.c;
+            obj.f = sr3.a(new ys9(new sn2(e29Var, e29Var2, ys9Var, a, a, (byte) 4), new o3c(oz3Var3, e29Var2, a, ys9Var, e29Var, a, a), new d5d(e29Var, a, ys9Var, a, (byte) 19), (byte) 10));
+            return obj;
         }
-        v2f.f(z2);
-        try {
-            int i = this.s;
-            if (i == -1) {
-                Context context = this.r;
-                if (context != null) {
-                    Point y = gic.y(context);
-                    int i2 = y.x;
-                    int i3 = y.y;
-                    cr4 cr4Var = rb3Var.a;
-                    if (cr4Var != null) {
-                        int i4 = cr4Var.V;
-                        if (i4 != -1) {
-                            i2 *= i4;
-                        }
-                        int i5 = cr4Var.W;
-                        if (i5 != -1) {
-                            i3 *= i5;
-                        }
-                    }
-                    i = (Math.max(i2, i3) << 1) - 1;
-                } else {
-                    i = 4096;
-                }
-            }
-            sk0Var.a = uy.h(byteBuffer.remaining(), i, byteBuffer.array());
-            sk0Var.timeUs = rb3Var.e;
-            return null;
-        } catch (f38 e) {
-            return new Exception("Could not decode image data with BitmapFactory.", e);
-        } catch (IOException e2) {
-            return new Exception(e2);
-        }
+        String canonicalName = Context.class.getCanonicalName();
+        throw new IllegalStateException(canonicalName + " must be set");
     }
 }

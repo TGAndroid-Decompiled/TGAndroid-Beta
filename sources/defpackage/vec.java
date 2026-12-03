@@ -1,80 +1,139 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class vec extends TextView {
-    public boolean a;
-    public final tm b;
-    public sj2 c;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_update;
+public final class vec {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final rec f = new rec(this, (byte) 0);
 
-    public vec(Activity activity) {
-        super(activity);
-        this.b = new tm(this, 0L, 350L, j63.h);
+    public vec(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.d = true;
+            pj7.a0(i).a.b(new rec(this, (byte) 2));
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
-        }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
+    public final void a() {
+        this.b.clear();
+        d();
+        es7.f(this.a).k(es7.e3, new Object[0]);
+        e();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d > 0.0f) {
-            if (d < 1.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-                float f = 1.0f - (0.2f * d);
-                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-                canvas2.translate(0.0f, ol.M(-12.0f) * d);
-                super.onDraw(canvas2);
-                canvas2.restore();
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            uec uecVar = (uec) arrayList.get(i);
+            if (uecVar != null && !uecVar.a && uecVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new uec(this, tL_updateNewAuthorization));
+        }
+        es7.f(this.a).k(es7.e3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                uec uecVar = (uec) arrayList.get(i);
+                if (uecVar != null && uecVar.a && uecVar.c == tL_updateNewBotConnection.bot_id) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
             } else {
-                canvas2 = canvas;
+                arrayList.add(new uec(this, tL_updateNewBotConnection));
+                es7.f(this.a).k(es7.e3, new Object[0]);
+                e();
+                d();
+                return;
             }
-            if (this.c == null) {
-                sj2 sj2Var = new sj2(ol.M(16.0f), ol.M(2.0f), getCurrentTextColor());
-                this.c = sj2Var;
-                sj2Var.setCallback(this);
-            }
-            this.c.b(getCurrentTextColor());
-            float f2 = 1.0f - d;
-            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (ol.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * ol.M(12.0f))));
-            this.c.setAlpha((int) (d * 255.0f));
-            this.c.draw(canvas2);
-            invalidate();
+        }
+    }
+
+    public final void d() {
+        if (this.g) {
             return;
         }
-        super.onDraw(canvas);
+        if (this.d) {
+            this.e = true;
+            return;
+        }
+        this.g = true;
+        pj7.a0(this.a).a.b(new rec(this, (byte) 1));
     }
 
-    @Override
-    public final void setPressed(boolean z) {
-        boolean z2;
-        if (!z && !this.a) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final void e() {
+        rec recVar = this.f;
+        pl.r(recVar);
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            long j = Long.MAX_VALUE;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                j = Math.min(j, ((uec) obj).a());
+            }
+            if (j == Long.MAX_VALUE) {
+                return;
+            }
+            pl.f3(recVar, Math.max(0L, j * 1000));
         }
-        super.setPressed(z2);
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void f(boolean z, ArrayList arrayList, qic qicVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        qic[] qicVarArr = new qic[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            qicVarArr[i] = new p42(zArr, i, z, (uec) arrayList2.get(i));
         }
-        return true;
+        Utilities.B(new af7(this, zArr, arrayList2, z, qicVar, (byte) 24), qicVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((uec) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((uec) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (!hashSet.isEmpty()) {
+                d();
+                es7.f(this.a).k(es7.e3, new Object[0]);
+                e();
+            }
+        }
     }
 }

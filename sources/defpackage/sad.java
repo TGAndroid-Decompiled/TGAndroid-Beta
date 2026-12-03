@@ -108,7 +108,7 @@ public abstract class sad extends AbstractCollection implements Serializable, Co
     public abstract Object[] o();
 
     public int p(Object[] objArr) {
-        ufc u = u();
+        vfc u = u();
         int i = 0;
         while (u.hasNext()) {
             objArr[i] = u.next();
@@ -360,7 +360,7 @@ public abstract class sad extends AbstractCollection implements Serializable, Co
         }
     }
 
-    public abstract ufc u();
+    public abstract vfc u();
 
     public Object[] v() {
         byte b2 = this.a;

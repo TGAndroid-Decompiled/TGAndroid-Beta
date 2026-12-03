@@ -78,7 +78,7 @@ public final class fxe {
 
     public fxe(String str, int i, int i2, int i3, w0f w0fVar) {
         this.a = i2;
-        int i4 = pxe.a[np8.F(i3)];
+        int i4 = pxe.a[op8.F(i3)];
         if (i4 != 1) {
             if (i4 == 2) {
                 Class cls = w0fVar.a;

@@ -1,26 +1,37 @@
 package defpackage;
-public abstract class ny5 {
-    public static final Integer a;
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public final class ny5 implements Iterator {
+    public static final ny5 a;
+    public static final ny5[] b;
 
     static {
-        Integer num;
-        Object obj;
-        Integer num2 = null;
-        try {
-            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-        } catch (Throwable unused) {
-        }
-        if (obj instanceof Integer) {
-            num = (Integer) obj;
-            if (num != null && num.intValue() > 0) {
-                num2 = num;
-            }
-            a = num2;
-        }
-        num = null;
-        if (num != null) {
-            num2 = num;
-        }
-        a = num2;
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new ny5[]{r0};
+    }
+
+    public static ny5 valueOf(String str) {
+        return (ny5) Enum.valueOf(ny5.class, str);
+    }
+
+    public static ny5[] values() {
+        return (ny5[]) b.clone();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final void remove() {
+        v2f.o("no calls to next() since the last call to remove()", false);
     }
 }

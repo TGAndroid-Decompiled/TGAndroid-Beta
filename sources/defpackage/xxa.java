@@ -1,142 +1,144 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.HashMap;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
-public final class xxa implements pic {
-    public final p0b a;
-    public final long b;
-    public final j11 c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class xxa implements Runnable {
+    public final byte a = 1;
+    public final q0b b;
+    public final TLObject c;
     public final long d;
-    public final TL_stars.TL_starGiftUnique e;
-    public final TL_wallet.nftItem f;
-    public final j05 g;
-    public final boolean h;
-    public final String i;
+    public final long e;
+    public final TLRPC.TL_error f;
+    public final long h;
+    public final Object n;
 
-    public xxa(p0b p0bVar, long j, j11 j11Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, j05 j05Var, boolean z, String str) {
-        this.a = p0bVar;
-        this.b = j;
-        this.c = j11Var;
-        this.d = j2;
-        this.e = tL_starGiftUnique;
-        this.f = nftitem;
-        this.g = j05Var;
-        this.h = z;
-        this.i = str;
+    public xxa(q0b q0bVar, qd qdVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = q0bVar;
+        this.n = qdVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.User user;
-        pic picVar;
-        String message;
-        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
-        p0b p0bVar = this.a;
-        int i = (c.D(p0bVar.a).A() > max ? 1 : (c.D(p0bVar.a).A() == max ? 0 : -1));
-        j11 j11Var = this.c;
-        ty1 ty1Var = null;
-        if (i < 0) {
-            j11Var.b();
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, p0bVar.H0, p0bVar.getContext());
-            String M0 = of6.M0(2131742702, null);
-            pd pdVar = alertDialog$Builder.a;
-            pdVar.S = M0;
-            pdVar.U = of6.V(null, null, 2131742701, c.r(max, false));
-            alertDialog$Builder.g(of6.M0(2131742700, null), null);
-            alertDialog$Builder.j(of6.M0(2131742548, null), new pxa(p0bVar, (byte) 1));
-            alertDialog$Builder.o();
-            return;
-        }
-        final long j = this.d;
-        if (j > 0) {
-            user = yg7.s1(p0bVar.a).X1(Long.valueOf(j));
-        } else {
-            user = null;
-        }
-        final long e = xgc.h(p0bVar.a).e();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
-        final TLRPC.Document document = tL_starGiftUnique.getDocument();
-        final int i2 = p0bVar.a;
-        c D = c.D(i2);
-        br7 br7Var = new br7(p0bVar, j11Var, this.g, (byte) 10);
-        int i3 = (j > e ? 1 : (j == e ? 0 : -1));
-        final boolean z = this.h;
-        final String str = this.i;
-        if (i3 != 0) {
-            if (z) {
-                picVar = null;
-            } else {
-                picVar = new pic() {
-                    @Override
-                    public final void a(Object obj2) {
-                        Object a0;
-                        Boolean bool = (Boolean) obj2;
-                        if (bool.booleanValue()) {
-                            b3b.v(i2, false).M(e);
-                        }
-                        boolean booleanValue = bool.booleanValue();
-                        String str2 = str;
-                        if (booleanValue) {
-                            a0 = ol.T2(of6.a0(null, null, 2131749836, str2, uh3.s(j)));
-                        } else {
-                            a0 = of6.a0(null, null, 2131749573, str2);
-                        }
-                        ol.d3(new iya((Object) null, document, a0, (byte) 1));
-                    }
-                };
-            }
-        } else {
-            picVar = new pic() {
-                @Override
-                public final void a(Object obj2) {
-                    boolean booleanValue = ((Boolean) obj2).booleanValue();
-                    TLRPC.Document document2 = document;
-                    if (!booleanValue) {
-                        if (!z) {
-                            ol.d3(new iya((Object) null, document2, of6.a0(null, null, 2131749573, str), (byte) 1));
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                q0b q0bVar = this.b;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                q0bVar.getClass();
+                ((qd) this.n).b(400L);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (tLObject instanceof TLRPC.TL_boolTrue) {
+                        q0bVar.dismiss();
+                        c3b.v(q0bVar.a, false).M(j);
+                        if (j >= 0) {
+                            TLRPC.UserFull Y1 = ah7.s1(q0bVar.a).Y1(j2);
+                            if (Y1 != null) {
+                                int max = Math.max(0, Y1.stargifts_count - 1);
+                                Y1.stargifts_count = max;
+                                if (max <= 0) {
+                                    Y1.flags2 &= -257;
+                                }
+                            }
+                            c3b.v(q0bVar.a, false).L();
+                            c3b.v(q0bVar.a, false).Q(true);
+                            if (!(S instanceof f5b)) {
+                                f5b f5bVar = new f5b();
+                                f5bVar.whenFullyVisible(new hwa(f5bVar, j3, (byte) 1));
+                                S.presentFragment(f5bVar);
+                                return;
+                            }
+                            c41.b0(S).I(2131624223, qf6.M0(2131750172, null), qf6.H(',', "Gift2Converted", (int) j3)).k(true);
                             return;
                         }
+                        Bundle bundle = new Bundle();
+                        bundle.putLong("chat_id", -j);
+                        bundle.putBoolean("start_from_monetization", true);
+                        p7b p7bVar = new p7b(bundle);
+                        ju0.g(q0bVar.a).h(j, true);
+                        ju0.g(q0bVar.a).l(j);
+                        p7bVar.whenFullyVisible(new hwa(p7bVar, j3, (byte) 2));
+                        S.presentFragment(p7bVar);
+                        return;
+                    } else if (tL_error != null) {
+                        q0bVar.j().t(c41.W(tL_error.text), null).k(false);
+                        return;
+                    } else {
+                        q0bVar.j().t(qf6.M0(2131743518, null), null).k(false);
                         return;
                     }
-                    int i4 = i2;
-                    b3b v = b3b.v(i4, false);
-                    long j2 = e;
-                    v.M(j2);
-                    String str2 = tL_starGiftUnique.slug;
-                    HashMap hashMap = fy7.a;
-                    if (!TextUtils.isEmpty(str2)) {
-                        ol.e3(new op1(i4, 0, str2, false), fy7.c[0]);
-                    }
-                    ol.d3(new iya(new p37((byte) 4, j2), document2, of6.M0(2131750053, null), (byte) 1));
                 }
-            };
+                return;
+            default:
+                q0b q0bVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                qic qicVar = (qic) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (tLObject2 instanceof TLRPC.TL_payments_paymentResult) {
+                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
+                    ah7.s1(q0bVar2.a).k4(tL_payments_paymentResult.updates.users, false);
+                    ah7.s1(q0bVar2.a).d4(tL_payments_paymentResult.updates.chats, false);
+                    c3b.v(q0bVar2.a, false).Q(false);
+                    c3b.v(q0bVar2.a, false).M(j4);
+                    c3b.v(q0bVar2.a, false).M(j5);
+                    c3b.v(q0bVar2.a, false).L();
+                    qicVar.a(null);
+                    e S2 = LaunchActivity.S();
+                    if (S2 != null) {
+                        if (j4 >= 0 && j5 >= 0) {
+                            cw1 ga = cw1.ga(j4);
+                            ga.whenFullyVisible(new dya(q0bVar2, ga, j4, (byte) 1));
+                            S2.presentFragment(ga);
+                        } else {
+                            u31 I = c41.b0(S2).I(2131624029, qf6.M0(2131749835, null), pl.U2(qf6.a0(null, null, 2131749836, q0bVar2.n1(), vh3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        }
+                    }
+                    Utilities.d.b(new iya(q0bVar2, tL_payments_paymentResult, (byte) 1));
+                    return;
+                } else if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                    if (!ah7.s1(q0bVar2.a).j5()) {
+                        q0bVar2.b2.setLoading(false);
+                        c3b.d0(q0bVar2.getContext(), q0bVar2.H0);
+                        return;
+                    }
+                    c3b v = c3b.v(q0bVar2.a, false);
+                    l40 l40Var = new l40(q0bVar2, j6, j4, qicVar, (byte) 15);
+                    v.e = false;
+                    v.n(l40Var, false, true);
+                    v.e = true;
+                    return;
+                } else {
+                    qicVar.a(tL_error2);
+                    q0bVar2.j().g0(tL_error2, false);
+                    return;
+                }
         }
-        try {
-            int indexOf = stargiftdepositpayload.nft_address.indexOf(58);
-            String str2 = stargiftdepositpayload.nft_address;
-            if (indexOf >= 0) {
-                str2 = c.i0(str2, true);
-            }
-            String str3 = str2;
-            q85 i4 = c.i(stargiftdepositpayload);
-            if (picVar != null) {
-                ty1Var = new ty1(D, picVar, (byte) 27);
-            }
-            D.r0(user, str3, 0L, null, null, this.f, null, br7Var, ty1Var, i4, null, null);
-        } catch (Exception e2) {
-            c.n("depositNFT: invalid payload", e2);
-            if (e2.getMessage() == null) {
-                message = "NULL_ERROR";
-            } else {
-                message = e2.getMessage();
-            }
-            br7Var.a(message);
-        }
+    }
+
+    public xxa(q0b q0bVar, TLObject tLObject, long j, long j2, qic qicVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = q0bVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = qicVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

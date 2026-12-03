@@ -1,110 +1,249 @@
 package defpackage;
+
+import android.os.Looper;
+import android.util.AndroidRuntimeException;
+import android.view.Choreographer;
+import java.util.ArrayList;
 public final class nva {
-    public double a;
-    public double b;
+    public static final ru3 o = new ru3((byte) 1);
+    public static final ru3 p = new ru3((byte) 2);
+    public static final ru3 q = new ru3((byte) 3);
+    public static final ru3 r = new ru3((byte) 4);
+    public static final ru3 s = new ru3((byte) 5);
+    public static final ru3 t = new ru3((byte) 6);
+    public static final ru3 u = new ru3((byte) 7);
+    public static final ru3 v = new ru3((byte) 0);
+    public float a;
+    public float b;
     public boolean c;
-    public double d;
-    public double e;
-    public double f;
-    public double g;
-    public double h;
-    public double i;
-    public final s1 j;
+    public final Object d;
+    public final on4 e;
+    public boolean f;
+    public float g;
+    public float h;
+    public long i;
+    public float j;
+    public final ArrayList k;
+    public final ArrayList l;
+    public ova m;
+    public float n;
 
-    public nva() {
-        this.a = 38.72983346207417d;
-        this.b = 0.5d;
+    public nva(Object obj, on4 on4Var, int i) {
+        this.a = 0.0f;
+        this.b = Float.MAX_VALUE;
         this.c = false;
-        this.i = Double.MAX_VALUE;
-        this.j = new Object();
-    }
-
-    public final void a(float f) {
-        if (f >= 0.0f) {
-            this.b = f;
-            this.c = false;
-            return;
-        }
-        nf6.i("Damping ratio must be non-negative");
-    }
-
-    public final void b(float f) {
-        if (f > 0.0f) {
-            this.a = Math.sqrt(f);
-            this.c = false;
-            return;
-        }
-        nf6.i("Spring stiffness constant must be positive.");
-    }
-
-    public final s1 c(double d, double d2, long j) {
-        double sin;
-        double cos;
-        if (!this.c) {
-            if (this.i != Double.MAX_VALUE) {
-                double d3 = this.b;
-                if (d3 > 1.0d) {
-                    double d4 = this.a;
-                    this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
-                    double d5 = this.b;
-                    double d6 = this.a;
-                    this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
-                } else if (d3 >= 0.0d && d3 < 1.0d) {
-                    this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
-                }
-                this.c = true;
+        this.f = false;
+        this.g = Float.MAX_VALUE;
+        this.h = -3.4028235E38f;
+        this.i = 0L;
+        this.k = new ArrayList();
+        this.l = new ArrayList();
+        this.d = obj;
+        this.e = on4Var;
+        if (on4Var != s && on4Var != t && on4Var != u) {
+            if (on4Var == v) {
+                this.j = 0.00390625f;
+                return;
+            } else if (on4Var != q && on4Var != r) {
+                this.j = 1.0f;
+                return;
             } else {
-                jnb.g("Error: Final position of the spring must be set before the animation starts");
-                return null;
+                this.j = 0.00390625f;
+                return;
             }
         }
-        double d7 = j / 1000.0d;
-        double d8 = d - this.i;
-        double d9 = this.b;
-        int i = (d9 > 1.0d ? 1 : (d9 == 1.0d ? 0 : -1));
-        if (i > 0) {
-            double d10 = this.g;
-            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
-            double d12 = d8 - d11;
-            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
-            double d13 = this.g;
-            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
-            double d14 = this.f;
-            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
-        } else if (i == 0) {
-            double d15 = this.a;
-            double d16 = (d15 * d8) + d2;
-            double d17 = (d16 * d7) + d8;
-            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
-            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
-            double d18 = -this.a;
-            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
-            sin = pow2;
-        } else {
-            double d19 = 1.0d / this.h;
-            double d20 = this.a;
-            double d21 = ((d9 * d20 * d8) + d2) * d19;
-            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
-            double d22 = this.a;
-            double d23 = this.b;
-            double d24 = (-d22) * sin * d23;
-            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
-            double d25 = this.h;
-            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
-            double d26 = this.h;
-            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
-        }
-        s1 s1Var = this.j;
-        s1Var.a = (float) (sin + this.i);
-        s1Var.b = (float) cos;
-        return s1Var;
+        this.j = 0.1f;
     }
 
-    public nva(float f) {
-        this.a = 38.72983346207417d;
-        this.b = 0.5d;
+    public final void a(su3 su3Var) {
+        ArrayList arrayList = this.k;
+        if (!arrayList.contains(su3Var)) {
+            arrayList.add(su3Var);
+        }
+    }
+
+    public final void b(tu3 tu3Var) {
+        if (!this.f) {
+            ArrayList arrayList = this.l;
+            if (!arrayList.contains(tu3Var)) {
+                arrayList.add(tu3Var);
+                return;
+            }
+            return;
+        }
+        rkc.e("Error: Update listeners must be added beforethe animation.");
+    }
+
+    public final void c(float f) {
+        if (this.f) {
+            this.n = f;
+            return;
+        }
+        ova ovaVar = this.m;
+        if (ovaVar == null) {
+            ovaVar = new ova(f);
+            this.m = ovaVar;
+        }
+        ovaVar.i = f;
+        h();
+    }
+
+    public final void d() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            if (this.f) {
+                e(true);
+                return;
+            }
+            return;
+        }
+        throw new AndroidRuntimeException("Animations may only be canceled on the main thread");
+    }
+
+    public final void e(boolean z) {
+        ArrayList arrayList;
+        int i = 0;
+        this.f = false;
+        ThreadLocal threadLocal = bo.f;
+        if (threadLocal.get() == null) {
+            threadLocal.set(new bo());
+        }
+        bo boVar = (bo) threadLocal.get();
+        boVar.a.remove(this);
+        ArrayList arrayList2 = boVar.b;
+        int indexOf = arrayList2.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList2.set(indexOf, null);
+            boVar.e = true;
+        }
+        this.i = 0L;
         this.c = false;
-        this.j = new Object();
-        this.i = f;
+        while (true) {
+            arrayList = this.k;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            if (arrayList.get(i) != null) {
+                ((su3) arrayList.get(i)).a(this, z, this.b, this.a);
+            }
+            i++;
+        }
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (arrayList.get(size) == null) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    public final void f(float f) {
+        if (f > 0.0f) {
+            this.j = f;
+        } else {
+            pf6.i("Minimum visible change must be positive.");
+        }
+    }
+
+    public final void g(float f) {
+        ArrayList arrayList;
+        this.e.b(this.d, f);
+        int i = 0;
+        while (true) {
+            arrayList = this.l;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            if (arrayList.get(i) != null) {
+                ((tu3) arrayList.get(i)).a(this, this.b, this.a);
+            }
+            i++;
+        }
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (arrayList.get(size) == null) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    public final void h() {
+        ova ovaVar = this.m;
+        if (ovaVar != null) {
+            double d = (float) ovaVar.i;
+            if (d <= this.g) {
+                if (d >= this.h) {
+                    double abs = Math.abs(this.j * 0.75f);
+                    ovaVar.d = abs;
+                    ovaVar.e = abs * 62.5d;
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        boolean z = this.f;
+                        if (!z && !z) {
+                            this.f = true;
+                            if (!this.c) {
+                                this.b = this.e.a(this.d);
+                            }
+                            float f = this.b;
+                            if (f <= this.g && f >= this.h) {
+                                ThreadLocal threadLocal = bo.f;
+                                if (threadLocal.get() == null) {
+                                    threadLocal.set(new bo());
+                                }
+                                bo boVar = (bo) threadLocal.get();
+                                ArrayList arrayList = boVar.b;
+                                if (arrayList.size() == 0) {
+                                    p17 p17Var = boVar.d;
+                                    if (p17Var == null) {
+                                        p17Var = new p17(boVar.c);
+                                        boVar.d = p17Var;
+                                    }
+                                    ((Choreographer) p17Var.c).postFrameCallback((ao) p17Var.d);
+                                }
+                                if (!arrayList.contains(this)) {
+                                    arrayList.add(this);
+                                    return;
+                                }
+                                return;
+                            }
+                            pf6.i("Starting value need to be in between min value and max value");
+                            return;
+                        }
+                        return;
+                    }
+                    throw new AndroidRuntimeException("Animations may only be started on the main thread");
+                }
+                rkc.e("Final position of the spring cannot be less than the min value.");
+                return;
+            }
+            rkc.e("Final position of the spring cannot be greater than the max value.");
+            return;
+        }
+        rkc.e("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
+    }
+
+    public nva(Object obj, on4 on4Var, float f) {
+        this(obj, on4Var, 0);
+        this.m = null;
+        this.n = Float.MAX_VALUE;
+        this.m = new ova(f);
+    }
+
+    public nva(qn4 qn4Var) {
+        this.a = 0.0f;
+        this.b = Float.MAX_VALUE;
+        this.c = false;
+        this.f = false;
+        this.g = Float.MAX_VALUE;
+        this.h = -3.4028235E38f;
+        this.i = 0L;
+        this.k = new ArrayList();
+        this.l = new ArrayList();
+        this.d = null;
+        this.e = new gn(qn4Var, (byte) 1);
+        this.j = 1.0f;
+        this.m = null;
+        this.n = Float.MAX_VALUE;
+    }
+
+    public nva(Object obj, on4 on4Var) {
+        this(obj, on4Var, 0);
+        this.m = null;
+        this.n = Float.MAX_VALUE;
     }
 }

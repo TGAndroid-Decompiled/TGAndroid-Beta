@@ -1,11 +1,58 @@
 package defpackage;
 
-import android.os.IInterface;
+import android.os.IBinder;
+import android.os.Parcel;
 import android.support.v4.media.session.PlaybackStateCompat;
-public interface io5 extends IInterface {
-    void C(eo5 eo5Var);
+public final class io5 implements ko5 {
+    public IBinder a;
 
-    void F(eo5 eo5Var);
+    @Override
+    public final void C(go5 go5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(go5Var);
+            this.a.transact(4, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 
-    PlaybackStateCompat h();
+    @Override
+    public final void F(go5 go5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(go5Var);
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    @Override
+    public final PlaybackStateCompat h() {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            this.a.transact(28, obtain, obtain2, 0);
+            obtain2.readException();
+            return (PlaybackStateCompat) zve.a(obtain2, PlaybackStateCompat.CREATOR);
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 }

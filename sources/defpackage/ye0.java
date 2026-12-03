@@ -1,39 +1,37 @@
 package defpackage;
 
 import java.util.regex.Pattern;
-public final class ye0 extends pt5 {
-    public static final Pattern e = Pattern.compile("`+");
-    public static final Pattern f = Pattern.compile("^`+");
+public final class ye0 extends rt5 {
+    public static final Pattern e = gp6.m;
 
     @Override
-    public final xm6 b() {
-        String a;
-        String a2 = a(f);
-        if (a2 == null) {
-            return null;
+    public final zm6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        gp6 gp6Var = this.a;
+        gp6Var.g = i;
+        if (gp6Var.d() == '\n') {
+            t44 t44Var = new t44((byte) 1);
+            this.d++;
+            return t44Var;
         }
-        int i = this.d;
-        do {
-            a = a(e);
-            if (a == null) {
-                this.d = i;
-                return e(a2);
-            }
-        } while (!a.equals(a2));
-        nl2 nl2Var = new nl2((byte) 0);
-        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
-        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
-            int length = replace.length();
-            if (z1f.b(' ', replace, 0, length) != length) {
-                replace = wt2.n(1, 1, replace);
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                oqb oqbVar = new oqb(str2.substring(i3, i3 + 1));
+                this.d++;
+                return oqbVar;
             }
         }
-        nl2Var.h = replace;
-        return nl2Var;
+        return e("\\");
     }
 
     @Override
     public final char c() {
-        return '`';
+        return '\\';
     }
 }

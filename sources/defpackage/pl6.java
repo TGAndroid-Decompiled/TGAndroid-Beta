@@ -1,49 +1,95 @@
 package defpackage;
 
-import org.telegram.ui.Components.RadialProgressView;
-public final class pl6 implements Runnable {
-    public final byte a;
-    public final nz3 b;
-    public final el6 c;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+public final class pl6 extends AnimatedPhoneNumberEditText {
+    public final byte d2;
+    public final sl6 e2;
 
-    public pl6(byte b, nz3 nz3Var, el6 el6Var) {
-        this.a = b;
-        this.b = nz3Var;
-        this.c = el6Var;
+    public pl6(sl6 sl6Var, Context context, byte b) {
+        super(context);
+        this.d2 = b;
+        this.e2 = sl6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        el6 el6Var = this.c;
-        nz3 nz3Var = this.b;
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.d2;
+        float f = 1.0f;
+        sl6 sl6Var = this.e2;
         switch (b) {
             case 0:
-                int i = el6.G;
-                el6Var.a();
-                ol.e3(new pl6((byte) 1, nz3Var, el6Var), 150L);
+                super.onFocusChanged(z, i, rect);
+                iz7 iz7Var = sl6Var.f;
+                if (!z && !sl6Var.b.isFocused()) {
+                    f = 0.0f;
+                }
+                iz7Var.b(f, f, true);
+                if (z) {
+                    sl6Var.h0.c.setEditText(this);
+                    return;
+                }
                 return;
             default:
-                ql6 ql6Var = (ql6) nz3Var.b;
-                ql6Var.h(null);
-                RadialProgressView radialProgressView = ql6Var.h0.O.d;
-                RadialProgressView radialProgressView2 = el6Var.h.d;
-                radialProgressView.getClass();
-                radialProgressView.a = radialProgressView2.a;
-                radialProgressView.b = radialProgressView2.b;
-                radialProgressView.I = radialProgressView2.I;
-                radialProgressView.J = radialProgressView2.J;
-                radialProgressView.K = radialProgressView2.K;
-                radialProgressView.c = radialProgressView2.c;
-                radialProgressView.n = radialProgressView2.n;
-                radialProgressView.e = radialProgressView2.e;
-                radialProgressView.E = radialProgressView2.E;
-                radialProgressView.G = radialProgressView2.G;
-                radialProgressView.H = radialProgressView2.H;
-                radialProgressView.d = radialProgressView2.d;
-                radialProgressView.F = radialProgressView2.F;
-                radialProgressView.b(85L);
-                return;
+                super.onFocusChanged(z, i, rect);
+                tl6 tl6Var = sl6Var.h0;
+                iz7 iz7Var2 = sl6Var.f;
+                if (!z && !sl6Var.a.isFocused()) {
+                    f = 0.0f;
+                }
+                iz7Var2.b(f, f, true);
+                if (z) {
+                    tl6Var.c.setEditText(this);
+                    tl6Var.c.setDispatchBackWhenEmpty(true);
+                    if (sl6Var.F == 2) {
+                        sl6.n(sl6Var, qf6.M0(2131742401, null));
+                        return;
+                    }
+                    return;
+                } else if (sl6Var.F == 2) {
+                    sl6.n(sl6Var, null);
+                    return;
+                } else {
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.d2) {
+            case 1:
+                sl6 sl6Var = this.e2;
+                pl6 pl6Var = sl6Var.a;
+                if (i == 67 && sl6Var.b.length() == 0) {
+                    pl6Var.requestFocus();
+                    pl6Var.setSelection(pl6Var.length());
+                    pl6Var.dispatchKeyEvent(keyEvent);
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.d2) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    tl6 tl6Var = this.e2.h0;
+                    short s = tl6.A0;
+                    if (!tl6Var.M1(this)) {
+                        clearFocus();
+                        requestFocus();
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

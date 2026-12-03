@@ -1,12 +1,12 @@
 package defpackage;
 public final class zfb implements Runnable {
     public final byte a;
-    public final nhb b;
+    public final ohb b;
     public final boolean c;
 
-    public zfb(nhb nhbVar, boolean z, byte b) {
+    public zfb(ohb ohbVar, boolean z, byte b) {
         this.a = b;
-        this.b = nhbVar;
+        this.b = ohbVar;
         this.c = z;
     }
 
@@ -14,19 +14,19 @@ public final class zfb implements Runnable {
     public final void run() {
         byte b = this.a;
         boolean z = this.c;
-        nhb nhbVar = this.b;
+        ohb ohbVar = this.b;
         switch (b) {
             case 0:
-                nhbVar.S = null;
-                nhbVar.e = false;
-                nhbVar.p(z);
+                ohbVar.S = null;
+                ohbVar.e = false;
+                ohbVar.p(z);
                 return;
             case 1:
-                nhbVar.d(z);
+                ohbVar.d(z);
                 return;
             default:
                 if (!z) {
-                    nhbVar.K0.b(false, false);
+                    ohbVar.K0.b(false, false);
                     return;
                 }
                 return;

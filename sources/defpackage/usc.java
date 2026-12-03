@@ -1,44 +1,50 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class usc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final vsc b;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class usc extends View {
+    public final TextPaint a;
+    public final Paint b;
+    public final float c;
+    public final String d;
+    public volatile Bitmap e;
 
-    public usc(vsc vscVar, byte b) {
-        this.a = b;
-        this.b = vscVar;
+    public usc(Context context, String str) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(pl.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(pl.o());
+        this.c = textPaint.measureText(str);
+        this.d = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        vsc vscVar = this.b;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                vscVar.d = intValue;
-                vscVar.e = intValue;
-                vscVar.f = intValue;
-                vscVar.h = intValue;
-                vscVar.n = intValue;
-                vscVar.invalidate();
-                return;
-            default:
-                vscVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vscVar.d = ol.V1(floatValue, vscVar.G, ol.M(56.0f));
-                vscVar.e = ol.V1(floatValue, vscVar.G, ol.M(36.0f));
-                vscVar.f = ol.V1(floatValue, vscVar.G, ol.M(60.0f));
-                vscVar.h = ol.V1(floatValue, vscVar.G, ol.M(36.0f));
-                vscVar.n = ol.V1(floatValue, vscVar.G, ol.M(64.0f));
-                vscVar.r = ol.V1(floatValue, 0, ol.M(50.0f));
-                vscVar.s = ol.V1(floatValue, 0, ol.M(20.0f));
-                vscVar.w = ol.V1(floatValue, 0, 0);
-                vscVar.x = ol.V1(floatValue, 0, ol.M(-20.0f));
-                vscVar.y = ol.V1(floatValue, 0, ol.M(-40.0f));
-                vscVar.invalidate();
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
         }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (z) {
+            Utilities.e.b(new hqc(this, (byte) 11));
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

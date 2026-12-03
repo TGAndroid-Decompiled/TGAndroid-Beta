@@ -8,7 +8,7 @@ public abstract class mbe implements Cloneable {
         if (!kdeVar.m()) {
             this.b = (kde) kdeVar.d(4);
         } else {
-            nf6.i("Default instance must be immutable.");
+            pf6.i("Default instance must be immutable.");
             throw null;
         }
     }

@@ -1,23 +1,33 @@
 package defpackage;
+public final class it5 extends ks5 {
+    public final ts5 c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class it5 extends c4 {
-    public static final Parcelable.Creator<it5> CREATOR = new y9e((byte) 0);
-
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof it5)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public it5(ts5 ts5Var) {
+        this.c = ts5Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        v4f.s(parcel, v4f.r(parcel, 20293));
+    public final Object get(int i) {
+        ts5 ts5Var = this.c;
+        switch (ts5Var.d) {
+            case 0:
+                uv7 uv7Var = ((ze9) ts5Var.e).e;
+                v2f.j(i, uv7Var.c);
+                return new tv7(uv7Var, i);
+            default:
+                uv7 uv7Var2 = ((ze9) ts5Var.e).e;
+                v2f.j(i, uv7Var2.c);
+                return uv7Var2.a[i];
+        }
+    }
+
+    @Override
+    public final boolean m() {
+        return this.c.m();
+    }
+
+    @Override
+    public final int size() {
+        return this.c.size();
     }
 }

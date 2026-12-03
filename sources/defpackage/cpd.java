@@ -10,7 +10,7 @@ public abstract class cpd {
                 return;
             }
             c = true;
-            Thread thread = new Thread(new gya((byte) 22), "widget-engine-memory");
+            Thread thread = new Thread(new hya((byte) 22), "widget-engine-memory");
             thread.setDaemon(true);
             thread.start();
         }

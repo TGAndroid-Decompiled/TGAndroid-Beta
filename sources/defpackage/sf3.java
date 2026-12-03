@@ -1,3 +1,8 @@
 package defpackage;
-public final class sf3 extends c2 implements rf3 {
+public interface sf3 extends cz5 {
+    Object await(xy2 xy2Var);
+
+    Object getCompleted();
+
+    Throwable getCompletionExceptionOrNull();
 }

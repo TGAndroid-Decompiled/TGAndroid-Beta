@@ -1,29 +1,38 @@
 package defpackage;
-public enum o1c extends p2c {
+public enum o1c extends q2c {
     public o1c() {
-        super("Comment", 46);
+        super("CommentStartDash", 45);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        pzb pzbVar = zzbVar.n;
-        char i = jl1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    pzbVar.e.append(jl1Var.g('-', 0));
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        pzb pzbVar = a0cVar.n;
+        char d = kl1Var.d();
+        p1c p1cVar = q2c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                l0c l0cVar = q2c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        pzbVar.e.append(d);
+                        a0cVar.c = p1cVar;
+                        return;
+                    }
+                    a0cVar.l(this);
+                    a0cVar.i();
+                    a0cVar.c = l0cVar;
                     return;
                 }
-                zzbVar.l(this);
-                zzbVar.i();
-                zzbVar.c = p2c.a;
+                a0cVar.m(this);
+                a0cVar.i();
+                a0cVar.c = l0cVar;
                 return;
             }
-            zzbVar.a(p2c.l0);
+            a0cVar.c = q2c.j0;
             return;
         }
-        zzbVar.m(this);
-        jl1Var.a();
+        a0cVar.m(this);
         pzbVar.e.append((char) 65533);
+        a0cVar.c = p1cVar;
     }
 }

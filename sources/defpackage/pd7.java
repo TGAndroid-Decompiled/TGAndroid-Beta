@@ -1,74 +1,43 @@
 package defpackage;
-
-import android.util.SparseArray;
 public final class pd7 implements Runnable {
     public final byte a;
-    public final yg7 b;
-    public final SparseArray c;
+    public final ah7 b;
+    public final p64 c;
 
-    public pd7(yg7 yg7Var, SparseArray sparseArray, byte b) {
+    public pd7(ah7 ah7Var, p64 p64Var, byte b) {
         this.a = b;
-        this.b = yg7Var;
-        this.c = sparseArray;
+        this.b = ah7Var;
+        this.c = p64Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        SparseArray sparseArray = this.c;
-        yg7 yg7Var = this.b;
-        char c = 2;
+        p64 p64Var = this.c;
+        ah7 ah7Var = this.b;
         switch (b) {
             case 0:
-                int i = 0;
-                while (i < sparseArray.size()) {
-                    int keyAt = sparseArray.keyAt(i);
-                    long[] jArr = (long[]) sparseArray.valueAt(i);
-                    yg7Var.getSendMessagesHelper().c0((int) jArr[1]);
-                    ds7 notificationCenter = yg7Var.getNotificationCenter();
-                    Integer valueOf = Integer.valueOf((int) jArr[1]);
-                    Integer valueOf2 = Integer.valueOf(keyAt);
-                    Long valueOf3 = Long.valueOf(jArr[0]);
-                    Boolean bool = Boolean.FALSE;
-                    char c2 = c;
-                    Object[] objArr = new Object[7];
-                    objArr[0] = valueOf;
-                    objArr[1] = valueOf2;
-                    objArr[c2] = null;
-                    objArr[3] = valueOf3;
-                    objArr[4] = 0L;
-                    objArr[5] = -1;
-                    objArr[6] = bool;
-                    notificationCenter.k(21, objArr);
-                    ds7 notificationCenter2 = yg7Var.getNotificationCenter();
-                    Integer valueOf4 = Integer.valueOf((int) jArr[1]);
-                    Integer valueOf5 = Integer.valueOf(keyAt);
-                    Long valueOf6 = Long.valueOf(jArr[0]);
-                    Object[] objArr2 = new Object[7];
-                    objArr2[0] = valueOf4;
-                    objArr2[1] = valueOf5;
-                    objArr2[c2] = null;
-                    objArr2[3] = valueOf6;
-                    objArr2[4] = 0L;
-                    objArr2[5] = -1;
-                    objArr2[6] = bool;
-                    notificationCenter2.k(22, objArr2);
-                    i++;
-                    c = c2;
+                bm6 bm6Var = p64Var.c;
+                int m = bm6Var.m();
+                for (int i = 0; i < m; i++) {
+                    ah7Var.getNotificationCenter().k(50, Long.valueOf(bm6Var.j(i)), bm6Var.n(i), Boolean.FALSE);
+                }
+                return;
+            case 1:
+                bm6 bm6Var2 = p64Var.c;
+                int m2 = bm6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    ah7Var.getNotificationCenter().k(50, Long.valueOf(bm6Var2.j(i2)), bm6Var2.n(i2), Boolean.FALSE);
                 }
                 return;
             default:
-                for (int i2 = 0; i2 < sparseArray.size(); i2++) {
-                    int keyAt2 = sparseArray.keyAt(i2);
-                    long[] jArr2 = (long[]) sparseArray.valueAt(i2);
-                    yg7Var.getSendMessagesHelper().c0((int) jArr2[1]);
-                    ds7 notificationCenter3 = yg7Var.getNotificationCenter();
-                    Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
-                    Integer valueOf8 = Integer.valueOf(keyAt2);
-                    Long valueOf9 = Long.valueOf(jArr2[0]);
-                    Boolean bool2 = Boolean.FALSE;
-                    notificationCenter3.k(21, valueOf7, valueOf8, null, valueOf9, 0L, -1, bool2);
-                    yg7Var.getNotificationCenter().k(22, Integer.valueOf((int) jArr2[1]), Integer.valueOf(keyAt2), null, Long.valueOf(jArr2[0]), 0L, -1, bool2);
+                bm6 bm6Var3 = p64Var.c;
+                if (!bm6Var3.i()) {
+                    int m3 = bm6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        ah7Var.getNotificationCenter().k(1, Long.valueOf(bm6Var3.j(i3)), bm6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    return;
                 }
                 return;
         }

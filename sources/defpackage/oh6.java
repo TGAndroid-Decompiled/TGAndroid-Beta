@@ -1,3 +1,4 @@
 package defpackage;
-public final class oh6 extends b43 {
+public abstract class oh6 {
+    public static final no a = jd4.r;
 }

@@ -1,13 +1,16 @@
 package defpackage;
-public final class u73 extends pd {
+
+import java.io.Closeable;
+public final class u73 implements Closeable {
+    public e29 a;
+    public oz3 b;
+    public e29 c;
+    public yc9 d;
+    public e29 e;
+    public e29 f;
+
     @Override
-    public final int e(int i) {
-        if (i == wtb.h5) {
-            return -14277082;
-        }
-        if (i != wtb.j5 && i != wtb.H5 && i != wtb.A5) {
-            return wtb.v0(i, this.S0);
-        }
-        return -1;
+    public final void close() {
+        ((nx9) this.e.mo11get()).close();
     }
 }

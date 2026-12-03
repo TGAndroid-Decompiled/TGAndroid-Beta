@@ -1,41 +1,41 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class iv0 implements pic {
+public final class iv0 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final pw0 b;
+    public final String c;
 
-    public iv0(ChatActivityEnterView chatActivityEnterView, s87 s87Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
-        this.a = (byte) 3;
-        this.b = chatActivityEnterView;
-        this.c = s87Var;
-        this.e = tL_buttonTypeRequestPeer;
-        this.d = user;
+    public iv0(pw0 pw0Var, String str, byte b) {
+        this.a = b;
+        this.b = pw0Var;
+        this.c = str;
     }
 
     @Override
-    public final void a(java.lang.Object r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iv0.a(java.lang.Object):void");
-    }
-
-    public iv0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
-    }
-
-    public iv0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        pw0 pw0Var = this.b;
+        switch (b) {
+            case 0:
+                lw0 lw0Var = pw0Var.a;
+                if (lw0Var != null) {
+                    lw0Var.c(str);
+                    return;
+                }
+                return;
+            default:
+                pw0Var.O = false;
+                pw0Var.Q = 0L;
+                pw0Var.U = false;
+                pw0Var.b = str;
+                pw0Var.a();
+                lw0 lw0Var2 = pw0Var.a;
+                if (lw0Var2 != null) {
+                    lw0Var2.onResume();
+                    pw0Var.a.loadUrl(str);
+                    return;
+                }
+                return;
+        }
     }
 }

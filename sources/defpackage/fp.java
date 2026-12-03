@@ -1,26 +1,8 @@
 package defpackage;
 
-import android.content.res.Configuration;
-import android.os.LocaleList;
+import java.util.Locale;
 public abstract class fp {
-    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
-        LocaleList locales = configuration.getLocales();
-        LocaleList locales2 = configuration2.getLocales();
-        if (!locales.equals(locales2)) {
-            configuration3.setLocales(locales2);
-            configuration3.locale = configuration2.locale;
-        }
-    }
-
-    public static qf6 b(Configuration configuration) {
-        return qf6.b(configuration.getLocales().toLanguageTags());
-    }
-
-    public static void c(qf6 qf6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(qf6Var.a.a()));
-    }
-
-    public static void d(Configuration configuration, qf6 qf6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(qf6Var.a.a()));
+    public static String a(Locale locale) {
+        return locale.toLanguageTag();
     }
 }

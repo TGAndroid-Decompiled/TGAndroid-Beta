@@ -17,7 +17,7 @@ public final class x9d {
     private volatile int producerIndex$volatile;
 
     static {
-        Unsafe unsafe = qx.a;
+        Unsafe unsafe = rx.a;
         f = unsafe.objectFieldOffset(x9d.class.getDeclaredField("lastScheduledTask$volatile"));
         b = AtomicIntegerFieldUpdater.newUpdater(x9d.class, "producerIndex$volatile");
         g = unsafe.objectFieldOffset(x9d.class.getDeclaredField("producerIndex$volatile"));
@@ -27,13 +27,13 @@ public final class x9d {
     }
 
     public final int a() {
-        return qx.a.getIntVolatile(this, g) - qx.a.getIntVolatile(this, e);
+        return rx.a.getIntVolatile(this, g) - rx.a.getIntVolatile(this, e);
     }
 
-    public final rpb b() {
-        rpb rpbVar;
+    public final spb b() {
+        spb spbVar;
         while (true) {
-            Unsafe unsafe = qx.a;
+            Unsafe unsafe = rx.a;
             long j = e;
             int intVolatile = unsafe.getIntVolatile(this, j);
             if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
@@ -41,31 +41,31 @@ public final class x9d {
             }
             int i = intVolatile & 127;
             x9d x9dVar = this;
-            if (unsafe.compareAndSwapInt(x9dVar, j, intVolatile, intVolatile + 1) && (rpbVar = (rpb) x9dVar.a.getAndSet(i, null)) != null) {
-                if (rpbVar.b) {
+            if (unsafe.compareAndSwapInt(x9dVar, j, intVolatile, intVolatile + 1) && (spbVar = (spb) x9dVar.a.getAndSet(i, null)) != null) {
+                if (spbVar.b) {
                     c.decrementAndGet(x9dVar);
                 }
-                return rpbVar;
+                return spbVar;
             }
             this = x9dVar;
         }
     }
 
-    public final rpb c(int i, boolean z) {
+    public final spb c(int i, boolean z) {
         int i2 = i & 127;
         AtomicReferenceArray atomicReferenceArray = this.a;
-        rpb rpbVar = (rpb) atomicReferenceArray.get(i2);
-        if (rpbVar == null || rpbVar.b != z) {
+        spb spbVar = (spb) atomicReferenceArray.get(i2);
+        if (spbVar == null || spbVar.b != z) {
             return null;
         }
-        while (!atomicReferenceArray.compareAndSet(i2, rpbVar, null)) {
-            if (atomicReferenceArray.get(i2) != rpbVar) {
+        while (!atomicReferenceArray.compareAndSet(i2, spbVar, null)) {
+            if (atomicReferenceArray.get(i2) != spbVar) {
                 return null;
             }
         }
         if (z) {
             c.decrementAndGet(this);
         }
-        return rpbVar;
+        return spbVar;
     }
 }

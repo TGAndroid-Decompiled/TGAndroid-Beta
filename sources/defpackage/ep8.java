@@ -1,24 +1,31 @@
 package defpackage;
-public final class ep8 {
-    public final String a;
 
-    public ep8(String str) {
-        str.getClass();
-        this.a = str;
+import android.content.Context;
+import android.content.SharedPreferences;
+public final class ep8 extends y26 implements lu4 {
+    public final byte b;
+    public final Context c;
+    public final Object d;
+
+    public ep8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ep8) {
-            return ov5.a(this.a, ((ep8) obj).a);
+    @Override
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return hoe.a(context, ((String) ((h66) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
     }
 }

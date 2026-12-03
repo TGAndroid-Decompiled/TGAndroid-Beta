@@ -1,33 +1,55 @@
 package defpackage;
-public final class xa6 {
-    public final ua6 a;
-    public final ajc b = new ajc(0.0f);
-    public final ajc c = new ajc(0.0f);
-    public final ajc d = new ajc(0.0f);
-    public final ajc e = new ajc(0.0f);
-    public final ajc f = new ajc(0.0f);
-    public final ajc g = new ajc(0.0f);
 
-    public xa6(ya6 ya6Var, ua6 ua6Var) {
-        this.a = ua6Var;
+import android.graphics.RectF;
+public final class xa6 implements Comparable {
+    public final Object a;
+    public int b;
+    public final bjc c;
+    public final bjc d;
+    public final cjc e;
+    public final bjc f;
+    public boolean h = false;
+
+    public xa6(int i, Object obj, boolean z) {
+        float f;
+        this.a = obj;
+        this.b = i;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.d = new bjc(f);
+        this.c = new bjc(i);
+        this.e = new cjc();
+        this.f = new bjc(0.0f);
+        a(false);
     }
 
-    public final void a(int i, boolean z) {
-        float f = 0.0f;
-        ajc ajcVar = this.c;
-        ajc ajcVar2 = this.b;
-        if (z) {
-            ajcVar2.c = i;
-            if (i > 0) {
-                f = 1.0f;
-            }
-            ajcVar.c = f;
-            return;
+    public final void a(boolean z) {
+        this.c.c(z);
+        this.d.c(z);
+        this.e.c(z);
+        this.f.c(z);
+        Object obj = this.a;
+        if (obj instanceof cjc) {
+            ((cjc) obj).c(z);
         }
-        ajcVar2.d(i);
-        if (i > 0) {
-            f = 1.0f;
-        }
-        ajcVar.d(f);
+    }
+
+    public final RectF b() {
+        cjc cjcVar = this.e;
+        RectF rectF = cjcVar.e;
+        rectF.set(cjcVar.a.a, cjcVar.b.a, cjcVar.c.a, cjcVar.d.a);
+        return rectF;
+    }
+
+    public final float c() {
+        return yze.a(this.d.a, 0.0f, 1.0f);
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.b, ((xa6) obj).b);
     }
 }

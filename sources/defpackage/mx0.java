@@ -1,107 +1,59 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-public final class mx0 extends ow0 {
-    public final byte U0;
-    public final Object V0;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class mx0 extends r32 {
+    public final byte d0;
+    public final Object e0;
 
-    public mx0(Object obj, Context context, rtb rtbVar, int i, byte b) {
-        super(i, rtbVar, context, true);
-        this.U0 = b;
-        this.V0 = obj;
+    public mx0(byte b, Context context, Object obj) {
+        super(context);
+        this.d0 = b;
+        this.e0 = obj;
     }
 
     @Override
-    public final void B(boolean z, String str) {
-        String r;
-        boolean z2;
-        switch (this.U0) {
+    public final void onMeasure(int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mx0.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.d0) {
             case 0:
-                ux0 ux0Var = (ux0) this.V0;
-                Paint paint = ux0Var.R;
-                if (z) {
-                    ux0Var.j();
-                    ow owVar = ux0Var.Z0;
-                    if (ux0Var.o()) {
-                        r = ux0Var.x0.e;
-                    } else {
-                        r = lhc.r(yg7.s1(ux0Var.I).X1(Long.valueOf(ux0Var.J)));
-                    }
-                    owVar.a(r, str);
-                    ow owVar2 = ux0Var.Z0;
-                    if (ol.B(paint.getColor()) <= 0.721f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    owVar2.b(z2, false);
-                    ux0Var.Z0.setBackgroundColor(paint.getColor());
-                    ux0Var.Y0 = str;
+                if (!((vx0) this.e0).H) {
+                    super.requestLayout();
+                    return;
                 }
-                ow owVar3 = ux0Var.Z0;
-                ux0Var.X0 = z;
-                ol.U3(owVar3, z, 1.0f, true, false);
-                invalidate();
                 return;
             default:
+                super.requestLayout();
                 return;
         }
     }
 
     @Override
-    public final void H(kw0 kw0Var) {
-        byte b = this.U0;
-        Object obj = this.V0;
-        switch (b) {
+    public final void setTranslationY(float f) {
+        switch (this.d0) {
             case 0:
-                ux0 ux0Var = (ux0) obj;
-                ux0Var.x.setWebView(kw0Var);
-                us0 us0Var = ux0Var.D0;
-                if (us0Var != null) {
-                    us0Var.k = kw0Var;
+                super.setTranslationY(f);
+                vx0 vx0Var = (vx0) this.e0;
+                wq0 wq0Var = vx0Var.o0;
+                if (wq0Var != null) {
+                    wq0Var.setTranslationY(pl.M(24.0f) + f);
                 }
-                ux0Var.o0.setWebView(kw0Var);
-                ux0Var.K();
+                FrameLayout frameLayout = vx0Var.r0;
+                if (frameLayout != null) {
+                    int currentActionBarHeight = a.getCurrentActionBarHeight() - pl.M(24.0f);
+                    int M = pl.M(70.0f) + vx0Var.n.top;
+                    frameLayout.setTranslationY(vx0Var.x.getTranslationY() + pl.W1(vx0Var.h0, currentActionBarHeight, M));
+                    return;
+                }
                 return;
             default:
-                ((r32) obj).U.setWebView(kw0Var);
+                super.setTranslationY(f);
                 return;
-        }
-    }
-
-    @Override
-    public final void I(kw0 kw0Var) {
-        switch (this.U0) {
-            case 0:
-                ux0 ux0Var = (ux0) this.V0;
-                us0 us0Var = ux0Var.D0;
-                if (us0Var != null && us0Var.k == kw0Var) {
-                    us0Var.k = null;
-                    us0Var.b();
-                }
-                ux0Var.o0.setWebView(null);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.U0) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    r32 r32Var = (r32) this.V0;
-                    if (!r32Var.c0) {
-                        r32Var.c0 = true;
-                        r32Var.J.O();
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

@@ -5,12 +5,12 @@ import android.os.Parcelable;
 public final class ked extends c4 {
     public static final Parcelable.Creator<ked> CREATOR = new jcd((byte) 12);
     public final int a;
-    public final ru2 b;
+    public final su2 b;
     public final ted c;
 
-    public ked(int i, ru2 ru2Var, ted tedVar) {
+    public ked(int i, su2 su2Var, ted tedVar) {
         this.a = i;
-        this.b = ru2Var;
+        this.b = su2Var;
         this.c = tedVar;
     }
 

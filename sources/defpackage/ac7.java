@@ -1,17 +1,42 @@
 package defpackage;
+
+import org.telegram.messenger.voip.OpusDred;
 public final class ac7 implements Runnable {
     public final byte a;
-    public final yg7 b;
-    public final int c;
+    public final boolean[] b;
+    public final Runnable[] c;
 
-    public ac7(yg7 yg7Var, int i, byte b) {
+    public ac7(boolean[] zArr, Runnable[] runnableArr, byte b) {
         this.a = b;
-        this.b = yg7Var;
-        this.c = i;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ac7.run():void");
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                OpusDred.f(zArr, runnableArr);
+                return;
+            default:
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
+        }
     }
 }

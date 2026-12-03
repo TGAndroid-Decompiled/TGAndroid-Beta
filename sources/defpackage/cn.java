@@ -1,175 +1,183 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.Components.PollVotesAlert$UserCell;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class cn extends eo {
-    public final byte b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public abstract class cn extends Drawable {
+    public final TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public CharSequence d;
+    public final ArrayList e;
+    public final ArrayList f;
+    private final Path g;
+    public final RectF h;
+    public final short i;
+    public final byte j;
+    public final short k;
+    public final float l;
+    public final float m;
+    public final k63 n;
+    public int o;
 
-    public cn(String str, byte b) {
-        super(str, (byte) 0);
-        this.b = b;
+    public cn() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.g = new Path();
+        this.h = new RectF();
+        this.i = (short) 260;
+        this.j = (byte) 14;
+        this.k = (short) 300;
+        this.l = 0.18f;
+        this.m = 0.18f;
+        this.n = k63.h;
+        this.o = 255;
+        textPaint.setTextSize(pl.M(16.0f));
     }
 
-    @Override
-    public final void b(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                dn dnVar = (dn) obj;
-                if (dnVar.e != f) {
-                    dnVar.e = f;
-                    dnVar.g.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((ImageReceiver) obj).i1 = f;
-                return;
-            case 2:
-                ((ClippingImageView) obj).setAnimationProgress(f);
-                return;
-            case 3:
-                ((PhotoViewer) obj).setAnimationValue(f);
-                return;
-            case 4:
-                ((mh3) obj).setClipProgress(f);
-                return;
-            case 5:
-                ((x21) obj).setInOutOffset(f);
-                return;
-            case 6:
-                bw1.Ed = (int) f;
-                return;
-            case 7:
-                ((ld2) obj).setTimeAlpha(f);
-                return;
-            case 8:
-                ((o87) obj).d = f;
-                return;
-            case 9:
-                ((q52) obj).b(f);
-                return;
-            case 10:
-                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
-                return;
-            case 11:
-                ((qw8) obj).setCrossfadeProgress(f);
-                return;
-            case 12:
-                r69 r69Var = (r69) obj;
-                r69Var.H = f;
-                r69Var.c();
-                r69Var.invalidateSelf();
-                return;
-            case 13:
-                r69 r69Var2 = (r69) obj;
-                r69Var2.I = f;
-                r69Var2.invalidateSelf();
-                return;
-            case 14:
-                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
-                return;
-            case 15:
-                ((SecretMediaViewer) obj).setAnimationValue(f);
-                return;
-            case 16:
-                o3a o3aVar = (o3a) obj;
-                if (o3aVar.a != f) {
-                    o3aVar.a = f;
-                    SecretMediaViewer secretMediaViewer = o3aVar.r;
-                    secretMediaViewer.R.setAlpha(f);
-                    if (o3aVar.b) {
-                        tra traVar = secretMediaViewer.R;
-                        traVar.setPivotX(traVar.getWidth());
-                        tra traVar2 = secretMediaViewer.R;
-                        traVar2.setPivotY(traVar2.getHeight());
-                        float f2 = 1.0f - f;
-                        float f3 = 1.0f - (0.1f * f2);
-                        secretMediaViewer.R.setScaleX(f3);
-                        secretMediaViewer.R.setScaleY(f3);
-                        tlc tlcVar = secretMediaViewer.P;
-                        if (tlcVar.y != f2) {
-                            tlcVar.y = f2;
-                            tlcVar.v.invalidate();
-                            return;
-                        }
-                        return;
+    public final void a(ArrayList arrayList, StaticLayout staticLayout, CharSequence charSequence, int i, int i2, Class cls, boolean z) {
+        float primaryHorizontal;
+        int lineForOffset = staticLayout.getLineForOffset(i);
+        int lineForOffset2 = staticLayout.getLineForOffset(Math.max(i, i2 - 1));
+        for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
+            int max = Math.max(i, staticLayout.getLineStart(i3));
+            int min = Math.min(i2, staticLayout.getLineEnd(i3));
+            if (min > max) {
+                this.g.reset();
+                staticLayout.getSelectionPath(max, min, this.g);
+                Path path = this.g;
+                RectF rectF = this.h;
+                path.computeBounds(rectF, true);
+                if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
+                    float primaryHorizontal2 = staticLayout.getPrimaryHorizontal(max);
+                    if (min >= staticLayout.getLineEnd(i3)) {
+                        primaryHorizontal = staticLayout.getLineRight(i3);
+                    } else {
+                        primaryHorizontal = staticLayout.getPrimaryHorizontal(min);
                     }
-                    if (o3aVar.c) {
-                        o3aVar.setTranslationY((1.0f - f) * ol.O(24.0f));
-                    }
-                    secretMediaViewer.Q.setAlpha(f);
-                    return;
+                    rectF.set(Math.min(primaryHorizontal2, primaryHorizontal), staticLayout.getLineTop(i3), Math.max(primaryHorizontal2, primaryHorizontal), staticLayout.getLineBottom(i3));
                 }
-                return;
-            case 17:
-                tqb tqbVar = (tqb) obj;
-                tqbVar.setAnimationProgress(f);
-                tqbVar.invalidate();
-                return;
-            case 18:
-                uqb uqbVar = (uqb) obj;
-                uqb.a(uqbVar, f);
-                uqbVar.invalidate();
-                return;
-            case 19:
-                srb srbVar = (srb) obj;
-                srb.a(srbVar, f);
-                srbVar.invalidate();
-                return;
-            default:
-                ((xhc) obj).C0(f);
-                return;
+                if (rectF.width() > 0.0f && rectF.height() > 0.0f) {
+                    arrayList.add(new bn(charSequence.subSequence(max, min).toString(), cls, i3, max, min, new RectF((float) Math.floor(rectF.left), staticLayout.getLineTop(i3), (float) Math.ceil(rectF.right), staticLayout.getLineBottom(i3)), z));
+                }
+            }
+        }
+    }
+
+    public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
+        int max = Math.max(0, Math.min(255, Math.round(this.o * f4)));
+        if (max <= 0) {
+            return;
+        }
+        float f5 = f - (rectF.left + 0.0f);
+        float f6 = rectF.top;
+        float f7 = f2 - f6;
+        if (i == 0) {
+            f6 -= pl.M(4.0f);
+        }
+        int lineCount = staticLayout.getLineCount() - 1;
+        float f8 = rectF.bottom;
+        if (i == lineCount) {
+            f8 += pl.M(4.0f);
+        }
+        canvas.save();
+        canvas.translate(f5, f7);
+        if (f3 != 1.0f) {
+            canvas.scale(f3, f3, rectF.centerX() + 0.0f, rectF.centerY());
+        }
+        canvas.translate(0.0f, 0.0f);
+        canvas.clipRect(rectF.left, f6, rectF.right, f8);
+        if (max < 255) {
+            if (z) {
+                int saveLayerAlpha = canvas.saveLayerAlpha(rectF.left, f6, rectF.right, f8, max, 31);
+                staticLayout.draw(canvas);
+                canvas.restoreToCount(saveLayerAlpha);
+            } else {
+                TextPaint paint = staticLayout.getPaint();
+                int alpha = paint.getAlpha();
+                paint.setAlpha((max * alpha) / 255);
+                staticLayout.draw(canvas);
+                paint.setAlpha(alpha);
+            }
+        } else {
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    public final float c(float f) {
+        if (f <= 0.0f) {
+            return 0.0f;
+        }
+        if (f >= 1.0f) {
+            return 1.0f;
+        }
+        k63 k63Var = this.n;
+        if (k63Var == null) {
+            return f;
+        }
+        return k63Var.getInterpolation(f);
+    }
+
+    public final boolean d() {
+        if (!this.f.isEmpty()) {
+            return true;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            if (((bn) arrayList.get(i)).a(uptimeMillis)) {
+                return true;
+            }
+            i++;
         }
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((dn) obj).e);
-            case 1:
-                return Float.valueOf(((ImageReceiver) obj).i1);
-            case 2:
-                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
-            case 3:
-                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
-            case 4:
-                return Float.valueOf(((mh3) obj).getClipProgress());
-            case 5:
-                return Float.valueOf(((x21) obj).inOutOffset);
-            case 6:
-                return Float.valueOf(bw1.Ed);
-            case 7:
-                return Float.valueOf(((ld2) obj).getTimeAlpha());
-            case 8:
-                return Float.valueOf(((o87) obj).d);
-            case 9:
-                return Float.valueOf(((q52) obj).d);
-            case 10:
-                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
-            case 11:
-                return Float.valueOf(((qw8) obj).T);
-            case 12:
-                return Float.valueOf(((r69) obj).H);
-            case 13:
-                return Float.valueOf(((r69) obj).I);
-            case 14:
-                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
-            case 15:
-                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
-            case 16:
-                return Float.valueOf(((o3a) obj).a);
-            case 17:
-                return Float.valueOf(((tqb) obj).s);
-            case 18:
-                return Float.valueOf(((uqb) obj).h);
-            case 19:
-                return Float.valueOf(((srb) obj).f);
-            default:
-                return Float.valueOf(((xhc) obj).u1);
-        }
+    public final void draw(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e() {
+        this.c = null;
+        this.d = null;
+        this.e.clear();
+        this.f.clear();
+    }
+
+    public final void f(android.text.StaticLayout r52, boolean r53) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn.f(android.text.StaticLayout, boolean):void");
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.o;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.o = Math.max(0, Math.min(255, i));
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

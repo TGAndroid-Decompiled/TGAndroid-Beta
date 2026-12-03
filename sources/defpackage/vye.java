@@ -1,15 +1,15 @@
 package defpackage;
 public abstract class vye {
-    public static d66 a(ju4 ju4Var) {
-        jj5 jj5Var = jj5.d;
+    public static f66 a(lu4 lu4Var) {
+        lj5 lj5Var = lj5.d;
         ?? obj = new Object();
-        obj.a = ju4Var;
-        obj.b = jj5Var;
+        obj.a = lu4Var;
+        obj.b = lj5Var;
         return obj;
     }
 
-    public static omb b(ju4 ju4Var) {
-        ju4Var.getClass();
-        return new omb(ju4Var);
+    public static pmb b(lu4 lu4Var) {
+        lu4Var.getClass();
+        return new pmb(lu4Var);
     }
 }

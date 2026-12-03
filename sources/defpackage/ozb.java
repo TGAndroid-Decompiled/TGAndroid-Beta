@@ -1,9 +1,9 @@
 package defpackage;
-public class ozb extends ey5 {
+public class ozb extends gy5 {
     public String e;
 
     @Override
-    public final ey5 s() {
+    public final gy5 s() {
         this.e = null;
         return this;
     }

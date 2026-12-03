@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class s6f {
-    public static String a(l61 l61Var) {
-        StringBuilder sb = new StringBuilder(l61Var.size());
-        for (int i = 0; i < l61Var.size(); i++) {
-            byte h = l61Var.h(i);
+    public static String a(m61 m61Var) {
+        StringBuilder sb = new StringBuilder(m61Var.size());
+        for (int i = 0; i < m61Var.size(); i++) {
+            byte h = m61Var.h(i);
             if (h != 34) {
                 if (h != 39) {
                     if (h != 92) {

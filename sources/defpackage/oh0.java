@@ -1,33 +1,19 @@
 package defpackage;
-public abstract class oh0 implements eq6 {
-    public final long a;
-    public final long b;
-    public long c;
+public abstract class oh0 extends fq6 {
+    public int[] E;
+    public final long w;
+    public final long x;
+    public bj2 y;
 
-    public oh0(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j - 1;
+    public oh0(h93 h93Var, n93 n93Var, er4 er4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(h93Var, n93Var, er4Var, i, obj, j, j2, j5, null);
+        this.w = j3;
+        this.x = j4;
     }
 
-    public final void b() {
-        long j = this.c;
-        if (j >= this.a && j <= this.b) {
-            return;
-        }
-        u95.m();
-    }
-
-    @Override
-    public final boolean next() {
-        boolean z;
-        long j = this.c + 1;
-        this.c = j;
-        if (j > this.b) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return !z;
+    public final int d(int i) {
+        int[] iArr = this.E;
+        iArr.getClass();
+        return iArr[i];
     }
 }

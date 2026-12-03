@@ -1,73 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
+import android.os.Bundle;
+import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class ib5 extends nw3 {
-    public final dd5 d0;
+import org.telegram.ui.ProfileActivity;
+public final class ib5 implements od5 {
+    public final fd5 a;
 
-    public ib5(dd5 dd5Var, LaunchActivity launchActivity, jc5 jc5Var, e eVar, rtb rtbVar) {
-        super(launchActivity, jc5Var, eVar, 5, true, rtbVar);
-        this.d0 = dd5Var;
+    public ib5(fd5 fd5Var) {
+        this.a = fd5Var;
     }
 
-    @Override
-    public final void C() {
-        this.d0.b.requestApplyInsets();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == getEditText()) {
-            canvas.save();
-            dd5 dd5Var = this.d0;
-            dd5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - dd5Var.m5.f);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    public final void a(GroupCallMessage groupCallMessage) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        r44 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
+        boolean z = Q instanceof ProfileActivity;
+        fd5 fd5Var = this.a;
+        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
+            fd5Var.dismiss();
+            return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ta4 ta4Var = this.d0.m5;
-        if (ta4Var.f == 0.0f) {
-            ta4Var.c(getMeasuredHeight());
+        int A0 = fd5Var.A0();
+        Bundle bundle = new Bundle();
+        long j = groupCallMessage.fromId;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
         } else {
-            ta4Var.a(getMeasuredHeight());
+            bundle.putLong("chat_id", -j);
         }
-    }
-
-    @Override
-    public final void r() {
-        int i;
-        if (this.e) {
-            i = Math.max(0, getEmojiPadding());
-        } else if (this.N) {
-            i = Math.max(0, getKeyboardHeight());
-        } else {
-            i = 0;
+        boolean z2 = true;
+        if (groupCallMessage.fromId == ygc.h(fd5Var.j1.a).e()) {
+            bundle.putBoolean("my_profile", true);
         }
-        n9d n9dVar = this.d0.s3;
-        if (i > 0) {
-            n9dVar.g(i);
-        } else {
-            n9dVar.i(false);
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
+            z2 = false;
         }
+        Q.presentFragment(profileActivity, false, z2);
+        fd5Var.dismiss();
     }
 }

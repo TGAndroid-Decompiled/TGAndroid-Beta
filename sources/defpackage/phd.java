@@ -6,7 +6,7 @@ import android.util.Log;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import java.io.IOException;
-public final class phd implements Continuation, wb6, js2, vse {
+public final class phd implements Continuation, yb6, ks2, vse {
     public static final phd b = new phd((byte) 0);
     public final byte a;
 
@@ -16,20 +16,20 @@ public final class phd implements Continuation, wb6, js2, vse {
 
     @Override
     public final void R(Object obj) {
-        ((a45) obj).getClass();
+        ((c45) obj).getClass();
     }
 
     @Override
-    public final Object X(rn2 rn2Var) {
+    public final Object X(sn2 sn2Var) {
         switch (this.a) {
             case 2:
-                ok7 ok7Var = (ok7) rn2Var.b(ok7.class);
+                pk7 pk7Var = (pk7) sn2Var.b(pk7.class);
                 synchronized (gpf.class) {
                     gpf.a(new Object());
                 }
                 return new Object();
             default:
-                return new zoa((Context) rn2Var.b(Context.class));
+                return new apa((Context) sn2Var.b(Context.class));
         }
     }
 

@@ -1,75 +1,137 @@
 package defpackage;
 
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class r9c implements iic {
+public final class r9c implements View.OnClickListener {
     public final byte a;
-    public final y9c b;
+    public final z9c b;
 
-    public r9c(y9c y9cVar, byte b) {
+    public r9c(z9c z9cVar, byte b) {
         this.a = b;
-        this.b = y9cVar;
+        this.b = z9cVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String M0;
-        String str;
+    public final void onClick(View view) {
+        boolean z;
         byte b = this.a;
-        y9c y9cVar = this.b;
+        z9c z9cVar = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                kfc kfcVar = (kfc) obj2;
-                String[] strArr = y9cVar.Z1;
-                arrayList.add(bec.D(null));
-                kfcVar.G = true;
-                kfcVar.V();
-                String str2 = y9cVar.V1;
-                if (str2 != null) {
-                    M0 = o9c.z0(o9c.E0(str2, null, null));
-                } else {
-                    M0 = of6.M0(2131754983, null);
+                z9cVar.dismiss();
+                return;
+            case 1:
+                z9cVar.dismiss();
+                return;
+            case 2:
+                z9cVar.dismiss();
+                return;
+            case 3:
+                CharSequence charSequence = z9cVar.T1;
+                if (charSequence != null) {
+                    z9cVar.U1.a(charSequence);
                 }
-                arrayList.add(s9c.i(3, "", M0, null, null));
-                arrayList.add(w9c.i(4, y9cVar.R1, y9cVar.b2, new znb(y9cVar, kfcVar, (byte) 5), new jq8(y9cVar, (byte) 1), null));
-                StringBuilder sb = new StringBuilder();
-                sb.append(o9c.E0(y9cVar.W1, null, null));
-                if (y9cVar.X1 == 1 || strArr == null) {
-                    str = "";
-                } else {
-                    str = z00.k(new StringBuilder(" ("), strArr[y9cVar.X1], ")");
-                }
-                sb.append(str);
-                arrayList.add(s9c.i(5, "", o9c.z0(sb.toString()), null, new q9c(y9cVar, (byte) 4)));
-                arrayList.add(w9c.i(6, y9cVar.T1, false, null, new jq8(y9cVar, (byte) 1), null));
-                kfcVar.U();
-                arrayList.add(bec.D(null));
-                kfcVar.V();
-                arrayList.add(bec.c(1, 2131232111, of6.M0(2131743599, null)));
-                kfcVar.U();
+                z9cVar.dismiss();
                 return;
             default:
-                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                y9cVar.c2 = -1;
-                a61 a61Var = y9cVar.Q1;
-                a61Var.setLoading(false);
-                if (tL_error != null) {
-                    np8.u(y9cVar.E, y9cVar.H0, tL_error, false);
-                    a61Var.setText(of6.M0(2131747545, null));
-                    a61Var.setOnClickListener(new q9c(y9cVar, (byte) 0));
-                    return;
-                } else if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
-                    y9cVar.T1 = s87.h0(tL_messages_translateResult.result.get(0), false);
-                    y9cVar.S1 = false;
-                    y9cVar.a2.O(true);
-                    return;
-                } else {
-                    a61Var.setText(of6.M0(2131747545, null));
-                    a61Var.setOnClickListener(new q9c(y9cVar, (byte) 1));
-                    return;
+                final z9c z9cVar2 = this.b;
+                dy5 I = dy5.I(z9cVar2.c, z9cVar2.H0, view);
+                I.i0 = pl.M(450.0f);
+                int i = 0;
+                I.t = false;
+                I.j0 = true;
+                ScrollView scrollView = new ScrollView(z9cVar2.getContext());
+                LinearLayout linearLayout = new LinearLayout(z9cVar2.getContext());
+                linearLayout.setOrientation(1);
+                scrollView.addView(linearLayout);
+                I.q(scrollView);
+                for (int i2 = 0; i2 < z9cVar2.Y1.length; i2++) {
+                    if (z9cVar2.X1 == i2) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    z9cVar2.T0(I, linearLayout, z, z9cVar2.Z1[i2], new oi7(z9cVar2, i2, (byte) 25));
                 }
+                View j8Var = new j8(z9cVar2.getContext(), z9cVar2.H0);
+                j8Var.setTag(2131296439, 1);
+                linearLayout.addView(j8Var, sye.o(-1, 8));
+                ArrayList n = zac.n(null);
+                ArrayList m = zac.m();
+                if (!TextUtils.isEmpty(z9cVar2.W1)) {
+                    z9cVar2.T0(I, linearLayout, true, p9c.z0(p9c.E0(z9cVar2.W1, null, null)), null);
+                }
+                int size = n.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    int i4 = i3 + 1;
+                    final sac sacVar = (sac) n.get(i3);
+                    if (!TextUtils.equals(sacVar.a, z9cVar2.W1)) {
+                        z9cVar2.T0(I, linearLayout, false, sacVar.b, new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                sac sacVar2 = sacVar;
+                                z9c z9cVar3 = z9cVar2;
+                                switch (b2) {
+                                    case 0:
+                                        z9cVar3.U0();
+                                        String str = sacVar2.a;
+                                        z9cVar3.W1 = str;
+                                        p9c.J0(str);
+                                        z9cVar3.V0();
+                                        return;
+                                    default:
+                                        z9cVar3.U0();
+                                        String str2 = sacVar2.a;
+                                        z9cVar3.W1 = str2;
+                                        p9c.J0(str2);
+                                        z9cVar3.V0();
+                                        return;
+                                }
+                            }
+                        });
+                    }
+                    i3 = i4;
+                }
+                View j8Var2 = new j8(z9cVar2.getContext(), z9cVar2.H0);
+                j8Var2.setTag(2131296439, 1);
+                linearLayout.addView(j8Var2, sye.o(-1, 8));
+                int size2 = m.size();
+                while (i < size2) {
+                    Object obj = m.get(i);
+                    i++;
+                    final sac sacVar2 = (sac) obj;
+                    z9cVar2.T0(I, linearLayout, TextUtils.equals(sacVar2.a, z9cVar2.W1), sacVar2.b, new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            sac sacVar22 = sacVar2;
+                            z9c z9cVar3 = z9cVar2;
+                            switch (b2) {
+                                case 0:
+                                    z9cVar3.U0();
+                                    String str = sacVar22.a;
+                                    z9cVar3.W1 = str;
+                                    p9c.J0(str);
+                                    z9cVar3.V0();
+                                    return;
+                                default:
+                                    z9cVar3.U0();
+                                    String str2 = sacVar22.a;
+                                    z9cVar3.W1 = str2;
+                                    p9c.J0(str2);
+                                    z9cVar3.V0();
+                                    return;
+                            }
+                        }
+                    });
+                }
+                I.c0();
+                return;
         }
     }
 }

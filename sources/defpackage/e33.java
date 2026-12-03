@@ -1,176 +1,152 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class e33 extends lz0 {
-    public final vz5 O1;
-    public final ArrayList P1;
-    public final boolean Q1;
-    public final boolean R1;
-    public final boolean S1;
-    public boolean T1;
-    public TLRPC.Peer U1;
-    public TLRPC.InputPeer V1;
-    public final e W1;
-    public final long X1;
+public final class e33 extends lc9 {
+    public final f33 c;
 
-    public e33(e eVar, ArrayList arrayList, long j, vz5 vz5Var) {
-        super(eVar, false);
+    public e33(f33 f33Var) {
+        this.c = f33Var;
+    }
+
+    @Override
+    public final boolean D(pd9 pd9Var) {
+        if (pd9Var.f == 3) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        f33 f33Var = this.c;
+        if (f33Var.Q1) {
+            return f33Var.P1.size() + 3;
+        }
+        if (f33Var.R1) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i != 0) {
+            if (i == 1) {
+                return 1;
+            }
+            if (i == 2) {
+                return 2;
+            }
+            return 3;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        TLObject M0;
+        String str;
         boolean z;
-        String a0;
-        boolean z2;
-        String a02;
-        TLRPC.Chat M0 = yg7.s1(this.a).M0(Long.valueOf(-j));
-        this.W1 = eVar;
-        this.X1 = j;
-        this.q1 = 0.26f;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        this.P1 = arrayList2;
-        this.O1 = vz5Var;
-        boolean W = ne2.W(M0);
-        this.S1 = W;
-        this.U1 = (TLRPC.Peer) arrayList2.get(0);
-        if (arrayList2.size() > 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.Q1 = z;
-        this.R1 = ne2.w(14, M0);
-        Context context = this.b.getContext();
-        this.b.addView(new tb((byte) 10, context, this), sye.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(ol.o());
-        if (W) {
-            a0 = of6.a0(null, null, 2131743093, new Object[0]);
-        } else {
-            a0 = of6.a0(null, null, 2131742962, new Object[0]);
-        }
-        textView.setText(a0);
-        uub.X(textView, wtb.Ji, null);
-        int M = ol.M(8.0f);
-        int i = wtb.Fi;
-        int w0 = wtb.w0(null, i, false);
-        int i2 = wtb.d6;
-        int o = lo2.o(wtb.w0(null, i2, false), 120);
-        eg0 i0 = wtb.i0(M, M, M, M, w0, o, o);
-        qub M2 = uub.M(i);
-        qub g = uub.g(i2, 120);
-        textView.setBackground(i0);
-        uub.j(textView, i0, M2, g, null);
-        this.b.addView(textView, sye.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(17);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(ol.o());
-        if (W) {
-            z2 = false;
-            a02 = of6.a0(null, null, 2131743100, new Object[0]);
-        } else {
-            z2 = false;
-            a02 = of6.a0(null, null, 2131742979, new Object[0]);
-        }
-        textView2.setText(a02);
-        textView2.setLetterSpacing(0.025f);
-        uub.X(textView2, i, null);
-        int M3 = ol.M(8.0f);
-        int o2 = lo2.o(wtb.w0(null, i, z2), 120);
-        eg0 i02 = wtb.i0(M3, M3, M3, M3, 0, o2, o2);
-        qub g2 = uub.g(i, 120);
-        textView2.setBackground(i02);
-        uub.j(textView2, i02, null, g2, null);
-        this.b.addView(textView2, sye.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) {
-            public final e33 b;
-
-            {
-                this.b = this;
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        boolean z2 = true;
+        if (i2 == 3) {
+            f33 f33Var = this.c;
+            TLRPC.Peer peer = (TLRPC.Peer) f33Var.P1.get(i - 3);
+            long C1 = u87.C1(peer);
+            int i3 = (C1 > 0L ? 1 : (C1 == 0L ? 0 : -1));
+            int i4 = f33Var.a;
+            if (i3 > 0) {
+                M0 = ah7.s1(i4).X1(Long.valueOf(C1));
+                str = qf6.M0(2131742985, null);
+            } else {
+                M0 = ah7.s1(i4).M0(Long.valueOf(-C1));
+                str = null;
             }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                e33 e33Var = this.b;
-                switch (b) {
-                    case 0:
-                        e33Var.V1 = yg7.s1(e33Var.a).j1(s87.B1(e33Var.U1));
-                        e33Var.dismiss();
-                        return;
-                    default:
-                        e33Var.V1 = yg7.s1(e33Var.a).j1(s87.B1(e33Var.U1));
-                        e33Var.T1 = true;
-                        e33Var.dismiss();
-                        return;
-                }
-            }
-        });
-        textView2.setOnClickListener(new View.OnClickListener(this) {
-            public final e33 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                e33 e33Var = this.b;
-                switch (b) {
-                    case 0:
-                        e33Var.V1 = yg7.s1(e33Var.a).j1(s87.B1(e33Var.U1));
-                        e33Var.dismiss();
-                        return;
-                    default:
-                        e33Var.V1 = yg7.s1(e33Var.a).j1(s87.B1(e33Var.U1));
-                        e33Var.T1 = true;
-                        e33Var.dismiss();
-                        return;
-                }
-            }
-        });
-        lc9 lc9Var = this.j1;
-        int i3 = this.s0;
-        lc9Var.setPadding(i3, 0, i3, ol.M(120.0f));
-        this.j1.setOnItemClickListener(new u(this, (byte) 18));
-        F();
-        R0();
-    }
-
-    @Override
-    public final kc9 B0(lc9 lc9Var) {
-        return new d33(this);
-    }
-
-    @Override
-    public final void E() {
-        super.E();
-        TLRPC.InputPeer inputPeer = this.V1;
-        if (inputPeer != null) {
-            boolean z = true;
-            if (this.P1.size() <= 1) {
+            wg5 wg5Var = (wg5) view;
+            if (i != b() - 1) {
+                z = true;
+            } else {
                 z = false;
             }
-            this.O1.a(inputPeer, z, this.T1, false);
+            wg5Var.e(M0, null, str, z);
+            if (peer != f33Var.U1) {
+                z2 = false;
+            }
+            wg5Var.c(z2, false);
+        } else if (i2 == 2) {
+            hj5 hj5Var = (hj5) view;
+            hj5Var.setTextSize(15.0f);
+            hj5Var.setPadding(0, 0, 0, pl.M(2.0f));
+            hj5Var.setText(qf6.M0(2131743079, null).replace(":", ""));
+        } else if (i2 == 1) {
+            ((grb) view).setText(pl.G2(pl.P2(qf6.M0(2131743066, null), wtb.L6, 0, new ce2(this, (byte) 21), null), true, pl.M(1.0f), pl.M(1.0f)));
         }
     }
 
     @Override
-    public final CharSequence E0() {
-        if (this.S1) {
-            return of6.M0(2131744546, null);
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        String a0;
+        String a02;
+        Context context = viewGroup.getContext();
+        f33 f33Var = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    boolean z = f33Var.S1;
+                    ?? u1Var = new u1((byte) 5, context, false);
+                    u1Var.setOrientation(1);
+                    ?? imageView = new ImageView(context);
+                    imageView.setAutoRepeat(true);
+                    imageView.f(2131624325, 112, 112, null);
+                    imageView.d();
+                    u1Var.addView(imageView, sye.t(112, 112, 49, 0, 24, 0, 0));
+                    TextView textView = new TextView(context);
+                    textView.setTypeface(pl.o());
+                    if (z) {
+                        a0 = qf6.a0(null, null, 2131744544, new Object[0]);
+                    } else {
+                        a0 = qf6.a0(null, null, 2131744541, new Object[0]);
+                    }
+                    textView.setText(a0);
+                    textView.setTextSize(1, 20.0f);
+                    uub.X(textView, wtb.G6, null);
+                    u1Var.addView(textView, sye.t(-2, -2, 1, 0, 14, 0, 7));
+                    TextView textView2 = new TextView(context);
+                    textView2.setTextSize(1, 14.0f);
+                    textView2.setGravity(1);
+                    uub.X(textView2, wtb.j5, null);
+                    if (z) {
+                        a02 = qf6.a0(null, null, 2131743094, new Object[0]);
+                    } else {
+                        a02 = qf6.a0(null, null, 2131742969, new Object[0]);
+                    }
+                    textView2.setText(a02);
+                    textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
+                    u1Var.addView(textView2, sye.t(-2, -2, 1, 28, 0, 28, 17));
+                    frameLayout = u1Var;
+                } else {
+                    frameLayout = new wg5(context, 1, 0, false);
+                }
+            } else {
+                frameLayout = new hj5(context, 22);
+            }
+        } else {
+            grb grbVar = new grb(context);
+            uub.h(wtb.a7, f33Var.H0, grbVar);
+            grbVar.setTopPadding(17);
+            grbVar.setBottomPadding(17);
+            frameLayout = grbVar;
         }
-        return of6.M0(2131744543, null);
+        frameLayout.setLayoutParams(new bd9(-1, -2));
+        return new pd9(frameLayout);
     }
 }

@@ -7,7 +7,7 @@ public abstract class xdf {
     public static final zqe a(ore oreVar) {
         long j;
         try {
-            wjc d = oreVar.d();
+            xjc d = oreVar.d();
             if (d != null) {
                 try {
                     byte b = d.b;
@@ -50,7 +50,7 @@ public abstract class xdf {
                         if (c <= 1000) {
                             b(b, c);
                             int i2 = (int) c;
-                            pib[] pibVarArr = new pib[i2];
+                            qib[] qibVarArr = new qib[i2];
                             zqe zqeVar = null;
                             int i3 = 0;
                             while (i3 < c) {
@@ -58,15 +58,15 @@ public abstract class xdf {
                                 if (zqeVar != null && a.compareTo(zqeVar) <= 0) {
                                     throw new IOException("Keys in CBOR Map not in strictly ascending natural order:\nPrevious key: " + zqeVar.toString() + "\nCurrent key: " + a.toString());
                                 }
-                                pibVarArr[i3] = new pib(a, a(oreVar), false, (byte) 19);
+                                qibVarArr[i3] = new qib(a, a(oreVar), false, (byte) 19);
                                 i3++;
                                 zqeVar = a;
                             }
                             TreeMap treeMap = new TreeMap();
                             while (i < i2) {
-                                pib pibVar = pibVarArr[i];
-                                if (!treeMap.containsKey((zqe) pibVar.b)) {
-                                    treeMap.put((zqe) pibVar.b, (zqe) pibVar.c);
+                                qib qibVar = qibVarArr[i];
+                                if (!treeMap.containsKey((zqe) qibVar.b)) {
+                                    treeMap.put((zqe) qibVar.b, (zqe) qibVar.c);
                                     i++;
                                 } else {
                                     throw new IOException("Attempted to add duplicate key to canonical CBOR Map.");
@@ -103,20 +103,20 @@ public abstract class xdf {
                 if (j >= 24) {
                     return;
                 }
-                throw new IOException(np8.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
+                throw new IOException(op8.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
             case 25:
                 if (j < 256) {
-                    throw new IOException(np8.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
+                    throw new IOException(op8.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
                 }
                 return;
             case 26:
                 if (j < 65536) {
-                    throw new IOException(np8.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
+                    throw new IOException(op8.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
                 }
                 return;
             case 27:
                 if (j < 4294967296L) {
-                    throw new IOException(np8.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
+                    throw new IOException(op8.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
                 }
                 return;
             default:

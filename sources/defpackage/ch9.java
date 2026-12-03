@@ -1,71 +1,73 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ch9 extends eh9 implements i83 {
-    public final s4a f;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class ch9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final fbc h;
+    public final em4 i;
+    public int j;
+    public long k;
 
-    public ch9(cr4 cr4Var, is5 is5Var, s4a s4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(cr4Var, is5Var, s4aVar, arrayList, arrayList2, arrayList3);
-        this.f = s4aVar;
+    public ch9(fbc fbcVar, uga ugaVar, em4 em4Var) {
+        double d = ugaVar.d;
+        double d2 = ugaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = ugaVar.f * 1000;
+        this.h = fbcVar;
+        this.i = em4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    @Override
-    public final boolean H() {
-        return this.f.j();
-    }
-
-    @Override
-    public final long Q() {
-        return this.f.d;
-    }
-
-    @Override
-    public final long W(long j) {
-        return this.f.e(j);
-    }
-
-    @Override
-    public final long Y(long j, long j2) {
-        return this.f.c(j, j2);
-    }
-
-    @Override
-    public final long f(long j) {
-        return this.f.h(j);
-    }
-
-    @Override
-    public final long k(long j, long j2) {
-        return this.f.f(j, j2);
-    }
-
-    @Override
-    public final long l(long j, long j2) {
-        return this.f.d(j, j2);
-    }
-
-    @Override
-    public final long o(long j, long j2) {
-        s4a s4aVar = this.f;
-        if (s4aVar.f != null) {
-            return -9223372036854775807L;
+    public final int a() {
+        int max;
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        long c = s4aVar.c(j, j2) + s4aVar.d(j, j2);
-        return (s4aVar.f(c, j) + s4aVar.h(c)) - s4aVar.i;
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        if (size == this.e) {
+            max = Math.min(100, i + currentTimeMillis);
+        } else {
+            max = Math.max(0, i - currentTimeMillis);
+        }
+        if (this.j != max) {
+            this.j = max;
+            this.k = System.currentTimeMillis();
+        }
+        return max;
     }
 
-    @Override
-    public final w79 v(long j) {
-        return this.f.i(this, j);
-    }
-
-    @Override
-    public final long w(long j, long j2) {
-        return this.f.g(j, j2);
-    }
-
-    @Override
-    public final i83 b() {
-        return this;
+    public final void b(b90 b90Var, TaskCompletionSource taskCompletionSource) {
+        boolean z;
+        String str = "Sending report through Google DataTransport: " + b90Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        if (SystemClock.elapsedRealtime() - this.d < 2000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h.a(new na0(null, b90Var.a, wr8.c, null), new ig(this, taskCompletionSource, z, b90Var, (byte) 6));
     }
 }

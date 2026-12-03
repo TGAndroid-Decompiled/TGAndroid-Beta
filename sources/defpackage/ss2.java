@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Shader;
-public final class ss2 extends ps2 {
-    public final cia d;
-    public final cia e;
+public final class ss2 extends qs2 {
+    public int d;
+    public boolean e;
+    public final byte f;
 
-    public ss2() {
+    public ss2(byte b) {
         super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new cia(tileMode);
-        this.e = new cia(tileMode);
+        this.f = b;
     }
 
     @Override
-    public final void F(Canvas canvas, s1d s1dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(s1dVar.k, s1dVar);
-        Bitmap bitmap = s1dVar.h;
-        cia ciaVar = this.d;
-        boolean c = f | ciaVar.c(bitmap);
-        Bitmap d = s1dVar.d();
-        cia ciaVar2 = this.e;
-        boolean c2 = c | ciaVar2.c(d);
-        BitmapShader bitmapShader = ciaVar.d;
-        Matrix matrix = s1dVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        ciaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ciaVar.d, new ComposeShader(ciaVar2.d, ((cia) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+    public final void F(Canvas canvas, t1d t1dVar) {
+        switch (this.f) {
+            case 0:
+                h(canvas, t1dVar, t1dVar.b(), -16777216);
+                return;
+            default:
+                h(canvas, t1dVar, t1dVar.e(), t1dVar.j);
+                return;
         }
-        c(canvas, s1dVar);
+    }
+
+    public final void h(Canvas canvas, t1d t1dVar, int i, int i2) {
+        f(t1dVar.k, t1dVar);
+        Paint paint = (Paint) this.a;
+        Shader shader = paint.getShader();
+        BitmapShader bitmapShader = ((dia) this.b).d;
+        if (shader != bitmapShader) {
+            paint.setShader(bitmapShader);
+        }
+        if (!this.e || this.d != i2) {
+            this.e = true;
+            this.d = i2;
+            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+        }
+        paint.setColor(i);
+        c(canvas, t1dVar);
     }
 }

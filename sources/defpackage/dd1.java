@@ -1,28 +1,16 @@
 package defpackage;
-
-import android.text.TextPaint;
-public final class dd1 implements jxc {
+public final class dd1 implements hdb, jd1 {
     public final byte a;
-    public final TextPaint b;
+    public final fd1 b;
 
-    public dd1(TextPaint textPaint, byte b) {
+    public dd1(fd1 fd1Var, byte b) {
         this.a = b;
-        this.b = textPaint;
-    }
-
-    public final float a(CharSequence charSequence) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-            case 0:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-            default:
-                return textPaint.measureText(charSequence, 0, charSequence.length());
-        }
+        this.b = fd1Var;
     }
 
     @Override
-    public final void b(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
+    public final long get() {
+        byte b = this.a;
+        return this.b.r();
     }
 }

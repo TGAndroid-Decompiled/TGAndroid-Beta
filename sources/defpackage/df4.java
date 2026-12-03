@@ -1,25 +1,42 @@
 package defpackage;
 
+import android.net.Uri;
+import androidx.core.content.FileProvider;
 import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class df4 implements il2 {
-    public final File a;
-    public final eea b;
-    public final AtomicBoolean c;
+import java.io.IOException;
+import java.util.HashMap;
+public final class df4 {
+    public final String a;
+    public final HashMap b = new HashMap();
 
-    public df4(File file, eea eeaVar) {
-        eeaVar.getClass();
-        this.a = file;
-        this.b = eeaVar;
-        this.c = new AtomicBoolean(false);
+    public df4(String str) {
+        this.a = str;
     }
 
-    public static java.lang.Object a(defpackage.df4 r7, defpackage.xy2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.df4.a(df4, xy2):java.lang.Object");
-    }
-
-    @Override
-    public final void close() {
-        this.c.set(true);
+    public final File a(Uri uri) {
+        String encodedPath = uri.getEncodedPath();
+        int indexOf = encodedPath.indexOf(47, 1);
+        if (indexOf != -1) {
+            String decode = Uri.decode(encodedPath.substring(1, indexOf));
+            String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
+            File file = (File) this.b.get(decode);
+            if (file != null) {
+                File file2 = new File(file, decode2);
+                try {
+                    File canonicalFile = file2.getCanonicalFile();
+                    if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
+                        return canonicalFile;
+                    }
+                    throw new SecurityException("Resolved path jumped beyond configured root");
+                } catch (IOException unused) {
+                    pf6.h(file2, "Failed to resolve canonical path for ");
+                    return null;
+                }
+            }
+            pf6.h(uri, "Unable to find configured root for ");
+            return null;
+        }
+        pf6.h(uri, "Unable to find path from root: ");
+        return null;
     }
 }

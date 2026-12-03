@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import j$.util.Objects;
 import java.util.ArrayList;
-public class AnimatedPhoneNumberEditText extends zj5 {
+public class AnimatedPhoneNumberEditText extends bk5 {
     public static final int c2 = 0;
     public final ArrayList Q1;
     public final ArrayList R1;
@@ -17,12 +17,12 @@ public class AnimatedPhoneNumberEditText extends zj5 {
     public ObjectAnimator T1;
     public float U1;
     public String V1;
-    public final fn W1;
+    public final gn W1;
     public final ArrayList X1;
     public final ArrayList Y1;
     public Boolean Z1;
     public String a2;
-    public ce7 b2;
+    public ie7 b2;
 
     public AnimatedPhoneNumberEditText(Context context) {
         super(context);
@@ -30,7 +30,7 @@ public class AnimatedPhoneNumberEditText extends zj5 {
         this.R1 = new ArrayList();
         this.S1 = new TextPaint(1);
         this.V1 = "";
-        this.W1 = new fn(this, (byte) 0);
+        this.W1 = new gn(this, (byte) 0);
         this.X1 = new ArrayList();
         this.Y1 = new ArrayList();
     }
@@ -51,7 +51,7 @@ public class AnimatedPhoneNumberEditText extends zj5 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((mva) obj).d();
+            ((nva) obj).d();
         }
         if (!z) {
             super.setHintText(str);
@@ -86,7 +86,7 @@ public class AnimatedPhoneNumberEditText extends zj5 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ((mva) obj).d();
+                ((nva) obj).d();
             }
             arrayList2.clear();
             this.Z1 = Boolean.valueOf(z);
@@ -106,7 +106,7 @@ public class AnimatedPhoneNumberEditText extends zj5 {
         }
         if (isEmpty) {
             int length = str2.length();
-            ce7 ce7Var = new ce7(this, z, str, (byte) 5);
+            ie7 ie7Var = new ie7(this, z, str, (byte) 5);
             Runnable runnable = this.b2;
             if (runnable != null) {
                 removeCallbacks(runnable);
@@ -119,21 +119,21 @@ public class AnimatedPhoneNumberEditText extends zj5 {
                 } else {
                     f = 1.0f;
                 }
-                mva mvaVar = new mva(Integer.valueOf(i2), this.W1);
+                nva nvaVar = new nva(Integer.valueOf(i2), this.W1);
                 float f3 = f2 * 100.0f;
-                nva nvaVar = new nva(f3);
-                nvaVar.b(500.0f);
-                nvaVar.a(1.0f);
-                nvaVar.i = f3;
-                mvaVar.m = nvaVar;
-                mvaVar.b = 100.0f * f;
-                mvaVar.c = true;
-                arrayList2.add(mvaVar);
+                ova ovaVar = new ova(f3);
+                ovaVar.b(500.0f);
+                ovaVar.a(1.0f);
+                ovaVar.i = f3;
+                nvaVar.m = ovaVar;
+                nvaVar.b = 100.0f * f;
+                nvaVar.c = true;
+                arrayList2.add(nvaVar);
                 arrayList.add(Float.valueOf(f));
-                postDelayed(new c1(mvaVar, (byte) 16), i2 * 5);
+                postDelayed(new c1(nvaVar, (byte) 16), i2 * 5);
             }
-            this.b2 = ce7Var;
-            postDelayed(ce7Var, (length * 5) + 150);
+            this.b2 = ie7Var;
+            postDelayed(ie7Var, (length * 5) + 150);
         }
     }
 

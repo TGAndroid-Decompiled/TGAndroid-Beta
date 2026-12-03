@@ -163,7 +163,7 @@ public abstract class nfd extends sad implements List, RandomAccess, j$.util.Lis
             }
             return new kfd(this, i);
         }
-        xt3.g(maf.c(i, size, "index"));
+        yt3.g(maf.c(i, size, "index"));
         return null;
     }
 }

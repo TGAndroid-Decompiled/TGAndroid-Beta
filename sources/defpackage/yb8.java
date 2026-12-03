@@ -1,29 +1,56 @@
 package defpackage;
-public final class yb8 implements zr7 {
-    public final int a;
-    public final pic b;
-    public final zr7[] c;
 
-    public yb8(int i, pic picVar, zr7[] zr7VarArr) {
-        this.a = i;
-        this.b = picVar;
-        this.c = zr7VarArr;
+import android.app.Activity;
+public final class yb8 implements qic {
+    public final byte a;
+    public final String[] b;
+    public final Activity c;
+    public final qic d;
+
+    public yb8(String[] strArr, Activity activity, qic qicVar, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = qicVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ds7.s5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                pic picVar = this.b;
-                if (picVar != null) {
-                    picVar.a(iArr);
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        qic qicVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        int[] iArr = (int[]) obj;
+        switch (b) {
+            case 0:
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
                 }
-                ds7.e().n(this.c[0], i3);
-            }
+                qicVar.a(Boolean.valueOf(z));
+                return;
+            default:
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length2) {
+                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                            i2++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                qicVar.a(Boolean.valueOf(z));
+                return;
         }
     }
 }

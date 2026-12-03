@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_iv;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class lx1 implements pic {
+public final class lx1 implements View.OnLongClickListener {
     public final byte a;
     public final ChatActivityEnterView b;
 
@@ -13,23 +12,20 @@ public final class lx1 implements pic {
     }
 
     @Override
-    public final void a(Object obj) {
+    public final boolean onLongClick(View view) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
                 int i = ChatActivityEnterView.Y7;
-                chatActivityEnterView.x0((Canvas) obj, false);
-                return;
-            case 1:
-                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
-                return;
+                return chatActivityEnterView.j1(view);
             default:
-                CharSequence charSequence = (CharSequence) obj;
                 int i2 = ChatActivityEnterView.Y7;
-                chatActivityEnterView.F0.setText(charSequence);
-                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
-                return;
+                wy1 wy1Var = chatActivityEnterView.F0;
+                if (wy1Var != null && wy1Var.length() > 0) {
+                    return chatActivityEnterView.j1(view);
+                }
+                return false;
         }
     }
 }

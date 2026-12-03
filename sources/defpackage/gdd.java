@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.Bundle;
 public interface gdd {
-    void f(ru2 ru2Var);
+    void f(su2 su2Var);
 
     void g1(Bundle bundle);
 

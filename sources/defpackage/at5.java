@@ -1,6 +1,6 @@
 package defpackage;
 public interface at5 {
-    kr7 b();
+    void a(int i);
 
-    boolean isActive();
+    void b(float f);
 }

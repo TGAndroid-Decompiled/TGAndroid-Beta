@@ -1,44 +1,46 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class x3c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class x3c extends FrameLayout implements ptb {
+    public boolean a;
+    public bf0 b;
+    public TextView c;
+    public TextView d;
 
-    public x3c(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        } else {
-            str3 = str2;
-        }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = ig4.p(str, "!", str2);
-            return;
-        }
-        nf6.i(ig4.y("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.c9));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof x3c) {
-            x3c x3cVar = (x3c) obj;
-            if (this.a.equals(x3cVar.a) && this.b.equals(x3cVar.b)) {
-                return true;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(pl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, wtb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        bf0 bf0Var = this.b;
+        if (bf0Var != null) {
+            try {
+                if (bf0Var.getImageReceiver() != null && (bf0Var.getImageReceiver().t() instanceof kr4)) {
+                    ((kr4) bf0Var.getImageReceiver().t()).a(wtb.w0(null, wtb.c9, false));
+                    bf0Var.invalidate();
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
             }
-            return false;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

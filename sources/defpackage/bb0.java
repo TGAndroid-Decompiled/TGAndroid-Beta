@@ -1,54 +1,84 @@
 package defpackage;
 
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
-public final class bb0 {
+import java.util.ArrayList;
+public final class bb0 extends gi6 {
     public final long a;
+    public final long b;
+    public final x80 c;
+    public final Integer d;
+    public final String e;
+    public final ArrayList f;
 
-    public bb0(long j) {
+    public bb0(long j, long j2, x80 x80Var, Integer num, String str, ArrayList arrayList) {
+        y39 y39Var = y39.a;
         this.a = j;
-    }
-
-    public static bb0 a(BufferedReader bufferedReader) {
-        bb0 bb0Var;
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    if (jsonReader.peek() == JsonToken.STRING) {
-                        bb0Var = new bb0(Long.parseLong(jsonReader.nextString()));
-                    } else {
-                        bb0Var = new bb0(jsonReader.nextLong());
-                    }
-                    return bb0Var;
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
-        }
+        this.b = j2;
+        this.c = x80Var;
+        this.d = num;
+        this.e = str;
+        this.f = arrayList;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof gi6) {
+                bb0 bb0Var = (bb0) ((gi6) obj);
+                if (this.a == bb0Var.a && this.b == bb0Var.b && this.c.equals(bb0Var.c)) {
+                    Integer num = bb0Var.d;
+                    Integer num2 = this.d;
+                    if (num2 == null) {
+                        if (num != null) {
+                            return false;
+                        }
+                    } else if (!num2.equals(num)) {
+                        return false;
+                    }
+                    String str = bb0Var.e;
+                    String str2 = this.e;
+                    if (str2 == null) {
+                        if (str != null) {
+                            return false;
+                        }
+                    } else if (!str2.equals(str)) {
+                        return false;
+                    }
+                    if (this.f.equals(bb0Var.f)) {
+                        Object obj2 = y39.a;
+                        if (obj2.equals(obj2)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        if ((obj instanceof bb0) && this.a == ((bb0) obj).a) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
+        int hashCode;
         long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+        long j2 = this.b;
+        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        int i = 0;
+        Integer num = this.d;
+        if (num == null) {
+            hashCode = 0;
+        } else {
+            hashCode = num.hashCode();
+        }
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        String str = this.e;
+        if (str != null) {
+            i = str.hashCode();
+        }
+        return ((((i2 ^ i) * 1000003) ^ this.f.hashCode()) * 1000003) ^ y39.a.hashCode();
     }
 
     public final String toString() {
-        return my6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + y39.a + "}";
     }
 }

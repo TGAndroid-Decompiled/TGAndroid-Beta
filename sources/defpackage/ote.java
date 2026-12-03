@@ -5,10 +5,10 @@ public final class ote {
     public final cse c;
     public final oze d;
 
-    public ote(gea geaVar) {
-        this.a = (i4f) geaVar.a;
-        this.b = (qse) geaVar.b;
-        this.c = (cse) geaVar.c;
-        this.d = (oze) geaVar.d;
+    public ote(hea heaVar) {
+        this.a = (i4f) heaVar.a;
+        this.b = (qse) heaVar.b;
+        this.c = (cse) heaVar.c;
+        this.d = (oze) heaVar.d;
     }
 }

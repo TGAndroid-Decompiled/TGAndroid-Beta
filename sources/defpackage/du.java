@@ -2,206 +2,156 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-import android.view.View;
+import android.text.TextUtils;
+import android.widget.Toast;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.c;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class du implements Runnable {
-    public final byte a;
-    public final Object b;
+import org.telegram.ui.o;
+public final class du implements RequestDelegate {
+    public final byte a = 6;
+    public final int b;
     public final Object c;
-    public final int d;
+    public final Object d;
     public final Object e;
     public final Object f;
-    public final Object h;
-    public final Object n;
+    public final Object g;
 
-    public du(pd pdVar, j11 j11Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
-        this.a = (byte) 8;
-        this.e = pdVar;
-        this.f = j11Var;
-        this.c = tLObject;
-        this.d = i;
-        this.b = activity;
-        this.h = tL_inputGroupCallSlug;
-        this.n = tL_error;
+    public du(int i, boolean[] zArr, File file, TL_phone.setCallRating setcallrating, ArrayList arrayList, Activity activity) {
+        this.b = i;
+        this.c = zArr;
+        this.d = file;
+        this.e = setcallrating;
+        this.f = arrayList;
+        this.g = activity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.du.run():void");
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.g;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                pl.e3(new eu((o) obj5, this.b, (iu) obj4, tLObject, (String) obj3, (cu) obj2, (TLRPC.TL_messages_getWebPage) obj, (byte) 0));
+                return;
+            case 1:
+                cg5 cg5Var = (cg5) obj;
+                pl.e3(new eu(tLObject, (qd) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (stb) obj2, cg5Var));
+                return;
+            case 2:
+                String str = LaunchActivity.C1;
+                pl.e3(new eu((LaunchActivity) obj5, tLObject, this.b, (sl3) obj4, (e) obj2, (TLRPC.User) obj, (String) obj3));
+                return;
+            case 3:
+                pl.e3(new yk0(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (ar8) obj3, (dj0) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj, (byte) 4));
+                return;
+            case 4:
+                Context context = (Context) obj5;
+                stb stbVar = (stb) obj4;
+                byte[] bArr = (byte[]) obj3;
+                e eVar = (e) obj2;
+                zo9 zo9Var = (zo9) obj;
+                if (tLObject != null) {
+                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
+                        pl.e3(new yc7((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, stbVar, bArr, eVar, zo9Var, (byte) 26));
+                        return;
+                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
+                        pl.f3(new pg9(eVar, context, stbVar, zo9Var, (byte) 0), 200L);
+                        return;
+                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                        pl.f3(new q49(eVar, i, zo9Var, (byte) 2), 200L);
+                        return;
+                    } else {
+                        return;
+                    }
+                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                    pl.f3(new pg9(eVar, context, stbVar, zo9Var, (byte) 1), 200L);
+                    return;
+                } else {
+                    return;
+                }
+            case 5:
+                pl.e3(new eu((dda) obj5, tLObject, (TLRPC.InputFile) obj4, (TLRPC.TL_inputMediaUploadedDocument) obj2, (pca) obj, this.b, (String) obj3, (byte) 17));
+                return;
+            default:
+                boolean[] zArr = (boolean[]) obj5;
+                File file = (File) obj4;
+                TL_phone.setCallRating setcallrating = (TL_phone.setCallRating) obj3;
+                ArrayList arrayList = (ArrayList) obj2;
+                Activity activity = (Activity) obj;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    ah7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                }
+                if (zArr[0] && file.exists() && setcallrating.rating < 4) {
+                    dda.S(k5.a(ygc.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
+                    Toast.makeText(activity, qf6.M0(2131752575, null), 1).show();
+                    return;
+                }
+                return;
+        }
     }
 
-    public du(pd pdVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
-        this.a = (byte) 18;
-        this.e = pdVar;
-        this.c = tLObject;
-        this.d = i;
-        this.f = document;
-        this.b = tL_error;
-        this.h = obj;
-        this.n = tL_stickers_addStickerToSet;
+    public du(qd qdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, stb stbVar, cg5 cg5Var) {
+        this.c = qdVar;
+        this.d = context;
+        this.b = i;
+        this.e = exportgroupcallinvite;
+        this.f = stbVar;
+        this.g = cg5Var;
     }
 
-    public du(ow0 ow0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, kw0 kw0Var, mw0 mw0Var) {
-        this.a = (byte) 1;
-        this.e = ow0Var;
-        this.b = str;
-        this.c = tLObject;
-        this.f = tL_error;
-        this.d = i;
-        this.h = kw0Var;
-        this.n = mw0Var;
+    public du(dda ddaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, pca pcaVar, int i, String str) {
+        this.c = ddaVar;
+        this.d = inputFile;
+        this.f = tL_inputMediaUploadedDocument;
+        this.g = pcaVar;
+        this.b = i;
+        this.e = str;
     }
 
-    public du(zk6 zk6Var, String str, ej0 ej0Var, List list, String str2, String str3, int i) {
-        this.a = (byte) 13;
-        this.e = zk6Var;
-        this.b = str;
-        this.f = ej0Var;
-        this.c = list;
-        this.h = str2;
-        this.n = str3;
-        this.d = i;
-    }
-
-    public du(k57 k57Var, int i, ArrayList arrayList, zl6 zl6Var, TLRPC.TL_error tL_error, TLObject tLObject, yg7 yg7Var) {
-        this.a = (byte) 14;
-        this.e = k57Var;
-        this.d = i;
-        this.f = arrayList;
-        this.b = zl6Var;
-        this.h = tL_error;
-        this.c = tLObject;
-        this.n = yg7Var;
-    }
-
-    public du(zr7 zr7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
-        this.a = b;
-        this.e = zr7Var;
-        this.c = tLObject;
-        this.f = obj;
-        this.h = tLObject2;
-        this.n = obj2;
-        this.d = i;
-        this.b = str;
-    }
-
-    public du(qla qlaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, rtb rtbVar, e eVar) {
-        this.a = (byte) 16;
-        this.e = qlaVar;
-        this.d = i;
-        this.b = str;
-        this.f = tL_starGiftCollection;
+    public du(Context context, stb stbVar, byte[] bArr, e eVar, zo9 zo9Var, int i) {
         this.c = context;
-        this.h = rtbVar;
-        this.n = eVar;
+        this.d = stbVar;
+        this.e = bArr;
+        this.f = eVar;
+        this.g = zo9Var;
+        this.b = i;
     }
 
-    public du(Object obj, int i, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.d = i;
-        this.f = obj2;
-        this.c = obj3;
-        this.b = obj4;
-        this.h = obj5;
-        this.n = obj6;
+    public du(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, ar8 ar8Var, dj0 dj0Var, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+        this.c = eVar;
+        this.d = tL_inputStorePaymentPremiumSubscription;
+        this.e = ar8Var;
+        this.f = dj0Var;
+        this.b = i;
+        this.g = tL_payments_canPurchaseStore;
     }
 
-    public du(Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.f = obj2;
-        this.d = i;
-        this.c = obj3;
-        this.b = obj4;
-        this.h = obj5;
-        this.n = obj6;
+    public du(o oVar, int i, iu iuVar, String str, cu cuVar, TLRPC.TL_messages_getWebPage tL_messages_getWebPage) {
+        this.c = oVar;
+        this.b = i;
+        this.d = iuVar;
+        this.e = str;
+        this.f = cuVar;
+        this.g = tL_messages_getWebPage;
     }
 
-    public du(TLObject tLObject, pd pdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, rtb rtbVar, ag5 ag5Var) {
-        this.a = (byte) 2;
-        this.c = tLObject;
-        this.e = pdVar;
-        this.f = context;
-        this.d = i;
-        this.b = exportgroupcallinvite;
-        this.h = rtbVar;
-        this.n = ag5Var;
-    }
-
-    public du(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, po1 po1Var) {
-        this.a = (byte) 5;
-        this.e = tL_error;
-        this.c = tLObject;
-        this.f = arrayList;
-        this.d = i;
-        this.b = atomicInteger;
-        this.h = arrayList2;
-        this.n = po1Var;
-    }
-
-    public du(c cVar, wtc wtcVar, uu2 uu2Var, ArrayList arrayList, ArrayList arrayList2, int i, qtc qtcVar) {
-        this.a = (byte) 4;
-        this.e = cVar;
-        this.f = wtcVar;
-        this.c = uu2Var;
-        this.b = arrayList;
-        this.h = arrayList2;
-        this.d = i;
-        this.n = qtcVar;
-    }
-
-    public du(LaunchActivity launchActivity, TLObject tLObject, int i, rl3 rl3Var, e eVar, TLRPC.User user, String str) {
-        this.a = (byte) 10;
-        this.e = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.f = rl3Var;
-        this.h = eVar;
-        this.n = user;
-        this.b = str;
-    }
-
-    public du(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, pd pdVar, nk5 nk5Var, String str) {
-        this.a = (byte) 12;
-        this.e = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.h = pdVar;
-        this.n = nk5Var;
-        this.b = str;
-    }
-
-    public du(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, nk5 nk5Var, int i, String str) {
-        this.a = (byte) 11;
-        this.e = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.h = tL_inputInvoiceSlug;
-        this.n = nk5Var;
-        this.d = i;
-        this.b = str;
-    }
-
-    public du(ProfileActivity profileActivity, View view, String str, int i, boolean[] zArr, String[] strArr, String str2) {
-        this.a = (byte) 15;
-        this.e = profileActivity;
-        this.f = view;
-        this.b = str;
-        this.d = i;
-        this.c = zArr;
-        this.h = strArr;
-        this.n = str2;
+    public du(LaunchActivity launchActivity, int i, sl3 sl3Var, e eVar, TLRPC.User user, String str) {
+        this.c = launchActivity;
+        this.b = i;
+        this.d = sl3Var;
+        this.f = eVar;
+        this.g = user;
+        this.e = str;
     }
 }

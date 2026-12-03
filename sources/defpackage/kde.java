@@ -38,7 +38,7 @@ public abstract class kde extends a3e {
                 Class.forName(cls.getName(), true, cls.getClassLoader());
                 kdeVar = (kde) map.get(cls);
             } catch (ClassNotFoundException e) {
-                xt3.f("Class initialization cannot fail.", e);
+                yt3.f("Class initialization cannot fail.", e);
                 return null;
             }
         }
@@ -49,10 +49,10 @@ public abstract class kde extends a3e {
                     map.put(cls, kdeVar2);
                     return kdeVar2;
                 }
-                jnb.c();
+                knb.c();
                 return null;
             } catch (InstantiationException e2) {
-                bqa.k(e2);
+                cqa.k(e2);
                 return null;
             }
         }
@@ -63,13 +63,13 @@ public abstract class kde extends a3e {
         try {
             return method.invoke(kdeVar, objArr);
         } catch (IllegalAccessException e) {
-            qkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
+            rkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
             return null;
         } catch (InvocationTargetException e2) {
             Throwable cause = e2.getCause();
             if (!(cause instanceof RuntimeException)) {
                 if (!(cause instanceof Error)) {
-                    qkc.f("Unexpected exception thrown by generated accessor method.", cause);
+                    rkc.f("Unexpected exception thrown by generated accessor method.", cause);
                     return null;
                 }
                 throw ((Error) cause);
@@ -90,7 +90,7 @@ public abstract class kde extends a3e {
             if (e >= 0) {
                 return e;
             }
-            jnb.g(cn9.k(e, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(e, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & Integer.MAX_VALUE;
@@ -100,7 +100,7 @@ public abstract class kde extends a3e {
                 this.zzd = (this.zzd & Integer.MIN_VALUE) | e2;
                 return e2;
             }
-            jnb.g(cn9.k(e2, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(e2, "serialized size must be non-negative, was "));
             return 0;
         }
         return i;
@@ -114,7 +114,7 @@ public abstract class kde extends a3e {
             if (e >= 0) {
                 return e;
             }
-            jnb.g(cn9.k(e, "serialized size must be non-negative, was "));
+            knb.g(ep9.j(e, "serialized size must be non-negative, was "));
             return 0;
         }
         int i = this.zzd & Integer.MAX_VALUE;
@@ -126,7 +126,7 @@ public abstract class kde extends a3e {
             this.zzd = (this.zzd & Integer.MIN_VALUE) | e2;
             return e2;
         }
-        jnb.g(cn9.k(e2, "serialized size must be non-negative, was "));
+        knb.g(ep9.j(e2, "serialized size must be non-negative, was "));
         return 0;
     }
 

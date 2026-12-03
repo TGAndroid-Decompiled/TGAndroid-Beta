@@ -1,40 +1,40 @@
 package defpackage;
+public final class x23 {
+    public final byte a;
+    public final String b;
+    public final String c;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-public final class x23 extends c4 {
-    public static final Parcelable.Creator<x23> CREATOR = new e41((byte) 11);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final ResultReceiver f;
-
-    public x23(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = resultReceiver;
+    public x23(String str, String str2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                u2f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                this.b = str;
+                this.c = (str2 == null || str2.length() <= 0) ? null : str2;
+                return;
+            default:
+                this.b = str;
+                this.c = str2;
+                if (str.length() > 0) {
+                    return;
+                }
+                pf6.i("userId should not be empty");
+                throw null;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.b(parcel, 2, this.b);
-        v4f.b(parcel, 3, this.c);
-        v4f.l(parcel, 4, this.d);
-        v4f.l(parcel, 5, this.e);
-        v4f.k(parcel, 6, this.f, i);
-        v4f.s(parcel, r);
+    public final String toString() {
+        switch (this.a) {
+            case 3:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public x23(String str, String str2, byte b, boolean z) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
     }
 }

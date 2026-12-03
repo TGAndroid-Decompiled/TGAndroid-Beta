@@ -1,96 +1,57 @@
 package defpackage;
-
-import android.os.Build;
 public final class nb0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte e;
+    public final bj2 f;
 
-    public nb0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
+    public nb0(String str, String str2, String str3, String str4, int i, bj2 bj2Var) {
         if (str != null) {
-            this.b = i2;
-            this.c = j;
-            this.d = j2;
-            this.e = z;
-            this.f = i3;
+            this.a = str;
             if (str2 != null) {
+                this.b = str2;
                 if (str3 != null) {
-                    return;
+                    this.c = str3;
+                    if (str4 != null) {
+                        this.d = str4;
+                        this.e = i;
+                        this.f = bj2Var;
+                        return;
+                    }
+                    h7d.j("Null installUuid");
+                    throw null;
                 }
-                g7d.j("Null modelClass");
+                h7d.j("Null versionName");
                 throw null;
             }
-            g7d.j("Null manufacturer");
+            h7d.j("Null versionCode");
             throw null;
         }
-        g7d.j("Null model");
+        h7d.j("Null appIdentifier");
         throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof nb0) {
-                nb0 nb0Var = (nb0) obj;
-                if (this.a == nb0Var.a) {
-                    String str = Build.MODEL;
-                    if (str.equals(str) && this.b == nb0Var.b && this.c == nb0Var.c && this.d == nb0Var.d && this.e == nb0Var.e && this.f == nb0Var.f) {
-                        String str2 = Build.MANUFACTURER;
-                        if (str2.equals(str2)) {
-                            String str3 = Build.PRODUCT;
-                            if (str3.equals(str3)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof nb0) {
+            nb0 nb0Var = (nb0) obj;
+            if (this.a.equals(nb0Var.a) && this.b.equals(nb0Var.b) && this.c.equals(nb0Var.c) && this.d.equals(nb0Var.d) && this.e == nb0Var.e && this.f == nb0Var.f) {
+                return true;
             }
             return false;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.c;
-        long j2 = this.d;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.e) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return z00.k(sb, Build.PRODUCT, "}");
+        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
     }
 }

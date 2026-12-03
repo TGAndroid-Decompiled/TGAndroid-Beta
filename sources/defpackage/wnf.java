@@ -5,7 +5,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-public final class wnf extends hdf implements ScheduledFuture, ub6, Future {
+public final class wnf extends hdf implements ScheduledFuture, wb6, Future {
     public final cnf c;
     public final ScheduledFuture d;
 

@@ -1,3 +1,4 @@
 package defpackage;
-public final class xn5 extends yn5 {
+public interface xn5 {
+    void c(int i);
 }

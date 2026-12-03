@@ -3,19 +3,19 @@ package defpackage;
 import j$.util.Objects;
 import java.util.HashMap;
 public final class uxb extends wxb {
-    public final se9 e;
-    public final se9 f;
+    public final te9 e;
+    public final te9 f;
     public final int[] g;
     public final int[] h;
-    public final ms5 i;
+    public final os5 i;
 
-    public uxb(se9 se9Var, se9 se9Var2, int[] iArr) {
+    public uxb(te9 te9Var, te9 te9Var2, int[] iArr) {
         boolean z;
         int i;
         int i2;
-        se9 se9Var3 = se9Var;
-        int i3 = se9Var3.d;
-        int i4 = se9Var3.d;
+        te9 te9Var3 = te9Var;
+        int i3 = te9Var3.d;
+        int i4 = te9Var3.d;
         int i5 = 1;
         if (i3 == iArr.length) {
             z = true;
@@ -28,10 +28,10 @@ public final class uxb extends wxb {
         for (int i6 = 0; i6 < iArr.length; i6++) {
             this.h[iArr[i6]] = i6;
         }
-        fs5 p = is5.p();
+        hs5 p = ks5.p();
         int i7 = 0;
         while (i7 < i4) {
-            vxb vxbVar = (vxb) se9Var3.get(i7);
+            vxb vxbVar = (vxb) te9Var3.get(i7);
             if (i4 > i5 && Objects.equals(vxbVar.a, vxb.p)) {
                 vxb vxbVar2 = new vxb();
                 i = i7;
@@ -45,15 +45,15 @@ public final class uxb extends wxb {
             }
             p.c(vxbVar);
             i7 = i + 1;
-            se9Var3 = se9Var;
+            te9Var3 = te9Var;
             i4 = i2;
             i5 = 1;
         }
         this.e = p.f();
-        fs5 p2 = is5.p();
-        HashMap hashMap = new HashMap(tze.a(se9Var2.d));
-        for (int i8 = 0; i8 < se9Var2.d; i8++) {
-            txb txbVar = (txb) se9Var2.get(i8);
+        hs5 p2 = ks5.p();
+        HashMap hashMap = new HashMap(tze.a(te9Var2.d));
+        for (int i8 = 0; i8 < te9Var2.d; i8++) {
+            txb txbVar = (txb) te9Var2.get(i8);
             if (txbVar.b == null) {
                 txb txbVar2 = new txb();
                 Object obj = txbVar.a;
@@ -73,7 +73,7 @@ public final class uxb extends wxb {
             }
         }
         this.f = p2.f();
-        this.i = ms5.b(hashMap);
+        this.i = os5.b(hashMap);
     }
 
     @Override
@@ -101,11 +101,11 @@ public final class uxb extends wxb {
         if (p()) {
             return -1;
         }
-        se9 se9Var = this.e;
+        te9 te9Var = this.e;
         if (z) {
-            return this.g[se9Var.d - 1];
+            return this.g[te9Var.d - 1];
         }
-        return se9Var.d - 1;
+        return te9Var.d - 1;
     }
 
     @Override

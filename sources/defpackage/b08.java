@@ -1,39 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-public final class b08 extends rc9 {
-    public final Context c;
-    public final d08 d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class b08 extends View {
+    public final Paint a;
+    public float b;
 
-    public b08(d08 d08Var, Context context) {
-        this.d = d08Var;
-        this.c = context;
+    public b08(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(pl.M(2.0f));
     }
 
     @Override
-    public final void t(od9 od9Var, int i) {
-        float f;
-        c08 c08Var = (c08) od9Var.a;
-        ViewGroup.LayoutParams layoutParams = c08Var.getLayoutParams();
-        d08 d08Var = this.d;
-        layoutParams.height = ((d08Var.getHeight() - d08Var.getPaddingTop()) - d08Var.getPaddingBottom()) / 2;
-        zb8 zb8Var = d08Var.i3;
-        if (zb8Var != null) {
-            c08Var.a = zb8Var.b(i);
-            c08Var.invalidate();
-            if (d08Var.h3 == i) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            c08Var.b = f;
-            c08Var.invalidate();
-        }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + pl.M(pl.T1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + pl.M(pl.T1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + pl.M(pl.T1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + pl.M(pl.T1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + pl.M(pl.T1(-5.33f, 0.0f, this.b)), paint);
     }
 
-    @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
-        return new od9(new c08(this.d, this.c));
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

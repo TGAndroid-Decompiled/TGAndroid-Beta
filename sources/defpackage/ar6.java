@@ -1,155 +1,67 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.media.AudioRecord;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class ar6 implements Runnable {
-    public final byte a;
-    public final MediaController b;
+import android.os.Handler;
+import android.os.Message;
+import android.os.SystemClock;
+import android.view.Surface;
+public final class ar6 implements Handler.Callback {
+    public final Handler a;
+    public final br6 b;
 
-    public ar6(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public ar6(br6 br6Var, jq6 jq6Var) {
+        this.b = br6Var;
+        Handler q = hic.q(this);
+        this.a = q;
+        jq6Var.m(this, q);
+    }
+
+    public final void a(long j) {
+        boolean z;
+        Surface surface;
+        br6 br6Var = this.b;
+        qib qibVar = br6Var.c1;
+        if (this == br6Var.Q1 && br6Var.c0 != null) {
+            if (j == Long.MAX_VALUE) {
+                br6Var.M0 = true;
+                return;
+            }
+            try {
+                br6Var.I0(j);
+                imc imcVar = br6Var.L1;
+                if (!imcVar.equals(imc.d) && !imcVar.equals(br6Var.M1)) {
+                    br6Var.M1 = imcVar;
+                    qibVar.u(imcVar);
+                }
+                br6Var.O0.e++;
+                wkc wkcVar = br6Var.f1;
+                if (wkcVar.e != 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                wkcVar.e = 3;
+                wkcVar.k.getClass();
+                wkcVar.g = hic.T(SystemClock.elapsedRealtime());
+                if (z && (surface = br6Var.v1) != null) {
+                    qibVar.t(surface);
+                    br6Var.y1 = true;
+                }
+                br6Var.n0(j);
+            } catch (g84 e) {
+                br6Var.N0 = e;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    mediaController.B1 = (char) 48000;
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 1280;
-                    }
-                    mediaController.A1 = minBufferSize;
-                    while (i < 5) {
-                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(mediaController.A1);
-                        allocateDirect.order(ByteOrder.nativeOrder());
-                        mediaController.y1.add(allocateDirect);
-                        i++;
-                    }
-                    return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                try {
-                    mediaController.q0 = yg7.e1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.r0 = yg7.e1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.s0 = yg7.e1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.t0 = yg7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (d21.a) {
-                            ue4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e2) {
-                    ue4.g(e2, true);
-                }
-                try {
-                    xr6 xr6Var = new xr6(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(xr6Var, 32);
-                        return;
-                    }
-                    return;
-                } catch (Exception e3) {
-                    ue4.g(e3, true);
-                    return;
-                }
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
-                while (i < 4) {
-                    ds7.f(i).a(mediaController, 143);
-                    ds7.f(i).a(mediaController, 136);
-                    ds7.f(i).a(mediaController, 1);
-                    ds7.f(i).a(mediaController, 7);
-                    ds7.f(i).a(mediaController, 42);
-                    ds7.f(i).a(mediaController, 74);
-                    ds7.f(i).a(mediaController, 33);
-                    ds7.f(i).a(mediaController, 247);
-                    ds7.e().a(mediaController, 288);
-                    i++;
-                }
-                return;
-            case 3:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                return;
-            case 4:
-                ConcurrentHashMap concurrentHashMap5 = MediaController.W1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap6 = MediaController.W1;
-                mediaController.P();
-                return;
-            case 6:
-                ConcurrentHashMap concurrentHashMap7 = MediaController.W1;
-                mediaController.M1 = null;
-                ds7.f(mediaController.i1).k(157, Integer.valueOf(mediaController.h1));
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap8 = MediaController.W1;
-                mediaController.a0(true);
-                mediaController.f1 = new AudioRecord(0, mediaController.B1, 16, 2, mediaController.A1);
-                System.currentTimeMillis();
-                mediaController.m1 = 0;
-                mediaController.w1 = 0L;
-                mediaController.z1.rewind();
-                mediaController.f1.startRecording();
-                mediaController.N1.c(mediaController.P1);
-                ds7.f(mediaController.i1).k(160, new Object[0]);
-                return;
+    public final boolean handleMessage(Message message) {
+        if (message.what != 0) {
+            return false;
         }
+        int i = message.arg1;
+        int i2 = message.arg2;
+        String str = hic.a;
+        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
+        return true;
     }
 }

@@ -1,123 +1,56 @@
 package defpackage;
+public final class rz0 {
+    public final int a;
+    public int b;
+    public int c;
+    public long d;
+    public final boolean e;
+    public final d38 f;
+    public final d38 g;
+    public int h;
+    public int i;
 
-import android.os.SystemClock;
-public final class rz0 implements iw7 {
-    public long a;
-    public long b;
-    public Object c;
-    public Object d;
-
-    public rz0(long j, int i) {
-        boolean z;
-        if (((uj) this.c) == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.p(z);
-        this.a = j;
-        this.b = j + i;
+    public rz0(d38 d38Var, d38 d38Var2, boolean z) {
+        this.g = d38Var;
+        this.f = d38Var2;
+        this.e = z;
+        d38Var2.N(12);
+        this.a = d38Var2.E();
+        d38Var.N(12);
+        this.i = d38Var.E();
+        pre.a("first_chunk must be 1", d38Var.m() == 1);
+        this.b = -1;
     }
 
-    @Override
-    public final j4a D() {
-        boolean z;
-        if (this.a != -1) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean a() {
+        long C;
+        int i;
+        int i2 = this.b + 1;
+        this.b = i2;
+        if (i2 == this.a) {
+            return false;
         }
-        v2f.p(z);
-        return new nd0((ym4) this.c, this.a, (byte) 1);
-    }
-
-    public final wc4 a(int i, long j) {
-        boolean z;
-        String str;
-        boolean z2;
-        if (j != 0 && j == this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        for (int i2 : (int[]) this.d) {
-            if (i2 == i) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            z |= z2;
-        }
-        wc4 wc4Var = (wc4) this.c;
+        boolean z = this.e;
+        d38 d38Var = this.f;
         if (z) {
-            str = "opened";
+            C = d38Var.G();
         } else {
-            str = "neighbour";
+            C = d38Var.C();
         }
-        return new wc4(wc4Var.a, wc4Var.b, str);
-    }
-
-    public final void b(Exception exc) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (((Exception) this.c) == null) {
-            this.c = exc;
-        }
-        if (this.a == -9223372036854775807L) {
-            ((j50) ((ic3) this.d).r).getClass();
-            synchronized (h50.s) {
-                if (h50.u > 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
+        this.d = C;
+        if (this.b == this.h) {
+            d38 d38Var2 = this.g;
+            this.c = d38Var2.E();
+            d38Var2.O(4);
+            int i3 = this.i - 1;
+            this.i = i3;
+            if (i3 > 0) {
+                i = d38Var2.E() - 1;
+            } else {
+                i = -1;
             }
-            if (!z) {
-                this.a = 200 + elapsedRealtime;
-            }
+            this.h = i;
         }
-        long j = this.a;
-        if (j != -9223372036854775807L && elapsedRealtime >= j) {
-            Exception exc2 = (Exception) this.c;
-            if (exc2 != exc) {
-                exc2.addSuppressed(exc);
-            }
-            Exception exc3 = (Exception) this.c;
-            this.c = null;
-            this.a = -9223372036854775807L;
-            this.b = -9223372036854775807L;
-            throw exc3;
-        }
-        this.b = elapsedRealtime + 50;
-    }
-
-    @Override
-    public final long o(bd3 bd3Var) {
-        long j = this.b;
-        if (j < 0) {
-            return -1L;
-        }
-        long j2 = -(j + 2);
-        this.b = -1L;
-        return j2;
-    }
-
-    @Override
-    public final void p0(long j) {
-        long[] jArr = (long[]) ((m17) this.d).b;
-        this.b = jArr[gic.f(jArr, j, true)];
-    }
-
-    public rz0(Object obj, Object obj2, long j, long j2) {
-        this.c = obj;
-        this.d = obj2;
-        this.a = j;
-        this.b = j2;
-    }
-
-    public rz0(ic3 ic3Var) {
-        this.d = ic3Var;
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+        return true;
     }
 }

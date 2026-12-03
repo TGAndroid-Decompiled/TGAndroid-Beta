@@ -1,33 +1,33 @@
 package defpackage;
-public enum f1c extends p2c {
+public enum f1c extends q2c {
     public f1c() {
-        super("AttributeValue_singleQuoted", 38);
+        super("AttributeValue_doubleQuoted", 37);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        String g = jl1Var.g(p2c.F0);
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        String g = kl1Var.g(q2c.G0);
         int length = g.length();
-        uzb uzbVar = zzbVar.i;
+        uzb uzbVar = a0cVar.i;
         if (length > 0) {
             uzbVar.w(g);
         } else {
             uzbVar.j = true;
         }
-        char d = jl1Var.d();
+        char d = kl1Var.d();
         if (d != 0) {
-            if (d != 65535) {
+            if (d != '\"') {
                 if (d != '&') {
-                    if (d != '\'') {
-                        zzbVar.i.v(d);
-                        return;
-                    } else {
-                        zzbVar.c = p2c.e0;
+                    if (d != 65535) {
+                        a0cVar.i.v(d);
                         return;
                     }
+                    a0cVar.l(this);
+                    a0cVar.c = q2c.a;
+                    return;
                 }
-                int[] c = zzbVar.c('\'', true);
-                uzb uzbVar2 = zzbVar.i;
+                int[] c = a0cVar.c('\"', true);
+                uzb uzbVar2 = a0cVar.i;
                 if (c != null) {
                     uzbVar2.x(c);
                     return;
@@ -36,11 +36,10 @@ public enum f1c extends p2c {
                     return;
                 }
             }
-            zzbVar.l(this);
-            zzbVar.c = p2c.a;
+            a0cVar.c = q2c.e0;
             return;
         }
-        zzbVar.m(this);
-        zzbVar.i.v((char) 65533);
+        a0cVar.m(this);
+        a0cVar.i.v((char) 65533);
     }
 }

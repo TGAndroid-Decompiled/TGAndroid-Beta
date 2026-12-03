@@ -1,35 +1,29 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.TLRPC;
 public final class iya implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final q0b b;
+    public final TLRPC.TL_payments_paymentResult c;
 
-    public iya(p0b p0bVar, Runnable runnable, j11 j11Var, TwoStepVerificationActivity twoStepVerificationActivity) {
-        this.a = (byte) 0;
-        this.b = runnable;
-        this.c = j11Var;
-        this.d = twoStepVerificationActivity;
+    public iya(q0b q0bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
+        this.a = b;
+        this.b = q0bVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iya.run():void");
-    }
-
-    public iya(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
-
-    public iya(Object obj, Object obj2, Runnable runnable, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = runnable;
+        byte b = this.a;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        q0b q0bVar = this.b;
+        switch (b) {
+            case 0:
+                ah7.s1(q0bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                return;
+            default:
+                ah7.s1(q0bVar.a).Z3(tL_payments_paymentResult.updates, false);
+                return;
+        }
     }
 }

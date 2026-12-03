@@ -7,7 +7,7 @@ public class g9d extends y9f {
     public final WindowInsetsController a;
     public final Window b;
 
-    public g9d(Window window, xt8 xt8Var) {
+    public g9d(Window window, yt8 yt8Var) {
         this.a = window.getInsetsController();
         this.b = window;
     }

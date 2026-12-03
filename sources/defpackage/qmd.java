@@ -23,14 +23,14 @@ public enum qmd {
 
     static {
         qmd[] values;
-        wp wpVar = new wp((byte) 19, false);
-        wpVar.c = new Object[8];
-        wpVar.b = 0;
+        xp xpVar = new xp((byte) 19, false);
+        xpVar.c = new Object[8];
+        xpVar.b = 0;
         for (qmd qmdVar : values()) {
             Integer valueOf = Integer.valueOf(qmdVar.a);
-            Object[] objArr = (Object[]) wpVar.c;
+            Object[] objArr = (Object[]) xpVar.c;
             int length = objArr.length;
-            int i = (wpVar.b + 1) << 1;
+            int i = (xpVar.b + 1) << 1;
             if (i > length) {
                 if (i > length) {
                     length = length + (length >> 1) + 1;
@@ -40,18 +40,18 @@ public enum qmd {
                     }
                 }
                 objArr = Arrays.copyOf(objArr, length);
-                wpVar.c = objArr;
+                xpVar.c = objArr;
             }
-            int i2 = wpVar.b;
+            int i2 = xpVar.b;
             int i3 = i2 << 1;
             objArr[i3] = valueOf;
             objArr[i3 + 1] = qmdVar;
-            wpVar.b = i2 + 1;
+            xpVar.b = i2 + 1;
         }
-        sqd sqdVar = (sqd) wpVar.d;
+        sqd sqdVar = (sqd) xpVar.d;
         if (sqdVar == null) {
-            ztd c2 = ztd.c(wpVar.b, (Object[]) wpVar.c, wpVar);
-            sqd sqdVar2 = (sqd) wpVar.d;
+            ztd c2 = ztd.c(xpVar.b, (Object[]) xpVar.c, xpVar);
+            sqd sqdVar2 = (sqd) xpVar.d;
             if (sqdVar2 == null) {
                 c = c2;
                 return;

@@ -8,14 +8,14 @@ public abstract class u2f {
         if (z) {
             return;
         }
-        nf6.i(str);
+        pf6.i(str);
     }
 
     public static void b(boolean z) {
         if (z) {
             return;
         }
-        yf8.d();
+        zf8.d();
     }
 
     public static void c(boolean z, String str, Object... objArr) {
@@ -37,8 +37,8 @@ public abstract class u2f {
             String name = handler.getLooper().getThread().getName();
             int length = String.valueOf(name).length();
             StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
-            my6.u(sb, "Must be called on ", name, " thread, but got ", str);
-            qkc.g(sb, ".");
+            x07.u(sb, "Must be called on ", name, " thread, but got ", str);
+            rkc.g(sb, ".");
         }
     }
 
@@ -46,48 +46,48 @@ public abstract class u2f {
         if (Looper.getMainLooper() == Looper.myLooper()) {
             return;
         }
-        jnb.g(str);
+        knb.g(str);
     }
 
     public static void f(String str) {
         if (!TextUtils.isEmpty(str)) {
             return;
         }
-        nf6.i("Given String is empty or null");
+        pf6.i("Given String is empty or null");
     }
 
     public static void g(String str, String str2) {
         if (!TextUtils.isEmpty(str)) {
             return;
         }
-        nf6.i(str2);
+        pf6.i(str2);
     }
 
     public static void h(Object obj) {
         if (obj != null) {
             return;
         }
-        g7d.j("null reference");
+        h7d.j("null reference");
     }
 
     public static void i(Object obj, String str) {
         if (obj != null) {
             return;
         }
-        g7d.j(str);
+        h7d.j(str);
     }
 
     public static void j(String str, boolean z) {
         if (z) {
             return;
         }
-        jnb.g(str);
+        knb.g(str);
     }
 
     public static void k(boolean z) {
         if (z) {
             return;
         }
-        jnb.c();
+        knb.c();
     }
 }

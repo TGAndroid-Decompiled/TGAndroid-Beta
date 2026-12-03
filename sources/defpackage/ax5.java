@@ -1,172 +1,89 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ax5 extends kc9 {
-    public final gx5 c;
+public final class ax5 extends whc {
+    public float f;
+    public float h;
+    public final Paint n;
+    public float r;
+    public ys9 s;
+    public final ix5 w;
 
-    public ax5(gx5 gx5Var) {
-        this.c = gx5Var;
+    public ax5(ix5 ix5Var, Context context) {
+        super(ix5Var, context);
+        this.w = ix5Var;
+        this.n = new Paint();
     }
 
     @Override
-    public final boolean D(od9 od9Var) {
-        int i = od9Var.f;
-        if (i == 3 || i == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final TLObject E(int i) {
-        gx5 gx5Var = this.c;
-        if (gx5Var.c2 != null) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) gx5Var.d2.get(i - gx5Var.O1);
-            boolean D = uh3.D(dialog.id);
-            int i2 = gx5Var.a;
-            if (D) {
-                return yg7.s1(i2).X1(Long.valueOf(dialog.id));
-            }
-            return yg7.s1(i2).M0(Long.valueOf(-dialog.id));
-        }
-        return (TLObject) gx5Var.U1.get(i - gx5Var.O1);
-    }
-
-    @Override
-    public final int b() {
-        return this.c.S1;
-    }
-
-    @Override
-    public final int d(int i) {
-        gx5 gx5Var = this.c;
-        if (i == gx5Var.N1) {
-            return 1;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        if (i >= gx5Var.O1 && i < gx5Var.P1) {
-            return 3;
-        }
-        if (i == gx5Var.R1) {
-            return 4;
-        }
-        if (i == gx5Var.Q1) {
-            return 5;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(od9 od9Var, int i) {
-        long j;
-        boolean z;
-        long j2;
-        boolean z2;
-        int i2 = od9Var.f;
-        View view = od9Var.a;
-        if (i2 != 2) {
-            if (i2 == 3) {
-                ug5 ug5Var = (ug5) view;
-                TLObject E = E(i);
-                Object object = ug5Var.getObject();
-                if (object instanceof TLRPC.User) {
-                    j = ((TLRPC.User) object).id;
-                } else if (object instanceof TLRPC.Chat) {
-                    j = -((TLRPC.Chat) object).id;
-                } else {
-                    j = 0;
-                }
-                gx5 gx5Var = this.c;
-                boolean z3 = false;
-                if (i != gx5Var.P1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ug5Var.e(E, null, null, z);
-                if (E instanceof TLRPC.User) {
-                    j2 = ((TLRPC.User) E).id;
-                } else if (E instanceof TLRPC.Chat) {
-                    j2 = -((TLRPC.Chat) E).id;
-                } else {
-                    j2 = 0;
-                }
-                if (j2 != 0) {
-                    zl6 zl6Var = gx5Var.J1;
-                    if (zl6Var != null && zl6Var.h(j2) >= 0) {
-                        ug5Var.c(true, false);
-                        ug5Var.setCheckBoxEnabled(false);
-                        return;
-                    }
-                    if (gx5Var.V1.h(j2) >= 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (j == j2) {
-                        z3 = true;
-                    }
-                    ug5Var.c(z2, z3);
-                    ug5Var.setCheckBoxEnabled(true);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        view.requestLayout();
-    }
-
-    @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
-        View tbVar;
-        hn6 hn6Var;
-        boolean z;
-        Context context = viewGroup.getContext();
-        if (i != 2) {
-            gx5 gx5Var = this.c;
-            if (i != 3) {
-                if (i != 4) {
-                    if (i != 5) {
-                        hn6 hn6Var2 = new hn6(context);
-                        hn6Var2.b(2131232211, 7, of6.M0(2131743028, null), true);
-                        int i2 = wtb.n5;
-                        hn6Var2.a(i2, i2);
-                        hn6Var = hn6Var2;
-                    } else {
-                        ig5 ig5Var = new ig5(context, null, 0, null, (byte) 1);
-                        ig5Var.setLayoutParams(new ad9(-1, -1));
-                        ig5Var.e.setVisibility(8);
-                        iw3 iw3Var = gx5Var.c2;
-                        kva kvaVar = ig5Var.d;
-                        if (iw3Var != null) {
-                            kvaVar.setText(of6.M0(2131750683, null));
-                        } else {
-                            kvaVar.setText(of6.M0(2131747941, null));
-                        }
-                        ig5Var.setAnimateLayoutChange(true);
-                        hn6Var = ig5Var;
-                    }
-                } else {
-                    hn6Var = new View(context);
-                }
-                return new od9(hn6Var);
-            }
-            if (gx5Var.c2 != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tbVar = new ug5(context, 1, 0, z);
+    public final void dispatchDraw(Canvas canvas) {
+        ix5 ix5Var = this.w;
+        ix5Var.L1.setTranslationY(pl.M(64.0f) + pl.M(6.0f) + (ix5Var.t1 - ix5Var.r0));
+        float f = ix5Var.e2 + ix5Var.k2;
+        t8b t8bVar = ix5Var.p1;
+        if (t8bVar.getVisibility() != 0) {
+            this.f = f;
+            this.h = f;
         } else {
-            tbVar = new tb((byte) 17, context, this);
+            float f2 = this.h;
+            if (f2 != f) {
+                this.h = f;
+                this.r = (f - this.f) * 0.10666667f;
+            } else {
+                f = f2;
+            }
         }
-        hn6Var = tbVar;
-        return new od9(hn6Var);
+        float f3 = this.f;
+        if (f3 != f) {
+            float f4 = this.r;
+            float f5 = f3 + f4;
+            this.f = f5;
+            if (f4 > 0.0f && f5 > f) {
+                this.f = f;
+            } else if (f4 < 0.0f && f5 < f) {
+                this.f = f;
+            } else {
+                invalidate();
+            }
+        }
+        t8bVar.setTranslationY(ix5Var.t1 + this.f);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ix5 ix5Var = this.w;
+        if (view == ix5Var.L1) {
+            canvas.save();
+            canvas.clipRect(0.0f, view.getY() - pl.M(4.0f), getMeasuredWidth(), view.getY() + ix5Var.a2 + 1.0f);
+            canvas.drawColor(mo2.o(wtb.w0(null, wtb.d6, false), (int) (ix5Var.X1 * 255.0f)));
+            int o = mo2.o(wtb.w0(null, wtb.d7, false), (int) (ix5Var.X1 * 255.0f));
+            Paint paint = this.n;
+            paint.setColor(o);
+            canvas.drawRect(0.0f, view.getY() + ix5Var.a2, getMeasuredWidth(), view.getY() + ix5Var.a2 + 1.0f, paint);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ys9 ys9Var = this.s;
+        if (ys9Var != null) {
+            ((ckc) ys9Var.b).b = true;
+        }
+    }
+
+    @Override
+    public final void onViewAdded(View view) {
+        if (view == this.w.j2 && this.s == null) {
+            this.s = new ys9(view);
+        }
     }
 }

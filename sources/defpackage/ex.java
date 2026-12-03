@@ -1,515 +1,351 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.b;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class ex implements xg0, bz0 {
-    public ValueAnimator E;
-    public ValueAnimator F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public float J;
-    public boolean K;
-    public final o L;
-    public final bo a = new bo((int[]) null);
-    public e b;
-    public final dx c;
-    public View d;
-    public qy0 e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public va8 w;
-    public float x;
-    public float y;
+public final class ex extends psa implements dz0 {
+    public boolean A0;
+    public final fx B0;
+    public final Paint q0;
+    public final Paint r0;
+    public final Paint s0;
+    public final Paint t0;
+    public final um u0;
+    public boolean v0;
+    private final Path w0;
+    public final RectF x0;
+    public final RectF y0;
+    private Path z0;
 
-    public ex(o oVar, e eVar) {
-        this.L = oVar;
-        this.b = eVar;
-        eVar.getResourceProvider();
-        dx dxVar = new dx(this, eVar.getContext());
-        this.c = dxVar;
-        new m16(dxVar, true, new jg2(this, (byte) 4));
+    public ex(fx fxVar, Context context) {
+        super(context, null);
+        this.B0 = fxVar;
+        this.q0 = new Paint(1);
+        this.r0 = new Paint(1);
+        this.s0 = new Paint(1);
+        this.t0 = new Paint(1);
+        new Paint(1);
+        this.u0 = new um(this, 0L, 420L, k63.h);
+        this.w0 = new Path();
+        this.x0 = new RectF();
+        this.y0 = new RectF();
+        this.z0 = new Path();
     }
 
-    public final void A() {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i;
         float f;
-        View view = this.d;
-        if (view == null) {
+        boolean z4;
+        int i2;
+        boolean z5;
+        fx fxVar = this.B0;
+        o oVar = fxVar.L;
+        if (this.v0) {
             return;
         }
-        float x = x();
-        float f2 = 1.0f - this.x;
-        if (this.n) {
-            f = 0.0f;
+        float min = Math.min(fxVar.x, 1.0f - fxVar.y);
+        Paint paint = this.q0;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) ((1.0f - fxVar.J) * 96.0f * min));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        int y = fxVar.y() - pl.M(20.0f);
+        if (y < a.getCurrentActionBarHeight() + pl.m && min > 0.95f) {
+            z = true;
         } else {
-            f = this.y;
+            z = false;
         }
-        view.setTranslationY(Math.max(f2, f) * x);
-        this.c.invalidate();
-    }
-
-    @Override
-    public final void a(boolean z) {
-        if (this.h) {
-            return;
+        if (fxVar.G != z) {
+            fxVar.G = z;
+            fxVar.u();
         }
-        this.h = true;
-        this.n = z;
-        if (z) {
-            LaunchActivity.H1.x0.b(this);
+        float d = this.u0.d(z);
+        boolean z6 = fxVar.H;
+        int i3 = (d > 0.999f ? 1 : (d == 0.999f ? 0 : -1));
+        if (i3 >= 0) {
+            z2 = true;
         } else {
-            m(true, new c1(this, (byte) 24));
+            z2 = false;
         }
-        u();
-        r();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        this.K = z;
-        o oVar = this.L;
-        oVar.v0[0].setLastVisible(z);
-        oVar.v0[1].setLastVisible(false);
-    }
-
-    @Override
-    public final vy0 c() {
-        int w0;
-        int w02;
-        float progress;
-        vy0 vy0Var = new vy0();
-        o oVar = this.L;
-        vy0Var.E = oVar.i0.getTitle();
-        vy0Var.J = oVar;
-        m mVar = oVar.v0[0];
-        Bitmap bitmap = null;
-        if (mVar != null && lka.r0) {
-            w0 = mVar.getActionBarColor();
-        } else {
-            w0 = wtb.w0(null, wtb.Gl, false);
-        }
-        vy0Var.q = w0;
-        m mVar2 = oVar.v0[0];
-        if (mVar2 != null && lka.r0) {
-            w02 = mVar2.getBackgroundColor();
-        } else {
-            w02 = wtb.w0(null, wtb.Gl, false);
-        }
-        vy0Var.r = w02;
-        vy0Var.n = true;
-        if (!this.G) {
-            progress = 0.0f;
-        } else {
-            progress = oVar.v0[0].getProgress();
-        }
-        vy0Var.I = progress;
-        m mVar3 = oVar.v0[0];
-        vy0Var.c = mVar3;
-        if (mVar3 != null && mVar3.getWebView() != null) {
-            bitmap = oVar.v0[0].getWebView().getFavicon();
-        }
-        vy0Var.F = bitmap;
-        m mVar4 = vy0Var.c;
-        if (mVar4 != null) {
-            vy0Var.g = mVar4.getWidth();
-            vy0Var.h = vy0Var.c.getHeight();
-        }
-        vy0Var.i = y();
-        vy0Var.D = wtb.I.o();
-        return vy0Var;
-    }
-
-    @Override
-    public final cz0 mo9d() {
-        return this.c;
-    }
-
-    @Override
-    public final void dismiss() {
-        a(true);
-    }
-
-    @Override
-    public final int e(int i) {
-        float min;
-        if (this.n) {
-            min = 0.0f;
-        } else {
-            min = Math.min(this.x, 1.0f - this.y) * (1.0f - this.J);
-        }
-        int v = v();
-        iu iuVar = this.L.i0;
-        if (iuVar != null) {
-            v = lo2.f(iuVar.b0, v, iuVar.y);
-        }
-        return lo2.f(min, i, v);
-    }
-
-    @Override
-    public final boolean f() {
-        float min;
-        int f;
-        float f2 = 0.0f;
-        if (this.n) {
-            min = 0.0f;
-        } else {
-            min = (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
-        }
-        if (this.G && min > 0.25f) {
-            if (!lka.r0) {
-                f = wtb.w0(null, wtb.Gl, false);
+        if (z6 != z2) {
+            if (i3 >= 0) {
+                z5 = true;
             } else {
-                o oVar = this.L;
-                if (oVar.v0[0].getVisibility() == 0) {
-                    f2 = 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth());
-                }
-                f = lo2.f(1.0f - f2, oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
+                z5 = false;
             }
-            if (ol.B(f) >= 0.721f) {
+            fxVar.H = z5;
+            fxVar.r();
+        }
+        int W1 = pl.W1(Utilities.l(d), y, 0);
+        float max = Math.max(1.0f - fxVar.x, fxVar.y) * fxVar.x();
+        canvas.save();
+        canvas.translate(getWidth() * fxVar.J, max);
+        float f2 = W1;
+        int height = getHeight();
+        RectF rectF = this.x0;
+        rectF.set(0.0f, f2, getWidth(), pl.M(16.0f) + height);
+        float f3 = 1.0f - d;
+        float M = pl.M(24.0f) * f3;
+        int i4 = (d > 1.0f ? 1 : (d == 1.0f ? 0 : -1));
+        if (i4 < 0) {
+            Paint paint2 = this.r0;
+            paint2.setColor(0);
+            i = 0;
+            z3 = z;
+            f = 0.0f;
+            paint2.setShadowLayer(pl.M(18.0f), 0.0f, -pl.M(3.0f), wtb.p1(min * 0.26f, -16777216));
+            canvas.drawRoundRect(rectF, M, M, paint2);
+        } else {
+            z3 = z;
+            i = 0;
+            f = 0.0f;
+        }
+        if (M <= f) {
+            canvas.clipRect(rectF);
+        } else {
+            this.w0.rewind();
+            this.w0.addRoundRect(rectF, M, M, Path.Direction.CW);
+            canvas.clipPath(this.w0);
+        }
+        int backgroundColor = oVar.v0[1].getBackgroundColor();
+        Paint paint3 = this.s0;
+        paint3.setColor(backgroundColor);
+        canvas.drawRect(rectF, paint3);
+        paint3.setColor(oVar.v0[i].getBackgroundColor());
+        RectF rectF2 = pl.P;
+        rectF2.set(rectF);
+        rectF2.left = oVar.v0[i].getX();
+        canvas.drawRect(rectF2, paint3);
+        ju juVar = oVar.i0;
+        if (z3 && pl.M(20.0f) + y <= pl.m + oVar.K0) {
+            z4 = true;
+        } else {
+            z4 = i;
+        }
+        juVar.t0 = z4;
+        if (d > 0.0f) {
+            canvas.save();
+            float W12 = pl.W1(d, pl.M(20.0f) + y + 1, i);
+            canvas.translate(0.0f, W12);
+            oVar.i0.a(ep9.v(20.0f, y, 1) - W12, d, canvas, true);
+            canvas.restore();
+        }
+        canvas.translate(0.0f, -max);
+        if (!pl.n0 && (!oVar.v0[0].e() || canvas.isHardwareAccelerated())) {
+            super.dispatchDraw(canvas);
+        }
+        canvas.translate(0.0f, max);
+        if (i4 < 0) {
+            if (pl.B(fxVar.v()) < 0.721f) {
+                i2 = -1;
+            } else {
+                i2 = -16777216;
+            }
+            int f4 = mo2.f(d, wtb.p1(0.15f, i2), -16777216);
+            Paint paint4 = this.t0;
+            paint4.setColor(f4);
+            paint4.setAlpha((int) (paint4.getAlpha() * f3));
+            float width = getWidth() / 2.0f;
+            float M2 = ((pl.M(20.0f) / 2.0f) + f2) - (pl.M(8.0f) * d);
+            float W13 = pl.W1(d, pl.M(32.0f), pl.M(48.0f)) / 2.0f;
+            rectF.set(width - W13, M2 - pl.M(2.0f), width + W13, M2 + pl.M(2.0f));
+            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint4);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int y;
+        if (motionEvent.getAction() == 0) {
+            float y2 = motionEvent.getY();
+            fx fxVar = this.B0;
+            if (fxVar.G) {
+                y = 0;
+            } else {
+                y = fxVar.y();
+            }
+            if (y2 < y) {
+                fxVar.a(true);
                 return true;
             }
         }
-        return false;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean h() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean i() {
-        if (this.H && this.y <= 0.0f && this.x >= 1.0f && this.J <= 0.0f && !this.n && !this.h) {
-            return true;
+    public RectF getRect() {
+        int y;
+        fx fxVar = this.B0;
+        if (fxVar.G) {
+            y = 0;
+        } else {
+            y = fxVar.y() - pl.M(20.0f);
         }
-        return false;
+        float max = Math.max(1.0f - fxVar.x, fxVar.y) * fxVar.x();
+        RectF rectF = this.y0;
+        rectF.set(0.0f, max + y, getWidth(), getHeight());
+        return rectF;
     }
 
     @Override
-    public final defpackage.b41 j() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex.j():b41");
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.B0.A();
     }
 
     @Override
-    public final boolean k(qy0 qy0Var) {
-        this.e = qy0Var;
-        if (qy0Var != null) {
-            this.f = true;
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        boolean z;
+        boolean onNestedPreFling = super.onNestedPreFling(view, f, f2);
+        fx fxVar = this.B0;
+        o oVar = fxVar.L;
+        if (!oVar.Q0.w()) {
+            m mVar = oVar.v0[0];
+            if (mVar.b()) {
+                z = !mVar.b.canScrollVertically(-1);
+            } else {
+                z = false;
+            }
+            if (z && f2 < -1000.0f) {
+                fxVar.a(true);
+            } else {
+                fxVar.m(false, null);
+            }
+        }
+        if (f != 0.0f || f2 != 0.0f) {
+            zrb zrbVar = oVar.Q0;
+            pl.r(zrbVar.f0);
+            zrbVar.z = false;
+        }
+        this.A0 = true;
+        return onNestedPreFling;
+    }
+
+    @Override
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        boolean z;
+        boolean z2;
+        fx fxVar = this.B0;
+        o oVar = fxVar.L;
+        if (!fxVar.I) {
+            if (i2 != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            fxVar.I = z2;
+        }
+        m mVar = oVar.v0[0];
+        if (mVar.b()) {
+            z = !mVar.b.canScrollVertically(-1);
+        } else {
+            z = false;
+        }
+        if (z && !oVar.Q0.w()) {
+            iArr[1] = Math.min((int) (fxVar.x() * fxVar.y), i2);
+            fxVar.y = Utilities.i(fxVar.y - (i2 / fxVar.x()), 1.0f, 0.0f);
+            fxVar.A();
+            fxVar.r();
+        }
+        if (i == 0 && i2 == 0) {
+            return;
+        }
+        zrb zrbVar = oVar.Q0;
+        pl.r(zrbVar.f0);
+        zrbVar.z = false;
+    }
+
+    @Override
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        this.A0 = false;
+        if (i != 2) {
+            return false;
         }
         return true;
     }
 
-    public final ValueAnimator l(float f) {
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
-        ofFloat.addUpdateListener(new bx(this, (byte) 0));
-        return ofFloat;
-    }
-
-    public final void m(boolean z, c1 c1Var) {
-        float f;
-        ValueAnimator valueAnimator = this.F;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f2 = this.y;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.F = ofFloat;
-        ofFloat.addUpdateListener(new bx(this, (byte) 2));
-        this.F.addListener(new cx(this, z, c1Var, (byte) 0));
-        this.F.setInterpolator(j63.h);
-        this.F.setDuration(250L);
-        this.F.start();
-    }
-
     @Override
-    public final void n(Runnable runnable) {
-        this.w = (va8) runnable;
-    }
-
-    public final void o() {
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new bx(this, (byte) 1));
-        this.E.addListener(new h0(this, (byte) 13));
-        this.E.setInterpolator(j63.h);
-        this.E.setDuration(320L);
-        this.E.start();
-    }
-
-    @Override
-    public final void p() {
-        o oVar = this.L;
-        if (oVar.p0) {
-            ol.u1(this.c);
-            return;
-        }
-        iu iuVar = oVar.i0;
-        if (iuVar.U) {
-            iuVar.h(false);
-        } else if (iuVar.a0) {
-            iuVar.k(false);
-        } else {
-            if (oVar.G()) {
-                m mVar = oVar.v0[0];
-                if (mVar.s) {
-                    if (mVar.e() && mVar.getWebView() != null) {
-                        mVar.getWebView().goBack();
-                        return;
-                    }
-                    return;
-                }
-            }
-            if (oVar.e0.size() > 1) {
-                oVar.D();
+    public final void onStopNestedScroll(View view) {
+        fx fxVar = this.B0;
+        fxVar.I = false;
+        if (!this.A0 && !fxVar.L.Q0.w()) {
+            if (fxVar.y > 0.25f) {
+                fxVar.a(true);
             } else {
-                a(false);
+                fxVar.m(false, null);
             }
         }
+        super.onStopNestedScroll(view);
     }
 
-    public final void q(e eVar) {
-        bw1 bw1Var;
-        ns1 ns1Var;
-        this.r = false;
-        this.b = eVar;
-        eVar.getResourceProvider();
-        if ((eVar instanceof bw1) && (ns1Var = (bw1Var = (bw1) eVar).a0) != null) {
-            ns1Var.V();
-            bw1Var.a0.O0(true, false, true);
-        }
-        qy0 qy0Var = this.e;
-        if (qy0Var != null) {
-            if (!qy0Var.e) {
-                qy0Var.e = true;
-                try {
-                    qy0Var.show();
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                }
-            }
-        } else {
-            dx dxVar = this.c;
-            ol.C2(dxVar);
-            if (eVar.getLayoutContainer() != null) {
-                eVar.getLayoutContainer().addView(dxVar);
-            }
-        }
-        o oVar = this.L;
-        m mVar = oVar.v0[0];
-        if (mVar != null && mVar.G) {
-            if (mVar.getWebView() != null) {
-                mVar.getWebView().onResume();
-            }
-            mVar.G = false;
-        }
-        m mVar2 = oVar.v0[1];
-        if (mVar2 != null && mVar2.G) {
-            if (mVar2.getWebView() != null) {
-                mVar2.getWebView().onResume();
-            }
-            mVar2.G = false;
-        }
-        o.d1.add(oVar);
-    }
-
-    public final void r() {
-        if (this.s != i()) {
-            this.s = i();
-            if (this.b.getParentLayout() instanceof ActionBarLayout) {
-                ActionBarLayout actionBarLayout = (ActionBarLayout) this.b.getParentLayout();
-                b bVar = actionBarLayout.s;
-                if (bVar != null) {
-                    bVar.invalidate();
-                }
-                b bVar2 = actionBarLayout.x;
-                if (bVar2 != null) {
-                    bVar2.invalidate();
-                    return;
-                }
-                return;
-            }
-            dx dxVar = this.c;
-            if (dxVar.getParent() instanceof View) {
-                ((View) dxVar.getParent()).invalidate();
-            }
+    @Override
+    public void setDrawingFromOverlay(boolean z) {
+        if (this.v0 != z) {
+            this.v0 = z;
+            invalidate();
         }
     }
 
     @Override
-    public final void release() {
-        this.r = true;
-        o oVar = this.L;
-        m[] mVarArr = oVar.v0;
-        m mVar = mVarArr[0];
-        if (mVar != null && mVar.h) {
-            uw uwVar = mVar.e;
-            uwVar.setSwipeOffsetY((-uwVar.f) + uwVar.e);
-            mVarArr = oVar.v0;
-            mVarArr[0].h = false;
-        }
-        m mVar2 = mVarArr[0];
-        if (mVar2 != null && !mVar2.G) {
-            if (mVar2.getWebView() != null) {
-                mVar2.getWebView().onPause();
-            }
-            mVar2.G = true;
-        }
-        m mVar3 = oVar.v0[1];
-        if (mVar3 != null && !mVar3.G) {
-            if (mVar3.getWebView() != null) {
-                mVar3.getWebView().onPause();
-            }
-            mVar3.G = true;
-        }
-        qy0 qy0Var = this.e;
-        if (qy0Var != null) {
-            qy0Var.b();
-        }
-        this.b.removeSheet(this);
-        if (this.e == null) {
-            ol.C2(this.c);
-        }
-        va8 va8Var = this.w;
-        if (va8Var != null) {
-            va8Var.run();
-            this.w = null;
-        }
-        o.d1.remove(oVar);
-    }
-
-    @Override
-    public final boolean s() {
-        dx dxVar;
-        if (!this.h && !this.r && this.x > 0.5f && (dxVar = this.c) != null && dxVar.isAttachedToWindow()) {
-            if (ol.V1(Utilities.l(dxVar.u0.c), dxVar.B0.y() - ol.M(20.0f), 0) < dxVar.getHeight() && this.J < 1.0f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean t(Dialog dialog) {
-        return false;
-    }
-
-    public final void u() {
-        View view;
-        qy0 qy0Var = this.e;
-        dx dxVar = this.c;
-        if (qy0Var != null) {
-            view = qy0Var.b;
-        } else {
-            view = dxVar;
-        }
-        ol.n3(view, f());
-        qy0 qy0Var2 = this.e;
-        boolean z = false;
-        if (qy0Var2 != null) {
-            int e = qy0Var2.a.e(wtb.w0(null, wtb.a7, false));
-            qy0Var2.d.setColor(e);
-            qy0Var2.c.invalidate();
-            ol.p3(qy0Var2, e, true, null);
-            if (ol.B(e) >= 0.721f) {
-                z = true;
-            }
-            ol.j3(qy0Var2, z);
-            LaunchActivity.H1.H(true, true, true);
-            return;
-        }
-        LaunchActivity.H1.H(true, true, true);
-        if (ol.B(e(wtb.w0(null, wtb.a7, false))) >= 0.721f) {
-            z = true;
-        }
-        ol.k3(dxVar, z);
-    }
-
-    public final int v() {
-        float translationX;
-        if (!lka.r0) {
-            return wtb.w0(null, wtb.Jl, false);
-        }
-        o oVar = this.L;
-        if (oVar.v0[0].getVisibility() != 0) {
-            translationX = 0.0f;
-        } else {
-            translationX = 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth());
-        }
-        return lo2.f(1.0f - translationX, oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
-    }
-
-    @Override
-    public final boolean w() {
-        return this.c.isAttachedToWindow();
-    }
-
-    public final int x() {
-        int height;
-        int M = ol.M(16.0f);
-        View view = this.d;
-        if (view == null) {
-            height = ol.q.y;
-        } else {
-            height = view.getHeight();
-        }
-        return cn9.f(20.0f, y(), M + height);
-    }
-
-    public final int y() {
-        float f;
-        o oVar = this.L;
+    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
+        rectF2.set(getRect());
+        pl.X1(f, rectF2, rectF, rectF2);
+        fx fxVar = this.B0;
+        o oVar = fxVar.L;
+        float min = Math.min(fxVar.x, 1.0f - fxVar.y);
+        float f3 = 1.0f - f;
+        Paint paint = this.q0;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) ((1.0f - fxVar.J) * min * f3 * 96.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        float W1 = pl.W1(f, pl.M(16.0f), pl.M(18.0f));
         int i = 0;
-        m mVar = oVar.v0[0];
-        if (mVar != null && mVar.getVisibility() == 0) {
-            f = 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth());
-        } else {
-            f = 0.0f;
+        int w0 = wtb.w0(null, wtb.d6, false);
+        Paint paint2 = this.s0;
+        paint2.setColor(w0);
+        this.z0.rewind();
+        this.z0.addRoundRect(rectF2, W1, W1, Path.Direction.CW);
+        canvas.drawPath(this.z0, paint2);
+        if (getChildCount() == 1) {
+            if (fxVar.G) {
+                canvas.save();
+                canvas.clipPath(this.z0);
+                canvas.translate(0.0f, rectF2.top);
+                oVar.i0.draw(canvas);
+                canvas.restore();
+            }
+            View childAt = getChildAt(0);
+            canvas.save();
+            float T1 = pl.T1(1.0f, 0.99f, f);
+            float f4 = T1 - 1.0f;
+            if (Math.abs(f4) > 0.01f) {
+                canvas.scale(T1, T1, rectF2.centerX(), rectF2.centerY());
+            }
+            canvas.clipPath(this.z0);
+            if (Math.abs(f4) > 0.01f) {
+                float f5 = 1.0f / T1;
+                canvas.scale(f5, f5, rectF2.centerX(), rectF2.centerY());
+            }
+            float f6 = (-fxVar.y()) + rectF2.top;
+            if (fxVar.G) {
+                i = oVar.i0.getMeasuredHeight();
+            }
+            canvas.translate(0.0f, (i * f3) + f6);
+            childAt.draw(canvas);
+            canvas.restore();
         }
-        float f2 = 1.0f - f;
-        m mVar2 = oVar.v0[0];
-        if (mVar2 != null && mVar2.getVisibility() == 0) {
-            i = (int) (oVar.v0[0].getAlpha() * oVar.v0[0].getListTop() * f);
-        }
-        m mVar3 = oVar.v0[1];
-        if (mVar3 != null && mVar3.getVisibility() == 0) {
-            return i + ((int) (oVar.v0[1].getAlpha() * oVar.v0[1].getListTop() * f2));
-        }
-        return i;
-    }
-
-    public final void z() {
-        o oVar = this.L;
-        oVar.v0[0].setLastVisible(this.K);
-        oVar.v0[1].setLastVisible(false);
-    }
-
-    @Override
-    public final View d() {
-        return this.c;
-    }
-
-    @Override
-    public final void g(int i) {
+        return W1;
     }
 }

@@ -1,9 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
-public final class zgc implements pic {
+public final class zgc implements Runnable {
     public final byte a;
     public final UserInfoActivity b;
 
@@ -13,33 +13,25 @@ public final class zgc implements pic {
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
         UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
+                return;
+            case 1:
                 wa waVar = userInfoActivity.y;
                 if (waVar != null) {
                     waVar.g3.O(true);
-                }
-                userInfoActivity.f0(true);
-                return;
-            default:
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (userInfoActivity.L != chat) {
-                    userInfoActivity.L = chat;
-                    if (chat != null) {
-                        wt2.v(null, 2131751190, b41.b0(userInfoActivity), 2131623990, 36);
-                    }
-                    userInfoActivity.f0(true);
-                    wa waVar2 = userInfoActivity.y;
-                    if (waVar2 != null) {
-                        waVar2.g3.O(true);
-                        return;
-                    }
                     return;
                 }
+                return;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
+                return;
+            default:
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
                 return;
         }
     }

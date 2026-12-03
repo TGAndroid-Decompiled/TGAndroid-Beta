@@ -2,19 +2,19 @@ package defpackage;
 
 import android.content.Context;
 public abstract class eze {
-    public static vr2 a(String str, String str2) {
-        xa0 xa0Var = new xa0(str, str2);
-        ur2 b = vr2.b(xa0.class);
+    public static wr2 a(String str, String str2) {
+        ya0 ya0Var = new ya0(str, str2);
+        vr2 b = wr2.b(ya0.class);
         b.e = true;
-        b.f = new tr2(xa0Var, (byte) 1);
+        b.f = new ur2(ya0Var, (byte) 1);
         return b.b();
     }
 
-    public static vr2 b(String str, xt3 xt3Var) {
-        ur2 b = vr2.b(xa0.class);
+    public static wr2 b(String str, yt3 yt3Var) {
+        vr2 b = wr2.b(ya0.class);
         b.e = true;
-        b.a(pg3.b(Context.class));
-        b.f = new x54(str, xt3Var, (byte) 16);
+        b.a(qg3.b(Context.class));
+        b.f = new y54(str, yt3Var, (byte) 16);
         return b.b();
     }
 }

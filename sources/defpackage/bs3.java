@@ -1,39 +1,42 @@
 package defpackage;
-
-import java.io.File;
-import org.telegram.messenger.MediaController;
 public final class bs3 implements Runnable {
     public final byte a;
-    public final gs3 b;
-    public final File c;
+    public final hs3 b;
 
-    public bs3(gs3 gs3Var, File file, byte b) {
+    public bs3(hs3 hs3Var, byte b) {
         this.a = b;
-        this.b = gs3Var;
-        this.c = file;
+        this.b = hs3Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        File file = this.c;
-        gs3 gs3Var = this.b;
+        hs3 hs3Var = this.b;
         switch (b) {
             case 0:
-                if (gs3Var.c && gs3Var.r != null) {
-                    MediaController.f0(file.getAbsolutePath(), gs3Var.getContext(), 1, null, null, new cs3(gs3Var, (byte) 1));
-                    return;
-                }
+                hs3Var.b();
                 return;
             case 1:
-                gs3Var.r.c(file);
-                if (gs3Var.c && gs3Var.r != null) {
-                    ol.d3(new bs3(gs3Var, file, (byte) 2));
-                    return;
+                hs3Var.e = false;
+                es3 es3Var = hs3Var.s;
+                if (es3Var != null) {
+                    es3Var.a(true);
+                    hs3Var.s = null;
                 }
+                gs3 gs3Var = hs3Var.n;
+                if (gs3Var != null) {
+                    gs3Var.a();
+                }
+                hs3Var.c = false;
+                hs3Var.d();
                 return;
             default:
-                MediaController.f0(file.getAbsolutePath(), gs3Var.getContext(), 0, null, null, new cs3(gs3Var, (byte) 2));
+                if (hs3Var.c && hs3Var.r != null) {
+                    hs3Var.n.b(2131624012, 3500, qf6.N0("VideoConvertFail"));
+                    hs3Var.c = false;
+                    hs3Var.d();
+                    return;
+                }
                 return;
         }
     }

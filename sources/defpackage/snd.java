@@ -1,7 +1,7 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class snd implements js2, gqf {
+public final class snd implements ks2, gqf {
     public static final CharSequence a(Object obj) {
         Objects.requireNonNull(obj);
         if (obj instanceof CharSequence) {
@@ -11,8 +11,8 @@ public final class snd implements js2, gqf {
     }
 
     @Override
-    public final Object X(rn2 rn2Var) {
-        ek2 ek2Var = (ek2) rn2Var.b(ek2.class);
-        return new gl2((byte) 0);
+    public final Object X(sn2 sn2Var) {
+        fk2 fk2Var = (fk2) sn2Var.b(fk2.class);
+        return new hl2((byte) 0);
     }
 }

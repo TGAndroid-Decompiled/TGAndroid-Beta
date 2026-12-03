@@ -1,30 +1,23 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-public final class x01 extends MediaDataSource {
-    public final byte[] a;
+import j$.util.function.BiFunction$CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class x01 implements BiFunction {
+    public final byte a;
 
-    public x01(byte[] bArr) {
-        this.a = bArr;
+    public final BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$CC.$default$andThen(this, function);
     }
 
     @Override
-    public final long getSize() {
-        return this.a.length;
-    }
-
-    @Override
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        byte[] bArr2 = this.a;
-        if (j >= bArr2.length) {
-            return -1;
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
         }
-        int min = (int) Math.min(i2, bArr2.length - j);
-        System.arraycopy(bArr2, (int) j, bArr, i, min);
-        return min;
-    }
-
-    @Override
-    public final void close() {
     }
 }

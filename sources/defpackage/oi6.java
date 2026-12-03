@@ -1,42 +1,42 @@
 package defpackage;
-public final class oi6 implements Runnable {
-    public final byte a = 1;
-    public final rl6 b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
 
-    public oi6(rl6 rl6Var, int i, boolean z, boolean z2) {
-        this.b = rl6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
+public final class oi6 implements OnSuccessListener {
+    public final byte a = 0;
+    public final tl6 b;
+    public final String c;
+    public final TLRPC.auth_SentCode d;
+    public final Bundle e;
+    public final boolean f;
+
+    public oi6(tl6 tl6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = tl6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        rl6 rl6Var = this.b;
-        switch (b) {
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                rl6Var.L1(z3, z2, z);
+                this.b.t1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 return;
             default:
-                boolean z4 = rl6Var.K;
-                rl6Var.K = z3;
-                rl6Var.L1(z2, z, true);
-                rl6Var.K = z4;
+                this.b.u1(this.c, this.d, this.e, this.f, (dy9) obj);
                 return;
         }
     }
 
-    public oi6(rl6 rl6Var, boolean z, boolean z2, boolean z3) {
-        this.b = rl6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+    public oi6(tl6 tl6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = tl6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

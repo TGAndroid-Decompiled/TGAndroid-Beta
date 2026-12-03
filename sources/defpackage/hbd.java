@@ -31,6 +31,6 @@ public final class hbd {
         StringBuilder sb = new StringBuilder("EventRecord{eventType=");
         sb.append((int) this.a);
         sb.append(", eventTimestamp=");
-        return my6.p(sb, this.b, "}");
+        return x07.p(sb, this.b, "}");
     }
 }

@@ -5,7 +5,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public abstract class lgd {
-    public static final ii6 a = new ii6("MetadataUtils", null);
+    public static final ki6 a = new ki6("MetadataUtils", null);
     public static final String[] b;
     public static final String c;
 
@@ -27,13 +27,13 @@ public abstract class lgd {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            b4d b4dVar = (b4d) obj;
-            b4dVar.getClass();
+            c4d c4dVar = (c4d) obj;
+            c4dVar.getClass();
             JSONObject jSONObject = new JSONObject();
             try {
-                jSONObject.put("url", b4dVar.b.toString());
-                jSONObject.put("width", b4dVar.c);
-                jSONObject.put("height", b4dVar.d);
+                jSONObject.put("url", c4dVar.b.toString());
+                jSONObject.put("width", c4dVar.c);
+                jSONObject.put("height", c4dVar.d);
             } catch (JSONException unused) {
             }
             jSONArray.put(jSONObject);
@@ -46,7 +46,7 @@ public abstract class lgd {
             arrayList.clear();
             for (int i = 0; i < jSONArray.length(); i++) {
                 try {
-                    arrayList.add(new b4d(jSONArray.getJSONObject(i)));
+                    arrayList.add(new c4d(jSONArray.getJSONObject(i)));
                 } catch (IllegalArgumentException unused) {
                 }
             }

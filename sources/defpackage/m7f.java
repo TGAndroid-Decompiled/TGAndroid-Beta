@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 public final class m7f {
     public static final m7f c = new m7f();
     public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final hf9 a = new hf9((byte) 2);
+    public final if9 a = new if9((byte) 2);
 
     public final e8f a(Class cls) {
         boolean z;
@@ -18,7 +18,7 @@ public final class m7f {
             if (e8fVar == null) {
                 Class cls3 = n8f.a;
                 if (!uye.class.isAssignableFrom(cls) && (cls2 = n8f.a) != null && !cls2.isAssignableFrom(cls)) {
-                    nf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                    pf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
                     return null;
                 }
                 z7f zzb = ((c4f) this.a.b).zzb(cls);
@@ -36,7 +36,7 @@ public final class m7f {
                         if (dweVar != null) {
                             l = new f6f(uafVar, dweVar, zzb.a);
                         } else {
-                            jnb.g("Protobuf runtime is not correctly loaded.");
+                            knb.g("Protobuf runtime is not correctly loaded.");
                             return null;
                         }
                     }
@@ -54,7 +54,7 @@ public final class m7f {
                     if (dweVar2 != null) {
                         l = y5f.l(zzb, a7fVar, q2fVar, uafVar2, dweVar2, b5f.a);
                     } else {
-                        jnb.g("Protobuf runtime is not correctly loaded.");
+                        knb.g("Protobuf runtime is not correctly loaded.");
                         return null;
                     }
                 } else {
@@ -68,7 +68,7 @@ public final class m7f {
             }
             return e8fVar;
         }
-        g7d.j("messageType");
+        h7d.j("messageType");
         return null;
     }
 }

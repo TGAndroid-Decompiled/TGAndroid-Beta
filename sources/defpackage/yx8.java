@@ -1,205 +1,185 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public final class yx8 implements v25, hm0, e25 {
-    public final xx8 a;
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint();
-    public RadialGradient d;
-    public int e;
-    public float f;
-    public final zx8 h;
+import android.graphics.PointF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ProfileActivity;
+public final class yx8 extends View {
+    public static final String[] s = {"🎉", "🎆", "🎈"};
+    public final ProfileActivity a;
+    public vx8 b;
+    public vx8 c;
+    public final PointF d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public long n;
+    public boolean r;
 
-    public yx8(zx8 zx8Var, xx8 xx8Var) {
-        this.h = zx8Var;
-        this.a = xx8Var;
+    public yx8(ProfileActivity profileActivity, vx8 vx8Var) {
+        super(profileActivity.getParentActivity());
+        this.d = new PointF();
+        this.h = 1.0f;
+        this.r = false;
+        this.a = profileActivity;
+        this.b = vx8Var;
     }
 
-    @Override
-    public final int a() {
-        return j().a();
-    }
-
-    @Override
-    public final gm0 b() {
-        return new gm0(this, this, this);
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        xx8 xx8Var;
-        zx8 zx8Var = this.h;
-        xx8 xx8Var2 = this.a;
-        if (xx8Var2 != null) {
-            f3 = zx8Var.l;
-        } else {
-            f3 = 0.0f;
-        }
-        int i3 = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
-        if (i3 < 0) {
-            q15 q15Var = zx8Var.b;
-            if (q15Var == null) {
-                q15Var = null;
-            }
-            q15Var.d(f, f2, i, canvas, rectF);
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            float f5 = 1.0f - zx8Var.k;
-            if (f5 > 0.0f) {
-                canvas2.save();
-                float f6 = 1.0f / i2;
-                canvas2.scale(f6, f6);
-                f4 = f;
-                canvas2.translate(-f4, -f2);
-                i(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
-                canvas2.restore();
-            } else {
-                f4 = f;
-            }
-        } else {
-            f4 = f;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        if (f3 > 0.0f) {
-            if (i3 < 0) {
-                canvas2.saveLayerAlpha(null, (int) (f3 * 255.0f));
-            }
-            if (np8.A(xx8Var2)) {
-                xx8Var = xx8Var2;
-            } else {
-                xx8Var = null;
-            }
-            xx8Var.d(f4, f2, i2, canvas2, rectF2);
-            if (i3 < 0) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        float f5;
-        xx8 xx8Var = this.a;
-        zx8 zx8Var = this.h;
-        if (xx8Var != null) {
-            f5 = zx8Var.l;
-        } else {
-            f5 = 0.0f;
-        }
-        int i = (f5 > 1.0f ? 1 : (f5 == 1.0f ? 0 : -1));
-        if (i < 0) {
-            if (zx8Var.b != null && canvas.isHardwareAccelerated()) {
-                zx8Var.b.e(f, f2, f3, f4, canvas);
-            } else {
-                float f6 = zx8Var.k;
-                if (f6 > 0.0f) {
-                    int p1 = wtb.p1(f6 * 0.5f, -16777216);
-                    Paint paint = this.c;
-                    paint.setColor(p1);
-                    canvas.drawRect(f, f2, f3, f4, paint);
-                }
-            }
-            float f7 = 1.0f - zx8Var.k;
-            if (f7 > 0.0f) {
-                i(canvas, f, f2, f3, f4, f7, 0.0f);
-            }
-        }
-        if (f5 > 0.0f) {
-            if (i < 0) {
-                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
-            }
-            this.a.e(f, f2, f3, f4, canvas);
-            if (i < 0) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final int f() {
-        return j().f();
-    }
-
-    @Override
-    public final int g() {
-        return j().g();
-    }
-
-    @Override
-    public final boolean h() {
-        q15 q15Var = this.h.b;
-        xx8 xx8Var = null;
-        if (q15Var == null) {
-            q15Var = null;
-        }
-        xx8 xx8Var2 = this.a;
-        if (np8.A(xx8Var2)) {
-            xx8Var = xx8Var2;
-        }
-        if (q15Var != null && q15Var.f() > 1) {
-            if (xx8Var2 == null || (xx8Var != null && xx8Var.h())) {
-                return true;
-            }
+    public final boolean a() {
+        vx8 vx8Var = this.b;
+        if (!vx8Var.b || this.h < 1.0f) {
             return false;
         }
-        return false;
+        if (vx8Var.c.y() != null) {
+            this.b.c.y().J(0, false, false);
+            this.b.c.y().D(true);
+        }
+        this.r = true;
+        this.h = 0.0f;
+        invalidate();
+        return true;
     }
 
-    public final void i(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
-        zx8 zx8Var = this.h;
-        boolean z = zx8Var.j;
-        Paint paint = this.b;
-        if (z) {
-            float f7 = f3 - f;
-            float max = Math.max(1.0f, 0.65f * f7);
-            if (this.d == null || this.e != zx8Var.i || this.f != max) {
-                this.e = zx8Var.i;
-                this.f = max;
-                this.d = new RadialGradient(0.0f, 0.0f, max, wtb.p1(0.8f, zx8Var.i), zx8Var.i, Shader.TileMode.CLAMP);
+    public final void b(vx8 vx8Var) {
+        if (this.b != vx8Var && vx8Var != null) {
+            ArrayList arrayList = vx8Var.e;
+            if (this.r) {
+                this.c = vx8Var;
+                return;
             }
-            canvas.save();
-            canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
-            paint.setShader(this.d);
-            paint.setColor(-16777216);
-            paint.setAlpha((int) (255.0f * f5));
-            canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f7 / 2.0f) + f6, cq1.z(f4, f2, 2.0f, f6), paint);
-            canvas.restore();
-            return;
+            if (this.f) {
+                for (int i = 0; i < this.b.e.size(); i++) {
+                    ((xx8) this.b.e.get(i)).p0(null);
+                }
+                this.f = false;
+            }
+            vx8 vx8Var2 = this.b;
+            ArrayList arrayList2 = vx8Var2.j;
+            arrayList2.remove(this);
+            if (arrayList2.isEmpty() && vx8Var2.i) {
+                vx8Var2.b(true);
+                vx8Var2.i = false;
+            }
+            this.b = vx8Var;
+            if (!this.f) {
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((xx8) arrayList.get(i2)).p0(this);
+                }
+                this.f = true;
+            }
         }
-        paint.setShader(null);
-        paint.setColor(wtb.p1(f5, zx8Var.i));
-        canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
-    }
-
-    public final e25 j() {
-        q15 q15Var = this.h.b;
-        xx8 xx8Var = null;
-        if (q15Var == null) {
-            q15Var = null;
-        }
-        xx8 xx8Var2 = this.a;
-        if (np8.A(xx8Var2)) {
-            xx8Var = xx8Var2;
-        }
-        if (xx8Var != null && q15Var.f() >= xx8Var.f()) {
-            return xx8Var;
-        }
-        return q15Var;
     }
 
     @Override
-    public final void c(gm0 gm0Var) {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.j.add(this);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.f) {
+            for (int i = 0; i < this.b.e.size(); i++) {
+                ((xx8) this.b.e.get(i)).p0(null);
+            }
+            this.f = false;
+        }
+        vx8 vx8Var = this.b;
+        ArrayList arrayList = vx8Var.j;
+        arrayList.remove(this);
+        if (arrayList.isEmpty() && vx8Var.i) {
+            vx8Var.b(true);
+            vx8Var.i = false;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.b.b) {
+            boolean z = true;
+            if (!this.f) {
+                for (int i = 0; i < this.b.e.size(); i++) {
+                    ((xx8) this.b.e.get(i)).p0(this);
+                }
+                this.f = true;
+                if (!this.e) {
+                    this.e = true;
+                    post(new rj8(this, (byte) 16));
+                }
+            }
+            if (!this.r) {
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            this.h = Utilities.i(this.h + (((float) Utilities.k(currentTimeMillis - this.n, 20L, 0L)) / 4200.0f), 1.0f, 0.0f);
+            this.n = currentTimeMillis;
+            ProfileActivity profileActivity = this.a;
+            iv8 iv8Var = profileActivity.a;
+            int i2 = profileActivity.V2;
+            PointF pointF = this.d;
+            float f = 2.0f;
+            if (i2 >= 0) {
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= iv8Var.getChildCount()) {
+                        break;
+                    }
+                    View childAt = iv8Var.getChildAt(i3);
+                    if (i2 == RecyclerView.S(childAt) && (childAt instanceof arb)) {
+                        lva lvaVar = ((arb) childAt).a;
+                        pointF.set(lvaVar.getX() + childAt.getX() + iv8Var.getX() + pl.M(12.0f), (lvaVar.getMeasuredHeight() / 2.0f) + lvaVar.getY() + childAt.getY() + iv8Var.getY());
+                        break;
+                    }
+                    i3++;
+                }
+            }
+            float f2 = xx3.f();
+            this.b.c.i0((getWidth() - pl.M(f2)) / 2.0f, Math.max(0.0f, pointF.y - (pl.M(f2) * 0.5f)), pl.M(f2), pl.M(f2));
+            canvas.save();
+            canvas.scale(-1.0f, 1.0f, getWidth() / 2.0f, 0.0f);
+            vx8 vx8Var = null;
+            this.b.c.h(canvas, null);
+            this.b.c.setAlpha(1.0f - ((this.h - 0.9f) / 0.1f));
+            canvas.restore();
+            int M = pl.M(110.0f);
+            int size = this.b.d.size() - 1;
+            while (size >= 0) {
+                xx8 xx8Var = (xx8) this.b.d.get(size);
+                float f3 = size;
+                float s2 = pl.s(this.h, f3, this.b.d.size(), 1.8f);
+                float f4 = M;
+                boolean z2 = z;
+                float f5 = f4 * 0.88f;
+                float c = a10.c(f5, this.b.d.size() - 1, getWidth(), f);
+                float f6 = pointF.x;
+                float f7 = f;
+                float f8 = pointF.y;
+                float f9 = ((c - f6) * s2) + (f5 * f3) + f6;
+                double d = this.h;
+                PointF pointF2 = pointF;
+                float interpolation = k63.h.getInterpolation(Utilities.i(s2 / 0.4f, 1.0f, 0.0f));
+                float f10 = (f4 / f7) * interpolation;
+                float f11 = f4 * interpolation;
+                xx8Var.i0(f9 - f10, (f8 - ((f8 + f4) * ((float) Math.pow(d, 2.0d)))) - f10, f11, f11);
+                xx8Var.h(canvas, null);
+                size--;
+                vx8Var = null;
+                pointF = pointF2;
+                z = z2;
+                f = f7;
+            }
+            vx8 vx8Var2 = vx8Var;
+            if (this.h >= 1.0f) {
+                this.r = false;
+                b(this.c);
+                this.c = vx8Var2;
+                return;
+            }
+            invalidate();
+        }
     }
 }

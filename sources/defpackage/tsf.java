@@ -8,10 +8,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 public final class tsf {
-    public static final ii6 n = new ii6("SessionFlowSummary", null);
+    public static final ki6 n = new ki6("SessionFlowSummary", null);
     public static final String o = "21.4.0";
     public static long p = System.currentTimeMillis();
-    public final py2 a;
+    public final qy2 a;
     public final List b;
     public final List c;
     public final List d;
@@ -20,16 +20,16 @@ public final class tsf {
     public final String g;
     public final long h;
     public final long i;
-    public me1 j;
+    public ne1 j;
     public String k;
     public String l;
     public String m;
 
     public tsf(ohe oheVar, String str) {
         qaf qafVar = qaf.F;
-        py2 py2Var = new py2((byte) 2);
-        py2Var.c = qafVar;
-        this.a = py2Var;
+        qy2 qy2Var = new qy2((byte) 2);
+        qy2Var.c = qafVar;
+        this.a = qy2Var;
         this.b = DesugarCollections.synchronizedList(new ArrayList());
         this.c = DesugarCollections.synchronizedList(new ArrayList());
         this.d = DesugarCollections.synchronizedList(new ArrayList());
@@ -42,24 +42,24 @@ public final class tsf {
         this.i = j;
     }
 
-    public final void a(me1 me1Var) {
-        if (me1Var == null) {
+    public final void a(ne1 ne1Var) {
+        if (ne1Var == null) {
             b(2);
             return;
         }
         u2f.e("Must be called from the main thread.");
-        CastDevice castDevice = me1Var.k;
+        CastDevice castDevice = ne1Var.k;
         if (castDevice == null) {
             b(3);
             return;
         }
-        this.j = me1Var;
+        this.j = ne1Var;
         String str = this.l;
         String str2 = castDevice.x;
         if (str == null) {
             this.l = str2;
             this.m = castDevice.e;
-            me1Var.e();
+            ne1Var.e();
         } else if (!TextUtils.equals(str, str2)) {
             b(5);
         }
@@ -70,7 +70,7 @@ public final class tsf {
         Map map = this.e;
         khd khdVar = (khd) map.get(valueOf);
         if (khdVar == null) {
-            khd khdVar2 = new khd(new b10(i));
+            khd khdVar2 = new khd(new c10(i));
             khdVar2.c = this.h;
             map.put(valueOf, khdVar2);
             return;

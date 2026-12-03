@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class fo5 implements ho5 {
-    public IBinder a;
+import android.os.IInterface;
+public interface fo5 extends IInterface {
+    void g(int i);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void i(int i);
+
+    void j(yk8 yk8Var);
 }

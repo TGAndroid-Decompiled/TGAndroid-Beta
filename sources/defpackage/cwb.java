@@ -8,7 +8,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-public final class cwb extends af0 {
+public final class cwb extends bf0 {
     public Drawable H;
     public final boolean I;
     public float J;
@@ -34,11 +34,11 @@ public final class cwb extends af0 {
         mwb mwbVar = this.L;
         if (z) {
             Drawable drawable = this.H;
-            if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof ml7)) {
+            if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof nl7)) {
                 if (drawable instanceof BitmapDrawable) {
                     if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
                         canvas.save();
-                        float f = 2.0f / ol.p;
+                        float f = 2.0f / pl.p;
                         canvas.scale(f, f);
                         this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
                         this.H.draw(canvas);
@@ -80,7 +80,7 @@ public final class cwb extends af0 {
         if (mwbVar.O1) {
             float f3 = mwbVar.p1;
             if (f3 > 0.0f) {
-                canvas.drawColor(lo2.o(-16777216, (int) (f3 * 255.0f * mwbVar.q1)));
+                canvas.drawColor(mo2.o(-16777216, (int) (f3 * 255.0f * mwbVar.q1)));
             }
         }
     }
@@ -89,11 +89,11 @@ public final class cwb extends af0 {
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         mwb mwbVar = this.L;
-        d2d d2dVar = mwbVar.x1;
+        e2d e2dVar = mwbVar.x1;
         int measuredWidth = getMeasuredWidth();
         int measuredHeight = getMeasuredHeight();
-        d2dVar.getClass();
-        float a = d2d.a(measuredWidth, measuredHeight);
+        e2dVar.getClass();
+        float a = e2d.a(measuredWidth, measuredHeight);
         mwbVar.A1 = a;
         if (mwbVar.G1) {
             setScaleX(a);

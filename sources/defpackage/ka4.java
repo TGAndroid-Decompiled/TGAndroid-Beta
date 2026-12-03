@@ -1,102 +1,108 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
+import android.content.Context;
 import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.util.HashSet;
-public final class ka4 extends b43 {
-    public final aj2 b;
-    public final umd c;
-    public final Object d;
-    public boolean e;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class ka4 {
+    public static ka4 e;
+    public boolean a = false;
+    public boolean b = true;
+    public boolean c = false;
+    public Object d;
 
-    public ka4(umd umdVar) {
-        super((byte) 2);
-        this.b = new aj2((byte) 3);
-        this.d = new Object();
-        this.e = true;
-        this.c = umdVar;
+    public ka4(Context context) {
+        this.d = context;
     }
 
-    @Override
-    public final void d() {
-        super.d();
-        synchronized (this.d) {
-            if (!this.e) {
-                return;
-            }
-            this.c.l();
-            this.e = false;
+    public static ka4 c() {
+        ka4 ka4Var = e;
+        if (ka4Var == null) {
+            ?? obj = new Object();
+            e = obj;
+            return obj;
         }
+        return ka4Var;
     }
 
-    public final void finalize() {
-        try {
-            synchronized (this.d) {
-                if (this.e) {
-                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
-                    d();
-                }
-            }
-        } finally {
-            super.finalize();
-        }
-    }
-
-    public final SparseArray h(no3 no3Var) {
-        ByteBuffer v;
-        ia4[] n;
-        Bitmap bitmap = (Bitmap) no3Var.d;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i = width * height;
-            v = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
-            int i2 = i;
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = i3 % width;
-                int i5 = i3 / width;
-                int pixel = bitmap.getPixel(i4, i5);
-                float red = Color.red(pixel);
-                float green = Color.green(pixel);
-                float blue = Color.blue(pixel);
-                v.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
-                if (i5 % 2 == 0 && i4 % 2 == 0) {
-                    float i6 = wt2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
-                    float i7 = wt2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
-                    int i8 = i2 + 1;
-                    v.put(i2, (byte) i6);
-                    i2 += 2;
-                    v.put(i8, (byte) i7);
-                }
-            }
+    public final la4 a() {
+        boolean z;
+        ?? obj = new Object();
+        boolean z2 = this.c;
+        obj.a = z2 ? 1 : 0;
+        boolean z3 = this.a;
+        obj.b = z3 ? 1 : 0;
+        boolean z4 = false;
+        obj.c = 0;
+        obj.d = false;
+        obj.e = this.b;
+        obj.f = -1.0f;
+        if (!z2 && z3) {
+            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
+            z = false;
         } else {
-            v = no3Var.v();
+            z = true;
         }
-        synchronized (this.d) {
-            if (this.e) {
-                umd umdVar = this.c;
-                u2f.h(v);
-                n = umdVar.n(v, cof.b(no3Var));
-            } else {
-                throw new IllegalStateException("Cannot use detector after release()");
+        if (obj.b == 2 && obj.c == 1) {
+            Log.e("FaceDetector", "Classification is not supported with contour.");
+        } else {
+            z4 = z;
+        }
+        if (z4) {
+            return new la4(new umd((Context) this.d, (aae) obj));
+        }
+        pf6.i("Invalid build options");
+        return null;
+    }
+
+    public final o4d b(String str) {
+        d();
+        o4d o4dVar = (o4d) ((HashMap) this.d).get(str);
+        if (o4dVar == null) {
+            return null;
+        }
+        o4dVar.a = Math.max(o4dVar.a, System.currentTimeMillis());
+        e();
+        return o4dVar;
+    }
+
+    public final void d() {
+        if (!this.a && !this.b) {
+            this.b = true;
+            if (((HashMap) this.d) == null) {
+                this.d = new HashMap();
             }
+            Utilities.e.b(new l4d(this, (byte) 1));
         }
-        HashSet hashSet = new HashSet();
-        SparseArray sparseArray = new SparseArray(n.length);
-        int i9 = 0;
-        for (ia4 ia4Var : n) {
-            int i10 = ia4Var.a;
-            i9 = Math.max(i9, i10);
-            if (hashSet.contains(Integer.valueOf(i10))) {
-                i10 = i9 + 1;
-                i9 = i10;
-            }
-            hashSet.add(Integer.valueOf(i10));
-            sparseArray.append(this.b.T(i10), ia4Var);
+    }
+
+    public final void e() {
+        pl.r(new l4d(this, (byte) 0));
+        if (this.c) {
+            return;
         }
-        return sparseArray;
+        l4d l4dVar = new l4d(this, (byte) 0);
+        boolean z = e21.a;
+        pl.f3(l4dVar, 1000L);
+    }
+
+    public final void f(int i) {
+        if (i != 0 && i != 1 && i != 2) {
+            StringBuilder sb = new StringBuilder(34);
+            sb.append("Invalid landmark type: ");
+            sb.append(i);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        this.a = i;
+    }
+
+    public final void g(int i) {
+        if (i != 0 && i != 1 && i != 2) {
+            StringBuilder sb = new StringBuilder(25);
+            sb.append("Invalid mode: ");
+            sb.append(i);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        this.c = i;
     }
 }

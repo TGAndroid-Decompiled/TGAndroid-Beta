@@ -33,7 +33,7 @@ public final class aye implements Runnable {
                     SparseArray sparseArray = tifVar.e;
                     int i = lmfVar.a;
                     sparseArray.put(i, lmfVar);
-                    ((ScheduledExecutorService) tifVar.f.c).schedule(new ov4(tifVar, lmfVar, (byte) 22), 30L, TimeUnit.SECONDS);
+                    ((ScheduledExecutorService) tifVar.f.c).schedule(new qv4(tifVar, lmfVar, (byte) 22), 30L, TimeUnit.SECONDS);
                     if (Log.isLoggable("MessengerIpcClient", 3)) {
                         Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(lmfVar)));
                     }
@@ -50,12 +50,12 @@ public final class aye implements Runnable {
                     bundle.putBundle("data", lmfVar.d);
                     obtain.setData(bundle);
                     try {
-                        pib pibVar = tifVar.c;
-                        Messenger messenger2 = (Messenger) pibVar.b;
+                        qib qibVar = tifVar.c;
+                        Messenger messenger2 = (Messenger) qibVar.b;
                         if (messenger2 != null) {
                             messenger2.send(obtain);
                         } else {
-                            ryd rydVar = (ryd) pibVar.c;
+                            ryd rydVar = (ryd) qibVar.c;
                             if (rydVar != null) {
                                 rydVar.a.send(obtain);
                             } else {

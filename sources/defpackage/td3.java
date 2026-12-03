@@ -1,88 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
-public final class td3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final od9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final yd3 e;
+import java.util.ArrayList;
+public final class td3 implements Runnable {
+    public final byte a;
+    public final ArrayList b;
+    public final zd3 c;
 
-    public td3(yd3 yd3Var, od9 od9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = yd3Var;
-        this.b = od9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public td3(zd3 zd3Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = zd3Var;
+        this.b = arrayList;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        od9 od9Var = this.b;
-        yd3 yd3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        ArrayList arrayList = this.b;
+        zd3 zd3Var = this.c;
         switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (yd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    yd3 yd3Var = (yd3) obj;
+                    zd3Var.C(yd3Var.a, yd3Var);
+                    zd3Var.w.add(yd3Var);
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                yd3Var.Q();
-                yd3Var.d(od9Var);
-                yd3Var.A.remove(od9Var);
-                yd3Var.G();
+                arrayList.clear();
+                zd3Var.u.remove(arrayList);
                 return;
             default:
-                viewPropertyAnimator.setListener(null);
-                yd3Var.M();
-                yd3Var.u(od9Var);
-                yd3Var.y.remove(od9Var);
-                yd3Var.G();
+                int i2 = Integer.MAX_VALUE;
+                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                    i2 = Math.min(i2, ((pd9) arrayList.get(size2)).b());
+                }
+                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                    pd9 pd9Var = (pd9) arrayList.get(size3);
+                    View view = pd9Var.a;
+                    ViewPropertyAnimator animate = view.animate();
+                    zd3Var.y.add(pd9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(zd3Var.h()).setStartDelay((pd9Var.b() - i2) * zd3Var.D).setInterpolator(zd3Var.h);
+                    animate.setUpdateListener(new rd3(zd3Var, pd9Var, (byte) 1));
+                    animate.setListener(new ud3(zd3Var, pd9Var, view, animate)).start();
+                }
+                arrayList.clear();
+                zd3Var.t.remove(arrayList);
                 return;
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-    }
-
-    public td3(yd3 yd3Var, od9 od9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = yd3Var;
-        this.b = od9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
     }
 }

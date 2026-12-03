@@ -1,109 +1,123 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class m58 implements RequestDelegate {
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class m58 implements TextWatcher {
     public final byte a;
-    public final p58 b;
+    public final b68 b;
 
-    public m58(p58 p58Var, byte b) {
+    public m58(b68 b68Var, byte b) {
         this.a = b;
-        this.b = p58Var;
+        this.b = b68Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
         byte b = this.a;
-        final p58 p58Var = this.b;
+        b68 b68Var = this.b;
         switch (b) {
             case 0:
-                ol.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                p58 p58Var2 = p58Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) p58Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new m58(p58Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.c(new th7(p58Var2, p58Var2.b, p58Var2.d, (byte) 24));
-                                return;
-                            default:
-                                p58 p58Var3 = p58Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                a68 a68Var = p58Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) a68Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new m58(p58Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (a68Var.E == null) {
-                                    a68Var.E = new TL_account.authorizationForm();
-                                }
-                                p58Var3.a();
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                ol.d3(new n58(p58Var, tLObject, tL_error));
-                return;
-            case 2:
-                ol.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (r3) {
-                            case 0:
-                                p58 p58Var2 = p58Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) p58Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new m58(p58Var2, (byte) 3), 8);
-                                    return;
-                                }
-                                Utilities.e.c(new th7(p58Var2, p58Var2.b, p58Var2.d, (byte) 24));
-                                return;
-                            default:
-                                p58 p58Var3 = p58Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                a68 a68Var = p58Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) a68Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new m58(p58Var3, (byte) 4), 8);
-                                    return;
-                                }
-                                if (a68Var.E == null) {
-                                    a68Var.E = new TL_account.authorizationForm();
-                                }
-                                p58Var3.a();
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 3:
-                ol.d3(new n58(p58Var, tL_error, tLObject, (byte) 1));
+                if (!b68Var.a1 && b68Var.U0 != 0 && b68Var.Z[0].length() == b68Var.U0) {
+                    b68Var.M.callOnClick();
+                    return;
+                }
                 return;
             default:
-                ol.d3(new n58(p58Var, tL_error, tLObject, (byte) 2));
+                ArrayList arrayList = b68Var.V0;
+                HashMap hashMap = b68Var.X0;
+                if (!b68Var.a1) {
+                    b68Var.a1 = true;
+                    String i = fc8.i(b68Var.Z[1].getText().toString(), false);
+                    b68Var.Z[1].setText(i);
+                    bk5 bk5Var = (bk5) b68Var.Z[2];
+                    if (i.length() == 0) {
+                        bk5Var.setHintText((String) null);
+                        bk5Var.setHint(qf6.M0(2131747086, null));
+                        b68Var.Z[0].setText(qf6.M0(2131752091, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        b68Var.Z[1].setText(substring);
+                                        str = i.substring(i2) + b68Var.Z[2].getText().toString();
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + b68Var.Z[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = b68Var.Z[1];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str2 = (String) hashMap.get(i);
+                        if (str2 != null && (indexOf = arrayList.indexOf(str2)) != -1) {
+                            b68Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str3 = (String) b68Var.Y0.get(i);
+                            if (str3 != null) {
+                                bk5Var.setHintText(str3.replace('X', (char) 8211));
+                                bk5Var.setHint((CharSequence) null);
+                            }
+                        } else {
+                            bk5Var.setHintText((String) null);
+                            bk5Var.setHint(qf6.M0(2131747086, null));
+                            b68Var.Z[0].setText(qf6.M0(2131742401, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = b68Var.Z[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            bk5Var.requestFocus();
+                            bk5Var.setText(str);
+                            bk5Var.setSelection(bk5Var.length());
+                        }
+                    }
+                    b68Var.a1 = false;
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

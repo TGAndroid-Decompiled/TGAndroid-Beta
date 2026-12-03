@@ -1,50 +1,41 @@
 package defpackage;
-public final class mgb implements Runnable {
-    public final byte a = 1;
-    public final ngb b;
-    public final Runnable c;
-    public final boolean d;
 
-    public mgb(ngb ngbVar, Runnable runnable, boolean z) {
-        this.b = ngbVar;
-        this.c = runnable;
-        this.d = z;
+import org.telegram.messenger.camera.CameraController;
+public final class mgb implements Runnable {
+    public final byte a;
+    public final ogb b;
+
+    public mgb(ogb ogbVar, byte b) {
+        this.a = b;
+        this.b = ogbVar;
     }
 
     @Override
     public final void run() {
-        int i;
         byte b = this.a;
-        boolean z = this.d;
-        Runnable runnable = this.c;
-        ngb ngbVar = this.b;
+        ogb ogbVar = this.b;
         switch (b) {
             case 0:
-                ngbVar.g(runnable, z);
+                ohb ohbVar = ogbVar.a;
+                hd1 hd1Var = ohbVar.D0;
+                if (hd1Var != null) {
+                    hd1Var.g(false);
+                }
+                if (ohbVar.R1 && ohbVar.S1 && ohbVar.C0 != null) {
+                    ohbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(ohbVar.C0.getCameraSessionRecording(), false, false);
+                    return;
+                }
+                return;
+            case 1:
+                ogbVar.a.J(1, true);
+                return;
+            case 2:
+                ogbVar.a.J(1, true);
                 return;
             default:
-                runnable.run();
-                nhb nhbVar = ngbVar.a;
-                ak5 ak5Var = nhbVar.U0;
-                if (z) {
-                    i = 2131744300;
-                } else {
-                    i = 2131744301;
-                }
-                ak5Var.a.t(of6.M0(i, null), false, true);
-                ak5Var.invalidate();
-                nhbVar.f(true, true);
-                nhbVar.d0(true);
-                nhbVar.J0.a(false, true);
-                nhbVar.K0.b(true, true);
-                nhbVar.i0(true, true);
+                ogbVar.a.J(1, true);
                 return;
         }
-    }
-
-    public mgb(ngb ngbVar, boolean z, Runnable runnable) {
-        this.b = ngbVar;
-        this.d = z;
-        this.c = runnable;
     }
 }

@@ -1,49 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class l03 implements zb9 {
-    public final rtb a;
-    public final Context b;
-    public final o03 c;
+import j$.util.function.BiConsumer$CC;
+import java.util.List;
+import java.util.function.BiConsumer;
+public final class l03 implements BiConsumer {
+    public final byte a;
+    public final mz0 b;
 
-    public l03(o03 o03Var, rtb rtbVar, Context context) {
-        this.c = o03Var;
-        this.a = rtbVar;
-        this.b = context;
+    public l03(mz0 mz0Var, byte b) {
+        this.a = b;
+        this.b = mz0Var;
     }
 
     @Override
-    public final void c(int i, View view) {
-        TLRPC.TL_help_country tL_help_country;
-        o03 o03Var = this.c;
-        mt4 mt4Var = o03Var.Y1;
-        HashMap hashMap = o03Var.a2;
-        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) o03Var.U1.G(i - 1).H) == null) {
-            return;
-        }
-        boolean z = false;
-        if (hashMap.containsKey(tL_help_country.iso2)) {
-            mt4Var.c((tg5) hashMap.remove(tL_help_country.iso2));
-        } else {
-            int size = hashMap.size();
-            int i2 = o03Var.d2;
-            if (size >= i2) {
-                z00.v(of6.a0(null, null, 2131746826, Integer.valueOf(i2)), new b41(o03Var.e2, this.a), 2131624068, 36);
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        mz0 mz0Var = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                ((p03) mz0Var).S1.addAll((List) obj2);
                 return;
-            }
-            tg5 tg5Var = new tg5(this.b, tL_help_country);
-            tg5Var.setOnClickListener(new i03(o03Var, (byte) 4));
-            mt4Var.a(tg5Var);
-            hashMap.put(tL_help_country.iso2, tg5Var);
-            z = true;
+            default:
+                String str2 = (String) obj;
+                ((e8a) mz0Var).b2.addAll((List) obj2);
+                return;
         }
-        if (view instanceof f8a) {
-            ((f8a) view).c(z, true);
-        }
-        o03Var.U1.O(true);
-        o03Var.V1.c(hashMap.size(), true);
+    }
+
+    public final BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$CC.$default$andThen(this, biConsumer);
     }
 }

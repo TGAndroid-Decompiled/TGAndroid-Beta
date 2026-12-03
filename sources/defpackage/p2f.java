@@ -1,15 +1,15 @@
 package defpackage;
-public final class p2f implements wv7 {
+public final class p2f implements xv7 {
     public static final p2f a = new Object();
 
     static {
-        ttb.y(ttb.p(ptd.class, new krd(1)));
+        zzb.y(zzb.p(ptd.class, new krd(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            xv7 xv7Var = (xv7) obj2;
+            yv7 yv7Var = (yv7) obj2;
             throw null;
         }
         throw new ClassCastException();

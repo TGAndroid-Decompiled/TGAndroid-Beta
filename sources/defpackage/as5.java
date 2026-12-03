@@ -1,48 +1,43 @@
 package defpackage;
 
-import java.util.Arrays;
 import java.util.Collection;
-public abstract class as5 extends bs5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
-
-    public as5(int i) {
-        e3e.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+import java.util.HashMap;
+import java.util.Set;
+public abstract class as5 extends os5 {
+    public static as5 g(HashMap hashMap) {
+        int i;
+        Set entrySet = hashMap.entrySet();
+        if (entrySet != null) {
+            i = entrySet.size();
+        } else {
+            i = 4;
+        }
+        ?? xpVar = new xp(i);
+        xpVar.G(entrySet);
+        return xpVar.E();
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    @Override
+    public final es5 f() {
+        se9 se9Var = ((se9) this).n;
+        ws5 ws5Var = se9Var.b;
+        if (ws5Var == null) {
+            we9 d = se9Var.d();
+            se9Var.b = d;
+            return d;
+        }
+        return ws5Var;
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof cs5) {
-                this.b = ((cs5) collection).i(this.b, this.a);
-                return;
-            }
+    @Override
+    public final Collection values() {
+        se9 se9Var = ((se9) this).n;
+        ws5 ws5Var = se9Var.b;
+        if (ws5Var == null) {
+            we9 d = se9Var.d();
+            se9Var.b = d;
+            return d;
         }
-        for (Object obj : iterable) {
-            a(obj);
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = bs5.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
-            return;
-        }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
+        return ws5Var;
     }
 }

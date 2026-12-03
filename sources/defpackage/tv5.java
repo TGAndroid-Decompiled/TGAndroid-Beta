@@ -1,178 +1,223 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public final class tv5 extends AbstractList implements RandomAccess, Serializable {
-    public final int[] a;
-    public final int b;
-    public final int c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.Intro;
+public final class tv5 extends wq3 {
+    public static final int E = 0;
+    public final SurfaceTexture a;
+    public EGL10 b;
+    public EGLDisplay c;
+    public EGLConfig d;
+    public EGLContext e;
+    public EGLSurface f;
+    public boolean h;
+    public final int[] n;
+    public float r;
+    public long s;
+    public final w95 w;
+    public final gw3 x;
+    public final uv5 y;
 
-    public tv5(int i, int i2, int[] iArr) {
-        this.a = iArr;
-        this.b = i;
-        this.c = i2;
+    public tv5(uv5 uv5Var, SurfaceTexture surfaceTexture) {
+        super("EGLThread", true);
+        this.y = uv5Var;
+        this.n = new int[24];
+        this.w = new w95((byte) 13);
+        this.x = new gw3(this, (byte) 17);
+        this.a = surfaceTexture;
+    }
+
+    public final void a(int i, int i2, int i3, boolean z) {
+        Drawable drawable = this.y.getParentActivity().getResources().getDrawable(i);
+        if (drawable instanceof BitmapDrawable) {
+            int[] iArr = this.n;
+            if (z) {
+                GLES20.glDeleteTextures(1, iArr, i2);
+                GLES20.glGenTextures(1, iArr, i2);
+            }
+            Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
+            GLES20.glBindTexture(3553, iArr[i2]);
+            GLES20.glTexParameteri(3553, 10241, 9729);
+            GLES20.glTexParameteri(3553, 10240, 9729);
+            GLES20.glTexParameteri(3553, 10242, 33071);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+            if (i3 != 0) {
+                Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Paint paint = new Paint(5);
+                paint.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                GLUtils.texImage2D(3553, 0, createBitmap, 0);
+                createBitmap.recycle();
+                return;
+            }
+            GLUtils.texImage2D(3553, 0, bitmap, 0);
+        }
+    }
+
+    public final void b(xx4 xx4Var, int i, boolean z) {
+        int[] iArr = this.n;
+        if (z) {
+            GLES20.glDeleteTextures(1, iArr, i);
+            GLES20.glGenTextures(1, iArr, i);
+        }
+        Bitmap bitmap = (Bitmap) xx4Var.j(null);
+        GLES20.glBindTexture(3553, iArr[i]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLUtils.texImage2D(3553, 0, bitmap, 0);
+        bitmap.recycle();
+    }
+
+    public final void c() {
+        int[] iArr = this.n;
+        Intro.setPowerfulTextures(iArr[17], iArr[18], iArr[16], iArr[15]);
+    }
+
+    public final void d() {
+        int[] iArr = this.n;
+        Intro.setTelegramTextures(iArr[22], iArr[21], iArr[23]);
+    }
+
+    public final void finish() {
+        if (this.f != null) {
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
+            this.b.eglDestroySurface(this.c, this.f);
+            this.f = null;
+        }
+        EGLContext eGLContext = this.e;
+        if (eGLContext != null) {
+            this.b.eglDestroyContext(this.c, eGLContext);
+            this.e = null;
+        }
+        EGLDisplay eGLDisplay2 = this.c;
+        if (eGLDisplay2 != null) {
+            this.b.eglTerminate(eGLDisplay2);
+            this.c = null;
+        }
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i = this.b;
-            while (true) {
-                if (i < this.c) {
-                    if (this.a[i] == intValue) {
-                        break;
+    public final void run() {
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.b = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        this.c = eglGetDisplay;
+        boolean z = false;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            if (e21.a) {
+                a10.w(this.b, new StringBuilder("eglGetDisplay failed "));
+            }
+            finish();
+        } else if (!this.b.eglInitialize(eglGetDisplay, new int[2])) {
+            if (e21.a) {
+                a10.w(this.b, new StringBuilder("eglInitialize failed "));
+            }
+            finish();
+        } else {
+            int[] iArr = new int[1];
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            uv5 uv5Var = this.y;
+            if (!this.b.eglChooseConfig(this.c, g54.l(uv5Var.getParentActivity()).h() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12326, 0, 12338, 1, 12337, 2, 12344}, eGLConfigArr, 1, iArr)) {
+                if (e21.a) {
+                    a10.w(this.b, new StringBuilder("eglChooseConfig failed "));
+                }
+                finish();
+            } else if (iArr[0] > 0) {
+                EGLConfig eGLConfig = eGLConfigArr[0];
+                this.d = eGLConfig;
+                EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 2, 12344});
+                this.e = eglCreateContext;
+                if (eglCreateContext == null) {
+                    if (e21.a) {
+                        a10.w(this.b, new StringBuilder("eglCreateContext failed "));
                     }
-                    i++;
+                    finish();
                 } else {
-                    i = -1;
-                    break;
-                }
-            }
-            if (i != -1) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof tv5) {
-            tv5 tv5Var = (tv5) obj;
-            int size = size();
-            if (tv5Var.size() != size) {
-                return false;
-            }
-            for (int i = 0; i < size; i++) {
-                if (this.a[this.b + i] != tv5Var.a[tv5Var.b + i]) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        return super.equals(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        v2f.j(i, size());
-        return Integer.valueOf(this.a[this.b + i]);
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = this.b; i2 < this.c; i2++) {
-            i = (i * 31) + this.a[i2];
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i = this.b;
-            int i2 = i;
-            while (true) {
-                if (i2 < this.c) {
-                    if (this.a[i2] == intValue) {
-                        break;
+                    SurfaceTexture surfaceTexture = this.a;
+                    if (surfaceTexture != null) {
+                        EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, this.d, surfaceTexture, null);
+                        this.f = eglCreateWindowSurface;
+                        if (eglCreateWindowSurface != null && eglCreateWindowSurface != EGL10.EGL_NO_SURFACE) {
+                            if (!this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.e)) {
+                                if (e21.a) {
+                                    a10.w(this.b, new StringBuilder("eglMakeCurrent failed "));
+                                }
+                                finish();
+                            } else {
+                                int[] iArr2 = this.n;
+                                GLES20.glGenTextures(23, iArr2, 0);
+                                a(2131231526, 0, 0, false);
+                                a(2131231525, 1, 0, false);
+                                a(2131231527, 2, 0, false);
+                                a(2131231528, 3, 0, false);
+                                a(2131231530, 4, 0, false);
+                                a(2131231529, 5, 0, false);
+                                a(2131231532, 6, 0, false);
+                                a(2131231531, 7, 0, false);
+                                a(2131231533, 8, 0, false);
+                                a(2131231534, 9, 0, false);
+                                a(2131231536, 10, 0, false);
+                                a(2131231535, 11, 0, false);
+                                a(2131231537, 12, 0, false);
+                                a(2131231538, 13, 0, false);
+                                a(2131231539, 14, 0, false);
+                                a(2131231541, 15, 0, false);
+                                a(2131231540, 16, 0, false);
+                                a(2131231542, 17, wtb.w0(null, wtb.d6, false), false);
+                                a(2131231543, 18, 0, false);
+                                a(2131231544, 19, 0, false);
+                                a(2131231545, 20, 0, false);
+                                a(2131231546, 21, 0, false);
+                                b(new w95((byte) 14), 22, false);
+                                b(this.w, 23, false);
+                                d();
+                                c();
+                                Intro.setPrivateTextures(iArr2[19], iArr2[20]);
+                                Intro.setFreeTextures(iArr2[14], iArr2[13]);
+                                Intro.setFastTextures(iArr2[2], iArr2[3], iArr2[1], iArr2[0]);
+                                Intro.setIcTextures(iArr2[4], iArr2[5], iArr2[6], iArr2[7], iArr2[8], iArr2[9], iArr2[10], iArr2[11], iArr2[12]);
+                                Intro.onSurfaceCreated();
+                                uv5Var.K = System.currentTimeMillis() - 1000;
+                                z = true;
+                            }
+                        } else {
+                            if (e21.a) {
+                                a10.w(this.b, new StringBuilder("createWindowSurface failed "));
+                            }
+                            finish();
+                        }
+                    } else {
+                        finish();
                     }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
                 }
-            }
-            if (i2 >= 0) {
-                return i2 - i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return false;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        int i;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i2 = this.c;
-            while (true) {
-                i2--;
-                i = this.b;
-                if (i2 >= i) {
-                    if (this.a[i2] == intValue) {
-                        break;
-                    }
-                } else {
-                    i2 = -1;
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                return i2 - i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        Integer num = (Integer) obj;
-        v2f.j(i, size());
-        int i2 = this.b + i;
-        int[] iArr = this.a;
-        int i3 = iArr[i2];
-        num.getClass();
-        iArr[i2] = num.intValue();
-        return Integer.valueOf(i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.c - this.b;
-    }
-
-    @Override
-    public final List subList(int i, int i2) {
-        v2f.n(i, i2, size());
-        if (i == i2) {
-            return Collections.EMPTY_LIST;
-        }
-        int i3 = this.b;
-        return new tv5(i + i3, i3 + i2, this.a);
-    }
-
-    @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(size() * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        int i = this.b;
-        sb.append(iArr[i]);
-        while (true) {
-            i++;
-            if (i < this.c) {
-                sb.append(", ");
-                sb.append(iArr[i]);
             } else {
-                sb.append(']');
-                return sb.toString();
+                if (e21.a) {
+                    ve4.d("eglConfig not initialized");
+                }
+                finish();
             }
         }
+        this.h = z;
+        super.run();
     }
 }

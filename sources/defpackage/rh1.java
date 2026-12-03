@@ -1,42 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class rh1 implements Runnable {
-    public final byte a;
-    public final uh1 b;
+import android.content.Context;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+public final class rh1 implements ac9 {
+    public final byte a = 1;
+    public final long b;
+    public final Context c;
+    public final KeyEvent.Callback d;
+    public final Object e;
+    public final Object f;
 
-    public rh1(uh1 uh1Var, byte b) {
-        this.a = b;
-        this.b = uh1Var;
+    public rh1(vh1 vh1Var, Context context, long j, stb stbVar, p7b p7bVar) {
+        this.d = vh1Var;
+        this.c = context;
+        this.b = j;
+        this.e = stbVar;
+        this.f = p7bVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        uh1 uh1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                uh1Var.a(countDownLatch, null);
-                uh1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                ol.d3(new rh1(uh1Var, (byte) 3));
-                return;
-            case 1:
-                uh1Var.H = false;
-                uh1Var.d(true);
-                return;
-            case 2:
-                uh1Var.H = false;
-                uh1Var.d(true);
-                return;
-            default:
-                uh1Var.H = false;
-                uh1Var.d(true);
-                return;
-        }
+    public final void c(int r21, android.view.View r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rh1.c(int, android.view.View):void");
+    }
+
+    public rh1(ix5 ix5Var, long j, e eVar, bm6 bm6Var, Context context) {
+        this.d = ix5Var;
+        this.b = j;
+        this.e = eVar;
+        this.f = bm6Var;
+        this.c = context;
     }
 }

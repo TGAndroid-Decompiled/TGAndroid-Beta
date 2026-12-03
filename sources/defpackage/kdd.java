@@ -1,6 +1,6 @@
 package defpackage;
 public abstract class kdd extends fed {
-    public abstract ab4[] f(cdd cddVar);
+    public abstract bb4[] f(cdd cddVar);
 
     public abstract boolean g(cdd cddVar);
 

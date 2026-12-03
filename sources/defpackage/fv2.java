@@ -1,73 +1,68 @@
 package defpackage;
-public class fv2 implements j4a {
-    public final long a;
-    public final long b;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+public final class fv2 implements Runnable {
+    public final byte a;
+    public final int b;
     public final int c;
-    public final long d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
+    public final int d;
+    public final Serializable e;
+    public final Object f;
 
-    public fv2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
-        this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
-            return;
-        }
-        long j3 = j - j2;
-        this.d = j3;
-        this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
+    public fv2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = serializable;
+        this.f = obj;
     }
 
     @Override
-    public final boolean c() {
-        if (this.d == -1 && !this.g) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Serializable serializable = this.e;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) serializable, (String) obj);
+                return;
+            default:
+                Bitmap[] bitmapArr = (Bitmap[]) serializable;
+                qic qicVar = (qic) obj;
+                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Path path = new Path();
+                RectF rectF = new RectF();
+                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+                float f = i;
+                path.addRoundRect(rectF, f, f, Path.Direction.CW);
+                canvas.clipPath(path);
+                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
+                    if (bitmapArr[i4] != null) {
+                        canvas.save();
+                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
+                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
+                        canvas.scale(max, max);
+                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
+                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
+                        canvas.restore();
+                        pl.y2(bitmapArr[i4]);
+                    }
+                }
+                Utilities.stackBlurBitmap(createBitmap, 1);
+                pl.e3(new d78(qicVar, createBitmap, (byte) 25));
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return this.h;
-    }
-
-    @Override
-    public i4a e(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-        long j3 = this.b;
-        if (i == 0 && !this.g) {
-            l4a l4aVar = new l4a(0L, j3);
-            return new i4a(l4aVar, l4aVar);
-        }
-        int i2 = this.e;
-        long j4 = this.c;
-        long j5 = (((i2 * j) / 8000000) / j4) * j4;
-        if (i != 0) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        l4a l4aVar2 = new l4a(max2, max);
-        if (i != 0 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new i4a(l4aVar2, new l4a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
-            }
-        }
-        return new i4a(l4aVar2, l4aVar2);
-    }
-
-    @Override
-    public long h() {
-        return this.f;
     }
 }

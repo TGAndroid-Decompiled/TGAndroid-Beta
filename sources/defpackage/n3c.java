@@ -1,241 +1,288 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
+import android.content.ContextWrapper;
+import android.content.res.Resources;
 import android.graphics.Rect;
-import android.os.RemoteException;
-import android.view.LayoutInflater;
+import android.os.Build;
+import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.widget.Button;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.concurrent.Executor;
-public final class n3c implements d29 {
-    public final Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object h;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public final class n3c implements View.OnLongClickListener, View.OnHoverListener, View.OnAttachStateChangeListener {
+    public static n3c w;
+    public static n3c x;
+    public final View a;
+    public final CharSequence b;
+    public final int c;
+    public final m3c d = new Runnable(this) {
+        public final n3c b;
 
-    public n3c(Context context) {
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
-        this.d = layoutParams;
-        this.e = new Rect();
-        this.f = new int[2];
-        this.h = new int[2];
-        this.a = context;
-        View inflate = LayoutInflater.from(context).inflate(2131492891, (ViewGroup) null);
-        this.b = inflate;
-        this.c = (TextView) inflate.findViewById(2131296515);
-        layoutParams.setTitle(n3c.class.getSimpleName());
-        layoutParams.packageName = context.getPackageName();
-        layoutParams.type = 1002;
-        layoutParams.width = -2;
-        layoutParams.height = -2;
-        layoutParams.format = -3;
-        layoutParams.windowAnimations = 2131755014;
-        layoutParams.flags = 24;
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            n3c n3cVar = this.b;
+            switch (b) {
+                case 0:
+                    n3cVar.c(false);
+                    return;
+                default:
+                    n3cVar.a();
+                    return;
+            }
+        }
+    };
+    public final m3c e = new Runnable(this) {
+        public final n3c b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            n3c n3cVar = this.b;
+            switch (b) {
+                case 0:
+                    n3cVar.c(false);
+                    return;
+                default:
+                    n3cVar.a();
+                    return;
+            }
+        }
+    };
+    public int f;
+    public int h;
+    public o3c n;
+    public boolean r;
+    public boolean s;
+
+    public n3c(View view, CharSequence charSequence) {
+        int scaledTouchSlop;
+        this.a = view;
+        this.b = charSequence;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+        Method method = lnc.a;
+        if (Build.VERSION.SDK_INT >= 28) {
+            scaledTouchSlop = to.q(viewConfiguration);
+        } else {
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop() / 2;
+        }
+        this.c = scaledTouchSlop;
+        this.s = true;
+        view.setOnLongClickListener(this);
+        view.setOnHoverListener(this);
     }
 
-    public static void d(FrameLayout frameLayout) {
-        r35 r35Var = r35.e;
-        Context context = frameLayout.getContext();
-        int c = r35Var.c(context, s35.a);
-        String b = xdd.b(context, c);
-        String c2 = xdd.c(context, c);
-        LinearLayout linearLayout = new LinearLayout(frameLayout.getContext());
-        linearLayout.setOrientation(1);
-        linearLayout.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
-        frameLayout.addView(linearLayout);
-        TextView textView = new TextView(frameLayout.getContext());
-        textView.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
-        textView.setText(b);
-        linearLayout.addView(textView);
-        Intent a = r35Var.a(c, context, null);
-        if (a != null) {
-            Button button = new Button(context);
-            button.setId(16908313);
-            button.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
-            button.setText(c2);
-            linearLayout.addView(button);
-            button.setOnClickListener(new xe3(context, a));
+    public static void b(n3c n3cVar) {
+        n3c n3cVar2 = w;
+        if (n3cVar2 != null) {
+            n3cVar2.a.removeCallbacks(n3cVar2.d);
+        }
+        w = n3cVar;
+        if (n3cVar != null) {
+            n3cVar.a.postDelayed(n3cVar.d, ViewConfiguration.getLongPressTimeout());
         }
     }
 
     public final void a() {
-        c(null);
-        by5 by5Var = (by5) this.c;
-        if (by5Var != null) {
-            by5Var.v();
-            this.c = null;
-        }
-        this.d = null;
-        this.e = null;
-        this.f = null;
-    }
-
-    public final void b(tr9 tr9Var, ArrayList arrayList) {
-        rtb rtbVar = (rtb) this.b;
-        LinearLayout linearLayout = (LinearLayout) this.d;
-        if (linearLayout != null) {
-            linearLayout.removeAllViews();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                uk9 uk9Var = (uk9) obj;
-                m69 m69Var = new m69(tr9Var.getContext(), uk9Var, rtbVar);
-                m69Var.setPadding(ol.M(8.0f), 0, ol.M(12.0f), 0);
-                m69Var.setBackground(wtb.Y(wtb.v0(wtb.i6, rtbVar), 0, 0));
-                m69Var.setOnClickListener(new tz4(this, tr9Var, uk9Var, (byte) 18));
-                ((LinearLayout) this.d).addView(m69Var, sye.o(-1, 48));
-            }
-        }
-    }
-
-    public final void c(tr9 tr9Var) {
-        tr9 tr9Var2 = (tr9) this.h;
-        if (tr9Var2 != tr9Var) {
-            if (tr9Var2 != null) {
-                tr9Var2.setShowCommandBackground(false);
-            }
-            this.h = tr9Var;
-            if (tr9Var != null) {
-                tr9Var.setShowCommandBackground(true);
-            }
-        }
-    }
-
-    public final void e(tr9 tr9Var, String str) {
-        by5 by5Var;
-        by5 by5Var2;
-        if (str == null) {
-            a();
-            return;
-        }
-        ArrayList a = uk9.a(str);
-        if (a.isEmpty()) {
-            a();
-            return;
-        }
-        c(tr9Var);
-        if (((tr9) this.f) == tr9Var && a.equals((ArrayList) this.e) && (by5Var2 = (by5) this.c) != null && by5Var2.G()) {
-            return;
-        }
-        if (((tr9) this.f) == tr9Var && (by5Var = (by5) this.c) != null && by5Var.G() && ((LinearLayout) this.d) != null) {
-            this.e = a;
-            b(tr9Var, a);
-            ((by5) this.c).R();
-            return;
-        }
-        a();
-        c(tr9Var);
-        this.f = tr9Var;
-        this.e = a;
-        LinearLayout linearLayout = new LinearLayout(tr9Var.getContext());
-        this.d = linearLayout;
-        linearLayout.setOrientation(1);
-        b(tr9Var, a);
-        by5 e = ((vk9) this.a).e(tr9Var.getEditText());
-        e.b0 = true;
-        e.s = (short) 0;
-        e.t = false;
-        e.r((LinearLayout) this.d, sye.o(220, -2));
-        e.i0 = ol.M(240.0f);
-        e.i = (byte) 3;
-        e.d0(-ol.M(12.0f), 0.0f);
-        e.p = new ta9(this, (byte) 10);
-        e.o0 = true;
-        if (e.G()) {
-            e.F();
-        }
-        e.c0();
-        this.c = e;
-    }
-
-    public final void f(ldd lddVar) {
-        if (((xs9) this.b) != null) {
-            lddVar.b();
-            return;
-        }
-        LinkedList linkedList = (LinkedList) this.c;
-        if (linkedList == null) {
-            linkedList = new LinkedList();
-            this.c = linkedList;
-        }
-        linkedList.add(lddVar);
-        fw8 fw8Var = (fw8) this.d;
-        this.f = fw8Var;
-        ArrayList arrayList = (ArrayList) this.h;
-        Context context = (Context) this.a;
-        if (fw8Var != null && ((xs9) this.b) == null) {
-            try {
-                synchronized (so6.class) {
-                    so6.a(context);
+        n3c n3cVar = x;
+        View view = this.a;
+        if (n3cVar == this) {
+            x = null;
+            o3c o3cVar = this.n;
+            if (o3cVar != null) {
+                View view2 = (View) o3cVar.b;
+                if (view2.getParent() != null) {
+                    ((WindowManager) ((Context) o3cVar.a).getSystemService("window")).removeView(view2);
                 }
-                r7f a0 = icf.a(context).a0(new yv7(context));
-                if (a0 != null) {
-                    ((fw8) this.f).y(new xs9((eu) this.e, a0));
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((xs9) this.b).s((i45) obj);
-                    }
-                    arrayList.clear();
-                }
-            } catch (RemoteException e) {
-                g7d.k(e);
-            } catch (k45 unused) {
+                this.n = null;
+                this.s = true;
+                view.removeOnAttachStateChangeListener(this);
+            } else {
+                Log.e("TooltipCompatHandler", "sActiveHandler.mPopup == null");
             }
         }
+        if (w == this) {
+            b(null);
+        }
+        view.removeCallbacks(this.e);
+    }
+
+    public final void c(boolean z) {
+        int height;
+        int i;
+        int i2;
+        int i3;
+        boolean z2;
+        int i4;
+        int i5;
+        int i6;
+        long longPressTimeout;
+        long j;
+        long j2;
+        WeakHashMap weakHashMap = knc.a;
+        View view = this.a;
+        if (!view.isAttachedToWindow()) {
+            return;
+        }
+        b(null);
+        n3c n3cVar = x;
+        if (n3cVar != null) {
+            n3cVar.a();
+        }
+        x = this;
+        this.r = z;
+        o3c o3cVar = new o3c(view.getContext());
+        View view2 = (View) o3cVar.b;
+        Context context = (Context) o3cVar.a;
+        this.n = o3cVar;
+        int i7 = this.f;
+        int i8 = this.h;
+        boolean z3 = this.r;
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) o3cVar.d;
+        if (view2.getParent() != null && view2.getParent() != null) {
+            ((WindowManager) context.getSystemService("window")).removeView(view2);
+        }
+        ((TextView) o3cVar.c).setText(this.b);
+        int[] iArr = (int[]) o3cVar.h;
+        int[] iArr2 = (int[]) o3cVar.f;
+        Rect rect = (Rect) o3cVar.e;
+        layoutParams.token = view.getApplicationWindowToken();
+        int dimensionPixelOffset = context.getResources().getDimensionPixelOffset(2131165359);
+        if (view.getWidth() < dimensionPixelOffset) {
+            i7 = view.getWidth() / 2;
+        }
+        if (view.getHeight() >= dimensionPixelOffset) {
+            int dimensionPixelOffset2 = context.getResources().getDimensionPixelOffset(2131165358);
+            height = i8 + dimensionPixelOffset2;
+            i = i8 - dimensionPixelOffset2;
+        } else {
+            height = view.getHeight();
+            i = 0;
+        }
+        layoutParams.gravity = 49;
+        Resources resources = context.getResources();
+        if (z3) {
+            i2 = 2131165362;
+        } else {
+            i2 = 2131165361;
+        }
+        int dimensionPixelOffset3 = resources.getDimensionPixelOffset(i2);
+        View rootView = view.getRootView();
+        ViewGroup.LayoutParams layoutParams2 = rootView.getLayoutParams();
+        int i9 = i7;
+        if (!(layoutParams2 instanceof WindowManager.LayoutParams) || ((WindowManager.LayoutParams) layoutParams2).type != 2) {
+            Context context2 = view.getContext();
+            while (true) {
+                if (!(context2 instanceof ContextWrapper)) {
+                    break;
+                } else if (context2 instanceof Activity) {
+                    rootView = ((Activity) context2).getWindow().getDecorView();
+                    break;
+                } else {
+                    context2 = ((ContextWrapper) context2).getBaseContext();
+                }
+            }
+        }
+        if (rootView == null) {
+            Log.e("TooltipPopup", "Cannot find app view");
+            i5 = 1;
+        } else {
+            rootView.getWindowVisibleDisplayFrame(rect);
+            if (rect.left < 0 && rect.top < 0) {
+                Resources resources2 = context.getResources();
+                i5 = 1;
+                i3 = i;
+                z2 = z3;
+                int identifier = resources2.getIdentifier("status_bar_height", "dimen", "android");
+                if (identifier != 0) {
+                    i6 = resources2.getDimensionPixelSize(identifier);
+                } else {
+                    i6 = 0;
+                }
+                DisplayMetrics displayMetrics = resources2.getDisplayMetrics();
+                i4 = 0;
+                rect.set(0, i6, displayMetrics.widthPixels, displayMetrics.heightPixels);
+            } else {
+                i3 = i;
+                z2 = z3;
+                i4 = 0;
+                i5 = 1;
+            }
+            rootView.getLocationOnScreen(iArr);
+            view.getLocationOnScreen(iArr2);
+            int i10 = iArr2[i4] - iArr[i4];
+            iArr2[i4] = i10;
+            iArr2[i5] = iArr2[i5] - iArr[i5];
+            layoutParams.x = (i10 + i9) - (rootView.getWidth() / 2);
+            view2.measure(i4, i4);
+            int measuredHeight = view2.getMeasuredHeight();
+            int i11 = iArr2[i5];
+            int i12 = ((i11 + i3) - dimensionPixelOffset3) - measuredHeight;
+            int i13 = i11 + height + dimensionPixelOffset3;
+            if (z2) {
+                if (i12 >= 0) {
+                    layoutParams.y = i12;
+                } else {
+                    layoutParams.y = i13;
+                }
+            } else if (measuredHeight + i13 <= rect.height()) {
+                layoutParams.y = i13;
+            } else {
+                layoutParams.y = i12;
+            }
+        }
+        ((WindowManager) context.getSystemService("window")).addView(view2, layoutParams);
+        view.addOnAttachStateChangeListener(this);
+        if (this.r) {
+            j2 = 2500;
+        } else {
+            if ((view.getWindowSystemUiVisibility() & 1) == i5) {
+                longPressTimeout = ViewConfiguration.getLongPressTimeout();
+                j = 3000;
+            } else {
+                longPressTimeout = ViewConfiguration.getLongPressTimeout();
+                j = 15000;
+            }
+            j2 = j - longPressTimeout;
+        }
+        m3c m3cVar = this.e;
+        view.removeCallbacks(m3cVar);
+        view.postDelayed(m3cVar, j2);
     }
 
     @Override
-    public final Object mo11get() {
-        Object obj = new Object();
-        qdf qdfVar = new qdf((byte) 28);
-        ?? obj2 = new Object();
-        obj2.a = (Context) ((nz3) this.a).b;
-        obj2.b = (ak7) ((d29) this.b).mo11get();
-        obj2.c = (mx9) ((d29) this.c).mo11get();
-        obj2.d = (no3) ((xs9) this.d).mo11get();
-        obj2.e = (Executor) ((d29) this.e).mo11get();
-        obj2.f = (mx9) ((d29) this.f).mo11get();
-        obj2.g = obj;
-        obj2.h = qdfVar;
-        obj2.i = (mx9) ((d29) this.h).mo11get();
-        return obj2;
+    public final boolean onHover(android.view.View r4, android.view.MotionEvent r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n3c.onHover(android.view.View, android.view.MotionEvent):boolean");
     }
 
-    public n3c(vk9 vk9Var, rtb rtbVar) {
-        this.a = vk9Var;
-        this.b = rtbVar;
+    @Override
+    public final boolean onLongClick(View view) {
+        this.f = view.getWidth() / 2;
+        this.h = view.getHeight() / 2;
+        c(true);
+        return true;
     }
 
-    public n3c(nz3 nz3Var, d29 d29Var, d29 d29Var2, xs9 xs9Var, d29 d29Var3, d29 d29Var4, d29 d29Var5) {
-        this.a = nz3Var;
-        this.b = d29Var;
-        this.c = d29Var2;
-        this.d = xs9Var;
-        this.e = d29Var3;
-        this.f = d29Var4;
-        this.h = d29Var5;
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        a();
     }
 
-    public n3c(eu euVar, Context context) {
-        this.d = new fw8(this, (byte) 24);
-        this.h = new ArrayList();
-        this.e = euVar;
-        this.a = context;
+    @Override
+    public final void onViewAttachedToWindow(View view) {
     }
 }

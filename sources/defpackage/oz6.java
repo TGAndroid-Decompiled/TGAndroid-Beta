@@ -1,10 +1,12 @@
 package defpackage;
-public final class oz6 {
-    public final Object a;
-    public final byte b;
 
-    public oz6(Object obj, int i) {
-        this.a = obj;
-        this.b = i;
+import android.view.View;
+import android.widget.TextView;
+public final class oz6 extends pd9 {
+    public final TextView v;
+
+    public oz6(View view) {
+        super(view);
+        this.v = (TextView) view.findViewById(2131296525);
     }
 }

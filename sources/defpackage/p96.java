@@ -1,12 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class p96 extends tqb {
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.EditText;
+public final class p96 extends EditText {
+    public final byte a;
+
+    public p96(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, 0, getWidth(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

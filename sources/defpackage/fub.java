@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Intent;
 import org.telegram.ui.ThemeActivity;
-public final class fub implements wb9, md {
+public final class fub implements xb9, nd {
     public final byte a;
     public final ThemeActivity b;
 
@@ -12,12 +12,12 @@ public final class fub implements wb9, md {
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         ThemeActivity themeActivity = this.b;
         switch (b) {
             case 1:
-                qj.T(themeActivity, 0, null, null);
+                rj.T(themeActivity, 0, null, null);
                 return;
             default:
                 if (themeActivity.getParentActivity() != null) {

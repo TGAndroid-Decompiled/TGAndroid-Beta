@@ -1,4 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import java.util.List;
 public interface nt5 {
-    mt5 g1(sp4 sp4Var);
+    List a();
+
+    Object b(Context context);
 }

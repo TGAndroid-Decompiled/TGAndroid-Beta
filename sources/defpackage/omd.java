@@ -48,7 +48,7 @@ public abstract class omd extends Binder implements IInterface {
             parcel2.writeInt(booleanFlagValue ? 1 : 0);
             return true;
         }
-        zydVar.init(yv7.T(parcel.readStrongBinder()));
+        zydVar.init(zv7.T(parcel.readStrongBinder()));
         parcel2.writeNoException();
         return true;
     }

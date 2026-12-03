@@ -1,24 +1,15 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import android.os.Handler;
-public final class pe1 extends ContentObserver {
-    public final byte a;
-
-    public pe1(Handler handler, byte b) {
-        super(handler);
-        this.a = b;
+import com.google.android.gms.cast.MediaError;
+public final class pe1 extends ef9 {
+    @Override
+    public final void b(MediaError mediaError) {
+        ve4.d("Chromecast Media Error: " + mediaError);
     }
 
     @Override
-    public final void onChange(boolean z) {
-        switch (this.a) {
-            case 0:
-                so.C(so.g());
-                return;
-            default:
-                xsf.e.set(true);
-                return;
-        }
+    public final void g() {
+        ve4.b("onStatusUpdated");
+        to.E();
     }
 }

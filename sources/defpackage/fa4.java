@@ -1,22 +1,18 @@
 package defpackage;
-public interface fa4 extends y83 {
-    void b(int i, int i2, byte[] bArr);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+import java.util.List;
+public interface fa4 {
+    fa4 a();
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    int b(ga4 ga4Var, u21 u21Var);
 
-    long e();
+    boolean c(ga4 ga4Var);
 
-    void g(int i);
+    void d(long j, long j2);
 
-    long getLength();
+    List e();
 
-    long getPosition();
+    void f(ha4 ha4Var);
 
-    void h();
-
-    void n(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    void release();
 }

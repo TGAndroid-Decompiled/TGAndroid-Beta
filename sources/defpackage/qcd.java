@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.Bundle;
 import java.util.concurrent.locks.ReentrantLock;
-public final class qcd implements t35, u35 {
+public final class qcd implements v35, w35 {
     public final rcd a;
 
     public qcd(rcd rcdVar) {
@@ -13,19 +13,19 @@ public final class qcd implements t35, u35 {
     public final void onConnected(Bundle bundle) {
         rcd rcdVar = this.a;
         u2f.h(rcdVar.I);
-        nqa nqaVar = rcdVar.w;
-        u2f.h(nqaVar);
-        nqaVar.B(new pcd(rcdVar));
+        oqa oqaVar = rcdVar.w;
+        u2f.h(oqaVar);
+        oqaVar.B(new pcd(rcdVar));
     }
 
     @Override
-    public final void onConnectionFailed(ru2 ru2Var) {
+    public final void onConnectionFailed(su2 su2Var) {
         boolean z;
         rcd rcdVar = this.a;
         ReentrantLock reentrantLock = rcdVar.b;
         reentrantLock.lock();
         try {
-            if (rcdVar.x && !ru2Var.b()) {
+            if (rcdVar.x && !su2Var.b()) {
                 z = true;
             } else {
                 z = false;
@@ -34,7 +34,7 @@ public final class qcd implements t35, u35 {
                 rcdVar.f();
                 rcdVar.b();
             } else {
-                rcdVar.g(ru2Var);
+                rcdVar.g(su2Var);
             }
         } finally {
             reentrantLock.unlock();

@@ -1,36 +1,47 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
-public final class z91 extends TextView {
-    public final Paint a;
-    public final rtb b;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class z91 extends FragmentContextView {
+    public final byte X0 = 0;
+    public final e Y0;
 
-    public z91(Context context, rtb rtbVar) {
-        super(context);
-        this.b = rtbVar;
-        this.a = new Paint(1);
+    public z91(r5c r5cVar, Context context, r5c r5cVar2) {
+        super(context, r5cVar2, null, false, null);
+        this.Y0 = r5cVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = wtb.p1(0.8f, wtb.v0(wtb.z6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        boolean z = false;
+        e eVar = this.Y0;
+        switch (b) {
+            case 0:
+                ja1 ja1Var = (ja1) eVar;
+                vl3 vl3Var = ja1Var.I;
+                FrameLayout frameLayout = ja1Var.J;
+                if (i == 0) {
+                    z = true;
+                }
+                vl3Var.j(frameLayout, z, true);
+                return;
+            default:
+                r5c r5cVar = (r5c) eVar;
+                vl3 vl3Var2 = r5cVar.V0;
+                FrameLayout frameLayout2 = r5cVar.G0;
+                if (i == 0) {
+                    z = true;
+                }
+                vl3Var2.j(frameLayout2, z, true);
+                return;
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - ol.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + ol.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    }
+
+    public z91(ja1 ja1Var, Context context, ja1 ja1Var2, x91 x91Var, stb stbVar) {
+        super(context, ja1Var2, x91Var, false, stbVar);
+        this.Y0 = ja1Var;
     }
 }

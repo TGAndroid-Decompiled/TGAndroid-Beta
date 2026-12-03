@@ -5,7 +5,7 @@ import android.os.Looper;
 import java.util.HashSet;
 import java.util.Iterator;
 public final class qgf {
-    public static final ii6 i = new ii6("FeatureUsageAnalytics", null);
+    public static final ki6 i = new ki6("FeatureUsageAnalytics", null);
     public static final String j = "21.4.0";
     public static qgf k;
     public final ohe a;
@@ -14,7 +14,7 @@ public final class qgf {
     public long h;
     public final HashSet f = new HashSet();
     public final HashSet g = new HashSet();
-    public final ke9 e = new ke9(Looper.getMainLooper(), (byte) 3);
+    public final le9 e = new le9(Looper.getMainLooper(), (byte) 3);
     public final znd d = new znd(this, (byte) 4);
 
     public qgf(SharedPreferences sharedPreferences, ohe oheVar, String str) {
@@ -29,9 +29,9 @@ public final class qgf {
             SharedPreferences sharedPreferences = qgfVar.b;
             String num = Integer.toString(scfVar.a);
             SharedPreferences.Editor edit = sharedPreferences.edit();
-            String i2 = z00.i("feature_usage_timestamp_reported_feature_", num);
+            String i2 = a10.i("feature_usage_timestamp_reported_feature_", num);
             if (!sharedPreferences.contains(i2)) {
-                i2 = z00.i("feature_usage_timestamp_detected_feature_", num);
+                i2 = a10.i("feature_usage_timestamp_detected_feature_", num);
             }
             edit.putLong(i2, System.currentTimeMillis()).apply();
             qgfVar.f.add(scfVar);

@@ -1,27 +1,33 @@
 package defpackage;
 
-import android.net.Uri;
-public final class xf8 implements pic {
-    public final byte a;
-    public final hg8 b;
+import android.graphics.Canvas;
+import org.telegram.ui.PhotoViewer;
+public final class xf8 implements x25, im0 {
+    public final vm0 a;
+    public final PhotoViewer b;
 
-    public xf8(hg8 hg8Var, byte b) {
-        this.a = b;
-        this.b = hg8Var;
+    public xf8(PhotoViewer photoViewer) {
+        this.b = photoViewer;
+        this.a = new vm0(photoViewer.c0, photoViewer.f0, 0, false);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        hg8 hg8Var = this.b;
-        Uri uri = (Uri) obj;
-        switch (b) {
-            case 0:
-                new b41(hg8Var.b.f0, null).m(a41.r, 1, -115203550, -1, null).j();
-                return;
-            default:
-                new b41(hg8Var.b.f0, null).m(a41.r, 1, -115203550, -1, null).j();
-                return;
-        }
+    public final hm0 b() {
+        hm0 hm0Var = new hm0(this, this, this);
+        this.b.a0.add(hm0Var);
+        return hm0Var;
+    }
+
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
+    }
+
+    @Override
+    public final void c(hm0 hm0Var) {
     }
 }

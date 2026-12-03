@@ -1,3 +1,5 @@
 package defpackage;
-public interface nd1 {
+
+import android.app.Service;
+public abstract class nd1 extends Service {
 }

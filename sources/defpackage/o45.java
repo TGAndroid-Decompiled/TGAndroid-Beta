@@ -1,18 +1,16 @@
 package defpackage;
 
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public final class o45 implements sj9 {
-    public final Status a;
-    public final GoogleSignInAccount b;
-
-    public o45(GoogleSignInAccount googleSignInAccount, Status status) {
-        this.b = googleSignInAccount;
-        this.a = status;
-    }
-
-    @Override
-    public final Status a() {
-        return this.a;
-    }
+import android.accounts.Account;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class o45 {
+    public HashSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public Account f;
+    public String g;
+    public HashMap h;
+    public String i;
 }

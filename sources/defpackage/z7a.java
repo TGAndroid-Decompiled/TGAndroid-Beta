@@ -1,27 +1,43 @@
 package defpackage;
-
-import android.view.View;
-public final class z7a implements View.OnClickListener {
+public final class z7a implements Runnable {
     public final byte a;
-    public final d8a b;
+    public final e8a b;
 
-    public z7a(d8a d8aVar, byte b) {
+    public z7a(e8a e8aVar, byte b) {
         this.a = b;
-        this.b = d8aVar;
+        this.b = e8aVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        d8a d8aVar = this.b;
+        e8a e8aVar = this.b;
         switch (b) {
             case 0:
-                d8aVar.V1.clear();
-                d8aVar.P1.d.b(true);
-                d8aVar.d1(true, false);
+                e8aVar.Y0(true);
+                return;
+            case 1:
+                e8aVar.d1(true, false);
+                return;
+            case 2:
+                e8aVar.T0();
+                return;
+            case 3:
+                e8aVar.d1(true, false);
+                return;
+            case 4:
+                e8aVar.d1(true, false);
+                return;
+            case 5:
+                e8aVar.d1(true, false);
+                return;
+            case 6:
+                e8aVar.V1.clear();
+                e8aVar.W1.clear();
+                e8aVar.dismiss();
                 return;
             default:
-                d8aVar.Y0(false);
+                e8aVar.dismiss();
                 return;
         }
     }

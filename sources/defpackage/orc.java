@@ -5,28 +5,25 @@ import org.telegram.tgnet.TLRPC;
 public final class orc implements Runnable {
     public final byte a;
     public final VoIPService b;
-    public final TLRPC.TL_error c;
+    public final TLRPC.GroupCallParticipant c;
 
-    public orc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+    public orc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = tL_error;
+        this.c = groupCallParticipant;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                return;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
                 return;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
                 return;
         }
     }

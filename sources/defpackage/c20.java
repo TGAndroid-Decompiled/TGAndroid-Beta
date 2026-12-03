@@ -1,278 +1,121 @@
 package defpackage;
 
-import android.view.KeyEvent;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class c20 implements RequestDelegate {
-    public final byte a = 0;
-    public final boolean b;
-    public final boolean c;
-    public final long d;
-    public final KeyEvent.Callback e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class c20 implements Runnable {
+    public final byte a;
+    public final g30 b;
+    public final u87 c;
+    public final dy5 d;
 
-    public c20(f30 f30Var, boolean z, s87 s87Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
-        this.e = f30Var;
-        this.b = z;
-        this.f = s87Var;
-        this.c = z2;
-        this.g = runnable;
-        this.d = j;
-        this.h = document;
+    public c20(g30 g30Var, dy5 dy5Var, u87 u87Var, byte b) {
+        this.a = b;
+        this.b = g30Var;
+        this.d = dy5Var;
+        this.c = u87Var;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run() {
+        ArrayList t;
+        TLRPC.TL_document tL_document;
+        String a0;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        KeyEvent.Callback callback = this.e;
+        dy5 dy5Var = this.d;
+        u87 u87Var = this.c;
+        g30 g30Var = this.b;
         switch (b) {
             case 0:
-                final f30 f30Var = (f30) callback;
-                s87 s87Var = (s87) obj3;
-                final Runnable runnable = (Runnable) obj2;
-                TLRPC.Document document = (TLRPC.Document) obj;
-                final boolean z = this.c;
-                if (tL_error != null) {
-                    if (pf4.r(tL_error.text)) {
-                        if (!this.b && s87Var.e1() >= 0) {
-                            if (s87.B0(s87Var.k) >= 0) {
-                                final int e1 = s87Var.e1();
-                                TLRPC.TL_messages_getMessages tL_messages_getMessages = new TLRPC.TL_messages_getMessages();
-                                tL_messages_getMessages.id.add(Integer.valueOf(e1));
-                                ConnectionsManager.getInstance(f30Var.a).sendRequest(tL_messages_getMessages, new RequestDelegate() {
-                                    @Override
-                                    public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
-                                        byte b2 = r5;
-                                        TLRPC.Message message = null;
-                                        Runnable runnable2 = runnable;
-                                        boolean z2 = z;
-                                        int i = e1;
-                                        final f30 f30Var2 = f30Var;
-                                        switch (b2) {
-                                            case 0:
-                                                if (tLObject2 instanceof TLRPC.messages_Messages) {
-                                                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
-                                                    int i2 = 0;
-                                                    while (true) {
-                                                        if (i2 < messages_messages.messages.size()) {
-                                                            if (messages_messages.messages.get(i2).id == i) {
-                                                                message = messages_messages.messages.get(i2);
-                                                            } else {
-                                                                i2++;
-                                                            }
-                                                        }
-                                                    }
-                                                    if (message != null) {
-                                                        f30Var2.G0(new s87(f30Var2.a, message, false, true), z2, runnable2, true);
-                                                        return;
-                                                    } else {
-                                                        ol.d3(new Runnable() {
-                                                            @Override
-                                                            public final void run() {
-                                                                byte b3 = r2;
-                                                                f30 f30Var3 = f30Var2;
-                                                                switch (b3) {
-                                                                    case 0:
-                                                                        new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                        return;
-                                                                    default:
-                                                                        new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                        return;
-                                                                }
-                                                            }
-                                                        });
-                                                        return;
-                                                    }
-                                                } else if (tL_error2 != null) {
-                                                    ol.d3(new d20(f30Var2, tL_error2, (byte) 3));
-                                                    return;
-                                                } else {
-                                                    return;
-                                                }
-                                            default:
-                                                if (tLObject2 instanceof TLRPC.messages_Messages) {
-                                                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
-                                                    int i3 = 0;
-                                                    while (true) {
-                                                        if (i3 < messages_messages2.messages.size()) {
-                                                            if (messages_messages2.messages.get(i3).id == i) {
-                                                                message = messages_messages2.messages.get(i3);
-                                                            } else {
-                                                                i3++;
-                                                            }
-                                                        }
-                                                    }
-                                                    if (message != null) {
-                                                        f30Var2.G0(new s87(f30Var2.a, message, false, true), z2, runnable2, true);
-                                                        return;
-                                                    } else {
-                                                        ol.d3(new Runnable() {
-                                                            @Override
-                                                            public final void run() {
-                                                                byte b3 = r2;
-                                                                f30 f30Var3 = f30Var2;
-                                                                switch (b3) {
-                                                                    case 0:
-                                                                        new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                        return;
-                                                                    default:
-                                                                        new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                        return;
-                                                                }
-                                                            }
-                                                        });
-                                                        return;
-                                                    }
-                                                } else if (tL_error2 != null) {
-                                                    ol.d3(new d20(f30Var2, tL_error2, (byte) 2));
-                                                    return;
-                                                } else {
-                                                    return;
-                                                }
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                            final int e12 = s87Var.e1();
-                            TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
-                            tL_channels_getMessages.channel = yg7.s1(f30Var.a).h1(-s87.B0(s87Var.k));
-                            tL_channels_getMessages.id.add(Integer.valueOf(e12));
-                            ConnectionsManager.getInstance(f30Var.a).sendRequest(tL_channels_getMessages, new RequestDelegate() {
-                                @Override
-                                public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
-                                    byte b2 = r5;
-                                    TLRPC.Message message = null;
-                                    Runnable runnable2 = runnable;
-                                    boolean z2 = z;
-                                    int i = e12;
-                                    final f30 f30Var2 = f30Var;
-                                    switch (b2) {
-                                        case 0:
-                                            if (tLObject2 instanceof TLRPC.messages_Messages) {
-                                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
-                                                int i2 = 0;
-                                                while (true) {
-                                                    if (i2 < messages_messages.messages.size()) {
-                                                        if (messages_messages.messages.get(i2).id == i) {
-                                                            message = messages_messages.messages.get(i2);
-                                                        } else {
-                                                            i2++;
-                                                        }
-                                                    }
-                                                }
-                                                if (message != null) {
-                                                    f30Var2.G0(new s87(f30Var2.a, message, false, true), z2, runnable2, true);
-                                                    return;
-                                                } else {
-                                                    ol.d3(new Runnable() {
-                                                        @Override
-                                                        public final void run() {
-                                                            byte b3 = r2;
-                                                            f30 f30Var3 = f30Var2;
-                                                            switch (b3) {
-                                                                case 0:
-                                                                    new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                    return;
-                                                                default:
-                                                                    new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                    return;
-                                                            }
-                                                        }
-                                                    });
-                                                    return;
-                                                }
-                                            } else if (tL_error2 != null) {
-                                                ol.d3(new d20(f30Var2, tL_error2, (byte) 3));
-                                                return;
-                                            } else {
-                                                return;
-                                            }
-                                        default:
-                                            if (tLObject2 instanceof TLRPC.messages_Messages) {
-                                                TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
-                                                int i3 = 0;
-                                                while (true) {
-                                                    if (i3 < messages_messages2.messages.size()) {
-                                                        if (messages_messages2.messages.get(i3).id == i) {
-                                                            message = messages_messages2.messages.get(i3);
-                                                        } else {
-                                                            i3++;
-                                                        }
-                                                    }
-                                                }
-                                                if (message != null) {
-                                                    f30Var2.G0(new s87(f30Var2.a, message, false, true), z2, runnable2, true);
-                                                    return;
-                                                } else {
-                                                    ol.d3(new Runnable() {
-                                                        @Override
-                                                        public final void run() {
-                                                            byte b3 = r2;
-                                                            f30 f30Var3 = f30Var2;
-                                                            switch (b3) {
-                                                                case 0:
-                                                                    new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                    return;
-                                                                default:
-                                                                    new b41((FrameLayout) f30Var3.b, f30Var3.H0).t(of6.a0(null, null, 2131743519, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
-                                                                    return;
-                                                            }
-                                                        }
-                                                    });
-                                                    return;
-                                                }
-                                            } else if (tL_error2 != null) {
-                                                ol.d3(new d20(f30Var2, tL_error2, (byte) 2));
-                                                return;
-                                            } else {
-                                                return;
-                                            }
-                                    }
-                                }
-                            });
-                            return;
-                        }
-                        ol.d3(new d20(f30Var, tL_error, (byte) 0));
-                        return;
-                    }
-                    ol.d3(new d20(f30Var, tL_error, (byte) 1));
+                g30Var.G0(u87Var, true, new b20(g30Var, dy5Var, (byte) 4), false);
+                return;
+            case 1:
+                long e = ygc.h(g30Var.a).e();
+                int i = ygc.t0;
+                int i2 = g30Var.a;
+                if (i != i2) {
+                    g30Var.v2.N0(i2);
                 }
-                ol.d3(new hg2(f30Var, this.d, z, document, runnable));
+                if (u87Var.f1() < 0) {
+                    if (u87Var.F0() instanceof TLRPC.TL_document) {
+                        tL_document = (TLRPC.TL_document) u87Var.F0();
+                        t = null;
+                    }
+                    dy5Var.v();
+                    zt2.v(null, 2131753894, new c41((FrameLayout) g30Var.b, g30Var.H0), 2131624187, 36);
+                    return;
+                }
+                t = en4.t(u87Var);
+                tL_document = null;
+                int i3 = g30Var.a;
+                if (t != null) {
+                    dda.B(i3).p0(t, e, false, false, true, 0, 0, null, -1, 0L, 0L, null);
+                } else {
+                    dda B = dda.B(i3);
+                    bda e2 = bda.e(tL_document, null, u87Var.k.attachPath, e, null, null, null, null, null, true, 0, 0, 0, g30Var.l2, false);
+                    e = e;
+                    B.q0(e2);
+                }
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    c41 b0 = c41.b0(Q);
+                    if (e == ygc.h(g30Var.a).e()) {
+                        a0 = qf6.M0(2131750451, null);
+                    } else if (e > 0) {
+                        a0 = qf6.a0(null, null, 2131750450, vh3.s(e));
+                    } else {
+                        a0 = qf6.a0(null, null, 2131750455, vh3.s(e));
+                    }
+                    b0.Q(2131624029, 36, a0).j();
+                }
+                dy5Var.v();
+                zt2.v(null, 2131753894, new c41((FrameLayout) g30Var.b, g30Var.H0), 2131624187, 36);
+                return;
+            case 2:
+                g30Var.F0(u87Var);
+                dy5Var.v();
+                return;
+            case 3:
+                dy5Var.v();
+                g30Var.B0(u87Var);
+                return;
+            case 4:
+                dy5Var.v();
+                g30Var.K0(u87Var);
+                return;
+            case 5:
+                g30Var.G0(u87Var, false, new c20(g30Var, u87Var, dy5Var, (byte) 8), false);
+                return;
+            case 6:
+                dy5Var.v();
+                g30Var.B0(u87Var);
+                return;
+            case 7:
+                dy5Var.v();
+                g30Var.K0(u87Var);
                 return;
             default:
-                final ro8 ro8Var = (ro8) callback;
-                final yg7 yg7Var = (yg7) obj3;
-                final TLRPC.TL_channels_searchPosts tL_channels_searchPosts = (TLRPC.TL_channels_searchPosts) obj2;
-                final ConnectionsManager connectionsManager = (ConnectionsManager) obj;
-                final boolean z2 = this.b;
-                final boolean z3 = this.c;
-                final long j = this.d;
-                ol.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo8.run():void");
-                    }
-                });
+                vg7 vg7Var = g30Var.l2;
+                TLRPC.Document a = vg7Var.a();
+                vg7Var.c.remove(u87Var);
+                if (vg7Var.a() != a) {
+                    vg7Var.e();
+                }
+                g30Var.m2.remove(u87Var);
+                g30Var.p1.f();
+                dy5Var.v();
+                g30Var.J0(false);
+                zt2.v(null, 2131753896, new c41((FrameLayout) g30Var.b, g30Var.H0), 2131624052, 36);
                 return;
         }
     }
 
-    public c20(ro8 ro8Var, yg7 yg7Var, boolean z, TLRPC.TL_channels_searchPosts tL_channels_searchPosts, boolean z2, long j, ConnectionsManager connectionsManager) {
-        this.e = ro8Var;
-        this.f = yg7Var;
-        this.b = z;
-        this.g = tL_channels_searchPosts;
-        this.c = z2;
-        this.d = j;
-        this.h = connectionsManager;
+    public c20(g30 g30Var, u87 u87Var, dy5 dy5Var, byte b) {
+        this.a = b;
+        this.b = g30Var;
+        this.c = u87Var;
+        this.d = dy5Var;
     }
 }

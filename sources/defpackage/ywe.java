@@ -3,10 +3,10 @@ package defpackage;
 import java.io.Serializable;
 import java.util.Arrays;
 public abstract class ywe {
-    public static final Object a(sn7 sn7Var, ep8 ep8Var, Serializable serializable) {
-        sn7Var.getClass();
-        ep8Var.getClass();
-        Object obj = sn7Var.a.get(ep8Var);
+    public static final Object a(tn7 tn7Var, fp8 fp8Var, Serializable serializable) {
+        tn7Var.getClass();
+        fp8Var.getClass();
+        Object obj = tn7Var.a.get(fp8Var);
         if (obj instanceof byte[]) {
             byte[] bArr = (byte[]) obj;
             obj = Arrays.copyOf(bArr, bArr.length);

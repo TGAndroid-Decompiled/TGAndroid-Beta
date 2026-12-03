@@ -1,19 +1,19 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class r01 {
-    public final long a;
-    public final int b;
-    public final byte[] c;
+    public final s01 a;
+    public final String b;
+    public final int c;
     public final int d;
-    public final int e;
-    public final ArrayList f = new ArrayList();
+    public k01 e;
+    public k01 f;
+    public int g;
+    public long h;
+    public boolean i;
 
-    public r01(long j, int i, byte[] bArr, int i2, int i3) {
-        this.a = j;
-        this.b = i;
-        this.c = bArr;
+    public r01(s01 s01Var, String str, int i, int i2) {
+        this.a = s01Var;
+        this.b = str;
+        this.c = i;
         this.d = i2;
-        this.e = i3;
     }
 }

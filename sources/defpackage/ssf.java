@@ -7,14 +7,14 @@ import android.os.IInterface;
 import android.os.Looper;
 import android.os.RemoteException;
 import com.google.android.gms.cast.CastDevice;
-public final class ssf extends m35 {
-    public static final ii6 I = new ii6("CastClientImplCxless", null);
+public final class ssf extends o35 {
+    public static final ki6 I = new ki6("CastClientImplCxless", null);
     public final CastDevice F;
     public final Bundle G;
     public final String H;
 
-    public ssf(Context context, Looper looper, yf4 yf4Var, CastDevice castDevice, Bundle bundle, String str, t35 t35Var, u35 u35Var) {
-        super(10, yf4Var, t35Var, u35Var, context, looper);
+    public ssf(Context context, Looper looper, ag4 ag4Var, CastDevice castDevice, Bundle bundle, String str, v35 v35Var, w35 w35Var) {
+        super(10, ag4Var, v35Var, w35Var, context, looper);
         this.F = castDevice;
         this.G = bundle;
         this.H = str;
@@ -46,7 +46,7 @@ public final class ssf extends m35 {
     }
 
     @Override
-    public final ab4[] f() {
+    public final bb4[] f() {
         return vpd.e;
     }
 

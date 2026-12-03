@@ -1,29 +1,20 @@
 package defpackage;
+public final class ix9 extends yy2 {
+    public hea a;
+    public zn7 b;
+    public Object c;
+    public final hea d;
+    public int e;
 
-import java.nio.ByteBuffer;
-public final class ix9 extends qg0 {
-    public int d;
+    public ix9(hea heaVar, yy2 yy2Var) {
+        super(yy2Var);
+        this.d = heaVar;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = uwe.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ix9.class == obj.getClass() && this.d == ((ix9) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.D(this);
     }
 }

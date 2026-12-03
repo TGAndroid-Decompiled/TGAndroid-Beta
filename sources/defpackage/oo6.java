@@ -1,19 +1,15 @@
 package defpackage;
+public final class oo6 implements xu4 {
+    public final do4 a;
+    public final Object b;
 
-import java.util.Map;
-public final class oo6 implements vu4 {
-    public final qo6 a;
-
-    public oo6(qo6 qo6Var) {
-        this.a = qo6Var;
+    public oo6(do4 do4Var, Object obj) {
+        this.a = do4Var;
+        this.b = obj;
     }
 
     @Override
     public final Object apply(Object obj) {
-        Map.Entry entry = (Map.Entry) obj;
-        qo6 qo6Var = this.a;
-        qo6Var.getClass();
-        entry.getClass();
-        return new no6(entry, qo6Var);
+        return ((xu4) this.a.b).apply(obj);
     }
 }

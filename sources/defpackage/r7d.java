@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import org.telegram.messenger.Utilities;
 import org.telegram.utils.twidget.x;
-public final class r7d implements ar4 {
+public final class r7d implements cr4 {
     public final Context a;
 
     public r7d(Context context) {
@@ -12,16 +12,16 @@ public final class r7d implements ar4 {
 
     @Override
     public final void a() {
-        x xVar = x.v;
+        x xVar = x.w;
         synchronized (xVar.a) {
             xVar.l = false;
         }
-        xVar.b.removeCallbacks(xVar.u);
-        xVar.b.postDelayed(xVar.u, 30000L);
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
     }
 
     @Override
     public final void b() {
-        Utilities.e.c(new yg1(this.a, (byte) 29));
+        Utilities.e.b(new zg1(this.a, (byte) 29));
     }
 }

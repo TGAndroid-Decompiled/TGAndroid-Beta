@@ -1,9 +1,12 @@
 package defpackage;
 
 import android.app.Notification;
-import android.graphics.drawable.Icon;
+import android.app.PendingIntent;
 public abstract class is7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
+    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
+        if (bool.booleanValue()) {
+            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+        }
+        return mediaStyle;
     }
 }

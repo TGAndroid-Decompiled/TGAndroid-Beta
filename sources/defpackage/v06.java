@@ -1,13 +1,6 @@
 package defpackage;
-
-import java.util.regex.Pattern;
-public abstract class v06 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
-    }
-
-    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v06.a(java.lang.Object, java.lang.Object):boolean");
+public class v06 extends eea {
+    public v06(int i) {
+        super(ep9.j(i, "An unknown field for index "));
     }
 }

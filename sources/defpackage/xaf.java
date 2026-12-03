@@ -52,7 +52,7 @@ public abstract class xaf {
             }
             return new int[i];
         }
-        nf6.i(cn9.k(i, "must be power of 2 between 2^1 and 2^30: "));
+        pf6.i(ep9.j(i, "must be power of 2 between 2^1 and 2^30: "));
         return null;
     }
 

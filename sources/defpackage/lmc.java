@@ -1,73 +1,77 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
-public final class lmc extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final omc c;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+public final class lmc extends View {
+    public final Paint a;
+    public final un b;
+    public boolean c;
 
-    public lmc(omc omcVar) {
-        this.c = omcVar;
+    public lmc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = true;
+        paint.setColor(Integer.MIN_VALUE);
+        un unVar = new un(false, true, true);
+        this.b = unVar;
+        unVar.n(0.2f, 200L, k63.h);
+        unVar.w(pl.M(13.0f));
+        unVar.u(-1);
+        unVar.x(pl.o());
+        unVar.setCallback(this);
+        unVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (!TextUtils.equals(sb, unVar.i)) {
+            unVar.a();
+            unVar.t(sb, false, true);
+        }
+    }
+
+    public final void a(boolean z) {
+        if (!this.c && z) {
+            return;
+        }
+        this.c = false;
+        animate().cancel();
+        if (z) {
+            op8.t(animate().translationY(pl.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), k63.h, 220L);
+            return;
+        }
+        setTranslationY(pl.M(6.0f));
+        setScaleX(0.8f);
+        setScaleY(0.8f);
+        setAlpha(0.0f);
     }
 
     @Override
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        omc omcVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = omcVar.E.getFrameAtTime(omcVar.I * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(omcVar.J, omcVar.K, frameAtTime.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        float max = Math.max(omcVar.J / frameAtTime.getWidth(), omcVar.K / frameAtTime.getHeight());
-                        int width = (int) (frameAtTime.getWidth() * max);
-                        int height = (int) (frameAtTime.getHeight() * max);
-                        Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                        int i = omcVar.J;
-                        int i2 = omcVar.K;
-                        canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                        frameAtTime.recycle();
-                        return createBitmap;
-                    }
-                    return frameAtTime;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                ue4.g(e, true);
-                return bitmap;
-            }
-        }
-        return null;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        un unVar = this.b;
+        float c = unVar.c();
+        RectF rectF = pl.P;
+        rectF.set(((getWidth() - c) / 2.0f) - pl.M(6.0f), pl.M(2.0f), ((getWidth() + c) / 2.0f) + pl.M(6.0f), pl.M(23.0f));
+        canvas.drawRoundRect(rectF, pl.M(5.0f), pl.M(5.0f), this.a);
+        unVar.setBounds((int) rectF.left, ((int) rectF.top) - pl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        unVar.draw(canvas);
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (!isCancelled()) {
-            omc omcVar = this.c;
-            ArrayList arrayList = omcVar.G;
-            ?? obj2 = new Object();
-            obj2.a = bitmap;
-            arrayList.add(obj2);
-            omcVar.invalidate();
-            int i = this.a;
-            if (i < omcVar.L) {
-                omcVar.d(i + 1);
-            }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(25.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.b != drawable && !super.verifyDrawable(drawable)) {
+            return false;
         }
+        return true;
     }
 }

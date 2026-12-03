@@ -2,16 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
-public final class sla {
-    public final Context a;
-    public final e b;
-    public final rtb c;
-    public final toa d;
+public final class sla extends pz8 {
+    public final uoa a0;
 
-    public sla(toa toaVar, Context context, e eVar, rtb rtbVar) {
-        this.d = toaVar;
-        this.a = context;
-        this.b = eVar;
-        this.c = rtbVar;
+    public sla(uoa uoaVar, e eVar, Context context, int i, long j, stb stbVar, jm0 jm0Var) {
+        super(eVar, context, i, j, stbVar, jm0Var);
+        this.a0 = uoaVar;
     }
 }

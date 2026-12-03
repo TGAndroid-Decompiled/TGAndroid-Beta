@@ -61,7 +61,7 @@ public final class whe {
             }
             throw new IllegalArgumentException("x (0) must be > 0");
         } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(cn9.k(cArr.length, "Illegal alphabet length "), e);
+            throw new IllegalArgumentException(ep9.j(cArr.length, "Illegal alphabet length "), e);
         }
     }
 

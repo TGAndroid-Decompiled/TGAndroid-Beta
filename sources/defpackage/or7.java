@@ -1,11 +1,17 @@
 package defpackage;
+public final class or7 extends la9 {
+    public static final or7 c;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class or7 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(la9.b);
+    }
+
+    public static or7 a() {
+        if (la9.a) {
+            return new Exception();
+        }
+        return c;
+    }
 }

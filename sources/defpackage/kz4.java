@@ -1,59 +1,43 @@
 package defpackage;
+public final class kz4 implements Runnable {
+    public final byte a;
+    public final rz4 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class kz4 extends osa {
-    public final pz4 q0;
-
-    public kz4(pz4 pz4Var, Context context) {
-        super(context, null);
-        this.q0 = pz4Var;
+    public kz4(rz4 rz4Var, byte b) {
+        this.a = b;
+        this.b = rz4Var;
     }
 
     @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void U(Drawable drawable) {
-        pz4 pz4Var = this.q0;
-        pz4Var.j1.a = pz4Var.i1.c(drawable);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            pz4 pz4Var = this.q0;
-            v25 v25Var = pz4Var.j1.a;
-            if (v25Var instanceof w25) {
-                ((w25) v25Var).b(getWidth(), getHeight());
-            }
-            pz4Var.j1.e(0.0f, 0.0f, getWidth(), getHeight(), canvas);
-            return false;
+    public final void run() {
+        byte b = this.a;
+        rz4 rz4Var = this.b;
+        switch (b) {
+            case 0:
+                n9d n9dVar = rz4Var.m1;
+                pb2 pb2Var = rz4Var.l1;
+                if (pb2Var != null) {
+                    pb2Var.d();
+                }
+                pz4 pz4Var = rz4Var.x1;
+                if (pz4Var != null) {
+                    pz4Var.setTranslationY(-n9dVar.d());
+                }
+                vn vnVar = rz4Var.r1;
+                if (vnVar != null) {
+                    vnVar.setTranslationY(-n9dVar.d());
+                }
+                rz4Var.y0();
+                return;
+            case 1:
+                rz4Var.x1.performClick();
+                return;
+            case 2:
+                rz4Var.n1.o1();
+                return;
+            default:
+                rz4Var.dismiss();
+                return;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final Drawable getNewDrawable() {
-        Drawable drawable = this.q0.t1;
-        if (drawable != null) {
-            return drawable;
-        }
-        return super.getNewDrawable();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.q0.y0();
     }
 }

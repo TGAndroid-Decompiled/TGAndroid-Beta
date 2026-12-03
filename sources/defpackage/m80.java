@@ -1,24 +1,21 @@
 package defpackage;
-public final class m80 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class m80 implements xv7 {
+    public static final m80 a = new Object();
+    public static final ld4 b = ld4.c("rolloutId");
+    public static final ld4 c = ld4.c("parameterKey");
+    public static final ld4 d = ld4.c("parameterValue");
+    public static final ld4 e = ld4.c("variantId");
+    public static final ld4 f = ld4.c("templateVersion");
 
-    public final float a(long j) {
-        long j2 = this.d;
-        if (j < j2) {
-            return 0.0f;
-        }
-        long j3 = this.f;
-        if (j3 >= 0 && j >= j3) {
-            float f = this.g;
-            return (tb6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
-        }
-        return tb6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ks9 ks9Var = (ks9) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((ib0) ks9Var).b);
+        ib0 ib0Var = (ib0) ks9Var;
+        yv7Var.a(c, ib0Var.c);
+        yv7Var.a(d, ib0Var.d);
+        yv7Var.a(e, ib0Var.e);
+        yv7Var.g(f, ib0Var.f);
     }
 }

@@ -1,30 +1,35 @@
 package defpackage;
-public final class uy8 implements Runnable {
-    public final byte a;
-    public final jz8 b;
-    public final int c;
 
-    public uy8(jz8 jz8Var, int i, byte b) {
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class uy8 implements qic {
+    public final byte a;
+    public final pz8 b;
+
+    public uy8(pz8 pz8Var, byte b) {
         this.a = b;
-        this.b = jz8Var;
-        this.c = i;
+        this.b = pz8Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.c;
-        jz8 jz8Var = this.b;
+        pz8 pz8Var = this.b;
         switch (b) {
             case 0:
-                jz8Var.f.scrollBy(0, i);
+                pz8Var.f(true);
+                voc vocVar = pz8Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                vocVar.e(i, pz8Var.e.f(i) + 1);
+                e eVar = pz8Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).k3(true);
+                }
+                pz8Var.q();
                 return;
             default:
-                wa waVar = jz8Var.f;
-                if (waVar != null) {
-                    waVar.setSpanCount(i);
-                    return;
-                }
+                pz8Var.e.b(new uy8(pz8Var, (byte) 0), (String) obj);
                 return;
         }
     }

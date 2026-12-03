@@ -7,7 +7,7 @@ public interface hdd {
 
     boolean b(efd efdVar);
 
-    hh0 c(hh0 hh0Var);
+    ih0 c(ih0 ih0Var);
 
     void d();
 

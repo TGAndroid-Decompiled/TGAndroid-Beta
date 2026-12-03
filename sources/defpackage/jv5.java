@@ -1,33 +1,12 @@
 package defpackage;
+public interface jv5 {
+    Object a(na3 na3Var);
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class jv5 {
-    public static final Charset a;
-    public static final byte[] b;
+    Object b(xy2 xy2Var);
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new km2(bArr, 0, 0, false).e(0);
-        } catch (vv5 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
+    Object c(nu4 nu4Var, xy2 xy2Var);
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        g7d.j(str);
-    }
+    gp4 d();
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
+    Object e(bv4 bv4Var, xy2 xy2Var);
 }

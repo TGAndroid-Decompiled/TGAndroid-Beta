@@ -4,8 +4,8 @@ public class r8d extends q8d {
     }
 
     @Override
-    public void c(int i, eu5 eu5Var) {
-        this.c.setInsets(b9d.a(i), eu5Var.d());
+    public void c(int i, gu5 gu5Var) {
+        this.c.setInsets(b9d.a(i), gu5Var.d());
     }
 
     @Override

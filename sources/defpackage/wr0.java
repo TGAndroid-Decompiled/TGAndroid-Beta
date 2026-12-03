@@ -1,95 +1,83 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class wr0 extends yc9 {
-    public final byte a;
-    public final ds0 b;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class wr0 extends koa {
+    public final es0 v3;
 
-    public wr0(ds0 ds0Var, byte b) {
-        this.a = b;
-        this.b = ds0Var;
+    public wr0(es0 es0Var, Context context) {
+        super(context);
+        this.v3 = es0Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        byte b = this.a;
-        boolean z5 = true;
-        ds0 ds0Var = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof xoa) {
-                    xoa xoaVar = (xoa) view;
-                    ds0Var.f.getClass();
-                    int S = RecyclerView.S(xoaVar);
-                    int i = ds0Var.h.J;
-                    if (S < i) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    xoaVar.b0 = z;
-                    int i2 = S % i;
-                    if (i2 == 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    xoaVar.W = z2;
-                    if (i2 != i - 1) {
-                        z5 = false;
-                    }
-                    xoaVar.a0 = z5;
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    return;
-                }
-                rect.left = 0;
-                rect.top = 0;
-                rect.bottom = 0;
-                rect.right = 0;
-                return;
-            default:
-                if (view instanceof xoa) {
-                    xoa xoaVar2 = (xoa) view;
-                    ds0Var.r.getClass();
-                    int S2 = RecyclerView.S(xoaVar2);
-                    int i3 = ds0Var.s.J;
-                    if (S2 < i3) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    xoaVar2.b0 = z3;
-                    int i4 = S2 % i3;
-                    if (i4 == 0) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    xoaVar2.W = z4;
-                    if (i4 != i3 - 1) {
-                        z5 = false;
-                    }
-                    xoaVar2.a0 = z5;
-                    rect.left = 0;
-                    rect.top = 0;
-                    rect.bottom = 0;
-                    rect.right = 0;
-                    return;
-                }
-                rect.left = 0;
-                rect.top = 0;
-                rect.bottom = 0;
-                rect.right = 0;
-                return;
+    public final boolean H1() {
+        return this.v3.b;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int i = 0;
+        int i2 = 0;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            int bottom = getChildAt(i3).getBottom() - getPaddingTop();
+            if (bottom > i2) {
+                i2 = bottom;
+            }
         }
+        float f = i2;
+        es0 es0Var = this.v3;
+        bs0 bs0Var = es0Var.K;
+        if (es0Var.b) {
+            ona onaVar = es0Var.r;
+            int i4 = 0;
+            for (int i5 = 0; i5 < onaVar.getChildCount(); i5++) {
+                int bottom2 = onaVar.getChildAt(i5).getBottom() - onaVar.getPaddingTop();
+                if (bottom2 > i4) {
+                    i4 = bottom2;
+                }
+            }
+            f = pl.T1(f, i4, es0Var.c);
+        }
+        if (es0Var.w.b() <= 0) {
+            i = 8;
+        }
+        bs0Var.setVisibility(i);
+        bs0Var.setTranslationY(f);
+    }
+
+    @Override
+    public final int getAnimateToColumnsCount() {
+        return this.v3.e;
+    }
+
+    @Override
+    public final float getChangeColumnsProgress() {
+        return this.v3.c;
+    }
+
+    @Override
+    public final int getColumnsCount() {
+        return this.v3.d;
+    }
+
+    @Override
+    public final ub9 getMovingAdapter() {
+        es0 es0Var = this.v3;
+        if (es0Var.H.E == 0 && !es0Var.a0.H.F1) {
+            return es0Var.w;
+        }
+        return null;
+    }
+
+    @Override
+    public final ub9 getSupportingAdapter() {
+        return this.v3.x;
+    }
+
+    @Override
+    public final ona getSupportingListView() {
+        return this.v3.r;
     }
 }

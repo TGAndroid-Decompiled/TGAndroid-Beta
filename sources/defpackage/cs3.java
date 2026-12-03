@@ -1,52 +1,39 @@
 package defpackage;
 
-import android.net.Uri;
-public final class cs3 implements pic {
+import java.io.File;
+import org.telegram.messenger.MediaController;
+public final class cs3 implements Runnable {
     public final byte a;
-    public final gs3 b;
+    public final hs3 b;
+    public final File c;
 
-    public cs3(gs3 gs3Var, byte b) {
+    public cs3(hs3 hs3Var, File file, byte b) {
         this.a = b;
-        this.b = gs3Var;
+        this.b = hs3Var;
+        this.c = file;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        gs3 gs3Var = this.b;
+        File file = this.c;
+        hs3 hs3Var = this.b;
         switch (b) {
             case 0:
-                Float f = (Float) obj;
-                fs3 fs3Var = gs3Var.n;
-                if (fs3Var != null) {
-                    fs3Var.setProgress(f.floatValue());
+                if (hs3Var.c && hs3Var.r != null) {
+                    MediaController.g0(file.getAbsolutePath(), hs3Var.getContext(), 1, null, null, new ds3(hs3Var, (byte) 1));
                     return;
                 }
                 return;
             case 1:
-                Uri uri = (Uri) obj;
-                if (gs3Var.c && gs3Var.r != null) {
-                    gs3Var.n.b(2131624056, 3500, of6.N0("VideoSavedHint"));
-                    gs3Var.c = false;
-                    gs3Var.d();
-                    gs3Var.w = uri;
+                hs3Var.r.c(file);
+                if (hs3Var.c && hs3Var.r != null) {
+                    pl.e3(new cs3(hs3Var, file, (byte) 2));
                     return;
                 }
                 return;
             default:
-                Uri uri2 = (Uri) obj;
-                gs3Var.c = false;
-                gs3Var.d();
-                fs3 fs3Var2 = gs3Var.n;
-                if (fs3Var2 != null) {
-                    fs3Var2.a();
-                    gs3Var.n = null;
-                }
-                fs3 fs3Var3 = new fs3(gs3Var.getContext());
-                gs3Var.n = fs3Var3;
-                fs3Var3.b(2131624056, 2500, of6.N0("PhotoSavedHint"));
-                gs3Var.b.addView(gs3Var.n);
-                gs3Var.w = uri2;
+                MediaController.g0(file.getAbsolutePath(), hs3Var.getContext(), 0, null, null, new ds3(hs3Var, (byte) 2));
                 return;
         }
     }

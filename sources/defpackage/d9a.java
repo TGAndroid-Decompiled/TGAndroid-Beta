@@ -1,33 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class d9a extends View {
+import org.telegram.tgnet.tl.TL_stories;
+public final class d9a {
     public final byte a;
-    public final f9a b;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    public d9a(f9a f9aVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = f9aVar;
+    public d9a(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        f9a f9aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(f9aVar.d.e), 1073741824));
-                return;
-            default:
-                j9a j9aVar = f9aVar.d;
-                int i3 = j9aVar.y.J;
-                if (i3 >= j9aVar.r.getPaddingTop() && !j9aVar.S) {
-                    i3 = 0;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
-                return;
-        }
+    public d9a(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public d9a(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

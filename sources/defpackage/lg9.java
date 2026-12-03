@@ -1,7 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class lg9 extends ky0 {
-    public kg9 h1;
-    public EditTextBoldCursor i1;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class lg9 extends FrameLayout {
+    public View a;
+    public TextView b;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

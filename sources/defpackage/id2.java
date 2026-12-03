@@ -1,5 +1,13 @@
 package defpackage;
+
+import android.graphics.RectF;
+import android.text.StaticLayout;
 public final class id2 {
-    public ue6 a;
-    public int b;
+    public byte a;
+    public float b;
+    public float c;
+    public StaticLayout d;
+    public final RectF e = new RectF();
+    public u51 f;
+    public fg0 g;
 }

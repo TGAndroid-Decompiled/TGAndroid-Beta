@@ -3,22 +3,22 @@ package defpackage;
 import android.content.Context;
 import android.os.Bundle;
 import java.util.Set;
-public final class qdd extends hcd implements t35, u35 {
-    public static final lv5 l = vdd.a;
+public final class qdd extends hcd implements v35, w35 {
+    public static final nv5 l = vdd.a;
     public final Context c;
-    public final ke9 d;
-    public final lv5 e;
+    public final le9 d;
+    public final nv5 e;
     public final Set f;
-    public final yf4 i;
-    public nqa j;
+    public final ag4 i;
+    public oqa j;
     public edd k;
 
-    public qdd(Context context, ke9 ke9Var, yf4 yf4Var) {
+    public qdd(Context context, le9 le9Var, ag4 ag4Var) {
         super((byte) 1);
         this.c = context;
-        this.d = ke9Var;
-        this.i = yf4Var;
-        this.f = (Set) yf4Var.b;
+        this.d = le9Var;
+        this.i = ag4Var;
+        this.f = (Set) ag4Var.b;
         this.e = l;
     }
 
@@ -33,8 +33,8 @@ public final class qdd extends hcd implements t35, u35 {
     }
 
     @Override
-    public final void onConnectionFailed(ru2 ru2Var) {
-        this.k.b(ru2Var);
+    public final void onConnectionFailed(su2 su2Var) {
+        this.k.b(su2Var);
     }
 
     @Override
@@ -43,7 +43,7 @@ public final class qdd extends hcd implements t35, u35 {
         cdd cddVar = (cdd) eddVar.f.s.get(eddVar.b);
         if (cddVar != null) {
             if (cddVar.k) {
-                cddVar.k(new ru2(17, null, null));
+                cddVar.k(new su2(17, null, null));
             } else {
                 cddVar.onConnectionSuspended(i);
             }

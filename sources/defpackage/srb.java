@@ -1,219 +1,101 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.Typeface;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
 public final class srb extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public RadioButton c;
-    public boolean d;
-    public int e;
-    public float f;
-    public boolean h;
-    public byte n;
+    public final TextView a;
+    public final TextView b;
 
-    static {
-        new cn("animationProgress", (byte) 19);
-    }
-
-    public void setAnimationProgress(float f) {
-        this.f = f;
-        getMeasuredWidth();
-        ol.M(40.0f);
-        getMeasuredHeight();
-    }
-
-    public final void b(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        this.c.a(false, false);
-        this.d = z;
-        textView2.setVisibility(0);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setPadding(0, 0, 0, 0);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -2;
-        layoutParams.topMargin = ol.M(10.0f);
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z);
-    }
-
-    public final void c() {
+    public srb(Context context) {
+        super(context);
         int i;
         int i2;
-        float f;
-        float f2;
         int i3;
-        int i4;
-        float f3;
-        RadioButton radioButton = this.c;
-        TextView textView = this.b;
-        TextView textView2 = this.a;
-        byte b = this.n;
-        boolean z = this.h;
-        boolean z2 = of6.a0;
-        if (z == z2) {
-            return;
-        }
-        this.h = z2;
-        int i5 = 3;
-        if (z2) {
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        op8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (qf6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        textView2.setGravity(i | 16);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        boolean z3 = of6.a0;
-        if (z3) {
+        textView.setGravity(i | 16);
+        if (qf6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        layoutParams.gravity = i2 | 48;
-        float f4 = 64.0f;
-        if (z3) {
-            f = b;
-        } else {
-            f = 64.0f;
-        }
-        layoutParams.leftMargin = ol.M(f);
-        if (of6.a0) {
-            f2 = 64.0f;
-        } else {
-            f2 = b;
-        }
-        layoutParams.rightMargin = ol.M(f2);
-        textView2.setLayoutParams(layoutParams);
-        if (of6.a0) {
-            i3 = 5;
-        } else {
+        addView(textView, sye.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(pl.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        if (qf6.a0) {
             i3 = 3;
-        }
-        textView.setGravity(i3);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        boolean z4 = of6.a0;
-        if (z4) {
-            i4 = 5;
         } else {
-            i4 = 3;
+            i3 = 5;
         }
-        layoutParams2.gravity = i4 | 48;
-        if (z4) {
-            f3 = b;
-        } else {
-            f3 = 64.0f;
-        }
-        layoutParams2.leftMargin = ol.M(f3);
-        if (!of6.a0) {
-            f4 = b;
-        }
-        layoutParams2.rightMargin = ol.M(f4);
-        textView.setLayoutParams(layoutParams2);
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
-        if (of6.a0) {
-            i5 = 5;
-        }
-        layoutParams3.gravity = i5 | 16;
-        radioButton.setLayoutParams(layoutParams3);
+        textView2.setGravity(i3 | 16);
+        addView(textView2, sye.d(-2, -1.0f, (qf6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.d) {
-            if (of6.a0) {
-                M = 0.0f;
-            } else {
-                M = ol.M(64.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (of6.a0) {
-                i = ol.M(64.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        TextView textView = this.b;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setCheckable(true);
-        RadioButton radioButton = this.c;
-        accessibilityNodeInfo.setChecked(radioButton.f);
-        if (radioButton.f) {
-            i = 2131747606;
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
         } else {
-            i = 2131747608;
+            textView2.setVisibility(4);
         }
-        accessibilityNodeInfo.setContentDescription(of6.M0(i, null));
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (!TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
+        if (z) {
+            int i = wtb.G6;
+            setTag(Integer.valueOf(i));
+            uub.X(textView, i, null);
+            uub.X(textView2, i, null);
+            textView.setTypeface(pl.o());
+            textView2.setTypeface(pl.o());
+        } else {
+            int i2 = wtb.z6;
+            setTag(Integer.valueOf(i2));
+            uub.X(textView, i2, null);
+            uub.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
         }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        requestLayout();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.b.getVisibility() == 0) {
-            f = 64.0f;
-        } else {
-            f = this.e;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ol.M(f) + (this.d ? 1 : 0), 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - pl.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        motionEvent.getX();
-        return super.onTouchEvent(motionEvent);
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
-    @Override
-    public void setBackgroundColor(int i) {
-        clearAnimation();
-        super.setBackgroundColor(i);
-    }
-
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setHeight(int i) {
-        this.e = i;
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-    }
-
-    public void setTypeface(Typeface typeface) {
-        this.a.setTypeface(typeface);
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
     }
 }

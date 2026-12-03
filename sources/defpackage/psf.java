@@ -25,7 +25,7 @@ public abstract class psf {
                         return -1;
                     }
                 } else {
-                    u95.g();
+                    w95.h();
                     return 0;
                 }
             } else {
@@ -88,7 +88,7 @@ public abstract class psf {
         if (i2 >= length) {
             return i2;
         }
-        g7d.i(i2 + 4294967296L);
+        h7d.i(i2 + 4294967296L);
         return 0;
     }
 }

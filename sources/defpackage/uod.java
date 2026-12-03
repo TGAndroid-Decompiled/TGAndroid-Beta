@@ -16,15 +16,15 @@ public final class uod implements Runnable {
         ipd ipdVar = this.b;
         switch (b) {
             case 0:
-                ii6 ii6Var = ipd.i;
-                Log.i(ii6Var.a, ii6Var.d("transfer with type = %d has timed out", Integer.valueOf(ipdVar.e)));
+                ki6 ki6Var = ipd.i;
+                Log.i(ki6Var.a, ki6Var.d("transfer with type = %d has timed out", Integer.valueOf(ipdVar.e)));
                 ipdVar.b(101);
                 return;
             default:
                 wed wedVar = new wed(ipdVar, (byte) 3);
-                nfa nfaVar = ipdVar.f;
-                u2f.h(nfaVar);
-                nfaVar.a(wedVar);
+                ofa ofaVar = ipdVar.f;
+                u2f.h(ofaVar);
+                ofaVar.a(wedVar);
                 return;
         }
     }

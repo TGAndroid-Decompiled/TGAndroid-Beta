@@ -1,28 +1,54 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class py0 extends FrameLayout implements cz0 {
-    public final cz0 a;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public final class py0 extends View implements ptb {
+    public final ry0 a;
 
-    public py0(cz0 cz0Var) {
-        super(cz0Var.getContext());
-        this.a = cz0Var;
+    public py0(ry0 ry0Var, Context context) {
+        super(context);
+        this.a = ry0Var;
     }
 
     @Override
-    public RectF getRect() {
-        return this.a.getRect();
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
     }
 
     @Override
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.n);
+        setTranslationY(pl.n);
     }
 
     @Override
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    public final void updateColors() {
+        ry0 ry0Var = this.a;
+        Paint paint = ry0Var.d;
+        try {
+            cz0 cz0Var = ry0Var.a;
+            if (cz0Var != null) {
+                boolean z = false;
+                int e = cz0Var.e(wtb.w0(null, wtb.a7, false));
+                if (paint.getColor() != e) {
+                    paint.setColor(e);
+                    invalidate();
+                    pl.q3(ry0Var, e, true, null);
+                    if (pl.B(e) >= 0.721f) {
+                        z = true;
+                    }
+                    pl.k3(ry0Var, z);
+                }
+            }
+        } catch (Exception e2) {
+            ve4.g(e2, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

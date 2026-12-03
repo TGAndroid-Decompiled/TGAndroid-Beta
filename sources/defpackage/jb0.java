@@ -1,37 +1,48 @@
 package defpackage;
 
-import java.util.Set;
+import java.util.HashMap;
 public final class jb0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+    public final fl2 a;
+    public final HashMap b;
 
-    public jb0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public jb0(fl2 fl2Var, HashMap hashMap) {
+        this.a = fl2Var;
+        this.b = hashMap;
+    }
+
+    public final long a(wr8 wr8Var, long j, int i) {
+        long j2;
+        long e = j - this.a.e();
+        kb0 kb0Var = (kb0) this.b.get(wr8Var);
+        long j3 = kb0Var.a;
+        int i2 = i - 1;
+        if (j3 > 1) {
+            j2 = j3;
+        } else {
+            j2 = 2;
+        }
+        return Math.min(Math.max((long) (Math.pow(3.0d, i2) * j3 * Math.max(1.0d, 9.210340371976184d / Math.log(j2 * i2))), e), kb0Var.b);
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof jb0) {
-            jb0 jb0Var = (jb0) obj;
-            if (this.a == jb0Var.a && this.b == jb0Var.b && this.c.equals(jb0Var.c)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof jb0) {
+                jb0 jb0Var = (jb0) obj;
+                if (this.a.equals(jb0Var.a) && this.b.equals(jb0Var.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
+        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
     }
 }

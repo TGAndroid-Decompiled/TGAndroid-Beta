@@ -1,32 +1,51 @@
 package defpackage;
-public final class zx0 implements Runnable {
-    public final byte a;
-    public final jra b;
 
-    public zx0(jra jraVar, byte b) {
+import android.animation.ValueAnimator;
+public final class zx0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ly0 b;
+
+    public zx0(ly0 ly0Var, byte b) {
         this.a = b;
-        this.b = jraVar;
+        this.b = ly0Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        jra jraVar = this.b;
+        ly0 ly0Var = this.b;
         switch (b) {
             case 0:
-                jraVar.a(true);
-                return;
-            case 1:
-                jraVar.a(true);
-                return;
-            case 2:
-                if (!jraVar.I && jraVar.W) {
-                    jraVar.c();
+                ly0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cy0 cy0Var = ly0Var.c;
+                if (cy0Var != null) {
+                    cy0Var.invalidate();
                     return;
                 }
                 return;
+            case 1:
+                ly0Var.b0();
+                return;
+            case 2:
+                ly0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cy0 cy0Var2 = ly0Var.c;
+                if (cy0Var2 != null) {
+                    cy0Var2.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                ly0Var.b0();
+                return;
+            case 4:
+                ly0Var.b0();
+                return;
+            case 5:
+                ly0Var.b0();
+                return;
             default:
-                jraVar.a(true);
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ly0Var.s0(ly0Var.X.intValue(), intValue, intValue);
                 return;
         }
     }

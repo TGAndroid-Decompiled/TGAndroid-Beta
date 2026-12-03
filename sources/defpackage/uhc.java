@@ -2,40 +2,31 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public enum uhc implements Parcelable {
-    USER_VERIFICATION_REQUIRED("required"),
-    USER_VERIFICATION_PREFERRED("preferred"),
-    USER_VERIFICATION_DISCOURAGED("discouraged");
-    
-    public static final Parcelable.Creator<uhc> CREATOR = new ukd((byte) 21);
-    public final String a;
+import java.util.Arrays;
+public final class uhc extends c4 {
+    public static final Parcelable.Creator<uhc> CREATOR = new ukd((byte) 20);
+    public final boolean a;
 
-    uhc(String str) {
-        this.a = str;
+    public uhc(boolean z) {
+        this.a = z;
     }
 
-    public static uhc a(String str) {
-        uhc[] values;
-        for (uhc uhcVar : values()) {
-            if (str.equals(uhcVar.a)) {
-                return uhcVar;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof uhc) || this.a != ((uhc) obj).a) {
+            return false;
         }
-        throw new Exception(ig4.y("User verification requirement ", str, " not supported"));
+        return true;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

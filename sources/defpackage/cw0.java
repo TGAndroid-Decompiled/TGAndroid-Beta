@@ -1,24 +1,46 @@
 package defpackage;
-public final class cw0 implements pic {
-    public final byte a;
-    public final zv3 b;
 
-    public cw0(zv3 zv3Var, byte b) {
+import android.webkit.GeolocationPermissions;
+public final class cw0 implements mv2 {
+    public final byte a;
+    public final iw0 b;
+    public final GeolocationPermissions.Callback c;
+    public final String d;
+
+    public cw0(iw0 iw0Var, GeolocationPermissions.Callback callback, String str, byte b) {
         this.a = b;
-        this.b = zv3Var;
+        this.b = iw0Var;
+        this.c = callback;
+        this.d = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        zv3 zv3Var = this.b;
+        String str = this.d;
+        GeolocationPermissions.Callback callback = this.c;
+        iw0 iw0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                ol.u1(zv3Var);
-                ol.e3((Runnable) obj, 80L);
+                if (iw0Var.a != null) {
+                    iw0Var.a = null;
+                    if (bool.booleanValue()) {
+                        cw0 cw0Var = new cw0(iw0Var, callback, str, (byte) 1);
+                        boolean z = pw0.R0;
+                        iw0Var.e.R.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, cw0Var);
+                        return;
+                    }
+                    callback.invoke(str, false, false);
+                    return;
+                }
                 return;
             default:
-                zv3Var.I(((Integer) obj).intValue());
+                callback.invoke(str, bool.booleanValue(), false);
+                if (bool.booleanValue()) {
+                    iw0Var.e.R.U = true;
+                    return;
+                }
                 return;
         }
     }

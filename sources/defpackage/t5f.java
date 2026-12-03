@@ -4,7 +4,7 @@ import com.google.android.recaptcha.internal.zzqv;
 import java.util.ArrayList;
 public abstract class t5f {
     public static int a(int i, int i2, int i3) {
-        return (sue.m(i) * i2) + i3;
+        return zzqv.zzA(i) + i2 + i3;
     }
 
     public static int b(int i, int i2, int i3, int i4) {
@@ -17,10 +17,6 @@ public abstract class t5f {
     }
 
     public static int d(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
         return opf.o(i) + i2 + i3;
     }
 }

@@ -1,26 +1,28 @@
 package defpackage;
 
 import android.view.View;
-public final class yp7 implements View.OnClickListener {
-    public final byte a;
-    public final wq7 b;
+public final class yp7 implements pb9, lw7 {
+    public final xq7 a;
 
-    public yp7(wq7 wq7Var, byte b) {
-        this.a = b;
-        this.b = wq7Var;
+    public yp7(xq7 xq7Var) {
+        this.a = xq7Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        wq7 wq7Var = this.b;
-        switch (b) {
-            case 0:
-                wq7Var.g1();
-                return;
-            default:
-                wq7Var.finishPreviewFragment();
-                return;
-        }
+    public final void e() {
+        this.a.x1();
+    }
+
+    @Override
+    public final d9d p0(View view, d9d d9dVar) {
+        gu5 I0 = pl.I0(d9dVar, false);
+        int i = I0.d;
+        xq7 xq7Var = this.a;
+        xq7Var.H = i;
+        xq7Var.Q = d9dVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        xq7Var.s1(false);
+        view.post(new aq7(xq7Var, (byte) 2));
+        return d9d.b;
     }
 }

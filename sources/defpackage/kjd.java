@@ -8,8 +8,8 @@ public final class kjd extends qhd {
     public String j;
     public nme k;
 
-    public kjd(xs9 xs9Var, String str, nme nmeVar) {
-        super(xs9Var, str, nmeVar);
+    public kjd(ys9 ys9Var, String str, nme nmeVar) {
+        super(ys9Var, str, nmeVar);
         this.i = new Object();
     }
 

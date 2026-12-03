@@ -1,79 +1,208 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
-public abstract class l25 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+import android.os.Build;
+public final class l25 extends u15 {
+    public m25 E;
+    public m25 F;
+    public m25 G;
+    public z25 H;
+    public int I;
+    public short J;
+    public int K;
+    public short L;
+    public final RectF M;
+    public final x25 f;
+    public final g25 h;
+    public final oue n;
+    public final oue r;
+    public oue s;
+    public boolean w = true;
+    public boolean x = true;
+    public int y = 1;
 
-    static {
-        Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
+    public l25(x25 x25Var) {
+        g25 g25Var;
+        boolean z;
+        oue h25Var;
+        m25 m25Var = m25.b;
+        this.E = m25Var;
+        this.F = m25Var;
+        this.G = m25Var;
+        this.J = (short) 255;
+        this.L = (short) 255;
+        this.M = new RectF();
+        this.f = x25Var;
+        if (x25Var instanceof g25) {
+            g25Var = (g25) x25Var;
+        } else {
+            g25Var = null;
+        }
+        this.h = g25Var;
+        if (x25Var instanceof b35) {
+            z = true;
+        } else {
+            z = true;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (z) {
+            if (i >= 29) {
+                h25Var = new i25(this);
+            } else {
+                h25Var = new h25(this, false);
+            }
+            this.n = h25Var;
+            this.r = h25Var;
+        } else if (i >= 33) {
+            this.n = new k25(this);
+            this.r = new i25(this);
+        } else if (i >= 31) {
+            this.n = new j25(this);
+            this.r = new i25(this);
+        } else {
+            this.n = new h25(this, true);
+            this.r = new h25(this, false);
+        }
+        g(this.b);
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        float f9;
-        int f10;
-        if (f7 <= 0.01f) {
+    public static float k(float f, int i, int i2) {
+        float f2;
+        float f3;
+        return (((float) Math.floor((f - f2) / f3)) * i2) + i;
+    }
+
+    @Override
+    public final void a() {
+        Rect bounds = getBounds();
+        if (bounds.isEmpty()) {
+            this.s.b();
             return;
         }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f11 = round / 48.0f;
-            if (z) {
-                f10 = gp3.e(lo2.f(f11, -14717953, -7447553));
-            } else {
-                f10 = lo2.f(f11, e, f);
-            }
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
-        }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f12 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f12);
-        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        float f13 = f7 * 255.0f;
+        RectF rectF = this.M;
+        rectF.set(bounds);
+        rectF.offset(this.d, this.e);
+        this.s.a(bounds, rectF);
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l25.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean e() {
+        return this.s.d();
+    }
+
+    @Override
+    public final void f(int i) {
+        this.s.e(i / 255.0f);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void g(w25 w25Var) {
+        oue oueVar;
+        boolean z = w25Var.a;
+        oue oueVar2 = this.r;
         if (z) {
-            f9 = 0.26f;
+            oueVar = this.n;
         } else {
-            f9 = 0.2f;
+            oueVar = oueVar2;
         }
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+        oue oueVar3 = this.s;
+        if (oueVar3 != oueVar) {
+            if (oueVar3 != null) {
+                oueVar3.b();
+            }
+            this.s = oueVar;
+            oueVar.e(this.c / 255.0f);
+            if (this.s == oueVar2) {
+                this.x = true;
+            } else {
+                this.w = true;
+            }
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final boolean j() {
+        oue oueVar = this.s;
+        oueVar.getClass();
+        return !(oueVar instanceof h25);
+    }
+
+    public final LinearGradient l(m25 m25Var, float f, float f2, int i, int i2) {
+        int i3;
+        boolean z;
+        if (m25Var == null) {
+            i3 = -1;
+        } else {
+            i3 = m25Var.a;
+        }
+        float f3 = 0.0f;
+        float f4 = f - 0.0f;
+        float max = Math.max(0.0f, f4 - f2);
+        if (i3 != -1) {
+            max = Math.min(i3, max);
+        }
+        float f5 = 1.0f;
+        float f6 = 1.0f / i2;
+        int i4 = this.y;
+        if (i4 != 1 && i4 != 2) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            f3 = -0.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        float f7 = (f4 + f3) * f6;
+        if (z) {
+            f5 = -1.0f;
+        }
+        float max2 = (Math.max(max * f6, 0.001f) * f5) + f7;
+        int[] iArr = new int[8];
+        y45.a(y45.i, i, iArr);
+        int i5 = this.y;
+        if (i5 != 1 && i5 != 4) {
+            return new LinearGradient(max2, 0.0f, f7, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        return new LinearGradient(0.0f, max2, 0.0f, f7, iArr, (float[]) null, Shader.TileMode.CLAMP);
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override
+    public final void updateColors() {
+        z25 z25Var = this.H;
+        if (z25Var != null) {
+            this.I = wtb.p1(this.J / 255.0f, z25Var.b);
+            this.K = wtb.p1(this.L / 255.0f, this.H.b);
+        }
+        this.w = true;
+        this.x = true;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,25 +1,30 @@
 package defpackage;
-public final class k84 implements yb6 {
+public final class k84 implements ac6, lv2 {
     public final byte a;
-    public final t84 b;
+    public final float b;
 
-    public k84(t84 t84Var, byte b) {
+    public k84(float f, byte b) {
         this.a = b;
-        this.b = t84Var;
+        this.b = f;
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        ul8 ul8Var = (ul8) obj;
+        switch (b) {
+            case 1:
+                ul8Var.e(f);
+                return;
+            default:
+                ul8Var.R(f);
+                return;
+        }
     }
 
     @Override
     public final void invoke(Object obj) {
-        byte b = this.a;
-        t84 t84Var = this.b;
-        gl8 gl8Var = (gl8) obj;
-        switch (b) {
-            case 2:
-                gl8Var.K(t84Var.P);
-                return;
-            default:
-                gl8Var.C(t84Var.R);
-                return;
-        }
+        ((hl8) obj).q(this.b);
     }
 }

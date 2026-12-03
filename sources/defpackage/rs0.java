@@ -3,70 +3,129 @@ package defpackage;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
 import org.json.JSONObject;
 public final class rs0 implements SensorEventListener {
-    public long a;
-    public float[] b;
+    public final byte a;
+    public long b;
     public float[] c;
-    public final us0 d;
+    public final vs0 d;
 
-    public rs0(us0 us0Var) {
-        this.d = us0Var;
+    public rs0(vs0 vs0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = vs0Var;
+                this.c = new float[3];
+                return;
+            default:
+                this.d = vs0Var;
+                return;
+        }
     }
 
-    public final void a() {
-        if (this.b != null && this.c != null) {
-            us0 us0Var = this.d;
-            if (us0Var.k != null) {
-                this.a = System.currentTimeMillis();
-                float[] fArr = new float[9];
-                if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
-                    float[] fArr2 = new float[3];
-                    SensorManager.getOrientation(fArr, fArr2);
+    public final void c() {
+        byte b = this.a;
+        vs0 vs0Var = this.d;
+        switch (b) {
+            case 0:
+                if (vs0Var.k != null && this.c != null) {
+                    this.b = System.currentTimeMillis();
                     try {
                         JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("absolute", true);
-                        jSONObject.put("alpha", -fArr2[0]);
-                        jSONObject.put("beta", -fArr2[1]);
-                        jSONObject.put("gamma", fArr2[2]);
-                        kw0 kw0Var = us0Var.k;
-                        kw0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                        jSONObject.put("x", -this.c[0]);
+                        jSONObject.put("y", -this.c[1]);
+                        jSONObject.put("z", -this.c[2]);
+                        lw0 lw0Var = vs0Var.k;
+                        lw0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        return;
                     } catch (Exception unused) {
+                        return;
                     }
                 }
-            }
-        }
-    }
-
-    @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        us0 us0Var = this.d;
-        e00 e00Var = us0Var.q;
-        if (e00Var != null) {
-            ol.r(e00Var);
-            us0Var.q = null;
-        }
-        if (!us0Var.l && us0Var.k != null) {
-            long currentTimeMillis = System.currentTimeMillis() - this.a;
-            if (sensorEvent.sensor.getType() == 1) {
-                this.b = sensorEvent.values;
-            }
-            if (sensorEvent.sensor.getType() == 2) {
-                this.c = sensorEvent.values;
-            }
-            long j = us0Var.h;
-            if (currentTimeMillis < j) {
-                e00 e00Var2 = new e00(this, (byte) 29);
-                us0Var.q = e00Var2;
-                ol.e3(e00Var2, j - currentTimeMillis);
                 return;
-            }
-            a();
+            default:
+                float[] fArr = this.c;
+                if (vs0Var.k != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("x", fArr[0]);
+                        jSONObject2.put("y", fArr[1]);
+                        jSONObject2.put("z", fArr[2]);
+                        lw0 lw0Var2 = vs0Var.k;
+                        lw0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                    } catch (Exception unused2) {
+                    }
+                    fArr[0] = 0.0f;
+                    fArr[1] = 0.0f;
+                    fArr[2] = 0.0f;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
     public final void onAccuracyChanged(Sensor sensor, int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        byte b = this.a;
+        vs0 vs0Var = this.d;
+        switch (b) {
+            case 0:
+                f00 f00Var = vs0Var.m;
+                if (f00Var != null) {
+                    pl.r(f00Var);
+                    vs0Var.m = null;
+                }
+                if (!vs0Var.l && vs0Var.k != null) {
+                    long currentTimeMillis = System.currentTimeMillis() - this.b;
+                    this.c = sensorEvent.values;
+                    long j = vs0Var.c;
+                    if (currentTimeMillis < j) {
+                        f00 f00Var2 = new f00(this, (byte) 27);
+                        vs0Var.m = f00Var2;
+                        pl.f3(f00Var2, j - currentTimeMillis);
+                        return;
+                    }
+                    c();
+                    return;
+                }
+                return;
+            default:
+                f00 f00Var3 = vs0Var.o;
+                if (f00Var3 != null) {
+                    pl.r(f00Var3);
+                    vs0Var.o = null;
+                }
+                if (!vs0Var.l && vs0Var.k != null) {
+                    float[] fArr = this.c;
+                    float f = fArr[0];
+                    float[] fArr2 = sensorEvent.values;
+                    fArr[0] = f + fArr2[0];
+                    fArr[1] = fArr[1] + fArr2[1];
+                    fArr[2] = fArr[2] + fArr2[2];
+                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
+                    long j2 = vs0Var.e;
+                    if (currentTimeMillis2 < j2) {
+                        f00 f00Var4 = new f00(this, (byte) 28);
+                        vs0Var.o = f00Var4;
+                        pl.f3(f00Var4, j2 - currentTimeMillis2);
+                        return;
+                    }
+                    c();
+                    return;
+                }
+                return;
+        }
+    }
+
+    private final void a(Sensor sensor, int i) {
+    }
+
+    private final void b(Sensor sensor, int i) {
     }
 }

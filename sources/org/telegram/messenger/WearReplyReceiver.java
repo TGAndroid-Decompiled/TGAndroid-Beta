@@ -13,44 +13,44 @@ public class WearReplyReceiver extends BroadcastReceiver {
     public static final int a = 0;
 
     public static void a(k5 k5Var, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
-        s87 s87Var;
+        u87 u87Var;
         int i2 = k5Var.a;
-        s87 s87Var2 = null;
+        u87 u87Var2 = null;
         if (i != 0) {
             TLRPC.TL_message tL_message = new TLRPC.TL_message();
             tL_message.message = "";
             tL_message.id = i;
-            tL_message.peer_id = yg7.s1(i2).y1(j);
-            s87Var = new s87(i2, tL_message, false, false);
+            tL_message.peer_id = ah7.s1(i2).y1(j);
+            u87Var = new u87(i2, tL_message, false, false);
         } else {
-            s87Var = null;
+            u87Var = null;
         }
         int i3 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
         if (i3 != 0) {
             TLRPC.TL_message tL_message2 = new TLRPC.TL_message();
             tL_message2.message = "";
             tL_message2.id = (int) j2;
-            tL_message2.peer_id = yg7.s1(i2).y1(j);
+            tL_message2.peer_id = ah7.s1(i2).y1(j);
             TLRPC.TL_messageActionTopicCreate tL_messageActionTopicCreate = new TLRPC.TL_messageActionTopicCreate();
             tL_message2.action = tL_messageActionTopicCreate;
             tL_messageActionTopicCreate.title = "";
-            s87Var2 = new s87(i2, tL_message2, false, false);
+            u87Var2 = new u87(i2, tL_message2, false, false);
         }
-        cda.B(i2).q0(ada.b(charSequence.toString(), j, s87Var, s87Var2, null, true, null, null, null, true, 0, 0, null, false));
+        dda.B(i2).q0(bda.b(charSequence.toString(), j, u87Var, u87Var2, null, true, null, null, null, true, 0, 0, null, false));
         if (iArr != null && iArr.length > 0) {
             ArrayList arrayList = new ArrayList(iArr.length);
             int length = iArr.length;
             int i4 = 0;
             while (i4 < length) {
-                i4 = ig4.g(iArr[i4], i4, 1, arrayList);
+                i4 = en4.g(iArr[i4], i4, 1, arrayList);
             }
-            oj7 a0 = oj7.a0(i2);
+            pj7 a0 = pj7.a0(i2);
             if (!arrayList.isEmpty()) {
-                a0.a.c(new wi7(a0, arrayList, j, (byte) 0));
+                a0.a.b(new xi7(a0, arrayList, j, (byte) 0));
             }
         }
         if (i3 == 0) {
-            yg7.s1(i2).q3(j, i, i, 0, false, j2, 0, true, 0);
+            ah7.s1(i2).r3(j, i, i, 0, false, j2, 0, true, 0);
         }
     }
 
@@ -66,11 +66,11 @@ public class WearReplyReceiver extends BroadcastReceiver {
                 final long longExtra2 = intent.getLongExtra("topic_id", 0L);
                 int intExtra2 = intent.getIntExtra("currentAccount", 0);
                 final int[] intArrayExtra = intent.getIntArrayExtra("voice_msg_ids");
-                if (longExtra != 0 && intExtra != 0 && xgc.q(intExtra2)) {
+                if (longExtra != 0 && intExtra != 0 && ygc.q(intExtra2)) {
                     final k5 a2 = k5.a(intExtra2);
-                    if (uh3.D(longExtra)) {
-                        if (yg7.s1(a2.a).X1(Long.valueOf(longExtra)) == null) {
-                            Utilities.e.c(new Runnable(this) {
+                    if (vh3.D(longExtra)) {
+                        if (ah7.s1(a2.a).X1(Long.valueOf(longExtra)) == null) {
+                            Utilities.e.b(new Runnable(this) {
                                 public final WearReplyReceiver b;
 
                                 {
@@ -83,24 +83,24 @@ public class WearReplyReceiver extends BroadcastReceiver {
                                         case 0:
                                             int i = WearReplyReceiver.a;
                                             k5 k5Var = a2;
-                                            oj7 a0 = oj7.a0(k5Var.a);
+                                            pj7 a0 = pj7.a0(k5Var.a);
                                             long j = longExtra;
-                                            ol.d3(new je7(this.b, k5Var, a0.j0(j), charSequence, j, longExtra2, intExtra, intArrayExtra));
+                                            pl.e3(new ge7(this.b, k5Var, a0.j0(j), charSequence, j, longExtra2, intExtra, intArrayExtra));
                                             return;
                                         default:
                                             int i2 = WearReplyReceiver.a;
                                             k5 k5Var2 = a2;
-                                            oj7 a02 = oj7.a0(k5Var2.a);
+                                            pj7 a02 = pj7.a0(k5Var2.a);
                                             long j2 = longExtra;
-                                            ol.d3(new je7(this.b, k5Var2, a02.Q(-j2), charSequence, j2, longExtra2, intExtra, intArrayExtra));
+                                            pl.e3(new ge7(this.b, k5Var2, a02.Q(-j2), charSequence, j2, longExtra2, intExtra, intArrayExtra));
                                             return;
                                     }
                                 }
                             });
                             return;
                         }
-                    } else if (uh3.y(longExtra) && yg7.s1(a2.a).M0(Long.valueOf(-longExtra)) == null) {
-                        Utilities.e.c(new Runnable(this) {
+                    } else if (vh3.y(longExtra) && ah7.s1(a2.a).M0(Long.valueOf(-longExtra)) == null) {
+                        Utilities.e.b(new Runnable(this) {
                             public final WearReplyReceiver b;
 
                             {
@@ -113,16 +113,16 @@ public class WearReplyReceiver extends BroadcastReceiver {
                                     case 0:
                                         int i = WearReplyReceiver.a;
                                         k5 k5Var = a2;
-                                        oj7 a0 = oj7.a0(k5Var.a);
+                                        pj7 a0 = pj7.a0(k5Var.a);
                                         long j = longExtra;
-                                        ol.d3(new je7(this.b, k5Var, a0.j0(j), charSequence, j, longExtra2, intExtra, intArrayExtra));
+                                        pl.e3(new ge7(this.b, k5Var, a0.j0(j), charSequence, j, longExtra2, intExtra, intArrayExtra));
                                         return;
                                     default:
                                         int i2 = WearReplyReceiver.a;
                                         k5 k5Var2 = a2;
-                                        oj7 a02 = oj7.a0(k5Var2.a);
+                                        pj7 a02 = pj7.a0(k5Var2.a);
                                         long j2 = longExtra;
-                                        ol.d3(new je7(this.b, k5Var2, a02.Q(-j2), charSequence, j2, longExtra2, intExtra, intArrayExtra));
+                                        pl.e3(new ge7(this.b, k5Var2, a02.Q(-j2), charSequence, j2, longExtra2, intExtra, intArrayExtra));
                                         return;
                                 }
                             }

@@ -46,7 +46,7 @@ public final class ypd extends c4 implements Parcelable {
         if (length > 25) {
             trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
         }
-        return z00.k(ttb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+        return a10.k(zzb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
     }
 
     @Override

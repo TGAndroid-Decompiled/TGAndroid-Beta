@@ -1,41 +1,60 @@
 package defpackage;
+public final class a92 implements Runnable {
+    public final byte a;
+    public final k92 b;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class a92 implements a62, d32 {
-    public final j92 a;
-    public final w22 b;
-
-    public a92(j92 j92Var, w22 w22Var) {
-        this.a = j92Var;
-        this.b = w22Var;
+    public a92(k92 k92Var, byte b) {
+        this.a = b;
+        this.b = k92Var;
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        w22 w22Var = this.b;
-        if (messageMedia != null && messageMedia.geo != null) {
-            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-            pageblockmap.geo = messageMedia.geo;
-            pageblockmap.zoom = 15;
-            pageblockmap.w = 600;
-            pageblockmap.h = 400;
-            j92 j92Var = this.a;
-            j92Var.K.U1(pageblockmap);
-            j92Var.r0(true);
-            w22Var.W(true);
-            return;
+    public final void run() {
+        byte b = this.a;
+        k92 k92Var = this.b;
+        switch (b) {
+            case 0:
+                k92 k92Var2 = this.b;
+                k92Var2.W(true, 2147483646, 0, 0L, false);
+                ua7 ua7Var = k92Var2.l0;
+                if (ua7Var != null) {
+                    ua7Var.f(false);
+                    k92Var2.l0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                k92 k92Var3 = this.b;
+                k92Var3.W(false, 0, 0, 0L, false);
+                ua7 ua7Var2 = k92Var3.l0;
+                if (ua7Var2 != null) {
+                    ua7Var2.f(true);
+                    k92Var3.l0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (!ygc.h(k92Var.J).p()) {
+                    new dq8(k92Var.d.k1, k92Var.getContext(), k92Var.J, 43, true).show();
+                    return;
+                }
+                return;
+            case 3:
+                if (k92Var.a0 && k92Var.c0 == null && k92Var.d0 == 0) {
+                    k92Var.p0();
+                    return;
+                }
+                return;
+            case 4:
+                co9 co9Var = k92Var.L;
+                if (co9Var != null) {
+                    co9Var.setSendEnabled(k92Var.K.P3());
+                    return;
+                }
+                return;
+            default:
+                k92Var.x0();
+                return;
         }
-        w22Var.W(true);
-    }
-
-    @Override
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.K.d2((s87) arrayList.get(0));
-        }
-        this.b.W(true);
     }
 }

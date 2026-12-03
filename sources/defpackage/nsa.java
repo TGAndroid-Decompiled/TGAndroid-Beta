@@ -1,4 +1,5 @@
 package defpackage;
-public interface nsa {
-    void M(int i, boolean z);
+
+import android.graphics.Canvas;
+public abstract class nsa extends Canvas {
 }

@@ -1,18 +1,33 @@
 package defpackage;
-public final class w1a {
-    public ea9 a;
-    public int b;
-    public String c;
-    public int d;
+public final class w1a extends rpe {
+    public final a2a a;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof w1a) {
-            w1a w1aVar = (w1a) obj;
-            if (this.b == w1aVar.b && this.a.h == w1aVar.a.h && this.d == w1aVar.d) {
-                return true;
-            }
-            return false;
+    public w1a(a2a a2aVar) {
+        this.a = a2aVar;
+    }
+
+    @Override
+    public final boolean a(int i, int i2) {
+        a2a a2aVar = this.a;
+        return ((x1a) a2aVar.n.get(i)).equals(a2aVar.r.get(i2));
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        a2a a2aVar = this.a;
+        if (((x1a) a2aVar.n.get(i)).a.h == ((x1a) a2aVar.r.get(i2)).a.h) {
+            return true;
         }
         return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.n.size();
     }
 }

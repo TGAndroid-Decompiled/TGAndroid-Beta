@@ -11,11 +11,11 @@ public final class u4e extends c4 {
     public final String[] d;
     public final int[] e;
     public final byte[][] f;
-    public final h94[] h;
+    public final i94[] h;
     public final boolean n;
     public final aoe r;
 
-    public u4e(mmf mmfVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, h94[] h94VarArr) {
+    public u4e(mmf mmfVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, i94[] i94VarArr) {
         this.a = mmfVar;
         this.b = bArr;
         this.c = iArr;
@@ -23,7 +23,7 @@ public final class u4e extends c4 {
         this.r = null;
         this.e = iArr2;
         this.f = bArr2;
-        this.h = h94VarArr;
+        this.h = i94VarArr;
         this.n = z;
     }
 

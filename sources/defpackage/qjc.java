@@ -1,43 +1,37 @@
 package defpackage;
 
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
 public final class qjc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
-
-    public qjc(Drawable.ConstantState constantState) {
-        this.a = constantState;
-    }
-
-    @Override
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
-    }
+    public int a;
+    public pjc b;
+    public ColorStateList c;
+    public PorterDuff.Mode d;
+    public boolean e;
+    public Bitmap f;
+    public ColorStateList g;
+    public PorterDuff.Mode h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public Paint l;
 
     @Override
     public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+        return this.a;
     }
 
     @Override
     public final Drawable newDrawable() {
-        rjc rjcVar = new rjc();
-        rjcVar.b = (VectorDrawable) this.a.newDrawable();
-        return rjcVar;
+        return new sjc(this);
     }
 
     @Override
     public final Drawable newDrawable(Resources resources) {
-        rjc rjcVar = new rjc();
-        rjcVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return rjcVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        rjc rjcVar = new rjc();
-        rjcVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return rjcVar;
+        return new sjc(this);
     }
 }

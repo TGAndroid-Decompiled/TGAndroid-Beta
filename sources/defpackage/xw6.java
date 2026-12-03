@@ -1,33 +1,83 @@
 package defpackage;
 
-import android.net.Uri;
 import android.os.Bundle;
-import j$.util.Objects;
 public final class xw6 {
-    public static final xw6 d = new xw6(new no3((byte) 17, false));
-    public static final String e;
-    public static final String f;
+    public static final xw6 f = new xw6(new ww6());
     public static final String g;
-    public final Uri a;
-    public final String b;
-    public final Bundle c;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final float e;
 
     static {
-        String str = gic.a;
-        e = "0";
-        f = "1";
-        g = "2";
+        String str = hic.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
     }
 
-    public xw6(no3 no3Var) {
-        this.a = (Uri) no3Var.b;
-        this.b = (String) no3Var.c;
-        this.c = (Bundle) no3Var.d;
+    public xw6(ww6 ww6Var) {
+        long j2 = ww6Var.a;
+        long j3 = ww6Var.b;
+        long j4 = ww6Var.c;
+        float f2 = ww6Var.d;
+        float f3 = ww6Var.e;
+        this.a = j2;
+        this.b = j3;
+        this.c = j4;
+        this.d = f2;
+        this.e = f3;
+    }
+
+    public final ww6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        return obj;
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        xw6 xw6Var = f;
+        long j2 = xw6Var.a;
+        long j3 = this.a;
+        if (j3 != j2) {
+            bundle.putLong(g, j3);
+        }
+        long j4 = xw6Var.b;
+        long j5 = this.b;
+        if (j5 != j4) {
+            bundle.putLong(h, j5);
+        }
+        long j6 = xw6Var.c;
+        long j7 = this.c;
+        if (j7 != j6) {
+            bundle.putLong(i, j7);
+        }
+        float f2 = xw6Var.d;
+        float f3 = this.d;
+        if (f3 != f2) {
+            bundle.putFloat(j, f3);
+        }
+        float f4 = xw6Var.e;
+        float f5 = this.e;
+        if (f5 != f4) {
+            bundle.putFloat(k, f5);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
         if (this == obj) {
             return true;
         }
@@ -35,45 +85,30 @@ public final class xw6 {
             return false;
         }
         xw6 xw6Var = (xw6) obj;
-        if (Objects.equals(this.a, xw6Var.a) && Objects.equals(this.b, xw6Var.b)) {
-            if (this.c == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (xw6Var.c == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z == z2) {
-                return true;
-            }
+        if (this.a == xw6Var.a && this.b == xw6Var.b && this.c == xw6Var.c && this.d == xw6Var.d && this.e == xw6Var.e) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int i = 0;
-        Uri uri = this.a;
-        if (uri == null) {
-            hashCode = 0;
+        int i2;
+        long j2 = this.a;
+        long j3 = this.b;
+        long j4 = this.c;
+        int i3 = ((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        float f2 = this.d;
+        int i4 = 0;
+        if (f2 != 0.0f) {
+            i2 = Float.floatToIntBits(f2);
         } else {
-            hashCode = uri.hashCode();
+            i2 = 0;
         }
-        int i2 = hashCode * 31;
-        String str = this.b;
-        if (str == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str.hashCode();
+        int i5 = (i3 + i2) * 31;
+        float f3 = this.e;
+        if (f3 != 0.0f) {
+            i4 = Float.floatToIntBits(f3);
         }
-        int i3 = (i2 + hashCode2) * 31;
-        if (this.c != null) {
-            i = 1;
-        }
-        return i3 + i;
+        return i5 + i4;
     }
 }

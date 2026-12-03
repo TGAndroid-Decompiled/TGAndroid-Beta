@@ -85,7 +85,7 @@ public final class opf {
             this.d = i + 1;
             bArr[i] = b;
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+            throw new om2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
     }
 
@@ -94,7 +94,7 @@ public final class opf {
             System.arraycopy(bArr, 0, this.b, this.d, i);
             this.d += i;
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
+            throw new om2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
         }
     }
 
@@ -125,7 +125,7 @@ public final class opf {
             this.d = i2 + 4;
             bArr[i5] = (byte) ((i >> 24) & 255);
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+            throw new om2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
     }
 
@@ -162,7 +162,7 @@ public final class opf {
             this.d = i + 8;
             bArr[i8] = (byte) (((int) (j >> 56)) & 255);
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+            throw new om2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
     }
 
@@ -187,7 +187,7 @@ public final class opf {
             int i5 = this.d;
             this.d = psf.b(str, bArr, i5, i3 - i5);
         } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(e2);
+            throw new om2(e2);
         } catch (osf e3) {
             this.d = i2;
             e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
@@ -197,7 +197,7 @@ public final class opf {
                 j(length);
                 b(length, bytes);
             } catch (IndexOutOfBoundsException e4) {
-                throw new nm2(e4);
+                throw new om2(e4);
             }
         }
     }
@@ -221,7 +221,7 @@ public final class opf {
                 bArr[i3] = (byte) ((i & 127) | 128);
                 i >>>= 7;
             } catch (IndexOutOfBoundsException e2) {
-                throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+                throw new om2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
             }
         }
     }
@@ -249,7 +249,7 @@ public final class opf {
                     bArr[i3] = (byte) ((((int) j) & 127) | 128);
                     j >>>= 7;
                 } catch (IndexOutOfBoundsException e2) {
-                    throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
+                    throw new om2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
                 }
             }
         } else {

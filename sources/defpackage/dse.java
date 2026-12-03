@@ -27,7 +27,7 @@ public abstract class dse {
             c = Boolean.TRUE;
             return true;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             c = Boolean.FALSE;
             return false;
         }
@@ -35,9 +35,9 @@ public abstract class dse {
 
     public static void b(boolean z) {
         if (!d()) {
-            Typeface typeface = ol.a;
-            if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && wk4.b(a.b) && wk4.a(a.b)) {
-                Utilities.e.c(new qk4((byte) 0, z));
+            Typeface typeface = pl.a;
+            if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && xk4.b(a.b) && xk4.a(a.b)) {
+                Utilities.e.b(new rk4((byte) 0, z));
             }
         }
     }
@@ -53,7 +53,7 @@ public abstract class dse {
             keyStore2.load(null);
             return a;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return null;
         }
     }
@@ -62,7 +62,7 @@ public abstract class dse {
         try {
             return c().containsAlias("tmessages_passcode");
         } catch (KeyStoreException e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return false;
         }
     }

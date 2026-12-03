@@ -1,11 +1,11 @@
 package defpackage;
 
 import sun.misc.Unsafe;
-public final class cxb extends ez5 {
-    public static final long h = qx.a.objectFieldOffset(cxb.class.getDeclaredField("_state$volatile"));
+public final class cxb extends gz5 {
+    public static final long h = rx.a.objectFieldOffset(cxb.class.getDeclaredField("_state$volatile"));
     private volatile int _state$volatile;
     public final Thread e = Thread.currentThread();
-    public fr3 f;
+    public gr3 f;
 
     public static void n(int i) {
         throw new IllegalStateException(("Illegal state " + i).toString());
@@ -19,7 +19,7 @@ public final class cxb extends ez5 {
     @Override
     public final void l(Throwable th) {
         while (true) {
-            Unsafe unsafe = qx.a;
+            Unsafe unsafe = rx.a;
             long j = h;
             int intVolatile = unsafe.getIntVolatile(this, j);
             if (intVolatile != 0) {
@@ -42,7 +42,7 @@ public final class cxb extends ez5 {
     public final void m() {
         cxb cxbVar;
         while (true) {
-            Unsafe unsafe = qx.a;
+            Unsafe unsafe = rx.a;
             long j = h;
             int intVolatile = unsafe.getIntVolatile(this, j);
             if (intVolatile != 0) {
@@ -59,9 +59,9 @@ public final class cxb extends ez5 {
             } else {
                 cxbVar = this;
                 if (unsafe.compareAndSwapInt(cxbVar, j, intVolatile, 1)) {
-                    fr3 fr3Var = cxbVar.f;
-                    if (fr3Var != null) {
-                        fr3Var.dispose();
+                    gr3 gr3Var = cxbVar.f;
+                    if (gr3Var != null) {
+                        gr3Var.dispose();
                         return;
                     }
                     return;

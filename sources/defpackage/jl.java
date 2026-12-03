@@ -1,23 +1,32 @@
 package defpackage;
 
 import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class jl extends CharacterStyle {
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class jl extends ClickableSpan {
     public final boolean a;
     public final int b;
-    public final rtb c;
+    public final stb c;
+    public final Runnable d;
 
-    public jl(boolean z, int i, rtb rtbVar) {
+    public jl(boolean z, int i, stb stbVar, Runnable runnable) {
         this.a = z;
         this.b = i;
-        this.c = rtbVar;
+        this.c = stbVar;
+        this.d = runnable;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        this.d.run();
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
         textPaint.setUnderlineText(false);
         if (this.a) {
-            textPaint.setTypeface(ol.o());
+            textPaint.setTypeface(pl.o());
         }
         textPaint.setColor(wtb.v0(this.b, this.c));
     }

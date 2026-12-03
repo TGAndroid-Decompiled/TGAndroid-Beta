@@ -1,24 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-public final class ap4 {
-    public final LinearLayout a;
-    public final int b;
-    public final int c;
-    public final Context d;
-    public final bp4 e;
+import android.view.animation.Interpolator;
+public final class ap4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
 
-    public ap4(bp4 bp4Var, Context context, int i) {
-        this.e = bp4Var;
-        this.d = context;
-        this.b = i;
-        int M = ol.M(18.0f);
-        this.c = M;
-        dp4 dp4Var = bp4Var.Q;
-        qo4 qo4Var = dp4.p;
-        LinearLayout b = dp4Var.b(context, null, true, false, false);
-        b.setPadding(M, 0, M, 0);
-        this.a = b;
+    @Override
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
     }
 }

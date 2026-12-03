@@ -1,37 +1,38 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class o05 implements pic {
+public final class o05 implements Runnable {
     public final byte a;
-    public final e b;
+    public final i15 b;
+    public final qic c;
 
-    public o05(e eVar, byte b) {
+    public o05(i15 i15Var, qic qicVar, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = i15Var;
+        this.c = qicVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        e eVar = this.b;
+        qic qicVar = this.c;
+        i15 i15Var = this.b;
         switch (b) {
             case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
+                if (qicVar != null) {
+                    qicVar.a(Boolean.FALSE);
+                }
+                i15Var.dismiss();
+                return;
+            case 1:
+                if (qicVar != null) {
+                    qicVar.a(Boolean.FALSE);
+                }
+                i15Var.dismiss();
                 return;
             default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.Q2(l.longValue()), true);
-                        return;
-                    } else {
-                        ol.d3(new qk6((byte) 17));
-                        return;
-                    }
+                if (qicVar != null) {
+                    qicVar.a(Boolean.FALSE);
                 }
+                i15Var.dismiss();
                 return;
         }
     }

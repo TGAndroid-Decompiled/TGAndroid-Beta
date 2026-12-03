@@ -1,189 +1,103 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class ug1 extends rc9 {
-    public final Context c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public final xg1 n;
+import android.view.ViewTreeObserver;
+public final class ug1 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final View b;
+    public final Object c;
+    public final Object d;
 
-    public ug1(xg1 xg1Var, Context context) {
-        this.n = xg1Var;
-        this.c = context;
-        C(true);
-    }
-
-    public final void D(boolean z) {
-        this.d = 0;
-        xg1 xg1Var = this.n;
-        ArrayList arrayList = xg1Var.q0;
-        if (!arrayList.isEmpty()) {
-            if (!xg1Var.s0) {
-                int i = this.d;
-                this.d = i + 1;
-                this.e = i;
-            } else {
-                this.e = -1;
-            }
-            int i2 = this.d;
-            this.f = i2;
-            int size = arrayList.size() + i2;
-            this.d = size;
-            this.h = size;
-            return;
-        }
-        this.e = -1;
-        this.f = -1;
-        this.h = -1;
+    public ug1(Object obj, View view, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = view;
+        this.c = obj2;
     }
 
     @Override
-    public final int b() {
-        return this.d;
-    }
-
-    @Override
-    public final long c(int i) {
-        if (i >= this.f && i < this.h) {
-            ArrayList arrayList = this.n.q0;
-            return ((s87) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
-        } else if (i == this.e) {
-            return 2L;
-        } else {
-            return 5L;
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= this.f && i < this.h) {
-            ArrayList arrayList = this.n.q0;
-            return ((s87) arrayList.get((arrayList.size() - (i - this.f)) - 1)).U;
-        }
-        return 4;
-    }
-
-    @Override
-    public final void f() {
-        D(true);
-        try {
-            super.f();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        D(false);
-        try {
-            super.g(i);
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void j(int i, int i2) {
-        D(false);
-        try {
-            super.j(i, i2);
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void m(int i, int i2) {
-        D(false);
-        try {
-            super.m(i, i2);
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void p(int i, int i2) {
-        D(false);
-        try {
-            super.p(i, i2);
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void q(int i, int i2) {
-        D(false);
-        try {
-            super.q(i, i2);
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void t(defpackage.od9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug1.t(od9, int):void");
-    }
-
-    @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
-        rtb rtbVar;
-        td2 td2Var;
-        int i2;
-        View view;
-        xg1 xg1Var = this.n;
-        ArrayList arrayList = xg1Var.h;
-        Context context = this.c;
-        if (i == 0) {
-            if (arrayList.isEmpty()) {
-                i2 = ((e) xg1Var).currentAccount;
-                view = new ld2(context, i2);
-            } else {
-                arrayList.remove(0);
-                view = (View) arrayList.get(0);
-            }
-            ld2 ld2Var = (ld2) view;
-            ld2Var.setDelegate(new pg1(this));
-            ld2Var.setAllowAssistant(true);
-            td2Var = view;
-        } else if (i == 1) {
-            em1 em1Var = new em1(context);
-            em1Var.setDelegate(new sg1(this));
-            td2Var = em1Var;
-        } else if (i == 2) {
-            td2Var = new rg2(context, null);
-        } else if (i == 10) {
-            rtbVar = ((e) xg1Var).resourceProvider;
-            td2 td2Var2 = new td2(context, rtbVar);
-            td2Var2.setDelegate(new rfd(this));
-            td2Var = td2Var2;
-        } else {
-            td2Var = new qc2(context, null);
-        }
-        return my6.h(td2Var, td2Var, -1, -2);
-    }
-
-    @Override
-    public final void y(od9 od9Var) {
-        View view = od9Var.a;
-        if ((view instanceof ld2) || (view instanceof em1)) {
-            view.getViewTreeObserver().addOnPreDrawListener(new tg1(this, view, od9Var, (byte) 0));
-        }
-        if (view instanceof ld2) {
-            ld2 ld2Var = (ld2) view;
-            ld2Var.getMessageObject();
-            ld2Var.setBackgroundDrawable(null);
-            ld2Var.n3(true, false);
-            ld2Var.setHighlighted(false);
+    public final boolean onPreDraw() {
+        final float f;
+        byte b = this.a;
+        int i = 0;
+        boolean z = false;
+        Object obj = this.c;
+        View view = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                view.getViewTreeObserver().removeOnPreDrawListener(this);
+                yg1 yg1Var = ((vg1) obj2).n;
+                int measuredHeight = yg1Var.w.getMeasuredHeight();
+                int top = view.getTop();
+                view.getBottom();
+                if (top < 0) {
+                    i = -top;
+                }
+                int i2 = i;
+                int measuredHeight2 = view.getMeasuredHeight();
+                if (measuredHeight2 > measuredHeight) {
+                    measuredHeight2 = i2 + measuredHeight;
+                }
+                View view2 = ((pd9) obj).a;
+                if (view2 instanceof md2) {
+                    ((md2) view).E3(i2, measuredHeight2 - i2, (yg1Var.Y.getHeightWithKeyboard() - pl.M(48.0f)) - yg1Var.w.getTop(), 0.0f, (view.getY() + yg1.w0(yg1Var).getMeasuredHeight()) - yg1Var.Y.getBackgroundTranslationY(), yg1Var.Y.getMeasuredWidth(), yg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
+                } else if ((view2 instanceof fm1) && yg1.x0(yg1Var) != null && yg1Var.Y != null) {
+                    ((fm1) view).k0((view.getY() + yg1.y0(yg1Var).getMeasuredHeight()) - yg1Var.Y.getBackgroundTranslationY(), yg1Var.Y.getBackgroundSizeY());
+                }
+                return true;
+            default:
+                final x22 x22Var = (x22) obj2;
+                x22Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
+                l22 l22Var = (l22) view;
+                if (x22Var.I1 == l22Var) {
+                    tr0 tr0Var = (tr0) obj;
+                    r52 r52Var = x22Var.i2;
+                    AnimatorSet animatorSet = x22Var.p2;
+                    if (animatorSet != null) {
+                        x22Var.p2 = null;
+                        animatorSet.cancel();
+                    }
+                    int currentItemTop = l22Var.getCurrentItemTop();
+                    if (currentItemTop != Integer.MAX_VALUE) {
+                        if (ep9.f(13.0f, x22Var.q0(), currentItemTop) <= l22Var.getButtonsHideOffset()) {
+                            z = true;
+                        }
+                    } else {
+                        z = r52Var.f;
+                    }
+                    final float f2 = r52Var.d;
+                    if (z) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    nva nvaVar = new nva(new qn4(0.0f));
+                    nvaVar.b(new tu3() {
+                        @Override
+                        public final void a(nva nvaVar2, float f3, float f4) {
+                            float f5 = f3 / 500.0f;
+                            x22 x22Var2 = x22.this;
+                            d22 d22Var = x22Var2.j1;
+                            l22 l22Var2 = x22Var2.H1;
+                            Float valueOf = Float.valueOf(f5);
+                            d22Var.getClass();
+                            d22Var.a(l22Var2, valueOf);
+                            x22Var2.i2.b(pl.T1(f2, f, f5));
+                            x22Var2.q1(x22Var2.H1, 0);
+                            x22Var2.q1(x22Var2.I1, 0);
+                        }
+                    });
+                    nvaVar.a(new w21(x22Var, tr0Var, (byte) 1));
+                    ova ovaVar = new ova(500.0f);
+                    nvaVar.m = ovaVar;
+                    ovaVar.a(1.0f);
+                    nvaVar.m.b(1000.0f);
+                    nvaVar.h();
+                    x22Var.z2 = nvaVar;
+                }
+                return true;
         }
     }
 }

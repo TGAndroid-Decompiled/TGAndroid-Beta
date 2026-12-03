@@ -1,87 +1,42 @@
 package defpackage;
+public final class ar1 implements Runnable {
+    public final boolean a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
+    public final s99 e;
+    public final float f;
+    public final float h;
+    public final ga9 n;
+    public final u87 r;
+    public final cw1 s;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.r;
-public final class ar1 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final bw1 b;
-
-    public ar1(bw1 bw1Var, byte b) {
-        this.a = b;
-        this.b = bw1Var;
+    public ar1(cw1 cw1Var, boolean z, boolean z2, int i, boolean z3, s99 s99Var, float f, float f2, ga9 ga9Var, u87 u87Var) {
+        this.s = cw1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = i;
+        this.d = z3;
+        this.e = s99Var;
+        this.f = f;
+        this.h = f2;
+        this.n = ga9Var;
+        this.r = u87Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        wr1 wr1Var;
-        byte b = this.a;
-        bw1 bw1Var = this.b;
-        switch (b) {
-            case 0:
-                r rVar = bw1Var.q3;
-                if (rVar != null) {
-                    rVar.setIsMessageTransition(false);
-                    bw1Var.q3.m();
-                    bw1Var.q3.setVisibility(4);
-                    return;
+    public final void run() {
+        if (!this.a) {
+            cw1 cw1Var = this.s;
+            if (cw1Var.bd != null) {
+                cw1Var.bd = null;
+                if (this.b) {
+                    cw1Var.z6(new zq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+                } else {
+                    cw1Var.z6(new lk1(this, this.r, (byte) 20));
                 }
-                return;
-            case 1:
-                bw1Var.Z9 = ol.M(30.0f);
-                bw1Var.N7();
-                return;
-            case 2:
-                if (bw1Var.fragmentView != null && (wr1Var = bw1Var.A0) != null) {
-                    wr1Var.invalidate();
-                    bw1Var.fragmentView.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                bw1Var.R.setVisibility(4);
-                return;
-            case 4:
-                if (animator.equals(bw1Var.v3)) {
-                    bw1Var.v3 = null;
-                    return;
-                }
-                return;
-            case 5:
-                if (animator.equals(bw1Var.v3)) {
-                    bw1Var.v3 = null;
-                    return;
-                }
-                return;
-            case 6:
-                if (animator.equals(bw1Var.w3)) {
-                    bw1Var.x3 = 1.0f;
-                    bw1Var.Tc();
-                    bw1Var.w3 = null;
-                    return;
-                }
-                return;
-            case 7:
-                if (animator.equals(bw1Var.w3)) {
-                    bw1Var.x3 = 0.0f;
-                    bw1Var.Tc();
-                    bw1Var.w3 = null;
-                    return;
-                }
-                return;
-            case 8:
-                bw1Var.h5 = null;
-                return;
-            case 9:
-                bw1Var.db = 1.0f;
-                bw1Var.a0.setVisibility(4);
-                bw1Var.d1.setVisibility(4);
-                bw1Var.N7();
-                return;
-            default:
-                bw1Var.db = 0.0f;
-                bw1Var.N7();
-                return;
+                cw1Var.M5(true);
+            }
         }
     }
 }

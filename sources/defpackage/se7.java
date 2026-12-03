@@ -1,104 +1,94 @@
 package defpackage;
+
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 public final class se7 implements Runnable {
     public final byte a;
-    public final yg7 b;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public se7(yg7 yg7Var, byte b) {
-        this.a = b;
-        this.b = yg7Var;
+    public se7(ah7 ah7Var, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_channels_editAdmin tL_channels_editAdmin, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = ah7Var;
+        this.f = tL_error;
+        this.d = eVar;
+        this.h = tL_channels_editAdmin;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        yg7 yg7Var = this.b;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
         switch (b) {
             case 0:
-                yg7Var.o3();
+                rj.c0(((ah7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
                 return;
             case 1:
-                yg7Var.o3();
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.w1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.K = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.b0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
+                } else {
+                    actionBarLayout.V(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
+                }
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
+                }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
                 return;
             case 2:
-                yg7Var.getMessagesStorage().u1(false);
-                ol.d3(new se7(yg7Var, (byte) 10));
-                return;
-            case 3:
-                yg7Var.getNotificationCenter().k(2, 8192);
-                return;
-            case 4:
-                yg7Var.X1 = false;
-                return;
-            case 5:
-                yg7Var.getNotificationCenter().k(2, 8192);
-                return;
-            case 6:
-                yg7Var.getNotificationCenter().k(2, 8192);
-                return;
-            case 7:
-                yg7Var.G(true);
-                return;
-            case 8:
-                yg7Var.X1 = false;
-                return;
-            case 9:
-                yg7Var.L(true);
-                return;
-            case 10:
-                yg7Var.getMessagesController().g5(null);
-                yg7Var.getNotificationCenter().k(3, Boolean.TRUE);
-                return;
-            case 11:
-                yg7Var.getNotificationCenter().k(2, 8192);
-                return;
-            case 12:
-                yg7Var.getNotificationCenter().k(2, 4);
-                return;
-            case 13:
-                yg7Var.I1.clear();
-                yg7Var.J1.b();
-                yg7Var.K1.clear();
-                yg7Var.L1.clear();
-                yg7Var.V0.clear();
-                yg7Var.W0.clear();
-                yg7Var.X0.clear();
-                yg7Var.S0.b();
-                yg7Var.T0.b();
-                yg7Var.Y0 = 0L;
-                yg7Var.Z0 = 0L;
-                yg7Var.a1 = 0L;
-                yg7Var.l0.clear();
-                yg7Var.m0.clear();
-                yg7Var.Y1 = false;
-                yg7Var.f2 = null;
-                yg7Var.g2 = null;
-                return;
-            case 14:
-                ue4.b("cleanup: isUpdating = false");
-                yg7Var.getConnectionsManager().setIsUpdating(false);
-                yg7Var.N0.b();
-                yg7Var.O0.clear();
-                yg7Var.Q0.b();
-                yg7Var.P0.clear();
-                yg7Var.q0.clear();
-                yg7Var.r0.b();
-                yg7Var.s0.clear();
-                yg7Var.t0.b();
-                return;
-            case 15:
-                yg7Var.getNotificationCenter().k(188, new Object[0]);
-                yg7Var.getNotificationCenter().k(184, new Object[0]);
-                yg7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-            case 16:
-                yg7Var.t4();
-                return;
-            case 17:
-                yg7Var.getNotificationCenter().k(2, 4);
+                ((fu7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
                 return;
             default:
-                yg7Var.c2 = false;
+                ((TwoStepVerificationActivity) obj4).l0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
                 return;
         }
+    }
+
+    public se7(as7 as7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = as7Var;
+        this.f = obj;
+        this.d = obj2;
+        this.b = z;
+        this.c = z2;
+        this.h = obj3;
+    }
+
+    public se7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

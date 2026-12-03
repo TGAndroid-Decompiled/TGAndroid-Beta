@@ -1,6 +1,6 @@
 package defpackage;
-public interface d6b {
-    boolean a(Exception exc);
 
-    boolean b(fb0 fb0Var);
+import java.util.concurrent.atomic.AtomicReference;
+public final class d6b {
+    public final AtomicReference a = new AtomicReference(null);
 }

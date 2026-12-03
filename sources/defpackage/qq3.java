@@ -1,46 +1,31 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class qq3 implements u7c {
-    public final byte[] a = new byte[4096];
+import java.util.concurrent.Executor;
+public final class qq3 implements Executor {
+    public static final qq3 a;
+    public static final qq3[] b;
 
-    @Override
-    public final void b(c38 c38Var, int i, int i2) {
-        c38Var.O(i);
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new qq3[]{r0};
+    }
+
+    public static qq3 valueOf(String str) {
+        return (qq3) Enum.valueOf(qq3.class, str);
+    }
+
+    public static qq3[] values() {
+        return (qq3[]) b.clone();
     }
 
     @Override
-    public final int c(y83 y83Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = y83Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
-        }
-        return read;
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
     @Override
-    public final void e(int i, c38 c38Var) {
-        ttb.b(this, c38Var, i);
-    }
-
-    @Override
-    public final int f(y83 y83Var, int i, boolean z) {
-        return c(y83Var, i, z);
-    }
-
-    @Override
-    public final void d(long j) {
-    }
-
-    @Override
-    public final void g(cr4 cr4Var) {
-    }
-
-    @Override
-    public final void a(long j, int i, int i2, int i3, t7c t7cVar) {
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

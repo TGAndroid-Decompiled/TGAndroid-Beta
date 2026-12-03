@@ -3,18 +3,18 @@ package defpackage;
 import android.os.Parcel;
 import android.util.Log;
 import com.google.android.gms.common.api.Status;
-public final class ine extends hh0 {
+public final class ine extends ih0 {
     public final u4e q;
 
     public ine(u4e u4eVar, fdd fddVar) {
-        super(qk2.j, fddVar);
+        super(rk2.j, fddVar);
         this.q = u4eVar;
     }
 
     @Override
-    public final void n(m35 m35Var) {
+    public final void n(o35 o35Var) {
         u4e u4eVar = this.q;
-        gye gyeVar = (gye) m35Var;
+        gye gyeVar = (gye) o35Var;
         bte bteVar = new bte(this);
         try {
             aoe aoeVar = u4eVar.r;

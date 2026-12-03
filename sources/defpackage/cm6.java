@@ -1,63 +1,75 @@
 package defpackage;
-public final class cm6 extends pr4 {
-    public final byte f;
 
-    public cm6(wxb wxbVar, byte b) {
-        super(wxbVar);
-        this.f = b;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
+public abstract class cm6 extends ut2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
+
+    public cm6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
     @Override
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                wxb wxbVar = this.e;
-                int e = wxbVar.e(i, i2, z);
-                if (e == -1) {
-                    return wxbVar.a(z);
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (d == Math.rint(d) && d >= -9.223372036854776E18d && d < 9.223372036854776E18d) {
+                long max = Math.max(this.e, Math.min(this.f, (long) d));
+                if (max != f()) {
+                    this.i = max;
+                    this.h = true;
+                    editor.putLong(e(), max);
+                    return true;
                 }
-                return e;
-            default:
-                return super.e(i, i2, z);
+                return false;
+            }
+            return false;
         }
+        return false;
     }
 
     @Override
-    public final txb f(int i, txb txbVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, txbVar, z);
-                txbVar.f = true;
-                return txbVar;
-            default:
-                return super.f(i, txbVar, z);
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
         }
+        return false;
     }
 
     @Override
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                wxb wxbVar = this.e;
-                int k = wxbVar.k(i, i2, z);
-                if (k == -1) {
-                    return wxbVar.c(z);
-                }
-                return k;
-            default:
-                return super.k(i, i2, z);
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (sharedPreferences.contains(e())) {
+                this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+                this.h = true;
+                return;
+            }
+            this.h = false;
+        } catch (ClassCastException e) {
+            ve4.g(e, true);
+            this.h = false;
         }
     }
 
-    @Override
-    public final vxb m(int i, vxb vxbVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, vxbVar, j);
-                vxbVar.j = true;
-                return vxbVar;
-            default:
-                return super.m(i, vxbVar, j);
+    public final long f() {
+        if (this.h) {
+            return this.i;
         }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

@@ -1,183 +1,90 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.util.ArrayList;
-public abstract class bn extends Drawable {
-    public final TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public CharSequence d;
-    public final ArrayList e;
-    public final ArrayList f;
-    private final Path g;
-    public final RectF h;
-    public final short i;
-    public final byte j;
-    public final short k;
-    public final float l;
-    public final float m;
-    public final j63 n;
-    public int o;
+public final class bn {
+    public final String a;
+    public final Class b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final RectF f;
+    public final boolean g;
+    public final float h;
+    public final float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public long n;
+    public long o;
+    public long p;
+    public zm[] q;
 
-    public bn() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.g = new Path();
-        this.h = new RectF();
-        this.i = (short) 260;
-        this.j = (byte) 14;
-        this.k = (short) 300;
-        this.l = 0.18f;
-        this.m = 0.18f;
-        this.n = j63.h;
-        this.o = 255;
-        textPaint.setTextSize(ol.M(16.0f));
+    public bn(String str, Class cls, int i, int i2, int i3, RectF rectF, boolean z) {
+        this.a = str;
+        this.b = cls;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = rectF;
+        this.g = z;
+        float f = 0.0f + rectF.left;
+        this.h = f;
+        float f2 = rectF.top;
+        this.i = f2;
+        this.j = f;
+        this.k = f2;
+        this.l = 1.0f;
+        this.m = 1.0f;
     }
 
-    public final void a(ArrayList arrayList, StaticLayout staticLayout, CharSequence charSequence, int i, int i2, Class cls, boolean z) {
-        float primaryHorizontal;
-        int lineForOffset = staticLayout.getLineForOffset(i);
-        int lineForOffset2 = staticLayout.getLineForOffset(Math.max(i, i2 - 1));
-        for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
-            int max = Math.max(i, staticLayout.getLineStart(i3));
-            int min = Math.min(i2, staticLayout.getLineEnd(i3));
-            if (min > max) {
-                this.g.reset();
-                staticLayout.getSelectionPath(max, min, this.g);
-                Path path = this.g;
-                RectF rectF = this.h;
-                path.computeBounds(rectF, true);
-                if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
-                    float primaryHorizontal2 = staticLayout.getPrimaryHorizontal(max);
-                    if (min >= staticLayout.getLineEnd(i3)) {
-                        primaryHorizontal = staticLayout.getLineRight(i3);
-                    } else {
-                        primaryHorizontal = staticLayout.getPrimaryHorizontal(min);
-                    }
-                    rectF.set(Math.min(primaryHorizontal2, primaryHorizontal), staticLayout.getLineTop(i3), Math.max(primaryHorizontal2, primaryHorizontal), staticLayout.getLineBottom(i3));
-                }
-                if (rectF.width() > 0.0f && rectF.height() > 0.0f) {
-                    arrayList.add(new an(charSequence.subSequence(max, min).toString(), cls, i3, max, min, new RectF((float) Math.floor(rectF.left), staticLayout.getLineTop(i3), (float) Math.ceil(rectF.right), staticLayout.getLineBottom(i3)), z));
-                }
-            }
-        }
-    }
-
-    public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
-        int max = Math.max(0, Math.min(255, Math.round(this.o * f4)));
-        if (max <= 0) {
-            return;
-        }
-        float f5 = f - (rectF.left + 0.0f);
-        float f6 = rectF.top;
-        float f7 = f2 - f6;
-        if (i == 0) {
-            f6 -= ol.M(4.0f);
-        }
-        int lineCount = staticLayout.getLineCount() - 1;
-        float f8 = rectF.bottom;
-        if (i == lineCount) {
-            f8 += ol.M(4.0f);
-        }
-        canvas.save();
-        canvas.translate(f5, f7);
-        if (f3 != 1.0f) {
-            canvas.scale(f3, f3, rectF.centerX() + 0.0f, rectF.centerY());
-        }
-        canvas.translate(0.0f, 0.0f);
-        canvas.clipRect(rectF.left, f6, rectF.right, f8);
-        if (max < 255) {
-            if (z) {
-                int saveLayerAlpha = canvas.saveLayerAlpha(rectF.left, f6, rectF.right, f8, max, 31);
-                staticLayout.draw(canvas);
-                canvas.restoreToCount(saveLayerAlpha);
-            } else {
-                TextPaint paint = staticLayout.getPaint();
-                int alpha = paint.getAlpha();
-                paint.setAlpha((max * alpha) / 255);
-                staticLayout.draw(canvas);
-                paint.setAlpha(alpha);
-            }
-        } else {
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    public final float c(float f) {
-        if (f <= 0.0f) {
-            return 0.0f;
-        }
-        if (f >= 1.0f) {
-            return 1.0f;
-        }
-        j63 j63Var = this.n;
-        if (j63Var == null) {
-            return f;
-        }
-        return j63Var.getInterpolation(f);
-    }
-
-    public final boolean d() {
-        if (!this.f.isEmpty()) {
-            return true;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
+    public final boolean a(long j) {
+        if (this.q != null) {
+            if (j >= this.p) {
                 return false;
             }
-            if (((an) arrayList.get(i)).a(uptimeMillis)) {
-                return true;
-            }
-            i++;
+            return true;
         }
+        long j2 = this.o;
+        if (j2 <= 0 || j >= this.n + j2) {
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e() {
-        this.c = null;
-        this.d = null;
-        this.e.clear();
-        this.f.clear();
-    }
-
-    public final void f(android.text.StaticLayout r52, boolean r53) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn.f(android.text.StaticLayout, boolean):void");
-    }
-
-    @Override
-    public final int getAlpha() {
-        return this.o;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.o = Math.max(0, Math.min(255, i));
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final float b(long j) {
+        float f;
+        float f2;
+        if (this.q != null) {
+            long j2 = this.p;
+            long j3 = this.n;
+            long j4 = j2 - j3;
+            if (j4 <= 0) {
+                return 1.0f;
+            }
+            if (j <= j3) {
+                return 0.0f;
+            }
+            if (j >= j2) {
+                return 1.0f;
+            }
+            f = (float) (j - j3);
+            f2 = (float) j4;
+        } else {
+            long j5 = this.o;
+            if (j5 <= 0) {
+                return 1.0f;
+            }
+            long j6 = this.n;
+            if (j <= j6) {
+                return 0.0f;
+            }
+            if (j >= j6 + j5) {
+                return 1.0f;
+            }
+            f = (float) (j - j6);
+            f2 = (float) j5;
+        }
+        return f / f2;
     }
 }

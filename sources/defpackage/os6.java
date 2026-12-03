@@ -1,64 +1,32 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class os6 extends ds6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
+import android.graphics.PointF;
+public final class os6 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public int h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public int n;
+    public float o;
+    public kx4 p = new kx4();
+    public float q;
+    public PointF r;
+    public float s;
+    public float t;
 
-    @Override
-    public final String a() {
-        if (this.L != null) {
-            pe4.H(xgc.t0);
-            return pe4.L(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            pe4.H(xgc.t0);
-            return pe4.L(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return br5.w(this.C).getAbsolutePath();
+    public final boolean a() {
+        if (Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f) {
+            return true;
         }
-    }
-
-    public final os6 clone() {
-        ?? obj = new Object();
-        obj.B = this.B;
-        obj.C = this.C;
-        obj.D = this.D;
-        obj.E = this.E;
-        obj.F = this.F;
-        obj.G = this.G;
-        obj.H = this.H;
-        obj.I = this.I;
-        obj.J = this.J;
-        obj.K = this.K;
-        obj.L = this.L;
-        obj.M = this.M;
-        obj.N = this.N;
-        obj.O = this.O;
-        return obj;
-    }
-
-    public final String g() {
-        if (this.L != null) {
-            pe4.H(xgc.t0);
-            return pe4.L(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            pe4.H(xgc.t0);
-            return pe4.L(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return this.C;
-        }
+        return false;
     }
 }

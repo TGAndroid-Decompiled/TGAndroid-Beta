@@ -1,63 +1,33 @@
 package defpackage;
 public final class kk7 {
-    public final uk7 a;
+    public final char a;
     public final int b;
-    public final int c;
-    public final byte d;
-    public final kk7 e;
-    public final int f;
+    public final kk7 c;
+    public final int d;
 
-    public kk7(pk4 pk4Var, uk7 uk7Var, int i, int i2, int i3, kk7 kk7Var, xjc xjcVar) {
-        int i4;
-        int i5;
-        this.a = uk7Var;
+    public kk7(char c, av3 av3Var, int i, kk7 kk7Var) {
+        char c2;
+        int length;
+        int i2;
+        if (c == 65535) {
+            c2 = 1000;
+        } else {
+            c2 = c;
+        }
+        this.a = c2;
         this.b = i;
-        uk7 uk7Var2 = uk7.BYTE;
-        if (uk7Var != uk7Var2 && kk7Var != null) {
-            i4 = kk7Var.c;
+        this.c = kk7Var;
+        if (c2 == 1000) {
+            length = 1;
         } else {
-            i4 = i2;
+            length = String.valueOf(c).getBytes(av3Var.a[i].charset()).length;
         }
-        this.c = i4;
-        this.d = i3;
-        this.e = kk7Var;
-        boolean z = false;
-        if (kk7Var != null) {
-            i5 = kk7Var.f;
+        if (kk7Var == null) {
+            i2 = 0;
         } else {
-            i5 = 0;
+            i2 = kk7Var.b;
         }
-        if ((uk7Var == uk7Var2 && kk7Var == null && i4 != 0) || (kk7Var != null && i4 != kk7Var.c)) {
-            z = true;
-        }
-        int i6 = 4;
-        i5 = (kk7Var == null || uk7Var != kk7Var.a || z) ? i5 + uk7Var.a(xjcVar) + 4 : i5;
-        int ordinal = uk7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal != 2) {
-                if (ordinal != 4) {
-                    if (ordinal == 6) {
-                        i5 += 13;
-                    }
-                } else {
-                    i5 += ((String) pk4Var.b).substring(i, i3 + i).getBytes(((zu3) pk4Var.c).a[i2].charset()).length << 3;
-                    if (z) {
-                        i5 += 12;
-                    }
-                }
-            } else {
-                i5 += i3 != 1 ? 11 : 6;
-            }
-        } else {
-            if (i3 != 1) {
-                if (i3 == 2) {
-                    i6 = 7;
-                } else {
-                    i6 = 10;
-                }
-            }
-            i5 += i6;
-        }
-        this.f = i5;
+        length = i2 != i ? length + 3 : length;
+        this.d = kk7Var != null ? length + kk7Var.d : length;
     }
 }

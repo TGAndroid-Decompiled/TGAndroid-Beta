@@ -1,26 +1,98 @@
 package defpackage;
-public final class za8 implements Runnable {
+public final class za8 implements nic {
     public final byte a;
-    public final rfb b;
+    public final ib8 b;
+    public final mb8 c;
 
-    public za8(rfb rfbVar, byte b) {
+    public za8(ib8 ib8Var, mb8 mb8Var, byte b) {
         this.a = b;
-        this.b = rfbVar;
+        this.b = ib8Var;
+        this.c = mb8Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        rfb rfbVar = this.b;
+        mb8 mb8Var = this.c;
+        ib8 ib8Var = this.b;
         switch (b) {
             case 0:
-                rfbVar.dismiss();
-                return;
-            case 1:
-                rfbVar.dismiss();
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                Long l2 = (Long) obj4;
+                long currentTimeMillis = System.currentTimeMillis();
+                ob8 ob8Var = ib8Var.x;
+                a40 a40Var = ob8Var.G2;
+                gib gibVar = (gib) a40Var.c;
+                if (gibVar == null) {
+                    ((yhb) ob8Var.K1).g(false);
+                    ob8Var.setActive(true);
+                    ob8Var.N3 = false;
+                    ob8Var.c1 = new av2(runnable, (byte) 5);
+                    if (bool.booleanValue()) {
+                        ob8Var.e1(false);
+                    }
+                    pl.f3(runnable, 400L);
+                    return;
+                }
+                gibVar.firstFrameRendered = false;
+                a40Var.a = false;
+                gibVar.setOnReadyListener(new z98(runnable, currentTimeMillis, (byte) 1));
+                ((yhb) ob8Var.K1).g(false);
+                o79 o79Var = ob8Var.t0;
+                if (o79Var != null) {
+                    o79Var.setAnimation(mb8Var.u);
+                }
+                if (ob8Var.L2 > 0 && l.longValue() > ob8Var.L2 - 1400) {
+                    l = 0L;
+                }
+                ob8Var.Q0(l.longValue(), true);
+                ob8Var.N3 = false;
+                pl.f3(runnable, 400L);
+                if (bool.booleanValue()) {
+                    ob8Var.e1(false);
+                    return;
+                }
                 return;
             default:
-                rfbVar.onBackPressed();
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                Long l4 = (Long) obj4;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ob8 ob8Var2 = ib8Var.x;
+                a40 a40Var2 = ob8Var2.G2;
+                gib gibVar2 = (gib) a40Var2.c;
+                if (gibVar2 == null) {
+                    ((yhb) ob8Var2.K1).g(false);
+                    ob8Var2.setActive(true);
+                    ob8Var2.N3 = false;
+                    ob8Var2.c1 = new av2(runnable2, (byte) 6);
+                    if (bool2.booleanValue()) {
+                        ob8Var2.e1(false);
+                    }
+                    pl.f3(runnable2, 400L);
+                    return;
+                }
+                gibVar2.firstFrameRendered = false;
+                a40Var2.a = false;
+                gibVar2.setOnReadyListener(new z98(runnable2, currentTimeMillis2, (byte) 2));
+                ((yhb) ob8Var2.K1).g(false);
+                o79 o79Var2 = ob8Var2.t0;
+                if (o79Var2 != null) {
+                    o79Var2.setAnimation(mb8Var.u);
+                }
+                if (ob8Var2.L2 > 0 && l3.longValue() > ob8Var2.L2 - 1400) {
+                    l3 = 0L;
+                }
+                ob8Var2.Q0(l3.longValue(), true);
+                ob8Var2.N3 = false;
+                pl.f3(runnable2, 400L);
+                if (bool2.booleanValue()) {
+                    ob8Var2.e1(false);
+                    return;
+                }
                 return;
         }
     }

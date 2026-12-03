@@ -1,67 +1,33 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public class jm6 {
-    public final byte a;
-    public final fj4 b;
-    public final wk7 c;
-    public int d;
-    public int e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jm6 extends c4 {
+    public static final Parcelable.Creator<jm6> CREATOR = new yse((byte) 3);
+    public int a;
+    public String b;
+    public double c;
+    public String d;
+    public long e;
     public int f;
 
-    public jm6(int i) {
-        this.a = i;
-        if (i > 0) {
-            this.b = new fj4((byte) 13);
-            this.c = new wk7((byte) 21);
-            return;
-        }
-        nf6.i("maxSize <= 0");
-        throw null;
-    }
-
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
-        }
-    }
-
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
-        }
-        c(this.a);
-        return put;
-    }
-
-    public final void c(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jm6.c(int):void");
-    }
-
-    public final String toString() {
-        int i;
-        String str;
-        synchronized (this.c) {
-            int i2 = this.e;
-            int i3 = this.f + i2;
-            if (i3 != 0) {
-                i = (i2 * 100) / i3;
-            } else {
-                i = 0;
-            }
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
-        }
-        return str;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        int i2 = this.a;
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        v4f.l(parcel, 3, this.b);
+        double d = this.c;
+        v4f.q(parcel, 4, 8);
+        parcel.writeDouble(d);
+        v4f.l(parcel, 5, this.d);
+        long j = this.e;
+        v4f.q(parcel, 6, 8);
+        parcel.writeLong(j);
+        int i3 = this.f;
+        v4f.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        v4f.s(parcel, r);
     }
 }

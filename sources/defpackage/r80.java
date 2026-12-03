@@ -1,17 +1,18 @@
 package defpackage;
-public final class r80 implements wv7 {
+public final class r80 implements xv7 {
     public static final r80 a = new Object();
-    public static final kd4 b = kd4.c("eventType");
-    public static final kd4 c = kd4.c("sessionData");
-    public static final kd4 d = kd4.c("applicationInfo");
+    public static final ld4 b = ld4.c("processName");
+    public static final ld4 c = ld4.c("pid");
+    public static final ld4 d = ld4.c("importance");
+    public static final ld4 e = ld4.c("defaultProcess");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        gfa gfaVar = (gfa) obj;
-        xv7 xv7Var = (xv7) obj2;
-        gfaVar.getClass();
-        xv7Var.a(b, k74.SESSION_START);
-        xv7Var.a(c, gfaVar.a);
-        xv7Var.a(d, gfaVar.b);
+        ut8 ut8Var = (ut8) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ut8Var.a);
+        yv7Var.e(c, ut8Var.b);
+        yv7Var.e(d, ut8Var.c);
+        yv7Var.d(e, ut8Var.d);
     }
 }

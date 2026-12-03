@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements otb {
+public class RadialProgressView extends View implements ptb {
     public float E;
     public float F;
     public int G;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements otb {
     public boolean I;
     public float J;
     public boolean K;
-    public final rtb L;
+    public final stb L;
     public int M;
     public int N;
     public long a;
@@ -34,22 +34,22 @@ public class RadialProgressView extends View implements otb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, rtb rtbVar) {
+    public RadialProgressView(Context context, stb stbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
         int i = wtb.h6;
         this.M = i;
-        this.L = rtbVar;
-        this.y = ol.M(40.0f);
-        this.r = wtb.v0(i, rtbVar);
+        this.L = stbVar;
+        this.y = pl.M(40.0f);
+        this.r = wtb.v0(i, stbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
         this.x = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(ol.M(3.0f));
+        paint.setStrokeWidth(pl.M(3.0f));
         paint.setColor(this.r);
         this.N = this.r;
     }
@@ -157,7 +157,7 @@ public class RadialProgressView extends View implements otb {
                     this.H = f9;
                     this.G = 0;
                 } else {
-                    this.H = (ol.F.getInterpolation(f12 / 200.0f) * f11) + f10;
+                    this.H = (pl.F.getInterpolation(f12 / 200.0f) * f11) + f10;
                 }
             }
             this.c = Math.max(4.0f, this.H * 360.0f);
@@ -231,7 +231,7 @@ public class RadialProgressView extends View implements otb {
     }
 
     public void setStrokeWidth(float f) {
-        this.x.setStrokeWidth(ol.M(f));
+        this.x.setStrokeWidth(pl.M(f));
     }
 
     public void setUseSelfAlpha(boolean z) {
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements otb {
                     }
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }

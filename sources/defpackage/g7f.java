@@ -5,23 +5,23 @@ import java.util.ArrayList;
 public abstract class g7f {
     public static int[] a;
 
-    public static int a(ArrayList arrayList, ld ldVar) {
+    public static int a(ArrayList arrayList, md mdVar) {
         int size = arrayList.size();
-        ArrayList arrayList2 = (ArrayList) ldVar.c;
+        ArrayList arrayList2 = (ArrayList) mdVar.c;
         int size2 = arrayList2.size();
         int i = 0;
         while (i < size2) {
             Object obj = arrayList2.get(i);
             i++;
-            r2c r2cVar = (r2c) obj;
+            s2c s2cVar = (s2c) obj;
             ?? obj2 = new Object();
-            obj2.a = r2cVar.a;
-            obj2.b = r2cVar.b;
-            obj2.c = r2cVar.c;
-            obj2.d = new int[r2cVar.d.length];
+            obj2.a = s2cVar.a;
+            obj2.b = s2cVar.b;
+            obj2.c = s2cVar.c;
+            obj2.d = new int[s2cVar.d.length];
             int i2 = 0;
             while (true) {
-                int[] iArr = r2cVar.d;
+                int[] iArr = s2cVar.d;
                 if (i2 < iArr.length) {
                     obj2.d[i2] = iArr[i2] + size;
                     i2++;
@@ -29,10 +29,10 @@ public abstract class g7f {
             }
             arrayList.add(obj2);
         }
-        return ldVar.b + size;
+        return mdVar.b + size;
     }
 
-    public static ld b(byte[] bArr) {
+    public static md b(byte[] bArr) {
         boolean z;
         if (c(0, 4, bArr) == -1242653582) {
             int i = bArr[4];
@@ -53,9 +53,9 @@ public abstract class g7f {
                 if (z) {
                     i6 += i3 * c;
                 }
-                ld ldVar = new ld((byte) 18, false);
-                ldVar.c = new ArrayList();
-                ldVar.b = c3;
+                md mdVar = new md((byte) 18, false);
+                mdVar.c = new ArrayList();
+                mdVar.b = c3;
                 for (int i7 = 0; i7 < c; i7++) {
                     ?? obj = new Object();
                     int i8 = i6 + 1;
@@ -76,18 +76,18 @@ public abstract class g7f {
                             obj.d[i14] = c(i6, i2, bArr);
                             i6 += i2;
                         }
-                        ((ArrayList) ldVar.c).add(obj);
+                        ((ArrayList) mdVar.c).add(obj);
                     } else {
-                        nf6.i("Cells with cached hashes are not supported");
+                        pf6.i("Cells with cached hashes are not supported");
                         return null;
                     }
                 }
-                return ldVar;
+                return mdVar;
             }
-            nf6.i("Expected one root cell");
+            pf6.i("Expected one root cell");
             return null;
         }
-        nf6.i("Unsupported BOC");
+        pf6.i("Unsupported BOC");
         return null;
     }
 

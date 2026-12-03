@@ -3,45 +3,30 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class p26 extends FrameLayout {
-    Path a;
-    public final q26 b;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class p26 extends e08 {
+    private Path o3;
+    public final kh8 p3;
 
-    public p26(q26 q26Var, Context context) {
+    public p26(kh8 kh8Var, Context context) {
         super(context);
-        this.b = q26Var;
-        this.a = new Path();
+        this.p3 = kh8Var;
+        this.o3 = new Path();
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        q26 q26Var = this.b;
-        if (q26Var.h != null) {
-            if (q26Var.f) {
-                if (view == q26Var.d) {
-                    f = q26Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == q26Var.c) {
-                f = 1.0f - q26Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
-        }
-        return super.drawChild(canvas, view, j);
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        kh8 kh8Var = this.p3;
+        barView = kh8Var.getBarView();
+        RectF rectF = pl.P;
+        rectF.set(pl.W1(kh8Var.H1, barView.getLeft() - getLeft(), 0), pl.W1(kh8Var.H1, barView.getTop() - getTop(), 0), pl.W1(kh8Var.H1, barView.getRight() - getLeft(), getWidth()), pl.W1(kh8Var.H1, barView.getBottom() - getTop(), getHeight()));
+        this.o3.rewind();
+        this.o3.addRoundRect(rectF, pl.M(32.0f), pl.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.o3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

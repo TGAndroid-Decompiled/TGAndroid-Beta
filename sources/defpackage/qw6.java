@@ -1,62 +1,57 @@
 package defpackage;
-public class qw6 {
-    public static final qw6 i = new qw6(new pw6());
-    public static final String j = "0";
-    public static final String k = "1";
-    public static final String l = "2";
-    public static final String m = "3";
-    public static final String n = "4";
-    public static final String o = "5";
-    public static final String p = "6";
-    public static final String q = "7";
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
 
-    public qw6(pw6 pw6Var) {
-        this.a = gic.i0(pw6Var.a);
-        this.c = gic.i0(pw6Var.b);
-        this.b = pw6Var.a;
-        this.d = pw6Var.b;
-        this.e = pw6Var.c;
-        this.f = pw6Var.d;
-        this.g = pw6Var.e;
-        this.h = pw6Var.f;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.List;
+public final class qw6 {
+    public String a;
+    public Uri b;
+    public final rw6 c = new rw6();
+    public final uw6 d = new uw6();
+    public final List e = Collections.EMPTY_LIST;
+    public final ks5 f;
+    public final long g;
+    public final ww6 h;
+    public zw6 i;
+
+    public qw6() {
+        is5 is5Var = ks5.b;
+        this.f = te9.e;
+        this.h = new ww6();
+        this.i = zw6.d;
+        this.g = -9223372036854775807L;
     }
 
-    public final pw6 a() {
-        ?? obj = new Object();
-        obj.a = this.b;
-        obj.b = this.d;
-        obj.c = this.e;
-        obj.d = this.f;
-        obj.e = this.g;
-        obj.f = this.h;
-        return obj;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final dx6 a() {
+        boolean z;
+        yw6 yw6Var;
+        uw6 uw6Var = this.d;
+        if (uw6Var.b != null && uw6Var.a == null) {
+            z = false;
+        } else {
+            z = true;
         }
-        if (!(obj instanceof qw6)) {
-            return false;
+        v2f.p(z);
+        Uri uri = this.b;
+        vw6 vw6Var = null;
+        if (uri != null) {
+            if (uw6Var.a != null) {
+                vw6Var = new vw6(uw6Var);
+            }
+            yw6Var = new yw6(uri, null, vw6Var, null, this.e, null, this.f, this.g);
+        } else {
+            yw6Var = null;
         }
-        qw6 qw6Var = (qw6) obj;
-        if (this.b == qw6Var.b && this.d == qw6Var.d && this.e == qw6Var.e && this.f == qw6Var.f && this.g == qw6Var.g && this.h == qw6Var.h) {
-            return true;
+        String str = this.a;
+        if (str == null) {
+            str = "";
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j2 = this.b;
-        long j3 = this.d;
-        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
+        String str2 = str;
+        rw6 rw6Var = this.c;
+        rw6Var.getClass();
+        ?? sw6Var = new sw6(rw6Var);
+        ww6 ww6Var = this.h;
+        ww6Var.getClass();
+        return new dx6(str2, sw6Var, yw6Var, new xw6(ww6Var), lx6.M, this.i);
     }
 }

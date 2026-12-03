@@ -1,36 +1,49 @@
 package defpackage;
+public final class qa0 {
+    public static final qa0 f = new qa0(10485760, 200, 10000, 81920, 604800000);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-import java.util.Arrays;
-public final class qa0 extends g94 {
-    public final byte[] a;
-    public final byte[] b;
-
-    public qa0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public qa0(long j, int i, int i2, int i3, long j2) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = j2;
+        this.e = i3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof g94) {
-            g94 g94Var = (g94) obj;
-            boolean z = g94Var instanceof qa0;
-            if (Arrays.equals(this.a, ((qa0) g94Var).a)) {
-                if (Arrays.equals(this.b, ((qa0) g94Var).b)) {
-                    return true;
-                }
+        if (obj instanceof qa0) {
+            qa0 qa0Var = (qa0) obj;
+            if (this.a == qa0Var.a && this.b == qa0Var.b && this.c == qa0Var.c && this.d == qa0Var.d && this.e == qa0Var.e) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        long j = this.a;
+        long j2 = this.d;
+        return ((((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        sb.append(this.a);
+        sb.append(", loadBatchSize=");
+        sb.append(this.b);
+        sb.append(", criticalSectionEnterTimeoutMs=");
+        sb.append(this.c);
+        sb.append(", eventCleanUpAge=");
+        sb.append(this.d);
+        sb.append(", maxBlobByteSizePerRow=");
+        return ep9.k(sb, this.e, "}");
     }
 }

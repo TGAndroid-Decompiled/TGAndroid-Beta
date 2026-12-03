@@ -1,13 +1,8 @@
 package defpackage;
-public final class ki8 extends yd3 {
-    public final li8 F;
+public final class ki8 {
+    public final float a;
 
-    public ki8(li8 li8Var) {
-        this.F = li8Var;
-    }
-
-    @Override
-    public final void P(od9 od9Var) {
-        this.F.invalidate();
+    public ki8(float f) {
+        this.a = f;
     }
 }

@@ -1,12 +1,26 @@
 package defpackage;
-public final class q24 extends bw1 {
+
+import android.content.Context;
+public final class q24 extends x86 {
+    public final int r;
+
+    public q24(Context context, int i) {
+        super(context);
+        this.r = i;
+    }
+
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ns1 ns1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && (ns1Var = this.a0) != null) {
-            ns1Var.h2();
-            this.a0.postDelayed(new xx3(this, (byte) 6), 100L);
-        }
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return super.i(i, i2, i3, i4, i5) + this.r;
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 4;
+    }
+
+    @Override
+    public final int p() {
+        return -1;
     }
 }

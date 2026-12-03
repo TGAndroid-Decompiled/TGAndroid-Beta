@@ -1,10 +1,41 @@
 package defpackage;
-public interface lkb {
-    public static final jqf B = new jqf((byte) 26);
 
-    int B(cr4 cr4Var);
+import java.util.List;
+public abstract class lkb extends ub3 implements ekb {
+    public ekb a;
+    public long b;
 
-    boolean k(cr4 cr4Var);
+    @Override
+    public final int a(long j) {
+        ekb ekbVar = this.a;
+        ekbVar.getClass();
+        return ekbVar.a(j - this.b);
+    }
 
-    nkb w(cr4 cr4Var);
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
+
+    @Override
+    public final long d(int i) {
+        ekb ekbVar = this.a;
+        ekbVar.getClass();
+        return ekbVar.d(i) + this.b;
+    }
+
+    @Override
+    public final List f(long j) {
+        ekb ekbVar = this.a;
+        ekbVar.getClass();
+        return ekbVar.f(j - this.b);
+    }
+
+    @Override
+    public final int g() {
+        ekb ekbVar = this.a;
+        ekbVar.getClass();
+        return ekbVar.g();
+    }
 }

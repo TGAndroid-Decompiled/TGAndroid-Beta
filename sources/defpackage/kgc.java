@@ -1,89 +1,130 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.app.Activity;
 import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class kgc extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.IUpdateLayout;
+public final class kgc extends IUpdateLayout {
+    public FrameLayout a;
+    public RadialProgress2 b;
+    public hi2 c;
+    public final Activity d;
+    public final ViewGroup e;
 
-    public kgc(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
-    }
-
-    public final boolean a() {
-        View view = this.b;
-        if (view != null && view.getVisibility() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int paddingBottom = getPaddingBottom();
-        float S1 = ol.S1(0.1f, 0.75f, ol.R0(paddingBottom));
-        int w0 = wtb.w0(null, wtb.Fi, false);
-        int k = lo2.k(wtb.p1(S1, wtb.w0(null, wtb.d6, false)), w0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.dispatchDraw(canvas);
+    public kgc(Activity activity, ViewGroup viewGroup) {
+        super(activity, viewGroup);
+        this.d = activity;
+        this.e = viewGroup;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        if (a) {
-            i3 = getPaddingBottom() + ol.M(44.0f);
-        } else {
-            i3 = 0;
-        }
-        setMeasuredDimension(size, i3);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            getChildAt(i4).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = jnc.a;
-            zmc.c(this);
+    public final void createUpdateUI(int i) {
+        ViewGroup viewGroup = this.e;
+        if (viewGroup != null && this.a == null) {
+            Activity activity = this.d;
+            FrameLayout frameLayout = new FrameLayout(activity);
+            this.a = frameLayout;
+            frameLayout.setVisibility(4);
+            this.a.setTranslationY(pl.M(44.0f));
+            this.a.setBackground(wtb.f0(1090519039, 2, -1));
+            viewGroup.addView(this.a, sye.e(-1, 44, 83));
+            this.a.setOnClickListener(new w0(this, i, (byte) 28));
+            hi2 hi2Var = new hi2(this, activity);
+            this.c = hi2Var;
+            hi2Var.setTextSize(pl.M(15.0f));
+            this.c.setTypeface(pl.o());
+            this.c.setTextColor(-1);
+            this.c.setGravity(17);
+            this.a.addView(this.c, sye.g());
+            this.c.c(qf6.M0(2131754214, null), false, true);
+            RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
+            this.b = radialProgress2;
+            int i2 = wtb.Fi;
+            radialProgress2.setColors(-1, -1, wtb.w0(null, i2, false), wtb.w0(null, i2, false));
+            this.b.p(0, 0, pl.M(22.0f), pl.M(22.0f));
+            this.b.setCircleRadius(pl.M(11.0f));
+            this.b.setAsMini();
         }
     }
 
     @Override
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
+    public final void updateAppUpdateViews(int i, boolean z) {
+        ki0 ki0Var;
+        int i2;
+        if (this.e != null) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            ni0 e = ni0.e();
+            String str = e.a;
+            if (str != null && (i2 = e.b) != 0) {
+                ki0Var = new ki0(str, i2, e.c);
+            } else {
+                ki0Var = null;
+            }
+            if (ki0Var != null) {
+                createUpdateUI(i);
+                File g = a.a.g();
+                if (g != null && g.exists()) {
+                    this.b.setIcon(15, true, z);
+                    this.c.c(qf6.M0(2131754210, null), z, true);
+                } else {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    boolean z2 = ni0.e().j;
+                    RadialProgress2 radialProgress2 = this.b;
+                    if (z2) {
+                        radialProgress2.setIcon(3, true, z);
+                        RadialProgress2 radialProgress22 = this.b;
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        radialProgress22.o(true, ni0.e().k);
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        this.c.c(qf6.a0(null, null, 2131754211, Integer.valueOf((int) (ni0.e().k * 100.0f))), z, true);
+                    } else {
+                        radialProgress2.setIcon(2, true, z);
+                        this.c.c(qf6.M0(2131754214, null), z, true);
+                    }
+                }
+                if (this.a.getTag() == null) {
+                    this.a.setVisibility(0);
+                    this.a.setTag(1);
+                    FrameLayout frameLayout = this.a;
+                    if (z) {
+                        frameLayout.animate().translationY(0.0f).setInterpolator(k63.g).setListener(null).setDuration(180L).start();
+                        return;
+                    } else {
+                        frameLayout.setTranslationY(0.0f);
+                        return;
+                    }
+                }
+                return;
+            }
+            FrameLayout frameLayout2 = this.a;
+            if (frameLayout2 != null && frameLayout2.getTag() != null) {
+                this.a.setTag(null);
+                FrameLayout frameLayout3 = this.a;
+                if (z) {
+                    frameLayout3.animate().translationY(pl.M(44.0f)).setInterpolator(k63.g).setListener(new kfb(this, (byte) 14)).setDuration(180L).start();
+                    return;
+                }
+                frameLayout3.setTranslationY(pl.M(44.0f));
+                this.a.setVisibility(4);
+            }
+        }
     }
 
     @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
+    public final void updateFileProgress(Object[] objArr) {
+        if (this.a != null && this.c != null) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            if (ni0.e().j) {
+                ((ApplicationLoaderImpl) a.a).getClass();
+                float f = ni0.e().k;
+                this.b.o(true, f);
+                this.c.setText(qf6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
+                this.a.invalidate();
+            }
         }
     }
 }

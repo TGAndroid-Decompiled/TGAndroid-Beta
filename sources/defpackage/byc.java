@@ -1,52 +1,29 @@
 package defpackage;
+public final class byc implements Runnable {
+    public final byte a;
+    public final fyc b;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
-public final class byc extends zv4 {
-    public final eyc j0;
-
-    public byc(eyc eycVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = eycVar;
+    public byc(fyc fycVar, byte b) {
+        this.a = b;
+        this.b = fycVar;
     }
 
     @Override
-    public final void h() {
-        eyc eycVar = this.j0;
-        if (eycVar.e == this) {
-            eycVar.h();
+    public final void run() {
+        byte b = this.a;
+        fyc fycVar = this.b;
+        switch (b) {
+            case 0:
+                fycVar.i();
+                return;
+            default:
+                Runnable runnable = fycVar.d0;
+                fycVar.d0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.j0.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
     }
 }

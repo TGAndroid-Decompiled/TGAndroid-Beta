@@ -98,28 +98,28 @@ public final class avb implements Runnable {
                 }
                 mwbVar.p0.m1();
                 mwbVar.w0.m1();
-                y81 y81Var = mwbVar.c0;
-                if (y81Var != null) {
-                    y81Var.invalidate();
+                z81 z81Var = mwbVar.c0;
+                if (z81Var != null) {
+                    z81Var.invalidate();
                 }
                 mwbVar.Z = -1;
                 return;
             case 1:
-                mwbVar.presentFragment(o7b.e0(mwbVar.getMessagesController().M0(Long.valueOf(-mwbVar.L1)), true));
+                mwbVar.presentFragment(p7b.e0(mwbVar.getMessagesController().M0(Long.valueOf(-mwbVar.L1)), true));
                 return;
             case 2:
                 mwbVar.r1.E(false);
                 boolean b2 = mwbVar.a.b();
-                k79 k79Var = mwbVar.P1;
+                l79 l79Var = mwbVar.P1;
                 if (b2) {
-                    i = k79Var.e[0];
+                    i = l79Var.e[0];
                 } else {
                     i = 0;
                 }
-                k79Var.L(i);
-                k79 k79Var2 = mwbVar.P1;
-                if (k79Var2 != null) {
-                    k79Var2.start();
+                l79Var.L(i);
+                l79 l79Var2 = mwbVar.P1;
+                if (l79Var2 != null) {
+                    l79Var2.start();
                 }
                 mwbVar.g1(false);
                 mwbVar.X0();
@@ -148,35 +148,35 @@ public final class avb implements Runnable {
                     }
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
                     mwbVar.R1 = ofFloat;
-                    ofFloat.addUpdateListener(new cja(mwbVar, (byte) 26));
+                    ofFloat.addUpdateListener(new dja(mwbVar, (byte) 26));
                     mwbVar.R1.addListener(new rvb(mwbVar, (byte) 5));
                     mwbVar.R1.setDuration(250L);
-                    mwbVar.R1.setInterpolator(j63.f);
+                    mwbVar.R1.setInterpolator(k63.f);
                     mwbVar.R1.start();
                     return;
                 }
                 return;
             default:
                 if (mwbVar.getParentActivity() != null && mwbVar.getParentActivity() != null) {
-                    boolean z = lka.a;
-                    SharedPreferences.Editor edit = yg7.e1().edit();
-                    int i9 = lka.Q + 1;
-                    lka.Q = i9;
+                    boolean z = mka.a;
+                    SharedPreferences.Editor edit = ah7.e1().edit();
+                    int i9 = mka.Q + 1;
+                    mka.Q = i9;
                     edit.putInt("dayNightWallpaperSwitchHint", i9);
                     edit.apply();
-                    fk5 fk5Var = new fk5(7, null, mwbVar.getParentActivity(), true);
-                    fk5Var.setAlpha(0.0f);
-                    fk5Var.setVisibility(4);
-                    fk5Var.setShowingDuration(4000L);
-                    mwbVar.m0.addView(fk5Var, sye.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
+                    hk5 hk5Var = new hk5(7, null, mwbVar.getParentActivity(), true);
+                    hk5Var.setAlpha(0.0f);
+                    hk5Var.setVisibility(4);
+                    hk5Var.setShowingDuration(4000L);
+                    mwbVar.m0.addView(hk5Var, sye.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
                     if (mwbVar.r1.b()) {
-                        fk5Var.setText(of6.M0(2131746594, null));
+                        hk5Var.setText(qf6.M0(2131746594, null));
                     } else {
-                        fk5Var.setText(of6.M0(2131746593, null));
+                        hk5Var.setText(qf6.M0(2131746593, null));
                     }
-                    fk5Var.b();
-                    fk5Var.c(mwbVar.Q1);
-                    fk5Var.setExtraTranslationY(-ol.M(14.0f));
+                    hk5Var.b();
+                    hk5Var.c(mwbVar.Q1);
+                    hk5Var.setExtraTranslationY(-pl.M(14.0f));
                     return;
                 }
                 return;

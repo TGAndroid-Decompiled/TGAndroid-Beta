@@ -1,40 +1,40 @@
 package defpackage;
 public abstract class nwe {
-    public static void a(nqb nqbVar, nqb nqbVar2, int i) {
-        if (nqbVar != null && nqbVar2 != null && nqbVar != nqbVar2) {
+    public static void a(oqb oqbVar, oqb oqbVar2, int i) {
+        if (oqbVar != null && oqbVar2 != null && oqbVar != oqbVar2) {
             StringBuilder sb = new StringBuilder(i);
-            sb.append(nqbVar.g);
-            xm6 xm6Var = (xm6) nqbVar2.f;
-            for (xm6 xm6Var2 = (xm6) nqbVar.f; xm6Var2 != xm6Var; xm6Var2 = (xm6) xm6Var2.f) {
-                sb.append(((nqb) xm6Var2).g);
-                xm6Var2.g();
+            sb.append(oqbVar.g);
+            zm6 zm6Var = (zm6) oqbVar2.f;
+            for (zm6 zm6Var2 = (zm6) oqbVar.f; zm6Var2 != zm6Var; zm6Var2 = (zm6) zm6Var2.f) {
+                sb.append(((oqb) zm6Var2).g);
+                zm6Var2.g();
             }
-            nqbVar.g = sb.toString();
+            oqbVar.g = sb.toString();
         }
     }
 
-    public static void b(xm6 xm6Var, xm6 xm6Var2) {
-        nqb nqbVar = null;
-        nqb nqbVar2 = null;
+    public static void b(zm6 zm6Var, zm6 zm6Var2) {
+        oqb oqbVar = null;
+        oqb oqbVar2 = null;
         int i = 0;
-        while (xm6Var != null) {
-            if (xm6Var instanceof nqb) {
-                nqbVar2 = (nqb) xm6Var;
-                if (nqbVar == null) {
-                    nqbVar = nqbVar2;
+        while (zm6Var != null) {
+            if (zm6Var instanceof oqb) {
+                oqbVar2 = (oqb) zm6Var;
+                if (oqbVar == null) {
+                    oqbVar = oqbVar2;
                 }
-                i = nqbVar2.g.length() + i;
+                i = oqbVar2.g.length() + i;
             } else {
-                a(nqbVar, nqbVar2, i);
-                nqbVar = null;
-                nqbVar2 = null;
+                a(oqbVar, oqbVar2, i);
+                oqbVar = null;
+                oqbVar2 = null;
                 i = 0;
             }
-            if (xm6Var == xm6Var2) {
+            if (zm6Var == zm6Var2) {
                 break;
             }
-            xm6Var = (xm6) xm6Var.f;
+            zm6Var = (zm6) zm6Var.f;
         }
-        a(nqbVar, nqbVar2, i);
+        a(oqbVar, oqbVar2, i);
     }
 }

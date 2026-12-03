@@ -1,186 +1,97 @@
 package defpackage;
 
-import android.graphics.Point;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class lq9 extends yp9 {
-    public final TL_iv.pageBlockVideo t0;
-    public final TLRPC.Document u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
-    public final boolean x0;
-    public final boolean y0;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+public final class lq9 extends np9 implements Drawable.Callback {
+    public final fgc Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public jqf e0;
+    public Bitmap f0;
 
-    public lq9(qq9 qq9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
-        super(qq9Var, rect, i, z);
-        boolean z2;
-        int i2;
-        int i3;
-        int i4;
-        this.t0 = pageblockvideo;
-        TLRPC.Document s = qq9Var.s(pageblockvideo.video_id);
-        this.u0 = s;
-        boolean J4 = s87.J4(s);
-        this.y0 = J4;
-        int i5 = 0;
-        if (!J4 && !s87.s3(s, false)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        this.x0 = z2;
-        int i6 = 100;
-        if (s != null) {
-            this.v0 = pe4.x(s.thumbs, 320, false, null, true);
-            this.w0 = pe4.S(s.thumbs);
-            while (true) {
-                if (i5 < this.u0.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = this.u0.attributes.get(i5);
-                    if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                        i3 = documentAttribute.w;
-                        i2 = documentAttribute.h;
-                        break;
-                    }
-                    i5++;
-                } else {
-                    i2 = 100;
-                    i3 = 100;
-                    break;
-                }
-            }
-            if (i3 > 0 && i2 > 0) {
-                i6 = i3;
-            } else {
-                TLRPC.PhotoSize photoSize = this.v0;
-                if (photoSize != null) {
-                    int i7 = photoSize.w;
-                    i6 = photoSize.h;
-                    i4 = i7;
-                } else {
-                    i4 = 100;
-                }
-                int i8 = i6;
-                i6 = i4;
-                i2 = i8;
-            }
-        } else {
-            this.v0 = null;
-            this.w0 = null;
-            i2 = 100;
-        }
-        int i9 = this.c;
-        int max = (int) ((i9 / Math.max(1, i6)) * i2);
-        Point point = ol.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
-            max = max2;
-        }
-        this.e0 = i9;
-        this.f0 = max;
-        n0();
+    public lq9(rq9 rq9Var, Rect rect, int i, int i2, int i3) {
+        super(rq9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        fgc fgcVar = new fgc();
+        this.Z = fgcVar;
+        fgcVar.setCallback(this);
+        fgcVar.n = qf6.M0(2131743470, null);
+        fgcVar.o = qf6.M0(2131743471, null);
+        fgcVar.p = qf6.M0(2131743465, null);
+        fgcVar.j = new n99(rq9Var, (byte) 17);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = fgcVar.a(i4);
     }
 
     @Override
-    public final boolean j0() {
-        if (this.y0) {
-            boolean z = lka.a;
-            return fc6.e(1024);
-        }
-        boolean z2 = lka.a;
-        return fc6.e(2048);
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
     }
 
     @Override
-    public final void k0(boolean z) {
-        cr5 cr5Var;
-        TLRPC.Document document = this.u0;
-        if (document == null) {
-            return;
-        }
-        cr5 cr5Var2 = null;
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        if (tL_photoStrippedSize != null) {
-            cr5Var = cr5.c(tL_photoStrippedSize, document);
-        } else {
-            cr5Var = null;
-        }
-        TLRPC.PhotoSize photoSize = this.v0;
-        if (photoSize != null) {
-            cr5Var2 = cr5.c(photoSize, document);
-        }
-        cr5 cr5Var3 = cr5Var2;
-        ImageReceiver imageReceiver = this.a0;
-        qq9 qq9Var = this.a;
-        if (z && this.x0 && (j0() || this.o0)) {
-            imageReceiver.u0 = true;
-            imageReceiver.M(1);
-            imageReceiver.Y(cr5.b(document), "g", cr5Var3, null, cr5Var, "b1", null, document.size, "mp4", qq9Var.b, 1);
-            return;
-        }
-        imageReceiver.Y(null, null, cr5Var3, null, cr5Var, "b1", null, document.size, "mp4", qq9Var.b, 1);
-    }
-
-    @Override
-    public final boolean l0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            if (this.x0) {
-                if (!j0() || !ms3.q(this.a.a).c(4, document.size)) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
         }
         return false;
     }
 
     @Override
-    public final boolean m0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            qq9 qq9Var = this.a;
-            pe4.H(qq9Var.a);
-            File J = pe4.J(document);
-            pe4.H(qq9Var.a);
-            File L = pe4.L(document, null, true, true);
-            if ((J == null || !J.exists()) && (L == null || !L.exists())) {
-                return false;
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    public final float j0(td2 td2Var) {
+        int i;
+        if (td2Var != null) {
+            rq9 rq9Var = this.a;
+            if (rq9Var.s || rq9Var.u) {
+                i = pl.W1(Math.max(0.0f, Math.min(1.0f, td2Var.L1)), this.S, this.Q);
+                return i;
             }
         }
-        return true;
+        i = this.Q;
+        return i;
     }
 
-    @Override
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
-    }
-
-    @Override
-    public final String p0() {
-        return pe4.s(null, this.u0);
-    }
-
-    @Override
-    public final boolean q0() {
-        return this.x0;
-    }
-
-    @Override
-    public final boolean r0() {
-        return this.y0;
-    }
-
-    @Override
-    public final boolean s0() {
-        TL_iv.pageBlockVideo pageblockvideo = this.t0;
-        if (pageblockvideo != null && pageblockvideo.spoiler) {
-            return true;
+    public final float k0(td2 td2Var) {
+        if (td2Var != null) {
+            rq9 rq9Var = this.a;
+            if (rq9Var.s || rq9Var.u) {
+                return pl.T1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, td2Var.L1)));
+            }
         }
-        return false;
+        return this.P;
+    }
+
+    @Override
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        fgc fgcVar = this.Z;
+        fgcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
+        fgcVar.draw(canvas);
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

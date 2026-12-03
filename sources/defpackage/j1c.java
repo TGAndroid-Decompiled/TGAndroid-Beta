@@ -1,26 +1,34 @@
 package defpackage;
-public enum j1c extends p2c {
+public enum j1c extends q2c {
     public j1c() {
-        super("SelfClosingStartTag", 41);
+        super("AfterAttributeValue_quoted", 40);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        k0c k0cVar = p2c.a;
-        if (d != '>') {
-            if (d != 65535) {
-                zzbVar.m(this);
-                jl1Var.q();
-                zzbVar.c = p2c.X;
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        char d = kl1Var.d();
+        b1c b1cVar = q2c.X;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                l0c l0cVar = q2c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        a0cVar.m(this);
+                        kl1Var.q();
+                        a0cVar.c = b1cVar;
+                        return;
+                    }
+                    a0cVar.l(this);
+                    a0cVar.c = l0cVar;
+                    return;
+                }
+                a0cVar.k();
+                a0cVar.c = l0cVar;
                 return;
             }
-            zzbVar.l(this);
-            zzbVar.c = k0cVar;
+            a0cVar.c = q2c.f0;
             return;
         }
-        zzbVar.i.l = true;
-        zzbVar.k();
-        zzbVar.c = k0cVar;
+        a0cVar.c = b1cVar;
     }
 }

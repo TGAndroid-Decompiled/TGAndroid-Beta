@@ -1,34 +1,20 @@
 package defpackage;
-public final class fv5 {
-    public final int a;
-    public final int b;
+public final class fv5 implements e16 {
+    public static final fv5 a = new Object();
+    public static final vr8 b = new vr8("kotlin.Int", ur8.d);
 
-    public fv5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final void b(a40 a40Var, Object obj) {
+        a40Var.d(((Number) obj).intValue());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fv5.class == obj.getClass()) {
-            fv5 fv5Var = (fv5) obj;
-            if (this.a == fv5Var.a && this.b == fv5Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final Object c(prf prfVar) {
+        return Integer.valueOf(prfVar.c());
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return cn9.l(sb, this.b, ")");
+    @Override
+    public final bea d() {
+        return b;
     }
 }

@@ -10,7 +10,7 @@ public abstract class edf {
         synchronized (SharedPreferences.class) {
             sharedPreferences = a;
             if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) qcf.a(new xk7(context, (byte) 4));
+                sharedPreferences = (SharedPreferences) qcf.a(new yk7(context, (byte) 4));
                 a = sharedPreferences;
             }
         }

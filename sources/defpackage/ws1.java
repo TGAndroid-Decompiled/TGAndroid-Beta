@@ -1,27 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class ws1 extends hj8 {
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class ws1 implements Runnable {
+    public final byte a;
+    public final cw1 b;
+
+    public ws1(cw1 cw1Var, byte b) {
+        this.a = b;
+        this.b = cw1Var;
+    }
+
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f > 0.0f) {
-            ViewGroup viewGroup = this.e;
-            if (viewGroup instanceof ld2) {
-                ld2 ld2Var = (ld2) viewGroup;
-                RectF rectF = ol.P;
-                rectF.set(f2, (int) Math.max(f4, f3), ld2Var.getMeasuredWidth() + f2, (int) Math.min(f5, ld2Var.getMeasuredHeight() + f3));
-                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-                canvas.translate(f2, f3 + ld2Var.getPaddingTop());
-                ld2Var.cc = true;
-                ld2Var.j1(canvas);
-                if (ld2Var.J3() && ld2Var.getCurrentMessagesGroup() == null) {
-                    ld2Var.A1(1.0f, canvas, false);
+    public final void run() {
+        y02 y02Var;
+        FrameLayout frameLayout;
+        byte b = this.a;
+        cw1 cw1Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = cw1Var.ua;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    cw1Var.ua.start();
+                    return;
                 }
-                ld2Var.cc = false;
-                canvas.restore();
-            }
+                return;
+            default:
+                if (cw1Var.d3 == this && (y02Var = cw1Var.b1) != null && (frameLayout = cw1Var.c3) != null) {
+                    y02Var.j(frameLayout, false, true);
+                    return;
+                }
+                return;
         }
     }
 }

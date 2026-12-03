@@ -90,7 +90,7 @@ public final class dxd extends vtd {
     }
 
     @Override
-    public final ufc u() {
+    public final vfc u() {
         return A().listIterator(0);
     }
 

@@ -1,20 +1,87 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class d64 extends pt5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public abstract class d64 extends FrameLayout {
+    public boolean a;
+    public final c64 b;
+    public boolean c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    @Override
-    public final xm6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(xl5.a(a));
-        }
-        return null;
+    public d64(Context context, c64 c64Var) {
+        super(context);
+        this.b = c64Var;
     }
 
     @Override
-    public final char c() {
-        return '&';
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (this.a && (view instanceof c99)) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        if (view instanceof qrb) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
+            return;
+        }
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        c64 c64Var = this.b;
+        k64 L = c64Var.L();
+        if (L == null) {
+            return false;
+        }
+        if (motionEvent.getPointerCount() == 1) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                this.c = false;
+                L.n = false;
+                L.r = false;
+                this.d = motionEvent.getX();
+                this.e = motionEvent.getY();
+                this.f = false;
+                return true;
+            }
+            if (!this.f && actionMasked == 2) {
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                if (this.c || xze.a(x, y, this.d, this.e) > pl.e) {
+                    this.c = true;
+                    L.n = true;
+                    L.e(x - this.d, y - this.e);
+                    this.d = x;
+                    this.e = y;
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                L.n = false;
+                L.r = true;
+                if (!this.c) {
+                    c64Var.j();
+                }
+                invalidate();
+                return false;
+            }
+            return true;
+        }
+        L.n = false;
+        L.r = true;
+        this.c = false;
+        this.f = true;
+        invalidate();
+        return true;
     }
 }

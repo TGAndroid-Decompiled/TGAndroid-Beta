@@ -1,59 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class qyc extends aec {
-    public static final int b = 0;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class qyc implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final FutureTask c;
 
-    static {
-        aec.h(new aec());
+    public qyc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        ryc rycVar = (ryc) view;
-        dzc dzcVar = rycVar.y0;
-        if (dzcVar != null) {
-            dzcVar.h.remove(rycVar);
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.R(atomicBoolean, futureTask);
+                return;
+            default:
+                WalletEngine2.D(atomicBoolean, futureTask);
+                return;
         }
-        ValueAnimator valueAnimator = rycVar.B0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        rycVar.z0 = 1.0f;
-        rycVar.E.setAlpha(1.0f);
-        rycVar.x0 = (TL_wallet.nftItem) becVar.H;
-        rycVar.y0 = (dzc) becVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = rycVar.x0.gift;
-        rycVar.k(false, true, 0.0f);
-        rycVar.i(savedStarGift, true, false);
-        dzc dzcVar2 = rycVar.y0;
-        if (dzcVar2 != null) {
-            dzcVar2.i(rycVar);
-        }
-    }
-
-    @Override
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        ?? a15Var = new a15(i, rtbVar, context);
-        a15Var.z0 = 1.0f;
-        a15Var.setStateListAnimator(null);
-        a15Var.setWillNotDraw(false);
-        return a15Var;
-    }
-
-    @Override
-    public final boolean e(bec becVar, bec becVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) becVar.H).address, ((TL_wallet.nftItem) becVar2.H).address);
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
     }
 }

@@ -1,39 +1,26 @@
 package defpackage;
-public final class um1 implements Runnable {
-    public final byte a = 1;
-    public final bw1 b;
-    public final int c;
-    public final s87 d;
 
-    public um1(bw1 bw1Var, int i, s87 s87Var) {
-        this.b = bw1Var;
-        this.c = i;
-        this.d = s87Var;
+import android.content.DialogInterface;
+public final class um1 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final cw1 b;
+
+    public um1(cw1 cw1Var, byte b) {
+        this.a = b;
+        this.b = cw1Var;
     }
 
     @Override
-    public final void run() {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        s87 s87Var = this.d;
-        int i = this.c;
-        bw1 bw1Var = this.b;
+        cw1 cw1Var = this.b;
         switch (b) {
             case 0:
-                bw1Var.D4 = null;
-                s87Var.k.replies.read_max_id = i;
+                cw1Var.oc(false);
                 return;
             default:
-                b41.b0(bw1Var).c(of6.M0(2131754481, null)).j();
-                yg7.s1(i).n0(false);
-                bw1Var.ab(s87Var);
-                bw1Var.cb(s87Var);
+                cw1Var.oc(false);
                 return;
         }
-    }
-
-    public um1(bw1 bw1Var, s87 s87Var, int i) {
-        this.b = bw1Var;
-        this.d = s87Var;
-        this.c = i;
     }
 }

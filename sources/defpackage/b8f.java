@@ -28,7 +28,7 @@ public final class b8f extends vpe implements RandomAccess {
             if (i2 < objArr.length) {
                 System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
             } else {
-                Object[] objArr2 = new Object[my6.y(i2, 3, 2, 1)];
+                Object[] objArr2 = new Object[x07.y(i2, 3, 2, 1)];
                 System.arraycopy(objArr, 0, objArr2, 0, i);
                 System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
                 this.b = objArr2;
@@ -38,7 +38,7 @@ public final class b8f extends vpe implements RandomAccess {
             ((AbstractList) this).modCount++;
             return;
         }
-        xt3.g(j(i));
+        yt3.g(j(i));
     }
 
     @Override
@@ -51,7 +51,7 @@ public final class b8f extends vpe implements RandomAccess {
         if (i >= 0 && i < this.c) {
             return;
         }
-        xt3.g(j(i));
+        yt3.g(j(i));
     }
 
     public final String j(int i) {
@@ -100,7 +100,7 @@ public final class b8f extends vpe implements RandomAccess {
         if (i >= this.c) {
             return new b8f(this.c, Arrays.copyOf(this.b, i));
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

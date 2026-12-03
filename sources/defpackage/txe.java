@@ -17,7 +17,7 @@ public abstract class txe {
         ClassLoader classLoader = txe.class.getClassLoader();
         if (!yve.class.equals(yve.class)) {
             if (!yve.class.getPackage().equals(txe.class.getPackage())) {
-                nf6.i(yve.class.getName());
+                pf6.i(yve.class.getName());
                 return null;
             }
             str = yve.class.getPackage().getName() + ".BlazeGenerated" + yve.class.getSimpleName() + "Loader";
@@ -27,7 +27,7 @@ public abstract class txe {
         try {
             try {
                 try {
-                    wt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    zt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
                     throw null;
                 } catch (IllegalAccessException e) {
                     throw new IllegalStateException(e);
@@ -69,13 +69,13 @@ public abstract class txe {
                 try {
                     return (yve) yve.class.getMethod("combine", Collection.class).invoke(null, arrayList);
                 } catch (IllegalAccessException e6) {
-                    bqa.k(e6);
+                    cqa.k(e6);
                     return null;
                 } catch (NoSuchMethodException e7) {
-                    bqa.k(e7);
+                    cqa.k(e7);
                     return null;
                 } catch (InvocationTargetException e8) {
-                    bqa.k(e8);
+                    cqa.k(e8);
                     return null;
                 }
             } catch (Throwable th) {

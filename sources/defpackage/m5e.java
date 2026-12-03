@@ -13,9 +13,9 @@ public final class m5e extends h6e {
         int i2 = this.d;
         if (((i2 - (i + 1)) | i) < 0) {
             if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(cn9.k(i, "Index < 0: "));
+                throw new ArrayIndexOutOfBoundsException(ep9.j(i, "Index < 0: "));
             }
-            throw new ArrayIndexOutOfBoundsException(z00.h(i, i2, "Index > length: ", ", "));
+            throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
         }
         return this.b[i];
     }

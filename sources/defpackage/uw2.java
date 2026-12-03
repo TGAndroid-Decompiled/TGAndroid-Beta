@@ -1,62 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class uw2 implements Runnable {
+import java.text.Collator;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class uw2 implements Comparator {
     public final byte a;
-    public final ix2 b;
-    public final HashMap c;
-    public final ArrayList d;
-    public final HashMap e;
+    public final Collator b;
+    public final Object c;
 
-    public uw2(ix2 ix2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = ix2Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
+    public uw2(Object obj, Collator collator, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = collator;
     }
 
     @Override
-    public final void run() {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        ix2 ix2Var = this.b;
+        Collator collator = this.b;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                ix2Var.E(hashMap2, arrayList, hashMap, true);
-                ix2Var.N();
-                ix2Var.getNotificationCenter().k(25, new Object[0]);
-                ix2Var.getNotificationCenter().k(26, new Object[0]);
-                return;
-            case 1:
-                ix2Var.E(hashMap2, arrayList, hashMap, true);
-                ix2Var.N();
-                ix2Var.getNotificationCenter().k(25, new Object[0]);
-                ix2Var.getNotificationCenter().k(26, new Object[0]);
-                return;
-            case 2:
-                ix2Var.E(hashMap2, arrayList, hashMap, true);
-                return;
-            case 3:
-                ix2Var.E(hashMap2, arrayList, hashMap, true);
-                ix2Var.getNotificationCenter().k(26, new Object[0]);
-                return;
+                jx2 jx2Var = (jx2) obj3;
+                return collator.compare(mhc.k(jx2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), mhc.k(jx2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
             default:
-                ix2Var.d0 = arrayList;
-                ix2Var.e0 = hashMap2;
-                ix2Var.c0 = hashMap;
-                return;
+                bm6 bm6Var = (bm6) obj3;
+                return collator.compare(mhc.k((TLRPC.User) bm6Var.f(((TLRPC.TL_contact) obj).user_id), true), mhc.k((TLRPC.User) bm6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
         }
-    }
-
-    public uw2(ix2 ix2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = ix2Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
     }
 }

@@ -5,14 +5,14 @@ import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.util.List;
 public final class dce extends gdf {
-    public final ipb a = new ipb((byte) 14);
+    public final jpb a = new jpb((byte) 14);
 
     @Override
     public final void a(Exception exc) {
         exc.printStackTrace();
-        ipb ipbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ipbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) ipbVar.c;
+        jpb jpbVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) jpbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) jpbVar.c;
         for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
             concurrentHashMap.remove(poll);
         }

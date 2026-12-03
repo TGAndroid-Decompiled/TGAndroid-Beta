@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.text.StaticLayout;
+import android.graphics.Bitmap;
+import android.graphics.RectF;
 public final class xj8 {
-    public StaticLayout a;
-    public float b;
-    public float c;
+    public Bitmap a;
+    public final RectF b = new RectF();
 }

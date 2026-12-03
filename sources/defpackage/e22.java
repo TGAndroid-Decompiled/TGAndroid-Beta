@@ -1,81 +1,32 @@
 package defpackage;
 
-import android.content.Intent;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class e22 implements s42 {
-    public final w22 a;
+import org.telegram.tgnet.TLRPC;
+public final class e22 implements b42 {
+    public final x22 a;
 
-    public e22(w22 w22Var) {
-        this.a = w22Var;
+    public e22(x22 x22Var) {
+        this.a = x22Var;
     }
 
     @Override
-    public final void T() {
-        this.a.J0(true);
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+        ((cw1) this.a.k1).Bb(arrayList, str, z, i, j, z2);
     }
 
     @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        w22 w22Var = this.a;
-        s42 s42Var = w22Var.Y0;
-        if (s42Var != null) {
-            s42Var.l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-            return;
-        }
-        e eVar = w22Var.k1;
-        if (eVar instanceof s42) {
-            ((s42) eVar).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
-        } else if (eVar instanceof a68) {
-            a68 a68Var = (a68) eVar;
-            ArrayList arrayList4 = new ArrayList();
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                ?? obj = new Object();
-                obj.c = (String) arrayList.get(i2);
-                arrayList4.add(obj);
-            }
-            a68Var.J1(arrayList4);
-        }
-    }
-
-    @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
-        w22 w22Var = this.a;
-        s42 s42Var = w22Var.Y0;
-        if (s42Var != null) {
-            s42Var.n(arrayList, z, i, j);
-            return;
-        }
-        e eVar = w22Var.k1;
-        if (eVar instanceof bw1) {
-            ((bw1) eVar).n(arrayList, z, i, j);
-        } else if (eVar instanceof a68) {
-            ((a68) eVar).J1(arrayList);
-        }
-    }
-
-    @Override
-    public final void z() {
-        w22 w22Var = this.a;
-        s42 s42Var = w22Var.Y0;
-        if (s42Var != null) {
-            s42Var.z();
-            return;
-        }
-        e eVar = w22Var.k1;
-        if (eVar instanceof s42) {
-            ((s42) eVar).z();
-        } else if (eVar instanceof a68) {
-            a68 a68Var = (a68) eVar;
-            try {
-                Intent intent = new Intent("android.intent.action.GET_CONTENT");
-                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-                intent.setType("*/*");
-                a68Var.startActivityForResult(intent, 21);
-            } catch (Exception e) {
-                ue4.g(e, true);
-            }
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        cw1 cw1Var = (cw1) this.a.k1;
+        if (cw1Var.r5()) {
+            bda g = bda.g(tL_userContact_old2, cw1Var.l6, cw1Var.F5, cw1Var.m4, null, null, z, i, 0);
+            g.K = cw1Var.X6();
+            g.O = 0L;
+            g.L = false;
+            g.Q = j;
+            g.R = cw1Var.j7();
+            g.T = cw1Var.y5;
+            cw1Var.getSendMessagesHelper().q0(g);
+            cw1Var.E4();
         }
     }
 }

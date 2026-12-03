@@ -1,56 +1,50 @@
 package defpackage;
+
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
 public final class uq7 {
-    public float a;
-    public float b;
-    public mva c;
-    public boolean d;
-    public boolean e;
-    public final wq7 f;
-
-    public uq7(wq7 wq7Var, float f, float f2) {
-        this.f = wq7Var;
-        this.a = f;
-        this.b = f2;
-    }
-
-    public final void a(float f) {
-        float f2;
-        this.b = f;
-        if (this.c == null) {
-            mva mvaVar = new mva(new on4(this.a));
-            this.c = mvaVar;
-            mvaVar.m = cq1.j(f, 460.0f, 1.0f);
-            this.c.f(0.001f);
-            this.c.b(new f20(this, (byte) 7));
-            this.c.a(new fx0(this, (byte) 6));
-        }
-        mva mvaVar2 = this.c;
-        boolean z = true;
-        if (!mvaVar2.f) {
-            float f3 = this.a;
-            if (f3 == f) {
-                return;
-            }
-            mvaVar2.b = f3;
-            mvaVar2.c = true;
-        }
-        if (f <= this.a) {
-            z = false;
-        }
-        this.d = z;
-        if (z) {
-            f2 = f + 0.004f;
-        } else {
-            f2 = f - 0.004f;
-        }
-        mvaVar2.c(f2);
-    }
-
-    public final boolean b() {
-        mva mvaVar = this.c;
-        if (mvaVar != null && mvaVar.f) {
-            return true;
-        }
-        return false;
-    }
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public long E;
+    public TL_feed.FeedPosition F;
+    public TL_feed.FeedPosition G;
+    public eq7 H;
+    public tq7 g;
+    public e07 h;
+    public mq7 i;
+    public FrameLayout j;
+    public sw8 k;
+    public LinearLayout l;
+    public ImageView m;
+    public TextView n;
+    public Boolean o;
+    public ViewGroup p;
+    public mn4 q;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public int r = Utilities.b.nextInt(3);
+    public final HashMap I = new HashMap();
 }

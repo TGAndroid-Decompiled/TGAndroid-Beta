@@ -10,10 +10,10 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ThemeActivity;
-public final class nub extends FrameLayout implements otb {
+public final class nub extends FrameLayout implements ptb {
     public final pwb a;
-    public final e4a b;
-    public final tqb c;
+    public final f4a b;
+    public final uqb c;
     public final byte d;
     public final byte e;
     public final TextPaint f;
@@ -23,29 +23,29 @@ public final class nub extends FrameLayout implements otb {
 
     public nub(ThemeActivity themeActivity, Context context) {
         super(context);
-        qo5 qo5Var;
+        so5 so5Var;
         this.r = themeActivity;
         this.d = (byte) 12;
         this.e = (byte) 30;
         setWillNotDraw(false);
         TextPaint textPaint = new TextPaint(1);
         this.f = textPaint;
-        textPaint.setTextSize(ol.M(16.0f));
-        e4a e4aVar = new e4a(context);
-        this.b = e4aVar;
-        e4aVar.setReportChanges(true);
-        e4aVar.setSeparatorsCount(19);
-        e4aVar.setDelegate(new xc9(this, (byte) 15));
-        e4aVar.setImportantForAccessibility(2);
-        addView(e4aVar, sye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
-        boolean z = d21.a;
-        tqb tqbVar = new tqb(context);
-        this.c = tqbVar;
-        tqbVar.setBackground(wtb.L0(false));
-        tqbVar.f(of6.M0(2131751789, null), lka.C0, false);
-        tqbVar.setOnClickListener(new fya(this, (byte) 16));
-        qo5Var = ((e) themeActivity).parentLayout;
-        pwb pwbVar = new pwb(context, qo5Var, 0);
+        textPaint.setTextSize(pl.M(16.0f));
+        f4a f4aVar = new f4a(context);
+        this.b = f4aVar;
+        f4aVar.setReportChanges(true);
+        f4aVar.setSeparatorsCount(19);
+        f4aVar.setDelegate(new yc9(this, (byte) 15));
+        f4aVar.setImportantForAccessibility(2);
+        addView(f4aVar, sye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        boolean z = e21.a;
+        uqb uqbVar = new uqb(context);
+        this.c = uqbVar;
+        uqbVar.setBackground(wtb.L0(false));
+        uqbVar.f(qf6.M0(2131751789, null), mka.C0, false);
+        uqbVar.setOnClickListener(new gya(this, (byte) 16));
+        so5Var = ((e) themeActivity).parentLayout;
+        pwb pwbVar = new pwb(context, so5Var, 0);
         this.a = pwbVar;
         pwbVar.setImportantForAccessibility(4);
         addView(pwbVar, sye.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
@@ -68,7 +68,7 @@ public final class nub extends FrameLayout implements otb {
         int w0 = wtb.w0(null, wtb.I6, false);
         TextPaint textPaint = this.f;
         textPaint.setColor(w0);
-        canvas.drawText(String.valueOf(lka.R0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+        canvas.drawText(String.valueOf(mka.R0), getMeasuredWidth() - pl.M(39.0f), pl.M(28.0f), textPaint);
     }
 
     @Override
@@ -82,7 +82,7 @@ public final class nub extends FrameLayout implements otb {
         super.onMeasure(i, i2);
         int size = View.MeasureSpec.getSize(i);
         if (this.h != size) {
-            int i3 = lka.R0;
+            int i3 = mka.R0;
             byte b = this.d;
             this.b.setProgress((i3 - b) / (this.e - b));
             this.h = size;
@@ -99,19 +99,19 @@ public final class nub extends FrameLayout implements otb {
 
     @Override
     public final void updateColors() {
-        e4a e4aVar = this.b;
-        if (e4aVar == null) {
+        f4a f4aVar = this.b;
+        if (f4aVar == null) {
             return;
         }
         try {
             int w0 = wtb.w0(null, wtb.Mj, false);
             if (w0 != this.n) {
                 this.n = w0;
-                e4aVar.setOuterColor(w0);
+                f4aVar.setOuterColor(w0);
             }
             invalidate();
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 }

@@ -1,31 +1,68 @@
 package defpackage;
-public final class m84 implements yb6, k37 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public m84(int i, hl8 hl8Var, hl8 hl8Var2) {
-        this.a = i;
-        this.b = hl8Var;
-        this.c = hl8Var2;
+import android.os.Bundle;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+public final class m84 implements ac6, xx4, lv2, NativeLifecycleLock.NativePointerCallable, kv4 {
+    public final byte a;
+    public final boolean b;
+
+    public m84(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
     @Override
-    public final void a(t07 t07Var, int i) {
-        ((o37) this.b).S(t07Var, i, this.a, (l37) this.c);
+    public final u31 a(c41 c41Var) {
+        return c41Var.k(this.b);
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        byte b = this.a;
+        boolean z = this.b;
+        ul8 ul8Var = (ul8) obj;
+        switch (b) {
+            case 3:
+                ul8Var.V(z);
+                return;
+            case 4:
+                ul8Var.o0(z);
+                return;
+            default:
+                ul8Var.v(z);
+                return;
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$setEnabled$3;
+        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
+        return lambda$setEnabled$3;
     }
 
     @Override
     public final void invoke(Object obj) {
-        gl8 gl8Var = (gl8) obj;
         byte b = this.a;
-        gl8Var.e(b);
-        gl8Var.A(b, (hl8) this.b, (hl8) this.c);
+        boolean z = this.b;
+        hl8 hl8Var = (hl8) obj;
+        switch (b) {
+            case 0:
+                hl8Var.v(z);
+                return;
+            default:
+                hl8Var.i(z);
+                return;
+        }
     }
 
-    public m84(o37 o37Var, int i, l37 l37Var) {
-        this.b = o37Var;
-        this.a = i;
-        this.c = l37Var;
+    @Override
+    public final Object j(Object obj) {
+        Void r1 = (Void) obj;
+        Bundle k = zt2.k("afterSignup", this.b);
+        gn6 gn6Var = new gn6();
+        gn6Var.t0(k);
+        return gn6Var;
     }
 }

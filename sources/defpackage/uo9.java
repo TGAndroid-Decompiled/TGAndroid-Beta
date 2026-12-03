@@ -25,18 +25,18 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
-public final class uo9 extends jk9 implements otb, xrb, tk9 {
+public final class uo9 extends kk9 implements ptb, yrb, uk9 {
     public static Paint n0;
     public final ArrayList E;
     public final ArrayList F;
     public final ArrayList G;
     public final ArrayList H;
     public final boolean I;
-    public final a35 J;
-    public final gl2 K;
+    public final c35 J;
+    public final hl2 K;
     public final ArrayList L;
     public final HashMap M;
-    public dva N;
+    public eva N;
     public qn9 O;
     public boolean P;
     public int Q;
@@ -44,7 +44,7 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
     public int S;
     public int T;
     public int U;
-    public final tm V;
+    public final um V;
     public int W;
     public int a0;
     public float b0;
@@ -59,14 +59,14 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
     public final ArrayList k0;
     public int l0;
     private final Path m0;
-    public final rtb n;
+    public final stb n;
     public final Paint r;
     public final Paint s;
-    public final sk9 w;
+    public final tk9 w;
     public final ImageView x;
     public final ImageView y;
 
-    public uo9(Context context, rtb rtbVar) {
+    public uo9(Context context, stb stbVar) {
         super(context);
         boolean z;
         this.r = new Paint(1);
@@ -76,7 +76,7 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         this.G = new ArrayList();
         this.H = new ArrayList();
         int i = Build.VERSION.SDK_INT;
-        if (i >= 31 && lka.f()) {
+        if (i >= 31 && mka.f()) {
             z = true;
         } else {
             z = false;
@@ -85,23 +85,23 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         this.L = new ArrayList();
         this.M = new HashMap();
         this.U = -1;
-        this.V = new tm(this, 0L, 320L, j63.h);
+        this.V = new um(this, 0L, 320L, k63.h);
         this.k0 = new ArrayList();
         this.l0 = uub.b;
         this.m0 = new Path();
-        this.n = rtbVar;
+        this.n = stbVar;
         setWillNotDraw(false);
-        f(0, ol.M(6.0f), 0, ol.M(4.0f));
-        sk9 sk9Var = new sk9(context, rtbVar, new fw8(this, (byte) 8));
-        this.w = sk9Var;
-        addView(sk9Var.a, sye.e(-2, -2, 51));
+        f(0, pl.M(6.0f), 0, pl.M(4.0f));
+        tk9 tk9Var = new tk9(context, stbVar, new gw8(this, (byte) 8));
+        this.w = tk9Var;
+        addView(tk9Var.a, sye.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         if (z && i >= 31) {
-            a35 a35Var = new a35(new x25());
-            this.J = a35Var;
-            a35Var.l(ol.M(24.0f));
-            this.K = new gl2((byte) 25);
+            c35 c35Var = new c35(new z25());
+            this.J = c35Var;
+            c35Var.l(pl.M(24.0f));
+            this.K = new hl2((byte) 25);
         }
         ImageView g = g();
         this.x = g;
@@ -116,22 +116,22 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         updateColors();
     }
 
-    private dva getSpoilerEffect() {
-        dva dvaVar = null;
+    private eva getSpoilerEffect() {
+        eva evaVar = null;
         if (this.P) {
-            dva dvaVar2 = this.N;
-            if (dvaVar2 != null && dvaVar2.i) {
+            eva evaVar2 = this.N;
+            if (evaVar2 != null && evaVar2.i) {
                 this.N = null;
             } else {
-                dvaVar = dvaVar2;
+                evaVar = evaVar2;
             }
-            if (dvaVar == null) {
-                dva e = dva.e(this);
+            if (evaVar == null) {
+                eva e = eva.e(this);
                 this.N = e;
                 return e;
             }
         }
-        return dvaVar;
+        return evaVar;
     }
 
     private void settle(float f) {
@@ -152,9 +152,9 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b0, i3 - i2);
             this.j0 = ofFloat;
             ofFloat.setDuration(220L);
-            this.j0.setInterpolator(j63.h);
-            this.j0.addUpdateListener(new o89(this, (byte) 6));
-            this.j0.addListener(new pn(this, i3, (byte) 9));
+            this.j0.setInterpolator(k63.h);
+            this.j0.addUpdateListener(new p89(this, (byte) 6));
+            this.j0.addListener(new qn(this, i3, (byte) 9));
             this.j0.start();
         }
         i = 1;
@@ -162,9 +162,9 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.b0, i32 - i2);
         this.j0 = ofFloat2;
         ofFloat2.setDuration(220L);
-        this.j0.setInterpolator(j63.h);
-        this.j0.addUpdateListener(new o89(this, (byte) 6));
-        this.j0.addListener(new pn(this, i32, (byte) 9));
+        this.j0.setInterpolator(k63.h);
+        this.j0.addUpdateListener(new p89(this, (byte) 6));
+        this.j0.addListener(new qn(this, i32, (byte) 9));
         this.j0.start();
     }
 
@@ -186,23 +186,23 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
 
     @Override
     public final int d() {
-        return ol.M(16.0f);
+        return pl.M(16.0f);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         ArrayList arrayList = this.k0;
-        rtb rtbVar = this.n;
+        stb stbVar = this.n;
         int i = this.l0;
         int i2 = uub.b;
         if (i != i2) {
             this.l0 = i2;
             try {
-                int v0 = wtb.v0(wtb.d6, rtbVar);
-                if (getBackground() instanceof dm9) {
-                    ((dm9) getBackground()).a(v0);
+                int v0 = wtb.v0(wtb.d6, stbVar);
+                if (getBackground() instanceof em9) {
+                    ((em9) getBackground()).a(v0);
                 }
-                int v = wtb.v(v0, wtb.v0(wtb.i6, rtbVar));
+                int v = wtb.v(v0, wtb.v0(wtb.i6, stbVar));
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
                     Drawable drawable = (Drawable) arrayList.get(i3);
                     if (drawable instanceof RippleDrawable) {
@@ -218,7 +218,7 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
                     }
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
         super.dispatchDraw(canvas);
@@ -229,16 +229,16 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         int size;
         if (this.F.contains(view)) {
-            jl0 jl0Var = this.a;
-            if (jl0Var == null) {
+            kl0 kl0Var = this.a;
+            if (kl0Var == null) {
                 size = 0;
             } else {
-                size = jl0Var.k.size();
+                size = kl0Var.k.size();
             }
             if (size > 0) {
                 canvas.save();
                 this.m0.rewind();
-                this.m0.addRoundRect(getPaddingLeft(), getPaddingTop(), Math.max(0, (getWidth() - getPaddingLeft()) - getPaddingRight()) + getPaddingLeft(), getPaddingTop() + this.Q, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
+                this.m0.addRoundRect(getPaddingLeft(), getPaddingTop(), Math.max(0, (getWidth() - getPaddingLeft()) - getPaddingRight()) + getPaddingLeft(), getPaddingTop() + this.Q, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
                 canvas.clipPath(this.m0);
                 boolean drawChild = super.drawChild(canvas, view, j);
                 canvas.restore();
@@ -253,20 +253,20 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         if (this.I && Build.VERSION.SDK_INT >= 31) {
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            a35 a35Var = this.J;
-            gm0 gm0Var = new gm0(a35Var, a35Var, a35Var);
-            gm0Var.q(this.K);
-            gm0Var.s(ol.M(16.0f));
-            this.M.put(imageView, gm0Var);
+            c35 c35Var = this.J;
+            hm0 hm0Var = new hm0(c35Var, c35Var, c35Var);
+            hm0Var.q(this.K);
+            hm0Var.s(pl.M(16.0f));
+            this.M.put(imageView, hm0Var);
         } else {
             int i = wtb.G6;
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            rtb rtbVar = this.n;
-            uub.s(imageView, i, rtbVar, mode);
+            stb stbVar = this.n;
+            uub.s(imageView, i, stbVar, mode);
             int i2 = wtb.d6;
-            eg0 Z = wtb.Z(wtb.v0(i2, rtbVar), wtb.v(wtb.v0(i2, rtbVar), wtb.v0(wtb.i6, rtbVar)), 20, 20);
+            fg0 Z = wtb.Z(wtb.v0(i2, stbVar), wtb.v(wtb.v0(i2, stbVar), wtb.v0(wtb.i6, stbVar)), 20, 20);
             this.k0.add(Z);
-            imageView.setBackground(new fm9(Z));
+            imageView.setBackground(new gm9(Z));
         }
         d5f.a(imageView);
         this.L.add(imageView);
@@ -274,27 +274,27 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
     }
 
     @Override
-    public ml9 getCaptionEditText() {
+    public nl9 getCaptionEditText() {
         return this.w.a;
     }
 
     @Override
-    public jl0 getRow() {
+    public kl0 getRow() {
         return this.a;
     }
 
     public final void i(Canvas canvas, ImageView imageView) {
-        gm0 gm0Var;
-        if (imageView.getVisibility() != 0 || (gm0Var = (gm0) this.M.get(imageView)) == null) {
+        hm0 hm0Var;
+        if (imageView.getVisibility() != 0 || (hm0Var = (hm0) this.M.get(imageView)) == null) {
             return;
         }
-        gm0Var.setBounds(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-        gm0Var.setAlpha((int) (imageView.getAlpha() * 255.0f));
-        em0 em0Var = gm0Var.h0;
-        if (em0Var != null) {
-            em0Var.h = true;
+        hm0Var.setBounds(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+        hm0Var.setAlpha((int) (imageView.getAlpha() * 255.0f));
+        fm0 fm0Var = hm0Var.h0;
+        if (fm0Var != null) {
+            fm0Var.h = true;
         }
-        gm0Var.draw(canvas);
+        hm0Var.draw(canvas);
     }
 
     public final void j(Canvas canvas) {
@@ -305,7 +305,7 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         char c;
         int i2;
         ArrayList arrayList;
-        er5 er5Var;
+        gr5 gr5Var;
         int i3;
         int i4;
         int i5;
@@ -319,15 +319,15 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         int max = Math.max(0, (uo9Var.getWidth() - paddingLeft) - uo9Var.getPaddingRight());
         canvas2.save();
         canvas2.translate(paddingLeft, 0.0f);
-        jl0 jl0Var = uo9Var.a;
-        if (jl0Var == null) {
+        kl0 kl0Var = uo9Var.a;
+        if (kl0Var == null) {
             size = 0;
         } else {
-            size = jl0Var.k.size();
+            size = kl0Var.k.size();
         }
         if (size > 0) {
             uo9Var.m0.rewind();
-            uo9Var.m0.addRoundRect(0.0f, paddingTop, max, uo9Var.Q + paddingTop, ol.M(8.0f), ol.M(8.0f), Path.Direction.CW);
+            uo9Var.m0.addRoundRect(0.0f, paddingTop, max, uo9Var.Q + paddingTop, pl.M(8.0f), pl.M(8.0f), Path.Direction.CW);
             canvas2.clipPath(uo9Var.m0);
         } else {
             canvas2.clipRect(0, paddingTop, max, uo9Var.Q + paddingTop);
@@ -341,14 +341,14 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         } else {
             z = false;
         }
-        jl0 jl0Var2 = uo9Var.a;
-        if (jl0Var2 == null) {
+        kl0 kl0Var2 = uo9Var.a;
+        if (kl0Var2 == null) {
             size2 = 0;
         } else {
-            size2 = jl0Var2.k.size();
+            size2 = kl0Var2.k.size();
         }
         if (size2 > 0) {
-            i = ol.M(8.0f);
+            i = pl.M(8.0f);
         } else {
             i = 0;
         }
@@ -357,12 +357,12 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             canvas2.drawRect(0.0f, paddingTop, max, uo9Var.Q + paddingTop, paint);
         }
         int size3 = arrayList2.size();
-        er5 er5Var2 = null;
+        gr5 gr5Var2 = null;
         ArrayList arrayList3 = uo9Var.H;
         if (size3 == 1 && arrayList3.size() == 1) {
             RectF rectF = (RectF) arrayList3.get(0);
             if (rectF.left > 0.5f || rectF.right < max - 0.5f) {
-                RectF rectF2 = ol.P;
+                RectF rectF2 = pl.P;
                 rectF2.set(0.0f, paddingTop, max, paddingTop + uo9Var.Q);
                 xo9 xo9Var = (xo9) arrayList2.get(0);
                 ImageReceiver imageReceiver = xo9Var.b;
@@ -413,12 +413,12 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             }
             imageReceiver2.i0(Math.round(rectF3.left), Math.round(rectF3.top), Math.round(rectF3.width()), Math.round(rectF3.height()));
             if (xo9Var2.c()) {
-                imageReceiver2.h(canvas2, er5Var2);
+                imageReceiver2.h(canvas2, gr5Var2);
             }
             RadialProgress2 radialProgress2 = xo9Var2.d;
-            m47 m47Var = xo9Var2.e;
-            if (m47Var != null && m47Var.a()) {
-                int M = ol.M(48.0f);
+            o47 o47Var = xo9Var2.e;
+            if (o47Var != null && o47Var.a()) {
+                int M = pl.M(48.0f);
                 int round = Math.round(rectF3.centerX());
                 int round2 = Math.round(rectF3.centerY());
                 int i11 = M / 2;
@@ -429,19 +429,19 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             } else {
                 i2 = 1;
             }
-            m47 m47Var2 = xo9Var2.e;
-            if (m47Var2 != null && m47Var2.n && xo9Var2.c()) {
-                dva spoilerEffect = uo9Var.getSpoilerEffect();
+            o47 o47Var2 = xo9Var2.e;
+            if (o47Var2 != null && o47Var2.n && xo9Var2.c()) {
+                eva spoilerEffect = uo9Var.getSpoilerEffect();
                 ImageReceiver imageReceiver3 = xo9Var2.b;
                 canvas2.save();
                 canvas2.clipRect(rectF3);
                 if (xo9Var2.b()) {
                     imageReceiver3.k0(rectF3);
                     imageReceiver3.setAlpha(imageReceiver2.i1);
-                    er5Var = null;
+                    gr5Var = null;
                     imageReceiver3.h(canvas2, null);
                 } else {
-                    er5Var = null;
+                    gr5Var = null;
                 }
                 if (spoilerEffect != null) {
                     canvas2.translate(rectF3.left, rectF3.top);
@@ -453,14 +453,14 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
                 canvas.restore();
             } else {
                 arrayList = arrayList3;
-                er5Var = null;
+                gr5Var = null;
             }
             i10++;
             uo9Var = this;
             canvas2 = canvas;
             arrayList3 = arrayList;
             i9 = i2;
-            er5Var2 = er5Var;
+            gr5Var2 = gr5Var;
             c2 = c;
             i8 = 0;
         }
@@ -475,24 +475,24 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
     public final void l(int i) {
         if (this.O != null && this.a != null) {
             List o = o();
-            if (!o.isEmpty() && (o.size() != 1 || ((m47) o.get(0)).a != 0)) {
-                if (i >= 0 && i < o.size() && ((m47) o.get(i)).a()) {
-                    this.O.a.u2(this.a, (m47) o.get(i));
+            if (!o.isEmpty() && (o.size() != 1 || ((o47) o.get(0)).a != 0)) {
+                if (i >= 0 && i < o.size() && ((o47) o.get(i)).a()) {
+                    this.O.a.u2(this.a, (o47) o.get(i));
                     return;
                 }
                 return;
             }
             qn9 qn9Var = this.O;
-            jl0 jl0Var = this.a;
+            kl0 kl0Var = this.a;
             xn9 xn9Var = qn9Var.a;
-            xn9Var.j4 = jl0Var;
+            xn9Var.j4 = kl0Var;
             xn9Var.p3.c(0);
         }
     }
 
     public final boolean n() {
-        jl0 jl0Var = this.a;
-        if (jl0Var != null && (jl0Var.b instanceof TL_iv.pageBlockSlideshow)) {
+        kl0 kl0Var = this.a;
+        if (kl0Var != null && (kl0Var.b instanceof TL_iv.pageBlockSlideshow)) {
             return true;
         }
         return false;
@@ -546,9 +546,9 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             xo9Var.c = null;
             i++;
         }
-        dva dvaVar = this.N;
-        if (dvaVar != null) {
-            dvaVar.b(this);
+        eva evaVar = this.N;
+        if (evaVar != null) {
+            evaVar.b(this);
             this.N = null;
         }
         ValueAnimator valueAnimator = this.j0;
@@ -560,29 +560,29 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        a35 a35Var;
+        c35 c35Var;
         ImageView imageView;
         ImageView imageView2;
-        yrb textSelectionHelper;
+        zrb textSelectionHelper;
         float f;
         int M;
         float f2;
         float M2;
         int paddingTop = getPaddingTop();
         j(canvas);
-        tm tmVar = this.V;
-        float f3 = tmVar.c;
+        um umVar = this.V;
+        float f3 = umVar.c;
         ArrayList arrayList = this.E;
         if (arrayList.size() >= 2 && f3 > 0.001f) {
             if (n0 == null) {
                 Paint paint = new Paint(1);
                 n0 = paint;
                 paint.setColor(-1);
-                n0.setShadowLayer(ol.O(3.0f), 0.0f, ol.O(1.0f), Integer.MIN_VALUE);
+                n0.setShadowLayer(pl.O(3.0f), 0.0f, pl.O(1.0f), Integer.MIN_VALUE);
             }
             int size = arrayList.size();
-            float M3 = ol.M(5.0f) + ((getPaddingTop() + this.Q) - ol.M(23.0f));
-            int M4 = ol.M(4.0f) + cn9.y(6.0f, size - 1, ol.M(7.0f) * size);
+            float M3 = pl.M(5.0f) + ((getPaddingTop() + this.Q) - pl.M(23.0f));
+            int M4 = pl.M(4.0f) + ep9.x(6.0f, size - 1, pl.M(7.0f) * size);
             int paddingLeft = getPaddingLeft();
             int max = Math.max(0, (getWidth() - paddingLeft) - getPaddingRight());
             float f4 = this.a0 + this.b0;
@@ -591,17 +591,17 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
                 f = 23.0f;
                 f2 = 4.0f;
             } else {
-                int M5 = ol.M(13.0f);
+                int M5 = pl.M(13.0f);
                 f = 23.0f;
                 f2 = 4.0f;
-                M2 = (ol.M(4.0f) + paddingLeft) - (Utilities.i(f4 - (((max - ol.M(8.0f)) / 2) / M5), Math.max(0, (size - (M << 1)) - 1), 0.0f) * M5);
+                M2 = (pl.M(4.0f) + paddingLeft) - (Utilities.i(f4 - (((max - pl.M(8.0f)) / 2) / M5), Math.max(0, (size - (M << 1)) - 1), 0.0f) * M5);
             }
             canvas.save();
-            canvas.clipRect(paddingLeft, (getPaddingTop() + this.Q) - ol.M(f), max + paddingLeft, getPaddingTop() + this.Q);
+            canvas.clipRect(paddingLeft, (getPaddingTop() + this.Q) - pl.M(f), max + paddingLeft, getPaddingTop() + this.Q);
             for (int i = 0; i < size; i++) {
                 float max2 = Math.max(0.0f, 1.0f - Math.abs(i - f4));
-                n0.setAlpha((int) ttb.z(max2, 95.0f, 160.0f, f3));
-                canvas.drawCircle(ol.M(f2) + M2 + (ol.M(13.0f) * i), M3, (ol.M(1.0f) * max2) + ol.M(2.0f), n0);
+                n0.setAlpha((int) zzb.f(max2, 95.0f, 160.0f, f3));
+                canvas.drawCircle(pl.M(f2) + M2 + (pl.M(13.0f) * i), M3, (pl.M(1.0f) * max2) + pl.M(2.0f), n0);
             }
             canvas.restore();
         }
@@ -613,15 +613,15 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
                 canvas.drawRect(getPaddingLeft(), paddingTop, getWidth() - getPaddingRight(), paddingTop + this.Q, this.s);
             }
         }
-        if (this.I && (a35Var = this.J) != null && Build.VERSION.SDK_INT >= 31) {
+        if (this.I && (c35Var = this.J) != null && Build.VERSION.SDK_INT >= 31) {
             int width = getWidth();
             int height = getHeight();
             if (width > 0 && height > 0) {
-                if (canvas.isHardwareAccelerated() && !a35Var.r) {
+                if (canvas.isHardwareAccelerated() && !c35Var.r) {
                     try {
-                        j(a35Var.i(width, height));
+                        j(c35Var.i(width, height));
                     } finally {
-                        a35Var.j();
+                        c35Var.j();
                     }
                 }
                 int i2 = 0;
@@ -643,7 +643,7 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
                 i(canvas, imageView2);
             }
         }
-        if (tmVar.i) {
+        if (umVar.i) {
             requestLayout();
         }
     }
@@ -659,12 +659,12 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         int max = Math.max(0, (i6 - paddingLeft) - paddingRight);
         int i7 = i6 - paddingRight;
         if (k4f.b(this.a) > 0) {
-            i5 = ol.M(16.0f);
+            i5 = pl.M(16.0f);
         } else {
             i5 = 0;
         }
         this.w.g(paddingLeft - i5, paddingRight - i5, i6, getPaddingTop() + this.Q);
-        int M = ol.M(6.0f);
+        int M = pl.M(6.0f);
         int i8 = i7 - M;
         ImageView imageView = this.x;
         imageView.layout(i8 - imageView.getMeasuredWidth(), getPaddingTop() + M, i8, imageView.getMeasuredHeight() + getPaddingTop() + M);
@@ -678,7 +678,7 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             if (i10 < arrayList.size()) {
                 ImageView imageView3 = (ImageView) arrayList.get(i10);
                 int i11 = 8;
-                if (i10 < o.size() && ((m47) o.get(i10)).a != 0) {
+                if (i10 < o.size() && ((o47) o.get(i10)).a != 0) {
                     ArrayList arrayList2 = this.H;
                     if (i10 < arrayList2.size()) {
                         RectF rectF = (RectF) arrayList2.get(i10);
@@ -693,9 +693,9 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
                                 } else {
                                     left = imageView.getLeft();
                                 }
-                                int M2 = left - ol.M(4.0f);
+                                int M2 = left - pl.M(4.0f);
                                 if (imageView3.getMeasuredWidth() + i12 > M2) {
-                                    f = cq1.x(measuredWidth - M2, imageView3.getMeasuredWidth(), 1.0f, 0.0f);
+                                    f = dq1.x(measuredWidth - M2, imageView3.getMeasuredWidth(), 1.0f, 0.0f);
                                 }
                             }
                             imageView3.setAlpha(f);
@@ -745,14 +745,14 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             arrayList.add(xo9Var);
         }
         while (arrayList.size() > o.size()) {
-            xo9 xo9Var2 = (xo9) ig4.l(1, arrayList);
+            xo9 xo9Var2 = (xo9) en4.l(1, arrayList);
             xo9Var2.a.K();
             xo9Var2.b.K();
             xo9Var2.c = null;
         }
         for (int i = 0; i < o.size(); i++) {
             xo9 xo9Var3 = (xo9) arrayList.get(i);
-            xo9Var3.e = (m47) o.get(i);
+            xo9Var3.e = (o47) o.get(i);
             xo9Var3.a();
         }
         while (true) {
@@ -769,15 +769,15 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
         this.x.bringToFront();
         this.y.bringToFront();
         while (arrayList2.size() > o.size()) {
-            View view = (ImageView) ig4.l(1, arrayList2);
+            View view = (ImageView) en4.l(1, arrayList2);
             removeView(view);
             this.L.remove(view);
             this.M.remove(view);
         }
         if (this.N != null) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                m47 m47Var = ((xo9) arrayList.get(i2)).e;
-                if (m47Var != null && m47Var.n) {
+                o47 o47Var = ((xo9) arrayList.get(i2)).e;
+                if (o47Var != null && o47Var.n) {
                     return;
                 }
             }
@@ -811,7 +811,7 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
             }
             this.W = i;
             if (z) {
-                ol.M3(imageView, i);
+                pl.N3(imageView, i);
             } else {
                 imageView.setImageResource(i);
             }
@@ -821,12 +821,12 @@ public final class uo9 extends jk9 implements otb, xrb, tk9 {
     @Override
     public final void updateColors() {
         int i = wtb.xe;
-        rtb rtbVar = this.n;
-        this.r.setColor(wtb.v0(i, rtbVar));
-        this.s.setColor(wtb.v0(wtb.lg, rtbVar));
-        sk9 sk9Var = this.w;
-        if (sk9Var != null) {
-            sk9Var.a();
+        stb stbVar = this.n;
+        this.r.setColor(wtb.v0(i, stbVar));
+        this.s.setColor(wtb.v0(wtb.lg, stbVar));
+        tk9 tk9Var = this.w;
+        if (tk9Var != null) {
+            tk9Var.a();
         }
     }
 }

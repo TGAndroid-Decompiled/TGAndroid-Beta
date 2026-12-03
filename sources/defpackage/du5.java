@@ -1,3 +1,17 @@
 package defpackage;
-public abstract class du5 {
+
+import android.content.ClipDescription;
+import android.net.Uri;
+public interface du5 {
+    Uri f();
+
+    ClipDescription getDescription();
+
+    void h();
+
+    Uri i();
+
+    Object l();
+
+    void n();
 }

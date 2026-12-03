@@ -10,7 +10,7 @@ public final class hff {
     public final String a;
     public final String b;
     public final wef c;
-    public final zoa d;
+    public final apa d;
     public final Task e;
     public final Task f;
     public final String g;
@@ -25,22 +25,22 @@ public final class hff {
         l = new prd(objArr);
     }
 
-    public hff(Context context, zoa zoaVar, wef wefVar) {
+    public hff(Context context, apa apaVar, wef wefVar) {
         int i;
         this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = zoaVar;
+        this.b = yo2.a(context);
+        this.d = apaVar;
         this.c = wefVar;
         wgf.D0();
         this.g = "play-services-mlkit-image-labeling";
-        hf9.I0();
-        this.e = hf9.O0(new xk7(this, (byte) 7));
-        hf9.I0();
-        zoaVar.getClass();
-        this.f = hf9.O0(new q8f(zoaVar, (byte) 2));
+        if9.I0();
+        this.e = if9.O0(new yk7(this, (byte) 7));
+        if9.I0();
+        apaVar.getClass();
+        this.f = if9.O0(new q8f(apaVar, (byte) 2));
         prd prdVar = l;
         if (prdVar.containsKey("play-services-mlkit-image-labeling")) {
-            i = xu3.d(context, (String) prdVar.get("play-services-mlkit-image-labeling"), false);
+            i = yu3.d(context, (String) prdVar.get("play-services-mlkit-image-labeling"), false);
         } else {
             i = -1;
         }
@@ -56,7 +56,7 @@ public final class hff {
         if (task.isSuccessful()) {
             return (String) task.getResult();
         }
-        return r66.c.a(this.g);
+        return t66.c.a(this.g);
     }
 
     public final boolean c(l4f l4fVar, long j) {

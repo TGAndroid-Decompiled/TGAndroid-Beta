@@ -1,70 +1,202 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class ar2 extends n3 {
-    public final Object b;
+import java.util.AbstractMap;
+import java.util.Iterator;
+public abstract class ar2 implements Iterator {
+    public final byte a = 0;
+    public int b;
     public int c;
-    public final br2 d;
+    public int d;
+    public final AbstractMap e;
 
-    public ar2(br2 br2Var, int i) {
-        super((byte) 0, false);
-        this.d = br2Var;
-        Object obj = br2.w;
-        this.b = br2Var.g(i);
+    public ar2(cr2 cr2Var, byte b) {
+        int i;
+        this.e = cr2Var;
+        this.b = cr2Var.f;
+        if (cr2Var.isEmpty()) {
+            i = -1;
+        } else {
+            i = 0;
+        }
         this.c = i;
+        this.d = -1;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        br2 br2Var = this.d;
-        if (i != -1 && i < br2Var.size() && n1f.a(obj, br2Var.g(this.c))) {
-            return;
+    public abstract Object a(int i);
+
+    public abstract Object b(int i);
+
+    @Override
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+            case 1:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
         }
-        Object obj2 = br2.w;
-        this.c = br2Var.f(obj);
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final Object next() {
+        byte b = this.a;
+        int i = -1;
+        AbstractMap abstractMap = this.e;
+        Object obj = null;
+        switch (b) {
+            case 0:
+                cr2 cr2Var = (cr2) abstractMap;
+                if (cr2Var.f == this.b) {
+                    if (hasNext()) {
+                        int i2 = this.c;
+                        this.d = i2;
+                        obj = a(i2);
+                        int i3 = this.c + 1;
+                        if (i3 < cr2Var.h) {
+                            i = i3;
+                        }
+                        this.c = i;
+                    } else {
+                        w95.o();
+                    }
+                } else {
+                    jg.b();
+                }
+                return obj;
+            case 1:
+                cr2 cr2Var2 = (cr2) abstractMap;
+                if (cr2Var2.f == this.b) {
+                    if (hasNext()) {
+                        int i4 = this.c;
+                        this.d = i4;
+                        obj = b(i4);
+                        int i5 = this.c + 1;
+                        if (i5 < cr2Var2.h) {
+                            i = i5;
+                        }
+                        this.c = i;
+                    } else {
+                        w95.o();
+                    }
+                } else {
+                    jg.b();
+                }
+                return obj;
+            default:
+                cr2 cr2Var3 = (cr2) abstractMap;
+                if (cr2Var3.f == this.b) {
+                    if (hasNext()) {
+                        int i6 = this.c;
+                        this.d = i6;
+                        obj = b(i6);
+                        int i7 = this.c + 1;
+                        if (i7 < cr2Var3.h) {
+                            i = i7;
+                        }
+                        this.c = i;
+                    } else {
+                        w95.o();
+                    }
+                } else {
+                    jg.b();
+                }
+                return obj;
+        }
     }
 
     @Override
-    public final Object getValue() {
-        br2 br2Var = this.d;
-        Map d = br2Var.d();
-        if (d != null) {
-            return d.get(this.b);
+    public final void remove() {
+        byte b = this.a;
+        boolean z = false;
+        AbstractMap abstractMap = this.e;
+        switch (b) {
+            case 0:
+                cr2 cr2Var = (cr2) abstractMap;
+                if (cr2Var.f == this.b) {
+                    if (this.d >= 0) {
+                        z = true;
+                    }
+                    v2f.o("no calls to next() since the last call to remove()", z);
+                    this.b += 32;
+                    int i = this.d;
+                    Object obj = cr2.w;
+                    cr2Var.remove(cr2Var.g(i));
+                    this.c--;
+                    this.d = -1;
+                    return;
+                }
+                jg.b();
+                return;
+            case 1:
+                cr2 cr2Var2 = (cr2) abstractMap;
+                int i2 = cr2Var2.f;
+                int i3 = this.b;
+                if (i2 == i3) {
+                    int i4 = this.d;
+                    if (i4 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i3 + 32;
+                        Object[] objArr = cr2Var2.d;
+                        objArr.getClass();
+                        cr2Var2.remove(objArr[i4]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    knb.g("no calls to next() since the last call to remove()");
+                    return;
+                }
+                jg.b();
+                return;
+            default:
+                cr2 cr2Var3 = (cr2) abstractMap;
+                int i5 = cr2Var3.f;
+                int i6 = this.b;
+                if (i5 == i6) {
+                    int i7 = this.d;
+                    if (i7 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i6 + 32;
+                        Object[] objArr2 = cr2Var3.d;
+                        objArr2.getClass();
+                        cr2Var3.remove(objArr2[i7]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    knb.g("no calls to next() since the last call to remove()");
+                    return;
+                }
+                jg.b();
+                return;
         }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return br2Var.l(i);
     }
 
-    @Override
-    public final Object setValue(Object obj) {
-        br2 br2Var = this.d;
-        Map d = br2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            br2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = br2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = br2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
+    public ar2(cr2 cr2Var, char c) {
+        this.e = cr2Var;
+        this.b = cr2Var.f;
+        this.c = cr2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
+    }
+
+    public ar2(cr2 cr2Var) {
+        this.e = cr2Var;
+        this.b = cr2Var.f;
+        this.c = cr2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 }

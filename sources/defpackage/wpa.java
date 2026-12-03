@@ -1,136 +1,113 @@
 package defpackage;
 
-import android.app.Person;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.LocusId;
 import android.content.pm.ShortcutInfo;
 import android.os.Build;
 import android.os.PersistableBundle;
 import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import java.util.Arrays;
 public final class wpa {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public ac8[] i;
-    public Set j;
-    public zh6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+    public final xpa a;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new vpa(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
-    }
-
-    public final Intent b() {
-        Intent[] intentArr = this.c;
-        return intentArr[intentArr.length - 1];
-    }
-
-    public final ShortcutInfo c() {
-        String str;
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(iwe.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            ac8[] ac8VarArr = this.i;
-            if (ac8VarArr != null && ac8VarArr.length > 0) {
-                int length = ac8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    ac8 ac8Var = this.i[i];
-                    ac8Var.getClass();
-                    personArr[i] = so.G(ac8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
-            }
-            zh6 zh6Var = this.k;
-            if (zh6Var != null) {
-                intents.setLocusId(zh6Var.b);
-            }
-            intents.setLongLived(this.l);
+    public wpa(Context context, ShortcutInfo shortcutInfo) {
+        bc8[] bc8VarArr;
+        String string;
+        ?? obj = new Object();
+        this.a = obj;
+        obj.a = context;
+        obj.b = shortcutInfo.getId();
+        shortcutInfo.getPackage();
+        Intent[] intents = shortcutInfo.getIntents();
+        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
+        obj.d = shortcutInfo.getActivity();
+        obj.e = shortcutInfo.getShortLabel();
+        obj.f = shortcutInfo.getLongLabel();
+        obj.g = shortcutInfo.getDisabledMessage();
+        if (Build.VERSION.SDK_INT >= 28) {
+            shortcutInfo.getDisabledReason();
         } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
+            shortcutInfo.isEnabled();
+        }
+        obj.j = shortcutInfo.getCategories();
+        PersistableBundle extras = shortcutInfo.getExtras();
+        bi6 bi6Var = null;
+        if (extras != null && extras.containsKey("extraPersonCount")) {
+            int i = extras.getInt("extraPersonCount");
+            bc8VarArr = new bc8[i];
+            int i2 = 0;
+            while (i2 < i) {
+                StringBuilder sb = new StringBuilder("extraPerson_");
+                int i3 = i2 + 1;
+                sb.append(i3);
+                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
+                String string2 = persistableBundle.getString("name");
+                String string3 = persistableBundle.getString("uri");
+                String string4 = persistableBundle.getString("key");
+                boolean z = persistableBundle.getBoolean("isBot");
+                boolean z2 = persistableBundle.getBoolean("isImportant");
+                ?? obj2 = new Object();
+                obj2.a = string2;
+                obj2.b = null;
+                obj2.c = string3;
+                obj2.d = string4;
+                obj2.e = z;
+                obj2.f = z2;
+                bc8VarArr[i2] = obj2;
+                i2 = i3;
             }
-            ac8[] ac8VarArr2 = this.i;
-            if (ac8VarArr2 != null && ac8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", ac8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    ac8 ac8Var2 = this.i[i];
-                    ac8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = ac8Var2.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    } else {
-                        str = null;
-                    }
-                    persistableBundle4.putString("name", str);
-                    persistableBundle4.putString("uri", ac8Var2.c);
-                    persistableBundle4.putString("key", ac8Var2.d);
-                    persistableBundle4.putBoolean("isBot", ac8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", ac8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
+        } else {
+            bc8VarArr = 0;
+        }
+        obj.i = bc8VarArr;
+        shortcutInfo.getUserHandle();
+        shortcutInfo.getLastChangedTimestamp();
+        int i4 = Build.VERSION.SDK_INT;
+        if (i4 >= 30) {
+            shortcutInfo.isCached();
+        }
+        shortcutInfo.isDynamic();
+        shortcutInfo.isPinned();
+        shortcutInfo.isDeclaredInManifest();
+        shortcutInfo.isImmutable();
+        shortcutInfo.isEnabled();
+        shortcutInfo.hasKeyFieldsOnly();
+        xpa xpaVar = this.a;
+        if (i4 >= 29) {
+            if (shortcutInfo.getLocusId() != null) {
+                LocusId locusId = shortcutInfo.getLocusId();
+                z2f.a(locusId, "locusId cannot be null");
+                String id = locusId.getId();
+                if (!TextUtils.isEmpty(id)) {
+                    bi6Var = new bi6(id);
+                } else {
+                    pf6.i("id cannot be empty");
+                    throw null;
                 }
             }
-            zh6 zh6Var2 = this.k;
-            if (zh6Var2 != null) {
-                this.n.putString("extraLocusId", zh6Var2.a);
+        } else {
+            PersistableBundle extras2 = shortcutInfo.getExtras();
+            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
+                bi6Var = new bi6(string);
             }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.k(intents);
+        xpaVar.k = bi6Var;
+        this.a.m = shortcutInfo.getRank();
+        this.a.n = shortcutInfo.getExtras();
+    }
+
+    public final xpa a() {
+        xpa xpaVar = this.a;
+        if (!TextUtils.isEmpty(xpaVar.e)) {
+            Intent[] intentArr = xpaVar.c;
+            if (intentArr != null && intentArr.length != 0) {
+                return xpaVar;
+            }
+            pf6.i("Shortcut must have an intent");
+            return null;
         }
-        return intents.build();
+        pf6.i("Shortcut must have a non-empty label");
+        return null;
     }
 }

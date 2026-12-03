@@ -2,23 +2,23 @@ package defpackage;
 
 import android.os.Bundle;
 public final class nhe extends wfd {
-    public final fh0 g;
+    public final gh0 g;
 
-    public nhe(fh0 fh0Var, int i, Bundle bundle) {
-        super(fh0Var, i, bundle);
-        this.g = fh0Var;
+    public nhe(gh0 gh0Var, int i, Bundle bundle) {
+        super(gh0Var, i, bundle);
+        this.g = gh0Var;
     }
 
     @Override
     public final boolean a() {
-        this.g.o.a(ru2.f);
+        this.g.o.a(su2.f);
         return true;
     }
 
     @Override
-    public final void b(ru2 ru2Var) {
-        fh0 fh0Var = this.g;
-        fh0Var.o.a(ru2Var);
-        fh0Var.s(ru2Var);
+    public final void b(su2 su2Var) {
+        gh0 gh0Var = this.g;
+        gh0Var.o.a(su2Var);
+        gh0Var.s(su2Var);
     }
 }

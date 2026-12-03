@@ -4,7 +4,7 @@ import java.util.logging.Logger;
 public final class sue {
     public static final Logger e = Logger.getLogger(sue.class.getName());
     public static final boolean f = rbf.e;
-    public xc9 a;
+    public yc9 a;
     public final byte[] b;
     public final int c;
     public int d;
@@ -42,7 +42,7 @@ public final class sue {
     public static int i(int i, zte zteVar) {
         int t = t(i << 3);
         int i2 = zteVar.i();
-        return ttb.A(i2, i2, t);
+        return zzb.A(i2, i2, t);
     }
 
     public static int m(int i) {

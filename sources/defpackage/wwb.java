@@ -17,23 +17,23 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public class wwb extends FrameLayout implements zr7, otb {
+public class wwb extends FrameLayout implements as7, ptb {
     public ValueAnimator E;
     public TextPaint F;
     public StaticLayout G;
-    public dg2 H;
-    public final af0 I;
+    public eg2 H;
+    public final bf0 I;
     public final int J;
-    public ncb K;
+    public jcb K;
     public final byte L;
     public int M;
     public float N;
-    public u92 O;
+    public v92 O;
     public boolean P;
     public final ImageReceiver Q;
-    public oc0 R;
-    public final r77 S;
-    public final r77 T;
+    public pc0 R;
+    public final t77 S;
+    public final t77 T;
     public TLRPC.WallPaper U;
     public long V;
     public int W;
@@ -50,15 +50,15 @@ public class wwb extends FrameLayout implements zr7, otb {
     public final Paint s;
     public final RectF w;
     private final Path x;
-    public final rtb y;
+    public final stb y;
 
-    public wwb(int i, int i2, rtb rtbVar, Context context) {
+    public wwb(int i, int i2, stb stbVar, Context context) {
         super(context);
-        this.a = ol.M(8.0f);
-        this.b = ol.M(6.0f);
-        this.c = ol.M(4.0f);
-        this.d = ol.M(21.0f);
-        this.e = ol.M(41.0f);
+        this.a = pl.M(8.0f);
+        this.b = pl.M(6.0f);
+        this.c = pl.M(4.0f);
+        this.d = pl.M(21.0f);
+        this.e = pl.M(41.0f);
         this.f = new vwb(this);
         this.n = 1.0f;
         Paint paint = new Paint(1);
@@ -66,26 +66,26 @@ public class wwb extends FrameLayout implements zr7, otb {
         this.s = new Paint(1);
         this.w = new RectF();
         this.x = new Path();
-        this.S = new r77(0, true, false, null);
-        this.T = new r77(0, false, false, null);
+        this.S = new t77(0, true, false, null);
+        this.T = new t77(0, false, false, null);
         this.L = i2;
         this.J = i;
-        this.y = rtbVar;
+        this.y = stbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.Q = imageReceiver;
-        imageReceiver.q0(ol.M(8.0f));
-        uub.h(wtb.i5, rtbVar, this);
-        af0 af0Var = new af0(context);
-        this.I = af0Var;
-        af0Var.getImageReceiver().B0 = true;
-        af0Var.getImageReceiver().v0 = false;
-        af0Var.getImageReceiver().M(0);
+        imageReceiver.q0(pl.M(8.0f));
+        uub.h(wtb.i5, stbVar, this);
+        bf0 bf0Var = new bf0(context);
+        this.I = bf0Var;
+        bf0Var.getImageReceiver().B0 = true;
+        bf0Var.getImageReceiver().v0 = false;
+        bf0Var.getImageReceiver().M(0);
         if (i2 != 0 && i2 != 3 && i2 != 2) {
-            addView(af0Var, sye.d(36, 36.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+            addView(bf0Var, sye.d(36, 36.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
         } else {
-            addView(af0Var, sye.d(28, 28.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
+            addView(bf0Var, sye.d(28, 28.0f, 81, 0.0f, 0.0f, 0.0f, 12.0f));
         }
-        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStrokeWidth(pl.M(2.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setColor(551805923);
     }
@@ -94,7 +94,7 @@ public class wwb extends FrameLayout implements zr7, otb {
         if (bitmap == null) {
             return null;
         }
-        float max = Math.max(ol.M(120.0f) / bitmap.getWidth(), ol.M(140.0f) / bitmap.getHeight());
+        float max = Math.max(pl.M(120.0f) / bitmap.getWidth(), pl.M(140.0f) / bitmap.getHeight());
         if (bitmap.getWidth() > 0 && bitmap.getHeight() > 0 && Math.abs(max - 1.0f) >= 0.0125f) {
             int width = (int) (bitmap.getWidth() * max);
             int height = (int) (bitmap.getHeight() * max);
@@ -114,24 +114,24 @@ public class wwb extends FrameLayout implements zr7, otb {
         TextPaint textPaint = new TextPaint(129);
         this.F = textPaint;
         textPaint.setColor(wtb.v0(wtb.Of, this.y));
-        this.F.setTextSize(ol.M(d()));
-        this.F.setTypeface(ol.o());
-        int M = ol.M(52.0f);
+        this.F.setTextSize(pl.M(d()));
+        this.F.setTypeface(pl.o());
+        int M = pl.M(52.0f);
         byte b = this.L;
         if (b == 3 || b == 4) {
-            M = ol.M(77.0f);
+            M = pl.M(77.0f);
         }
         String c = c();
         TextPaint textPaint2 = this.F;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        StaticLayout d = f6b.d(c, textPaint2, true, M, 3);
+        StaticLayout d = g6b.d(c, textPaint2, true, M, 3);
         this.G = d;
         return d;
     }
 
     public String c() {
-        return of6.M0(2131752174, null);
+        return qf6.M0(2131752174, null);
     }
 
     public int d() {
@@ -140,7 +140,7 @@ public class wwb extends FrameLayout implements zr7, otb {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ds7.l4) {
+        if (i == es7.l4) {
             invalidate();
         }
     }
@@ -188,21 +188,21 @@ public class wwb extends FrameLayout implements zr7, otb {
 
     public final void e() {
         if (this.I.getImageReceiver().y() != null) {
-            ol.r(this.K);
+            pl.r(this.K);
             this.I.setVisibility(0);
             if (!this.I.getImageReceiver().y().l0) {
                 this.I.getImageReceiver().y().J(0, true, false);
                 this.I.getImageReceiver().y().start();
             }
-            this.I.animate().scaleX(2.0f).scaleY(2.0f).setDuration(300L).setInterpolator(ol.H).start();
-            ncb ncbVar = new ncb(this, (byte) 27);
-            this.K = ncbVar;
-            ol.e3(ncbVar, 2500L);
+            this.I.animate().scaleX(2.0f).scaleY(2.0f).setDuration(300L).setInterpolator(pl.H).start();
+            jcb jcbVar = new jcb(this, (byte) 28);
+            this.K = jcbVar;
+            pl.f3(jcbVar, 2500L);
         }
     }
 
-    public final void g(defpackage.dg2 r23, long r24, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wwb.g(dg2, long, boolean):void");
+    public final void g(defpackage.eg2 r23, long r24, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wwb.g(eg2, long, boolean):void");
     }
 
     public final void h(boolean z, boolean z2) {
@@ -231,8 +231,8 @@ public class wwb extends FrameLayout implements zr7, otb {
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
             this.E = ofFloat;
-            ofFloat.addUpdateListener(new cja(this, (byte) 29));
-            this.E.addListener(new s6a((byte) 7, this, z));
+            ofFloat.addUpdateListener(new dja(this, (byte) 29));
+            this.E.addListener(new t6a((byte) 7, this, z));
             this.E.setDuration(250L);
             this.E.start();
         }
@@ -242,11 +242,11 @@ public class wwb extends FrameLayout implements zr7, otb {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ds7.e().b(this, ds7.l4);
+        es7.e().b(this, es7.l4);
         this.P = true;
-        u92 u92Var = this.O;
-        if (u92Var != null) {
-            u92Var.f(this);
+        v92 v92Var = this.O;
+        if (v92Var != null) {
+            v92Var.f(this);
         }
         this.Q.I();
     }
@@ -254,11 +254,11 @@ public class wwb extends FrameLayout implements zr7, otb {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ds7.e().n(this, ds7.l4);
+        es7.e().n(this, es7.l4);
         this.P = false;
-        u92 u92Var = this.O;
-        if (u92Var != null) {
-            u92Var.g(this);
+        v92 v92Var = this.O;
+        if (v92Var != null) {
+            v92Var.g(this);
         }
         this.Q.K();
     }
@@ -280,7 +280,7 @@ public class wwb extends FrameLayout implements zr7, otb {
             } else {
                 f = 83.0f;
             }
-            int M = ol.M(f);
+            int M = pl.M(f);
             int size = View.MeasureSpec.getSize(i2);
             if (size == 0) {
                 size = (int) (M * 1.35f);
@@ -290,9 +290,9 @@ public class wwb extends FrameLayout implements zr7, otb {
             int size2 = View.MeasureSpec.getSize(i);
             super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 1.2f), 1073741824));
         }
-        af0 af0Var = this.I;
-        af0Var.setPivotY(af0Var.getMeasuredHeight());
-        af0Var.setPivotX(af0Var.getMeasuredWidth() / 2.0f);
+        bf0 bf0Var = this.I;
+        bf0Var.setPivotY(bf0Var.getMeasuredHeight());
+        bf0Var.setPivotX(bf0Var.getMeasuredWidth() / 2.0f);
     }
 
     @Override
@@ -313,11 +313,11 @@ public class wwb extends FrameLayout implements zr7, otb {
     @Override
     public void setBackgroundColor(int i) {
         int i2 = wtb.i5;
-        rtb rtbVar = this.y;
-        this.s.setColor(wtb.v0(i2, rtbVar));
+        stb stbVar = this.y;
+        this.s.setColor(wtb.v0(i2, stbVar));
         TextPaint textPaint = this.F;
         if (textPaint != null) {
-            textPaint.setColor(wtb.v0(wtb.Of, rtbVar));
+            textPaint.setColor(wtb.v0(wtb.Of, stbVar));
         }
         invalidate();
     }
@@ -325,26 +325,26 @@ public class wwb extends FrameLayout implements zr7, otb {
     public void setFallbackWallpaper(TLRPC.WallPaper wallPaper) {
         if (this.U != wallPaper) {
             this.U = wallPaper;
-            dg2 dg2Var = this.H;
-            if (dg2Var != null) {
+            eg2 eg2Var = this.H;
+            if (eg2Var != null) {
                 this.H = null;
-                g(dg2Var, 0L, false);
+                g(eg2Var, 0L, false);
             }
         }
     }
 
     @Override
     public final void updateColors() {
-        rtb rtbVar = this.y;
+        stb stbVar = this.y;
         try {
-            this.s.setColor(wtb.v0(wtb.i5, rtbVar));
+            this.s.setColor(wtb.v0(wtb.i5, stbVar));
             TextPaint textPaint = this.F;
             if (textPaint != null) {
-                textPaint.setColor(wtb.v0(wtb.Of, rtbVar));
+                textPaint.setColor(wtb.v0(wtb.Of, stbVar));
             }
             invalidate();
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 

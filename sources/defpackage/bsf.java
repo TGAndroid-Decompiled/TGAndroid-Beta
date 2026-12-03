@@ -357,7 +357,7 @@ public abstract class bsf {
                         System.arraycopy(jsfVar2.a, 0, jsfVar.a, 0, 0);
                         System.arraycopy(jsfVar2.b, 0, jsfVar.b, 0, 0);
                     } else {
-                        g7d.b();
+                        h7d.b();
                         return;
                     }
                 }

@@ -45,8 +45,8 @@ public final class w5 extends AnimatorListenerAdapter {
                 }
                 return;
             default:
-                tra traVar = aVar.n[1];
-                if (traVar != null && traVar.getParent() != null) {
+                ura uraVar = aVar.n[1];
+                if (uraVar != null && uraVar.getParent() != null) {
                     ((ViewGroup) aVar.n[1].getParent()).removeView(aVar.n[1]);
                 }
                 aVar.P0.F(aVar.n[1]);

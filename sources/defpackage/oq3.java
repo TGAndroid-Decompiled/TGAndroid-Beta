@@ -2,31 +2,30 @@ package defpackage;
 
 import java.util.concurrent.Executor;
 public final class oq3 implements Executor {
-    public static final oq3 b = new oq3((byte) 0);
-    public static final oq3 c = new oq3((byte) 1);
-    public static final oq3 d = new oq3((byte) 2);
-    public static final oq3 e = new oq3((byte) 3);
-    public final byte a;
+    public static final oq3 a;
+    public static final oq3[] b;
 
-    public oq3(byte b2) {
-        this.a = b2;
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new oq3[]{r0};
+    }
+
+    public static oq3 valueOf(String str) {
+        return (oq3) Enum.valueOf(oq3.class, str);
+    }
+
+    public static oq3[] values() {
+        return (oq3[]) b.clone();
     }
 
     @Override
     public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            default:
-                runnable.run();
-                return;
-        }
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class obf extends bgc {
+public final class obf extends cgc {
     @Override
     public final void m(Object obj, long j, double d) {
         this.a.putDouble(obj, j, d);

@@ -27,10 +27,10 @@ public final class s2 extends iwd {
                 f = unsafe.objectFieldOffset(t2.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                jnb.h(e2);
+                knb.h(e2);
             }
         } catch (PrivilegedActionException e3) {
-            qkc.f("Could not initialize intrinsics", e3.getCause());
+            rkc.f("Could not initialize intrinsics", e3.getCause());
         }
     }
 

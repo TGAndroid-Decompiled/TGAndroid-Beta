@@ -1,126 +1,51 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Property;
 import android.view.View;
-import android.widget.ScrollView;
-import android.widget.TextView;
+import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class ndc extends ScrollView {
-    public final int[] a;
-    public final Rect b;
-    public boolean c;
-    public final odc d;
+public final class ndc extends ViewGroup {
+    public final n38 a;
+    public final pdc b;
 
-    public ndc(odc odcVar, Context context) {
+    public ndc(pdc pdcVar, Context context, n38 n38Var) {
         super(context);
-        this.d = odcVar;
-        this.a = new int[2];
-        this.b = new Rect();
-        this.c = true;
+        this.b = pdcVar;
+        this.a = n38Var;
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = false;
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
         a aVar;
-        boolean z;
-        boolean z2;
-        Integer num;
-        float f;
         a aVar2;
-        super.onScrollChanged(i, i2, i3, i4);
-        odc odcVar = this.d;
-        TextView textView = odcVar.c;
-        if (textView != null) {
-            int[] iArr = this.a;
-            textView.getLocationOnScreen(iArr);
-            int measuredHeight = odcVar.c.getMeasuredHeight() + iArr[1];
-            aVar = ((e) odcVar).actionBar;
-            if (measuredHeight < aVar.getBottom()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (odcVar.c.getTag() == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                TextView textView2 = odcVar.c;
-                if (z) {
-                    num = null;
-                } else {
-                    num = 1;
-                }
-                textView2.setTag(num);
-                AnimatorSet animatorSet = odcVar.L;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    odcVar.L = null;
-                }
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                odcVar.L = animatorSet2;
-                y81 y81Var = odcVar.E;
-                float f2 = 0.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                float[] fArr = {f};
-                Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(y81Var, property, fArr);
-                aVar2 = ((e) odcVar).actionBar;
-                tra titleTextView = aVar2.getTitleTextView();
-                if (z) {
-                    f2 = 1.0f;
-                }
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
-                odcVar.L.setDuration(150L);
-                odcVar.L.addListener(new jfb(this, (byte) 12));
-                odcVar.L.start();
-            }
-        }
+        a aVar3;
+        pdc pdcVar = this.b;
+        aVar = ((e) pdcVar).actionBar;
+        aVar2 = ((e) pdcVar).actionBar;
+        int measuredWidth = aVar2.getMeasuredWidth();
+        aVar3 = ((e) pdcVar).actionBar;
+        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
+        z81 z81Var = pdcVar.E;
+        z81Var.layout(0, 0, z81Var.getMeasuredWidth(), pdcVar.E.getMeasuredHeight());
+        n38 n38Var = this.a;
+        n38Var.layout(0, 0, n38Var.getMeasuredWidth(), n38Var.getMeasuredHeight());
     }
 
     @Override
-    public final void requestChildFocus(View view, View view2) {
-        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
-            scrollToDescendant(view2);
-        }
-        super.requestChildFocus(view, view2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        this.c = true;
-        super.requestLayout();
-    }
-
-    @Override
-    public final void scrollToDescendant(View view) {
-        Rect rect = this.b;
-        view.getDrawingRect(rect);
-        offsetDescendantRectToMyCoords(view, rect);
-        rect.bottom = ol.M(120.0f) + rect.bottom;
-        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
-        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
-            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
-        }
-        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
-            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
-        }
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        pdc pdcVar = this.b;
+        aVar = ((e) pdcVar).actionBar;
+        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        z81 z81Var = pdcVar.E;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        aVar2 = ((e) pdcVar).actionBar;
+        z81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(pl.M(3.0f) + aVar2.getMeasuredHeight(), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        setMeasuredDimension(size, size2);
     }
 }

@@ -1,85 +1,17 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class zj5 extends EditTextBoldCursor {
-    public final TextPaint N1;
-    public String O1;
-    public final Rect P1;
-
-    public zj5(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.N1 = textPaint;
-        this.P1 = new Rect();
-        textPaint.setColor(wtb.w0(null, wtb.H6, false));
+public abstract class zj5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
     }
 
-    public String getHintText() {
-        return this.O1;
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        float measureText;
-        Rect rect;
-        Canvas canvas2;
-        if (this.O1 != null && length() < this.O1.length()) {
-            int i = 0;
-            float f = 0.0f;
-            while (i < this.O1.length()) {
-                int length = length();
-                TextPaint textPaint = this.N1;
-                if (i < length) {
-                    measureText = getPaint().measureText(getText(), i, i + 1);
-                } else {
-                    measureText = textPaint.measureText(this.O1, i, i + 1);
-                }
-                if (i < length()) {
-                    f += measureText;
-                    canvas2 = canvas;
-                } else {
-                    int color = textPaint.getColor();
-                    canvas.save();
-                    String str = this.O1;
-                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
-                    B(i);
-                    canvas2 = canvas;
-                    canvas2.drawText(this.O1, i, i + 1, f, (rect.height() + getHeight()) / 2.0f, (Paint) textPaint);
-                    f += measureText;
-                    canvas2.restore();
-                    textPaint.setColor(color);
-                }
-                i++;
-                canvas = canvas2;
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = ah7.s1(i).W3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
             }
         }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        invalidate();
-    }
-
-    public void setHintText(String str) {
-        this.O1 = str;
-        invalidate();
-        setText(getText());
-    }
-
-    @Override
-    public void setTextSize(int i, float f) {
-        super.setTextSize(i, f);
-        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
-    }
-
-    public void B(int i) {
+        return 0;
     }
 }

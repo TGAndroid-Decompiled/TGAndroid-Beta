@@ -1,11 +1,11 @@
 package defpackage;
 public final class xyd extends lad {
-    public fh0 b;
+    public gh0 b;
     public final int c;
 
-    public xyd(fh0 fh0Var, int i) {
+    public xyd(gh0 gh0Var, int i) {
         super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = fh0Var;
+        this.b = gh0Var;
         this.c = i;
     }
 

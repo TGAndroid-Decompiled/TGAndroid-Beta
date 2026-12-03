@@ -8,9 +8,9 @@ public final class fn9 {
 
     public final void a() {
         xn9 xn9Var = this.a;
-        km9 km9Var = xn9Var.R3;
-        if (km9Var != null) {
-            km9Var.g();
+        lm9 lm9Var = xn9Var.R3;
+        if (lm9Var != null) {
+            lm9Var.g();
         }
         xn9Var.p3.onContentChanged();
     }

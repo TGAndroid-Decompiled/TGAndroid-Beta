@@ -11,7 +11,7 @@ public abstract class x1 implements Parcelable {
         if (parcelable != null) {
             this.a = parcelable == b ? null : parcelable;
         } else {
-            nf6.i("superState must not be null");
+            pf6.i("superState must not be null");
             throw null;
         }
     }

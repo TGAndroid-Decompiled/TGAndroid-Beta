@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.function.IntSupplier;
-public final class xt2 extends qt2 {
+public final class xt2 extends rt2 {
     public int d;
     public IntSupplier e;
     public int f;
@@ -12,12 +12,12 @@ public final class xt2 extends qt2 {
         this.h = 25;
     }
 
-    public final yt2 v(eu2 eu2Var) {
+    public final yt2 v(fu2 fu2Var) {
         boolean z;
-        xv9 xv9Var;
+        yv9 yv9Var;
         IntSupplier intSupplier = this.e;
         if (intSupplier != null) {
-            xv9Var = intSupplier;
+            yv9Var = intSupplier;
         } else {
             int i = this.d;
             if (i >= this.f && i <= this.g) {
@@ -26,10 +26,10 @@ public final class xt2 extends qt2 {
                 z = false;
             }
             r(z, Integer.valueOf(i));
-            xv9Var = new xv9(this.d);
+            yv9Var = new yv9(this.d);
         }
-        yt2 yt2Var = new yt2(s(), xv9Var, this.f, this.g, this.h, this.a);
-        q(eu2Var, yt2Var);
+        yt2 yt2Var = new yt2(s(), yv9Var, this.f, this.g, this.h, this.a);
+        q(fu2Var, yt2Var);
         return yt2Var;
     }
 
@@ -44,6 +44,6 @@ public final class xt2 extends qt2 {
             this.g = i2;
             return;
         }
-        nf6.i(z00.h(i, i2, "range ", ".."));
+        pf6.i(a10.h(i, i2, "range ", ".."));
     }
 }

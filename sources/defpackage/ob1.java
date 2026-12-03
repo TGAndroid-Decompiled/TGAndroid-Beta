@@ -3,35 +3,38 @@ package defpackage;
 import org.telegram.messenger.camera.CameraView;
 public final class ob1 implements Runnable {
     public final byte a;
-    public final CameraView.CameraGLThread b;
+    public final CameraView b;
 
-    public ob1(CameraView.CameraGLThread cameraGLThread, byte b) {
+    public ob1(CameraView cameraView, byte b) {
         this.a = b;
-        this.b = cameraGLThread;
+        this.b = cameraView;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
+        CameraView cameraView = this.b;
         switch (b) {
             case 0:
-                CameraView.CameraGLThread.g(cameraGLThread);
+                CameraView.g(cameraView);
                 return;
             case 1:
-                CameraView.CameraGLThread.e(cameraGLThread);
+                CameraView.b(cameraView);
                 return;
             case 2:
-                CameraView.CameraGLThread.f(cameraGLThread);
+                CameraView.j(cameraView);
                 return;
             case 3:
-                CameraView.CameraGLThread.d(cameraGLThread);
+                CameraView.m(cameraView);
                 return;
             case 4:
-                CameraView.CameraGLThread.a(cameraGLThread);
+                CameraView.k(cameraView);
+                return;
+            case 5:
+                CameraView.a(cameraView);
                 return;
             default:
-                CameraView.CameraGLThread.b(cameraGLThread);
+                CameraView.f(cameraView);
                 return;
         }
     }

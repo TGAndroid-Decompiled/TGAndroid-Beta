@@ -2,9 +2,9 @@ package defpackage;
 
 import android.view.WindowInsets;
 public class x8d extends w8d {
-    public eu5 o;
-    public eu5 p;
-    public eu5 q;
+    public gu5 o;
+    public gu5 p;
+    public gu5 q;
 
     public x8d(d9d d9dVar, WindowInsets windowInsets) {
         super(d9dVar, windowInsets);
@@ -14,36 +14,36 @@ public class x8d extends w8d {
     }
 
     @Override
-    public eu5 h() {
-        eu5 eu5Var = this.p;
-        if (eu5Var == null) {
-            eu5 c = eu5.c(this.c.getMandatorySystemGestureInsets());
+    public gu5 h() {
+        gu5 gu5Var = this.p;
+        if (gu5Var == null) {
+            gu5 c = gu5.c(this.c.getMandatorySystemGestureInsets());
             this.p = c;
             return c;
         }
-        return eu5Var;
+        return gu5Var;
     }
 
     @Override
-    public eu5 j() {
-        eu5 eu5Var = this.o;
-        if (eu5Var == null) {
-            eu5 c = eu5.c(this.c.getSystemGestureInsets());
+    public gu5 j() {
+        gu5 gu5Var = this.o;
+        if (gu5Var == null) {
+            gu5 c = gu5.c(this.c.getSystemGestureInsets());
             this.o = c;
             return c;
         }
-        return eu5Var;
+        return gu5Var;
     }
 
     @Override
-    public eu5 l() {
-        eu5 eu5Var = this.q;
-        if (eu5Var == null) {
-            eu5 c = eu5.c(this.c.getTappableElementInsets());
+    public gu5 l() {
+        gu5 gu5Var = this.q;
+        if (gu5Var == null) {
+            gu5 c = gu5.c(this.c.getTappableElementInsets());
             this.q = c;
             return c;
         }
-        return eu5Var;
+        return gu5Var;
     }
 
     @Override
@@ -52,6 +52,6 @@ public class x8d extends w8d {
     }
 
     @Override
-    public void s(eu5 eu5Var) {
+    public void s(gu5 gu5Var) {
     }
 }

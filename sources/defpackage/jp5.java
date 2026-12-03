@@ -1,107 +1,110 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-public final class jp5 implements g93 {
-    public final g93 a;
-    public final int b;
-    public final i19 c;
-    public final byte[] d;
-    public int e;
+import android.content.Context;
+import android.graphics.Bitmap;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.FloatBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class jp5 {
+    public static final String[] e0 = {"models/star.binobj"};
+    public static final String[] f0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/coin_logo.binobj", "models/coin_stars.binobj"};
+    public static final String[] g0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/deal_logo.binobj", "models/coin_stars.binobj"};
+    public int E;
+    public int F;
+    public boolean J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final int W;
+    public final int X;
+    public final Bitmap Y;
+    public Bitmap Z;
+    public sn3 a;
+    public final int a0;
+    public float b;
+    public final byte b0;
+    public float c;
+    public final int[] c0;
+    public float d;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final FloatBuffer[] i;
+    public final FloatBuffer[] j;
+    public final FloatBuffer[] k;
+    public final int l;
+    public final int m;
+    public final int n;
+    public final int o;
+    public final int p;
+    public final int q;
+    public final int r;
+    public final int s;
+    public final int t;
+    public final int u;
+    public final int v;
+    public final int w;
+    public float x;
+    public final int[] y;
+    public float e = 1.0f;
+    public float z = 0.0f;
+    public float A = 1.0f;
+    public float B = 2.0f;
+    public float C = 0.13f;
+    public final float D = 1.0f;
+    public final float G = 0.2f;
+    public final int H = -1;
+    public final int I = -1;
+    public float d0 = 0.0f;
 
-    public jp5(g93 g93Var, int i, i19 i19Var) {
-        boolean z;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.f(z);
-        this.a = g93Var;
-        this.b = i;
-        this.c = i19Var;
-        this.d = new byte[1];
-        this.e = i;
+    public jp5(android.content.Context r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jp5.<init>(android.content.Context, int):void");
     }
 
-    @Override
-    public final void addTransferListener(s8c s8cVar) {
-        s8cVar.getClass();
-        this.a.addTransferListener(s8cVar);
-    }
-
-    @Override
-    public final void close() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(m93 m93Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long max;
-        int i3 = this.e;
-        g93 g93Var = this.a;
-        if (i3 == 0) {
-            byte[] bArr2 = this.d;
-            int i4 = 0;
-            if (g93Var.read(bArr2, 0, 1) != -1) {
-                int i5 = (bArr2[0] & 255) << 4;
-                if (i5 != 0) {
-                    byte[] bArr3 = new byte[i5];
-                    int i6 = i5;
-                    while (i6 > 0) {
-                        int read = g93Var.read(bArr3, i4, i6);
-                        if (read != -1) {
-                            i4 += read;
-                            i6 -= read;
-                        }
-                    }
-                    while (true) {
-                        if (i5 <= 0) {
-                            break;
-                        } else if (bArr3[i5 - 1] == 0) {
-                            i5--;
-                        } else {
-                            c38 c38Var = new c38(i5, bArr3);
-                            i19 i19Var = this.c;
-                            if (!i19Var.y) {
-                                max = i19Var.s;
-                            } else {
-                                max = Math.max(i19Var.E.m(true), i19Var.s);
-                            }
-                            long j = max;
-                            int a = c38Var.a();
-                            u7c u7cVar = i19Var.x;
-                            u7cVar.getClass();
-                            u7cVar.e(a, c38Var);
-                            u7cVar.a(j, 1, a, 0, null);
-                            i19Var.y = true;
-                        }
-                    }
+    public static String a(Context context, String str) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            InputStream open = context.getAssets().open(str);
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open, StandardCharsets.UTF_8));
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine == null) {
+                    break;
                 }
-                i3 = this.b;
-                this.e = i3;
+                sb.append(readLine);
+                sb.append("\n");
             }
-            return -1;
+            bufferedReader.close();
+            open.close();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-        int read2 = g93Var.read(bArr, i, Math.min(i3, i2));
-        if (read2 != -1) {
-            this.e -= read2;
+        return sb.toString();
+    }
+
+    public static String b(String str) {
+        Matcher matcher = Pattern.compile("RGB#([0-9a-fA-F]{6})").matcher(str);
+        StringBuffer stringBuffer = new StringBuffer();
+        while (matcher.find()) {
+            String group = matcher.group(1);
+            matcher.appendReplacement(stringBuffer, String.format(Locale.US, "vec3(%.3f, %.3f, %.3f)", Double.valueOf(Integer.parseInt(group.substring(0, 2), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(2, 4), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(4, 6), 16) / 255.0d)));
         }
-        return read2;
+        matcher.appendTail(stringBuffer);
+        return stringBuffer.toString();
     }
 }

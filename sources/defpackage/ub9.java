@@ -1,41 +1,28 @@
 package defpackage;
+public abstract class ub9 extends lc9 {
+    public boolean E(mc9 mc9Var) {
+        return true;
+    }
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-public final class ub9 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+    public String F(int i) {
+        return null;
+    }
 
-    @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
-            }
-        }
-        return false;
+    public void G(mc9 mc9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(mc9 mc9Var) {
+        return mc9Var.computeVerticalScrollOffset() / ((e() * mc9Var.getChildAt(0).getMeasuredHeight()) - mc9Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void J(mc9 mc9Var) {
+    }
+
+    public void K() {
     }
 }

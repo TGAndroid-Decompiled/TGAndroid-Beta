@@ -1,48 +1,289 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-public final class rw0 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rw0 implements RequestDelegate {
     public final byte a;
-    public final ux0 b;
-    public final int c;
-    public final int d;
+    public final vx0 b;
 
-    public rw0(ux0 ux0Var, int i, int i2, byte b) {
+    public rw0(vx0 vx0Var, byte b) {
         this.a = b;
-        this.b = ux0Var;
-        this.c = i;
-        this.d = i2;
+        this.b = vx0Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        ux0 ux0Var = this.b;
+        final vx0 vx0Var = this.b;
         switch (b) {
             case 0:
-                Paint paint = ux0Var.R;
-                paint.setColor(lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                ux0Var.F();
-                ux0Var.f.invalidate();
-                ow owVar = ux0Var.Z0;
-                if (owVar != null) {
-                    if (ol.B(paint.getColor()) <= 0.721f) {
-                        z = true;
-                    } else {
-                        z = false;
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        vx0 vx0Var2 = vx0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = vx0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = vx0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = vx0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = vx0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = vx0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    owVar.b(z, false);
-                    ux0Var.Z0.setBackgroundColor(paint.getColor());
-                }
-                ux0Var.K();
+                });
+                return;
+            case 1:
+                pl.e3(new x30(vx0Var, tL_error, (byte) 21));
+                return;
+            case 2:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        vx0 vx0Var2 = vx0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = vx0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = vx0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = vx0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = vx0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = vx0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        vx0 vx0Var2 = vx0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = vx0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = vx0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = vx0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = vx0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = vx0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        vx0 vx0Var2 = vx0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = vx0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = vx0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = vx0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = vx0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = vx0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                ux0Var.T = lo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                ux0Var.i();
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        x5d x5dVar;
+                        x5d x5dVar2;
+                        x5d x5dVar3;
+                        x5d x5dVar4;
+                        x5d x5dVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        vx0 vx0Var2 = vx0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (x5dVar = vx0Var2.x0) != null) {
+                                    x5dVar.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (x5dVar2 = vx0Var2.x0) != null) {
+                                    x5dVar2.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (x5dVar3 = vx0Var2.x0) != null) {
+                                    x5dVar3.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (x5dVar4 = vx0Var2.x0) != null) {
+                                    x5dVar4.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (x5dVar5 = vx0Var2.x0) != null) {
+                                    x5dVar5.a(tLObject2);
+                                    vx0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

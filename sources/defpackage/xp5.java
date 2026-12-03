@@ -1,37 +1,17 @@
 package defpackage;
-public final class xp5 extends xm6 {
-    public final byte g;
-    public final String h;
-    public final String i;
-
-    public xp5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+public final class xp5 extends o35 {
+    @Override
+    public final bb4[] f() {
+        return aqd.c;
     }
 
     @Override
-    public final void a(axd axdVar) {
-        switch (this.g) {
-            case 0:
-                axdVar.i(this);
-                return;
-            default:
-                axdVar.s(this);
-                return;
-        }
+    public final boolean p() {
+        return true;
     }
 
     @Override
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class xs6 {
+public final class xs6 extends ws6 {
 }

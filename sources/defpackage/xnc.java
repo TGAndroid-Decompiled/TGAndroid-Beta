@@ -1,23 +1,8 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class xnc extends ViewOutlineProvider {
-    public final int a;
-    public final float b;
-
-    public xnc(int i, float f) {
-        this.a = i;
-        this.b = f;
-    }
-
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
-    }
+import java.util.ArrayList;
+public final class xnc {
+    public vnc b;
+    public final ArrayList a = new ArrayList();
+    public final wnc c = new Object();
 }

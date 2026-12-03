@@ -7,9 +7,9 @@ import java.util.Locale;
 import org.telegram.ui.Dictation.DictationAsr;
 public abstract class mpe {
     public static boolean a(Context context) {
-        if (context != null && DictationAsr.I()) {
+        if (context != null && DictationAsr.J()) {
             ArrayList arrayList = new ArrayList();
-            ArrayList f = ip3.f(context);
+            ArrayList f = jp3.f(context);
             int size = f.size();
             int i = 0;
             while (i < size) {
@@ -28,7 +28,7 @@ public abstract class mpe {
             while (i2 < size2) {
                 Object obj2 = arrayList.get(i2);
                 i2++;
-                if (DictationAsr.R((String) obj2) != null) {
+                if (DictationAsr.S((String) obj2) != null) {
                     return true;
                 }
             }

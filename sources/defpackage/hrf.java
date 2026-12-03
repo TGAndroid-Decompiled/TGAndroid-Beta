@@ -14,7 +14,7 @@ public final class hrf implements krf {
                 return krfVar.zzb(cls);
             }
         }
-        qkc.e("No factory is available for message type: ".concat(cls.getName()));
+        rkc.e("No factory is available for message type: ".concat(cls.getName()));
         return null;
     }
 

@@ -1,107 +1,184 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
+import j$.util.DesugarCollections;
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
-public final class l65 implements AutoCloseable {
-    public final byte[] a;
-    public boolean b;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class l65 {
+    public final String a;
+    public final long b;
+    public final byte[] c;
+    public final byte[] d;
+    public final int e;
+    public l65 f;
+    public List g;
+    public TL_wallet.WalletOnchainGiftAction h;
+    public TL_stars.StarGift i;
+    public boolean j;
+    public TL_wallet.WalletStakingAction k;
+    public long l;
+    public volatile boolean m;
 
-    public l65(byte[] bArr) {
-        if (bArr != null) {
-            this.a = (byte[]) bArr.clone();
-        } else {
-            nf6.i("Missing recovery phrase");
-            throw null;
-        }
+    public l65(String str, long j, byte[] bArr, byte[] bArr2, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = bArr;
+        this.d = bArr2;
+        this.e = i;
     }
 
-    public static boolean e(byte b) {
-        if (b != 32 && b != 9 && b != 10 && b != 13 && b != 12 && b != 11) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void a() {
-        if (!this.b) {
-            return;
-        }
-        jnb.g("Recovery phrase is closed");
-    }
-
-    public final synchronized l65 b() {
-        a();
-        return new l65(this.a);
-    }
-
-    public final synchronized byte[] c() {
-        a();
-        return (byte[]) this.a.clone();
-    }
-
-    @Override
-    public final synchronized void close() {
-        Arrays.fill(this.a, (byte) 0);
-        this.b = true;
-    }
-
-    public final synchronized boolean d() {
-        boolean z;
-        if (g() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return z;
-    }
-
-    public final synchronized ArrayList f() {
-        ArrayList arrayList;
-        a();
-        arrayList = new ArrayList();
-        int i = 0;
-        while (i < this.a.length) {
-            while (true) {
-                byte[] bArr = this.a;
-                if (i >= bArr.length || !e(bArr[i])) {
-                    break;
-                }
+    public static l65 a(ArrayList arrayList) {
+        if (arrayList != null && !arrayList.isEmpty() && arrayList.size() <= 255) {
+            if (arrayList.size() == 1) {
+                return b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) arrayList.get(0));
+            }
+            ArrayList arrayList2 = new ArrayList(arrayList.size());
+            int size = arrayList.size();
+            long j = 0;
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
                 i++;
+                l65 b = b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) obj);
+                arrayList2.add(b);
+                j += b.b;
             }
-            int i2 = i;
-            while (true) {
-                byte[] bArr2 = this.a;
-                if (i2 >= bArr2.length || e(bArr2[i2])) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 > i) {
-                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
-            }
-            i = i2;
+            l65 l65Var = (l65) arrayList2.get(0);
+            l65 l65Var2 = new l65(l65Var.a, j, l65Var.c, l65Var.d, l65Var.e);
+            l65Var2.g = DesugarCollections.unmodifiableList(arrayList2);
+            return l65Var2;
         }
-        return arrayList;
+        pf6.i("Invalid prepared message count");
+        return null;
     }
 
-    public final synchronized int g() {
+    public static l65 b(TL_stars.TL_payments_starGiftOnchainOfferTxMessage tL_payments_starGiftOnchainOfferTxMessage) {
+        byte[] bArr;
+        md mdVar;
         int i;
-        a();
-        i = 0;
-        boolean z = false;
-        for (byte b : this.a) {
-            if (e(b)) {
-                z = false;
-            } else if (!z) {
-                i++;
-                z = true;
+        int i2;
+        int[] iArr;
+        TL_stars.TL_payments_starGiftOnchainOfferTxInitState tL_payments_starGiftOnchainOfferTxInitState = tL_payments_starGiftOnchainOfferTxMessage.init_state;
+        md mdVar2 = null;
+        if (tL_payments_starGiftOnchainOfferTxInitState != null) {
+            byte[] bArr2 = tL_payments_starGiftOnchainOfferTxInitState.code;
+            byte[] bArr3 = tL_payments_starGiftOnchainOfferTxInitState.data;
+            if (bArr2 != null && bArr2.length > 0) {
+                mdVar = g7f.b(bArr2);
+            } else {
+                mdVar = null;
             }
+            if (bArr3 != null && bArr3.length > 0) {
+                mdVar2 = g7f.b(bArr3);
+            }
+            ArrayList arrayList = new ArrayList();
+            ?? obj = new Object();
+            arrayList.add(obj);
+            ArrayList arrayList2 = new ArrayList();
+            if (mdVar != null) {
+                arrayList2.add(Integer.valueOf(g7f.a(arrayList, mdVar)));
+            }
+            if (mdVar2 != null) {
+                arrayList2.add(Integer.valueOf(g7f.a(arrayList, mdVar2)));
+            }
+            if (mdVar != null) {
+                i = 4;
+            } else {
+                i = 0;
+            }
+            if (mdVar2 != null) {
+                i2 = 2;
+            } else {
+                i2 = 0;
+            }
+            obj.c = new byte[]{(byte) (((i | i2) << 3) | 4)};
+            obj.d = new int[arrayList2.size()];
+            int i3 = 0;
+            while (true) {
+                iArr = obj.d;
+                if (i3 >= iArr.length) {
+                    break;
+                }
+                iArr[i3] = ((Integer) arrayList2.get(i3)).intValue();
+                i3++;
+            }
+            obj.a = iArr.length;
+            obj.b = 1;
+            int size = arrayList.size();
+            int i4 = 1;
+            while (i4 < 4 && (size >>> (i4 << 3)) != 0) {
+                i4++;
+            }
+            int size2 = arrayList.size();
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < size2) {
+                Object obj2 = arrayList.get(i6);
+                i6++;
+                s2c s2cVar = (s2c) obj2;
+                i5 += (s2cVar.d.length * i4) + s2cVar.c.length + 2;
+            }
+            int i7 = 1;
+            while (i7 < 4 && (i5 >>> (i7 << 3)) != 0) {
+                i7++;
+            }
+            int max = Math.max(1, i7);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            g7f.d(byteArrayOutputStream, -1242653582, 4);
+            byteArrayOutputStream.write(i4 | 64);
+            byteArrayOutputStream.write(max);
+            g7f.d(byteArrayOutputStream, arrayList.size(), i4);
+            g7f.d(byteArrayOutputStream, 1, i4);
+            g7f.d(byteArrayOutputStream, 0, i4);
+            g7f.d(byteArrayOutputStream, i5, max);
+            g7f.d(byteArrayOutputStream, 0, i4);
+            int size3 = arrayList.size();
+            int i8 = 0;
+            while (i8 < size3) {
+                Object obj3 = arrayList.get(i8);
+                i8++;
+                s2c s2cVar2 = (s2c) obj3;
+                byteArrayOutputStream.write(s2cVar2.a);
+                byteArrayOutputStream.write(s2cVar2.b);
+                byte[] bArr4 = s2cVar2.c;
+                byteArrayOutputStream.write(bArr4, 0, bArr4.length);
+                for (int i9 : s2cVar2.d) {
+                    g7f.d(byteArrayOutputStream, i9, i4);
+                }
+            }
+            byte[] byteArray = byteArrayOutputStream.toByteArray();
+            if (g7f.a == null) {
+                int[] iArr2 = new int[256];
+                for (int i10 = 0; i10 < 256; i10++) {
+                    int i11 = i10;
+                    for (int i12 = 0; i12 < 8; i12++) {
+                        int i13 = i11 & 1;
+                        i11 >>>= 1;
+                        if (i13 != 0) {
+                            i11 ^= -2097792136;
+                        }
+                    }
+                    iArr2[i10] = i11;
+                }
+                g7f.a = iArr2;
+            }
+            int i14 = -1;
+            for (byte b : byteArray) {
+                i14 = (i14 >>> 8) ^ g7f.a[(b ^ i14) & 255];
+            }
+            int i15 = ~i14;
+            byte[] bArr5 = new byte[byteArray.length + 4];
+            System.arraycopy(byteArray, 0, bArr5, 0, byteArray.length);
+            bArr5[byteArray.length] = (byte) i15;
+            bArr5[byteArray.length + 1] = (byte) (i15 >>> 8);
+            bArr5[byteArray.length + 2] = (byte) (i15 >>> 16);
+            bArr5[byteArray.length + 3] = (byte) (i15 >>> 24);
+            bArr = bArr5;
+        } else {
+            bArr = null;
         }
-        return i;
-    }
-
-    public final String toString() {
-        return "SecretPhrase[redacted]";
+        return new l65(tL_payments_starGiftOnchainOfferTxMessage.destination, tL_payments_starGiftOnchainOfferTxMessage.value, tL_payments_starGiftOnchainOfferTxMessage.body, bArr, tL_payments_starGiftOnchainOfferTxMessage.mode);
     }
 }

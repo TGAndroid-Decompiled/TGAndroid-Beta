@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.IBinder;
 import android.os.IInterface;
-public final class ved extends m35 {
+public final class ved extends o35 {
     @Override
     public final IInterface b(IBinder iBinder) {
         if (iBinder == null) {
@@ -16,7 +16,7 @@ public final class ved extends m35 {
     }
 
     @Override
-    public final ab4[] f() {
+    public final bb4[] f() {
         return lpd.b;
     }
 

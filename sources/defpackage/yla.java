@@ -1,22 +1,15 @@
 package defpackage;
-public final class yla extends l95 {
-    public final toa Q;
+public final class yla extends lp {
+    public final wla c;
+    public final uoa d;
 
-    public yla(toa toaVar) {
-        super(3);
-        this.Q = toaVar;
+    public yla(uoa uoaVar, wla wlaVar) {
+        this.d = uoaVar;
+        this.c = wlaVar;
     }
 
     @Override
-    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
-        if (this.Q.r1) {
-            i = 0;
-        }
-        return super.n0(i, dj2Var, ld9Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
+    public final int i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yla.i(int):int");
     }
 }

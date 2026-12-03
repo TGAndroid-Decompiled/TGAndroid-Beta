@@ -1,105 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class sh6 extends i64 {
-    public final Paint n;
-    private Path r;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sh6 extends c4 {
+    public static final Parcelable.Creator<sh6> CREATOR = new dgd((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
 
-    public sh6(th6 th6Var, Context context) {
-        super(th6Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public sh6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = ol.M(19.5f);
-        float M2 = ol.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float z = cq1.z(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
-            return 2;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
-        }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float O = ol.O(5.66f);
-        float M = ol.M(2.0f) + O + ol.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = ol.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = ol.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - ol.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - ol.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (ol.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + ol.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        v4f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        v4f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

@@ -94,7 +94,7 @@ public final class kpe extends zqe {
                                         if (b2 == -1) {
                                             copyOf[i5] = b;
                                         } else {
-                                            jnb.g(zbf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                            knb.g(zbf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
                                             return null;
                                         }
                                     }
@@ -102,7 +102,7 @@ public final class kpe extends zqe {
                                 wheVar = new whe(wheVar.a.concat(".ignoreCase()"), wheVar.b, copyOf, true);
                             }
                         } else {
-                            jnb.g("Cannot call upperCase() on a mixed-case alphabet");
+                            knb.g("Cannot call upperCase() on a mixed-case alphabet");
                             return null;
                         }
                     } else {
@@ -121,7 +121,7 @@ public final class kpe extends zqe {
             cieVar.c = tieVar;
         }
         byte[] p = this.a.p();
-        return ig4.y("h'", tieVar.c(p.length, p), "'");
+        return en4.x("h'", tieVar.c(p.length, p), "'");
     }
 
     @Override

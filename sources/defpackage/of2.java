@@ -1,38 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class of2 implements pic {
+import org.telegram.ui.ActionBar.e;
+public final class of2 implements Runnable {
     public final byte a;
-    public final eg2 b;
+    public final fg2 b;
 
-    public of2(eg2 eg2Var, byte b) {
+    public of2(fg2 fg2Var, byte b) {
         this.a = b;
-        this.b = eg2Var;
+        this.b = fg2Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        eg2 eg2Var = this.b;
+        fg2 fg2Var = this.b;
         switch (b) {
             case 0:
-                eg2Var.U1 = (TL_stories.TL_premium_boostsStatus) obj;
-                eg2Var.T1 = true;
-                eg2Var.P0(true);
-                eg2Var.S1 = false;
+                fg2Var.m1.f();
+                return;
+            case 1:
+                fg2Var.z0(true);
+                return;
+            case 2:
+                cw1 cw1Var = fg2Var.q1;
+                e e0 = p7b.e0(cw1Var.getMessagesController().M0(Long.valueOf(-cw1Var.a())), true);
+                ?? obj = new Object();
+                obj.a = true;
+                e0.setResourceProvider(cw1Var.getResourceProvider());
+                obj.c = new sc((byte) 23);
+                obj.d = new of2(fg2Var, (byte) 3);
+                obj.b = new of2(fg2Var, (byte) 4);
+                obj.e = true;
+                fg2Var.M1 = e0;
+                cw1Var.showAsSheet(e0, obj);
+                return;
+            case 3:
+                fg2Var.D0();
+                return;
+            case 4:
+                fg2Var.M1 = null;
+                return;
+            case 5:
+                fg2Var.D0();
+                return;
+            case 6:
+                fg2Var.M1 = null;
                 return;
             default:
-                xh1 xh1Var = (xh1) obj;
-                if (eg2Var.getContext() != null) {
-                    bw1 bw1Var = eg2Var.q1;
-                    i86 i86Var = new i86(22, eg2Var.a, eg2Var.H0, eg2Var.getContext(), bw1Var);
-                    i86Var.m1(xh1Var);
-                    i86Var.l1(eg2Var.U1, true);
-                    i86Var.n1(eg2Var.q1.a());
-                    i86Var.H2 = new nf2(eg2Var, (byte) 2);
-                    i86Var.show();
-                    return;
-                }
+                fg2Var.J1.c(fg2Var.v1);
                 return;
         }
     }

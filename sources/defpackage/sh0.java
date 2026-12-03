@@ -1,231 +1,130 @@
 package defpackage;
-public abstract class sh0 implements ql8 {
-    public boolean E;
-    public boolean F;
-    public r37 H;
-    public lf3 J;
-    public final byte b;
-    public zf9 d;
-    public int e;
-    public nl8 f;
-    public qmb h;
-    public byte n;
-    public jy9 r;
-    public cr4[] s;
-    public long w;
-    public long x;
-    public final Object a = new Object();
-    public final dm4 c = new dm4((byte) 3, false);
-    public long y = Long.MIN_VALUE;
-    public wxb G = wxb.a;
-    public long I = -9223372036854775807L;
 
-    public sh0(int i) {
-        this.b = i;
-    }
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public abstract class sh0 extends ds4 {
+    public int P = -1;
 
-    public final int A(dm4 dm4Var, rb3 rb3Var, int i) {
+    public final boolean w(int i, String[] strArr, int[] iArr) {
         boolean z;
-        if ((i & 1) != 0) {
+        String M0;
+        if (iArr == null) {
+            iArr = new int[0];
+        }
+        if (strArr == null) {
+            strArr = new String[0];
+        }
+        if (iArr.length > 0 && iArr[0] == 0) {
             z = true;
         } else {
             z = false;
         }
-        jy9 jy9Var = this.r;
-        jy9Var.getClass();
-        int p = jy9Var.p(dm4Var, rb3Var, i);
-        if (p == -4) {
-            if (rb3Var.isEndOfStream()) {
-                if (!z) {
-                    this.y = Long.MIN_VALUE;
+        if (i == 104) {
+            if (z) {
+                fd5 fd5Var = fd5.o5;
+                if (fd5Var != null) {
+                    fd5Var.n1.callOnClick();
+                    return true;
                 }
-                if (this.E) {
-                    return -4;
-                }
-                return -3;
-            }
-            long j = rb3Var.e + this.w;
-            rb3Var.e = j;
-            if (!z) {
-                this.y = Math.max(this.y, j);
-                return p;
-            }
-        } else if (p == -5) {
-            cr4 cr4Var = (cr4) dm4Var.c;
-            cr4Var.getClass();
-            long j2 = cr4Var.y;
-            if (j2 != Long.MAX_VALUE) {
-                br4 a = cr4Var.a();
-                a.x = j2 + this.w;
-                dm4Var.c = new cr4(a);
-            }
-        }
-        return p;
-    }
-
-    public abstract void B(long j, long j2);
-
-    public final void C(cr4[] cr4VarArr, jy9 jy9Var, long j, long j2, r37 r37Var) {
-        v2f.p(!this.E);
-        this.r = jy9Var;
-        this.H = r37Var;
-        J();
-        if (this.y == Long.MIN_VALUE) {
-            this.y = j;
-        }
-        this.s = cr4VarArr;
-        this.w = j2;
-        y(cr4VarArr, j, j2, r37Var);
-    }
-
-    public final void D(long j, boolean z, boolean z2) {
-        this.E = false;
-        this.x = j;
-        this.y = j;
-        if (!z2) {
-            if (F(j) != 0) {
-                z2 = true;
             } else {
-                z2 = false;
+                y(2131624119, qf6.M0(2131742921, null));
+                return true;
             }
-        }
-        s(j, z, z2);
-    }
-
-    public final int F(long j) {
-        jy9 jy9Var = this.r;
-        jy9Var.getClass();
-        return jy9Var.m(j - this.w);
-    }
-
-    public int G(cr4 cr4Var) {
-        if ("application/x-camera-motion".equals(cr4Var.t)) {
-            return my6.a(4, 0, 0, 0);
-        }
-        return my6.a(0, 0, 0, 0);
-    }
-
-    public int H() {
-        return 0;
-    }
-
-    public boolean I(long j) {
-        return false;
-    }
-
-    public final void J() {
-        r37 r37Var;
-        if (!this.G.p() && (r37Var = this.H) != null) {
-            int b = this.G.b(r37Var.a);
-            if (b == -1) {
-                this.I = -9223372036854775807L;
-                return;
+        } else if (i != 4 && i != 151) {
+            if (i == 5) {
+                if (!z) {
+                    y(2131624120, qf6.M0(2131747020, null));
+                    return false;
+                }
+                jx2.r(this.P).l();
+                return true;
+            } else if (i != 3 && i != 150) {
+                if (i != 18 && i != 19 && i != 20 && i != 22) {
+                    int i2 = es7.z4;
+                    int i3 = es7.y4;
+                    if (i == 2) {
+                        es7 e = es7.e();
+                        if (z) {
+                            i2 = i3;
+                        }
+                        e.k(i2, new Object[0]);
+                        return true;
+                    } else if (i == 211) {
+                        es7 e2 = es7.e();
+                        if (z) {
+                            i2 = i3;
+                        }
+                        e2.k(i2, 1);
+                        return true;
+                    }
+                } else if (!z) {
+                    y(2131624119, qf6.M0(2131747022, null));
+                }
+            } else {
+                int min = Math.min(strArr.length, iArr.length);
+                boolean z2 = true;
+                boolean z3 = true;
+                for (int i4 = 0; i4 < min; i4++) {
+                    if ("android.permission.RECORD_AUDIO".equals(strArr[i4])) {
+                        if (iArr[i4] == 0) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                    } else if ("android.permission.CAMERA".equals(strArr[i4])) {
+                        if (iArr[i4] == 0) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                    }
+                }
+                if (i == 150 && (!z2 || !z3)) {
+                    y(2131624119, qf6.M0(2131747023, null));
+                    return true;
+                } else if (!z2) {
+                    y(2131624123, qf6.M0(2131747025, null));
+                    return true;
+                } else if (!z3) {
+                    y(2131624119, qf6.M0(2131747022, null));
+                    return true;
+                } else {
+                    if (mka.u0) {
+                        CameraController.getInstance().initCamera(null);
+                    }
+                    return false;
+                }
             }
-            this.I = this.G.f(b, new txb(), false).d;
-            int i = r37Var.b;
-            if (i != -1) {
-                this.I = ea.c.a(i).e[r37Var.c];
-                return;
+        } else if (!z) {
+            if (i == 151) {
+                M0 = qf6.M0(2131747015, null);
+            } else {
+                M0 = qf6.M0(2131747013, null);
             }
-            int i2 = r37Var.e;
-            if (i2 != -1) {
-                ea.c.a(i2).getClass();
-                this.I = 0L;
-                return;
-            }
-            return;
-        }
-        this.I = -9223372036854775807L;
-    }
-
-    public final defpackage.f84 e(java.lang.Throwable r11, defpackage.cr4 r12, boolean r13, int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh0.e(java.lang.Throwable, cr4, boolean, int):f84");
-    }
-
-    public long g(long j, long j2) {
-        if (this.n == 1) {
-            if (o() || n()) {
-                return 1000000L;
-            }
-            return 10000L;
-        }
-        return 10000L;
-    }
-
-    public fq6 h() {
-        return null;
-    }
-
-    public String l() {
-        return "CameraMotionRenderer";
-    }
-
-    public final boolean m() {
-        if (this.y == Long.MIN_VALUE) {
+            y(2131624121, M0);
+            return true;
+        } else {
+            dr5.z().e(null);
             return true;
         }
-        return false;
-    }
-
-    public boolean n() {
-        return m();
-    }
-
-    public boolean o() {
         return true;
     }
 
-    public final boolean p() {
-        if (m()) {
-            return this.E;
-        }
-        jy9 jy9Var = this.r;
-        jy9Var.getClass();
-        return jy9Var.i();
+    public final qd x(int i, String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
+        int i2 = wtb.L5;
+        alertDialog$Builder.l(i, 72, wtb.w0(null, i2, false), null);
+        alertDialog$Builder.m(i2, null);
+        SpannableStringBuilder U2 = pl.U2(str);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.U = U2;
+        alertDialog$Builder.j(qf6.M0(2131747014, null), new bh0(this, (byte) 1));
+        alertDialog$Builder.g(qf6.M0(2131751729, null), null);
+        return qdVar;
     }
 
-    public abstract void q();
-
-    public abstract void s(long j, boolean z, boolean z2);
-
-    public final void u() {
-        lf3 lf3Var;
-        synchronized (this.a) {
-            lf3Var = this.J;
-        }
-        if (lf3Var != null) {
-            lf3Var.g.getClass();
-        }
-    }
-
-    public void f() {
-    }
-
-    public void t() {
-    }
-
-    public void v() {
-    }
-
-    public void w() {
-    }
-
-    public void x() {
-    }
-
-    public void z() {
-    }
-
-    public void E(float f, float f2) {
-    }
-
-    @Override
-    public void d(int i, Object obj) {
-    }
-
-    public void r(boolean z, boolean z2) {
-    }
-
-    public void y(cr4[] cr4VarArr, long j, long j2, r37 r37Var) {
+    public final void y(int i, String str) {
+        x(i, str).show();
     }
 }

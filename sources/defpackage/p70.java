@@ -1,12 +1,10 @@
 package defpackage;
+public final class p70 implements xv7 {
+    public static final p70 a = new Object();
+    public static final ld4 b = ld4.c("identifier");
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public final class p70 extends t61 {
-    public final long e;
-
-    public p70(File file) {
-        super(file);
-        this.e = Utilities.getLastUsageFileTime(file.getAbsolutePath());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ((yv7) obj2).a(b, ((la0) ((x13) obj)).a);
     }
 }

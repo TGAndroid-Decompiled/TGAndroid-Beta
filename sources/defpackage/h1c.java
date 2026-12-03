@@ -1,63 +1,31 @@
 package defpackage;
-public enum h1c extends p2c {
+public enum h1c extends q2c {
     public h1c() {
-        super("AttributeValue_unquoted", 39);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        String h = jl1Var.h(p2c.I0);
-        if (h.length() > 0) {
-            zzbVar.i.w(h);
-        }
-        char d = jl1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '`') {
-                    k0c k0cVar = p2c.a;
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            if (d != '&') {
-                                if (d != '\'') {
-                                    switch (d) {
-                                        case '<':
-                                        case '=':
-                                            break;
-                                        case '>':
-                                            zzbVar.k();
-                                            zzbVar.c = k0cVar;
-                                            return;
-                                        default:
-                                            zzbVar.i.v(d);
-                                            return;
-                                    }
-                                }
-                            } else {
-                                int[] c = zzbVar.c('>', true);
-                                uzb uzbVar = zzbVar.i;
-                                if (c != null) {
-                                    uzbVar.x(c);
-                                    return;
-                                } else {
-                                    uzbVar.v('&');
-                                    return;
-                                }
-                            }
-                        }
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        char i = kl1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        a0cVar.h(kl1Var.g('&', '<', 0));
+                        return;
                     } else {
-                        zzbVar.l(this);
-                        zzbVar.c = k0cVar;
+                        a0cVar.g(new rzb());
                         return;
                     }
                 }
-                zzbVar.m(this);
-                zzbVar.i.v(d);
+                a0cVar.a(q2c.s);
                 return;
             }
-            zzbVar.c = p2c.X;
+            a0cVar.a(q2c.d);
             return;
         }
-        zzbVar.m(this);
-        zzbVar.i.v((char) 65533);
+        a0cVar.m(this);
+        kl1Var.a();
+        a0cVar.f((char) 65533);
     }
 }

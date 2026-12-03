@@ -4,7 +4,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 public abstract class jvd implements hyd {
     public static final Object d = new Object();
-    public static final f66 e = new f66(b0e.class, (byte) 3);
+    public static final h66 e = new h66(b0e.class, (byte) 3);
     public static final boolean f;
     public static final kcf h;
     public volatile Object a;
@@ -52,11 +52,11 @@ public abstract class jvd implements hyd {
         r0 = obj2;
         h = r0;
         if (th != null) {
-            f66 f66Var = e;
-            Logger c = f66Var.c();
+            h66 h66Var = e;
+            Logger c = h66Var.c();
             Level level = Level.SEVERE;
             c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            f66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
+            h66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
 

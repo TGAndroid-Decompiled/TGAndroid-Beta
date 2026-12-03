@@ -1,41 +1,47 @@
 package defpackage;
-public final class fa5 extends kp {
-    public final dd5 c;
+public final class fa5 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public fa5(dd5 dd5Var) {
-        this.c = dd5Var;
+    public fa5(int i, int[] iArr, pk5 pk5Var) {
+        this.a = (byte) 4;
+        this.b = i;
+        this.c = iArr;
+        this.d = pk5Var;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fa5.a():void");
+    }
+
+    private final void b() {
+        gx8 gx8Var = (gx8) this.c;
+        pd9 pd9Var = (pd9) this.d;
+        int b = pd9Var.b();
+        int i = this.b;
+        if (b == i && gx8Var.e.V2 == i && pd9Var.f == 2) {
+            gx8Var.t(pd9Var, i);
+        }
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        yc5 yc5Var;
-        int i3;
-        int i4;
-        int i5;
-        if (dd5.q5) {
-            i2 = 6;
-        } else {
-            i2 = 2;
-        }
-        if (!dd5.r5 && i >= (i3 = (yc5Var = this.c.E1).H) && i < (i4 = yc5Var.I)) {
-            int i6 = i4 - i3;
-            if (i == i4 - 1 && (dd5.q5 || i6 % 2 != 0)) {
-                i5 = 2;
-            } else {
-                i5 = 1;
-            }
-            if (dd5.q5) {
-                if (i6 == 1) {
-                    return 6;
-                }
-                if (i6 != 2) {
-                    return 2;
-                }
-                return 3;
-            }
-            return i5;
-        }
-        return i2;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fa5.run():void");
+    }
+
+    public fa5(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public fa5(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

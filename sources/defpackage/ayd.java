@@ -6,7 +6,7 @@ public abstract class ayd {
         try {
             appendable.append(c);
         } catch (IOException e) {
-            jnb.h(e);
+            knb.h(e);
         }
     }
 }

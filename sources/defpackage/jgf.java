@@ -43,13 +43,13 @@ public final class jgf extends c4 {
     public final String toString() {
         String valueOf = String.valueOf(this.h);
         String valueOf2 = String.valueOf(this.c);
-        StringBuilder l = ttb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
+        StringBuilder l = zzb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
         l.append(this.e);
         l.append("', starRating=");
         l.append(this.f);
         l.append(", wearDetails=");
-        my6.u(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
-        return z00.k(l, valueOf2, "}");
+        x07.u(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
+        return a10.k(l, valueOf2, "}");
     }
 
     @Override

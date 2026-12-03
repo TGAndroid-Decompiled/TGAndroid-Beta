@@ -22,13 +22,13 @@ public class h6e implements Iterable, Serializable {
         if ((i | i2 | i4 | (i3 - i2)) < 0) {
             if (i >= 0) {
                 if (i2 < i) {
-                    xt3.g(z00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+                    yt3.g(a10.h(i, i2, "Beginning index larger than ending index: ", ", "));
                     return 0;
                 }
-                xt3.g(z00.h(i2, i3, "End index: ", " >= "));
+                yt3.g(a10.h(i2, i3, "End index: ", " >= "));
                 return 0;
             }
-            xt3.g(ig4.n(i, "Beginning index: ", " < 0"));
+            yt3.g(en4.n(i, "Beginning index: ", " < 0"));
             return 0;
         }
         return i4;
@@ -64,10 +64,10 @@ public class h6e implements Iterable, Serializable {
                                     }
                                     return true;
                                 }
-                                nf6.i(z00.h(j, h6eVar.j(), "Ran off end of other: 0, ", ", "));
+                                pf6.i(a10.h(j, h6eVar.j(), "Ran off end of other: 0, ", ", "));
                                 return false;
                             }
-                            g7d.c(j, j());
+                            h7d.c(j, j());
                             return false;
                         }
                     } else {
@@ -109,7 +109,7 @@ public class h6e implements Iterable, Serializable {
 
     @Override
     public final Iterator iterator() {
-        return new i61(this);
+        return new j61(this);
     }
 
     public int j() {
@@ -138,6 +138,6 @@ public class h6e implements Iterable, Serializable {
         sb.append(" size=");
         sb.append(j);
         sb.append(" contents=\"");
-        return z00.k(sb, concat, "\">");
+        return a10.k(sb, concat, "\">");
     }
 }

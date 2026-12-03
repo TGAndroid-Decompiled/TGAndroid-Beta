@@ -1,48 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class zz0 extends e4a {
-    public final byte n0;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public final class zz0 {
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public zz0(Context context, nvb nvbVar) {
-        super(nvbVar, context, false);
-        this.n0 = (byte) 3;
+    public zz0(oqb oqbVar, int i, zz0 zz0Var, og3 og3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = oqbVar;
+        this.b = i;
+        this.a = z;
+        this.f = zz0Var;
+        this.g = og3Var;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-        }
-    }
-
-    public zz0(Context context, boolean z, rtb rtbVar, byte b) {
-        super(rtbVar, context, z);
-        this.n0 = b;
-    }
-
-    public zz0(Context context) {
-        super(context);
-        this.n0 = (byte) 1;
+    public zz0(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

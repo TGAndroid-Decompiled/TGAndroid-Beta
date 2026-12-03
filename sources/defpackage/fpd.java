@@ -6,13 +6,13 @@ public abstract class fpd {
     public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
     public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
 
-    public static defpackage.oi2 a(java.lang.String r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fpd.a(java.lang.String):oi2");
+    public static defpackage.pi2 a(java.lang.String r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fpd.a(java.lang.String):pi2");
     }
 
-    public static se9 b(XmlPullParser xmlPullParser, String str, String str2) {
+    public static te9 b(XmlPullParser xmlPullParser, String str, String str2) {
         long j;
-        fs5 p = is5.p();
+        hs5 p = ks5.p();
         String concat = str.concat(":Item");
         String concat2 = str.concat(":Directory");
         do {
@@ -36,9 +36,9 @@ public abstract class fpd {
                     if (a5 != null) {
                         j2 = Long.parseLong(a5);
                     }
-                    p.c(new nl7(a2, a3, j, j2));
+                    p.c(new ol7(a2, a3, j, j2));
                 } else {
-                    return se9.e;
+                    return te9.e;
                 }
             }
         } while (!eaf.b(xmlPullParser, concat2));

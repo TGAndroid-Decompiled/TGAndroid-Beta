@@ -43,7 +43,7 @@ public abstract class jid {
                             sb.append(str);
                             sb.append(" but has possible resolution");
                             Log.w("ServiceBindIntentUtils", sb.toString());
-                            throw new yhd(new ru2(25, pendingIntent, null));
+                            throw new yhd(new su2(25, pendingIntent, null));
                         }
                     }
                 }

@@ -4,11 +4,11 @@ import android.content.SharedPreferences;
 import android.util.LongSparseArray;
 import org.telegram.messenger.a;
 public abstract class z4f {
-    public static ty9 a;
-    public static ty9 b;
-    public static ty9 c;
+    public static uy9 a;
+    public static uy9 b;
+    public static uy9 c;
 
-    public static ty9 a(int i) {
+    public static uy9 a(int i) {
         if (i == 1) {
             return a;
         }
@@ -26,49 +26,49 @@ public abstract class z4f {
         boolean z;
         boolean z2;
         boolean z3 = false;
-        if (sharedPreferences.getBoolean("save_gallery", false) && d21.b) {
+        if (sharedPreferences.getBoolean("save_gallery", false) && e21.b) {
             i = 7;
         } else {
             i = sharedPreferences.getInt("save_gallery_flags", -1);
         }
         if (i != -1) {
             sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
-            ?? sy9Var = new sy9();
-            a = sy9Var;
+            ?? ty9Var = new ty9();
+            a = ty9Var;
             if ((i & 1) != 0) {
                 z = true;
             } else {
                 z = false;
             }
-            sy9Var.b = z;
-            sy9Var.a = z;
-            sy9Var.c = 104857600L;
-            sy9Var.e("user", sharedPreferences);
-            ?? sy9Var2 = new sy9();
-            b = sy9Var2;
-            ty9 ty9Var = a;
+            ty9Var.b = z;
+            ty9Var.a = z;
+            ty9Var.c = 104857600L;
+            ty9Var.e("user", sharedPreferences);
+            ?? ty9Var2 = new ty9();
+            b = ty9Var2;
+            uy9 uy9Var = a;
             if ((i & 2) != 0) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            ty9Var.b = z2;
-            sy9Var2.a = z2;
-            sy9Var2.c = 104857600L;
-            sy9Var2.e("groups", sharedPreferences);
-            ?? sy9Var3 = new sy9();
-            c = sy9Var3;
+            uy9Var.b = z2;
+            ty9Var2.a = z2;
+            ty9Var2.c = 104857600L;
+            ty9Var2.e("groups", sharedPreferences);
+            ?? ty9Var3 = new ty9();
+            c = ty9Var3;
             if ((i & 4) != 0) {
                 z3 = true;
             }
-            sy9Var3.b = z3;
-            sy9Var3.a = z3;
-            sy9Var3.c = 104857600L;
-            sy9Var3.e("channels", sharedPreferences);
+            ty9Var3.b = z3;
+            ty9Var3.a = z3;
+            ty9Var3.c = 104857600L;
+            ty9Var3.e("channels", sharedPreferences);
         } else {
-            a = ty9.d("user", sharedPreferences);
-            b = ty9.d("groups", sharedPreferences);
-            c = ty9.d("channels", sharedPreferences);
+            a = uy9.d("user", sharedPreferences);
+            b = uy9.d("groups", sharedPreferences);
+            c = uy9.d("channels", sharedPreferences);
         }
         a.d = (byte) 1;
         b.d = (byte) 2;
@@ -79,21 +79,21 @@ public abstract class z4f {
         LongSparseArray longSparseArray = new LongSparseArray();
         int i = sharedPreferences.getInt("count", 0);
         for (int i2 = 0; i2 < i; i2++) {
-            ?? sy9Var = new sy9();
-            sy9Var.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
-            sy9Var.a = sharedPreferences.getBoolean(i2 + "_photo", false);
-            sy9Var.b = sharedPreferences.getBoolean(i2 + "_video", false);
-            sy9Var.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
-            long j = sy9Var.d;
+            ?? ty9Var = new ty9();
+            ty9Var.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
+            ty9Var.a = sharedPreferences.getBoolean(i2 + "_photo", false);
+            ty9Var.b = sharedPreferences.getBoolean(i2 + "_video", false);
+            ty9Var.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
+            long j = ty9Var.d;
             if (j != 0) {
-                longSparseArray.put(j, sy9Var);
+                longSparseArray.put(j, ty9Var);
             }
         }
         return longSparseArray;
     }
 
-    public static boolean d(int r7, defpackage.ze4 r8, defpackage.s87 r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z4f.d(int, ze4, s87, int):boolean");
+    public static boolean d(int r7, defpackage.bf4 r8, defpackage.u87 r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z4f.d(int, bf4, u87, int):boolean");
     }
 
     public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
@@ -101,11 +101,11 @@ public abstract class z4f {
         SharedPreferences.Editor edit = sharedPreferences.edit();
         edit.putInt("count", longSparseArray.size());
         for (int i = 0; i < longSparseArray.size(); i++) {
-            ry9 ry9Var = (ry9) longSparseArray.valueAt(i);
-            edit.putLong(cq1.n(i, "_dialog_id"), ry9Var.d);
-            edit.putBoolean(i + "_photo", ry9Var.a);
-            edit.putBoolean(i + "_video", ry9Var.b);
-            edit.putLong(i + "_limitVideo", ry9Var.c);
+            sy9 sy9Var = (sy9) longSparseArray.valueAt(i);
+            edit.putLong(dq1.o(i, "_dialog_id"), sy9Var.d);
+            edit.putBoolean(i + "_photo", sy9Var.a);
+            edit.putBoolean(i + "_video", sy9Var.b);
+            edit.putLong(i + "_limitVideo", sy9Var.c);
         }
         edit.apply();
     }

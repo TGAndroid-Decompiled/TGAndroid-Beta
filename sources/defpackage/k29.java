@@ -1,241 +1,73 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class k29 extends FrameLayout {
-    public int E;
-    public boolean F;
-    public j63 G;
-    public ev7 H;
-    public ev7 I;
-    public cg6 J;
-    public i29 K;
-    public TextView L;
-    public boolean M;
-    public TLRPC.User N;
-    public int O;
-    public boolean P;
-    public h29 Q;
-    public dg6 R;
-    public VelocityTracker a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public AnimatorSet h;
-    public Rect n;
-    public boolean r;
-    public AnimatorSet s;
-    public g29 w;
-    public boolean x;
-    public int y;
+public final class k29 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final l29 b;
 
-    public final void a() {
-        g29 g29Var = this.w;
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        AnimatorSet animatorSet = this.s;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.s = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.s = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(g29Var, View.TRANSLATION_Y, ol.M(10.0f) + g29Var.getMeasuredHeight()));
-        if (this.F) {
-            float measuredHeight = g29Var.getMeasuredHeight();
-            this.s.setDuration(Math.max(60, (int) (((measuredHeight - g29Var.getTranslationY()) * 250.0f) / measuredHeight)));
-            this.F = false;
-        } else {
-            this.s.setDuration(250L);
-        }
-        this.s.setInterpolator(j63.f);
-        this.s.addListener(new j29(this, (byte) 2));
-        ds7.e().k(ds7.j1, 512);
-        this.s.start();
+    public k29(l29 l29Var, byte b) {
+        this.a = b;
+        this.b = l29Var;
     }
 
-    public final boolean b(MotionEvent motionEvent, boolean z) {
-        float translationY;
-        g29 g29Var = this.w;
-        if (!this.r) {
-            if (motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
-                this.b = (int) motionEvent.getX();
-                int y = (int) motionEvent.getY();
-                this.c = y;
-                if (y >= g29Var.getTop() && this.b >= g29Var.getLeft() && this.b <= g29Var.getRight()) {
-                    this.d = motionEvent.getPointerId(0);
-                    this.e = true;
-                    AnimatorSet animatorSet = this.h;
-                    if (animatorSet != null) {
-                        animatorSet.cancel();
-                        this.h = null;
-                    }
-                    VelocityTracker velocityTracker = this.a;
-                    if (velocityTracker != null) {
-                        velocityTracker.clear();
-                    }
-                } else {
-                    requestDisallowInterceptTouchEvent(true);
-                    a();
-                    return true;
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        l29 l29Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = l29Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    l29Var.s = null;
+                    l29Var.getClass();
+                    return;
                 }
-            } else {
-                float f = 0.0f;
-                if (motionEvent != null && motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.d) {
-                    if (this.a == null) {
-                        this.a = VelocityTracker.obtain();
-                    }
-                    float abs = Math.abs((int) (motionEvent.getX() - this.b));
-                    float y2 = ((int) motionEvent.getY()) - this.c;
-                    this.a.addMovement(motionEvent);
-                    if (this.e && !this.f && y2 > 0.0f && y2 / 3.0f > Math.abs(abs) && Math.abs(y2) >= this.E) {
-                        this.c = (int) motionEvent.getY();
-                        this.e = false;
-                        this.f = true;
-                        requestDisallowInterceptTouchEvent(true);
-                    } else if (this.f) {
-                        float translationY2 = g29Var.getTranslationY() + y2;
-                        if (translationY2 >= 0.0f) {
-                            f = translationY2;
-                        }
-                        g29Var.setTranslationY(f);
-                        this.c = (int) motionEvent.getY();
-                    }
-                } else if (motionEvent == null || (motionEvent.getPointerId(0) == this.d && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6))) {
-                    VelocityTracker velocityTracker2 = this.a;
-                    if (velocityTracker2 == null) {
-                        velocityTracker2 = VelocityTracker.obtain();
-                        this.a = velocityTracker2;
-                    }
-                    velocityTracker2.computeCurrentVelocity(1000);
-                    float translationY3 = g29Var.getTranslationY();
-                    if (!this.f && translationY3 == 0.0f) {
-                        this.e = false;
-                        this.f = false;
-                    } else {
-                        float xVelocity = this.a.getXVelocity();
-                        float yVelocity = this.a.getYVelocity();
-                        if ((g29Var.getTranslationY() < ol.a1(false, 0.8f) && (yVelocity < 3500.0f || Math.abs(yVelocity) < Math.abs(xVelocity))) || (yVelocity < 0.0f && Math.abs(yVelocity) >= 3500.0f)) {
-                            AnimatorSet animatorSet2 = new AnimatorSet();
-                            this.h = animatorSet2;
-                            animatorSet2.playTogether(ObjectAnimator.ofFloat(g29Var, View.TRANSLATION_Y, 0.0f));
-                            this.h.setDuration((int) ((Math.max(0.0f, translationY) / ol.a1(false, 0.8f)) * 150.0f));
-                            this.h.setInterpolator(j63.g);
-                            this.h.addListener(new j29(this, (byte) 0));
-                            ds7.e().k(ds7.j1, 512);
-                            this.h.start();
-                        } else {
-                            this.F = true;
-                            a();
-                        }
-                        this.f = false;
-                    }
-                    VelocityTracker velocityTracker3 = this.a;
-                    if (velocityTracker3 != null) {
-                        velocityTracker3.recycle();
-                        this.a = null;
-                    }
-                    this.d = -1;
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = l29Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    l29Var.s = null;
+                    return;
                 }
-            }
-            if ((!z && this.e) || this.f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void c(boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k29.c(boolean):void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.r) {
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public View getCustomView() {
-        return this.Q;
-    }
-
-    public boolean getRadiusSet() {
-        return this.M;
-    }
-
-    public float getValue() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k29.getValue():float");
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.r || b(motionEvent, true)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean r9, int r10, int r11, int r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k29.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        k29 k29Var;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        getRootView();
-        getWindowVisibleDisplayFrame(this.n);
-        setMeasuredDimension(size, size2);
-        g29 g29Var = this.w;
-        g29Var.measure(View.MeasureSpec.makeMeasureSpec((this.y << 1) + size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-        int childCount = getChildCount();
-        int i3 = 0;
-        while (i3 < childCount) {
-            View childAt = this.getChildAt(i3);
-            if (childAt.getVisibility() != 8 && childAt != g29Var) {
-                k29Var = this;
-                k29Var.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0, View.MeasureSpec.makeMeasureSpec(size2, 1073741824), 0);
-            } else {
-                k29Var = this;
-            }
-            i3++;
-            this = k29Var;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.r && !b(motionEvent, false)) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l29 l29Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = l29Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    l29Var.h = null;
+                }
+                es7.e().k(100, 512);
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = l29Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    l29Var.s = null;
+                    if (l29Var.x) {
+                        l29Var.setLayerType(0, null);
+                    }
+                }
+                es7.e().k(100, 512);
+                return;
+            default:
+                AnimatorSet animatorSet3 = l29Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    l29Var.s = null;
+                    pl.e3(new rj8(this, (byte) 23));
+                }
+                es7.e().k(100, 512);
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        if (this.e && !this.f) {
-            onTouchEvent(null);
-        }
-        super.requestDisallowInterceptTouchEvent(z);
     }
 }

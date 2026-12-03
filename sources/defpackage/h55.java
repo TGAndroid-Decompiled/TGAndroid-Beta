@@ -1,23 +1,17 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-public final class h55 {
-    public final int a;
-    public final long c;
-    public final int d;
-    public final WeakReference f;
-    public String g;
-    public boolean h;
-    public final long e = System.currentTimeMillis();
-    public final String b = Long.toHexString(Utilities.b.nextLong());
+import org.telegram.tgnet.RequestDelegate;
+public final class h55 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public h55(int i, long j, e eVar) {
-        this.a = i;
-        this.c = j;
-        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
-        this.f = new WeakReference(eVar);
+    public h55(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h55.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

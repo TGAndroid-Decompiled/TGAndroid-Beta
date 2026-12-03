@@ -2,15 +2,15 @@ package defpackage;
 
 import java.nio.ByteBuffer;
 public abstract class h2 extends z1 {
-    public static final fj4 c;
-    public static final fj4 d;
+    public static final gj4 c;
+    public static final gj4 d;
     public int a;
     public int b;
 
     static {
-        ua4 ua4Var = new ua4(h2.class, "AbstractFullBox.java");
-        c = ua4Var.e(ua4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
-        d = ua4Var.e(ua4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
+        va4 va4Var = new va4(h2.class, "AbstractFullBox.java");
+        c = va4Var.e(va4Var.d("setVersion", "com.googlecode.mp4parser.AbstractFullBox", "int", "version", "void"));
+        d = va4Var.e(va4Var.d("setFlags", "com.googlecode.mp4parser.AbstractFullBox", "int", "flags", "void"));
     }
 
     @Override
@@ -38,7 +38,7 @@ public abstract class h2 extends z1 {
     }
 
     public final void g(int i) {
-        cq1.r(ua4.c(d, this, this, new Integer(i)));
+        dq1.r(va4.c(d, this, this, new Integer(i)));
         this.b = i;
     }
 
@@ -48,7 +48,7 @@ public abstract class h2 extends z1 {
     }
 
     public final void h() {
-        cq1.r(ua4.c(c, this, this, new Integer(1)));
+        dq1.r(va4.c(c, this, this, new Integer(1)));
         this.a = 1;
     }
 

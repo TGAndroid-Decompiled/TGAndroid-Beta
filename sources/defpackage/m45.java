@@ -1,16 +1,8 @@
 package defpackage;
+public final class m45 extends Exception {
+    public final int a;
 
-import android.accounts.Account;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class m45 {
-    public HashSet a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public Account f;
-    public String g;
-    public HashMap h;
-    public String i;
+    public m45(int i) {
+        this.a = i;
+    }
 }

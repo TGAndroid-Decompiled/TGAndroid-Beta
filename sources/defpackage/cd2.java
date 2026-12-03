@@ -1,128 +1,13 @@
 package defpackage;
+public final class cd2 extends cn {
+    public final md2 p;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
-public final class cd2 extends OldVideoPlayerRewinder {
-    public final byte a;
-    public final Object b;
-
-    public cd2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public cd2(md2 md2Var) {
+        this.p = md2Var;
     }
 
     @Override
-    public final void onRewindCanceled() {
-        po4 po4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ld2 ld2Var = (ld2) obj;
-                ld2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                ld2Var.ec.d(false);
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.h1(obtain);
-                photoViewer.A1.d(false);
-                rj8 rj8Var = photoViewer.V8;
-                if (rj8Var != null && (po4Var = rj8Var.e) != null) {
-                    po4Var.I.d(false);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onRewindStart(boolean z) {
-        po4 po4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ld2 ld2Var = (ld2) obj;
-                skc skcVar = ld2Var.ec;
-                skcVar.n = new rfd(this);
-                skcVar.c(false);
-                ld2Var.ec.b(!z);
-                ld2Var.ec.d(true);
-                ld2Var.invalidate();
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.c(false);
-                boolean z2 = !z;
-                photoViewer.A1.b(z2);
-                photoViewer.A1.d(true);
-                photoViewer.f0.invalidate();
-                rj8 rj8Var = photoViewer.V8;
-                if (rj8Var != null && (po4Var = rj8Var.e) != null) {
-                    skc skcVar2 = po4Var.I;
-                    skcVar2.c(false);
-                    skcVar2.b(z2);
-                    skcVar2.d(true);
-                    no4 no4Var = po4Var.q;
-                    if (no4Var != null) {
-                        no4Var.invalidate();
-                    }
-                    ho4 ho4Var = po4Var.o;
-                    if (ho4Var != null) {
-                        ho4Var.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        po4 po4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ld2 ld2Var = (ld2) obj;
-                ld2Var.ec.e(Math.abs(j));
-                if (z) {
-                    ld2Var.T5.b0 = f;
-                    ld2Var.X3();
-                    return;
-                }
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.e(Math.abs(j));
-                if (z) {
-                    photoViewer.q3.h(false, f);
-                    photoViewer.r3.invalidate();
-                }
-                rj8 rj8Var = photoViewer.V8;
-                if (rj8Var != null && (po4Var = rj8Var.e) != null) {
-                    po4Var.I.e(0L);
-                    if (z) {
-                        po4Var.L = f;
-                        no4 no4Var = po4Var.q;
-                        if (no4Var != null) {
-                            no4Var.invalidate();
-                        }
-                        ho4 ho4Var = po4Var.o;
-                        if (ho4Var != null) {
-                            ho4Var.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void invalidateSelf() {
+        this.p.invalidate();
     }
 }

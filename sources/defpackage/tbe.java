@@ -27,7 +27,7 @@ public abstract class tbe {
                     i4 ^= i6 << 8;
                     i3 = i7 << 16;
                 } else {
-                    u95.g();
+                    w95.h();
                     return 0;
                 }
             } else {

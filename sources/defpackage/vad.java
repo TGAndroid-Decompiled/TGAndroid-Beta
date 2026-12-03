@@ -163,7 +163,7 @@ public abstract class vad extends sad implements List, RandomAccess, j$.util.Lis
             }
             return new tad(this, i);
         }
-        xt3.g(gaf.c(i, size, "index"));
+        yt3.g(gaf.c(i, size, "index"));
         return null;
     }
 }

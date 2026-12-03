@@ -1,229 +1,60 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.method.LinkMovementMethod;
-import android.text.style.AbsoluteSizeSpan;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public class frb extends FrameLayout implements otb {
-    public final uf1 a;
-    public final ja6 b;
-    public int c;
-    public Integer d;
-    public int e;
-    public int f;
-    public int h;
-    public boolean n;
-    public CharSequence r;
-    public final rtb s;
-    public int w;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class frb extends grb {
+    public Drawable E;
+    public int F;
+    public boolean G;
+    public final stb x;
+    public ColorDrawable y;
 
-    public frb(int i, rtb rtbVar, Context context) {
-        super(context);
-        int i2;
-        this.c = wtb.J6;
-        this.e = 10;
-        this.f = 17;
-        this.s = rtbVar;
-        ja6 ja6Var = new ja6(this);
-        this.b = ja6Var;
-        uf1 uf1Var = new uf1(this, context, ja6Var, rtbVar);
-        this.a = uf1Var;
-        uf1Var.setTextSize(1, 14.0f);
-        if (of6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        uf1Var.setGravity(i2);
-        uf1Var.setPadding(0, ol.M(10.0f), 0, ol.M(17.0f));
-        uf1Var.setMovementMethod(LinkMovementMethod.getInstance());
-        int i3 = wtb.B6;
-        uub.X(uf1Var, i3, rtbVar);
-        int v0 = wtb.v0(i3, rtbVar);
-        this.w = v0;
-        uf1Var.setEmojiColor(v0);
-        uub.G(uf1Var, this.c, rtbVar);
-        uf1Var.setImportantForAccessibility(2);
-        float f = i;
-        addView(uf1Var, sye.d(-1, -2.0f, (of6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        this.n = of6.a0;
-        setWillNotDraw(false);
+    public frb(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.x = stbVar;
     }
 
-    public final void c(ArrayList arrayList, boolean z) {
-        float f = 0.5f;
-        uf1 uf1Var = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(uf1Var, View.ALPHA, f));
-            return;
-        }
+    public void setBackground(boolean z) {
+        int i;
+        Context context = getContext();
         if (z) {
-            f = 1.0f;
-        }
-        uf1Var.setAlpha(f);
-    }
-
-    public int getFixedSize() {
-        return this.h;
-    }
-
-    public CharSequence getText() {
-        return this.a.getText();
-    }
-
-    public ma6 getTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        ja6 ja6Var = this.b;
-        if (ja6Var != null) {
-            canvas.save();
-            uf1 uf1Var = this.a;
-            canvas.translate(uf1Var.getLeft(), uf1Var.getTop());
-            if (ja6Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(TextView.class.getName());
-        accessibilityNodeInfo.setText(this.r);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.h;
-        if (i3 == -1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 1073741824);
-        } else if (i3 != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(this.h), 1073741824));
+            i = 2131231236;
         } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+            i = 2131231235;
         }
+        int i2 = wtb.b7;
+        stb stbVar = this.x;
+        Drawable V0 = wtb.V0(context, i, wtb.v0(i2, stbVar));
+        ColorDrawable colorDrawable = new ColorDrawable(wtb.v0(wtb.a7, stbVar));
+        this.y = colorDrawable;
+        this.E = V0;
+        qo2 qo2Var = new qo2(colorDrawable, V0, 0, 0);
+        qo2Var.x = true;
+        setBackground(qo2Var);
     }
 
-    public void setBottomPadding(int i) {
-        this.f = i;
-    }
-
-    public void setFixedSize(int i) {
-        this.h = i;
-    }
-
-    public void setLinkTextColorKey(int i) {
-        this.c = i;
-    }
-
-    public void setLinkTextRippleColor(Integer num) {
-        this.d = num;
-    }
-
-    public void setText(CharSequence charSequence) {
-        if (!TextUtils.equals(charSequence, this.r)) {
-            this.r = charSequence;
-            uf1 uf1Var = this.a;
-            if (charSequence == null) {
-                uf1Var.setPadding(0, ol.M(2.0f), 0, 0);
-            } else {
-                uf1Var.setPadding(0, ol.M(this.e), 0, ol.M(this.f));
+    @Override
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            stb stbVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(wtb.v0(wtb.a7, stbVar));
             }
-            SpannableString spannableString = null;
-            if (charSequence != null) {
-                int length = charSequence.length();
-                for (int i = 0; i < length - 1; i++) {
-                    if (charSequence.charAt(i) == '\n') {
-                        int i2 = i + 1;
-                        if (charSequence.charAt(i2) == '\n') {
-                            if (spannableString == null) {
-                                spannableString = new SpannableString(charSequence);
-                            }
-                            spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
-                        }
-                    }
+            if (this.E != null) {
+                int v0 = wtb.v0(wtb.b7, stbVar);
+                if (v0 != this.F || !this.G) {
+                    this.F = v0;
+                    this.G = true;
+                    this.E.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
                 }
             }
-            if (spannableString != null) {
-                charSequence = spannableString;
-            }
-            uf1Var.setText(charSequence);
-        }
-    }
-
-    public void setTextColor(int i) {
-        uf1 uf1Var = this.a;
-        ColorStateList linkTextColors = uf1Var.getLinkTextColors();
-        tub tubVar = uub.a;
-        uf1Var.setTag(2131296711, null);
-        uub.G(uf1Var, this.c, this.s);
-        if (linkTextColors != null) {
-            uf1Var.setLinkTextColor(linkTextColors);
-        }
-        uf1Var.setTextColor(i);
-    }
-
-    public void setTextColorByKey(int i) {
-        rtb rtbVar = this.s;
-        uf1 uf1Var = this.a;
-        uub.X(uf1Var, i, rtbVar);
-        uf1Var.setTag(Integer.valueOf(i));
-    }
-
-    public void setTextGravity(int i) {
-        this.a.setGravity(i);
-    }
-
-    public void setTopPadding(int i) {
-        this.e = i;
-    }
-
-    public void updateColors() {
-        try {
-            int v0 = wtb.v0(wtb.B6, this.s);
-            uf1 uf1Var = this.a;
-            if (uf1Var != null && v0 != this.w) {
-                this.w = v0;
-                uf1Var.setEmojiColor(v0);
-            }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
-    }
-
-    public void a() {
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b() {
-    }
-
-    public frb(Context context, rtb rtbVar) {
-        this(24, rtbVar, context);
-    }
-
-    public frb(Context context) {
-        this(24, null, context);
     }
 }

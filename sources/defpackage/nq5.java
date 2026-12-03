@@ -1,24 +1,29 @@
 package defpackage;
-public final class nq5 implements Runnable {
-    public final byte a;
-    public final oq5 b;
 
-    public nq5(oq5 oq5Var, byte b) {
-        this.a = b;
-        this.b = oq5Var;
+import android.os.SystemClock;
+public final class nq5 {
+    public final int a;
+    public final dr5 b;
+
+    public nq5(dr5 dr5Var, int i) {
+        this.b = dr5Var;
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        oq5 oq5Var = this.b;
-        switch (b) {
-            case 0:
-                oq5Var.e.Q(true);
-                return;
-            default:
-                oq5Var.e.Q(true);
-                return;
+    public final void a(hg4 hg4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = hg4Var.S;
+        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
+            return;
         }
+        hg4Var.S = elapsedRealtime;
+        final int i = this.a;
+        pl.e3(new Runnable() {
+            @Override
+            public final void run() {
+                es7.f(i).k(es7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+            }
+        });
     }
 }

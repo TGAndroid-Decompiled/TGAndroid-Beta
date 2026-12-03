@@ -39,9 +39,9 @@ public final class rvb extends AnimatorListenerAdapter {
                 mwbVar.K0 = null;
                 return;
             case 4:
-                hi1 hi1Var = mwbVar.j2;
-                if (hi1Var != null) {
-                    if (hi1Var.getParent() != null) {
+                ii1 ii1Var = mwbVar.j2;
+                if (ii1Var != null) {
+                    if (ii1Var.getParent() != null) {
                         ((ViewGroup) mwbVar.j2.getParent()).removeView(mwbVar.j2);
                     }
                     mwbVar.j2 = null;

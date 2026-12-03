@@ -1,15 +1,26 @@
 package defpackage;
-public final class xv5 extends d6 {
-    public final byte a;
-    public final Object b;
 
-    public xv5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import java.io.IOException;
+public class xv5 extends IOException {
+    public boolean a;
+
+    public static xv5 a() {
+        return new IOException("Protocol message had invalid UTF-8.");
     }
 
-    @Override
-    public final void b(int r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xv5.b(int):void");
+    public static wv5 b() {
+        return new IOException("Protocol message tag had invalid wire type.");
+    }
+
+    public static xv5 c() {
+        return new IOException("CodedInputStream encountered a malformed varint.");
+    }
+
+    public static xv5 d() {
+        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static xv5 e() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 }

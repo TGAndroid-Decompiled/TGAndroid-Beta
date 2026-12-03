@@ -1,5 +1,6 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class ir5 extends BitmapDrawable {
+import org.telegram.messenger.ImageReceiver;
+public abstract class ir5 {
+    public abstract void a(ImageReceiver imageReceiver);
 }

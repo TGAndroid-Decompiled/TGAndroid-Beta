@@ -9,7 +9,7 @@ public final class oub {
     public byte c;
     public float d;
     public WeakReference e;
-    public rtb f;
+    public stb f;
     public int g;
     public PorterDuff.Mode h;
     public PorterDuffColorFilter i;
@@ -33,35 +33,35 @@ public final class oub {
         int i2 = this.b;
         byte b = this.c;
         float f = this.d;
-        rtb rtbVar = this.f;
-        if (rtbVar == null) {
+        stb stbVar = this.f;
+        if (stbVar == null) {
             WeakReference weakReference = this.e;
             if (weakReference != null) {
-                rtbVar = (rtb) weakReference.get();
+                stbVar = (stb) weakReference.get();
             } else {
-                rtbVar = null;
+                stbVar = null;
             }
         }
-        return uub.P(i, i2, b, f, rtbVar);
+        return uub.P(i, i2, b, f, stbVar);
     }
 
-    public final void c(int i, int i2, int i3, float f, rtb rtbVar) {
+    public final void c(int i, int i2, int i3, float f, stb stbVar) {
         this.a = i;
         this.b = i2;
         this.c = i3;
         this.d = f;
-        if (rtbVar == null) {
+        if (stbVar == null) {
             this.e = null;
             this.f = null;
             return;
         }
-        Class<?> cls = rtbVar.getClass();
+        Class<?> cls = stbVar.getClass();
         if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = new WeakReference(rtbVar);
+            this.e = new WeakReference(stbVar);
             this.f = null;
             return;
         }
         this.e = null;
-        this.f = rtbVar;
+        this.f = stbVar;
     }
 }

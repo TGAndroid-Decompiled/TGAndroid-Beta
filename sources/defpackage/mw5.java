@@ -1,23 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class mw5 extends f96 {
-    public final rw5 N;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class mw5 extends ClickableSpan {
+    public final ly0[] a;
+    public final TLRPC.TL_chatInviteImporter b;
 
-    public mw5(rw5 rw5Var, Context context, e eVar, ky0 ky0Var, boolean z) {
-        super(context, eVar, ky0Var, false, z);
-        this.N = rw5Var;
+    public mw5(ly0[] ly0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = ly0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
     @Override
-    public final void e(SpannableStringBuilder spannableStringBuilder) {
-        ww5 ww5Var = this.N.c;
-        by0 by0Var = ww5Var.c;
-        int i = ww5.d2;
-        t31 Q = new b41(by0Var, ww5Var.H0).Q(2131624029, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ProfileActivity.Q2(this.b.user_id));
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

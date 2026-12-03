@@ -1,45 +1,43 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-public abstract class n54 {
-    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
-    public static final Charset b = StandardCharsets.ISO_8859_1;
+import java.util.Arrays;
+public final class n54 {
+    public final r54 a;
+    public final byte[] b;
 
-    public static void a(java.lang.String r8, defpackage.uk7 r9, defpackage.ok0 r10, java.nio.charset.Charset r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n54.a(java.lang.String, uk7, ok0, java.nio.charset.Charset):void");
-    }
-
-    public static defpackage.a8c b(java.lang.String r27, defpackage.t64 r28, java.util.AbstractMap r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n54.b(java.lang.String, t64, java.util.AbstractMap):a8c");
-    }
-
-    public static boolean c(String str) {
-        byte[] bytes = str.getBytes(xib.b);
-        int length = bytes.length;
-        if (length % 2 != 0) {
-            return false;
-        }
-        for (int i = 0; i < length; i += 2) {
-            int i2 = bytes[i] & 255;
-            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
-                return false;
+    public n54(r54 r54Var, byte[] bArr) {
+        if (r54Var != null) {
+            if (bArr != null) {
+                this.a = r54Var;
+                this.b = bArr;
+                return;
             }
+            h7d.j("bytes is null");
+            throw null;
         }
-        return true;
+        h7d.j("encoding is null");
+        throw null;
     }
 
-    public static boolean d(int i, xjc xjcVar, t64 t64Var) {
-        int i2 = xjcVar.d;
-        cj0 cj0Var = xjcVar.c[t64Var.ordinal()];
-        byte b2 = cj0Var.a;
-        int i3 = 0;
-        for (wjc wjcVar : (wjc[]) cj0Var.b) {
-            i3 += wjcVar.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i2 - (i3 * b2) < (i + 7) / 8) {
+        if (!(obj instanceof n54)) {
             return false;
         }
-        return true;
+        n54 n54Var = (n54) obj;
+        if (!this.a.equals(n54Var.a)) {
+            return false;
+        }
+        return Arrays.equals(this.b, n54Var.b);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
+
+    public final String toString() {
+        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
     }
 }

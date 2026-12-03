@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wz implements Runnable {
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class wz implements View.OnClickListener {
     public final byte a;
-    public final Context b;
-    public final rtb c;
-    public final TL_stars.StarGift d;
+    public final yx0 b;
 
-    public wz(Context context, rtb rtbVar, TL_stars.StarGift starGift, byte b) {
+    public wz(yx0 yx0Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = rtbVar;
-        this.d = starGift;
+        this.b = yx0Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onClick(View view) {
+        byte b = this.a;
+        yx0 yx0Var = this.b;
+        switch (b) {
             case 0:
-                d00.W0(this.c, this.b, this.d);
+                yx0Var.run();
                 return;
             default:
-                d00.W0(this.c, this.b, this.d);
+                RectF rectF = ProfileActivity.a7;
+                yx0Var.run();
                 return;
         }
     }

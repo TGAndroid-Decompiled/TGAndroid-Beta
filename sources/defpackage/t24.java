@@ -1,26 +1,22 @@
 package defpackage;
-public final class t24 extends kp {
-    public final r44 c;
 
-    public t24(r44 r44Var) {
-        this.c = r44Var;
+import androidx.recyclerview.widget.RecyclerView;
+public final class t24 extends n95 {
+    public final s44 Q;
+
+    public t24(s44 s44Var) {
+        super(8);
+        this.Q = s44Var;
     }
 
     @Override
-    public final int i(int i) {
-        r44 r44Var = this.c;
-        b34 b34Var = r44Var.S;
-        s24 s24Var = r44Var.R;
-        rc9 adapter = r44Var.Q.getAdapter();
-        r34 r34Var = r44Var.T;
-        if (adapter == r34Var) {
-            int d = r34Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return s24Var.J;
-            }
-        } else if ((r44Var.e0 && i == 0) || i == b34Var.d || i == b34Var.c || i == b34Var.f || b34Var.r.indexOfKey(i) >= 0 || b34Var.w.indexOfKey(i) >= 0) {
-            return s24Var.J;
+    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+        try {
+            fy3 fy3Var = new fy3((byte) 2, recyclerView.getContext(), this);
+            fy3Var.a = i;
+            v0(fy3Var);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        return 1;
     }
 }

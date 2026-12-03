@@ -1,139 +1,97 @@
 package defpackage;
 
 import android.app.DownloadManager;
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Environment;
 import android.text.TextUtils;
 import android.util.Pair;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
 import org.json.JSONObject;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 public final class jq0 {
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public final Context a;
-    public final int b;
-    public final long c;
-    public final DownloadManager d;
-    public final ArrayList e = new ArrayList();
-    public iq0 f;
+    public Long a;
+    public final String b;
+    public final String c;
+    public File d;
+    public final String e;
+    public long f;
+    public long g;
+    public boolean h;
+    public boolean i;
+    public long j;
+    public boolean k;
+    public boolean l;
+    public final Runnable m = new f00(this, (byte) 22);
+    public final kq0 n;
 
-    public jq0(Context context, int i, long j) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = (DownloadManager) context.getSystemService("download");
-        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
-        if (stringSet != null) {
-            for (String str : stringSet) {
-                try {
-                    iq0 iq0Var = new iq0(this, new JSONObject(str));
-                    File file = iq0Var.d;
-                    if (file != null && file.exists()) {
-                        this.e.add(iq0Var);
-                    }
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                }
-            }
+    public jq0(kq0 kq0Var, String str, String str2) {
+        String x;
+        this.n = kq0Var;
+        this.b = str;
+        this.c = str2;
+        TLRPC.User X1 = ah7.s1(kq0Var.b).X1(Long.valueOf(kq0Var.c));
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
+        request.setTitle(mhc.r(X1));
+        if (TextUtils.isEmpty(str2)) {
+            x = "Downloading file...";
+        } else {
+            x = en4.x("Downloading ", str2, "...");
         }
+        request.setDescription(x);
+        request.setNotificationVisibility(0);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
+        this.a = Long.valueOf(kq0Var.d.enqueue(request));
     }
 
-    public static void a() {
-        Context context = a.b;
-        if (context == null) {
+    public final void a() {
+        kq0 kq0Var = this.n;
+        kq0Var.getClass();
+        this.i = true;
+        Long l = this.a;
+        if (l != null) {
+            kq0Var.d.remove(l.longValue());
+            this.a = null;
+        }
+        kq0Var.e.remove(this);
+        kq0Var.e();
+    }
+
+    public final Pair b() {
+        if (this.h) {
+            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
+        }
+        if (this.a != null && !this.i) {
+            if (System.currentTimeMillis() - this.j < 150) {
+                return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+            }
+            d();
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+    }
+
+    public final boolean c() {
+        if (!this.h && this.a != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq0.d():void");
+    }
+
+    public jq0(kq0 kq0Var, JSONObject jSONObject) {
+        this.n = kq0Var;
+        this.b = jSONObject.optString("url");
+        this.c = jSONObject.optString("file_name");
+        this.g = jSONObject.optLong("size");
+        this.h = jSONObject.optBoolean("done");
+        this.e = jSONObject.optString("mime");
+        String optString = jSONObject.optString("path");
+        if (TextUtils.isEmpty(optString)) {
             return;
         }
-        for (int i = 0; i < 4; i++) {
-            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
-        }
-        g.clear();
-    }
-
-    public static jq0 c(Context context, int i, long j) {
-        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
-        HashMap hashMap = g;
-        jq0 jq0Var = (jq0) hashMap.get(pair);
-        if (jq0Var == null) {
-            jq0 jq0Var2 = new jq0(context, i, j);
-            hashMap.put(pair, jq0Var2);
-            return jq0Var2;
-        }
-        return jq0Var;
-    }
-
-    public final void b(String str, String str2) {
-        iq0 d = d(str);
-        if (d != null) {
-            this.f = d;
-            d.k = true;
-            e();
-            return;
-        }
-        iq0 iq0Var = new iq0(this, str, str2);
-        this.f = iq0Var;
-        iq0Var.l = false;
-        this.e.add(iq0Var);
-        f();
-        e();
-    }
-
-    public final iq0 d(String str) {
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            iq0 iq0Var = (iq0) obj;
-            if (TextUtils.equals(iq0Var.b, str) && iq0Var.h) {
-                return iq0Var;
-            }
-        }
-        return null;
-    }
-
-    public final void e() {
-        ds7.f(this.b).k(ds7.L3, new Object[0]);
-    }
-
-    public final void f() {
-        String absolutePath;
-        int i = 0;
-        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
-        edit.clear();
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            iq0 iq0Var = (iq0) obj;
-            iq0Var.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", iq0Var.b);
-                jSONObject.put("file_name", iq0Var.c);
-                jSONObject.put("size", iq0Var.g);
-                File file = iq0Var.d;
-                if (file == null) {
-                    absolutePath = null;
-                } else {
-                    absolutePath = file.getAbsolutePath();
-                }
-                jSONObject.put("path", absolutePath);
-                jSONObject.put("done", iq0Var.h);
-                jSONObject.put("mime", iq0Var.e);
-            } catch (Exception e) {
-                ue4.g(e, true);
-            }
-            hashSet.add(jSONObject.toString());
-        }
-        edit.putStringSet(String.valueOf(this.c), hashSet);
-        edit.apply();
+        this.d = new File(optString);
     }
 }

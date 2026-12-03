@@ -1,53 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-public final class ce implements Runnable {
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class ce implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final pd b;
-    public final Context c;
+    public final Runnable b;
 
-    public ce(pd pdVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = pdVar;
+    public ce(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        pd pdVar = this.b;
-        Context context = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                if (pdVar != null) {
-                    pdVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
-                k11.u(context, of6.M0(2131752868, null));
                 return;
             case 1:
-                if (pdVar != null) {
-                    pdVar.dismiss();
-                }
-                k11.u(context, of6.M0(2131752868, null));
+                runnable.run();
+                return;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                runnable.run();
                 return;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        pdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        ue4.g(e, true);
-                        return;
-                    }
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
                 return;
         }
-    }
-
-    public ce(pd pdVar, Context context, byte b) {
-        this.a = b;
-        this.b = pdVar;
-        this.c = context;
     }
 }

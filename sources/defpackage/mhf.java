@@ -42,11 +42,11 @@ public abstract class mhf {
         } catch (Exception e) {
             String name = obj.getClass().getName();
             String hexString = Integer.toHexString(System.identityHashCode(obj));
-            String o = my6.o(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
+            String o = x07.o(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
             Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
             String name2 = e.getClass().getName();
             StringBuilder sb = new StringBuilder(o.length() + 8 + name2.length() + 1);
-            my6.u(sb, "<", o, " threw ", name2);
+            x07.u(sb, "<", o, " threw ", name2);
             sb.append(">");
             return sb.toString();
         }

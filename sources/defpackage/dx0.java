@@ -1,16 +1,13 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import org.telegram.messenger.NotificationRepeat;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
 import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-public final class dx0 implements Runnable {
+public final class dx0 implements RequestDelegate {
     public final byte a;
     public final int b;
 
@@ -20,98 +17,38 @@ public final class dx0 implements Runnable {
     }
 
     @Override
-    public final void run() {
-        File P0;
-        i7d i7dVar;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
         int i = this.b;
         switch (b) {
             case 0:
-                gw6.d0(i).H0(false, true, null);
+                pl.e3(new ex0(i, (byte) 0));
                 return;
             case 1:
-                ConnectionsManager.lambda$onUpdate$13(i);
+                String str = LaunchActivity.C1;
+                pl.e3(new z46(tLObject, i, (byte) 1));
                 return;
             case 2:
-                ConnectionsManager.lambda$onSessionCreated$14(i);
+                String str2 = LaunchActivity.C1;
+                pl.e3(new z46(tLObject, i, (byte) 0));
                 return;
             case 3:
-                ConnectionsManager.lambda$onLogout$16(i);
+                OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 4:
-                try {
-                    oj7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
-                    return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
-                }
+                pl.e3(new z46(i, tLObject));
+                return;
             case 5:
-                String str = LaunchActivity.C1;
-                a.F = true;
-                a.H = 0L;
-                if (VoIPService.getSharedInstance() == null) {
-                    yg7.s1(i).a4 = false;
-                    return;
-                }
+                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 return;
             case 6:
-                int i2 = NotificationRepeat.a;
-                eu7.l0.c(new rt7(eu7.n(i), (byte) 1));
-                return;
-            case 7:
-                OpusDred.lambda$prefetch$5(i);
-                return;
-            case 8:
-                OpusDred.lambda$prefetch$6(i);
-                return;
-            case 9:
-                OpusDred.download(i);
-                return;
-            case 10:
-                OpusDred.lambda$prefetch$3(i);
-                return;
-            case 11:
-                PushListenerController.lambda$processRemoteMessage$3(i);
-                return;
-            case 12:
-                PushListenerController.lambda$processRemoteMessage$4(i);
-                return;
-            case 13:
-                long j = i - 864000;
-                try {
-                    P0 = ol.P0();
-                } catch (Throwable th) {
-                    ue4.g(th, true);
-                }
-                if (P0 != null) {
-                    Utilities.clearDir(P0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = yg7.e1().edit();
-                    edit.putInt("lastLogsCheckTime", lka.G);
-                    edit.apply();
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    ah7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
                     return;
                 }
                 return;
-            case 14:
-                gw6.d0(i).D(5);
-                return;
-            case 15:
-                String n = cq1.n(i, "/");
-                b7d.y(n, b7d.b.keySet());
-                b7d.y(n, b7d.c.keySet());
-                b7d.y(n, b7d.d.keySet());
-                return;
             default:
-                b7d.y(i + "/", b7d.b.keySet());
-                for (x6d x6dVar : b7d.a.values()) {
-                    if (x6dVar.b == i && x6dVar.x.isEmpty() && (i7dVar = x6dVar.v) != null) {
-                        i7dVar.n();
-                        i7dVar.f = null;
-                        i7dVar.h = 0;
-                        i7dVar.j = 0;
-                        i7dVar.k = false;
-                    }
-                }
+                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
                 return;
         }
     }

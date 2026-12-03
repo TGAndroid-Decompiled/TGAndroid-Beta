@@ -1,79 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.credentials.CreateCredentialRequest;
-import android.credentials.CredentialManager;
-import android.credentials.CredentialOption;
-import android.credentials.GetCredentialRequest;
-import android.graphics.drawable.Icon;
-import android.os.Build;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
 import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.text.TextUtils;
-import java.util.concurrent.Executor;
-public final class x43 implements i43 {
-    public final CredentialManager a;
+import android.os.OutcomeReceiver;
+import android.util.Log;
+public final class x43 implements OutcomeReceiver {
+    public final byte a = 1;
+    public final f43 b;
 
-    public x43(Context context) {
-        context.getClass();
-        this.a = (CredentialManager) context.getSystemService("credential");
+    public x43(f43 f43Var, y43 y43Var) {
+        this.b = f43Var;
     }
 
-    @Override
-    public final boolean isAvailableOnDevice() {
-        if (Build.VERSION.SDK_INT >= 34 && this.a != null) {
-            return true;
+    public final void onError(Throwable th) {
+        byte b = this.a;
+        f43 f43Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((if9) f43Var).a(dke.a(createCredentialException.getMessage(), type));
+                return;
+            default:
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                f43Var.a(dke.b(getCredentialException.getMessage(), type2));
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final void onCreateCredential(Context context, y23 y23Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var) {
-        context.getClass();
-        hf9 hf9Var = (hf9) e43Var;
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            hf9Var.a(new r23("Your device doesn't support credential manager", (byte) 3));
-            return;
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        f43 f43Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((if9) f43Var).onResult(sle.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                return;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                f43Var.onResult(new ly4(jme.a(type, data2)));
+                return;
         }
-        w43 w43Var = new w43(hf9Var, (q33) y23Var, this);
-        credentialManager.getClass();
-        Bundle bundle = y23Var.a;
-        w23 w23Var = y23Var.c;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", w23Var.b);
-        String str = w23Var.c;
-        if (!TextUtils.isEmpty(str)) {
-            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
-        }
-        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, 2131230868));
-        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
-        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, y23Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
-        alwaysSendAppInfoToProvider.getClass();
-        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
-        build.getClass();
-        credentialManager.createCredential(context, build, cancellationSignal, executor, w43Var);
     }
 
-    @Override
-    public final void onGetCredential(Context context, iy4 iy4Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var) {
-        executor.getClass();
-        CredentialManager credentialManager = this.a;
-        if (credentialManager == null) {
-            e43Var.a(new fy4("Your device doesn't support credential manager", (byte) 3));
-            return;
-        }
-        w43 w43Var = new w43(e43Var, this);
-        credentialManager.getClass();
-        Bundle l = wt2.l("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
-        l.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", iy4Var.b);
-        l.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
-        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(l);
-        for (h43 h43Var : iy4Var.a) {
-            builder.addCredentialOption(new CredentialOption.Builder(h43Var.a, h43Var.b, h43Var.c).setIsSystemProviderRequired(false).setAllowedProviders(h43Var.d).build());
-        }
-        GetCredentialRequest build = builder.build();
-        build.getClass();
-        credentialManager.getCredential(context, build, cancellationSignal, executor, w43Var);
+    public x43(if9 if9Var, r33 r33Var, y43 y43Var) {
+        this.b = if9Var;
     }
 }

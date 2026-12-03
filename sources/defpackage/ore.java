@@ -6,7 +6,7 @@ import java.io.EOFException;
 import java.util.ArrayDeque;
 public final class ore implements Closeable {
     public final ByteArrayInputStream a;
-    public wjc b;
+    public xjc b;
     public final byte[] c = new byte[8];
     public final gxd d;
 
@@ -28,7 +28,7 @@ public final class ore implements Closeable {
             }
             return f;
         }
-        qkc.e("the maximum supported array length is 9223372036854775807");
+        rkc.e("the maximum supported array length is 9223372036854775807");
         return 0L;
     }
 
@@ -41,7 +41,7 @@ public final class ore implements Closeable {
         } else if (b == 32) {
             z = false;
         } else {
-            jnb.g(cn9.k((b >> 5) & 7, "expected major type 0 or 1 but found "));
+            knb.g(ep9.j((b >> 5) & 7, "expected major type 0 or 1 but found "));
             return 0L;
         }
         long f = f();
@@ -51,7 +51,7 @@ public final class ore implements Closeable {
             }
             return ~f;
         }
-        qkc.e("the maximum supported unsigned/negative integer is 9223372036854775807");
+        rkc.e("the maximum supported unsigned/negative integer is 9223372036854775807");
         return 0L;
     }
 
@@ -66,7 +66,7 @@ public final class ore implements Closeable {
             }
             return f;
         }
-        qkc.e("the maximum supported map length is 4611686018427387903L");
+        rkc.e("the maximum supported map length is 4611686018427387903L");
         return 0L;
     }
 
@@ -76,8 +76,8 @@ public final class ore implements Closeable {
         this.d.a();
     }
 
-    public final defpackage.wjc d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ore.d():wjc");
+    public final defpackage.xjc d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ore.d():xjc");
     }
 
     public final boolean e() {
@@ -88,18 +88,18 @@ public final class ore implements Closeable {
                 if (f == 21) {
                     return true;
                 }
-                jnb.g("expected FALSE or TRUE");
+                knb.g("expected FALSE or TRUE");
                 return false;
             }
             return false;
         }
-        jnb.g("expected simple value");
+        knb.g("expected simple value");
         return false;
     }
 
     public final long f() {
-        wjc wjcVar = this.b;
-        byte b = wjcVar.b;
+        xjc xjcVar = this.b;
+        byte b = xjcVar.b;
         if (b < 24) {
             long j = b;
             this.b = null;
@@ -123,7 +123,7 @@ public final class ore implements Closeable {
                 i(8, bArr);
                 return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
             } else {
-                xt3.e(z00.h(b, (wjcVar.a >> 5) & 7, "invalid additional information ", " for major type "));
+                yt3.e(a10.h(b, (xjcVar.a >> 5) & 7, "invalid additional information ", " for major type "));
                 return 0L;
             }
         }
@@ -135,7 +135,7 @@ public final class ore implements Closeable {
         if (b != 31) {
             return;
         }
-        jnb.g(cn9.k(b, "expected definite length but found "));
+        knb.g(ep9.j(b, "expected definite length but found "));
     }
 
     public final void h(byte b) {
@@ -144,7 +144,7 @@ public final class ore implements Closeable {
         if (b2 == b) {
             return;
         }
-        jnb.g(z00.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
+        knb.g(a10.h((b >> 5) & 7, (b2 >> 5) & 7, "expected major type ", " but found "));
     }
 
     public final void i(int i, byte[] bArr) {
@@ -172,7 +172,7 @@ public final class ore implements Closeable {
             }
             throw new EOFException();
         }
-        qkc.e("the maximum supported byte/text string length is 2147483647 bytes");
+        rkc.e("the maximum supported byte/text string length is 2147483647 bytes");
         return null;
     }
 }

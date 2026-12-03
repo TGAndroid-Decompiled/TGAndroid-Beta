@@ -1,8 +1,25 @@
 package defpackage;
-public abstract class s23 extends Exception {
-    public static final int a = 0;
+public final class s23 extends t23 {
+    public s23(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
+                return;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                return;
+            default:
+                return;
+        }
+    }
 
-    public s23(java.lang.CharSequence r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s23.<init>(java.lang.CharSequence, java.lang.String):void");
+    public s23(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        pf6.i("type must not be empty");
+        throw null;
     }
 }

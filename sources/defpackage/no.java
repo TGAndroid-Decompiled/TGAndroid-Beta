@@ -1,24 +1,12 @@
 package defpackage;
+public final class no {
+    public final nv5 a;
+    public final lo b;
+    public final String c;
 
-import com.google.android.gms.common.api.Status;
-public class no extends Exception {
-    @Deprecated
-    protected final Status mStatus;
-
-    public no(com.google.android.gms.common.api.Status r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.no.<init>(com.google.android.gms.common.api.Status):void");
-    }
-
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    public no(String str, nv5 nv5Var, lo loVar) {
+        this.c = str;
+        this.a = nv5Var;
+        this.b = loVar;
     }
 }

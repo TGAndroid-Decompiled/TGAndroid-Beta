@@ -1,31 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class tf2 implements lwb {
-    public final byte a;
-    public final w22 b;
-    public final bi1 c;
+import android.animation.ValueAnimator;
+public final class tf2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final qwb b;
+    public final float c;
+    public final boolean d;
+    public final fg2 e;
 
-    public tf2(w22 w22Var, bi1 bi1Var, byte b) {
-        this.a = b;
-        this.b = w22Var;
-        this.c = bi1Var;
+    public tf2(fg2 fg2Var, qwb qwbVar, float f, boolean z) {
+        this.e = fg2Var;
+        this.b = qwbVar;
+        this.c = f;
+        this.d = z;
     }
 
     @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        bi1 bi1Var = this.c;
-        w22 w22Var = this.b;
-        switch (b) {
-            case 0:
-                w22Var.d();
-                bi1Var.a(wallPaper);
-                return;
-            default:
-                w22Var.d();
-                bi1Var.a(wallPaper);
-                return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        fg2 fg2Var = this.e;
+        fg2Var.H1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
+        }
+        this.b.setRadius(this.c * floatValue);
+        if (!this.a && fg2Var.H1 > 0.5f) {
+            this.a = true;
         }
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface yb6 {
-    void invoke(Object obj);
+    void R(Object obj);
 }

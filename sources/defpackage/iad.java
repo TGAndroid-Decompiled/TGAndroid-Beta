@@ -17,7 +17,7 @@ public final class iad extends View {
     public AnimatorSet L;
     public had M;
     public boolean N;
-    public final s20 O;
+    public final t20 O;
     public final Drawable a;
     public final Drawable b;
     public final Drawable c;
@@ -35,7 +35,7 @@ public final class iad extends View {
     public iad(Context context) {
         super(context);
         this.N = true;
-        this.O = new s20(this);
+        this.O = new t20(this);
         this.a = context.getResources().getDrawable(2131232893);
         this.b = context.getResources().getDrawable(2131232894);
         this.c = context.getResources().getDrawable(2131232897);
@@ -57,7 +57,7 @@ public final class iad extends View {
         this.L = animatorSet2;
         animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.O, f));
         this.L.setDuration(180L);
-        this.L.addListener(new dyc(this, (byte) 5));
+        this.L.addListener(new eyc(this, (byte) 5));
         this.L.start();
         return true;
     }
@@ -85,35 +85,35 @@ public final class iad extends View {
             z = false;
         }
         if (z) {
-            this.h = ol.M(41.0f);
+            this.h = pl.M(41.0f);
             this.n = measuredHeight;
-            this.r = getMeasuredWidth() - ol.M(41.0f);
+            this.r = getMeasuredWidth() - pl.M(41.0f);
             this.s = measuredHeight;
-            this.w = ol.M(18.0f) + this.h;
+            this.w = pl.M(18.0f) + this.h;
             this.x = measuredHeight;
-            this.y = this.r - ol.M(18.0f);
+            this.y = this.r - pl.M(18.0f);
             this.E = measuredHeight;
         } else {
             this.h = measuredWidth;
-            this.n = ol.M(41.0f);
+            this.n = pl.M(41.0f);
             this.r = measuredWidth;
-            this.s = getMeasuredHeight() - ol.M(41.0f);
+            this.s = getMeasuredHeight() - pl.M(41.0f);
             this.w = measuredWidth;
-            this.x = ol.M(18.0f) + this.n;
+            this.x = pl.M(18.0f) + this.n;
             this.y = measuredWidth;
-            this.E = this.s - ol.M(18.0f);
+            this.E = this.s - pl.M(18.0f);
         }
-        int M = this.h - ol.M(7.0f);
-        int M2 = this.n - ol.M(7.0f);
-        int M3 = ol.M(7.0f) + this.h;
-        int M4 = ol.M(7.0f) + this.n;
+        int M = this.h - pl.M(7.0f);
+        int M2 = this.n - pl.M(7.0f);
+        int M3 = pl.M(7.0f) + this.h;
+        int M4 = pl.M(7.0f) + this.n;
         Drawable drawable2 = this.a;
         drawable2.setBounds(M, M2, M3, M4);
         drawable2.draw(canvas);
-        int M5 = this.r - ol.M(7.0f);
-        int M6 = this.s - ol.M(7.0f);
-        int M7 = ol.M(7.0f) + this.r;
-        int M8 = ol.M(7.0f) + this.s;
+        int M5 = this.r - pl.M(7.0f);
+        int M6 = this.s - pl.M(7.0f);
+        int M7 = pl.M(7.0f) + this.r;
+        int M8 = pl.M(7.0f) + this.s;
         Drawable drawable3 = this.b;
         drawable3.setBounds(M5, M6, M7, M8);
         drawable3.draw(canvas);
@@ -127,14 +127,14 @@ public final class iad extends View {
         Drawable drawable4 = this.c;
         Drawable drawable5 = this.d;
         if (z) {
-            drawable4.setBounds(i2, i4 - ol.M(3.0f), this.y, ol.M(3.0f) + this.x);
-            drawable5.setBounds(this.w, this.x - ol.M(3.0f), i5, ol.M(3.0f) + this.x);
+            drawable4.setBounds(i2, i4 - pl.M(3.0f), this.y, pl.M(3.0f) + this.x);
+            drawable5.setBounds(this.w, this.x - pl.M(3.0f), i5, pl.M(3.0f) + this.x);
         } else {
-            drawable4.setBounds(i4, 0, i3, ol.M(6.0f));
-            drawable5.setBounds(this.x, 0, i6, ol.M(6.0f));
+            drawable4.setBounds(i4, 0, i3, pl.M(6.0f));
+            drawable5.setBounds(this.x, 0, i6, pl.M(6.0f));
             canvas.save();
             canvas.rotate(90.0f);
-            canvas.translate(0.0f, (-this.w) - ol.M(3.0f));
+            canvas.translate(0.0f, (-this.w) - pl.M(3.0f));
         }
         drawable4.draw(canvas);
         drawable5.draw(canvas);

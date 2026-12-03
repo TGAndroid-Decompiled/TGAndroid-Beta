@@ -1,40 +1,212 @@
 package defpackage;
 
 import java.nio.ByteBuffer;
-public interface vta {
-    void a(int i, ByteBuffer byteBuffer);
+import java.nio.FloatBuffer;
+import java.util.Arrays;
+public final class vta implements wta {
+    public final float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public double e;
+    public double f;
+    public double g;
+    public final yta h;
 
-    void b(int i, ByteBuffer byteBuffer);
+    public vta(yta ytaVar) {
+        this.h = ytaVar;
+        int i = ytaVar.h;
+        this.a = new float[i];
+        int i2 = i * ytaVar.b;
+        this.b = new float[i2];
+        this.c = new float[i2];
+        this.d = new float[i2];
+    }
 
-    void c(int i, int i2);
+    @Override
+    public final void a(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.b;
+        yta ytaVar = this.h;
+        asFloatBuffer.get(fArr, ytaVar.j * ytaVar.b, i / 4);
+        byteBuffer.position(byteBuffer.position() + i);
+    }
 
-    void d(int i, int i2);
+    @Override
+    public final void b(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.c;
+        int i2 = this.h.b;
+        asFloatBuffer.put(fArr, 0, i * i2);
+        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
+    }
 
-    int e(int i, int i2, int i3);
+    @Override
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
+            this.b[i + i3] = 0.0f;
+        }
+    }
 
-    void f();
+    @Override
+    public final void d(int i, int i2) {
+        yta ytaVar = this.h;
+        int i3 = ytaVar.h / i2;
+        int i4 = ytaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            double d = 0.0d;
+            for (int i8 = 0; i8 < i5; i8++) {
+                d += this.b[(i7 * i5) + i6 + i8];
+            }
+            this.a[i7] = (float) (d / i5);
+        }
+    }
 
-    void flush();
+    @Override
+    public final int e(int i, int i2, int i3) {
+        return s(i, i2, i3, this.b);
+    }
 
-    Object g();
+    @Override
+    public final void f() {
+        this.g = this.e;
+    }
 
-    Object h();
+    @Override
+    public final void flush() {
+        this.g = 0.0d;
+        this.e = 0.0d;
+        this.f = 0.0d;
+    }
 
-    void i(int i);
+    @Override
+    public final Object g() {
+        return this.b;
+    }
 
-    boolean j();
+    @Override
+    public final Object h() {
+        return this.c;
+    }
 
-    void k(long j, int i, long j2);
+    @Override
+    public final void i(int i) {
+        this.c = r(this.h.k, i, this.c);
+    }
 
-    Object l();
+    @Override
+    public final boolean j() {
+        double d = this.e;
+        if (d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d) {
+            return true;
+        }
+        return false;
+    }
 
-    void m(int i, int i2, int i3, int i4, int i5);
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            yta ytaVar = this.h;
+            int i3 = ytaVar.b;
+            if (i2 < i3) {
+                float[] fArr = this.d;
+                int i4 = (i * i3) + i2;
+                float f = fArr[i4];
+                float f2 = fArr[i4 + i3];
+                int i5 = ytaVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (ytaVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                this.c[(ytaVar.k * i3) + i2] = ((((float) (j5 - j4)) * f2) + (((float) j4) * f)) / ((float) j5);
+                i2++;
+            } else {
+                return;
+            }
+        }
+    }
 
-    void n(int i);
+    @Override
+    public final Object l() {
+        return this.d;
+    }
 
-    int o();
+    @Override
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        float[] fArr = this.c;
+        float[] fArr2 = this.b;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
+        }
+    }
 
-    void p(int i);
+    @Override
+    public final void n(int i) {
+        this.d = r(this.h.l, i, this.d);
+    }
 
-    int q(int i, int i2);
+    @Override
+    public final int o() {
+        return 4;
+    }
+
+    @Override
+    public final void p(int i) {
+        this.b = r(this.h.j, i, this.b);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s(0, i, i2, this.a);
+    }
+
+    public final float[] r(int i, int i2, float[] fArr) {
+        int length = fArr.length;
+        int i3 = this.h.b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return fArr;
+        }
+        return Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(int i, int i2, int i3, float[] fArr) {
+        int i4 = this.h.b * i;
+        double d = 1.0d;
+        int i5 = 0;
+        double d2 = 0.0d;
+        int i6 = 255;
+        int i7 = i2;
+        while (i7 <= i3) {
+            double d3 = 0.0d;
+            for (int i8 = 0; i8 < i7; i8++) {
+                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
+            }
+            int i9 = i4;
+            double d4 = i7;
+            if (i5 * d3 < d * d4) {
+                i5 = i7;
+                d = d3;
+            }
+            if (i6 * d3 > d4 * d2) {
+                i6 = i7;
+                d2 = d3;
+            }
+            i7++;
+            i4 = i9;
+        }
+        this.e = d / i5;
+        this.f = d2 / i6;
+        return i5;
+    }
 }

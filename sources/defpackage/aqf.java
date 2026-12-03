@@ -15,11 +15,11 @@ public final class aqf implements krf {
                     try {
                         return (zrf) cqf.k(cls.asSubclass(cqf.class)).h(3, null);
                     } catch (Exception e) {
-                        qkc.f("Unable to get message info for ".concat(cls.getName()), e);
+                        rkc.f("Unable to get message info for ".concat(cls.getName()), e);
                         return null;
                     }
                 }
-                nf6.i("Unsupported message type: ".concat(cls.getName()));
+                pf6.i("Unsupported message type: ".concat(cls.getName()));
                 return null;
             default:
                 throw new IllegalStateException("This should never be called.");

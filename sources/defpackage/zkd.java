@@ -8,13 +8,13 @@ import org.json.JSONException;
 import org.json.JSONObject;
 public final class zkd extends yod {
     public final byte r;
-    public final ef9 s;
+    public final ff9 s;
     public final Object t;
 
-    public zkd(ef9 ef9Var, int[] iArr) {
-        super(ef9Var, true);
+    public zkd(ff9 ff9Var, int[] iArr) {
+        super(ff9Var, true);
         this.r = (byte) 0;
-        this.s = ef9Var;
+        this.s = ff9Var;
         this.t = iArr;
     }
 
@@ -22,10 +22,10 @@ public final class zkd extends yod {
     public final void n() {
         byte b = this.r;
         Object obj = this.t;
-        ef9 ef9Var = this.s;
+        ff9 ff9Var = this.s;
         switch (b) {
             case 0:
-                jkd jkdVar = ef9Var.c;
+                jkd jkdVar = ff9Var.c;
                 qkd o = o();
                 int[] iArr = (int[]) obj;
                 jkdVar.getClass();
@@ -46,37 +46,37 @@ public final class zkd extends yod {
                 jkdVar.s.a(l, o);
                 return;
             case 1:
-                jkd jkdVar2 = ef9Var.c;
+                jkd jkdVar2 = ff9Var.c;
                 qkd o2 = o();
-                gx6 gx6Var = (gx6) obj;
+                ix6 ix6Var = (ix6) obj;
                 jkdVar2.getClass();
-                MediaInfo mediaInfo = gx6Var.a;
-                zx6 zx6Var = gx6Var.b;
-                if (mediaInfo == null && zx6Var == null) {
-                    nf6.i("MediaInfo and MediaQueueData should not be both null");
+                MediaInfo mediaInfo = ix6Var.a;
+                by6 by6Var = ix6Var.b;
+                if (mediaInfo == null && by6Var == null) {
+                    pf6.i("MediaInfo and MediaQueueData should not be both null");
                     return;
                 }
-                long[] jArr = gx6Var.f;
+                long[] jArr = ix6Var.f;
                 JSONObject jSONObject2 = new JSONObject();
                 try {
-                    MediaInfo mediaInfo2 = gx6Var.a;
+                    MediaInfo mediaInfo2 = ix6Var.a;
                     if (mediaInfo2 != null) {
                         jSONObject2.put("media", mediaInfo2.b());
                     }
-                    if (zx6Var != null) {
-                        jSONObject2.put("queueData", zx6Var.b());
+                    if (by6Var != null) {
+                        jSONObject2.put("queueData", by6Var.b());
                     }
-                    jSONObject2.putOpt("autoplay", gx6Var.c);
-                    long j = gx6Var.d;
+                    jSONObject2.putOpt("autoplay", ix6Var.c);
+                    long j = ix6Var.d;
                     if (j != -1) {
-                        Pattern pattern = qe1.a;
+                        Pattern pattern = re1.a;
                         jSONObject2.put("currentTime", j / 1000.0d);
                     }
-                    jSONObject2.put("playbackRate", gx6Var.e);
-                    jSONObject2.putOpt("credentials", gx6Var.r);
-                    jSONObject2.putOpt("credentialsType", gx6Var.s);
-                    jSONObject2.putOpt("atvCredentials", gx6Var.w);
-                    jSONObject2.putOpt("atvCredentialsType", gx6Var.x);
+                    jSONObject2.put("playbackRate", ix6Var.e);
+                    jSONObject2.putOpt("credentials", ix6Var.r);
+                    jSONObject2.putOpt("credentialsType", ix6Var.s);
+                    jSONObject2.putOpt("atvCredentials", ix6Var.w);
+                    jSONObject2.putOpt("atvCredentialsType", ix6Var.x);
                     if (jArr != null) {
                         JSONArray jSONArray2 = new JSONArray();
                         for (int i2 = 0; i2 < jArr.length; i2++) {
@@ -84,11 +84,11 @@ public final class zkd extends yod {
                         }
                         jSONObject2.put("activeTrackIds", jSONArray2);
                     }
-                    jSONObject2.putOpt("customData", gx6Var.n);
-                    jSONObject2.put("requestId", gx6Var.y);
+                    jSONObject2.putOpt("customData", ix6Var.n);
+                    jSONObject2.put("requestId", ix6Var.y);
                 } catch (JSONException e) {
-                    ii6 ii6Var = gx6.E;
-                    Log.e(ii6Var.a, ii6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
+                    ki6 ki6Var = ix6.E;
+                    Log.e(ki6Var.a, ki6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
                     jSONObject2 = new JSONObject();
                 }
                 long l2 = jkdVar2.l();
@@ -101,31 +101,31 @@ public final class zkd extends yod {
                 jkdVar2.j.a(l2, o2);
                 return;
             default:
-                jkd jkdVar3 = ef9Var.c;
+                jkd jkdVar3 = ff9Var.c;
                 qkd o3 = o();
                 jkdVar3.getClass();
                 JSONObject jSONObject3 = new JSONObject();
                 long l3 = jkdVar3.l();
-                long j2 = ((o07) obj).a;
+                long j2 = ((p07) obj).a;
                 try {
                     jSONObject3.put("requestId", l3);
                     jSONObject3.put("type", "SEEK");
                     jSONObject3.put("mediaSessionId", jkdVar3.p());
-                    Pattern pattern2 = qe1.a;
+                    Pattern pattern2 = re1.a;
                     jSONObject3.put("currentTime", j2 / 1000.0d);
                 } catch (JSONException unused3) {
                 }
                 jkdVar3.n(l3, jSONObject3.toString());
                 jkdVar3.g = Long.valueOf(j2);
-                jkdVar3.m.a(l3, new pib(jkdVar3, o3, (byte) 13));
+                jkdVar3.m.a(l3, new qib(jkdVar3, o3, (byte) 13));
                 return;
         }
     }
 
-    public zkd(ef9 ef9Var, Object obj, byte b) {
-        super(ef9Var, false);
+    public zkd(ff9 ff9Var, Object obj, byte b) {
+        super(ff9Var, false);
         this.r = b;
-        this.s = ef9Var;
+        this.s = ff9Var;
         this.t = obj;
     }
 }

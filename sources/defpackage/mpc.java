@@ -1,89 +1,157 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class mpc extends FrameLayout {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
+import android.view.animation.LinearInterpolator;
+import java.util.ArrayList;
+public final class mpc {
+    public final rp a;
+    public final rp b;
+    public rp c;
+    public rp d;
     public boolean e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public final Paint j;
+    public final Paint k;
+    public final Paint l;
+    public final ArrayList m;
 
-    public mpc(Context context) {
-        super(context);
-        this.d = 68;
-        this.e = true;
+    public mpc() {
+        rp rpVar = new rp(80, 80);
+        this.a = rpVar;
+        rp rpVar2 = new rp(80, 80);
+        this.b = rpVar2;
+        this.f = 0;
+        this.g = 0;
+        Paint paint = new Paint(1);
+        this.j = paint;
+        Paint paint2 = new Paint(1);
+        this.k = paint2;
+        Paint paint3 = new Paint(1);
+        this.l = paint3;
+        this.m = new ArrayList();
+        rpVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        rpVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        paint.setColor(-1);
+        paint.setAlpha(35);
+        paint2.setColor(-16777216);
+        paint2.setAlpha(102);
+        paint3.setColor(-16777216);
+        paint3.setAlpha(35);
+        ((Paint) rpVar2.a).setAlpha(180);
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return false;
+    public final void a(View view) {
+        this.m.add(view);
+    }
+
+    public final Paint b() {
+        if (this.i) {
+            return this.k;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return (Paint) this.b.a;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i6 = 0; i6 < getChildCount(); i6++) {
-                View childAt = getChildAt(i6);
-                if (childAt.getVisibility() != 8) {
-                    int i7 = this.c;
-                    childAt.layout(childCount + i7, 0, childAt.getMeasuredWidth() + i7 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+    }
+
+    public final void d(float f, float f2) {
+        float f3 = this.g * 1.12f;
+        rp rpVar = this.b;
+        float f4 = -f;
+        float f5 = -f2;
+        rpVar.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) rpVar.c).getHeight(), this.h);
+        this.d.j(f4, f5, this.f - f, this.g - f2);
+    }
+
+    public final void e(boolean z) {
+        if (this.i && !z) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final mpc b;
+
+                {
+                    this.b = this;
                 }
-            }
-            return;
-        }
-        if (this.a > 0) {
-            i5 = (getMeasuredWidth() - this.b) / (this.a - 1);
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    mpc mpcVar = this.b;
+                    mpcVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            mpcVar.l.setAlpha(i);
+                            mpcVar.k.setAlpha((int) (floatValue * 102.0f));
+                            mpcVar.j.setAlpha(i);
+                            mpcVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) mpcVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) mpcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            mpcVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat.setInterpolator(new LinearInterpolator());
+            ofFloat.setDuration(80L);
+            ofFloat.addListener(new kfb(this, (byte) 19));
+            ofFloat.start();
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final mpc b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    mpc mpcVar = this.b;
+                    mpcVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            mpcVar.l.setAlpha(i);
+                            mpcVar.k.setAlpha((int) (floatValue * 102.0f));
+                            mpcVar.j.setAlpha(i);
+                            mpcVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) mpcVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) mpcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            mpcVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat2.setInterpolator(new LinearInterpolator());
+            ofFloat2.setStartDelay(80L);
+            ofFloat2.setDuration(80L);
+            ofFloat2.start();
         } else {
-            i5 = 0;
+            this.i = z;
         }
-        int i8 = 0;
-        for (int i9 = 0; i9 < getChildCount(); i9++) {
-            View childAt2 = getChildAt(i9);
-            if (childAt2.getVisibility() != 8) {
-                int i10 = i8 * i5;
-                childAt2.layout(i10, 0, childAt2.getMeasuredWidth() + i10, childAt2.getMeasuredHeight());
-                i8++;
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
-            }
-        }
-        this.b = ol.M(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, 1073741824), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
-                }
-            }
-        }
-        setMeasuredDimension(size, Math.max(i4, ol.M(80.0f)));
-    }
-
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
+        c();
     }
 }

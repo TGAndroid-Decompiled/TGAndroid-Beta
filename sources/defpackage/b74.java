@@ -1,21 +1,59 @@
 package defpackage;
-public final class b74 extends d74 {
-    public final vb1 c;
-    public final f74 d;
+public abstract class b74 extends nz2 {
+    public static final int f = 0;
+    public long c;
+    public boolean d;
+    public xs e;
 
-    public b74(f74 f74Var, long j, vb1 vb1Var) {
-        super(j);
-        this.d = f74Var;
-        this.c = vb1Var;
+    public final void f(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        long j3 = j2 - j;
+        this.c = j3;
+        if (j3 <= 0 && this.d) {
+            shutdown();
+        }
     }
 
-    @Override
-    public final void run() {
-        this.c.C(this.d);
+    public final void g(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        this.c = j + j2;
+        if (!z) {
+            this.d = true;
+        }
     }
 
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
+    public abstract long h();
+
+    public final boolean i() {
+        Object removeFirst;
+        xs xsVar = this.e;
+        if (xsVar == null) {
+            return false;
+        }
+        if (xsVar.isEmpty()) {
+            removeFirst = null;
+        } else {
+            removeFirst = xsVar.removeFirst();
+        }
+        cr3 cr3Var = (cr3) removeFirst;
+        if (cr3Var == null) {
+            return false;
+        }
+        cr3Var.run();
+        return true;
     }
+
+    public abstract void shutdown();
 }

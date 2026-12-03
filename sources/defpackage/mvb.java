@@ -21,13 +21,13 @@ public final class mvb implements View.OnClickListener {
             case 0:
                 mwbVar.H0.setRotation(this.b);
                 this.b -= 45;
-                mwbVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(j63.g).start();
+                mwbVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(k63.g).start();
                 cwb[] cwbVarArr = mwbVar.y0;
                 cwb cwbVar = cwbVarArr[0];
                 if (cwbVar != null) {
                     Drawable background = cwbVar.getBackground();
-                    if (background instanceof ml7) {
-                        ((ml7) background).x(false);
+                    if (background instanceof nl7) {
+                        ((nl7) background).x(false);
                     } else {
                         utb utbVar = mwbVar.w;
                         if (mwbVar.b == 2) {
@@ -56,22 +56,22 @@ public final class mvb implements View.OnClickListener {
                 cwb cwbVar2 = cwbVarArr[1];
                 if (cwbVar2 != null) {
                     Drawable background2 = cwbVar2.getBackground();
-                    if (background2 instanceof ml7) {
-                        ((ml7) background2).x(false);
+                    if (background2 instanceof nl7) {
+                        ((nl7) background2).x(false);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                jtb jtbVar = mwbVar.T;
+                ktb ktbVar = mwbVar.T;
                 mwbVar.I0.setRotation(this.b);
                 this.b -= 45;
-                mwbVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(j63.g).start();
+                mwbVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(k63.g).start();
                 utb utbVar2 = mwbVar.w;
                 if (utbVar2.i) {
-                    if (jtbVar.j() != null) {
-                        jtbVar.j().x(false);
+                    if (ktbVar.j() != null) {
+                        ktbVar.j().x(false);
                         return;
                     }
                     return;

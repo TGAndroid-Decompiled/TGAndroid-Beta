@@ -1,31 +1,26 @@
 package defpackage;
 public final class i10 {
-    public static final i10 d = new Object().a();
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
+    public boolean a;
+    public boolean b;
+    public boolean c;
 
-    public i10(h10 h10Var) {
-        this.a = h10Var.a;
-        this.b = h10Var.b;
-        this.c = h10Var.c;
+    public i10() {
+        this.a = false;
+        this.b = false;
+        this.c = false;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && i10.class == obj.getClass()) {
-                i10 i10Var = (i10) obj;
-                if (this.a == i10Var.a && this.b == i10Var.b && this.c == i10Var.c) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final j10 a() {
+        if (!this.a && (this.b || this.c)) {
+            knb.g("Secondary offload attribute fields are true but primary isFormatSupported is false");
+            return null;
         }
-        return true;
+        return new j10(this);
     }
 
-    public final int hashCode() {
-        return ((this.a ? 1 : 0) << 2) + ((this.b ? 1 : 0) << 1) + (this.c ? 1 : 0);
+    public i10(boolean z, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 }

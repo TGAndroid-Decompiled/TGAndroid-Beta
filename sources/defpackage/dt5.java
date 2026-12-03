@@ -1,9 +1,8 @@
 package defpackage;
-public final class dt5 extends el0 {
-    public String g;
+public final class dt5 {
+    public final ct5 a;
 
-    @Override
-    public final void a(axd axdVar) {
-        axdVar.j(this);
+    public dt5(ct5 ct5Var) {
+        this.a = ct5Var;
     }
 }

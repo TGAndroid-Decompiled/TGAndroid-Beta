@@ -1,35 +1,29 @@
 package defpackage;
-public enum p1c extends p2c {
+public enum p1c extends q2c {
     public p1c() {
-        super("CommentEndDash", 47);
+        super("Comment", 46);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        pzb pzbVar = zzbVar.n;
-        char d = jl1Var.d();
-        o1c o1cVar = p2c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != 65535) {
-                    StringBuilder sb = pzbVar.e;
-                    sb.append('-');
-                    sb.append(d);
-                    zzbVar.c = o1cVar;
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        pzb pzbVar = a0cVar.n;
+        char i = kl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    pzbVar.e.append(kl1Var.g('-', 0));
                     return;
                 }
-                zzbVar.l(this);
-                zzbVar.i();
-                zzbVar.c = p2c.a;
+                a0cVar.l(this);
+                a0cVar.i();
+                a0cVar.c = q2c.a;
                 return;
             }
-            zzbVar.c = p2c.m0;
+            a0cVar.a(q2c.l0);
             return;
         }
-        zzbVar.m(this);
-        StringBuilder sb2 = pzbVar.e;
-        sb2.append('-');
-        sb2.append((char) 65533);
-        zzbVar.c = o1cVar;
+        a0cVar.m(this);
+        kl1Var.a();
+        pzbVar.e.append((char) 65533);
     }
 }

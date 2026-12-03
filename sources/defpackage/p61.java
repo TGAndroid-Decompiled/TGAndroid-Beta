@@ -1,49 +1,54 @@
 package defpackage;
 
-import android.os.Process;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 public final class p61 {
-    public static final String b = yo2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
+    public static final String c;
+    public static final Set d;
+    public static final p61 e;
+    public static final p61 f;
     public final String a;
+    public final String b;
 
-    public p61() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = yo2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    static {
+        String a = z5f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        c = a;
+        String a2 = z5f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = z5f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new r54("proto"), new r54("json"))));
+        e = new p61(a, null);
+        f = new p61(a2, a3);
     }
 
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
+    public p61(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public final String toString() {
-        return this.a;
+    public static p61 a(byte[] bArr) {
+        String str = new String(bArr, Charset.forName("UTF-8"));
+        String str2 = null;
+        if (str.startsWith("1$")) {
+            String[] split = str.substring(2).split("\\Q\\\\E", 2);
+            if (split.length == 2) {
+                String str3 = split[0];
+                if (!str3.isEmpty()) {
+                    String str4 = split[1];
+                    if (!str4.isEmpty()) {
+                        str2 = str4;
+                    }
+                    return new p61(str3, str2);
+                }
+                pf6.i("Missing endpoint in CCTDestination extras");
+                return null;
+            }
+            pf6.i("Extra is not a valid encoded LegacyFlgDestination");
+            return null;
+        }
+        pf6.i("Version marker missing from extras");
+        return null;
     }
 }

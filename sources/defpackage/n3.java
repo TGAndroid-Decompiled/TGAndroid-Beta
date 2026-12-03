@@ -94,7 +94,7 @@ public abstract class n3 implements Map.Entry {
             case 1:
                 return getKey() + "=" + getValue();
             default:
-                return ig4.y(String.valueOf(getKey()), "=", String.valueOf(getValue()));
+                return en4.x(String.valueOf(getKey()), "=", String.valueOf(getValue()));
         }
     }
 }

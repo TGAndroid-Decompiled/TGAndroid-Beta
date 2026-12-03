@@ -1,160 +1,152 @@
 package defpackage;
 
-import android.content.Context;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.provider.MediaStore;
-import android.text.TextUtils;
+import android.os.Handler;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.TreeSet;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 public final class g47 {
-    public final Context a;
-    public final String b;
+    public final ol8 a;
+    public final lc3 b;
+    public final e94 f;
+    public final ec3 i;
+    public final tmb j;
+    public boolean l;
+    public gqa k = new gqa();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    public g47(Context context) {
-        String str;
-        if (Build.VERSION.SDK_INT > 28) {
-            str = "date_modified";
-        } else {
-            str = "datetaken";
-        }
-        this.b = str;
-        this.a = context;
+    public g47(e94 e94Var, ec3 ec3Var, tmb tmbVar, ol8 ol8Var, lc3 lc3Var) {
+        this.a = ol8Var;
+        this.b = lc3Var;
+        this.f = e94Var;
+        this.i = ec3Var;
+        this.j = tmbVar;
     }
 
-    public final long[] a(Uri uri, boolean z) {
-        long j;
-        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
-        try {
-            if (query != null) {
-                int count = query.getCount();
-                long[] jArr = new long[count];
-                int i = 0;
-                while (query.moveToNext() && i < count) {
-                    int i2 = i + 1;
-                    int i3 = query.getInt(0);
-                    if (z) {
-                        j = 4294967296L;
+    public final wxb a(int i, ArrayList arrayList, gqa gqaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = gqaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                f47 f47Var = (f47) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    f47 f47Var2 = (f47) arrayList2.get(i2 - 1);
+                    f47Var.d = f47Var2.a.o.e.o() + f47Var2.d;
+                    f47Var.e = false;
+                    f47Var.c.clear();
+                } else {
+                    f47Var.d = 0;
+                    f47Var.e = false;
+                    f47Var.c.clear();
+                }
+                int o = f47Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((f47) arrayList2.get(i3)).d += o;
+                }
+                arrayList2.add(i2, f47Var);
+                this.e.put(f47Var.b, f47Var);
+                if (this.l) {
+                    e(f47Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(f47Var);
                     } else {
-                        j = 0;
-                    }
-                    jArr[i] = j | (i3 & 4294967295L);
-                    i = i2;
-                }
-                if (i != count) {
-                    jArr = Arrays.copyOf(jArr, i);
-                }
-                query.close();
-                return jArr;
-            }
-            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-        } catch (Throwable th) {
-            if (query != null) {
-                try {
-                    query.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-            }
-            throw th;
-        }
-    }
-
-    public final no3 b(String str, String[] strArr) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
-        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
-        return new no3((dw4[]) arrayList.toArray(new dw4[0]), (dw4[]) arrayList2.toArray(new dw4[0]), hashMap, (byte) 5);
-    }
-
-    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        String str2 = this.b;
-        int i5 = 8;
-        int i6 = 7;
-        int i7 = 6;
-        int i8 = 4;
-        int i9 = 2;
-        int i10 = 5;
-        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
-        try {
-            if (query != null) {
-                arrayList.ensureCapacity(arrayList.size() + query.getCount());
-                while (query.moveToNext()) {
-                    String string = query.getString(3);
-                    if (!TextUtils.isEmpty(string)) {
-                        int i11 = query.getInt(1);
-                        if (!hashMap.containsKey(Integer.valueOf(i11))) {
-                            i = i9;
-                            hashMap.put(Integer.valueOf(i11), query.getString(i));
-                        } else {
-                            i = i9;
+                        e47 e47Var = (e47) this.g.get(f47Var);
+                        if (e47Var != null) {
+                            e47Var.a.d(e47Var.b);
                         }
-                        int i12 = query.getInt(0);
-                        int i13 = i8;
-                        long j = query.getLong(i13);
-                        if (z) {
-                            i3 = 0;
-                            i2 = i10;
-                        } else {
-                            i2 = i10;
-                            i3 = query.getInt(i2);
-                        }
-                        if (z) {
-                            i4 = (int) (query.getLong(i2) / 1000);
-                        } else {
-                            i4 = 0;
-                        }
-                        int i14 = i7;
-                        int i15 = i6;
-                        int i16 = i5;
-                        arrayList.add(new dw4(i12, i11, i3, i4, query.getInt(i14), query.getInt(i15), j, query.getLong(i16), string, z));
-                        i8 = i13;
-                        i9 = i;
-                        i10 = i2;
-                        i7 = i14;
-                        i6 = i15;
-                        i5 = i16;
                     }
                 }
-                query.close();
-                return;
             }
-            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-        } catch (Throwable th) {
-            if (query != null) {
-                try {
-                    query.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
+        }
+        return b();
+    }
+
+    public final wxb b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return wxb.a;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            f47 f47Var = (f47) arrayList.get(i2);
+            f47Var.d = i;
+            i += f47Var.a.o.e.o();
+        }
+        return new xl8(arrayList, this.k);
+    }
+
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            f47 f47Var = (f47) it.next();
+            if (f47Var.c.isEmpty()) {
+                e47 e47Var = (e47) this.g.get(f47Var);
+                if (e47Var != null) {
+                    e47Var.a.d(e47Var.b);
                 }
+                it.remove();
             }
-            throw th;
         }
     }
 
-    public final dd4 d() {
-        if (Build.VERSION.SDK_INT >= 30) {
-            Context context = this.a;
-            TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
-            if (treeSet.size() != 1) {
-                return null;
-            }
-            String str = (String) treeSet.iterator().next();
-            long generation = MediaStore.getGeneration(context, str);
-            ?? obj = new Object();
-            obj.a = str + ":" + MediaStore.getVersion(context, str);
-            obj.b = generation;
-            return obj;
+    public final void d(f47 f47Var) {
+        if (f47Var.e && f47Var.c.isEmpty()) {
+            e47 e47Var = (e47) this.g.remove(f47Var);
+            e47Var.getClass();
+            d47 d47Var = e47Var.c;
+            qh0 qh0Var = e47Var.a;
+            qh0Var.p(e47Var.b);
+            qh0Var.s(d47Var);
+            qh0Var.r(d47Var);
+            this.h.remove(f47Var);
         }
-        return null;
+    }
+
+    public final void e(f47 f47Var) {
+        mp6 mp6Var = f47Var.a;
+        ?? r1 = new u37() {
+            @Override
+            public final void a(qh0 qh0Var, wxb wxbVar) {
+                tmb tmbVar = g47.this.f.h;
+                tmbVar.g(2);
+                tmbVar.h(22);
+            }
+        };
+        d47 d47Var = new d47(this, f47Var);
+        this.g.put(f47Var, new e47(mp6Var, r1, d47Var));
+        Handler handler = new Handler(hic.z(), null);
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = d47Var;
+        ((CopyOnWriteArrayList) mp6Var.c.d).add(obj);
+        Handler handler2 = new Handler(hic.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = mp6Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = d47Var;
+        copyOnWriteArrayList.add(obj2);
+        mp6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            f47 f47Var = (f47) arrayList.remove(i3);
+            this.e.remove(f47Var.b);
+            int i4 = -f47Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((f47) arrayList.get(i5)).d += i4;
+            }
+            f47Var.e = true;
+            if (this.l) {
+                d(f47Var);
+            }
+        }
     }
 }

@@ -1,211 +1,400 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public abstract class nf5 extends FrameLayout implements otb {
-    public tra a;
-    public tra b;
-    public ImageView c;
-    public ImageView d;
-    public byte e;
+import android.os.SystemClock;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class nf5 {
+    public o79 c;
+    public boolean d;
+    public boolean e;
     public boolean f;
-    public int h;
-    public byte n;
-    public Paint r;
+    public mf5 g;
+    public TLRPC.GroupCallParticipant h;
+    public boolean k;
+    public final lf5 i = new Runnable(this) {
+        public final nf5 b;
 
-    public final void a(int i, int i2) {
-        tra traVar = this.a;
-        uub.q(traVar);
-        ImageView imageView = this.c;
-        uub.q(imageView);
-        traVar.setTextColor(i2);
-        traVar.setTag(null);
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-        imageView.setTag(null);
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            nf5 nf5Var = this.b;
+            switch (b) {
+                case 0:
+                    nf5Var.b.O(0, null);
+                    l79 l79Var = nf5Var.a;
+                    l79Var.O(0, null);
+                    o79 o79Var = nf5Var.c;
+                    if (o79Var != null) {
+                        o79Var.setAnimation(l79Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    l79 l79Var2 = nf5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    l79Var2.L(i2);
+                    l79Var2.O(i2 - 1, nf5Var.i);
+                    l79Var2.I(i);
+                    o79 o79Var2 = nf5Var.c;
+                    if (o79Var2 != null) {
+                        o79Var2.setAnimation(l79Var2);
+                        nf5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    nf5Var.e = false;
+                    mf5 mf5Var = nf5Var.g;
+                    if (mf5Var != null) {
+                        mf5Var.a();
+                    }
+                    nf5Var.d = false;
+                    return;
+                default:
+                    nf5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final lf5 j = new Runnable(this) {
+        public final nf5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            nf5 nf5Var = this.b;
+            switch (b) {
+                case 0:
+                    nf5Var.b.O(0, null);
+                    l79 l79Var = nf5Var.a;
+                    l79Var.O(0, null);
+                    o79 o79Var = nf5Var.c;
+                    if (o79Var != null) {
+                        o79Var.setAnimation(l79Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    l79 l79Var2 = nf5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    l79Var2.L(i2);
+                    l79Var2.O(i2 - 1, nf5Var.i);
+                    l79Var2.I(i);
+                    o79 o79Var2 = nf5Var.c;
+                    if (o79Var2 != null) {
+                        o79Var2.setAnimation(l79Var2);
+                        nf5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    nf5Var.e = false;
+                    mf5 mf5Var = nf5Var.g;
+                    if (mf5Var != null) {
+                        mf5Var.a();
+                    }
+                    nf5Var.d = false;
+                    return;
+                default:
+                    nf5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final lf5 l = new Runnable(this) {
+        public final nf5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            nf5 nf5Var = this.b;
+            switch (b) {
+                case 0:
+                    nf5Var.b.O(0, null);
+                    l79 l79Var = nf5Var.a;
+                    l79Var.O(0, null);
+                    o79 o79Var = nf5Var.c;
+                    if (o79Var != null) {
+                        o79Var.setAnimation(l79Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    l79 l79Var2 = nf5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    l79Var2.L(i2);
+                    l79Var2.O(i2 - 1, nf5Var.i);
+                    l79Var2.I(i);
+                    o79 o79Var2 = nf5Var.c;
+                    if (o79Var2 != null) {
+                        o79Var2.setAnimation(l79Var2);
+                        nf5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    nf5Var.e = false;
+                    mf5 mf5Var = nf5Var.g;
+                    if (mf5Var != null) {
+                        mf5Var.a();
+                    }
+                    nf5Var.d = false;
+                    return;
+                default:
+                    nf5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final lf5 m = new Runnable(this) {
+        public final nf5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            nf5 nf5Var = this.b;
+            switch (b) {
+                case 0:
+                    nf5Var.b.O(0, null);
+                    l79 l79Var = nf5Var.a;
+                    l79Var.O(0, null);
+                    o79 o79Var = nf5Var.c;
+                    if (o79Var != null) {
+                        o79Var.setAnimation(l79Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    l79 l79Var2 = nf5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    l79Var2.L(i2);
+                    l79Var2.O(i2 - 1, nf5Var.i);
+                    l79Var2.I(i);
+                    o79 o79Var2 = nf5Var.c;
+                    if (o79Var2 != null) {
+                        o79Var2.setAnimation(l79Var2);
+                        nf5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    nf5Var.e = false;
+                    mf5 mf5Var = nf5Var.g;
+                    if (mf5Var != null) {
+                        mf5Var.a();
+                    }
+                    nf5Var.d = false;
+                    return;
+                default:
+                    nf5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final l79 a = new l79(2131624329, pl.M(24.0f), pl.M(24.0f), true, null);
+    public final l79 b = new l79(2131624045, pl.M(15.0f), pl.M(15.0f), true, null);
+
+    public final void a(double d) {
+        if (d > 1.5d) {
+            boolean z = this.d;
+            lf5 lf5Var = this.l;
+            if (z) {
+                pl.r(lf5Var);
+            }
+            if (!this.e) {
+                this.e = true;
+                mf5 mf5Var = this.g;
+                if (mf5Var != null) {
+                    mf5Var.a();
+                }
+            }
+            pl.f3(lf5Var, 500L);
+            this.d = true;
+        }
     }
 
-    public final void b(int i, String str, boolean z) {
-        this.a.l(str, false);
-        tra traVar = this.b;
-        traVar.l(null, false);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        traVar.setVisibility(8);
-        this.d.setVisibility(8);
-        imageView.setPadding(0, ol.M(7.0f), 0, 0);
-        this.f = z;
-        setWillNotDraw(!z);
+    public final void b() {
+        this.g = null;
+        this.e = false;
+        pl.r(this.l);
+        pl.r(this.j);
+        pl.r(this.m);
+        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
     }
 
-    public tra getTextView() {
-        return this.a;
-    }
-
-    public ImageView getValueImageView() {
-        return this.d;
-    }
-
-    public tra getValueTextView() {
-        return this.b;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float M;
+    public final void c(boolean z) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        l79 l79Var;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
         int i;
-        ImageView imageView = this.c;
-        if (this.f) {
-            float f2 = 20.0f;
-            if (of6.a0) {
-                M = 0.0f;
+        boolean L;
+        if (this.c != null && (groupCallParticipant = this.h) != null && (l79Var = this.a) != null) {
+            if (groupCallParticipant.muted_by_you && !groupCallParticipant.self) {
+                z2 = true;
             } else {
-                if (imageView.getVisibility() == 0) {
-                    f = 68.0f;
+                z2 = false;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            TLRPC.GroupCallParticipant groupCallParticipant2 = this.h;
+            if (elapsedRealtime - groupCallParticipant2.lastVoiceUpdateTime < 500) {
+                z3 = groupCallParticipant2.hasVoiceDelayed;
+            } else {
+                z3 = groupCallParticipant2.hasVoice;
+            }
+            if (!groupCallParticipant2.self ? !((!groupCallParticipant2.muted || (this.e && z3)) && !z2) : !(VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3))) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            TLRPC.GroupCallParticipant groupCallParticipant3 = this.h;
+            if (((groupCallParticipant3.muted && !this.e) || z2) && !groupCallParticipant3.can_self_unmute && groupCallParticipant3.raise_hand_rating != 0) {
+                z5 = true;
+            } else {
+                z5 = false;
+            }
+            if (z5) {
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                long j = this.h.lastRaiseHandDate;
+                long j2 = elapsedRealtime2 - j;
+                if (j != 0 && j2 <= 5000) {
+                    pl.f3(this.m, 5000 - j2);
+                }
+                L = l79Var.L(136);
+            } else {
+                this.c.setAnimation(l79Var);
+                l79Var.O(0, null);
+                if (z4) {
+                    if (this.f) {
+                        L = l79Var.L(36);
+                    } else {
+                        i = 99;
+                    }
                 } else {
-                    f = 20.0f;
+                    i = 69;
                 }
-                M = ol.M(f);
+                L = l79Var.L(i);
             }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (of6.a0) {
-                if (imageView.getVisibility() == 0) {
-                    f2 = 68.0f;
+            if (z) {
+                if (L) {
+                    if (z5) {
+                        l79Var.I(99);
+                        l79Var.L(136);
+                    } else if (z4 && this.f && !z5) {
+                        l79Var.I(0);
+                        l79Var.L(36);
+                    } else if (z4) {
+                        l79Var.I(69);
+                        l79Var.L(99);
+                    } else {
+                        l79Var.I(36);
+                        l79Var.L(69);
+                    }
+                    this.c.d();
+                    this.c.invalidate();
                 }
-                i = ol.M(f2);
             } else {
-                i = 0;
+                l79Var.J(l79Var.f - 1, false, true);
+                this.c.invalidate();
             }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CharSequence text = this.a.getText();
-        if (!TextUtils.isEmpty(text)) {
-            CharSequence text2 = this.b.getText();
-            if (!TextUtils.isEmpty(text2)) {
-                accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
-                return;
+            this.c.setAnimation(l79Var);
+            this.f = z5;
+            if (this.k != z2) {
+                this.k = z2;
+                mf5 mf5Var = this.g;
+                if (mf5Var != null) {
+                    mf5Var.a();
+                }
             }
-            accessibilityNodeInfo.setText(text);
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        float f;
-        int M;
-        int measuredWidth;
-        int measuredWidth2;
-        float f2;
-        byte b = this.n;
-        byte b2 = this.e;
-        tra traVar = this.a;
-        ImageView imageView = this.d;
-        ImageView imageView2 = this.c;
-        int i6 = i4 - i2;
-        int i7 = i3 - i;
-        tra traVar2 = this.b;
-        int textHeight = (i6 - traVar2.getTextHeight()) / 2;
-        if (of6.a0) {
-            i5 = ol.M(b2);
-        } else {
-            i5 = 0;
-        }
-        traVar2.layout(i5, textHeight, traVar2.getMeasuredWidth() + i5, traVar2.getMeasuredHeight() + textHeight);
-        int textHeight2 = (i6 - traVar.getTextHeight()) / 2;
-        if (of6.a0) {
-            int measuredWidth3 = getMeasuredWidth() - traVar.getMeasuredWidth();
-            if (imageView2.getVisibility() == 0) {
-                f2 = this.h;
-            } else {
-                f2 = b2;
-            }
-            M = measuredWidth3 - ol.M(f2);
-        } else {
-            if (imageView2.getVisibility() == 0) {
-                f = this.h;
-            } else {
-                f = b2;
-            }
-            M = ol.M(f);
-        }
-        traVar.layout(M, textHeight2, traVar.getMeasuredWidth() + M, traVar.getMeasuredHeight() + textHeight2);
-        if (imageView2.getVisibility() == 0) {
-            int M2 = ol.M(5.0f);
-            if (!of6.a0) {
-                measuredWidth2 = ol.M(b);
-            } else {
-                measuredWidth2 = (i7 - imageView2.getMeasuredWidth()) - ol.M(b);
-            }
-            imageView2.layout(measuredWidth2, M2, imageView2.getMeasuredWidth() + measuredWidth2, imageView2.getMeasuredHeight() + M2);
-        }
-        if (imageView.getVisibility() == 0) {
-            int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
-            if (of6.a0) {
-                measuredWidth = ol.M(23.0f);
-            } else {
-                measuredWidth = (i7 - imageView.getMeasuredWidth()) - ol.M(23.0f);
-            }
-            imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
-        }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        ImageView imageView = this.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = ol.M(48.0f);
-        tra traVar = this.b;
-        byte b = this.e;
-        traVar.measure(np8.f(b, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - ol.M(b + 71)) - traVar.getTextWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), 1073741824));
-        ImageView imageView2 = this.c;
-        if (imageView2.getVisibility() == 0) {
-            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
-        }
-        if (imageView.getVisibility() == 0) {
-            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
-        }
-        setMeasuredDimension(size, ol.M(50.0f) + (this.f ? 1 : 0));
-    }
-
-    public void setOffsetFromImage(int i) {
-        this.h = i;
-    }
-
-    public void setTextColor(int i) {
-        tra traVar = this.a;
-        uub.q(traVar);
-        traVar.setTextColor(i);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.r.setColor(wtb.w0(null, wtb.Xg, false));
-            invalidate();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

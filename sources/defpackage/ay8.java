@@ -1,67 +1,205 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class ay8 implements ih3 {
-    public final e a;
-    public final Context b;
-    public final vw8 c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+public final class ay8 implements x25, im0, g25 {
+    public final zx8 a;
+    public final Paint b = new Paint(1);
+    public final Paint c = new Paint();
+    public RadialGradient d;
+    public int e;
+    public float f;
+    public final by8 h;
 
-    public ay8(vw8 vw8Var, e eVar, Context context) {
-        this.c = vw8Var;
-        this.a = eVar;
-        this.b = context;
+    public ay8(by8 by8Var, zx8 zx8Var) {
+        this.h = by8Var;
+        this.a = zx8Var;
     }
 
     @Override
-    public final void k(mh3 mh3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().O1().J(mh3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), mh3Var.getDialogId(), new ecb(this.c));
-        }
+    public final int a() {
+        return j().a();
     }
 
     @Override
-    public final boolean l() {
-        return true;
+    public final hm0 b() {
+        return new hm0(this, this, this);
     }
 
     @Override
-    public final void r() {
-        boolean z;
-        e eVar = this.a;
-        wbb O1 = eVar.getMessagesController().O1();
-        ArrayList arrayList = O1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (O1.D(0, uh3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        zx8 zx8Var;
+        by8 by8Var = this.h;
+        zx8 zx8Var2 = this.a;
+        if (zx8Var2 != null) {
+            f3 = by8Var.l;
         } else {
-            z = false;
+            f3 = 0.0f;
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = uh3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || O1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
+        int i3 = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
+        if (i3 < 0) {
+            s15 s15Var = by8Var.b;
+            if (s15Var == null) {
+                s15Var = null;
+            }
+            s15Var.d(f, f2, i, canvas, rectF);
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            float f5 = 1.0f - by8Var.k;
+            if (f5 > 0.0f) {
+                canvas2.save();
+                float f6 = 1.0f / i2;
+                canvas2.scale(f6, f6);
+                f4 = f;
+                canvas2.translate(-f4, -f2);
+                i(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
+                canvas2.restore();
+            } else {
+                f4 = f;
+            }
+        } else {
+            f4 = f;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+        }
+        if (f3 > 0.0f) {
+            if (i3 < 0) {
+                canvas2.saveLayerAlpha(null, (int) (f3 * 255.0f));
+            }
+            if (op8.A(zx8Var2)) {
+                zx8Var = zx8Var2;
+            } else {
+                zx8Var = null;
+            }
+            zx8Var.d(f4, f2, i2, canvas2, rectF2);
+            if (i3 < 0) {
+                canvas.restore();
             }
         }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new ecb(this.c), false);
     }
 
     @Override
-    public final void o(mh3 mh3Var) {
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        float f5;
+        zx8 zx8Var = this.a;
+        by8 by8Var = this.h;
+        if (zx8Var != null) {
+            f5 = by8Var.l;
+        } else {
+            f5 = 0.0f;
+        }
+        int i = (f5 > 1.0f ? 1 : (f5 == 1.0f ? 0 : -1));
+        if (i < 0) {
+            if (by8Var.b != null && canvas.isHardwareAccelerated()) {
+                by8Var.b.e(f, f2, f3, f4, canvas);
+            } else {
+                float f6 = by8Var.k;
+                if (f6 > 0.0f) {
+                    int p1 = wtb.p1(f6 * 0.5f, -16777216);
+                    Paint paint = this.c;
+                    paint.setColor(p1);
+                    canvas.drawRect(f, f2, f3, f4, paint);
+                }
+            }
+            float f7 = 1.0f - by8Var.k;
+            if (f7 > 0.0f) {
+                i(canvas, f, f2, f3, f4, f7, 0.0f);
+            }
+        }
+        if (f5 > 0.0f) {
+            if (i < 0) {
+                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
+            }
+            this.a.e(f, f2, f3, f4, canvas);
+            if (i < 0) {
+                canvas.restore();
+            }
+        }
     }
 
     @Override
-    public final void u(mh3 mh3Var) {
+    public final int f() {
+        return j().f();
     }
 
     @Override
-    public final void v(mh3 mh3Var) {
+    public final int g() {
+        return j().g();
+    }
+
+    @Override
+    public final boolean h() {
+        s15 s15Var = this.h.b;
+        zx8 zx8Var = null;
+        if (s15Var == null) {
+            s15Var = null;
+        }
+        zx8 zx8Var2 = this.a;
+        if (op8.A(zx8Var2)) {
+            zx8Var = zx8Var2;
+        }
+        if (s15Var != null && s15Var.f() > 1) {
+            if (zx8Var2 == null || (zx8Var != null && zx8Var.h())) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void i(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
+        by8 by8Var = this.h;
+        boolean z = by8Var.j;
+        Paint paint = this.b;
+        if (z) {
+            float f7 = f3 - f;
+            float max = Math.max(1.0f, 0.65f * f7);
+            if (this.d == null || this.e != by8Var.i || this.f != max) {
+                this.e = by8Var.i;
+                this.f = max;
+                this.d = new RadialGradient(0.0f, 0.0f, max, wtb.p1(0.8f, by8Var.i), by8Var.i, Shader.TileMode.CLAMP);
+            }
+            canvas.save();
+            canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
+            paint.setShader(this.d);
+            paint.setColor(-16777216);
+            paint.setAlpha((int) (255.0f * f5));
+            canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f7 / 2.0f) + f6, dq1.z(f4, f2, 2.0f, f6), paint);
+            canvas.restore();
+            return;
+        }
+        paint.setShader(null);
+        paint.setColor(wtb.p1(f5, by8Var.i));
+        canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
+    }
+
+    public final g25 j() {
+        s15 s15Var = this.h.b;
+        zx8 zx8Var = null;
+        if (s15Var == null) {
+            s15Var = null;
+        }
+        zx8 zx8Var2 = this.a;
+        if (op8.A(zx8Var2)) {
+            zx8Var = zx8Var2;
+        }
+        if (zx8Var != null && s15Var.f() >= zx8Var.f()) {
+            return zx8Var;
+        }
+        return s15Var;
+    }
+
+    @Override
+    public final void c(hm0 hm0Var) {
     }
 }

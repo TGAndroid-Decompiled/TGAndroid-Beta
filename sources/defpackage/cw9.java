@@ -1,25 +1,35 @@
 package defpackage;
 
-import android.view.Surface;
-public final class cw9 implements zw9 {
-    public final nw9 a;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class cw9 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final qd b;
 
-    public cw9(nw9 nw9Var) {
-        this.a = nw9Var;
+    public cw9(qd qdVar, byte b) {
+        this.a = b;
+        this.b = qdVar;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        ol.d3(new ut(this, i / i2, (byte) 4));
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.r0;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        qd qdVar = this.b;
+        switch (b) {
+            case 0:
+                pl.v1(textView);
+                View c = qdVar.c(-1);
+                if (c != null) {
+                    c.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                qdVar.c(-1).callOnClick();
+                return true;
+        }
     }
 }

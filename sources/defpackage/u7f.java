@@ -1,6 +1,6 @@
 package defpackage;
 public final class u7f {
-    public static final ii6 k = new ii6("ApplicationAnalyticsSession", null);
+    public static final ki6 k = new ki6("ApplicationAnalyticsSession", null);
     public static long l = System.currentTimeMillis();
     public final zhd a;
     public String b;

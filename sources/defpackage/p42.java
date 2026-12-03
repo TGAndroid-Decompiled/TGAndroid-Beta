@@ -1,88 +1,201 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class p42 extends s8b {
-    public final byte L = 1;
-    public final Object M;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class p42 implements qic {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public p42(q5c q5cVar, Context context, kn4 kn4Var) {
-        super(context, kn4Var, 0, null);
-        this.M = q5cVar;
+    public p42(lbb lbbVar, boolean z, int i, List list) {
+        this.a = (byte) 2;
+        this.d = lbbVar;
+        this.b = z;
+        this.c = i;
+        this.e = list;
     }
 
     @Override
-    public final void e(boolean z, boolean z2) {
-        switch (this.L) {
+    public final void a(Object obj) {
+        long j;
+        String str;
+        k5 accountInstance;
+        byte b = this.a;
+        boolean z = this.b;
+        int i = this.c;
+        boolean z2 = true;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                ((d52) obj3).f0.n((ArrayList) obj2, this.b, this.c, ((Long) obj).longValue());
+                return;
+            case 1:
+                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
+                Long l = (Long) obj;
+                ob8 ob8Var = ((ja8) obj3).a;
+                TLRPC.User user = ob8Var.X2.getAdapter().x0;
+                if (user != null) {
+                    j = user.id;
+                } else {
+                    j = 0;
+                }
+                HashMap hashMap = new HashMap();
+                hashMap.put("id", botInlineResult.id);
+                hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
+                hashMap.put("bot", String.valueOf(j));
+                TLRPC.User user2 = ob8Var.X2.getAdapter().x0;
+                if (user2 == null) {
+                    str = "";
+                } else {
+                    str = user2.username;
+                }
+                hashMap.put("bot_name", str);
+                e eVar = ob8Var.D0.f;
+                accountInstance = ob8Var.getAccountInstance();
+                long j2 = j;
+                dda.R(this.c, ob8Var.v1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, ob8Var.I1.a, eVar, this.b);
+                ob8Var.V1.setFieldText("");
+                if (l.longValue() > 0) {
+                    z2 = false;
+                }
+                ob8Var.c0(z2);
+                iw6.d0(ob8Var.w2).w0(j2, false);
+                return;
             case 2:
-                super.e(z, z2);
-                q5c q5cVar = (q5c) this.M;
-                t3c t3cVar = q5cVar.n;
-                float f = 1.0f;
-                if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) t3cVar.d).animate();
-                    if (z) {
-                        f = 0.0f;
-                    }
-                    animate.alpha(f).start();
+                lbb lbbVar = (lbb) obj3;
+                List list = (List) obj2;
+                Long l2 = (Long) obj;
+                nbb nbbVar = lbbVar.q;
+                TLObject c2 = ah7.s1(lbbVar.c).c2(lbbVar.D);
+                lbbVar.G = false;
+                if (c2 != null) {
+                    lbbVar.q(i, list, z);
                     return;
                 }
-                ((TextView) t3cVar.d).animate().cancel();
-                TextView textView = (TextView) q5cVar.n.d;
+                lbbVar.J = 0;
+                lbbVar.H = "";
+                pl.r(nbbVar);
+                pl.e3(nbbVar);
+                return;
+            default:
+                final uec uecVar = (uec) obj2;
+                final h71 h71Var = new h71((boolean[]) obj3, i, (Runnable) obj, (byte) 8);
                 if (z) {
-                    f = 0.0f;
+                    vec vecVar = uecVar.i;
+                    if (uecVar.a) {
+                        TL_account.confirmBotConnection confirmbotconnection = new TL_account.confirmBotConnection();
+                        confirmbotconnection.bot_id = ah7.s1(vecVar.a).o1(uecVar.c);
+                        ConnectionsManager.getInstance(vecVar.a).sendRequestTyped(confirmbotconnection, new ne7(uecVar, h71Var, (byte) 17));
+                        return;
+                    }
+                    TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+                    changeauthorizationsettings.hash = uecVar.b;
+                    changeauthorizationsettings.confirmed = true;
+                    ConnectionsManager.getInstance(vecVar.a).sendRequest(changeauthorizationsettings, new RequestDelegate() {
+                        @Override
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            switch (r3) {
+                                case 0:
+                                    uec uecVar2 = uecVar;
+                                    uecVar2.getClass();
+                                    pl.e3(new tec(uecVar2, tLObject, h71Var, tL_error));
+                                    return;
+                                case 1:
+                                    uec uecVar3 = uecVar;
+                                    uecVar3.getClass();
+                                    pl.e3(new tec(uecVar3, h71Var, tLObject, tL_error, (byte) 2));
+                                    return;
+                                default:
+                                    uec uecVar4 = uecVar;
+                                    uecVar4.getClass();
+                                    pl.e3(new tec(uecVar4, h71Var, tLObject, tL_error, (byte) 0));
+                                    return;
+                            }
+                        }
+                    });
+                    return;
                 }
-                textView.setAlpha(f);
-                return;
-            default:
-                super.e(z, z2);
+                vec vecVar2 = uecVar.i;
+                if (uecVar.a) {
+                    TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
+                    updateconnectedbot.deleted = true;
+                    updateconnectedbot.bot = ah7.s1(vecVar2.a).o1(uecVar.c);
+                    updateconnectedbot.recipients = new TL_account.TL_inputBusinessBotRecipients();
+                    ConnectionsManager.getInstance(vecVar2.a).sendRequest(updateconnectedbot, new RequestDelegate() {
+                        @Override
+                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                            switch (r3) {
+                                case 0:
+                                    uec uecVar2 = uecVar;
+                                    uecVar2.getClass();
+                                    pl.e3(new tec(uecVar2, tLObject, h71Var, tL_error));
+                                    return;
+                                case 1:
+                                    uec uecVar3 = uecVar;
+                                    uecVar3.getClass();
+                                    pl.e3(new tec(uecVar3, h71Var, tLObject, tL_error, (byte) 2));
+                                    return;
+                                default:
+                                    uec uecVar4 = uecVar;
+                                    uecVar4.getClass();
+                                    pl.e3(new tec(uecVar4, h71Var, tLObject, tL_error, (byte) 0));
+                                    return;
+                            }
+                        }
+                    });
+                    return;
+                }
+                TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+                resetauthorization.hash = uecVar.b;
+                ConnectionsManager.getInstance(vecVar2.a).sendRequest(resetauthorization, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        switch (r3) {
+                            case 0:
+                                uec uecVar2 = uecVar;
+                                uecVar2.getClass();
+                                pl.e3(new tec(uecVar2, tLObject, h71Var, tL_error));
+                                return;
+                            case 1:
+                                uec uecVar3 = uecVar;
+                                uecVar3.getClass();
+                                pl.e3(new tec(uecVar3, h71Var, tLObject, tL_error, (byte) 2));
+                                return;
+                            default:
+                                uec uecVar4 = uecVar;
+                                uecVar4.getClass();
+                                pl.e3(new tec(uecVar4, h71Var, tLObject, tL_error, (byte) 0));
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }
 
-    @Override
-    public final float getTranslationY() {
-        switch (this.L) {
-            case 0:
-                return super.getTranslationY() - ((c52) this.M).b0;
-            default:
-                return super.getTranslationY();
-        }
+    public p42(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.L) {
-            case 1:
-                j9a j9aVar = ((f9a) this.M).d;
-                super.onMeasure(i, np8.f(j9aVar.e, j9aVar.n - j9aVar.r.getPaddingTop(), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.L) {
-            case 0:
-                super.setTranslationY(f + ((c52) this.M).b0);
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    public p42(int i, w73 w73Var, f9a f9aVar, Context context) {
-        super(context, null, i, w73Var);
-        this.M = f9aVar;
-    }
-
-    public p42(c52 c52Var, Context context, kn4 kn4Var, rtb rtbVar) {
-        super(context, kn4Var, 1, rtbVar);
-        this.M = c52Var;
+    public p42(boolean[] zArr, int i, boolean z, uec uecVar) {
+        this.a = (byte) 3;
+        this.d = zArr;
+        this.c = i;
+        this.b = z;
+        this.e = uecVar;
     }
 }

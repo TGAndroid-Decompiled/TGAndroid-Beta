@@ -27,7 +27,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.utils.twidget.WidgetEngineService;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.VideoTrack;
-public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continuation, gdb, hr5, NativeLifecycleLock.NativeDisposer, kw7, OnCompleteListener, jxc, o5d, bf9 {
+public final class dzb implements l8, cc9, c36, nd, rsa, omb, dg9, b1a, Continuation, hdb, jr5, NativeLifecycleLock.NativeDisposer, lw7, OnCompleteListener, kxc, p5d, cf9 {
     public final byte a;
     public final Object b;
 
@@ -42,14 +42,14 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
     }
 
     @Override
-    public final zl6 D0() {
+    public final bm6 D0() {
         return null;
     }
 
     @Override
     public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         boolean z4;
-        cmc cmcVar;
+        dmc dmcVar;
         int i;
         int i2;
         double d;
@@ -62,18 +62,18 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
         Object obj = this.b;
         switch (b) {
             case 11:
-                dmc dmcVar = (dmc) obj;
-                ImageReceiver imageReceiver2 = dmcVar.R;
+                emc emcVar = (emc) obj;
+                ImageReceiver imageReceiver2 = emcVar.R;
                 if (z) {
-                    if (dmcVar.O != null || dmcVar.e0 != null) {
-                        int M = ol.M(150.0f);
-                        ph8 ph8Var = dmcVar.O;
-                        if (ph8Var != null) {
-                            ArrayList arrayList = ph8Var.w;
-                            int indexOf = arrayList.indexOf(ph8Var.b((int) dmcVar.P));
+                    if (emcVar.O != null || emcVar.e0 != null) {
+                        int M = pl.M(150.0f);
+                        qh8 qh8Var = emcVar.O;
+                        if (qh8Var != null) {
+                            ArrayList arrayList = qh8Var.w;
+                            int indexOf = arrayList.indexOf(qh8Var.b((int) emcVar.P));
                             if (indexOf != -1) {
                                 if (indexOf == arrayList.size() - 1) {
-                                    int videoDuration = ph8Var.getVideoDuration() / 1000;
+                                    int videoDuration = qh8Var.getVideoDuration() / 1000;
                                     z4 = true;
                                     if (videoDuration <= 100) {
                                         ceil2 = Math.ceil(videoDuration);
@@ -97,9 +97,9 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
                             }
                             float q = imageReceiver2.q() / Math.min(i4, 5);
                             float o = imageReceiver2.o() / ((int) Math.ceil(i4 / 5.0f));
-                            ph8 ph8Var2 = dmcVar.O;
-                            int i5 = (int) dmcVar.P;
-                            int videoDuration2 = ph8Var2.getVideoDuration() / 1000;
+                            qh8 qh8Var2 = emcVar.O;
+                            int i5 = (int) emcVar.P;
+                            int videoDuration2 = qh8Var2.getVideoDuration() / 1000;
                             if (videoDuration2 <= 100) {
                                 ceil = ((int) Math.ceil(i5)) % 25;
                             } else if (videoDuration2 <= 250) {
@@ -112,48 +112,48 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
                                 ceil = ((int) Math.ceil(i5 / 10.0f)) % 25;
                             }
                             int min = Math.min(ceil, i4 - 1);
-                            dmcVar.S = (int) ((min % 5) * q);
-                            dmcVar.T = (int) ((min / 5) * o);
+                            emcVar.S = (int) ((min % 5) * q);
+                            emcVar.T = (int) ((min / 5) * o);
                             i = (int) q;
-                            dmcVar.U = i;
+                            emcVar.U = i;
                             i2 = (int) o;
-                            dmcVar.V = i2;
+                            emcVar.V = i2;
                         } else {
                             z4 = true;
                             int i6 = 0;
                             while (true) {
-                                if (i6 < dmcVar.e0.size()) {
-                                    cmcVar = (cmc) dmcVar.e0.get(i6);
+                                if (i6 < emcVar.e0.size()) {
+                                    dmcVar = (dmc) emcVar.e0.get(i6);
                                     if (i6 == 0) {
                                         d = 0.0d;
                                     } else {
-                                        d = cmcVar.a;
+                                        d = dmcVar.a;
                                     }
-                                    if (i6 == dmcVar.e0.size() - 1) {
+                                    if (i6 == emcVar.e0.size() - 1) {
                                         d2 = 9.9999999E7d;
                                     } else {
-                                        d2 = ((cmc) dmcVar.e0.get(i6 + 1)).a;
+                                        d2 = ((dmc) emcVar.e0.get(i6 + 1)).a;
                                     }
-                                    double d3 = dmcVar.P;
+                                    double d3 = emcVar.P;
                                     if (d3 < d || d3 > d2) {
                                         i6++;
                                     }
                                 } else {
-                                    cmcVar = null;
+                                    dmcVar = null;
                                 }
                             }
-                            if (cmcVar != null) {
-                                dmcVar.S = cmcVar.b;
-                                dmcVar.T = cmcVar.c;
-                                i = dmcVar.c0;
-                                dmcVar.U = i;
-                                i2 = dmcVar.d0;
-                                dmcVar.V = i2;
+                            if (dmcVar != null) {
+                                emcVar.S = dmcVar.b;
+                                emcVar.T = dmcVar.c;
+                                i = emcVar.c0;
+                                emcVar.U = i;
+                                i2 = emcVar.d0;
+                                emcVar.V = i2;
                             } else {
                                 return;
                             }
                         }
-                        dmcVar.Q = z4;
+                        emcVar.Q = z4;
                         float f = i / i2;
                         if (f > 1.0f) {
                             i3 = (int) (M / f);
@@ -161,12 +161,12 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
                             M = (int) (M * f);
                             i3 = M;
                         }
-                        ViewGroup.LayoutParams layoutParams = dmcVar.getLayoutParams();
-                        if (dmcVar.getVisibility() != 0 || layoutParams.width != M || layoutParams.height != i3) {
+                        ViewGroup.LayoutParams layoutParams = emcVar.getLayoutParams();
+                        if (emcVar.getVisibility() != 0 || layoutParams.width != M || layoutParams.height != i3) {
                             layoutParams.width = M;
                             layoutParams.height = i3;
-                            dmcVar.setVisibility(0);
-                            dmcVar.requestLayout();
+                            emcVar.setVisibility(0);
+                            emcVar.requestLayout();
                             return;
                         }
                         return;
@@ -175,7 +175,7 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
                 }
                 return;
             default:
-                ((czc) obj).d0.h0();
+                ((dzc) obj).d0.h0();
                 return;
         }
     }
@@ -187,13 +187,13 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
 
     @Override
     public final void a(String str) {
-        y9c y9cVar = (y9c) this.b;
-        y9cVar.V1 = str;
-        y9cVar.a2.O(true);
+        z9c z9cVar = (z9c) this.b;
+        z9cVar.V1 = str;
+        z9cVar.a2.O(true);
     }
 
     @Override
-    public final zl6 a1() {
+    public final bm6 a1() {
         return null;
     }
 
@@ -202,8 +202,8 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
         sbd sbdVar = (sbd) obj;
         sbdVar.getClass();
         fcd fcdVar = new fcd((TaskCompletionSource) obj2);
-        uo uoVar = new uo(new sr2(-1, -1, 0, true), false);
-        uoVar.c = false;
+        vo voVar = new vo(new tr2(-1, -1, 0, true), false);
+        voVar.c = false;
         zbd zbdVar = (zbd) ((dcd) sbdVar.k());
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken("com.google.firebase.pnv.internal.IFpnvService");
@@ -212,7 +212,7 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
         obtain.writeInt(1);
         ((wbd) this.b).writeToParcel(obtain, 0);
         obtain.writeInt(1);
-        uoVar.writeToParcel(obtain, 0);
+        voVar.writeToParcel(obtain, 0);
         Parcel obtain2 = Parcel.obtain();
         try {
             zbdVar.a.transact(3, obtain, obtain2, 0);
@@ -229,17 +229,17 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
         Object obj = this.b;
         switch (b) {
             case 15:
-                ((kxc) obj).J.setShadowLayer(f * 2.0f, f2, -0.0f, lo2.o(i, Math.round(Color.alpha(i) * 0.5f)));
+                ((lxc) obj).J.setShadowLayer(f * 2.0f, f2, -0.0f, mo2.o(i, Math.round(Color.alpha(i) * 0.5f)));
                 return;
             default:
-                ((tn) obj).s(f, f2, i);
+                ((un) obj).s(f, f2, i);
                 return;
         }
     }
 
     @Override
     public final boolean c(int i, View view) {
-        ((z2c) this.b).K.c(i, view);
+        ((a3c) this.b).K.c(i, view);
         return true;
     }
 
@@ -255,9 +255,9 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
 
     @Override
     public final long get() {
-        llc llcVar = ((uf8) this.b).a.G2;
-        if (llcVar != null) {
-            return llcVar.S();
+        mlc mlcVar = ((vf8) this.b).a.G2;
+        if (mlcVar != null) {
+            return mlcVar.S();
         }
         return 0L;
     }
@@ -281,36 +281,36 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
     }
 
     @Override
-    public final void j(WebView webView, dy dyVar, Uri uri, boolean z, yy5 yy5Var) {
-        yy5 yy5Var2;
-        g5d g5dVar = (g5d) this.b;
-        if (webView == g5dVar.o && z && uri != null && g5dVar.f.equals(uri.toString()) && g5dVar.j(webView)) {
-            boolean z2 = dyVar.b;
+    public final void j(WebView webView, ey eyVar, Uri uri, boolean z, az5 az5Var) {
+        az5 az5Var2;
+        h5d h5dVar = (h5d) this.b;
+        if (webView == h5dVar.o && z && uri != null && h5dVar.f.equals(uri.toString()) && h5dVar.j(webView)) {
+            boolean z2 = eyVar.b;
             if (!z2) {
-                dyVar.b(0);
-                String str = (String) dyVar.c;
-                if (!g5dVar.q && str != null && str.startsWith("tproxy-base64:")) {
-                    synchronized (g5dVar.a) {
-                        if (!g5dVar.u && g5dVar.r && g5dVar.p == yy5Var) {
+                eyVar.b(0);
+                String str = (String) eyVar.c;
+                if (!h5dVar.q && str != null && str.startsWith("tproxy-base64:")) {
+                    synchronized (h5dVar.a) {
+                        if (!h5dVar.u && h5dVar.r && h5dVar.p == az5Var) {
                             if (str.length() - 14 > 1398112) {
-                                g5dVar.h();
+                                h5dVar.h();
                                 return;
                             } else {
-                                g5dVar.k.execute(new pzc(g5dVar, str, (byte) 13));
+                                h5dVar.k.execute(new qzc(h5dVar, str, (byte) 13));
                                 return;
                             }
                         }
                         return;
                     }
                 }
-                g5dVar.i(str, yy5Var);
+                h5dVar.i(str, az5Var);
             } else if (z2) {
-                synchronized (g5dVar.a) {
-                    if (!g5dVar.u && (yy5Var2 = g5dVar.p) != null && yy5Var2 == yy5Var) {
-                        dyVar.b(1);
-                        byte[] bArr = (byte[]) dyVar.d;
+                synchronized (h5dVar.a) {
+                    if (!h5dVar.u && (az5Var2 = h5dVar.p) != null && az5Var2 == az5Var) {
+                        eyVar.b(1);
+                        byte[] bArr = (byte[]) eyVar.d;
                         Objects.requireNonNull(bArr);
-                        g5dVar.k.execute(new pzc(g5dVar, bArr, (byte) 14));
+                        h5dVar.k.execute(new qzc(h5dVar, bArr, (byte) 14));
                     }
                 }
             }
@@ -319,9 +319,9 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
 
     @Override
     public final void k(int i) {
-        pic picVar = ((bec) this.b).D;
-        if (picVar != null) {
-            picVar.a(Integer.valueOf(i));
+        qic qicVar = ((cec) this.b).D;
+        if (qicVar != null) {
+            qicVar.a(Integer.valueOf(i));
         }
     }
 
@@ -331,47 +331,47 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
         Object obj = this.b;
         switch (b) {
             case 5:
-                mx9 mx9Var = (mx9) ((ya0) obj).i;
-                SQLiteDatabase a = mx9Var.a();
+                nx9 nx9Var = (nx9) ((za0) obj).i;
+                SQLiteDatabase a = nx9Var.a();
                 a.beginTransaction();
                 try {
                     a.compileStatement("DELETE FROM log_event_dropped").execute();
-                    a.compileStatement("UPDATE global_log_event_state SET last_metrics_upload_ms=" + mx9Var.b.e()).execute();
+                    a.compileStatement("UPDATE global_log_event_state SET last_metrics_upload_ms=" + nx9Var.b.e()).execute();
                     a.setTransactionSuccessful();
                     return null;
                 } finally {
                     a.endTransaction();
                 }
             default:
-                gea geaVar = (gea) obj;
-                for (qb0 qb0Var : (Iterable) ((mx9) geaVar.b).c(new cx9((byte) 13))) {
-                    ((no3) geaVar.c).F(qb0Var, 1, false);
+                hea heaVar = (hea) obj;
+                for (rb0 rb0Var : (Iterable) ((nx9) heaVar.b).c(new dx9((byte) 13))) {
+                    ((oo3) heaVar.c).F(rb0Var, 1, false);
                 }
                 return null;
         }
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 3:
-                ((ldc) obj).a.J0(true);
+                ((mdc) obj).a.J0(true);
                 return;
             default:
-                ((mzc) obj).d0();
+                ((nzc) obj).d0();
                 return;
         }
     }
 
     @Override
     public final void o(int i) {
-        bic bicVar = (bic) this.b;
-        if (bicVar.h == null && !bicVar.f.e()) {
-            bicVar.w.f.e(false, true);
+        cic cicVar = (cic) this.b;
+        if (cicVar.h == null && !cicVar.f.e()) {
+            cicVar.w.f.e(false, true);
         }
-        bicVar.f();
+        cicVar.f();
     }
 
     @Override
@@ -396,58 +396,58 @@ public final class dzb implements l8, bc9, a36, md, qsa, nmb, cg9, a1a, Continua
         int i;
         int i2;
         View fragmentView;
-        en6 en6Var = (en6) ((ioc) this.b);
-        eu5 I0 = ol.I0(d9dVar, false);
+        gn6 gn6Var = (gn6) ((joc) this.b);
+        gu5 I0 = pl.I0(d9dVar, false);
         int i3 = I0.a;
-        en6Var.Q = i3;
+        gn6Var.Q = i3;
         int i4 = I0.c;
-        en6Var.R = i4;
-        en6Var.P = I0.d;
-        boolean a = en6Var.H.a();
+        gn6Var.R = i4;
+        gn6Var.P = I0.d;
+        boolean a = gn6Var.H.a();
         if (a) {
-            i = ol.M(44.0f);
+            i = pl.M(44.0f);
         } else {
             i = 0;
         }
-        en6Var.H.setPadding(0, 0, 0, en6Var.P);
-        int M = ol.M(72.0f) + en6Var.P + i;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) en6Var.L.getLayoutParams();
+        gn6Var.H.setPadding(0, 0, 0, gn6Var.P);
+        int M = pl.M(72.0f) + gn6Var.P + i;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) gn6Var.L.getLayoutParams();
         if (marginLayoutParams.height != M) {
             marginLayoutParams.height = M;
-            en6Var.L.setLayoutParams(marginLayoutParams);
+            gn6Var.L.setLayoutParams(marginLayoutParams);
         }
         if (a) {
-            i2 = en6Var.P + i;
+            i2 = gn6Var.P + i;
         } else {
             i2 = 0;
         }
-        ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) en6Var.c.getLayoutParams();
+        ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) gn6Var.c.getLayoutParams();
         if (marginLayoutParams2.bottomMargin != i2 || marginLayoutParams2.leftMargin != i3 || marginLayoutParams2.rightMargin != i4) {
             marginLayoutParams2.leftMargin = i3;
             marginLayoutParams2.rightMargin = i4;
             marginLayoutParams2.bottomMargin = i2;
-            en6Var.c.setLayoutParams(marginLayoutParams2);
+            gn6Var.c.setLayoutParams(marginLayoutParams2);
         }
-        en6Var.I.setPadding(i3, 0, i4, en6Var.P);
+        gn6Var.I.setPadding(i3, 0, i4, gn6Var.P);
         if (a) {
-            d9dVar = d9dVar.a.m(0, 0, 0, en6Var.P);
+            d9dVar = d9dVar.a.m(0, 0, 0, gn6Var.P);
         }
-        en6Var.l0();
-        en6Var.j0();
-        SparseArray sparseArray = en6Var.a;
+        gn6Var.l0();
+        gn6Var.j0();
+        SparseArray sparseArray = gn6Var.a;
         int size = sparseArray.size();
         for (int i5 = 0; i5 < size; i5++) {
-            goc gocVar = (goc) sparseArray.valueAt(i5);
-            if (gocVar != null && (fragmentView = gocVar.a.getFragmentView()) != null) {
-                jnc.b(fragmentView, d9dVar);
+            hoc hocVar = (hoc) sparseArray.valueAt(i5);
+            if (hocVar != null && (fragmentView = hocVar.a.getFragmentView()) != null) {
+                knc.b(fragmentView, d9dVar);
             }
         }
         return d9d.b;
     }
 
     @Override
-    public final void q(long j, c38 c38Var) {
-        f2e.b(j, c38Var, ((y4a) this.b).c);
+    public final void q(long j, d38 d38Var) {
+        f2e.b(j, d38Var, ((z4a) this.b).c);
     }
 
     @Override

@@ -1,25 +1,25 @@
 package defpackage;
 
 import android.content.Context;
-public final class s4e extends b43 {
-    public final ok7 b;
+public final class s4e extends c43 {
+    public final pk7 b;
 
-    public s4e(ok7 ok7Var) {
+    public s4e(pk7 pk7Var) {
         super((byte) 4);
-        this.b = ok7Var;
+        this.b = pk7Var;
     }
 
     @Override
     public final Object a(Object obj) {
-        ymd o41Var;
-        eq5 eq5Var = (eq5) obj;
+        ymd p41Var;
+        gq5 gq5Var = (gq5) obj;
         Context b = this.b.b();
-        s35.b.getClass();
-        if (l45.a(b) >= 204700000) {
-            o41Var = new tuc(b, eq5Var);
+        u35.b.getClass();
+        if (n45.a(b) >= 204700000) {
+            p41Var = new uuc(b, gq5Var);
         } else {
-            o41Var = new o41(b, eq5Var);
+            p41Var = new p41(b, gq5Var);
         }
-        return new rne(eq5Var, o41Var, tgf.c());
+        return new rne(gq5Var, p41Var, tgf.c());
     }
 }

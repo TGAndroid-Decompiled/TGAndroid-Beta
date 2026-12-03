@@ -4,30 +4,26 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 public final class il extends ClickableSpan {
-    public final boolean a;
-    public final int b;
-    public final rtb c;
-    public final Runnable d;
+    public final int a;
+    public final Runnable b;
 
-    public il(boolean z, int i, rtb rtbVar, Runnable runnable) {
-        this.a = z;
-        this.b = i;
-        this.c = rtbVar;
-        this.d = runnable;
+    public il(int i, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
     }
 
     @Override
     public final void onClick(View view) {
-        this.d.run();
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
         super.updateDrawState(textPaint);
         textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(ol.o());
-        }
-        textPaint.setColor(wtb.v0(this.b, this.c));
+        textPaint.setColor(this.a);
     }
 }

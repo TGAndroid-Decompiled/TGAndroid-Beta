@@ -1,5 +1,5 @@
 package defpackage;
-public final class knd implements ph1 {
+public final class knd implements qh1 {
     public final bkd a;
 
     public knd(bkd bkdVar) {

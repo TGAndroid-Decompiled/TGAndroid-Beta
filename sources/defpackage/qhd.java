@@ -9,25 +9,25 @@ public abstract class qhd {
     public static final Object f = new Object();
     public static Context g;
     public static volatile Boolean h;
-    public final xs9 a;
+    public final ys9 a;
     public final String b;
     public final String c;
     public final Object d;
     public volatile zgd e = null;
 
-    public qhd(xs9 xs9Var, String str, Object obj) {
+    public qhd(ys9 ys9Var, String str, Object obj) {
         String str2;
         String str3;
-        if (((Uri) xs9Var.b) != null) {
-            this.a = xs9Var;
-            String valueOf = String.valueOf((String) xs9Var.c);
+        if (((Uri) ys9Var.b) != null) {
+            this.a = ys9Var;
+            String valueOf = String.valueOf((String) ys9Var.c);
             if (str.length() != 0) {
                 str2 = valueOf.concat(str);
             } else {
                 str2 = new String(valueOf);
             }
             this.c = str2;
-            String valueOf2 = String.valueOf((String) xs9Var.d);
+            String valueOf2 = String.valueOf((String) ys9Var.d);
             if (str.length() != 0) {
                 str3 = valueOf2.concat(str);
             } else {
@@ -37,7 +37,7 @@ public abstract class qhd {
             this.d = obj;
             return;
         }
-        nf6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        pf6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
         throw null;
     }
 

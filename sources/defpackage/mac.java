@@ -1,24 +1,68 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class mac implements a36, z26 {
-    public final yac a;
-    public final TL_stories.StoryItem b;
-    public final wac c;
+import org.telegram.tgnet.TLRPC;
+public final class mac implements jic {
+    public final byte a;
+    public final zac b;
+    public final nic c;
+    public final boolean d;
+    public final int e;
+    public final String f;
+    public final long g;
 
-    public mac(yac yacVar, TL_stories.StoryItem storyItem, wac wacVar) {
-        this.a = yacVar;
-        this.b = storyItem;
-        this.c = wacVar;
+    public mac(zac zacVar, nic nicVar, boolean z, int i, String str, long j, byte b) {
+        this.a = b;
+        this.b = zacVar;
+        this.c = nicVar;
+        this.d = z;
+        this.e = i;
+        this.f = str;
+        this.g = j;
     }
 
     @Override
-    public final void a(String str) {
-        ol.d3(new zxa((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        ol.d3(new tyb(this.a, this.b, this.c, (byte) 5));
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 2131743585;
+        long j = this.g;
+        String str = this.f;
+        int i2 = this.e;
+        boolean z = this.d;
+        nic nicVar = this.c;
+        zac zacVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                if (str2 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities.text = str2;
+                    nicVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
+                    return;
+                }
+                zacVar.K(j, false);
+                es7 e = es7.e();
+                if (bool.booleanValue()) {
+                    i = 2131743586;
+                }
+                e.k(296, 1, qf6.M0(i, null));
+                return;
+            default:
+                String str3 = (String) obj;
+                Boolean bool2 = (Boolean) obj2;
+                if (str3 != null) {
+                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
+                    tL_textWithEntities2.text = str3;
+                    nicVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
+                    return;
+                }
+                zacVar.K(j, false);
+                es7 e2 = es7.e();
+                if (bool2.booleanValue()) {
+                    i = 2131743586;
+                }
+                e2.k(296, 1, qf6.M0(i, null));
+                return;
+        }
     }
 }

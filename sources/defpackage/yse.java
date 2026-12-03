@@ -19,13 +19,13 @@ public final class yse implements Parcelable.Creator {
     public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                return new cp6[i];
+                return new ep6[i];
             case 1:
                 return new pne[i];
             case 2:
-                return new rf0[i];
+                return new sf0[i];
             case 3:
-                return new hm6[i];
+                return new jm6[i];
             case 4:
                 return new sne[i];
             case 5:
@@ -33,51 +33,51 @@ public final class yse implements Parcelable.Creator {
             case 6:
                 return new xse[i];
             case 7:
-                return new r68[i];
+                return new s68[i];
             case 8:
-                return new ox9[i];
+                return new px9[i];
             case 9:
-                return new qf0[i];
+                return new rf0[i];
             case 10:
-                return new gm6[i];
+                return new im6[i];
             case 11:
                 return new ate[i];
             case 12:
-                return new x50[i];
+                return new y50[i];
             case 13:
                 return new cte[i];
             case 14:
                 return new xxe[i];
             case 15:
-                return new tf0[i];
+                return new uf0[i];
             case 16:
-                return new irb[i];
+                return new jrb[i];
             case 17:
                 return new eye[i];
             case 18:
-                return new y50[i];
+                return new z50[i];
             case 19:
                 return new iye[i];
             case 20:
                 return new h3f[i];
             case 21:
-                return new sf0[i];
+                return new tf0[i];
             case 22:
                 return new FullWallet[i];
             case 23:
                 return new lxb[i];
             case 24:
-                return new tu2[i];
+                return new uu2[i];
             case 25:
-                return new z50[i];
+                return new a60[i];
             case 26:
                 return new m3f[i];
             case 27:
-                return new vf0[i];
+                return new wf0[i];
             case 28:
                 return new LandmarkParcel[i];
             default:
-                return new qgc[i];
+                return new rgc[i];
         }
     }
 }

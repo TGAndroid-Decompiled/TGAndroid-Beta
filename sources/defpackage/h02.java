@@ -1,34 +1,50 @@
 package defpackage;
-public final class h02 {
-    public static final h02 a;
-    public static final h02 b;
-    public static final h02 c;
-    public static final h02 d;
-    public static final h02 e;
-    public static final h02 f;
-    public static final h02[] h;
 
-    static {
-        ?? r0 = new Enum("VOICE", 0);
-        a = r0;
-        ?? r1 = new Enum("VIDEO", 1);
-        b = r1;
-        ?? r3 = new Enum("STICKER", 2);
-        c = r3;
-        ?? r5 = new Enum("KEYBOARD", 3);
-        d = r5;
-        ?? r7 = new Enum("SMILE", 4);
-        e = r7;
-        ?? r9 = new Enum("GIF", 5);
-        f = r9;
-        h = new h02[]{r0, r1, r3, r5, r7, r9};
+import java.util.HashMap;
+public final class h02 extends HashMap {
+    public final byte a;
+    public final Object b;
+
+    public h02(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static h02 valueOf(String str) {
-        return (h02) Enum.valueOf(h02.class, str);
+    @Override
+    public final Object get(Object obj) {
+        switch (this.a) {
+            case 0:
+                byte b = ((k02) this.b).w;
+                l79 l79Var = (l79) super.get(obj);
+                if (l79Var == null) {
+                    j02 j02Var = (j02) obj;
+                    l79 l79Var2 = new l79(j02Var.c, pl.M(b), pl.M(b));
+                    put(j02Var, l79Var2);
+                    return l79Var2;
+                }
+                return l79Var;
+            default:
+                return super.get(obj);
+        }
     }
 
-    public static h02[] values() {
-        return (h02[]) h.clone();
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        String lowerCase;
+        switch (this.a) {
+            case 1:
+                String str = (String) obj;
+                String str2 = (String) obj2;
+                HashMap hashMap = ((oo7) this.b).f;
+                if (str == null) {
+                    lowerCase = str;
+                } else {
+                    lowerCase = str.toLowerCase();
+                }
+                hashMap.put(lowerCase, str2);
+                return (String) super.put(str, str2);
+            default:
+                return super.put(obj, obj2);
+        }
     }
 }

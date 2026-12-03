@@ -15,32 +15,32 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public class a8 extends FrameLayout implements otb {
+public class a8 extends FrameLayout implements ptb {
     public int E;
     public int F;
     public int G;
     public int H;
     public boolean I;
     public PorterDuffColorFilter J;
-    public eg0 K;
+    public fg0 K;
     public int L;
     public boolean M;
     public boolean N;
     public int O;
-    public final rtb P;
+    public final stb P;
     public Runnable Q;
     public boolean R;
     public ValueAnimator S;
     public boolean T;
     public int U;
     public float V;
-    public final nm a;
+    public final om a;
     public TextView b;
-    public final n79 c;
+    public final o79 c;
     public boolean d;
-    public di2 e;
+    public ei2 e;
     public ImageView f;
-    public af0 h;
+    public bf0 h;
     public int n;
     public int r;
     public PorterDuff.Mode s;
@@ -48,7 +48,7 @@ public class a8 extends FrameLayout implements otb {
     public int x;
     public int y;
 
-    public a8(int i, rtb rtbVar, Context context, boolean z, boolean z2) {
+    public a8(int i, stb stbVar, Context context, boolean z, boolean z2) {
         super(context);
         int i2;
         int i3 = wtb.E8;
@@ -60,41 +60,41 @@ public class a8 extends FrameLayout implements otb {
         this.L = 12;
         this.O = 48;
         this.V = 1.0f;
-        this.P = rtbVar;
+        this.P = stbVar;
         this.M = z;
         this.N = z2;
-        this.n = wtb.v0(i3, rtbVar);
-        this.r = wtb.v0(i4, rtbVar);
+        this.n = wtb.v0(i3, stbVar);
+        this.r = wtb.v0(i4, stbVar);
         this.s = PorterDuff.Mode.MULTIPLY;
-        int v0 = wtb.v0(i5, rtbVar);
+        int v0 = wtb.v0(i5, stbVar);
         this.w = v0;
         this.F = this.n;
         this.G = this.r;
         this.H = v0;
         l();
-        setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
+        setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
         ?? imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(this.r, PorterDuff.Mode.SRC_IN);
         this.J = porterDuffColorFilter;
         imageView.setColorFilter(porterDuffColorFilter);
-        if (of6.a0) {
+        if (qf6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
         addView((View) imageView, sye.e(-2, 40, i2 | 16));
-        nm nmVar = new nm(context);
-        this.a = nmVar;
-        nmVar.setLines(1);
-        nmVar.setSingleLine(true);
-        nmVar.setGravity(3);
-        nmVar.setEllipsize(TextUtils.TruncateAt.END);
-        nmVar.setTextColor(this.n);
-        nmVar.setTextSize(1, 16.0f);
-        addView(nmVar, sye.e(-2, -2, (of6.a0 ? 5 : 3) | 16));
-        this.d = of6.a0;
+        om omVar = new om(context);
+        this.a = omVar;
+        omVar.setLines(1);
+        omVar.setSingleLine(true);
+        omVar.setGravity(3);
+        omVar.setEllipsize(TextUtils.TruncateAt.END);
+        omVar.setTextColor(this.n);
+        omVar.setTextSize(1, 16.0f);
+        addView(omVar, sye.e(-2, -2, (qf6.a0 ? 5 : 3) | 16));
+        this.d = qf6.a0;
         a(i);
     }
 
@@ -104,50 +104,50 @@ public class a8 extends FrameLayout implements otb {
         int i3;
         int M2;
         if (i > 0) {
-            di2 di2Var = new di2(26, this.P, getContext());
-            this.e = di2Var;
-            di2Var.setDrawUnchecked(false);
+            ei2 ei2Var = new ei2(26, this.P, getContext());
+            this.e = ei2Var;
+            ei2Var.setDrawUnchecked(false);
             this.e.b(-1, -1, wtb.E8);
             this.e.setDrawBackgroundAsArc(-1);
-            nm nmVar = this.a;
+            om omVar = this.a;
             int i4 = 3;
             if (i == 1) {
-                boolean z = of6.a0;
+                boolean z = qf6.a0;
                 this.d = !z;
-                di2 di2Var2 = this.e;
+                ei2 ei2Var2 = this.e;
                 if (z) {
                     i4 = 5;
                 }
-                addView(di2Var2, sye.e(26, -1, i4 | 16));
-                if (!of6.a0) {
-                    i3 = ol.M(34.0f);
+                addView(ei2Var2, sye.e(26, -1, i4 | 16));
+                if (!qf6.a0) {
+                    i3 = pl.M(34.0f);
                 } else {
                     i3 = 0;
                 }
-                if (!of6.a0) {
+                if (!qf6.a0) {
                     M2 = 0;
                 } else {
-                    M2 = ol.M(34.0f);
+                    M2 = pl.M(34.0f);
                 }
-                nmVar.setPadding(i3, 0, M2, 0);
+                omVar.setPadding(i3, 0, M2, 0);
                 return;
             }
-            di2 di2Var3 = this.e;
-            if (!of6.a0) {
+            ei2 ei2Var3 = this.e;
+            if (!qf6.a0) {
                 i4 = 5;
             }
-            addView(di2Var3, sye.e(26, -1, i4 | 16));
-            if (of6.a0) {
-                i2 = ol.M(34.0f);
+            addView(ei2Var3, sye.e(26, -1, i4 | 16));
+            if (qf6.a0) {
+                i2 = pl.M(34.0f);
             } else {
                 i2 = 0;
             }
-            if (of6.a0) {
+            if (qf6.a0) {
                 M = 0;
             } else {
-                M = ol.M(34.0f);
+                M = pl.M(34.0f);
             }
-            nmVar.setPadding(i2, 0, M, 0);
+            omVar.setPadding(i2, 0, M, 0);
         }
     }
 
@@ -175,8 +175,8 @@ public class a8 extends FrameLayout implements otb {
     }
 
     public final void c(int i, int i2) {
-        rtb rtbVar = this.P;
-        d(wtb.v0(i, rtbVar), wtb.v0(i2, rtbVar));
+        stb stbVar = this.P;
+        d(wtb.v0(i, stbVar), wtb.v0(i2, stbVar));
         this.x = i;
         this.y = i2;
         this.F = this.n;
@@ -212,14 +212,14 @@ public class a8 extends FrameLayout implements otb {
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 int i4 = i;
                 int i5 = i3;
-                int f3 = lo2.f(floatValue, i4, i5);
+                int f3 = mo2.f(floatValue, i4, i5);
                 a8 a8Var = a8.this;
                 a8Var.setTextColor(f3);
-                a8Var.setIconColor(lo2.f(floatValue, i2, i5));
+                a8Var.setIconColor(mo2.f(floatValue, i2, i5));
             }
         });
         this.S.addListener(new z7(this, z, i, i3, i2));
-        this.S.setInterpolator(j63.h);
+        this.S.setInterpolator(k63.h);
         this.S.start();
     }
 
@@ -243,7 +243,7 @@ public class a8 extends FrameLayout implements otb {
         this.T = z;
         ofFloat.addUpdateListener(new g0(this, (byte) 2));
         this.S.addListener(new y7((byte) 0, this, z));
-        this.S.setInterpolator(j63.h);
+        this.S.setInterpolator(k63.h);
         this.S.start();
     }
 
@@ -259,7 +259,7 @@ public class a8 extends FrameLayout implements otb {
         this.I = true;
     }
 
-    public di2 getCheckView() {
+    public ei2 getCheckView() {
         return this.e;
     }
 
@@ -279,7 +279,7 @@ public class a8 extends FrameLayout implements otb {
         return this.b;
     }
 
-    public nm getTextView() {
+    public om getTextView() {
         return this.a;
     }
 
@@ -298,27 +298,27 @@ public class a8 extends FrameLayout implements otb {
         float f;
         int M;
         int i2;
-        nm nmVar = this.a;
-        nmVar.setText(charSequence);
-        n79 n79Var = this.c;
+        om omVar = this.a;
+        omVar.setText(charSequence);
+        o79 o79Var = this.c;
         if (i == 0 && drawable == null && this.e == null) {
             this.U = 0;
-            n79Var.setVisibility(4);
-            nmVar.setPadding(0, 0, 0, 0);
+            o79Var.setVisibility(4);
+            omVar.setPadding(0, 0, 0, 0);
             return;
         }
         if (drawable != null) {
             this.U = 0;
-            n79Var.setImageDrawable(drawable);
+            o79Var.setImageDrawable(drawable);
         } else {
             this.U = i;
-            n79Var.setImageResource(i);
+            o79Var.setImageResource(i);
         }
-        n79Var.setVisibility(0);
+        o79Var.setVisibility(0);
         float f2 = 0.0f;
         if (this.d) {
             if (this.e != null) {
-                M = ol.M(43.0f);
+                M = pl.M(43.0f);
             } else {
                 M = 0;
             }
@@ -328,52 +328,52 @@ public class a8 extends FrameLayout implements otb {
             } else {
                 f = 43.0f;
             }
-            M = ol.M(f);
+            M = pl.M(f);
         }
         if (this.d) {
             if (i != 0 || drawable != null) {
                 f2 = 43.0f;
             }
-            i2 = ol.M(f2);
+            i2 = pl.M(f2);
         } else if (this.e != null) {
-            i2 = ol.M(43.0f);
+            i2 = pl.M(43.0f);
         } else {
             i2 = 0;
         }
-        nmVar.setPadding(M, 0, i2, 0);
+        omVar.setPadding(M, 0, i2, 0);
     }
 
-    public final void k(CharSequence charSequence, cr5 cr5Var, String str, bmb bmbVar, TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+    public final void k(CharSequence charSequence, er5 er5Var, String str, cmb cmbVar, TLRPC.TL_attachMenuBot tL_attachMenuBot) {
         int M;
         int M2;
         int i;
-        nm nmVar = this.a;
-        nmVar.setText(charSequence);
+        om omVar = this.a;
+        omVar.setText(charSequence);
         if (this.d && this.e == null) {
             M = 0;
         } else {
-            M = ol.M(43.0f);
+            M = pl.M(43.0f);
         }
         if (this.d || this.e != null) {
-            M2 = ol.M(43.0f);
+            M2 = pl.M(43.0f);
         } else {
             M2 = 0;
         }
-        nmVar.setPadding(M, 0, M2, 0);
+        omVar.setPadding(M, 0, M2, 0);
         if (this.h == null) {
-            af0 af0Var = new af0(getContext());
-            this.h = af0Var;
-            af0Var.setRoundRadius(ol.M(5.0f));
-            af0 af0Var2 = this.h;
-            if (of6.a0) {
+            bf0 bf0Var = new bf0(getContext());
+            this.h = bf0Var;
+            bf0Var.setRoundRadius(pl.M(5.0f));
+            bf0 bf0Var2 = this.h;
+            if (qf6.a0) {
                 i = 5;
             } else {
                 i = 3;
             }
-            addView(af0Var2, sye.e(28, 28, i | 16));
+            addView(bf0Var2, sye.e(28, 28, i | 16));
         }
         this.c.setVisibility(4);
-        this.h.n(cr5Var, str, bmbVar, tL_attachMenuBot);
+        this.h.n(er5Var, str, cmbVar, tL_attachMenuBot);
     }
 
     public void l() {
@@ -388,7 +388,7 @@ public class a8 extends FrameLayout implements otb {
         if (this.N) {
             i3 = this.L;
         }
-        eg0 Y = wtb.Y(i2, i, i3);
+        fg0 Y = wtb.Y(i2, i, i3);
         this.K = Y;
         setBackground(Y);
     }
@@ -416,8 +416,8 @@ public class a8 extends FrameLayout implements otb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(isEnabled());
-        di2 di2Var = this.e;
-        if (di2Var != null && di2Var.a.q) {
+        ei2 ei2Var = this.e;
+        if (ei2Var != null && ei2Var.a.q) {
             accessibilityNodeInfo.setCheckable(true);
             accessibilityNodeInfo.setChecked(this.e.a.q);
             accessibilityNodeInfo.setClassName("android.widget.CheckBox");
@@ -426,9 +426,9 @@ public class a8 extends FrameLayout implements otb {
 
     @Override
     public void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(this.O), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.O), 1073741824));
         if (this.R && this.a.getLayout().getLineCount() > 1) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(this.O + 8), 1073741824));
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.O + 8), 1073741824));
         }
     }
 
@@ -442,11 +442,11 @@ public class a8 extends FrameLayout implements otb {
     }
 
     public void setChecked(boolean z) {
-        di2 di2Var = this.e;
-        if (di2Var == null) {
+        ei2 ei2Var = this.e;
+        if (ei2Var == null) {
             return;
         }
-        di2Var.a(z, true);
+        ei2Var.a(z, true);
     }
 
     public void setEmojiCacheType(int i) {
@@ -463,9 +463,9 @@ public class a8 extends FrameLayout implements otb {
     }
 
     public void setIconColorImage(int i) {
-        af0 af0Var = this.h;
-        if (af0Var != null) {
-            af0Var.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        bf0 bf0Var = this.h;
+        if (bf0Var != null) {
+            bf0Var.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
         }
     }
 
@@ -474,15 +474,15 @@ public class a8 extends FrameLayout implements otb {
     }
 
     public void setMultiline(boolean z) {
-        nm nmVar = this.a;
-        nmVar.setLines(2);
+        om omVar = this.a;
+        omVar.setLines(2);
         if (z) {
-            nmVar.setTextSize(1, 14.0f);
+            omVar.setTextSize(1, 14.0f);
         } else {
             this.R = true;
         }
-        nmVar.setSingleLine(false);
-        nmVar.setGravity(16);
+        omVar.setSingleLine(false);
+        omVar.setGravity(16);
     }
 
     public void setRightIcon(int i) {
@@ -495,48 +495,48 @@ public class a8 extends FrameLayout implements otb {
             this.f = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             this.f.setColorFilter(this.r, PorterDuff.Mode.MULTIPLY);
-            if (of6.a0) {
+            if (qf6.a0) {
                 this.f.setScaleX(-1.0f);
             }
             ImageView imageView2 = this.f;
-            if (of6.a0) {
+            if (qf6.a0) {
                 i4 = 3;
             } else {
                 i4 = 5;
             }
             addView(imageView2, sye.e(24, -1, i4 | 16));
         }
-        nm nmVar = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) nmVar.getLayoutParams();
-        boolean z = of6.a0;
+        om omVar = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) omVar.getLayoutParams();
+        boolean z = qf6.a0;
         ImageView imageView3 = this.f;
         if (z) {
             if (imageView3 != null) {
-                i3 = ol.M(32.0f);
+                i3 = pl.M(32.0f);
             } else {
                 i3 = 0;
             }
             layoutParams.leftMargin = i3;
         } else {
             if (imageView3 != null) {
-                i2 = ol.M(32.0f);
+                i2 = pl.M(32.0f);
             } else {
                 i2 = 0;
             }
             layoutParams.rightMargin = i2;
         }
-        nmVar.setLayoutParams(layoutParams);
+        omVar.setLayoutParams(layoutParams);
         float f2 = 18.0f;
-        if (of6.a0) {
+        if (qf6.a0) {
             f = 8.0f;
         } else {
             f = 18.0f;
         }
-        int M = ol.M(f);
-        if (!of6.a0) {
+        int M = pl.M(f);
+        if (!qf6.a0) {
             f2 = 8.0f;
         }
-        setPadding(M, 0, ol.M(f2), 0);
+        setPadding(M, 0, pl.M(f2), 0);
         ImageView imageView4 = this.f;
         if (i == 0) {
             imageView4.setVisibility(8);
@@ -551,9 +551,9 @@ public class a8 extends FrameLayout implements otb {
             this.w = i;
             if (this.K != null) {
                 Drawable background = getBackground();
-                eg0 eg0Var = this.K;
-                if (background == eg0Var) {
-                    wtb.F1(eg0Var, i, true);
+                fg0 fg0Var = this.K;
+                if (background == fg0Var) {
+                    wtb.F1(fg0Var, i, true);
                     return;
                 }
             }
@@ -579,19 +579,19 @@ public class a8 extends FrameLayout implements otb {
             this.b.setVisibility(8);
             this.b.setTextSize(1, 13.0f);
             TextView textView2 = this.b;
-            if (of6.a0) {
+            if (qf6.a0) {
                 M = 0;
             } else {
-                M = ol.M(43.0f);
+                M = pl.M(43.0f);
             }
-            if (of6.a0) {
-                i = ol.M(43.0f);
+            if (qf6.a0) {
+                i = pl.M(43.0f);
             } else {
                 i = 0;
             }
             textView2.setPadding(M, 0, i, 0);
             TextView textView3 = this.b;
-            if (of6.a0) {
+            if (qf6.a0) {
                 i4 = 5;
             }
             addView(textView3, sye.d(-2, -2.0f, i4 | 16, 0.0f, 10.0f, 0.0f, 0.0f));
@@ -607,13 +607,13 @@ public class a8 extends FrameLayout implements otb {
                 i2 = 0;
             }
             textView4.setVisibility(i2);
-            nm nmVar = this.a;
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) nmVar.getLayoutParams();
+            om omVar = this.a;
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) omVar.getLayoutParams();
             if (!isEmpty) {
-                i3 = ol.M(10.0f);
+                i3 = pl.M(10.0f);
             }
             layoutParams.bottomMargin = i3;
-            nmVar.setLayoutParams(layoutParams);
+            omVar.setLayoutParams(layoutParams);
         }
         this.b.setText(charSequence);
     }
@@ -639,19 +639,19 @@ public class a8 extends FrameLayout implements otb {
 
     @Override
     public final void updateColors() {
-        n79 n79Var;
+        o79 o79Var;
         PorterDuff.Mode mode;
-        nm nmVar;
+        om omVar;
         try {
             int i = this.x;
-            rtb rtbVar = this.P;
-            if (i >= 0 && this.n == this.F && (nmVar = this.a) != null && nmVar.getCurrentTextColor() == this.n) {
-                int v0 = wtb.v0(this.x, rtbVar);
+            stb stbVar = this.P;
+            if (i >= 0 && this.n == this.F && (omVar = this.a) != null && omVar.getCurrentTextColor() == this.n) {
+                int v0 = wtb.v0(this.x, stbVar);
                 setTextColor(v0);
                 this.F = v0;
             }
-            if (this.y >= 0 && this.r == this.G && (n79Var = this.c) != null && n79Var.getColorFilter() == this.J) {
-                int v02 = wtb.v0(this.y, rtbVar);
+            if (this.y >= 0 && this.r == this.G && (o79Var = this.c) != null && o79Var.getColorFilter() == this.J) {
+                int v02 = wtb.v0(this.y, stbVar);
                 if (v02 != this.r) {
                     this.r = v02;
                     if (!this.I || (mode = this.s) == null) {
@@ -659,7 +659,7 @@ public class a8 extends FrameLayout implements otb {
                     }
                     PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(v02, mode);
                     this.J = porterDuffColorFilter;
-                    n79Var.setColorFilter(porterDuffColorFilter);
+                    o79Var.setColorFilter(porterDuffColorFilter);
                     ImageView imageView = this.f;
                     if (imageView != null) {
                         imageView.setColorFilter(v02, PorterDuff.Mode.MULTIPLY);
@@ -669,7 +669,7 @@ public class a8 extends FrameLayout implements otb {
             }
             int i2 = this.E;
             if (i2 >= 0 && this.w == this.H) {
-                int p1 = wtb.p1(this.V, wtb.v0(i2, rtbVar));
+                int p1 = wtb.p1(this.V, wtb.v0(i2, stbVar));
                 if (p1 != this.w) {
                     this.w = p1;
                     Drawable background = getBackground();
@@ -680,7 +680,7 @@ public class a8 extends FrameLayout implements otb {
                 this.H = p1;
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 
@@ -689,8 +689,8 @@ public class a8 extends FrameLayout implements otb {
         this.c.setImageResource(i);
     }
 
-    public a8(rtb rtbVar, Context context, boolean z, boolean z2) {
-        this(0, rtbVar, context, z, z2);
+    public a8(stb stbVar, Context context, boolean z, boolean z2) {
+        this(0, stbVar, context, z, z2);
     }
 
     public a8(Context context, boolean z, boolean z2) {

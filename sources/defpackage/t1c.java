@@ -1,28 +1,42 @@
 package defpackage;
-public enum t1c extends p2c {
+public enum t1c extends q2c {
     public t1c() {
-        super("Doctype", 50);
+        super("CommentEndBang", 49);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        u1c u1cVar = p2c.p0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '>') {
-                if (d != 65535) {
-                    zzbVar.m(this);
-                    zzbVar.c = u1cVar;
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        pzb pzbVar = a0cVar.n;
+        char d = kl1Var.d();
+        p1c p1cVar = q2c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                l0c l0cVar = q2c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        StringBuilder sb = pzbVar.e;
+                        sb.append("--!");
+                        sb.append(d);
+                        a0cVar.c = p1cVar;
+                        return;
+                    }
+                    a0cVar.l(this);
+                    a0cVar.i();
+                    a0cVar.c = l0cVar;
                     return;
                 }
-                zzbVar.l(this);
+                a0cVar.i();
+                a0cVar.c = l0cVar;
+                return;
             }
-            zzbVar.m(this);
-            zzbVar.m.s();
-            zzbVar.j();
-            zzbVar.c = p2c.a;
+            pzbVar.e.append("--!");
+            a0cVar.c = q2c.l0;
             return;
         }
-        zzbVar.c = u1cVar;
+        a0cVar.m(this);
+        StringBuilder sb2 = pzbVar.e;
+        sb2.append("--!");
+        sb2.append((char) 65533);
+        a0cVar.c = p1cVar;
     }
 }

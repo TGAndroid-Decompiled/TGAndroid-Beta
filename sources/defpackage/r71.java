@@ -1,38 +1,40 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class r71 {
-    public long a;
-    public int b;
-    public long c;
-    public final SparseArray d = new SparseArray();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class r71 extends View implements ptb {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public um d;
 
-    public r71(long j) {
-        this.a = j;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = pl.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, pl.M(3.0f), pl.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, pl.M(3.0f), pl.M(3.0f), this.a);
     }
 
-    public final void a(a81 a81Var, int i) {
-        SparseArray sparseArray = this.d;
-        s71 s71Var = (s71) sparseArray.get(i, null);
-        if (s71Var == null) {
-            s71Var = new s71();
-            sparseArray.put(i, s71Var);
+    @Override
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = wtb.N6;
+            paint.setColor(wtb.w0(null, i, false));
+            this.b.setColor(wtb.p1(0.2f, wtb.w0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        long j = a81Var.c;
-        s71Var.a += j;
-        this.c += j;
-        this.b++;
-        s71Var.b.add(a81Var);
     }
 
-    public final void b(a81 a81Var) {
-        s71 s71Var = (s71) this.d.get(a81Var.d, null);
-        if (s71Var != null && s71Var.b.remove(a81Var)) {
-            long j = s71Var.a;
-            long j2 = a81Var.c;
-            s71Var.a = j - j2;
-            this.c -= j2;
-            this.b--;
-        }
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

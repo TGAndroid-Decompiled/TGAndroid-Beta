@@ -1,28 +1,74 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public interface rtb {
-    boolean b();
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class rtb {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public vtb p;
+    public utb q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
 
-    void c(float f, float f2, int i, int i2);
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        s1d.e(this.a).delete();
+        s1d.e(this.b).delete();
+    }
 
-    ColorFilter d();
+    public final String b() {
+        utb utbVar = this.q;
+        vtb vtbVar = this.p;
+        if (utbVar != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(vtbVar.a);
+            sb.append("_");
+            return ep9.k(sb, this.q.a, "_owp");
+        }
+        return a10.k(new StringBuilder(), vtbVar.a, "_owp");
+    }
 
-    Paint e(String str);
-
-    boolean f();
-
-    int g(int i);
-
-    Drawable getDrawable(String str);
-
-    boolean h();
-
-    int i(int i);
-
-    void j(int i, int i2);
-
-    int k(int i);
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
+            }
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            ve4.g(th, true);
+        }
+    }
 }

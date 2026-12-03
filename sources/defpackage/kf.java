@@ -1,109 +1,247 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class kf implements DialogInterface.OnDismissListener {
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.StickersActivity;
+public final class kf implements nd, lv2, oic, vm7, mic, fw6, omb, NativeInstance.PayloadCallback {
     public final byte a;
-    public final Object b;
+    public final int b;
     public final Object c;
     public final Object d;
 
-    public kf(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public kf(int i, Context context, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.a = (byte) 18;
+        this.b = i;
+        this.c = context;
+        this.d = tL_messages_stickerSet;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void a(Canvas canvas) {
+        qq9 qq9Var = (qq9) this.c;
+        AtomicReference atomicReference = qq9Var.E;
+        StaticLayout staticLayout = qq9Var.b;
+        ArrayList arrayList = qq9Var.x;
+        fva.h((View) this.d, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
+        pva.a(canvas, qq9Var.b);
+        pm.drawAnimatedEmojis(canvas, qq9Var.b, qq9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
+    }
+
+    @Override
+    public final void accept(java.lang.Object r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kf.accept(java.lang.Object):void");
+    }
+
+    @Override
+    public final void b(String str, ArrayList arrayList) {
+        tab tabVar = (tab) this.c;
+        HashMap hashMap = (HashMap) this.d;
+        uab uabVar = tabVar.a;
+        int i = uabVar.Q;
+        HashMap hashMap2 = uabVar.J;
+        if (this.b == i) {
+            int size = arrayList.size();
+            boolean z = false;
+            for (int i2 = 0; i2 < size; i2++) {
+                String str2 = ((ew6) arrayList.get(i2)).a;
+                ArrayList arrayList2 = (ArrayList) hashMap.get(str2);
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    tabVar.a();
+                    if (!hashMap2.containsKey(arrayList2)) {
+                        hashMap2.put(arrayList2, str2);
+                        uabVar.K.add(arrayList2);
+                        z = true;
+                    }
+                }
+            }
+            if (z) {
+                uabVar.f();
+            }
+        }
+    }
+
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        ((xq7) this.c).M0(this.b, (uq7) this.d, (cec) obj, (View) obj2, (Float) serializable, (Float) serializable2);
+    }
+
+    @Override
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        Context context = (Context) this.c;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
+        int i = this.b;
+        String str = "😀";
+        String V = u87.V(document, "😀", Integer.valueOf(i));
+        if (!TextUtils.isEmpty(V)) {
+            str = V;
+        }
+        qd qdVar = new qd(3, null, context);
+        TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet = new TLRPC.TL_stickers_addStickerToSet();
+        tL_stickers_addStickerToSet.stickerset = iw6.b0(tL_messages_stickerSet.set);
+        tL_stickers_addStickerToSet.sticker = iw6.c0(document, str);
+        ConnectionsManager.getInstance(ygc.t0).sendRequest(tL_stickers_addStickerToSet, new dv0(qdVar, i, document, obj, tL_stickers_addStickerToSet, (byte) 13));
+        try {
+            qdVar.q(350L);
+        } catch (Exception unused) {
+        }
+    }
+
+    @Override
+    public final Object m() {
+        ((oo3) ((za0) this.c).d).F((rb0) this.d, this.b + 1, false);
+        return null;
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        int i2;
         byte b = this.a;
+        int i3 = this.b;
         Object obj = this.d;
         Object obj2 = this.c;
-        Object obj3 = this.b;
         switch (b) {
             case 0:
-                e eVar = (e) obj2;
-                Activity activity = (Activity) obj;
-                ol.u1((pj) obj3);
-                if (eVar != null) {
-                    ol.W2(activity, eVar.getClassGuid());
+                qj qjVar = (qj) obj2;
+                nj7 nj7Var = (nj7) obj;
+                String trim = qjVar.getText().toString().trim();
+                if (trim.length() <= i3 && !trim.isEmpty()) {
+                    nj7Var.a(trim);
+                    qdVar.dismiss();
                     return;
                 }
+                pl.B3(qjVar);
                 return;
             case 1:
-                ((pic) obj3).a(Integer.valueOf(((ii) obj).getValue() + (((gi) obj2).getValue() * 60)));
+                j51 j51Var = (j51) obj2;
+                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
+                String obj3 = j51Var.getText().toString();
+                if (obj3.length() > 32) {
+                    pl.B3(j51Var);
+                    return;
+                }
+                q51 d = q51.d(i3);
+                TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
+                if (c != null) {
+                    TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
+                    tL_inputBusinessChatLink.message = c.message;
+                    tL_inputBusinessChatLink.entities = c.entities;
+                    tL_inputBusinessChatLink.title = obj3;
+                    d.b(c, tL_inputBusinessChatLink, null);
+                }
+                qdVar.dismiss();
                 return;
             case 2:
-                e eVar2 = (e) obj2;
-                Activity activity2 = (Activity) obj;
-                ol.u1((oz) obj3);
-                if (eVar2 != null) {
-                    ol.W2(activity2, eVar2.getClassGuid());
-                    return;
-                }
+                cw1 cw1Var = (cw1) obj2;
+                boolean[] zArr = (boolean[]) obj;
+                boolean z = zArr[0];
+                cw1Var.getMessagesController().M3(cw1Var.e, cw1Var.f, this.b, false, !zArr[1], z);
+                u31 B = c41.B(cw1Var, true, null, null, cw1Var.Da);
+                B.j();
+                y21 y21Var = B.e;
+                y21Var.postDelayed(new i21(y21Var, (byte) 2), 550L);
                 return;
             case 3:
-                qr0 qr0Var = (qr0) obj3;
-                boolean[] zArr = (boolean[]) obj2;
-                wu0 wu0Var = (wu0) obj;
-                qr0Var.getClass();
-                if (!zArr[0]) {
-                    qr0Var.d = true;
-                    qr0Var.e = false;
-                    qr0Var.j();
-                    Iterator it = qr0Var.f.iterator();
-                    while (it.hasNext()) {
-                        ((Runnable) it.next()).run();
-                    }
-                    zArr[0] = true;
-                    wu0Var.a(Boolean.TRUE, Boolean.FALSE);
-                    return;
-                }
+                ((cw1) obj2).C9(i3, (u87) obj);
                 return;
             case 4:
-                ow0 ow0Var = (ow0) obj3;
-                mw0 mw0Var = (mw0) obj;
-                if (!((AtomicBoolean) obj2).get()) {
-                    ow0Var.u(mw0Var, "popup_closed", new JSONObject());
-                }
-                ow0Var.d0 = null;
-                ow0Var.f0 = System.currentTimeMillis();
-                return;
             case 5:
-                int i = ChatActivityEnterView.Y7;
-                ((kc) obj2).Q.remove((c02) obj);
-                ((ChatActivityEnterView) obj3).M0 = null;
+            case 9:
+            case 10:
+            case 13:
+            case 14:
+            default:
+                ((StickersActivity) obj2).k0(i3, (ArrayList) obj);
                 return;
             case 6:
-                ql6 ql6Var = (ql6) obj3;
-                boolean[] zArr2 = (boolean[]) obj;
-                if (ql6Var.d0 == ((pd) obj2)) {
-                    ql6Var.d0 = null;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                fd5 fd5Var = ((bc5) obj2).n1.b;
+                fd5Var.P2.C(i3, editTextBoldCursor.getText().toString());
+                pl.v1(editTextBoldCursor);
+                UndoView X0 = fd5Var.X0();
+                if (i3 == 0) {
+                    i2 = 39;
+                } else {
+                    i2 = 100;
                 }
-                if (!zArr2[0] && ql6Var.o()) {
-                    ql6Var.t(false);
+                X0.j(i2, 0L, null);
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().playStartRecordSound();
                     return;
                 }
                 return;
             case 7:
-                ol.u1((yy8) obj2);
-                ol.W2((Activity) obj, ((nz8) obj3).a.getClassGuid());
-                return;
-            default:
-                boolean[] zArr3 = (boolean[]) obj2;
-                pic picVar = (pic) obj;
-                if (!((boolean[]) obj3)[0] && !zArr3[0]) {
-                    zArr3[0] = true;
-                    picVar.a("USER_DECLINED");
+                LaunchActivity launchActivity = (LaunchActivity) obj2;
+                HashMap hashMap = (HashMap) obj;
+                String str = LaunchActivity.C1;
+                ArrayList arrayList = launchActivity.e0;
+                if (!arrayList.isEmpty() && pl.J1((e) a10.g(1, arrayList))) {
+                    wg6 wg6Var = new wg6(0);
+                    wg6Var.M0 = new eh(hashMap, i3, (byte) 9);
+                    launchActivity.t0(wg6Var);
                     return;
                 }
                 return;
+            case 8:
+                ((wg6) obj2).I0(900, i3, (TLRPC.User) obj);
+                return;
+            case 11:
+                ywc.O0(i3, (stb) obj, (Context) obj2);
+                return;
+            case 12:
+                ((PasscodeActivity) obj2).r0((fv7) obj, i3);
+                return;
+            case 15:
+                u1a u1aVar = (u1a) obj2;
+                TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
+                String obj4 = u1aVar.getText().toString();
+                if (obj4.length() > 12) {
+                    pl.B3(u1aVar);
+                    return;
+                }
+                ah7.s1(i3).x4(ga9.d(reaction), obj4);
+                qdVar.dismiss();
+                return;
+            case 16:
+                ((SessionsActivity) obj2).k0(i3, (boolean[]) obj);
+                return;
         }
+    }
+
+    @Override
+    public final void run(int i, String str) {
+        ((VoIPService) this.c).lambda$createGroupInstance$70(this.b, (boolean[]) this.d, i, str);
+    }
+
+    public kf(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public kf(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

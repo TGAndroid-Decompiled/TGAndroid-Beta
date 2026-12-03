@@ -9,7 +9,7 @@ public final class ba extends c4 {
     public final String c;
     public final String d;
     public final long e;
-    public static final ii6 f = new ii6("AdBreakStatus", null);
+    public static final ki6 f = new ki6("AdBreakStatus", null);
     public static final Parcelable.Creator<ba> CREATOR = new rrd((byte) 8);
 
     public ba(long j, long j2, String str, String str2, long j3) {
@@ -28,7 +28,7 @@ public final class ba extends c4 {
             return false;
         }
         ba baVar = (ba) obj;
-        if (this.a == baVar.a && this.b == baVar.b && qe1.d(this.c, baVar.c) && qe1.d(this.d, baVar.d) && this.e == baVar.e) {
+        if (this.a == baVar.a && this.b == baVar.b && re1.d(this.c, baVar.c) && re1.d(this.d, baVar.d) && this.e == baVar.e) {
             return true;
         }
         return false;

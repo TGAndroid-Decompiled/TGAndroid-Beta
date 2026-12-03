@@ -1,13 +1,14 @@
 package defpackage;
+public final class zp0 extends g67 {
+    public final cq0 p;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class zp0 extends LinearLayout {
-    public TextView a;
-    public xb b;
-    public String c;
+    public zp0(cq0 cq0Var) {
+        this.p = cq0Var;
+    }
 
-    public String getCommand() {
-        return this.c;
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.p.invalidate();
     }
 }

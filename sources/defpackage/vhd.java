@@ -17,7 +17,7 @@ public abstract class vhd extends lad {
         }
     }
 
-    public abstract void T(is isVar, String str, String str2, boolean z);
+    public abstract void T(js jsVar, String str, String str2, boolean z);
 
     public abstract void U(Bundle bundle);
 
@@ -56,14 +56,14 @@ public abstract class vhd extends lad {
                         d0(readInt);
                         break;
                     case 2:
-                        is isVar = (is) srd.a(parcel, is.CREATOR);
+                        js jsVar = (js) srd.a(parcel, js.CREATOR);
                         String readString = parcel.readString();
                         String readString2 = parcel.readString();
                         if (parcel.readInt() != 0) {
                             z = true;
                         }
                         srd.b(parcel);
-                        T(isVar, readString, readString2, z);
+                        T(jsVar, readString, readString2, z);
                         break;
                     case 3:
                         int readInt2 = parcel.readInt();

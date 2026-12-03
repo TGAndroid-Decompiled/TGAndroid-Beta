@@ -1,438 +1,477 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Map;
-public class kra {
-    public int[] a;
-    public Object[] b;
-    public int c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.provider.Settings;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class kra extends FrameLayout {
+    public int E;
+    public final Paint F;
+    public final Paint G;
+    public final Paint H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public float L;
+    public boolean M;
+    public long N;
+    public Runnable O;
+    public qic P;
+    public boolean Q;
+    public long R;
+    public float S;
+    public float T;
+    public float U;
+    public float V;
+    public boolean W;
+    public float a;
+    public final co a0;
+    public mo8 b;
+    public final RectF b0;
+    public final yc9 c;
+    public final RectF c0;
+    public n67 d;
+    public final RectF d0;
+    public r7 e;
+    public final RectF e0;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final RectF f0;
+    public final float[] g0;
+    public hm0 h;
+    private final Path h0;
+    public final ArrayList i0;
+    public float j0;
+    public float k0;
+    public float l0;
+    public int m0;
+    public n67 n;
+    public int n0;
+    public final int[] o0;
+    public final float[] p0;
+    public final RectF q0;
+    public final WeakHashMap r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public int y;
 
-    public kra(int i) {
-        int[] iArr;
-        Object[] objArr;
-        if (i == 0) {
-            iArr = qs3.c;
+    public kra(Context context) {
+        super(context);
+        this.a = 1.0f;
+        this.c = new yc9(this, (byte) 9);
+        this.r = new WeakHashMap();
+        this.F = new Paint(1);
+        this.G = new Paint(1);
+        Paint paint = new Paint();
+        this.H = paint;
+        this.a0 = new co((int[]) null);
+        this.b0 = new RectF();
+        this.c0 = new RectF();
+        this.d0 = new RectF();
+        this.e0 = new RectF();
+        this.f0 = new RectF();
+        this.g0 = new float[8];
+        this.h0 = new Path();
+        this.i0 = new ArrayList();
+        this.o0 = new int[2];
+        this.p0 = new float[2];
+        this.q0 = new RectF();
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setVisibility(8);
+        paint.setColor(-16777216);
+    }
+
+    public static void g(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        if (f5 >= 1.0f) {
+            canvas.save();
         } else {
-            iArr = new int[i];
+            canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
         }
-        this.a = iArr;
-        if (i == 0) {
-            objArr = qs3.e;
-        } else {
-            objArr = new Object[i << 1];
-        }
-        this.b = objArr;
     }
 
-    public final int b(Object obj) {
-        int i = this.c << 1;
-        Object[] objArr = this.b;
-        if (obj == null) {
-            for (int i2 = 1; i2 < i; i2 += 2) {
-                if (objArr[i2] == null) {
-                    return i2 >> 1;
-                }
-            }
-            return -1;
-        }
-        for (int i3 = 1; i3 < i; i3 += 2) {
-            if (obj.equals(objArr[i3])) {
-                return i3 >> 1;
-            }
-        }
-        return -1;
-    }
-
-    public final int c(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        int a = qs3.a(i2, i, this.a);
-        if (a < 0 || ov5.a(obj, this.b[a << 1])) {
-            return a;
-        }
-        int i3 = a + 1;
-        while (i3 < i2 && this.a[i3] == i) {
-            if (ov5.a(obj, this.b[i3 << 1])) {
-                return i3;
-            }
-            i3++;
-        }
-        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
-            if (ov5.a(obj, this.b[i4 << 1])) {
-                return i4;
-            }
-        }
-        return ~i3;
-    }
-
-    public final void clear() {
-        int i = this.c;
-        if (i > 0) {
-            this.a = qs3.c;
-            this.b = qs3.e;
-            i = 0;
-            this.c = 0;
-        }
-        if (i <= 0) {
-            return;
-        }
-        ig.b();
-    }
-
-    public final boolean containsKey(Object obj) {
-        if (d(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean containsValue(Object obj) {
-        if (b(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int d(Object obj) {
-        if (obj == null) {
-            return e();
-        }
-        return c(obj.hashCode(), obj);
-    }
-
-    public final int e() {
-        int i = this.c;
-        if (i == 0) {
-            return -1;
-        }
-        int a = qs3.a(i, 0, this.a);
-        if (a < 0 || this.b[a << 1] == null) {
-            return a;
-        }
-        int i2 = a + 1;
-        while (i2 < i && this.a[i2] == 0) {
-            if (this.b[i2 << 1] == null) {
-                return i2;
-            }
-            i2++;
-        }
-        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
-            if (this.b[i3 << 1] == null) {
-                return i3;
-            }
-        }
-        return ~i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    private float getAnimatorDurationScale() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            return ValueAnimator.getDurationScale();
         }
         try {
-            if (obj instanceof kra) {
-                int i = this.c;
-                if (i != ((kra) obj).c) {
-                    return false;
-                }
-                kra kraVar = (kra) obj;
-                for (int i2 = 0; i2 < i; i2++) {
-                    Object f = f(i2);
-                    Object i3 = i(i2);
-                    Object obj2 = kraVar.get(f);
-                    if (i3 == null) {
-                        if (obj2 != null || !kraVar.containsKey(f)) {
-                            return false;
-                        }
-                    } else if (!i3.equals(obj2)) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
-                return false;
-            } else {
-                int i4 = this.c;
-                for (int i5 = 0; i5 < i4; i5++) {
-                    Object f2 = f(i5);
-                    Object i6 = i(i5);
-                    Object obj3 = ((Map) obj).get(f2);
-                    if (i6 == null) {
-                        if (obj3 != null || !((Map) obj).containsKey(f2)) {
-                            return false;
-                        }
-                    } else if (!i6.equals(obj3)) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        } catch (ClassCastException | NullPointerException unused) {
+            return Settings.Global.getFloat(getContext().getContentResolver(), "animator_duration_scale", 1.0f);
+        } catch (Exception unused) {
+            return 1.0f;
         }
-        return false;
     }
 
-    public final Object f(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[i << 1];
-        }
-        bqa.h(cn9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
+    private int getRawContentBottom() {
+        this.d.getClass();
+        return this.d.getMenuExtraBelow() + ((int) this.b0.bottom);
     }
 
-    public final Object g(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.c)) {
-            Object[] objArr = this.b;
-            int i3 = i << 1;
-            Object obj = objArr[i3 + 1];
-            if (i2 <= 1) {
-                clear();
-                return obj;
-            }
-            int i4 = i2 - 1;
-            int[] iArr = this.a;
-            int i5 = 8;
-            if (iArr.length > 8 && i2 < iArr.length / 3) {
-                if (i2 > 8) {
-                    i5 = i2 + (i2 >> 1);
-                }
-                this.a = Arrays.copyOf(iArr, i5);
-                this.b = Arrays.copyOf(this.b, i5 << 1);
-                if (i2 == this.c) {
-                    if (i > 0) {
-                        et.b(0, 0, i, iArr, this.a);
-                        et.c(0, 0, i3, objArr, this.b);
-                    }
-                    if (i < i4) {
-                        int i6 = i + 1;
-                        et.b(i, i6, i2, iArr, this.a);
-                        et.c(i3, i6 << 1, i2 << 1, objArr, this.b);
-                    }
-                } else {
-                    ig.b();
-                    return null;
-                }
-            } else {
-                if (i < i4) {
-                    int i7 = i + 1;
-                    et.b(i, i7, i2, iArr, iArr);
-                    Object[] objArr2 = this.b;
-                    et.c(i3, i7 << 1, i2 << 1, objArr2, objArr2);
-                }
-                Object[] objArr3 = this.b;
-                int i8 = i4 << 1;
-                objArr3[i8] = null;
-                objArr3[i8 + 1] = null;
-            }
-            if (i2 == this.c) {
-                this.c = i4;
-                return obj;
-            }
-            ig.b();
-            return null;
-        }
-        bqa.h(cn9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
+    private int getRawContentTop() {
+        int i = (int) this.b0.top;
+        return Math.max(Math.min(i, 0), i - this.d.getMenuRise());
     }
 
-    public final Object get(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return this.b[(d << 1) + 1];
-        }
-        return null;
+    public static float h(float f, float f2, float f3) {
+        float l = Utilities.l((f3 - f) / (f2 - f));
+        return zzb.z(l, 2.0f, 3.0f, l * l);
     }
 
-    public final Object getOrDefault(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0) {
-            return this.b[(d << 1) + 1];
+    public static double i(double d, double d2, double d3) {
+        if (d <= 0.0d) {
+            return 0.0d;
         }
-        return obj2;
+        double d4 = 6.283185307179586d / d3;
+        double d5 = 1.0d - (d2 * d2);
+        double sqrt = Math.sqrt(d5) * d4;
+        double d6 = sqrt * d;
+        return 1.0d - (((Math.sin(d6) * (d2 / Math.sqrt(d5))) + Math.cos(d6)) * Math.exp(((-d2) * d4) * d));
     }
 
-    public final Object h(int i, Object obj) {
-        if (i >= 0 && i < this.c) {
-            int i2 = (i << 1) + 1;
-            Object[] objArr = this.b;
-            Object obj2 = objArr[i2];
-            objArr[i2] = obj;
-            return obj2;
+    private void setAnimating(boolean z) {
+        if (this.W == z) {
+            return;
         }
-        bqa.h(cn9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final int hashCode() {
-        int i;
-        int[] iArr = this.a;
-        Object[] objArr = this.b;
-        int i2 = this.c;
-        int i3 = 1;
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i2) {
-            Object obj = objArr[i3];
-            int i6 = iArr[i4];
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i5 += i6 ^ i;
-            i4++;
-            i3 += 2;
-        }
-        return i5;
-    }
-
-    public final Object i(int i) {
-        if (i >= 0 && i < this.c) {
-            return this.b[(i << 1) + 1];
-        }
-        bqa.h(cn9.k(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final boolean isEmpty() {
-        if (this.c <= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final Object put(Object obj, Object obj2) {
-        int e;
-        int i;
-        int i2 = this.c;
-        if (obj != null) {
-            i = obj.hashCode();
-            e = c(i, obj);
+        this.W = z;
+        co coVar = this.a0;
+        if (z) {
+            coVar.d();
         } else {
-            e = e();
-            i = 0;
+            coVar.e();
         }
-        if (e >= 0) {
-            int i3 = (e << 1) + 1;
-            Object[] objArr = this.b;
-            Object obj3 = objArr[i3];
-            objArr[i3] = obj2;
-            return obj3;
-        }
-        int i4 = ~e;
-        int[] iArr = this.a;
-        if (i2 >= iArr.length) {
-            int i5 = 8;
-            if (i2 >= 8) {
-                i5 = (i2 >> 1) + i2;
-            } else if (i2 < 4) {
-                i5 = 4;
-            }
-            this.a = Arrays.copyOf(iArr, i5);
-            this.b = Arrays.copyOf(this.b, i5 << 1);
-            if (i2 != this.c) {
-                ig.b();
-                return null;
-            }
-        }
-        if (i4 < i2) {
-            int[] iArr2 = this.a;
-            int i6 = i4 + 1;
-            et.b(i6, i4, i2, iArr2, iArr2);
-            Object[] objArr2 = this.b;
-            et.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
-        }
-        int i7 = this.c;
-        if (i2 == i7) {
-            int[] iArr3 = this.a;
-            if (i4 < iArr3.length) {
-                iArr3[i4] = i;
-                Object[] objArr3 = this.b;
-                int i8 = i4 << 1;
-                objArr3[i8] = obj;
-                objArr3[i8 + 1] = obj2;
-                this.c = i7 + 1;
-                return null;
-            }
-        }
-        ig.b();
-        return null;
     }
 
-    public final Object putIfAbsent(Object obj, Object obj2) {
-        Object obj3 = get(obj);
-        if (obj3 == null) {
-            return put(obj, obj2);
+    public final void a(boolean z) {
+        if (!this.I) {
+            if (!this.W) {
+                return;
+            }
+        } else {
+            this.I = false;
+            if (z && isAttachedToWindow() && isLaidOut()) {
+                j();
+                return;
+            }
         }
-        return obj3;
+        c();
     }
 
-    public final boolean remove(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0 && ov5.a(obj2, i(d))) {
-            g(d);
-            return true;
+    public final void b() {
+        boolean z;
+        n67 n67Var = this.d;
+        if (n67Var == null) {
+            return;
+        }
+        r7 r7Var = this.e;
+        RectF rectF = this.b0;
+        boolean c = n67Var.c(r7Var, rectF);
+        this.J = c;
+        if (c && this.d.j(this.e)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.K = z;
+        View menuHostView = this.d.getMenuHostView();
+        RectF rectF2 = this.q0;
+        boolean c2 = zoc.c(menuHostView, this, rectF2);
+        float[] fArr = this.p0;
+        if (c2) {
+            fArr[0] = rectF2.left;
+            fArr[1] = rectF2.top;
+        } else {
+            fArr[1] = 0.0f;
+            fArr[0] = 0.0f;
+        }
+        rectF.offset(fArr[0], fArr[1]);
+    }
+
+    public final void c() {
+        ArrayList arrayList;
+        hm0 hm0Var = this.h;
+        if (hm0Var != null) {
+            hm0Var.a.setEmpty();
+        }
+        setAnimating(false);
+        this.I = false;
+        this.x = false;
+        this.V = 0.0f;
+        this.U = 0.0f;
+        this.T = 0.0f;
+        clearFocus();
+        setVisibility(8);
+        int i = 0;
+        while (true) {
+            arrayList = this.i0;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            jra jraVar = (jra) arrayList.get(i);
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = jraVar.a;
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(jraVar.b);
+            Drawable drawable = jraVar.c;
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundDrawable(drawable);
+            if (drawable != null) {
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(jraVar.d);
+            }
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(jraVar.e, jraVar.f, jraVar.g, jraVar.h);
+            i++;
+        }
+        arrayList.clear();
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null && actionBarPopupWindow$ActionBarPopupWindowLayout2.getSwipeBack() != null) {
+            this.f.getSwipeBack().setForegroundOnGlass(false);
+        }
+        r7 r7Var = this.e;
+        n67 n67Var = this.d;
+        this.e = null;
+        this.d = null;
+        if (n67Var != null) {
+            n67Var.b(null, null);
+        }
+        if (r7Var != null) {
+            r7Var.getIconView().setAlpha(1.0f);
+            o7 o7Var = r7Var.R;
+            if (o7Var != null) {
+                o7Var.J();
+            }
+        }
+        if (this.Q) {
+            this.Q = false;
+            qic qicVar = this.P;
+            if (qicVar != null) {
+                qicVar.a(Boolean.FALSE);
+            }
+        }
+        Runnable runnable = this.O;
+        if (runnable != null) {
+            this.O = null;
+            runnable.run();
+        }
+    }
+
+    public final boolean d(r7 r7Var) {
+        if (this.e == r7Var) {
+            if (this.I || this.W) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    public final boolean replace(Object obj, Object obj2, Object obj3) {
-        int d = d(obj);
-        if (d >= 0 && ov5.a(obj2, i(d))) {
-            h(d, obj3);
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kra.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (this.I && keyEvent.getAction() == 1 && keyEvent.getRepeatCount() == 0 && (keyEvent.getKeyCode() == 82 || keyEvent.getKeyCode() == 4)) {
+            a(true);
             return true;
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kra.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public final boolean e(n67 n67Var) {
+        if (this.d == n67Var && this.e == null) {
+            if (this.I || this.W) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    public final int size() {
-        return this.c;
+    public final void f(defpackage.n67 r10, defpackage.r7 r11, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kra.f(n67, r7, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout):void");
     }
 
-    public final String toString() {
-        if (isEmpty()) {
-            return "{}";
+    public float getGlassAlpha() {
+        if (this.h == null) {
+            return 1.0f;
         }
-        StringBuilder sb = new StringBuilder(this.c * 28);
-        sb.append('{');
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            Object f = f(i2);
-            if (f != sb) {
-                sb.append(f);
+        return this.L;
+    }
+
+    public r7 getItem() {
+        return this.e;
+    }
+
+    public final void j() {
+        this.S = Math.max(this.T, this.U);
+        this.j0 = this.U;
+        this.l0 = 0.0f;
+        this.R = 0L;
+        setAnimating(true);
+        invalidate();
+    }
+
+    public final float k(zl0 zl0Var, boolean z) {
+        float f;
+        zl0 zl0Var2;
+        if (zl0Var == this.c) {
+            n67 n67Var = this.d;
+            if (n67Var != null) {
+                zl0Var2 = n67Var.getMenuGlassColorProvider();
             } else {
-                sb.append("(this Map)");
+                zl0Var2 = null;
             }
-            sb.append('=');
-            Object i3 = i(i2);
-            if (i3 != sb) {
-                sb.append(i3);
+            zl0Var = zl0Var2;
+        }
+        if (zl0Var instanceof mm0) {
+            mm0 mm0Var = (mm0) zl0Var;
+            if (z) {
+                return mm0Var.f;
+            }
+            return mm0Var.h;
+        }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.6666667f;
+        }
+        return pl.O(f);
+    }
+
+    public final void l(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.i0;
+            if (i2 < arrayList.size()) {
+                if (((jra) arrayList.get(i2)).a == actionBarPopupWindow$ActionBarPopupWindowLayout) {
+                    break;
+                }
+                i2++;
             } else {
-                sb.append("(this Map)");
+                arrayList.add(new jra(actionBarPopupWindow$ActionBarPopupWindowLayout));
+                break;
             }
         }
-        sb.append('}');
-        return sb.toString();
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(null);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundDrawable(null);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(0, i, 0, i);
     }
 
-    public final Object remove(Object obj) {
-        int d = d(obj);
-        if (d >= 0) {
-            return g(d);
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (!this.I && !this.W) {
+            return;
         }
-        return null;
+        c();
     }
 
-    public final Object replace(Object obj, Object obj2) {
-        int d = d(obj);
-        if (d >= 0) {
-            return h(d, obj2);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
+        if (this.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = this.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == this) {
+            b();
+            int measuredWidth = this.f.getMeasuredWidth();
+            int measuredHeight = this.f.getMeasuredHeight();
+            boolean z2 = this.s;
+            RectF rectF = this.b0;
+            if (z2) {
+                this.d.getClass();
+                int max = (int) Math.max(pl.M(8.0f), Math.min(x07.x(8.0f, getWidth(), measuredWidth), rectF.centerX() - (measuredWidth / 2.0f)));
+                int rawContentBottom = getRawContentBottom();
+                if (rawContentBottom - measuredHeight < this.m0) {
+                    rawContentBottom = Math.min(Math.max(rawContentBottom, this.n0), this.m0 + measuredHeight);
+                }
+                this.f.layout(max, rawContentBottom - measuredHeight, measuredWidth + max, rawContentBottom);
+            } else if (this.w) {
+                if (!this.x) {
+                    this.x = true;
+                    int rawContentTop = getRawContentTop();
+                    if (rawContentTop + measuredHeight > this.n0) {
+                        rawContentTop = Math.max(Math.min(rawContentTop, this.m0), this.n0 - measuredHeight);
+                    }
+                    this.E = rawContentTop;
+                    this.y = (int) Math.max(pl.M(8.0f), Math.min(x07.x(8.0f, getWidth(), measuredWidth), rectF.centerX() - (measuredWidth / 2.0f)));
+                }
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
+                int i5 = this.y;
+                int i6 = this.E;
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.layout(i5, i6, measuredWidth + i5, measuredHeight + i6);
+            } else {
+                int i7 = (int) rectF.right;
+                int rawContentTop2 = getRawContentTop();
+                if (rawContentTop2 + measuredHeight > this.n0) {
+                    rawContentTop2 = Math.max(Math.min(rawContentTop2, this.m0), this.n0 - measuredHeight);
+                }
+                int max2 = Math.max(pl.M(8.0f), i7 - measuredWidth);
+                this.f.layout(max2, rawContentTop2, measuredWidth + max2, measuredHeight + rawContentTop2);
+            }
         }
-        return null;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
+        int M;
+        int min;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        if (this.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = this.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == this) {
+            b();
+            View rootView = getRootView();
+            WeakHashMap weakHashMap = knc.a;
+            d9d a = dnc.a(this);
+            if (rootView != null && a != null) {
+                a9d a9dVar = a.a;
+                int[] iArr = this.o0;
+                getLocationInWindow(iArr);
+                int i3 = a9dVar.f(1).b;
+                int i4 = a9dVar.f(10).d;
+                this.m0 = pl.M(8.0f) + Math.max(0, i3 - iArr[1]);
+                M = Math.min(size2, (rootView.getHeight() - i4) - iArr[1]) - pl.M(16.0f);
+                this.n0 = M;
+            } else {
+                this.m0 = pl.M(8.0f);
+                M = (size2 - pl.M(16.0f)) - pl.n;
+                this.n0 = M;
+            }
+            if (this.s) {
+                M = Math.max(M, getRawContentBottom());
+                min = this.m0;
+            } else {
+                min = Math.min(getRawContentTop(), this.m0);
+            }
+            int i5 = M - min;
+            int menuMaxHeight = this.d.getMenuMaxHeight();
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
+            int f = op8.f(16.0f, size, Integer.MIN_VALUE);
+            int M2 = pl.M(48.0f);
+            if (menuMaxHeight > 0) {
+                i5 = Math.min(menuMaxHeight, i5);
+            }
+            actionBarPopupWindow$ActionBarPopupWindowLayout2.measure(f, View.MeasureSpec.makeMeasureSpec(Math.max(M2, i5), Integer.MIN_VALUE));
+        }
+    }
+
+    public void setOnClosed(Runnable runnable) {
+        this.O = runnable;
+    }
+
+    public void setOnShownChanged(qic qicVar) {
+        this.P = qicVar;
     }
 }

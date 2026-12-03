@@ -1,108 +1,47 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class p48 implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final a68 b;
-
-    public p48(a68 a68Var, byte b) {
-        this.a = b;
-        this.b = a68Var;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public abstract class p48 {
+    public static void a(Context context, int i, jic jicVar) {
+        if (!e21.i) {
+            return;
+        }
+        context.getClass();
+        g43 g43Var = new g43(context, (byte) 0);
+        qd qdVar = new qd(3, null, context);
+        qdVar.q(500L);
+        ConnectionsManager.getInstance(i).sendRequestTyped(new TL_account.initPasskeyRegistration(), new qc((byte) 0), new z75(qdVar, jicVar, g43Var, context, i));
     }
 
-    @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        a68 a68Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 5) {
-                    a68Var.Z[2].requestFocus();
-                    return true;
-                } else if (i != 6) {
-                    return false;
-                } else {
-                    a68Var.M.callOnClick();
-                    return true;
-                }
-            case 1:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr = a68Var.Z;
-                if (intValue >= editTextBoldCursorArr.length) {
-                    return true;
-                }
-                boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr2 = a68Var.Z;
-                if (isFocusable) {
-                    editTextBoldCursorArr2[intValue].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                ol.u1(textView);
-                return true;
-            case 2:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr3 = a68Var.b0;
-                if (intValue2 >= editTextBoldCursorArr3.length) {
-                    return true;
-                }
-                boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr4 = a68Var.b0;
-                if (isFocusable2) {
-                    editTextBoldCursorArr4[intValue2].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                ol.u1(textView);
-                return true;
-            case 3:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                a68Var.M.callOnClick();
-                return true;
-            case 4:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr5 = a68Var.Z;
-                if (intValue3 >= editTextBoldCursorArr5.length) {
-                    return true;
-                }
-                boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr6 = a68Var.Z;
-                if (isFocusable3) {
-                    editTextBoldCursorArr6[intValue3].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                ol.u1(textView);
-                return true;
-            case 5:
-                if (i != 5 && i != 6) {
-                    return false;
-                }
-                a68Var.M.callOnClick();
-                return true;
-            default:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                a68Var.M.callOnClick();
-                return true;
+    public static void b(boolean[] zArr, ll6 ll6Var, boolean z, g43 g43Var, Context context, int i, Runnable[] runnableArr, TL_account.passkeyLoginOptions passkeyloginoptions, TLRPC.TL_error tL_error) {
+        if (zArr[0]) {
+            return;
+        }
+        if (tL_error != null) {
+            ll6Var.a(0L, null, tL_error.text);
+            return;
+        }
+        try {
+            py4 py4Var = new py4(new JSONObject(passkeyloginoptions.options.data).getJSONObject("publicKey").toString());
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(py4Var);
+            ky4 ky4Var = new ky4(kn2.k(arrayList), !z);
+            try {
+                CancellationSignal cancellationSignal = new CancellationSignal();
+                g43Var.d(context, ky4Var, cancellationSignal, context.getMainExecutor(), new n48(ll6Var, context, i));
+                runnableArr[0] = new vl4(cancellationSignal, (byte) 0);
+            } catch (Exception e) {
+                ll6Var.a(0L, null, e.getMessage());
+            }
+        } catch (Exception e2) {
+            ve4.g(e2, true);
+            ll6Var.a(0L, null, e2.getMessage());
         }
     }
 }

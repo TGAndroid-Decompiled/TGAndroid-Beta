@@ -2,83 +2,38 @@ package defpackage;
 
 import android.text.Editable;
 import java.util.ArrayList;
-import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class xl9 implements q22 {
-    public final w22 a;
-    public final gm9 b;
+import org.telegram.tgnet.tl.TL_iv;
+public final class xl9 implements b62, e32 {
+    public final hm9 a;
+    public final x22 b;
 
-    public xl9(gm9 gm9Var, w22 w22Var) {
-        this.b = gm9Var;
-        this.a = w22Var;
+    public xl9(hm9 hm9Var, x22 x22Var) {
+        this.a = hm9Var;
+        this.b = x22Var;
     }
 
     @Override
-    public final void n(p1 p1Var) {
-        ds7.f(this.b.getCurrentAccount()).d(p1Var);
-    }
-
-    @Override
-    public final void t0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        w22 w22Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.p1;
-        gm9 gm9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            xn9 xn9Var = gm9Var.Q;
-            jl0 jl0Var = xn9Var.j4;
-            xn9Var.j4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof ks6) {
-                    xn9 xn9Var2 = gm9Var.Q;
-                    if (jl0Var != null) {
-                        xn9Var2.W1(jl0Var, (ks6) obj);
-                    } else {
-                        xn9Var2.h2((ks6) obj);
-                    }
-                } else {
-                    i4++;
-                }
-            }
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        x22 x22Var = this.b;
+        if (messageMedia != null && messageMedia.geo != null) {
+            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+            pageblockmap.geo = messageMedia.geo;
+            pageblockmap.zoom = 15;
+            pageblockmap.w = 600;
+            pageblockmap.h = 400;
+            this.a.Q.U1(pageblockmap);
+            x22Var.W(true);
+            return;
         }
-        gm9Var.Q.j4 = null;
-        w22Var.W(true);
+        x22Var.W(true);
     }
 
     @Override
-    public final boolean x() {
-        return false;
-    }
-
-    @Override
-    public final boolean z0() {
-        return false;
-    }
-
-    @Override
-    public final void R() {
-    }
-
-    @Override
-    public final void b0() {
-    }
-
-    @Override
-    public final void e0(Object obj) {
-    }
-
-    @Override
-    public final void p0(TLRPC.User user) {
-    }
-
-    @Override
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.Q.d2((u87) arrayList.get(0));
+        }
+        this.b.W(true);
     }
 }

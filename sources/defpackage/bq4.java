@@ -1,33 +1,21 @@
 package defpackage;
+public final class bq4 implements qic {
+    public final byte a = 0;
+    public final uy1 b;
+    public final so5 c;
 
-import android.animation.ValueAnimator;
-public final class bq4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dq4 b;
-
-    public bq4(dq4 dq4Var, byte b) {
-        this.a = b;
-        this.b = dq4Var;
+    public bq4(uy1 uy1Var, so5 so5Var) {
+        this.b = uy1Var;
+        this.c = so5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dq4 dq4Var = this.b;
-        switch (b) {
-            case 0:
-                dq4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dq4Var.invalidate();
-                return;
-            case 1:
-                dq4Var.getClass();
-                dq4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                dq4Var.invalidate();
-                return;
-            default:
-                dq4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dq4Var.invalidate();
-                return;
-        }
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq4.a(java.lang.Object):void");
+    }
+
+    public bq4(so5 so5Var, uy1 uy1Var) {
+        this.c = so5Var;
+        this.b = uy1Var;
     }
 }

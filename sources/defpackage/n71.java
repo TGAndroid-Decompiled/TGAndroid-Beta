@@ -1,38 +1,127 @@
 package defpackage;
-public final class n71 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final eu c;
-    public final long[] d;
-    public final o71 e;
 
-    public n71(boolean[] zArr, eu euVar, long[] jArr, o71 o71Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = euVar;
-        this.d = jArr;
-        this.e = o71Var;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public class n71 extends FrameLayout implements ptb {
+    public final hd a;
+    public final un b;
+    public final un c;
+
+    public n71(Context context) {
+        super(context);
+        hd hdVar = new hd((byte) 6, context, this);
+        this.a = hdVar;
+        int i = wtb.Fi;
+        hdVar.setBackground(otb.f(i, 24.0f));
+        hdVar.setImportantForAccessibility(1);
+        d5f.b(hdVar, 0.02f, 1.2f);
+        if (qf6.a0) {
+            TextView textView = new TextView(context);
+            textView.setText(qf6.M0(2131752055, null));
+            textView.setGravity(17);
+            zt2.s(textView, 1, 14.0f);
+            uub.X(textView, wtb.Ji, null);
+            hdVar.addView(textView, sye.e(-2, -1, 17));
+        }
+        un unVar = new un(true, true, true);
+        this.b = unVar;
+        k63 k63Var = k63.h;
+        unVar.n(0.25f, 300L, k63Var);
+        unVar.setCallback(hdVar);
+        unVar.w(pl.M(14.0f));
+        unVar.t(qf6.M0(2131752055, null), true, true);
+        unVar.b = 5;
+        unVar.x(pl.o());
+        int i2 = wtb.Ji;
+        unVar.u(wtb.w0(null, i2, false));
+        un unVar2 = new un(true, true, true);
+        this.c = unVar2;
+        unVar2.n(0.25f, 300L, k63Var);
+        unVar2.setCallback(hdVar);
+        unVar2.w(pl.M(14.0f));
+        unVar2.x(pl.o());
+        unVar2.u(wtb.v(wtb.w0(null, i, false), wtb.p1(0.7f, wtb.w0(null, i2, false))));
+        unVar2.t("", true, true);
+        hdVar.setContentDescription(TextUtils.concat(unVar.i, "\t", unVar2.i));
+        addView(hdVar, sye.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
+    }
+
+    public final void a(long j, boolean z) {
+        String M0;
+        String j0;
+        boolean z2;
+        if (z) {
+            M0 = qf6.M0(2131752055, null);
+        } else {
+            M0 = qf6.M0(2131752007, null);
+        }
+        un unVar = this.b;
+        unVar.t(M0, true, true);
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i <= 0) {
+            j0 = "";
+        } else {
+            j0 = pl.j0(j, false, false);
+        }
+        un unVar2 = this.c;
+        unVar2.t(j0, true, true);
+        if (i <= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        setDisabled(z2);
+        hd hdVar = this.a;
+        hdVar.invalidate();
+        hdVar.setContentDescription(TextUtils.concat(unVar.i, "\t", unVar2.i));
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ol.d3(new n71(this.b, this.c, this.d, this.e, (byte) 1));
-                return;
-            default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                int i = (jArr[0] > 0L ? 1 : (jArr[0] == 0L ? 0 : -1));
-                o71 o71Var = this.e;
-                if (i > 0) {
-                    ol.e3(new ss0(o71Var, (byte) 15), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    return;
-                } else {
-                    o71Var.dismiss();
-                    return;
-                }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Fi));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setDisabled(boolean z) {
+        float f;
+        hd hdVar = this.a;
+        hdVar.animate().cancel();
+        ViewPropertyAnimator animate = hdVar.animate();
+        if (z) {
+            f = 0.65f;
+        } else {
+            f = 1.0f;
+        }
+        animate.alpha(f).start();
+        hdVar.setClickable(!z);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            un unVar = this.b;
+            if (unVar != null) {
+                unVar.u(wtb.w0(null, wtb.Ji, false));
+            }
+            un unVar2 = this.c;
+            if (unVar2 != null) {
+                unVar2.u(wtb.v(wtb.w0(null, wtb.Fi, false), wtb.p1(0.7f, wtb.w0(null, wtb.Ji, false))));
+            }
+            hd hdVar = this.a;
+            if (hdVar != null) {
+                hdVar.invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class bp9 implements zr7 {
+public final class bp9 implements as7 {
     public int E;
     public volatile String F;
     public String G;
@@ -44,10 +44,10 @@ public final class bp9 implements zr7 {
         boolean z;
         if (!this.x && !this.y) {
             this.F = str;
-            ds7 f = ds7.f(this.a);
-            f.a(this, ds7.U1);
-            f.a(this, ds7.V1);
-            f.a(this, ds7.W1);
+            es7 f = es7.f(this.a);
+            f.a(this, es7.U1);
+            f.a(this, es7.V1);
+            f.a(this, es7.W1);
             if (this.c) {
                 i = 33554432;
             } else if (this.d) {
@@ -57,7 +57,7 @@ public final class bp9 implements zr7 {
             } else {
                 i = 16777216;
             }
-            pe4 H = pe4.H(this.a);
+            qe4 H = qe4.H(this.a);
             String str2 = this.F;
             if (!this.c && !this.d && !this.e) {
                 z = true;
@@ -73,7 +73,7 @@ public final class bp9 implements zr7 {
             this.x = true;
             try {
                 if (this.F != null) {
-                    pe4.H(this.a).b(this.F, false);
+                    qe4.H(this.a).b(this.F, false);
                 }
             } catch (Throwable unused) {
             }
@@ -144,7 +144,7 @@ public final class bp9 implements zr7 {
                 tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument2;
             }
         }
-        this.E = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_uploadMedia, new f55(this, (byte) 27));
+        this.E = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_uploadMedia, new h55(this, (byte) 27));
     }
 
     public final void d() {
@@ -160,7 +160,7 @@ public final class bp9 implements zr7 {
                 }
                 a(this.b);
             } else if (this.e) {
-                Utilities.e.c(new yo9(this, (byte) 0));
+                Utilities.e.b(new yo9(this, (byte) 0));
             } else if (this.d) {
                 a(this.b);
             } else {
@@ -174,7 +174,7 @@ public final class bp9 implements zr7 {
                     }
                 } catch (Exception unused) {
                 }
-                Utilities.e.c(new yo9(this, (byte) 1));
+                Utilities.e.b(new yo9(this, (byte) 1));
             }
         }
     }
@@ -186,19 +186,19 @@ public final class bp9 implements zr7 {
         if (i2 == this.a && !this.x && !this.y) {
             String str = (String) objArr[0];
             if (this.F != null && this.F.equals(str)) {
-                if (i == ds7.U1) {
+                if (i == es7.U1) {
                     TLRPC.InputFile inputFile2 = (TLRPC.InputFile) objArr[1];
                     if (this.e && !this.I && !TextUtils.isEmpty(this.G)) {
                         this.H = inputFile2;
                         this.I = true;
                         this.F = this.G;
-                        pe4.H(this.a).j0(false, 16777216, this.F, true);
+                        qe4.H(this.a).j0(false, 16777216, this.F, true);
                     } else if (this.e && this.I) {
                         c(this.H, inputFile2);
                     } else {
                         c(inputFile2, null);
                     }
-                } else if (i == ds7.V1) {
+                } else if (i == es7.V1) {
                     if (this.e && this.I && (inputFile = this.H) != null) {
                         c(inputFile, null);
                         return;
@@ -206,7 +206,7 @@ public final class bp9 implements zr7 {
                     this.y = true;
                     e();
                     this.s.a();
-                } else if (i == ds7.W1) {
+                } else if (i == es7.W1) {
                     long longValue = ((Long) objArr[1]).longValue();
                     long longValue2 = ((Long) objArr[2]).longValue();
                     ap9 ap9Var = this.s;
@@ -224,10 +224,10 @@ public final class bp9 implements zr7 {
     }
 
     public final void e() {
-        ds7 f = ds7.f(this.a);
-        f.n(this, ds7.U1);
-        f.n(this, ds7.V1);
-        f.n(this, ds7.W1);
+        es7 f = es7.f(this.a);
+        f.n(this, es7.U1);
+        f.n(this, es7.V1);
+        f.n(this, es7.W1);
     }
 
     public bp9(int i, String str, TLRPC.Document document, jn9 jn9Var) {

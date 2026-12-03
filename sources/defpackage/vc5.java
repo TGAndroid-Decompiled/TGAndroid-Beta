@@ -1,28 +1,52 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class vc5 extends tf5 {
-    public final yc5 h0;
+import android.animation.ValueAnimator;
+import java.util.HashSet;
+public final class vc5 extends zd3 {
+    public float F;
+    public ValueAnimator G;
+    public final HashSet H = new HashSet();
+    public final HashSet I = new HashSet();
+    public float J;
+    public float K;
+    public final fd5 L;
 
-    public vc5(yc5 yc5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = yc5Var;
+    public vc5(fd5 fd5Var) {
+        this.L = fd5Var;
     }
 
     @Override
-    public final void d(tf5 tf5Var) {
-        dd5 dd5Var = this.h0.N;
-        dd5 dd5Var2 = dd5.o5;
-        dd5Var.v1(tf5Var);
+    public final void g() {
+        super.g();
+        this.I.clear();
+        this.H.clear();
+        this.K = Float.MAX_VALUE;
+        this.L.F1.invalidate();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (ol.P1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.q.isEmpty();
+        ValueAnimator valueAnimator = this.G;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.G = null;
         }
+        if (!isEmpty || !isEmpty2 || !isEmpty3) {
+            this.F = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new yh4(this, (byte) 10));
+            this.G.addListener(new fi2(this, (byte) 29));
+            this.G.setDuration(350L);
+            this.G.setInterpolator(k63.f);
+            this.G.start();
+            fd5 fd5Var = this.L;
+            fd5Var.F1.invalidate();
+            fd5Var.P3.invalidate();
+        }
+        super.m();
     }
 }

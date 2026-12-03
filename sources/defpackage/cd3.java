@@ -1,138 +1,234 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-public final class cd3 implements ha4 {
-    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
-    public static final m17 f = new m17(new cc3((byte) 12));
-    public static final m17 h = new m17(new cc3((byte) 13));
-    public se9 a;
-    public lpf b = new lpf((byte) 17);
-    public boolean c;
-    public boolean d;
+import java.io.EOFException;
+import java.io.InterruptedIOException;
+import java.util.Arrays;
+public final class cd3 implements ga4 {
+    public final z83 b;
+    public final long c;
+    public long d;
+    public int f;
+    public int h;
+    public byte[] e = new byte[65536];
+    public final byte[] a = new byte[4096];
 
-    public final void a(int i, ArrayList arrayList) {
-        switch (i) {
-            case 0:
-                arrayList.add(new f4());
-                return;
-            case 1:
-                arrayList.add(new h4());
-                return;
-            case 2:
-                arrayList.add(new lb(1));
-                return;
-            case 3:
-                arrayList.add(new xj(1));
-                return;
-            case 4:
-                ea4 E = f.E(0);
-                if (E != null) {
-                    arrayList.add(E);
-                    return;
-                } else {
-                    arrayList.add(new wm4());
-                    return;
-                }
-            case 5:
-                arrayList.add(new yp4());
-                return;
-            case 6:
-                arrayList.add(new tp6(this.b, 0));
-                return;
-            case 7:
-                arrayList.add(new sl7(1));
-                return;
-            case 8:
-                lpf lpfVar = this.b;
-                int g = 512 | yt4.g(3);
-                gs5 gs5Var = is5.b;
-                arrayList.add(new yt4(lpfVar, g, null, se9.e, null));
-                arrayList.add(new am7(this.b, 160));
-                return;
-            case 9:
-                arrayList.add(new Object());
-                return;
-            case 10:
-                arrayList.add(new b39());
-                return;
-            case 11:
-                if (this.a == null) {
-                    gs5 gs5Var2 = is5.b;
-                    this.a = se9.e;
-                }
-                arrayList.add(new gcc(1, 0, this.b, new ryb(0L), new ld(0, this.a, (byte) 6)));
-                return;
-            case 12:
-                ?? obj = new Object();
-                obj.c = (byte) 0;
-                obj.d = -1L;
-                obj.f = -1;
-                obj.g = -1L;
-                arrayList.add(obj);
-                return;
-            case 13:
-            default:
-                return;
-            case 14:
-                arrayList.add(new qj5(this.c ? 1 : 0, (byte) 1));
-                return;
-            case 15:
-                ea4 E2 = h.E(new Object[0]);
-                if (E2 != null) {
-                    arrayList.add(E2);
-                    return;
-                }
-                return;
-            case 16:
-                arrayList.add(new pd0(0, this.b));
-                return;
-            case 17:
-                arrayList.add(new wm0((byte) 1));
-                return;
-            case 18:
-                arrayList.add(new sd0((byte) 1));
-                return;
-            case 19:
-                arrayList.add(new wm0((byte) 0));
-                return;
-            case 20:
-                arrayList.add(new qj5(this.d ? 1 : 0, (byte) 0));
-                return;
-            case 21:
-                arrayList.add(new sd0((byte) 0));
-                return;
+    static {
+        ex6.a("media3.extractor");
+    }
+
+    public cd3(z83 z83Var, long j, long j2) {
+        this.b = z83Var;
+        this.d = j;
+        this.c = j2;
+    }
+
+    public final boolean a(int i, boolean z) {
+        f(i);
+        int i2 = this.h - this.f;
+        while (i2 < i) {
+            cd3 cd3Var = this;
+            int i3 = i;
+            boolean z2 = z;
+            i2 = cd3Var.j(this.e, this.f, i3, i2, z2);
+            if (i2 == -1) {
+                return false;
+            }
+            cd3Var.h = cd3Var.f + i2;
+            this = cd3Var;
+            i = i3;
+            z = z2;
+        }
+        this.f += i;
+        return true;
+    }
+
+    @Override
+    public final void b(int i, int i2, byte[] bArr) {
+        d(bArr, i, i2, false);
+    }
+
+    @Override
+    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
+        int min;
+        int i3 = this.h;
+        if (i3 == 0) {
+            min = 0;
+        } else {
+            min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
+        }
+        int i4 = min;
+        while (i4 < i2 && i4 != -1) {
+            i4 = j(bArr, i, i2, i4, z);
+        }
+        if (i4 != -1) {
+            this.d += i4;
+        }
+        if (i4 == -1) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
+        if (!a(i2, z)) {
+            return false;
+        }
+        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
+        return true;
+    }
+
+    @Override
+    public final long e() {
+        return this.d + this.f;
+    }
+
+    public final void f(int i) {
+        int i2 = this.f + i;
+        byte[] bArr = this.e;
+        if (i2 > bArr.length) {
+            this.e = Arrays.copyOf(this.e, hic.i(bArr.length << 1, 65536 + i2, i2 + 524288));
         }
     }
 
     @Override
-    public final synchronized ea4[] f(Uri uri, Map map) {
-        ArrayList arrayList;
-        String str;
-        int[] iArr = e;
-        arrayList = new ArrayList(21);
-        List list = (List) map.get("Content-Type");
-        if (list != null && !list.isEmpty()) {
-            str = (String) list.get(0);
-        } else {
-            str = null;
-        }
-        int a = bse.a(str);
-        if (a != -1) {
-            a(a, arrayList);
-        }
-        int b = bse.b(uri);
-        if (b != -1 && b != a) {
-            a(b, arrayList);
-        }
-        for (int i = 0; i < 21; i++) {
-            int i2 = iArr[i];
-            if (i2 != a && i2 != b) {
-                a(i2, arrayList);
+    public final void g(int i) {
+        a(i, false);
+    }
+
+    @Override
+    public final long getLength() {
+        return this.c;
+    }
+
+    @Override
+    public final long getPosition() {
+        return this.d;
+    }
+
+    @Override
+    public final void h() {
+        this.f = 0;
+    }
+
+    public final int i(int i, int i2, byte[] bArr) {
+        cd3 cd3Var;
+        int min;
+        f(i2);
+        int i3 = this.h;
+        int i4 = this.f;
+        int i5 = i3 - i4;
+        if (i5 == 0) {
+            cd3Var = this;
+            min = cd3Var.j(this.e, i4, i2, 0, true);
+            if (min == -1) {
+                return -1;
             }
+            cd3Var.h += min;
+        } else {
+            cd3Var = this;
+            min = Math.min(i2, i5);
         }
-        return (ea4[]) arrayList.toArray(new ea4[0]);
+        System.arraycopy(cd3Var.e, cd3Var.f, bArr, i, min);
+        cd3Var.f += min;
+        return min;
+    }
+
+    public final int j(byte[] bArr, int i, int i2, int i3, boolean z) {
+        if (!Thread.interrupted()) {
+            int read = this.b.read(bArr, i + i3, i2 - i3);
+            if (read == -1) {
+                if (i3 == 0 && z) {
+                    return -1;
+                }
+                throw new EOFException();
+            }
+            return i3 + read;
+        }
+        throw new InterruptedIOException();
+    }
+
+    public final int k(int i) {
+        cd3 cd3Var;
+        int min = Math.min(this.h, i);
+        m(min);
+        if (min == 0) {
+            byte[] bArr = this.a;
+            cd3Var = this;
+            min = cd3Var.j(bArr, 0, Math.min(i, bArr.length), 0, true);
+        } else {
+            cd3Var = this;
+        }
+        if (min != -1) {
+            cd3Var.d += min;
+        }
+        return min;
+    }
+
+    public final boolean l(int i, boolean z) {
+        int min = Math.min(this.h, i);
+        m(min);
+        int i2 = min;
+        while (i2 < i && i2 != -1) {
+            byte[] bArr = this.a;
+            i2 = j(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
+        }
+        if (i2 != -1) {
+            this.d += i2;
+        }
+        if (i2 != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void m(int i) {
+        byte[] bArr;
+        int i2 = this.h - i;
+        this.h = i2;
+        this.f = 0;
+        byte[] bArr2 = this.e;
+        if (i2 < bArr2.length - 524288) {
+            bArr = new byte[65536 + i2];
+        } else {
+            bArr = bArr2;
+        }
+        System.arraycopy(bArr2, i, bArr, 0, i2);
+        this.e = bArr;
+    }
+
+    @Override
+    public final void n(int i) {
+        l(i, false);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        cd3 cd3Var;
+        int i3 = this.h;
+        int i4 = 0;
+        if (i3 != 0) {
+            int min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
+            i4 = min;
+        }
+        if (i4 == 0) {
+            cd3Var = this;
+            i4 = cd3Var.j(bArr, i, i2, 0, true);
+        } else {
+            cd3Var = this;
+        }
+        if (i4 != -1) {
+            cd3Var.d += i4;
+        }
+        return i4;
+    }
+
+    @Override
+    public final void readFully(byte[] bArr, int i, int i2) {
+        c(bArr, i, i2, false);
     }
 }

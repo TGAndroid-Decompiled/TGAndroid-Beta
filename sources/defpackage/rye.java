@@ -5,23 +5,23 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import org.telegram.messenger.a;
 public abstract class rye {
-    public static boolean a(c66 c66Var) {
+    public static boolean a(e66 e66Var) {
         Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(c66Var.a(context));
-        if (componentEnabledSetting == 1 || (componentEnabledSetting == 0 && c66Var == c66.DEFAULT)) {
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(e66Var.a(context));
+        if (componentEnabledSetting == 1 || (componentEnabledSetting == 0 && e66Var == e66.DEFAULT)) {
             return true;
         }
         return false;
     }
 
-    public static void b(c66 c66Var) {
-        c66[] values;
+    public static void b(e66 e66Var) {
+        e66[] values;
         int i;
         Context context = a.b;
         PackageManager packageManager = context.getPackageManager();
-        for (c66 c66Var2 : c66.values()) {
-            ComponentName a = c66Var2.a(context);
-            if (c66Var2 == c66Var) {
+        for (e66 e66Var2 : e66.values()) {
+            ComponentName a = e66Var2.a(context);
+            if (e66Var2 == e66Var) {
                 i = 1;
             } else {
                 i = 2;

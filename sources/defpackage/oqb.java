@@ -1,22 +1,18 @@
 package defpackage;
+public final class oqb extends zm6 {
+    public String g;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class oqb extends FrameLayout {
-    public TextView a;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    public oqb(String str) {
+        this.g = str;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void a(axd axdVar) {
+        axdVar.o(this);
+    }
+
+    @Override
+    public final String f() {
+        return "literal=" + this.g;
     }
 }

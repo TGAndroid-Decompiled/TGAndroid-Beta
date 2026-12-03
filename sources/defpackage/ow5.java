@@ -1,35 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ow5 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.e;
+public final class ow5 extends h96 {
+    public final tw5 N;
 
-    public ow5(TLRPC.TL_error tL_error, bw1 bw1Var, TLRPC.User user) {
-        this.a = (byte) 3;
-        this.b = tL_error;
-        this.d = bw1Var;
-        this.c = user;
+    public ow5(tw5 tw5Var, Context context, e eVar, ly0 ly0Var, boolean z) {
+        super(context, eVar, ly0Var, false, z);
+        this.N = tw5Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ow5.run():void");
-    }
-
-    public ow5(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = obj2;
-        this.b = obj3;
-    }
-
-    public ow5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = obj3;
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        yw5 yw5Var = this.N.c;
+        cy0 cy0Var = yw5Var.c;
+        int i = yw5.d2;
+        u31 Q = new c41(cy0Var, yw5Var.H0).Q(2131624029, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

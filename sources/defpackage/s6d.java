@@ -1,53 +1,58 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Picture;
-public final class s6d extends t6d {
-    public final Picture e;
-    public boolean f;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class s6d extends u6d {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
 
-    public s6d(int i, int i2, int i3, int i4) {
+    public s6d(int i, int i2, int i3, int i4, String str) {
         super(i, i2, i3, i4);
-        this.e = new Picture();
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
     @Override
     public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
     }
 
     @Override
     public final void b() {
-        if (this.f) {
-            d();
-        }
+        this.e.discardDisplayList();
     }
 
     @Override
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (!this.f && f > 0.0f) {
-            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-            int i2 = this.b;
-            int i3 = this.a;
-            if (i < 0) {
-                canvas2 = canvas;
-                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
-            } else {
-                canvas2 = canvas;
-                save = canvas2.save();
-            }
-            canvas2.translate(i3, i2);
-            canvas2.drawPicture(this.e);
-            canvas2.restoreToCount(save);
-        }
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s6d.c(android.graphics.Canvas, float):void");
     }
 
     @Override
     public final void d() {
         this.e.endRecording();
-        this.f = false;
+    }
+
+    @Override
+    public final boolean e() {
+        return this.e.hasDisplayList();
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e.setUseCompositingLayer(z, null);
     }
 }

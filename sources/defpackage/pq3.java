@@ -2,30 +2,31 @@ package defpackage;
 
 import java.util.concurrent.Executor;
 public final class pq3 implements Executor {
-    public static final pq3 a;
-    public static final pq3[] b;
+    public static final pq3 b = new pq3((byte) 0);
+    public static final pq3 c = new pq3((byte) 1);
+    public static final pq3 d = new pq3((byte) 2);
+    public static final pq3 e = new pq3((byte) 3);
+    public final byte a;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new pq3[]{r0};
-    }
-
-    public static pq3 valueOf(String str) {
-        return (pq3) Enum.valueOf(pq3.class, str);
-    }
-
-    public static pq3[] values() {
-        return (pq3[]) b.clone();
+    public pq3(byte b2) {
+        this.a = b2;
     }
 
     @Override
     public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "DirectExecutor";
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
+        }
     }
 }

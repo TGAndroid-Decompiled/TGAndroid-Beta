@@ -4,7 +4,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 public final class wxd implements hyd {
-    public static final f66 b = new f66(wxd.class, (byte) 3);
+    public static final h66 b = new h66(wxd.class, (byte) 3);
     public final Object a;
 
     public wxd(Object obj) {
@@ -18,11 +18,11 @@ public final class wxd implements hyd {
                 executor.execute(runnable);
                 return;
             } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", ig4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", en4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
                 return;
             }
         }
-        g7d.j("Executor was null.");
+        h7d.j("Executor was null.");
     }
 
     @Override

@@ -9,9 +9,9 @@ public class q8d extends t8d {
         WindowInsets.Builder h;
         WindowInsets g = d9dVar.g();
         if (g != null) {
-            h = wl1.i(g);
+            h = xl1.i(g);
         } else {
-            h = wl1.h();
+            h = xl1.h();
         }
         this.c = h;
     }
@@ -25,31 +25,31 @@ public class q8d extends t8d {
     }
 
     @Override
-    public void d(eu5 eu5Var) {
-        this.c.setMandatorySystemGestureInsets(eu5Var.d());
+    public void d(gu5 gu5Var) {
+        this.c.setMandatorySystemGestureInsets(gu5Var.d());
     }
 
     @Override
-    public void e(eu5 eu5Var) {
-        this.c.setStableInsets(eu5Var.d());
+    public void e(gu5 gu5Var) {
+        this.c.setStableInsets(gu5Var.d());
     }
 
     @Override
-    public void f(eu5 eu5Var) {
-        this.c.setSystemGestureInsets(eu5Var.d());
+    public void f(gu5 gu5Var) {
+        this.c.setSystemGestureInsets(gu5Var.d());
     }
 
     @Override
-    public void g(eu5 eu5Var) {
-        this.c.setSystemWindowInsets(eu5Var.d());
+    public void g(gu5 gu5Var) {
+        this.c.setSystemWindowInsets(gu5Var.d());
     }
 
     @Override
-    public void h(eu5 eu5Var) {
-        this.c.setTappableElementInsets(eu5Var.d());
+    public void h(gu5 gu5Var) {
+        this.c.setTappableElementInsets(gu5Var.d());
     }
 
     public q8d() {
-        this.c = wl1.h();
+        this.c = xl1.h();
     }
 }

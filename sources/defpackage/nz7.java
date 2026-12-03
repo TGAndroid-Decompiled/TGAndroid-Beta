@@ -1,8 +1,32 @@
 package defpackage;
+public final class nz7 implements yj2 {
+    public final Class a;
 
-import android.content.pm.PackageManager;
-public abstract class nz7 {
-    public static boolean a(PackageManager packageManager) {
-        return packageManager.hasSystemFeature("android.hardware.fingerprint");
+    public nz7(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
+
+    @Override
+    public final Class a() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof nz7) {
+            if (qv5.a(this.a, ((nz7) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

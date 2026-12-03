@@ -24,7 +24,7 @@ public final class phe extends kdf implements Serializable {
             }
             this.c = z;
         } catch (NoSuchAlgorithmException e) {
-            a37.c(e);
+            c37.c(e);
             throw null;
         }
     }

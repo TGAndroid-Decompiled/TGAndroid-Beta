@@ -1,43 +1,31 @@
 package defpackage;
-public final class tt8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
 
-    public tt8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+import android.content.Context;
+public final class tt8 implements d29 {
+    public final byte a = 1;
+    public final d29 b;
+    public final ku5 c;
+
+    public tt8(ku5 ku5Var, d29 d29Var) {
+        this.c = ku5Var;
+        this.b = d29Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof tt8) {
-                tt8 tt8Var = (tt8) obj;
-                if (!this.a.equals(tt8Var.a) || this.b != tt8Var.b || this.c != tt8Var.c || this.d != tt8Var.d) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final Object mo11get() {
+        byte b = this.a;
+        ku5 ku5Var = this.c;
+        d29 d29Var = this.b;
+        switch (b) {
+            case 0:
+                return new st8((Context) ku5Var.a, (wic) d29Var.mo11get());
+            default:
+                return new mf9((fs) d29Var.mo11get(), (kz2) ku5Var.a);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i;
-        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+    public tt8(d29 d29Var, ku5 ku5Var) {
+        this.b = d29Var;
+        this.c = ku5Var;
     }
 }

@@ -1,20 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-public final class ana extends jw1 {
-    public final toa f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ana extends zja {
+    public final e Q2;
 
-    public ana(toa toaVar, Context context, qo5 qo5Var, Bundle bundle) {
-        super(context, qo5Var, bundle);
-        this.f = toaVar;
+    public ana(Context context, String str, String str2, stb stbVar, e eVar) {
+        super(context, null, str, false, str2, false, stbVar);
+        this.Q2 = eVar;
     }
 
     @Override
-    public final void b(boolean z) {
-        r7 r7Var = this.f.q0;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
+    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        pl.f3(new q49(this.Q2, bm6Var, i, (byte) 9), 100L);
     }
 }

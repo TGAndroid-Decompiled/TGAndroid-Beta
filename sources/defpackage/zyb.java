@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.nio.ByteBuffer;
-public final class zyb extends bg0 {
+public final class zyb extends cg0 {
     public final byte i;
 
     public zyb(byte b) {
@@ -25,26 +25,26 @@ public final class zyb extends bg0 {
     }
 
     @Override
-    public final i30 h(i30 i30Var) {
+    public final j30 h(j30 j30Var) {
         switch (this.i) {
             case 0:
-                int i = i30Var.c;
-                if (gic.N(i)) {
+                int i = j30Var.c;
+                if (hic.N(i)) {
                     if (i != 4) {
-                        return new i30(i30Var.a, i30Var.b, 4);
+                        return new j30(j30Var.a, j30Var.b, 4);
                     }
-                    return i30.e;
+                    return j30.e;
                 }
-                throw new l30(i30Var);
+                throw new m30(j30Var);
             default:
-                int i2 = i30Var.c;
-                if (gic.N(i2)) {
+                int i2 = j30Var.c;
+                if (hic.N(i2)) {
                     if (i2 != 2) {
-                        return new i30(i30Var.a, i30Var.b, 2);
+                        return new j30(j30Var.a, j30Var.b, 2);
                     }
-                    return i30.e;
+                    return j30.e;
                 }
-                throw new l30(i30Var);
+                throw new m30(j30Var);
         }
     }
 }

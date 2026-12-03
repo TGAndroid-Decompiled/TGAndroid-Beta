@@ -8,12 +8,12 @@ public final class vnf {
     public final Boolean d;
     public final Boolean e;
 
-    public vnf(rn2 rn2Var) {
-        this.a = (Boolean) rn2Var.b;
-        this.b = (Boolean) rn2Var.c;
-        this.c = (Boolean) rn2Var.d;
-        this.d = (Boolean) rn2Var.e;
-        this.e = (Boolean) rn2Var.f;
+    public vnf(sn2 sn2Var) {
+        this.a = (Boolean) sn2Var.b;
+        this.b = (Boolean) sn2Var.c;
+        this.c = (Boolean) sn2Var.d;
+        this.d = (Boolean) sn2Var.e;
+        this.e = (Boolean) sn2Var.f;
     }
 
     public final boolean equals(Object obj) {

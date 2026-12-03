@@ -1,36 +1,18 @@
 package defpackage;
+public final class r93 {
+    public final xn7 a;
+    public final wd9 b;
+    public final zd9 c;
+    public final oa3 d;
 
-import java.io.Serializable;
-import java.util.Iterator;
-public final class r93 extends tlb implements lu4 {
-    public Object a;
-    public Serializable b;
-    public Object c;
-    public Object d;
-    public Iterator e;
-    public int f;
-    public byte h;
-    public final na3 n;
-    public final gea r;
-
-    public r93(na3 na3Var, gea geaVar, wy2 wy2Var) {
-        super(1, wy2Var);
-        this.n = na3Var;
-        this.r = geaVar;
+    public r93(xn7 xn7Var, wd9 wd9Var, zd9 zd9Var, oa3 oa3Var) {
+        this.a = xn7Var;
+        this.b = wd9Var;
+        this.c = zd9Var;
+        this.d = oa3Var;
     }
 
-    @Override
-    public final wy2 create(wy2 wy2Var) {
-        return new r93(this.n, this.r, wy2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj) {
-        return ((r93) create((wy2) obj)).invokeSuspend(ffc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r93.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final java.lang.Object a(defpackage.y83 r9, defpackage.yy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r93.a(y83, yy2):java.lang.Object");
     }
 }

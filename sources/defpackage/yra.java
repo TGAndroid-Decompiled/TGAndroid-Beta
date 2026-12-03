@@ -1,14 +1,20 @@
 package defpackage;
-public final class yra extends tlb implements zu4 {
-    @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new tlb(2, wy2Var);
+public final class yra extends yy2 {
+    public zn7 a;
+    public boolean b;
+    public Object c;
+    public final asa d;
+    public int e;
+
+    public yra(asa asaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = asaVar;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        ffc ffcVar = ffc.a;
-        ((yra) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
-        return ffcVar;
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(null, this);
     }
 }

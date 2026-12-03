@@ -1,51 +1,85 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-public final class fy5 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final hy5 b;
+public final class fy5 implements Animator.AnimatorListener {
+    public final int E;
+    public final pd9 F;
+    public final jy5 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final pd9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    public fy5(hy5 hy5Var) {
-        this.b = hy5Var;
+    public fy5(jy5 jy5Var, pd9 pd9Var, int i, float f, float f2, float f3, float f4, int i2, pd9 pd9Var2) {
+        this.G = jy5Var;
+        this.E = i2;
+        this.F = pd9Var2;
+        this.f = i;
+        this.e = pd9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new af0(this, (byte) 7));
+        ofFloat.setTarget(pd9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
+    }
+
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
+        }
+        this.x = true;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
     }
 
     @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-        od9 U;
-        if (this.a) {
-            hy5 hy5Var = this.b;
-            View m = hy5Var.m(motionEvent);
-            ey5 ey5Var = hy5Var.y;
-            if (m != null && (U = hy5Var.I.U(m)) != null) {
-                RecyclerView recyclerView = hy5Var.I;
-                int f = ey5Var.f(recyclerView, U);
-                WeakHashMap weakHashMap = jnc.a;
-                if ((ey5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                    int pointerId = motionEvent.getPointerId(0);
-                    int i = hy5Var.x;
-                    if (pointerId == i) {
-                        int findPointerIndex = motionEvent.findPointerIndex(i);
-                        float x = motionEvent.getX(findPointerIndex);
-                        float y = motionEvent.getY(findPointerIndex);
-                        hy5Var.d = x;
-                        hy5Var.e = y;
-                        hy5Var.r = 0.0f;
-                        hy5Var.n = 0.0f;
-                        if (ey5Var.l()) {
-                            hy5Var.q(U, 2);
-                        }
-                    }
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (!this.w) {
+            int i = this.E;
+            pd9 pd9Var = this.F;
+            jy5 jy5Var = this.G;
+            if (i <= 0) {
+                jy5Var.y.a(jy5Var.I, pd9Var);
+            } else {
+                jy5Var.a.add(pd9Var.a);
+                this.n = true;
+                if (i > 0) {
+                    jy5Var.I.post(new qv4(jy5Var, this, i));
                 }
             }
+            View view = jy5Var.N;
+            View view2 = pd9Var.a;
+            if (view == view2 && view2 == view) {
+                jy5Var.N = null;
+            }
         }
+    }
+
+    @Override
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
     }
 }

@@ -1,14 +1,13 @@
 package defpackage;
+public final class roc extends zd3 {
+    public final voc F;
 
-import android.text.TextPaint;
-public final class roc {
-    public int a;
-    public CharSequence b;
-    public int c;
+    public roc(voc vocVar) {
+        this.F = vocVar;
+    }
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(ek5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+    @Override
+    public final void P(pd9 pd9Var) {
+        this.F.invalidate();
     }
 }

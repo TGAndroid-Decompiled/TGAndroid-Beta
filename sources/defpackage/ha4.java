@@ -1,7 +1,10 @@
 package defpackage;
-
-import android.net.Uri;
-import java.util.Map;
 public interface ha4 {
-    ea4[] f(Uri uri, Map map);
+    public static final qdf v = new qdf((byte) 19);
+
+    void B();
+
+    v7c e0(int i, int i2);
+
+    void m0(k4a k4aVar);
 }

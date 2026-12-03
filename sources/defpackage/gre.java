@@ -6,9 +6,9 @@ public abstract class gre {
         th.getClass();
         th2.getClass();
         if (th != th2) {
-            Integer num = ny5.a;
+            Integer num = py5.a;
             if (num != null && num.intValue() < 19) {
-                Method method = kk8.a;
+                Method method = lk8.a;
                 if (method != null) {
                     method.invoke(th, th2);
                     return;

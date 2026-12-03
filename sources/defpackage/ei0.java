@@ -2,24 +2,40 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import j$.util.Objects;
 import java.util.Arrays;
 public final class ei0 extends c4 {
-    public static final Parcelable.Creator<ei0> CREATOR = new jcd((byte) 22);
+    public static final Parcelable.Creator<ei0> CREATOR = new jcd((byte) 21);
     public final boolean a;
+    public final byte[] b;
+    public final String c;
 
-    public ei0(boolean z) {
+    public ei0(boolean z, byte[] bArr, String str) {
+        if (z) {
+            u2f.h(bArr);
+            u2f.h(str);
+        }
         this.a = z;
+        this.b = bArr;
+        this.c = str;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof ei0) || this.a != ((ei0) obj).a) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ei0)) {
             return false;
         }
-        return true;
+        ei0 ei0Var = (ei0) obj;
+        if (this.a == ei0Var.a && Arrays.equals(this.b, ei0Var.b) && Objects.equals(this.c, ei0Var.c)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
     }
 
     @Override
@@ -27,6 +43,8 @@ public final class ei0 extends c4 {
         int r = v4f.r(parcel, 20293);
         v4f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
+        v4f.c(parcel, 2, this.b);
+        v4f.l(parcel, 3, this.c);
         v4f.s(parcel, r);
     }
 }

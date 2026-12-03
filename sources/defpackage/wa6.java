@@ -1,8 +1,14 @@
 package defpackage;
 public interface wa6 {
-    int b(boolean z);
+    void K();
 
-    int getHeight();
+    void d();
 
-    int getWidth();
+    void l(boolean z);
+
+    boolean q();
+
+    boolean r(float f);
+
+    void u();
 }

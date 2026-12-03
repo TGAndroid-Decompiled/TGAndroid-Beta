@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class le9 {
-    public final me9 a;
-
-    public le9(me9 me9Var) {
-        this.a = me9Var;
+import android.os.Handler;
+import android.os.Looper;
+public class le9 extends Handler {
+    public le9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            default:
+                Looper.getMainLooper();
+                return;
+        }
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        me9 me9Var = this.a;
-        me9Var.g = string;
-        me9Var.h = bundle.getString("transferableTitle");
+    public le9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

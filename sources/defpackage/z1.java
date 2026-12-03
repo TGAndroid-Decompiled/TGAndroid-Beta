@@ -3,14 +3,14 @@ package defpackage;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
-public abstract class z1 implements oz0 {
+public abstract class z1 implements pz0 {
     static final boolean $assertionsDisabled = false;
-    private static hi6 LOG = hi6.a(z1.class);
+    private static ji6 LOG = ji6.a(z1.class);
     private ByteBuffer content;
     long contentStartPosition;
-    f93 dataSource;
+    g93 dataSource;
     long offset;
-    private nx2 parent;
+    private ox2 parent;
     protected String type;
     private byte[] userType;
     long memMapSize = -1;
@@ -25,10 +25,10 @@ public abstract class z1 implements oz0 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(lx5.d(getType()));
+            byteBuffer.put(nx5.d(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(lx5.d(getType()));
+            byteBuffer.put(nx5.d(getType()));
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -72,8 +72,8 @@ public abstract class z1 implements oz0 {
     public final synchronized void c() {
         if (!this.isRead) {
             try {
-                hi6 hi6Var = LOG;
-                hi6Var.b("mem mapping " + getType());
+                ji6 ji6Var = LOG;
+                ji6Var.b("mem mapping " + getType());
                 throw null;
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -134,12 +134,12 @@ public abstract class z1 implements oz0 {
     }
 
     @Override
-    public nx2 getParent() {
+    public ox2 getParent() {
         return this.parent;
     }
 
     public String getPath() {
-        return j68.a(this, "");
+        return k68.a(this, "");
     }
 
     @Override
@@ -196,21 +196,21 @@ public abstract class z1 implements oz0 {
         return this.isParsed;
     }
 
-    public void parse(f93 f93Var, ByteBuffer byteBuffer, long j, wz0 wz0Var) {
-        long position = f93Var.position();
+    public void parse(g93 g93Var, ByteBuffer byteBuffer, long j, xz0 xz0Var) {
+        long position = g93Var.position();
         this.contentStartPosition = position;
         this.offset = position - byteBuffer.remaining();
         this.memMapSize = j;
-        f93Var.position();
-        f93Var.m10position();
+        g93Var.position();
+        g93Var.m10position();
         this.isRead = false;
         this.isParsed = false;
     }
 
     public final synchronized void parseDetails() {
         c();
-        hi6 hi6Var = LOG;
-        hi6Var.b("parsing details of " + getType());
+        ji6 ji6Var = LOG;
+        ji6Var.b("parsing details of " + getType());
         ByteBuffer byteBuffer = this.content;
         if (byteBuffer != null) {
             this.isParsed = true;
@@ -228,8 +228,8 @@ public abstract class z1 implements oz0 {
     }
 
     @Override
-    public void setParent(nx2 nx2Var) {
-        this.parent = nx2Var;
+    public void setParent(ox2 ox2Var) {
+        this.parent = ox2Var;
     }
 
     public void _parseDetails(ByteBuffer byteBuffer) {

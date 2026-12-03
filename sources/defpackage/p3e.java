@@ -7,7 +7,7 @@ public abstract class p3e {
                     if (i == 270) {
                         return 3;
                     }
-                    nf6.i(cn9.k(i, "Invalid rotation: "));
+                    pf6.i(ep9.j(i, "Invalid rotation: "));
                     return 0;
                 }
                 return 2;

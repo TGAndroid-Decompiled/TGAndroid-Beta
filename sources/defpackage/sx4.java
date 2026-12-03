@@ -1,4 +1,6 @@
 package defpackage;
-public interface sx4 extends c16 {
-    c16[] a();
+public final class sx4 implements f38 {
+    static {
+        x94.a();
+    }
 }

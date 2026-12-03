@@ -2,15 +2,15 @@ package defpackage;
 
 import android.os.Parcel;
 import com.google.android.gms.tasks.TaskCompletionSource;
-public final class jnd implements bf9 {
+public final class jnd implements cf9 {
     public final byte a = 0;
     public final kqd b;
     public final String c;
-    public final ef9 d;
+    public final ff9 d;
 
-    public jnd(kqd kqdVar, ef9 ef9Var, String str) {
+    public jnd(kqd kqdVar, ff9 ff9Var, String str) {
         this.b = kqdVar;
-        this.d = ef9Var;
+        this.d = ff9Var;
         this.c = str;
     }
 
@@ -18,7 +18,7 @@ public final class jnd implements bf9 {
     public final void accept(Object obj, Object obj2) {
         byte b = this.a;
         boolean z = false;
-        ef9 ef9Var = this.d;
+        ff9 ff9Var = this.d;
         String str = this.c;
         kqd kqdVar = this.b;
         ssf ssfVar = (ssf) obj;
@@ -29,7 +29,7 @@ public final class jnd implements bf9 {
                     z = true;
                 }
                 u2f.j("Not active connection", z);
-                if (ef9Var != null) {
+                if (ff9Var != null) {
                     hid hidVar = (hid) ssfVar.k();
                     Parcel R = hidVar.R();
                     R.writeString(str);
@@ -46,7 +46,7 @@ public final class jnd implements bf9 {
                 Parcel R2 = hidVar2.R();
                 R2.writeString(str);
                 hidVar2.W(R2, 12);
-                if (ef9Var != null) {
+                if (ff9Var != null) {
                     hid hidVar3 = (hid) ssfVar.k();
                     Parcel R3 = hidVar3.R();
                     R3.writeString(str);
@@ -57,9 +57,9 @@ public final class jnd implements bf9 {
         }
     }
 
-    public jnd(kqd kqdVar, String str, ef9 ef9Var) {
+    public jnd(kqd kqdVar, String str, ff9 ff9Var) {
         this.b = kqdVar;
         this.c = str;
-        this.d = ef9Var;
+        this.d = ff9Var;
     }
 }

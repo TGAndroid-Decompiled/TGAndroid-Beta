@@ -4,38 +4,38 @@ import android.content.Context;
 import com.google.android.gms.tasks.TaskExecutors;
 import org.telegram.messenger.a;
 public abstract class jye {
-    public static void a(String str, a36 a36Var, z26 z26Var) {
-        b(str, a36Var, z26Var, false);
+    public static void a(String str, c36 c36Var, b36 b36Var) {
+        b(str, c36Var, b36Var, false);
     }
 
-    public static void b(String str, a36 a36Var, z26 z26Var, boolean z) {
+    public static void b(String str, c36 c36Var, b36 b36Var, boolean z) {
         if (z) {
             try {
                 Context context = a.b;
-                synchronized (ok7.b) {
+                synchronized (pk7.b) {
                     try {
-                        ok7.d(context, TaskExecutors.MAIN_THREAD);
+                        pk7.d(context, TaskExecutors.MAIN_THREAD);
                     } finally {
                     }
                 }
             } catch (IllegalStateException e) {
                 if (!z) {
-                    b(str, a36Var, z26Var, true);
+                    b(str, c36Var, b36Var, true);
                     return;
                 }
-                z26Var.l(e);
-                ue4.g(e, false);
+                b36Var.l(e);
+                ve4.g(e, false);
                 return;
             } catch (Exception e2) {
-                z26Var.l(e2);
-                ue4.g(e2, true);
+                b36Var.l(e2);
+                ve4.g(e2, true);
                 return;
             } catch (Throwable th) {
-                z26Var.l(null);
-                ue4.g(th, false);
+                b36Var.l(null);
+                ve4.g(th, false);
                 return;
             }
         }
-        kye.a().c(str).addOnSuccessListener(new n35(a36Var, (byte) 20)).addOnFailureListener(new n35(z26Var, (byte) 21));
+        kye.a().c(str).addOnSuccessListener(new p35(c36Var, (byte) 20)).addOnFailureListener(new p35(b36Var, (byte) 21));
     }
 }

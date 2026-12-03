@@ -1,21 +1,8 @@
 package defpackage;
+public final class c10 {
+    public byte a;
 
-import android.media.AudioManager;
-import android.os.Handler;
-import android.os.Looper;
-public final class c10 implements AudioManager.OnAudioFocusChangeListener {
-    public final Handler a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-
-    public c10(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
-        this.b = onAudioFocusChangeListener;
-        Looper looper = handler.getLooper();
-        String str = gic.a;
-        this.a = new Handler(looper, null);
-    }
-
-    @Override
-    public final void onAudioFocusChange(int i) {
-        gic.X(this.a, new ge(this, i, (byte) 3));
+    public c10() {
+        this.a = (byte) 3;
     }
 }

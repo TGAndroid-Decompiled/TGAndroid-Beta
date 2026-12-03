@@ -12,25 +12,25 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-public final class utd extends si0 {
+public final class utd extends ti0 {
     public final Context C;
     public volatile byte D;
     public volatile kld E;
-    public volatile fea F;
+    public volatile gea F;
     public volatile ScheduledExecutorService G;
 
-    public utd(khe kheVar, Context context, ak akVar) {
-        super(kheVar, context, akVar);
+    public utd(khe kheVar, Context context, bk bkVar) {
+        super(kheVar, context, bkVar);
         this.D = (byte) 0;
         this.C = context;
     }
 
-    public static void H(utd utdVar, iv2 iv2Var, jv2 jv2Var) {
-        super.a(iv2Var, jv2Var);
+    public static void H(utd utdVar, jv2 jv2Var, kv2 kv2Var) {
+        super.a(jv2Var, kv2Var);
     }
 
-    public static void I(utd utdVar, u59 u59Var, ah0 ah0Var) {
-        super.c(u59Var, ah0Var);
+    public static void I(utd utdVar, v59 v59Var, bh0 bh0Var) {
+        super.c(v59Var, bh0Var);
     }
 
     public final hyd E(int i) {
@@ -60,14 +60,14 @@ public final class utd extends si0 {
         return ppfVar;
     }
 
-    public final void F(int i, int i2, ej0 ej0Var) {
+    public final void F(int i, int i2, fj0 fj0Var) {
         int i3 = hud.a;
-        mse b = hud.b(i, i2, ej0Var, null, kve.BROADCAST_ACTION_UNSPECIFIED);
+        mse b = hud.b(i, i2, fj0Var, null, kve.BROADCAST_ACTION_UNSPECIFIED);
         Objects.requireNonNull(b, "ApiFailure should not be null");
         this.h.y(b);
     }
 
-    public final void G(int i, lv2 lv2Var, Runnable runnable) {
+    public final void G(int i, mv2 mv2Var, Runnable runnable) {
         ScheduledExecutorService scheduledExecutorService;
         hyd E = E(i);
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
@@ -86,8 +86,8 @@ public final class utd extends si0 {
             E.c(zndVar, jwd.a);
             E = obj;
         }
-        s28 s28Var = new s28(this, i, lv2Var, runnable);
-        E.c(new cxd(E, s28Var, (byte) 0), e());
+        t28 t28Var = new t28(this, i, mv2Var, runnable);
+        E.c(new cxd(E, t28Var, (byte) 0), e());
     }
 
     public final synchronized boolean J() {
@@ -100,12 +100,12 @@ public final class utd extends si0 {
     }
 
     @Override
-    public final void a(iv2 iv2Var, jv2 jv2Var) {
-        G(4, new qq4(iv2Var, jv2Var), new wz1(this, iv2Var, jv2Var, false, (byte) 7));
+    public final void a(jv2 jv2Var, kv2 kv2Var) {
+        G(4, new sq4(jv2Var, kv2Var), new xz1(this, jv2Var, kv2Var, false, (byte) 7));
     }
 
     @Override
-    public final ej0 b(Activity activity, dj0 dj0Var) {
+    public final fj0 b(Activity activity, ej0 ej0Var) {
         int i = 0;
         try {
             i = ((Integer) E(2).get(28500L, TimeUnit.MILLISECONDS)).intValue();
@@ -120,37 +120,37 @@ public final class utd extends si0 {
             gsd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e2);
         }
         if (i > 0) {
-            ej0 a = zud.a(i, "Billing override value was set by a license tester.");
+            fj0 a = zud.a(i, "Billing override value was set by a license tester.");
             F(93, 2, a);
             D(a);
             return a;
         }
         try {
-            return super.b(activity, dj0Var);
+            return super.b(activity, ej0Var);
         } catch (Exception e3) {
-            ej0 ej0Var = zud.f;
-            F(103, 2, ej0Var);
+            fj0 fj0Var = zud.f;
+            F(103, 2, fj0Var);
             gsd.i("BillingClientTesting", "An internal error occurred.", e3);
-            return ej0Var;
+            return fj0Var;
         }
     }
 
     @Override
-    public final void c(u59 u59Var, ah0 ah0Var) {
-        G(7, new qq4(ah0Var, (byte) 2), new wz1(this, u59Var, ah0Var, false, (byte) 6));
+    public final void c(v59 v59Var, bh0 bh0Var) {
+        G(7, new sq4(bh0Var, (byte) 2), new xz1(this, v59Var, bh0Var, false, (byte) 6));
     }
 
     @Override
-    public final void d(aj0 aj0Var) {
+    public final void d(bj0 bj0Var) {
         synchronized (this) {
             if (J()) {
                 gsd.g("BillingClientTesting", "Billing Override Service connection is valid. No need to re-initialize.");
                 int i = hud.a;
                 mte c = hud.c(26, kve.BROADCAST_ACTION_UNSPECIFIED);
                 Objects.requireNonNull(c, "ApiSuccess should not be null");
-                pib pibVar = this.h;
-                pibVar.getClass();
-                pibVar.J(c, (swe) pibVar.b);
+                qib qibVar = this.h;
+                qibVar.getClass();
+                qibVar.J(c, (swe) qibVar.b);
             } else {
                 int i2 = 1;
                 if (this.D == 1) {
@@ -161,7 +161,7 @@ public final class utd extends si0 {
                 } else {
                     this.D = (byte) 1;
                     gsd.g("BillingClientTesting", "Starting Billing Override Service setup.");
-                    this.F = new fea(this, (byte) 2);
+                    this.F = new gea(this, (byte) 2);
                     Intent intent = new Intent("com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND");
                     intent.setPackage("com.google.android.apps.play.billingtestcompanion");
                     Context context = this.C;
@@ -194,11 +194,11 @@ public final class utd extends si0 {
                 }
             }
         }
-        l(aj0Var, 0);
+        l(bj0Var, 0);
     }
 
-    public utd(khe kheVar, Context context, aj0 aj0Var, ak akVar) {
-        super(kheVar, context, aj0Var, akVar);
+    public utd(khe kheVar, Context context, bj0 bj0Var, bk bkVar) {
+        super(kheVar, context, bj0Var, bkVar);
         this.D = (byte) 0;
         this.C = context;
     }

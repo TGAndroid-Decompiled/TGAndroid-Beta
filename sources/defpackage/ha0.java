@@ -1,28 +1,34 @@
 package defpackage;
+public final class ha0 extends s13 {
+    public final String a;
+    public final String b;
 
-import java.util.List;
-public final class ha0 extends t13 {
-    public final List a;
-
-    public ha0(List list) {
-        this.a = list;
+    public ha0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof t13) {
-            return this.a.equals(((ha0) ((t13) obj)).a);
+        if (obj instanceof s13) {
+            ha0 ha0Var = (ha0) ((s13) obj);
+            if (this.a.equals(ha0Var.a) && this.b.equals(ha0Var.b)) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        sb.append(this.a);
+        sb.append(", variantId=");
+        return a10.k(sb, this.b, "}");
     }
 }

@@ -1,67 +1,35 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class dg3 extends nra implements ekb {
-    public final String r;
-    public final nkb s;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class dg3 extends b4 implements ScheduledFuture {
+    public final ScheduledFuture n;
 
-    public dg3(String str, nkb nkbVar) {
-        super(new jkb[2], new kkb[2]);
-        this.r = str;
-        q(1024);
-        this.s = nkbVar;
+    public dg3(cg3 cg3Var) {
+        this.n = cg3Var.a(new vu2(this));
     }
 
     @Override
-    public final rb3 f() {
-        return new jkb();
+    public final int compareTo(Delayed delayed) {
+        return this.n.compareTo(delayed);
     }
 
     @Override
-    public final tb3 g() {
-        return new sra(this);
-    }
-
-    @Override
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override
-    public final pb3 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
-    }
-
-    @Override
-    public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        jkb jkbVar = (jkb) rb3Var;
-        kkb kkbVar = (kkb) tb3Var;
-        try {
-            ByteBuffer byteBuffer = jkbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            nkb nkbVar = this.s;
-            if (z) {
-                nkbVar.reset();
-            }
-            dkb s = nkbVar.s(0, limit, array);
-            long j = jkbVar.e;
-            long j2 = jkbVar.r;
-            kkbVar.timeUs = j;
-            kkbVar.a = s;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            kkbVar.b = j;
-            kkbVar.shouldBeSkipped = false;
-            return null;
-        } catch (fkb e) {
-            return e;
+    public final void d() {
+        boolean z;
+        ScheduledFuture scheduledFuture = this.n;
+        Object obj = this.a;
+        if ((obj instanceof u3) && ((u3) obj).a) {
+            z = true;
+        } else {
+            z = false;
         }
+        scheduledFuture.cancel(z);
     }
 
     @Override
-    public final void b(long j) {
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.n.getDelay(timeUnit);
     }
 }

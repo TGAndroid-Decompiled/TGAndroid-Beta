@@ -1,35 +1,17 @@
 package defpackage;
-public enum w0c extends p2c {
+public enum w0c extends q2c {
     public w0c() {
-        super("ScriptDataDoubleEscapedDash", 29);
+        super("CharacterReferenceInData", 1);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        u0c u0cVar = p2c.S;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != 65535) {
-                        zzbVar.f(d);
-                        zzbVar.c = u0cVar;
-                        return;
-                    }
-                    zzbVar.l(this);
-                    zzbVar.c = p2c.a;
-                    return;
-                }
-                zzbVar.f(d);
-                zzbVar.c = p2c.V;
-                return;
-            }
-            zzbVar.f(d);
-            zzbVar.c = p2c.U;
-            return;
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        int[] c = a0cVar.c(null, false);
+        if (c == null) {
+            a0cVar.f('&');
+        } else {
+            a0cVar.h(new String(c, 0, c.length));
         }
-        zzbVar.m(this);
-        zzbVar.f((char) 65533);
-        zzbVar.c = u0cVar;
+        a0cVar.c = q2c.a;
     }
 }

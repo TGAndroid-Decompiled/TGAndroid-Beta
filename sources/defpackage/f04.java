@@ -1,141 +1,172 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
-public final class f04 extends gt3 {
-    public int N;
-    public ArrayList O;
-    public final ArrayList P = new ArrayList();
-    public final g04 Q;
+import org.telegram.tgnet.TLRPC;
+public final class f04 extends lc9 {
+    public final p04 c;
 
-    public f04(g04 g04Var) {
-        this.Q = g04Var;
+    public f04(p04 p04Var) {
+        this.c = p04Var;
     }
 
     @Override
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        boolean z;
-        ArrayList arrayList = this.O;
-        if (arrayList == null) {
-            return;
+    public final boolean D(pd9 pd9Var) {
+        if (pd9Var.f == 1) {
+            return true;
         }
-        boolean z2 = true;
-        if (arrayList.size() > 3 && lka.o() != 0) {
-            z = false;
+        return false;
+    }
+
+    public final int E(int i) {
+        int i2;
+        p04 p04Var = this.c;
+        b04 b04Var = p04Var.k1;
+        if (p04Var.y1) {
+            i2 = 2;
         } else {
-            z = true;
+            i2 = 1;
         }
-        if (!z) {
-            for (int i3 = 0; i3 < this.O.size(); i3++) {
-                h04 h04Var = (h04) this.O.get(i3);
-                if (h04Var.e != 0.0f || h04Var.d != null || h04Var.getTranslationX() != 0.0f || h04Var.getTranslationY() != 0.0f || h04Var.getAlpha() != 1.0f) {
+        int i3 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = b04Var.c;
+            if (i3 >= arrayListArr.length || i3 == i) {
+                break;
+            }
+            int size = arrayListArr[i3].size();
+            if (b04Var.c.length > 1) {
+                size = Math.min(p04Var.t1.J << 1, size);
+            }
+            i2 += size + 2;
+            i3++;
+        }
+        return i2;
+    }
+
+    @Override
+    public final int b() {
+        ?? r1;
+        int i;
+        int min;
+        ArrayList arrayList;
+        p04 p04Var = this.c;
+        b04 b04Var = p04Var.k1;
+        if (!ygc.h(p04Var.a).p() && (arrayList = b04Var.b) != null && arrayList.size() == 1 && u87.V3((TLRPC.TL_messages_stickerSet) b04Var.b.get(0))) {
+            r1 = 1;
+        } else {
+            r1 = 0;
+        }
+        p04Var.y1 = r1;
+        int i2 = r1 + 1;
+        if (b04Var.c == null) {
+            i = 0;
+        } else {
+            int i3 = 0;
+            i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = b04Var.c;
+                if (i3 >= arrayListArr.length) {
                     break;
                 }
-            }
-        }
-        z2 = z;
-        if (z2) {
-            i(System.currentTimeMillis());
-            d(canvas, 1.0f);
-            k();
-            return;
-        }
-        super.a(canvas, j, i, i2, 1.0f);
-    }
-
-    @Override
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i < arrayList.size()) {
-                h04 h04Var = (h04) arrayList.get(i);
-                h04Var.b.h(canvas, h04Var.a[this.L]);
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void d(Canvas canvas, float f) {
-        dm dmVar;
-        if (this.O != null) {
-            for (int i = 0; i < this.O.size(); i++) {
-                h04 h04Var = (h04) this.O.get(i);
-                om omVar = h04Var.c;
-                if (omVar != null && (dmVar = (dm) this.Q.E.h1.get(omVar.getDocumentId())) != null && dmVar.k != null && h04Var.b != null) {
-                    dmVar.setAlpha((int) (h04Var.getAlpha() * 255.0f * f));
-                    float width = ((h04Var.getWidth() - h04Var.getPaddingLeft()) - h04Var.getPaddingRight()) / 2.0f;
-                    float height = ((h04Var.getHeight() - h04Var.getPaddingTop()) - h04Var.getPaddingBottom()) / 2.0f;
-                    float right = (h04Var.getRight() + h04Var.getLeft()) / 2.0f;
-                    float paddingTop = h04Var.getPaddingTop() + height;
-                    float f2 = h04Var.e;
-                    float f3 = 1.0f;
-                    if (f2 != 0.0f) {
-                        f3 = 1.0f * (((1.0f - f2) * 0.2f) + 0.8f);
+                ArrayList arrayList2 = arrayListArr[i3];
+                if (arrayList2 != null) {
+                    if (arrayListArr.length == 1) {
+                        min = arrayList2.size();
+                    } else {
+                        min = Math.min(b04Var.f.t1.J << 1, arrayList2.size());
                     }
-                    dmVar.setBounds((int) (right - ((h04Var.getScaleX() * width) * f3)), (int) (paddingTop - ((h04Var.getScaleY() * height) * f3)), (int) ((h04Var.getScaleX() * width * f3) + right), (int) ((h04Var.getScaleY() * height * f3) + paddingTop));
-                    dmVar.draw(canvas);
+                    i = min + i + 1;
                 }
+                i3++;
             }
         }
+        return Math.max(0, b04Var.c.length - 1) + i2 + i;
     }
 
     @Override
-    public final void g() {
-        int i = 0;
+    public final int d(int i) {
+        p04 p04Var = this.c;
+        b04 b04Var = p04Var.k1;
+        int i2 = 0;
+        if (i == 0) {
+            return 0;
+        }
+        int i3 = i - 1;
+        if (p04Var.y1) {
+            if (i3 == 1) {
+                return 3;
+            }
+            if (i3 > 0) {
+                i3 = i - 2;
+            }
+        }
+        int i4 = 0;
         while (true) {
-            ArrayList arrayList = this.P;
-            if (i < arrayList.size()) {
-                ((h04) arrayList.get(i)).a[this.L].c();
-                i++;
-            } else {
-                o04 o04Var = this.Q.E;
-                Pattern pattern = o04.L1;
-                o04Var.b.invalidate();
-                return;
+            ArrayList[] arrayListArr = b04Var.c;
+            if (i2 >= arrayListArr.length) {
+                return 1;
             }
+            if (i3 == i4) {
+                return 2;
+            }
+            int size = arrayListArr[i2].size();
+            if (b04Var.c.length > 1) {
+                size = Math.min(p04Var.t1.J << 1, size);
+            }
+            int i5 = size + 1 + i4;
+            if (i3 == i5) {
+                return 4;
+            }
+            i4 = i5 + 1;
+            i2++;
         }
     }
 
     @Override
-    public final void i(long j) {
-        dm dmVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        o04 o04Var = this.Q.E;
-        ArrayList arrayList = this.P;
-        arrayList.clear();
-        for (int i = 0; i < this.O.size(); i++) {
-            h04 h04Var = (h04) this.O.get(i);
-            om omVar = h04Var.c;
-            er5[] er5VarArr = h04Var.a;
-            if (omVar != null && (dmVar = (dm) o04Var.h1.get(omVar.getDocumentId())) != null && dmVar.k != null) {
-                dmVar.s(j);
-                ul ulVar = dmVar.k;
-                int i2 = this.L;
-                er5 Q = ulVar.Q(er5VarArr[i2], i2);
-                er5VarArr[i2] = Q;
-                Q.c = j;
-                dmVar.setAlpha(255);
-                Rect rect = ol.Q;
-                rect.set(h04Var.getPaddingLeft() + h04Var.getLeft(), h04Var.getPaddingTop(), h04Var.getRight() - h04Var.getPaddingRight(), h04Var.getMeasuredHeight() - h04Var.getPaddingBottom());
-                er5VarArr[i2].d(rect);
-                int v0 = wtb.v0(wtb.G6, o04Var.H0);
-                if (v0 != o04Var.K1 || (porterDuffColorFilter = o04Var.J1) == null) {
-                    o04Var.K1 = v0;
-                    porterDuffColorFilter = new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN);
-                    o04Var.J1 = porterDuffColorFilter;
+    public final void t(defpackage.pd9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f04.t(pd9, int):void");
+    }
+
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2;
+        p04 p04Var = this.c;
+        if (i == 0) {
+            view = p04Var.j1;
+        } else {
+            boolean z = true;
+            if (i == 1) {
+                ?? view3 = new View(p04Var.getContext());
+                view3.a = new gr5[2];
+                view = view3;
+            } else {
+                if (i == 2) {
+                    Context context = p04Var.getContext();
+                    if (p04Var.k1.c.length > 1) {
+                        z = false;
+                    }
+                    view2 = new l04(p04Var, context, z);
+                } else if (i == 3) {
+                    view2 = new TextView(p04Var.getContext());
+                } else if (i == 4) {
+                    view2 = new View(p04Var.getContext());
+                    int i2 = wtb.Cf;
+                    Pattern pattern = p04.L1;
+                    uub.h(i2, p04Var.H0, view2);
+                    bd9 bd9Var = new bd9(-1, pl.g1());
+                    ((ViewGroup.MarginLayoutParams) bd9Var).topMargin = pl.M(14.0f);
+                    view2.setLayoutParams(bd9Var);
+                } else {
+                    view = null;
                 }
-                dmVar.setColorFilter(porterDuffColorFilter);
-                h04Var.b = dmVar.k;
-                arrayList.add(h04Var);
+                view = view2;
             }
         }
+        return new pd9(view);
     }
 }

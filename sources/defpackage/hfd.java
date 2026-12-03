@@ -5,20 +5,20 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Looper;
-public final class hfd extends m35 {
+public final class hfd extends o35 {
     public final gfd F;
 
-    public hfd(Context context, Looper looper, yf4 yf4Var, gfd gfdVar, t35 t35Var, u35 u35Var) {
-        super(68, yf4Var, t35Var, u35Var, context, looper);
+    public hfd(Context context, Looper looper, ag4 ag4Var, gfd gfdVar, v35 v35Var, w35 w35Var) {
+        super(68, ag4Var, v35Var, w35Var, context, looper);
         gfdVar = gfdVar == null ? gfd.c : gfdVar;
-        pib pibVar = new pib((byte) 12, false);
-        pibVar.b = Boolean.FALSE;
+        qib qibVar = new qib((byte) 12, false);
+        qibVar.b = Boolean.FALSE;
         gfd gfdVar2 = gfd.c;
         gfdVar.getClass();
-        pibVar.b = Boolean.valueOf(gfdVar.a);
-        pibVar.c = gfdVar.b;
-        pibVar.c = bfd.a();
-        this.F = new gfd(pibVar);
+        qibVar.b = Boolean.valueOf(gfdVar.a);
+        qibVar.c = gfdVar.b;
+        qibVar.c = bfd.a();
+        this.F = new gfd(qibVar);
     }
 
     @Override

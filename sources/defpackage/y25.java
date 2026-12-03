@@ -1,152 +1,87 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import java.util.Iterator;
-public final class y25 implements v25, hm0, e25 {
-    public final v25 a;
-    public final v25 b;
-    public final ae9 c = new ae9(0, false);
-    public float d;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+public final class y25 implements x25 {
+    public final Paint a;
+    public final Matrix b;
+    public BitmapShader c;
+    public Bitmap d;
+    public final Matrix e;
+    public Bitmap f;
+    public int h;
+    public int n;
 
-    public y25(v25 v25Var, v25 v25Var2) {
-        this.a = v25Var;
-        this.b = v25Var2;
+    public y25() {
+        Paint paint = new Paint(3);
+        this.a = paint;
+        this.b = new Matrix();
+        this.e = new Matrix();
+        paint.setFilterBitmap(true);
     }
 
-    public static e25 i(v25 v25Var) {
-        if (v25Var instanceof e25) {
-            e25 e25Var = (e25) v25Var;
-            if (e25Var.h()) {
-                return e25Var;
+    public final void a(Bitmap bitmap) {
+        if (this.d != bitmap) {
+            this.d = bitmap;
+            Paint paint = this.a;
+            paint.setShader(null);
+            this.c = null;
+            if (bitmap != null) {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.c = bitmapShader;
+                paint.setShader(bitmapShader);
+                c();
             }
         }
-        return null;
     }
 
-    @Override
-    public final int a() {
-        return j().a();
-    }
-
-    @Override
-    public final gm0 b() {
-        gm0 gm0Var = new gm0(this, this, this);
-        c(gm0Var);
-        return gm0Var;
-    }
-
-    @Override
-    public final void c(gm0 gm0Var) {
-        this.c.add(gm0Var);
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        if (this.d < 1.0f) {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            i(this.a).d(f3, f4, i2, canvas2, rectF2);
-        } else {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
+    public final void b(int i, int i2) {
+        if (this.h == i && this.n == i2) {
+            return;
         }
-        float f5 = this.d;
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
-            }
-            RectF rectF3 = rectF2;
-            Canvas canvas3 = canvas2;
-            int i3 = i2;
-            i(this.b).d(f3, f4, i3, canvas3, rectF3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
+        this.h = i;
+        this.n = i2;
+        c();
+    }
+
+    public final void c() {
+        Bitmap bitmap = this.d;
+        Matrix matrix = this.b;
+        if (bitmap == null) {
+            matrix.reset();
+            return;
+        }
+        int width = bitmap.getWidth();
+        int height = this.d.getHeight();
+        int i = this.h;
+        int i2 = this.n;
+        matrix.reset();
+        if (width > 0 && height > 0 && i > 0 && i2 > 0) {
+            float f = i;
+            float f2 = width;
+            float f3 = i2;
+            float f4 = height;
+            float max = Math.max(f / f2, f3 / f4);
+            matrix.setScale(max, max);
+            matrix.postTranslate((f - (f2 * max)) * 0.5f, ((f3 - (f4 * max)) * 0.5f) + 0.0f);
         }
     }
 
     @Override
     public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Canvas canvas2;
-        if (this.d < 1.0f) {
-            this.a.e(f, f2, f3, f4, canvas);
-            f5 = f;
-            canvas2 = canvas;
-            f8 = f4;
-            f7 = f3;
-            f6 = f2;
-        } else {
-            f5 = f;
-            f6 = f2;
-            f7 = f3;
-            f8 = f4;
-            canvas2 = canvas;
-        }
-        float f9 = this.d;
-        if (f9 > 0.0f) {
-            if (f9 < 1.0f) {
-                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
-            }
-            Canvas canvas3 = canvas2;
-            this.b.e(f5, f6, f7, f8, canvas3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
-        }
-    }
-
-    @Override
-    public final int f() {
-        return j().f();
-    }
-
-    @Override
-    public final int g() {
-        return j().g();
-    }
-
-    @Override
-    public final boolean h() {
-        if (i(this.a) != null && i(this.b) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final e25 j() {
-        e25 i = i(this.a);
-        e25 i2 = i(this.b);
-        if (i.f() <= i2.f()) {
-            return i;
-        }
-        return i2;
-    }
-
-    public final void k(float f) {
-        if (this.d != f) {
-            this.d = f;
-            Iterator it = this.c.iterator();
-            while (it.hasNext()) {
-                gm0 gm0Var = (gm0) it.next();
-                gm0Var.updateColors();
-                gm0Var.invalidateSelf();
-            }
+        Bitmap bitmap = this.d;
+        if (bitmap != null && !bitmap.isRecycled() && this.c != null) {
+            Matrix matrix = this.e;
+            Matrix matrix2 = this.b;
+            matrix.set(matrix2);
+            matrix.postTranslate(f, f2);
+            this.c.setLocalMatrix(matrix2);
+            canvas.drawRect(f, f2, f3, f4, this.a);
         }
     }
 }

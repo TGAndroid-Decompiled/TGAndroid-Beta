@@ -1,92 +1,382 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.view.View;
+import java.util.Random;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
-public class gd0 extends View {
-    public final fd0 a;
-    public fq8 b;
-    public mqb c;
-    public Paint d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class gd0 {
+    public float A;
+    public boolean B;
+    public boolean a;
+    public boolean d;
+    public ValueAnimator f;
+    public boolean g;
+    public Runnable j;
+    public int k;
+    public boolean l;
+    public final boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public final View r;
+    public int s;
+    public boolean w;
+    public boolean x;
+    public ybb y;
+    public final Random z;
+    public final fd0[] b = new fd0[3];
+    public final fd0[] c = new fd0[3];
+    public float e = 1.0f;
+    public final Paint h = new Paint(1);
+    public final Paint i = new Paint(1);
+    public int q = pl.M(1.67f);
+    public float t = 0.8f;
+    public float u = 1.0f;
+    public short v = 220;
 
-    public gd0(Context context, boolean z) {
-        super(context);
-        this.a = new fd0(this, z);
+    public gd0(View view, boolean z) {
+        k63 k63Var = k63.f;
+        this.z = new Random();
+        this.r = view;
+        for (int i = 0; i < 3; i++) {
+            fd0[] fd0VarArr = this.b;
+            ?? obj = new Object();
+            fd0VarArr[i] = obj;
+            obj.e = new ImageReceiver(view);
+            ImageReceiver imageReceiver = this.b[i].e;
+            imageReceiver.K0 = true;
+            imageReceiver.q0(pl.M(12.0f));
+            this.b[i].a = new pc0((stb) null);
+            this.b[i].a.s(pl.M(12.0f));
+            fd0[] fd0VarArr2 = this.c;
+            ?? obj2 = new Object();
+            fd0VarArr2[i] = obj2;
+            obj2.e = new ImageReceiver(view);
+            ImageReceiver imageReceiver2 = this.c[i].e;
+            imageReceiver2.K0 = true;
+            imageReceiver2.q0(pl.M(12.0f));
+            this.c[i].a = new pc0((stb) null);
+            this.c[i].a.s(pl.M(12.0f));
+        }
+        this.m = z;
+        this.i.setColor(0);
+        this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public final void a(boolean z) {
-        this.a.a(z, true);
+    public final void a(boolean z, boolean z2) {
+        fd0[] fd0VarArr;
+        fd0[] fd0VarArr2;
+        if (this.d && z) {
+            fd0[] fd0VarArr3 = new fd0[3];
+            int i = 0;
+            boolean z3 = false;
+            while (true) {
+                fd0VarArr = this.b;
+                fd0VarArr2 = this.c;
+                if (i >= 3) {
+                    break;
+                }
+                fd0VarArr3[i] = fd0VarArr[i];
+                fd0 fd0Var = fd0VarArr[i];
+                long j = fd0Var.g;
+                fd0 fd0Var2 = fd0VarArr2[i];
+                if (j != fd0Var2.g) {
+                    z3 = true;
+                } else {
+                    fd0Var.d = fd0Var2.d;
+                }
+                i++;
+            }
+            if (!z3) {
+                this.e = 1.0f;
+                return;
+            }
+            for (int i2 = 0; i2 < 3; i2++) {
+                int i3 = 0;
+                while (true) {
+                    if (i3 < 3) {
+                        if (fd0VarArr[i3].g == fd0VarArr2[i2].g) {
+                            fd0VarArr3[i3] = null;
+                            if (i2 == i3) {
+                                fd0 fd0Var3 = fd0VarArr2[i2];
+                                fd0Var3.i = -1;
+                                uf5 uf5Var = fd0Var3.b;
+                                fd0 fd0Var4 = fd0VarArr[i2];
+                                fd0Var3.b = fd0Var4.b;
+                                fd0Var4.b = uf5Var;
+                            } else {
+                                fd0 fd0Var5 = fd0VarArr2[i2];
+                                fd0Var5.i = 2;
+                                fd0Var5.j = i3;
+                            }
+                        } else {
+                            i3++;
+                        }
+                    } else {
+                        fd0VarArr2[i2].i = 0;
+                        break;
+                    }
+                }
+            }
+            for (int i4 = 0; i4 < 3; i4++) {
+                fd0 fd0Var6 = fd0VarArr3[i4];
+                if (fd0Var6 != null) {
+                    fd0Var6.i = 1;
+                }
+            }
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                this.f.cancel();
+                if (this.w) {
+                    k();
+                    this.w = false;
+                }
+            }
+            this.e = 0.0f;
+            if (z2) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.f = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 13));
+                this.f.addListener(new h0(this, (byte) 20));
+                this.f.setDuration(this.v);
+                this.f.setInterpolator(k63.f);
+                this.f.start();
+            } else {
+                this.w = true;
+            }
+            d();
+            return;
+        }
+        this.e = 1.0f;
+        k();
     }
 
-    public final void b(int i, int i2, TLObject tLObject) {
-        this.a.j(i, i2, tLObject);
+    public final int b() {
+        float f;
+        int i = this.s;
+        if (i != 0) {
+            return i;
+        }
+        int i2 = this.k;
+        if (i2 != 4 && i2 != 10) {
+            f = 24.0f;
+        } else {
+            f = 32.0f;
+        }
+        return pl.M(f);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.e();
+    public final float c() {
+        boolean z;
+        float f;
+        int M;
+        int i = this.k;
+        int i2 = 0;
+        if (i != 4 && i != 10) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (i == 11) {
+            M = pl.M(12.0f);
+        } else {
+            int i3 = this.s;
+            if (i3 != 0) {
+                M = (int) (i3 * this.t);
+            } else {
+                if (z) {
+                    f = 24.0f;
+                } else {
+                    f = 20.0f;
+                }
+                M = pl.M(f);
+            }
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < 3; i5++) {
+            if (this.b[i5].g != 0) {
+                i4++;
+            }
+        }
+        int max = Math.max(0, i4 - 1) * M;
+        if (i4 > 0) {
+            i2 = b();
+        }
+        return max + i2;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.f();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.g(canvas);
-        if (this.c != null) {
-            RectF rectF = ol.P;
-            rectF.set(getWidth() - ol.M(22.0f), getHeight() - ol.M(22.0f), getWidth() - ol.M(0.0f), getHeight() - ol.M(0.0f));
-            this.b.e(rectF);
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + ol.M(1.33f), this.d);
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
-            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
+    public final void d() {
+        View view = this.r;
+        if (view != null) {
+            view.invalidate();
         }
     }
 
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredWidth = getMeasuredWidth();
-        fd0 fd0Var = this.a;
-        fd0Var.p = measuredWidth;
-        fd0Var.o = getMeasuredHeight();
+    public final void e() {
+        if (!this.B) {
+            this.B = true;
+            for (int i = 0; i < 3; i++) {
+                this.b[i].e.I();
+                this.c[i].e.I();
+            }
+        }
     }
 
-    public void setAvatarsTextSize(int i) {
-        this.a.h(i);
+    public final void f() {
+        if (this.B) {
+            this.B = false;
+            this.d = false;
+            for (int i = 0; i < 3; i++) {
+                this.b[i].e.K();
+                this.c[i].e.K();
+            }
+            if (this.k == 3) {
+                wtb.E0().a(0.0f);
+            }
+        }
     }
 
-    public void setCentered(boolean z) {
-        this.a.l = z;
+    public final void g(android.graphics.Canvas r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gd0.g(android.graphics.Canvas):void");
     }
 
-    public void setCount(int i) {
-        this.a.i(i);
+    public final void h(int i) {
+        pc0 pc0Var;
+        pc0 pc0Var2;
+        for (int i2 = 0; i2 < 3; i2++) {
+            fd0 fd0Var = this.b[i2];
+            if (fd0Var != null && (pc0Var2 = fd0Var.a) != null) {
+                pc0Var2.s(i);
+            }
+            fd0 fd0Var2 = this.c[i2];
+            if (fd0Var2 != null && (pc0Var = fd0Var2.a) != null) {
+                pc0Var.s(i);
+            }
+        }
     }
 
-    public void setDelegate(Runnable runnable) {
-        this.a.j = runnable;
+    public final void i(int i) {
+        this.n = i;
+        View view = this.r;
+        if (view != null) {
+            view.requestLayout();
+        }
     }
 
-    public void setSize(int i) {
-        this.a.s = i;
+    public final void j(int i, int i2, TLObject tLObject) {
+        TLRPC.User user;
+        TLRPC.Chat chat;
+        fd0[] fd0VarArr = this.c;
+        fd0 fd0Var = fd0VarArr[i];
+        fd0Var.g = 0L;
+        fd0Var.f = null;
+        if (tLObject == null) {
+            fd0Var.e.g0(null);
+            d();
+            return;
+        }
+        fd0Var.d = -1L;
+        fd0Var.h = tLObject;
+        if (tLObject instanceof TLRPC.GroupCallParticipant) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) tLObject;
+            fd0Var.f = groupCallParticipant;
+            long C1 = u87.C1(groupCallParticipant.peer);
+            if (vh3.D(C1)) {
+                user = ah7.s1(i2).X1(Long.valueOf(C1));
+                fd0VarArr[i].a.q(user);
+                chat = null;
+            } else {
+                TLRPC.Chat M0 = ah7.s1(i2).M0(Long.valueOf(-C1));
+                fd0VarArr[i].a.p(M0);
+                chat = M0;
+                user = null;
+            }
+            if (this.k == 4) {
+                if (C1 == ygc.h(k5.a(i2).a).e()) {
+                    fd0VarArr[i].d = 0L;
+                } else if (this.m) {
+                    fd0VarArr[i].d = groupCallParticipant.lastActiveDate;
+                } else {
+                    fd0VarArr[i].d = groupCallParticipant.active_date;
+                }
+            } else {
+                fd0VarArr[i].d = groupCallParticipant.active_date;
+            }
+            fd0VarArr[i].g = C1;
+        } else if (tLObject instanceof TLRPC.User) {
+            TLRPC.User user2 = (TLRPC.User) tLObject;
+            if (user2.self && this.a) {
+                fd0Var.a.f(1);
+                fd0VarArr[i].a.p = 0.6f;
+            } else {
+                fd0Var.a.f(0);
+                pc0 pc0Var = fd0VarArr[i].a;
+                pc0Var.p = 1.0f;
+                pc0Var.q(user2);
+            }
+            fd0VarArr[i].g = user2.id;
+            user = user2;
+            chat = null;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            chat = (TLRPC.Chat) tLObject;
+            fd0Var.a.f(0);
+            pc0 pc0Var2 = fd0VarArr[i].a;
+            pc0Var2.p = 1.0f;
+            pc0Var2.p(chat);
+            fd0VarArr[i].g = -chat.id;
+            user = null;
+        } else {
+            user = null;
+            chat = null;
+        }
+        int b = b();
+        if (tLObject instanceof TL_stories.StoryItem) {
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject;
+            fd0VarArr[i].g = storyItem.id;
+            TLRPC.MessageMedia messageMedia = storyItem.media;
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                TLRPC.PhotoSize x = qe4.x(document.thumbs, 50, true, null, false);
+                fd0VarArr[i].e.Z(er5.c(qe4.x(storyItem.media.document.thumbs, 50, true, x, true), storyItem.media.document), en4.m(b, b, "_"), er5.c(x, storyItem.media.document), en4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+            } else {
+                TLRPC.Photo photo = messageMedia.photo;
+                if (photo != null) {
+                    TLRPC.PhotoSize x2 = qe4.x(photo.sizes, 50, true, null, false);
+                    fd0VarArr[i].e.Z(er5.i(qe4.x(storyItem.media.photo.sizes, 50, true, x2, true), storyItem.media.photo), en4.m(b, b, "_"), er5.i(x2, storyItem.media.photo), en4.m(b, b, "_"), null, 0L, null, storyItem, 0);
+                }
+            }
+        } else if (user != null) {
+            if (user.self && this.a) {
+                fd0 fd0Var2 = fd0VarArr[i];
+                fd0Var2.e.g0(fd0Var2.a);
+            } else {
+                fd0 fd0Var3 = fd0VarArr[i];
+                fd0Var3.e.U(user, fd0Var3.a, null);
+            }
+        } else {
+            fd0 fd0Var4 = fd0VarArr[i];
+            fd0Var4.e.U(chat, fd0Var4.a, null);
+        }
+        fd0VarArr[i].e.q0(b / 2);
+        float f = b;
+        fd0VarArr[i].e.i0(0.0f, 0.0f, f, f);
+        d();
     }
 
-    public void setStepFactor(float f) {
-        this.a.t = f;
-    }
-
-    public void setStyle(int i) {
-        fd0 fd0Var = this.a;
-        fd0Var.k = i;
-        fd0Var.d();
+    public final void k() {
+        for (int i = 0; i < 3; i++) {
+            fd0[] fd0VarArr = this.b;
+            fd0 fd0Var = fd0VarArr[i];
+            fd0[] fd0VarArr2 = this.c;
+            fd0VarArr[i] = fd0VarArr2[i];
+            fd0VarArr2[i] = fd0Var;
+        }
     }
 }

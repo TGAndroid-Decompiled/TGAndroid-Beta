@@ -12,7 +12,7 @@ public final class oad extends acd {
     public final void b() {
         switch (this.h) {
             case 0:
-                pad padVar = (pad) ((fea) this.n).b;
+                pad padVar = (pad) ((gea) this.n).b;
                 padVar.b.b("unlinkToDeath", new Object[0]);
                 padVar.n.asBinder().unlinkToDeath(padVar.k, 0);
                 padVar.n = null;

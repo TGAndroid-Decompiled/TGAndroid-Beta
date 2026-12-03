@@ -5,9 +5,9 @@ public final class a2f {
     public final q1f a;
     public final Integer b;
 
-    public a2f(ipb ipbVar) {
-        this.a = (q1f) ipbVar.b;
-        this.b = (Integer) ipbVar.c;
+    public a2f(jpb jpbVar) {
+        this.a = (q1f) jpbVar.b;
+        this.b = (Integer) jpbVar.c;
     }
 
     public final boolean equals(Object obj) {

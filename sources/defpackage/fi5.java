@@ -1,35 +1,38 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
-public abstract class fi5 {
-    private static volatile Choreographer choreographer;
+import java.util.LinkedHashMap;
+public final class fi5 implements gr3 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        Object qj9Var;
-        try {
-            qj9Var = new ei5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            qj9Var = new qj9(th);
-        }
-        if (qj9Var instanceof qj9) {
-            qj9Var = null;
-        }
-        ei5 ei5Var = (ei5) qj9Var;
+    public fi5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
+    @Override
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                ((gi5) this.b).c.removeCallbacks((kyb) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                en7 en7Var = (en7) this.c;
+                synchronized (fn7.b) {
+                    LinkedHashMap linkedHashMap = fn7.c;
+                    fn7 fn7Var = (fn7) linkedHashMap.get(str);
+                    if (fn7Var != null) {
+                        fn7Var.a.remove(en7Var);
+                        if (fn7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            fn7Var.stopWatching();
+                        }
+                    }
+                }
+                return;
         }
     }
 }

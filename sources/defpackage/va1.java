@@ -1,54 +1,17 @@
 package defpackage;
+public final class va1 extends b4 {
+    public final wa1 n;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-public final class va1 implements ub6 {
-    public final WeakReference a;
-    public final ua1 b = new ua1(this);
-
-    public va1(ta1 ta1Var) {
-        this.a = new WeakReference(ta1Var);
+    public va1(wa1 wa1Var) {
+        this.n = wa1Var;
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        ta1 ta1Var = (ta1) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && ta1Var != null) {
-            ta1Var.a = null;
-            ta1Var.b = null;
-            ta1Var.c.k(null);
+    public final String i() {
+        ua1 ua1Var = (ua1) this.n.a.get();
+        if (ua1Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
-        return cancel;
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof u3;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        return "tag=[" + ua1Var.a + "]";
     }
 }

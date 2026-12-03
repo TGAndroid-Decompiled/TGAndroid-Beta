@@ -70,27 +70,27 @@ public final class t7f extends c4 {
     public final int hashCode() {
         int i;
         int i2;
-        int j = wt2.j((this.a + 31) * 31, 31, this.b);
-        int i3 = 0;
+        int i3 = zt2.i((this.a + 31) * 31, 31, this.b);
+        int i4 = 0;
         String str = this.c;
         if (str != null) {
             i = str.hashCode();
         } else {
             i = 0;
         }
-        int j2 = wt2.j(wt2.j(wt2.j((j + i) * 31, 31, this.d), 31, this.e), 31, this.f);
+        int i5 = zt2.i(zt2.i(zt2.i((i3 + i) * 31, 31, this.d), 31, this.e), 31, this.f);
         String str2 = this.h;
         if (str2 != null) {
             i2 = str2.hashCode();
         } else {
             i2 = 0;
         }
-        int i4 = (((((((((j2 + i2) * 31) + this.n) * 31) + this.r) * 31) + this.s) * 31) + this.w) * 31;
+        int i6 = (((((((((i5 + i2) * 31) + this.n) * 31) + this.r) * 31) + this.s) * 31) + this.w) * 31;
         String str3 = this.x;
         if (str3 != null) {
-            i3 = str3.hashCode();
+            i4 = str3.hashCode();
         }
-        return i4 + i3;
+        return i6 + i4;
     }
 
     public final String toString() {
@@ -103,7 +103,7 @@ public final class t7f extends c4 {
         sb.append("', eventId=");
         sb.append((int) this.n);
         sb.append(", eventFlags=");
-        wt2.w(sb, this.r, ", categoryId=", this.s, ", categoryCount=");
+        zt2.w(sb, this.r, ", categoryId=", this.s, ", categoryCount=");
         sb.append((int) this.w);
         sb.append(", packageName='");
         sb.append(this.x);

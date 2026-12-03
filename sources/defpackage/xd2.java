@@ -1,88 +1,101 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class xd2 implements Runnable {
-    public final byte a;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
+public final class xd2 implements qic {
+    public final byte a = 0;
     public final int b;
     public final long c;
     public final long d;
     public final Object e;
     public final Object f;
-    public final Object h;
+    public final Object g;
 
-    public xd2(by5 by5Var, int i, long j, long j2, bw1 bw1Var, rtb rtbVar) {
-        this.a = (byte) 0;
-        this.e = by5Var;
+    public xd2(dy5 dy5Var, int i, long j, long j2, cw1 cw1Var, stb stbVar) {
+        this.e = dy5Var;
         this.b = i;
         this.c = j;
         this.d = j2;
-        this.f = bw1Var;
-        this.h = rtbVar;
+        this.f = cw1Var;
+        this.g = stbVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd2.run():void");
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        switch (b) {
+            case 0:
+                cw1 cw1Var = (cw1) obj3;
+                stb stbVar = (stb) obj2;
+                Integer num = (Integer) obj;
+                ((dy5) obj4).v();
+                int intValue = num.intValue();
+                long j = this.c;
+                long j2 = this.d;
+                if (intValue == 0) {
+                    if (ah7.s1(i).p2(j, j2, null)) {
+                        fu7.n(i).G(j, j2, false);
+                    }
+                    if (c41.a(cw1Var)) {
+                        c41.z(cw1Var, 4, num.intValue(), stbVar).j();
+                        return;
+                    }
+                    return;
+                }
+                fu7.n(i).H(j, num.intValue(), j2);
+                if (c41.a(cw1Var)) {
+                    c41.z(cw1Var, 5, num.intValue(), stbVar).j();
+                    return;
+                }
+                return;
+            default:
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
+                String str = (String) obj3;
+                pxa pxaVar = (pxa) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str));
+                    return;
+                }
+                pxaVar.run();
+                c3b.v(i, false).O(tL_starGiftUnique.slug);
+                long j3 = this.c;
+                if (j3 != 0) {
+                    c3b.v(i, false).M(j3);
+                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749616, str, vh3.r(i, j3)));
+                    return;
+                }
+                c3b.v(i, false).M(this.d);
+                c D = c.D(i);
+                String str2 = tL_starGiftUnique.gift_address;
+                l55 l55Var = D.B;
+                pl.r(l55Var);
+                D.y = str2;
+                D.z = null;
+                D.A = 0;
+                D.B().d();
+                D.H().h();
+                D.M();
+                int i2 = D.A;
+                long[] jArr = c.U;
+                if (i2 < 7) {
+                    D.A = i2 + 1;
+                    pl.f3(l55Var, jArr[i2]);
+                }
+                gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749617, str));
+                return;
+        }
     }
 
-    public xd2(int i, Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = i;
-        this.e = obj;
-        this.c = j;
-        this.d = j2;
-        this.f = obj2;
-        this.h = obj3;
-    }
-
-    public xd2(od6 od6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.a = (byte) 1;
-        this.e = od6Var;
-        this.b = i;
-        this.f = tL_error;
-        this.c = j;
-        this.d = j2;
-        this.h = tL_textWithEntities;
-    }
-
-    public xd2(gw6 gw6Var, long j, long j2, TL_bots.BotInfo botInfo, ed7 ed7Var, int i) {
-        this.a = (byte) 2;
-        this.e = gw6Var;
-        this.c = j;
-        this.d = j2;
-        this.f = botInfo;
-        this.h = ed7Var;
-        this.b = i;
-    }
-
-    public xd2(yg7 yg7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
-        this.a = (byte) 3;
-        this.e = yg7Var;
-        this.c = j;
-        this.d = j2;
-        this.f = inputPeer;
-        this.b = i;
-        this.h = iArr;
-    }
-
-    public xd2(oj7 oj7Var, int i, long j, String str, long j2, String str2) {
-        this.a = (byte) 5;
-        this.e = oj7Var;
-        this.b = i;
-        this.c = j;
+    public xd2(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, pxa pxaVar, int i, long j, long j2) {
+        this.e = tL_starGiftUnique;
         this.f = str;
-        this.d = j2;
-        this.h = str2;
-    }
-
-    public xd2(oj7 oj7Var, long j, String str, long j2, int i, jy7 jy7Var) {
-        this.a = (byte) 4;
-        this.e = oj7Var;
-        this.c = j;
-        this.f = str;
-        this.d = j2;
+        this.g = pxaVar;
         this.b = i;
-        this.h = jy7Var;
+        this.c = j;
+        this.d = j2;
     }
 }

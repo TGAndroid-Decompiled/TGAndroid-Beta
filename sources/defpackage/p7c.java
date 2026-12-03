@@ -1,20 +1,12 @@
 package defpackage;
 public final class p7c {
-    public oe3 a;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public boolean k;
-    public o7c m;
-    public boolean o;
-    public long p;
-    public boolean q;
-    public long[] f = new long[0];
-    public int[] g = new int[0];
-    public int[] h = new int[0];
-    public long[] i = new long[0];
-    public boolean[] j = new boolean[0];
-    public boolean[] l = new boolean[0];
-    public final c38 n = new c38();
+    public final boolean a;
+    public final String b;
+    public final u7c c;
+    public final short d;
+    public final byte[] e;
+
+    public p7c(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p7c.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
+    }
 }

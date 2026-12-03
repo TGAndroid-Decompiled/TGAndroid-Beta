@@ -1,12 +1,13 @@
 package defpackage;
-public final class yx2 {
-    public final xx2 a;
 
-    public yx2(xx2 xx2Var) {
-        this.a = xx2Var;
-    }
+import android.content.ClipData;
+import android.view.ContentInfo;
+public interface yx2 {
+    int a();
 
-    public final String toString() {
-        return this.a.toString();
-    }
+    ClipData b();
+
+    ContentInfo e();
+
+    int f();
 }

@@ -1,135 +1,69 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
-public final class uka implements Runnable {
+public final class uka implements View.OnClickListener {
     public final byte a;
-    public final toa b;
+    public final uoa b;
 
-    public uka(toa toaVar, byte b) {
+    public uka(uoa uoaVar, byte b) {
         this.a = b;
-        this.b = toaVar;
+        this.b = uoaVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        toa toaVar = this.b;
+        uoa uoaVar = this.b;
         switch (b) {
             case 0:
-                toaVar.p2 = (int) toaVar.S0.c(toa.v2);
-                toaVar.n();
-                if (toaVar.b0 != null) {
-                    toaVar.F1();
-                }
-                nna[] nnaVarArr = toaVar.n0;
-                if (nnaVarArr != null) {
-                    for (nna nnaVar : nnaVarArr) {
-                        if (nnaVar != null) {
-                            int paddingTop = nnaVar.h.getPaddingTop();
-                            xla xlaVar = nnaVar.h;
-                            int paddingLeft = xlaVar.getPaddingLeft();
-                            int T = toaVar.T(nnaVar.F);
-                            int paddingRight = nnaVar.h.getPaddingRight();
-                            xla xlaVar2 = nnaVar.h;
-                            int S = toaVar.S(toaVar.s0());
-                            xlaVar2.i3 = S;
-                            xlaVar.setPadding(paddingLeft, T, paddingRight, S);
-                            ol.K(nnaVar.h, new xka(nnaVar, paddingTop - nnaVar.h.getPaddingTop(), (byte) 0));
-                        }
+                int closestTab = uoaVar.getClosestTab();
+                dy5 K = dy5.K(uoaVar.y1, view);
+                K.O = false;
+                if (uoaVar.M(closestTab, new yt8(K, (byte) 16))) {
+                    if (closestTab != 13 && closestTab != 11) {
+                        K.j0 = true;
+                    } else {
+                        K.d0(0.0f, -pl.M(52.0f));
                     }
+                    K.s = (short) 0;
+                    K.c0();
                     return;
                 }
                 return;
             case 1:
-                qj.P(toaVar.getContext(), toaVar.y1, toaVar.I1, new vka(toaVar));
+                ira iraVar = uoaVar.J;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = iraVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                }
+                if (uoaVar.M(uoaVar.getClosestTab(), new yc9(uoaVar, (byte) 8))) {
+                    iraVar.U(null, null);
+                    return;
+                }
                 return;
             case 2:
-                Bundle j = my6.j(2, "type");
-                j.putLong("dialog_id", -toaVar.g1.id);
-                cq6 cq6Var = new cq6(j, null);
-                cq6Var.c = toaVar.g1;
-                toaVar.y1.presentFragment(cq6Var);
+                uoaVar.F(true);
                 return;
             case 3:
-                e eVar = toaVar.y1;
-                nhb D = nhb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
-                long j2 = toaVar.m1;
-                String currentLang = toaVar.a0.getCurrentLang();
-                D.w0 = j2;
-                D.x0 = currentLang;
-                D.R(null);
-                D.w0 = j2;
-                D.x0 = currentLang;
-                return;
-            case 4:
-                toaVar.a0.f();
-                return;
-            case 5:
-                pla plaVar = toaVar.a0;
-                if (plaVar.d()) {
-                    plaVar.h();
-                    return;
-                } else {
-                    plaVar.f();
+                if (uoaVar.t0.getAlpha() >= 0.1f) {
+                    sla slaVar = uoaVar.b0;
+                    if (slaVar != null && slaVar.h()) {
+                        slaVar.j();
+                    }
+                    vla vlaVar = uoaVar.c0;
+                    if (vlaVar != null && vlaVar.f) {
+                        uoaVar.v1(true);
+                        return;
+                    }
                     return;
                 }
-            case 6:
-                pla plaVar2 = toaVar.a0;
-                plaVar2.b(plaVar2.getCurrentLang());
-                return;
-            case 7:
-                e eVar2 = toaVar.y1;
-                eVar2.getMessagesController().a5(false);
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", eVar2.getUserConfig().e());
-                eVar2.presentFragment(new bw1(bundle), true);
-                return;
-            case 8:
-                e eVar3 = toaVar.y1;
-                try {
-                    gw6 mediaDataController = eVar3.getMediaDataController();
-                    long e = eVar3.getUserConfig().e();
-                    Pattern pattern = gw6.U1;
-                    mediaDataController.z0(e, 0, null);
-                    return;
-                } catch (Exception e2) {
-                    ue4.g(e2, true);
-                    return;
-                }
-            case 9:
-                e eVar4 = toaVar.y1;
-                TLRPC.User f = eVar4.getUserConfig().f();
-                qj.r(eVar4, false, null, f, false, true, false, true, new j2a(toaVar, f, (byte) 5));
-                return;
-            case 10:
-                qla qlaVar = toaVar.b0;
-                qlaVar.getClass();
-                qlaVar.h(new sy8(qlaVar, (byte) 1), null);
-                return;
-            case 11:
-                toaVar.b0.setReordering(true);
-                return;
-            case 12:
-                if (!toaVar.n0()) {
-                    toaVar.C1();
-                    return;
-                }
-                return;
-            case 13:
-                toaVar.l1(false);
-                ara araVar = toaVar.I;
-                if (araVar != null) {
-                    araVar.w(true);
-                } else {
-                    toaVar.H.r(true);
-                }
-                toaVar.d1 = 0;
                 return;
             default:
-                toaVar.g0();
+                e eVar = uoaVar.y1;
+                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
+                ohb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
                 return;
         }
     }

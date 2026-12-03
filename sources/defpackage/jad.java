@@ -33,7 +33,7 @@ public abstract class jad {
         return 1;
     }
 
-    public static ze1 c(byte[] bArr) {
+    public static af1 c(byte[] bArr) {
         byte[] bArr2;
         byte b2 = bArr[0];
         if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
@@ -47,25 +47,25 @@ public abstract class jad {
                     copyOf[i3] = b4;
                 }
             }
-            ze1 ze1Var = new ze1(copyOf.length, copyOf);
+            af1 af1Var = new af1(copyOf.length, copyOf);
             if (copyOf[0] == 31) {
-                ze1 ze1Var2 = new ze1(copyOf.length, copyOf);
-                while (ze1Var2.b() >= 16) {
-                    ze1Var2.n(2);
-                    int f2 = ze1Var2.f(14) & 16383;
-                    int min = Math.min(8 - ze1Var.d, 14);
-                    int i4 = ze1Var.d;
+                af1 af1Var2 = new af1(copyOf.length, copyOf);
+                while (af1Var2.b() >= 16) {
+                    af1Var2.n(2);
+                    int f2 = af1Var2.f(14) & 16383;
+                    int min = Math.min(8 - af1Var.d, 14);
+                    int i4 = af1Var.d;
                     int i5 = (8 - i4) - min;
                     int i6 = (65280 >> i4) | ((1 << i5) - 1);
-                    byte[] bArr3 = ze1Var.b;
-                    int i7 = ze1Var.c;
+                    byte[] bArr3 = af1Var.b;
+                    int i7 = af1Var.c;
                     byte b5 = (byte) (bArr3[i7] & i6);
                     bArr3[i7] = b5;
                     int i8 = 14 - min;
                     bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
                     int i9 = i7 + 1;
                     while (true) {
-                        bArr2 = ze1Var.b;
+                        bArr2 = af1Var.b;
                         if (i8 > 8) {
                             bArr2[i9] = (byte) (f2 >>> (i8 - 8));
                             i8 -= 8;
@@ -76,14 +76,14 @@ public abstract class jad {
                     byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
                     bArr2[i9] = b6;
                     bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
-                    ze1Var.n(14);
-                    ze1Var.a();
+                    af1Var.n(14);
+                    af1Var.a();
                 }
             }
-            ze1Var.j(copyOf.length, copyOf);
-            return ze1Var;
+            af1Var.j(copyOf.length, copyOf);
+            return af1Var;
         }
-        return new ze1(bArr.length, bArr);
+        return new af1(bArr.length, bArr);
     }
 
     public static int d(int i2) {
@@ -148,45 +148,45 @@ public abstract class jad {
         return true;
     }
 
-    public static defpackage.au3 f(byte[] r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jad.f(byte[]):au3");
+    public static defpackage.bu3 f(byte[] r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jad.f(byte[]):bu3");
     }
 
-    public static int g(ze1 ze1Var, int[] iArr) {
+    public static int g(af1 af1Var, int[] iArr) {
         int i2 = 0;
-        for (int i3 = 0; i3 < 3 && ze1Var.e(); i3++) {
+        for (int i3 = 0; i3 < 3 && af1Var.e(); i3++) {
             i2++;
         }
         int i4 = 0;
         for (int i5 = 0; i5 < i2; i5++) {
             i4 += 1 << iArr[i5];
         }
-        return ze1Var.f(iArr[i2]) + i4;
+        return af1Var.f(iArr[i2]) + i4;
     }
 
-    public static cr4 h(fa4 fa4Var, int i2, cr4 cr4Var) {
+    public static er4 h(ga4 ga4Var, int i2, er4 er4Var) {
         int i3;
-        c38 c38Var = new c38(i2);
-        if (fa4Var.d(c38Var.a, 0, i2, true)) {
-            fa4Var.h();
-            int i4 = c38Var.i();
+        d38 d38Var = new d38(i2);
+        if (ga4Var.d(d38Var.a, 0, i2, true)) {
+            ga4Var.h();
+            int i4 = d38Var.i();
             if (b(i4) == 1) {
-                if (c38Var.a() >= 10) {
+                if (d38Var.a() >= 10) {
                     byte[] bArr = new byte[10];
-                    c38Var.k(0, 10, bArr);
+                    d38Var.k(0, 10, bArr);
                     int a2 = a(bArr);
-                    if (a2 > 0 && c38Var.c >= a2 + 4) {
-                        c38Var.N(a2);
-                        i4 = c38Var.i();
+                    if (a2 > 0 && d38Var.c >= a2 + 4) {
+                        d38Var.N(a2);
+                        i4 = d38Var.i();
                     }
                 }
             }
-            if (b(i4) == 2 && c38Var.a() >= 7) {
-                int i5 = c38Var.b;
+            if (b(i4) == 2 && d38Var.a() >= 7) {
+                int i5 = d38Var.b;
                 byte[] bArr2 = new byte[7];
-                c38Var.k(0, 7, bArr2);
-                c38Var.N(i5);
-                ze1 c2 = c(bArr2);
+                d38Var.k(0, 7, bArr2);
+                d38Var.N(i5);
+                af1 c2 = c(bArr2);
                 c2.n(42);
                 if (c2.e()) {
                     i3 = 12;
@@ -194,22 +194,22 @@ public abstract class jad {
                     i3 = 8;
                 }
                 int f2 = c2.f(i3) + 1;
-                if (f2 > 0 && c38Var.a() >= f2) {
+                if (f2 > 0 && d38Var.a() >= f2) {
                     byte[] bArr3 = new byte[f2];
-                    c38Var.k(0, f2, bArr3);
+                    d38Var.k(0, f2, bArr3);
                     String str = f(bArr3).a;
                     if (str == null) {
                         str = "audio/vnd.dts.hd";
                     }
-                    if (Objects.equals(cr4Var.t, str)) {
-                        return cr4Var;
+                    if (Objects.equals(er4Var.t, str)) {
+                        return er4Var;
                     }
-                    br4 a3 = cr4Var.a();
-                    a3.s = ik7.n(str);
-                    return new cr4(a3);
+                    dr4 a3 = er4Var.a();
+                    a3.s = jk7.n(str);
+                    return new er4(a3);
                 }
             }
         }
-        return cr4Var;
+        return er4Var;
     }
 }

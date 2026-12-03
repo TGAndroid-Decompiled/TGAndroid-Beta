@@ -4,7 +4,7 @@ import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class pb8 extends c4 {
-    public static final Parcelable.Creator<pb8> CREATOR = new i17((byte) 8);
+    public static final Parcelable.Creator<pb8> CREATOR = new k17((byte) 7);
     public final PendingIntent a;
 
     public pb8(PendingIntent pendingIntent) {

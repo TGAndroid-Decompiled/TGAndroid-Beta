@@ -13,45 +13,45 @@ public final class yfd implements Callable {
     public final Object c;
     public final Object d;
 
-    public yfd(si0 si0Var, q39 q39Var, String str) {
+    public yfd(ti0 ti0Var, r39 r39Var, String str) {
         this.a = (byte) 3;
-        this.b = q39Var;
+        this.b = r39Var;
         this.c = str;
-        Objects.requireNonNull(si0Var);
-        this.d = si0Var;
+        Objects.requireNonNull(ti0Var);
+        this.d = ti0Var;
     }
 
     private final Object a() {
         ojd ojdVar;
         int readInt;
         String str;
-        si0 si0Var = (si0) this.b;
-        jv2 jv2Var = (jv2) this.c;
-        iv2 iv2Var = (iv2) this.d;
-        if (!si0Var.n()) {
-            ej0 ej0Var = zud.h;
-            si0Var.y(2, 4, ej0Var);
-            jv2Var.d(ej0Var);
+        ti0 ti0Var = (ti0) this.b;
+        kv2 kv2Var = (kv2) this.c;
+        jv2 jv2Var = (jv2) this.d;
+        if (!ti0Var.n()) {
+            fj0 fj0Var = zud.h;
+            ti0Var.y(2, 4, fj0Var);
+            kv2Var.d(fj0Var);
             return null;
         }
-        String str2 = iv2Var.a;
+        String str2 = jv2Var.a;
         try {
             gsd.g("BillingClient", "Consuming purchase with token: ".concat(str2));
-            synchronized (si0Var.a) {
-                ojdVar = si0Var.i;
+            synchronized (ti0Var.a) {
+                ojdVar = ti0Var.i;
             }
             if (ojdVar == null) {
-                si0Var.g(jv2Var, str2, zud.h, 107, "Service has been reset to null.", null);
+                ti0Var.g(kv2Var, str2, zud.h, 107, "Service has been reset to null.", null);
                 return null;
             }
-            boolean z = si0Var.n;
-            Context context = si0Var.g;
+            boolean z = ti0Var.n;
+            Context context = ti0Var.g;
             if (z) {
                 String packageName = context.getPackageName();
-                boolean z2 = si0Var.n;
-                String str3 = si0Var.c;
-                String str4 = si0Var.d;
-                long longValue = si0Var.A.longValue();
+                boolean z2 = ti0Var.n;
+                String str3 = ti0Var.c;
+                String str4 = ti0Var.d;
+                long longValue = ti0Var.A.longValue();
                 Bundle bundle = new Bundle();
                 if (z2) {
                     gsd.b(bundle, str3, str4, longValue);
@@ -71,19 +71,19 @@ public final class yfd implements Callable {
                 Y.recycle();
                 str = "";
             }
-            ej0 a = zud.a(readInt, str);
+            fj0 a = zud.a(readInt, str);
             if (readInt == 0) {
                 gsd.g("BillingClient", "Successfully consumed purchase.");
-                jv2Var.d(a);
+                kv2Var.d(a);
                 return null;
             }
-            si0Var.g(jv2Var, str2, a, 23, "Error consuming purchase with token. Response code: " + readInt, null);
+            ti0Var.g(kv2Var, str2, a, 23, "Error consuming purchase with token. Response code: " + readInt, null);
             return null;
         } catch (DeadObjectException e) {
-            si0Var.g(jv2Var, str2, zud.h, 29, "Error consuming purchase!", e);
+            ti0Var.g(kv2Var, str2, zud.h, 29, "Error consuming purchase!", e);
             return null;
         } catch (Exception e2) {
-            si0Var.g(jv2Var, str2, zud.f, 29, "Error consuming purchase!", e2);
+            ti0Var.g(kv2Var, str2, zud.f, 29, "Error consuming purchase!", e2);
             return null;
         }
     }
@@ -116,29 +116,29 @@ public final class yfd implements Callable {
             case 6:
                 return ((SharedPreferences) this.b).getString((String) this.c, (String) this.d);
             default:
-                si0 si0Var = (si0) this.b;
+                ti0 ti0Var = (ti0) this.b;
                 String str = (String) this.c;
                 String str2 = (String) this.d;
                 try {
-                    synchronized (si0Var.a) {
-                        ojdVar = si0Var.i;
+                    synchronized (ti0Var.a) {
+                        ojdVar = ti0Var.i;
                     }
                     if (ojdVar == null) {
                         return gsd.c(zud.h, 107);
                     }
-                    return ((djd) ojdVar).a0(si0Var.g.getPackageName(), str, str2);
+                    return ((djd) ojdVar).a0(ti0Var.g.getPackageName(), str, str2);
                 } catch (DeadObjectException e) {
-                    ej0 ej0Var = zud.h;
+                    fj0 fj0Var = zud.h;
                     String a = hud.a(e);
-                    c = gsd.c(ej0Var, 5);
+                    c = gsd.c(fj0Var, 5);
                     if (a != null) {
                         c.putString("ADDITIONAL_LOG_DETAILS", a);
                     }
                     return c;
                 } catch (Exception e2) {
-                    ej0 ej0Var2 = zud.f;
+                    fj0 fj0Var2 = zud.f;
                     String a2 = hud.a(e2);
-                    c = gsd.c(ej0Var2, 5);
+                    c = gsd.c(fj0Var2, 5);
                     if (a2 != null) {
                         c.putString("ADDITIONAL_LOG_DETAILS", a2);
                     }

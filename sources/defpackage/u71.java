@@ -1,42 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-public final class u71 extends x61 {
-    public final v71 f0;
+import j$.util.Objects;
+public final class u71 extends ka {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
 
-    public u71(v71 v71Var, Context context) {
-        super(context, 11, x61.a0, 0, x61.b0);
-        this.f0 = v71Var;
+    public u71(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
     }
 
-    @Override
-    public final void c(int i, boolean z) {
-        x71 x71Var = (x71) this.f0.f;
-        if (!z) {
-            x71Var.b.t1();
-            return;
-        }
-        int i2 = -1;
-        if (i == 8) {
-            i = -1;
-        }
-        int i3 = 0;
-        while (true) {
-            if (i3 < x71Var.g0.size()) {
-                t71 t71Var = (t71) x71Var.g0.get(i3);
-                if (t71Var != null && t71Var.a == 11 && t71Var.f == i) {
-                    i2 = i3;
-                    break;
+    public static u71 b(int i, long j, String str, int i2) {
+        u71 u71Var = new u71(11);
+        u71Var.f = i;
+        u71Var.d = str;
+        u71Var.g = j;
+        u71Var.h = i2;
+        u71Var.j = false;
+        return u71Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && u71.class == obj.getClass()) {
+                u71 u71Var = (u71) obj;
+                int i = this.a;
+                if (i == u71Var.a) {
+                    if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                        if (i == 3) {
+                            return Objects.equals(this.d, u71Var.d);
+                        }
+                        if (i == 1) {
+                            return Objects.equals(this.e, u71Var.e);
+                        }
+                        if (i == 11) {
+                            if (this.f != u71Var.f || this.g != u71Var.g) {
+                                return false;
+                            }
+                        } else if (i != 7 || this.c != u71Var.c) {
+                            return false;
+                        }
+                    }
+                } else {
+                    return false;
                 }
-                i3++;
             } else {
-                break;
+                return false;
             }
         }
-        if (i2 >= 0) {
-            x71Var.b.k1(new fe(i2, (byte) 2), 0, true);
-        } else {
-            x71Var.b.t1();
-        }
+        return true;
+    }
+
+    public u71(int i, int i2) {
+        super(7, true);
+        this.c = i;
+    }
+
+    public u71(int i) {
+        super(i, true);
+        this.c = -1;
     }
 }

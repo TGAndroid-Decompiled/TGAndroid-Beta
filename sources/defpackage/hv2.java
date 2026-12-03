@@ -1,21 +1,55 @@
 package defpackage;
+public final class hv2 extends gv2 implements p4a {
+    public final long i;
+    public final long j;
 
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
-public final class hv2 implements rda {
-    public final AtomicReference a;
-
-    public hv2(xda xdaVar) {
-        this.a = new AtomicReference(xdaVar);
+    public hv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
     @Override
-    public final Iterator iterator() {
-        rda rdaVar = (rda) this.a.getAndSet(null);
-        if (rdaVar != null) {
-            return rdaVar.iterator();
+    public final long a() {
+        return this.j;
+    }
+
+    @Override
+    public final long b() {
+        return this.b;
+    }
+
+    @Override
+    public final j4a e(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                m4a m4aVar = new m4a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new j4a(m4aVar, m4aVar);
+            }
         }
-        jnb.g("This sequence can be consumed only once.");
-        return null;
+        return super.e(j);
+    }
+
+    @Override
+    public final long f(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override
+    public final int g() {
+        return this.e;
+    }
+
+    @Override
+    public final long h() {
+        long j = this.i;
+        if (j != -9223372036854775807L) {
+            return j;
+        }
+        return this.f;
     }
 }

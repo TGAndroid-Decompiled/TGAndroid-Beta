@@ -4,31 +4,31 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.Iterator;
 public abstract class yod extends BasePendingResult {
-    public u59 o;
+    public v59 o;
     public final boolean p;
-    public final ef9 q;
+    public final ff9 q;
 
-    public yod(ef9 ef9Var, boolean z) {
+    public yod(ff9 ff9Var, boolean z) {
         super(null);
-        this.q = ef9Var;
+        this.q = ff9Var;
         this.p = z;
     }
 
     @Override
-    public final sj9 d(Status status) {
+    public final tj9 d(Status status) {
         return new hod(status, (byte) 1);
     }
 
     public abstract void n();
 
     public final qkd o() {
-        u59 u59Var = this.o;
-        if (u59Var == null) {
-            u59 u59Var2 = new u59(this, (byte) 26);
-            this.o = u59Var2;
-            return u59Var2;
+        v59 v59Var = this.o;
+        if (v59Var == null) {
+            v59 v59Var2 = new v59(this, (byte) 26);
+            this.o = v59Var2;
+            return v59Var2;
         }
-        return u59Var;
+        return v59Var;
     }
 
     public final void p() {
@@ -37,10 +37,10 @@ public abstract class yod extends BasePendingResult {
             if (!it.hasNext()) {
                 Iterator it2 = this.q.i.iterator();
                 while (it2.hasNext()) {
-                    ((df9) it2.next()).f();
+                    ((ef9) it2.next()).f();
                 }
             } else {
-                throw my6.l(it);
+                throw x07.l(it);
             }
         }
         try {

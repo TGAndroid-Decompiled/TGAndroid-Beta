@@ -1,227 +1,56 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentSender;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 public final class zr2 {
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public ArrayList d = new ArrayList();
-    public final transient HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final Bundle g = new Bundle();
-    public final fs2 h;
+    public final byte a;
+    public final gs2 b;
 
-    public zr2(fs2 fs2Var) {
-        this.h = fs2Var;
+    public zr2(gs2 gs2Var, byte b) {
+        this.a = b;
+        this.b = gs2Var;
     }
 
-    public final boolean a(int i, int i2, Intent intent) {
-        String str = (String) this.a.get(Integer.valueOf(i));
-        if (str == null) {
-            return false;
-        }
-        w9 w9Var = (w9) this.e.get(str);
-        if (w9Var != null) {
-            r9 r9Var = w9Var.a;
-            if (this.d.contains(str)) {
-                r9Var.h(w9Var.b.a(intent, i2));
-                this.d.remove(str);
-                return true;
-            }
-        }
-        this.f.remove(str);
-        this.g.putParcelable(str, new q9(intent, i2));
-        return true;
-    }
-
-    public final void b(int i, t9 t9Var, Object obj) {
-        s9 s9Var;
-        Intent putExtra;
-        int i2;
-        Bundle bundleExtra;
-        byte b = t9Var.a;
-        Bundle bundle = null;
-        fs2 fs2Var = this.h;
+    public final void a() {
+        byte b = this.a;
+        gs2 gs2Var = this.b;
         switch (b) {
             case 0:
-                String[] strArr = (String[]) obj;
-                strArr.getClass();
-                if (strArr.length == 0) {
-                    s9Var = new s9(b54.a);
-                    break;
-                } else {
-                    for (String str : strArr) {
-                        if (ds.b(fs2Var, str) == 0) {
+                Bundle c = ((bp) gs2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    as2 as2Var = gs2Var.x;
+                    HashMap hashMap = as2Var.b;
+                    HashMap hashMap2 = as2Var.a;
+                    Bundle bundle = as2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        as2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            as2Var.b.put(str2, num2);
                         }
+                        return;
                     }
-                    int b2 = to6.b(strArr.length);
-                    if (b2 < 16) {
-                        b2 = 16;
-                    }
-                    LinkedHashMap linkedHashMap = new LinkedHashMap(b2);
-                    for (String str2 : strArr) {
-                        linkedHashMap.put(str2, Boolean.TRUE);
-                    }
-                    s9Var = new s9(linkedHashMap);
-                    break;
+                    return;
                 }
-            default:
-                s9Var = null;
-                break;
-        }
-        if (s9Var != null) {
-            new Handler(Looper.getMainLooper()).post(new vq(this, i, s9Var, (byte) 1));
-            return;
-        }
-        switch (t9Var.a) {
-            case 0:
-                String[] strArr2 = (String[]) obj;
-                strArr2.getClass();
-                putExtra = new Intent("androidx.activity.result.contract.action.REQUEST_PERMISSIONS").putExtra("androidx.activity.result.contract.extra.PERMISSIONS", strArr2);
-                putExtra.getClass();
-                break;
-            case 1:
-                putExtra = (Intent) obj;
-                putExtra.getClass();
-                break;
-            case 2:
-                gv5 gv5Var = (gv5) obj;
-                gv5Var.getClass();
-                putExtra = new Intent("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST").putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", gv5Var);
-                putExtra.getClass();
-                break;
-            default:
-                gv5 gv5Var2 = (gv5) obj;
-                putExtra = new Intent("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST");
-                Intent intent = gv5Var2.b;
-                if (intent != null && (bundleExtra = intent.getBundleExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE")) != null) {
-                    putExtra.putExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE", bundleExtra);
-                    intent.removeExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE");
-                    if (intent.getBooleanExtra("androidx.fragment.extra.ACTIVITY_OPTIONS_BUNDLE", false)) {
-                        gv5Var2 = new gv5(gv5Var2.a, null, gv5Var2.c, gv5Var2.d);
-                    }
-                }
-                putExtra.putExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST", gv5Var2);
-                if (bt4.K(2)) {
-                    Log.v("FragmentManager", "CreateIntent created the following intent: " + putExtra);
-                    break;
-                }
-                break;
-        }
-        if (putExtra.getExtras() != null && putExtra.getExtras().getClassLoader() == null) {
-            putExtra.setExtrasClassLoader(fs2Var.getClassLoader());
-        }
-        if (putExtra.hasExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE")) {
-            bundle = putExtra.getBundleExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE");
-            putExtra.removeExtra("androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE");
-        }
-        Bundle bundle2 = bundle;
-        if ("androidx.activity.result.contract.action.REQUEST_PERMISSIONS".equals(putExtra.getAction())) {
-            String[] stringArrayExtra = putExtra.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
-            if (stringArrayExtra == null) {
-                stringArrayExtra = new String[0];
-            }
-            n9.v(fs2Var, stringArrayExtra, i);
-        } else if ("androidx.activity.result.contract.action.INTENT_SENDER_REQUEST".equals(putExtra.getAction())) {
-            gv5 gv5Var3 = (gv5) putExtra.getParcelableExtra("androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST");
-            try {
-                i2 = i;
-                try {
-                    fs2Var.startIntentSenderForResult(gv5Var3.a, i2, gv5Var3.b, gv5Var3.c, gv5Var3.d, 0, bundle2);
-                } catch (IntentSender.SendIntentException e) {
-                    e = e;
-                    new Handler(Looper.getMainLooper()).post(new vq(this, i2, e, (byte) 2));
-                }
-            } catch (IntentSender.SendIntentException e2) {
-                e = e2;
-                i2 = i;
-            }
-        } else {
-            fs2Var.startActivityForResult(putExtra, i, bundle2);
-        }
-    }
-
-    public final v9 c(String str, t9 t9Var, r9 r9Var) {
-        d(str);
-        this.e.put(str, new w9(r9Var, t9Var));
-        HashMap hashMap = this.f;
-        if (hashMap.containsKey(str)) {
-            Object obj = hashMap.get(str);
-            hashMap.remove(str);
-            r9Var.h(obj);
-        }
-        Bundle bundle = this.g;
-        q9 q9Var = (q9) bundle.getParcelable(str);
-        if (q9Var != null) {
-            bundle.remove(str);
-            r9Var.h(t9Var.a(q9Var.b, q9Var.a));
-        }
-        return new v9(this, str, t9Var, (byte) 1);
-    }
-
-    public final void d(String str) {
-        HashMap hashMap = this.b;
-        if (((Integer) hashMap.get(str)) != null) {
-            return;
-        }
-        s3 s3Var = u79.a;
-        int nextInt = u79.a.a().nextInt(2147418112);
-        while (true) {
-            int i = nextInt + 65536;
-            Integer valueOf = Integer.valueOf(i);
-            HashMap hashMap2 = this.a;
-            if (hashMap2.containsKey(valueOf)) {
-                s3 s3Var2 = u79.a;
-                nextInt = u79.a.a().nextInt(2147418112);
-            } else {
-                hashMap2.put(Integer.valueOf(i), str);
-                hashMap.put(str, Integer.valueOf(i));
                 return;
-            }
-        }
-    }
-
-    public final void e(String str) {
-        Integer num;
-        if (!this.d.contains(str) && (num = (Integer) this.b.remove(str)) != null) {
-            this.a.remove(num);
-        }
-        this.e.remove(str);
-        HashMap hashMap = this.f;
-        if (hashMap.containsKey(str)) {
-            StringBuilder p = np8.p("Dropping pending result for request ", str, ": ");
-            p.append(hashMap.get(str));
-            Log.w("ActivityResultRegistry", p.toString());
-            hashMap.remove(str);
-        }
-        Bundle bundle = this.g;
-        if (bundle.containsKey(str)) {
-            StringBuilder p2 = np8.p("Dropping pending result for request ", str, ": ");
-            p2.append(bundle.getParcelable(str));
-            Log.w("ActivityResultRegistry", p2.toString());
-            bundle.remove(str);
-        }
-        HashMap hashMap2 = this.c;
-        x9 x9Var = (x9) hashMap2.get(str);
-        if (x9Var != null) {
-            ArrayList arrayList = x9Var.b;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                x9Var.a.b((b76) obj);
-            }
-            arrayList.clear();
-            hashMap2.remove(str);
+            default:
+                cs4 cs4Var = (cs4) ((ds4) gs2Var).K.b;
+                cs4Var.d.b(cs4Var, cs4Var, null);
+                return;
         }
     }
 }

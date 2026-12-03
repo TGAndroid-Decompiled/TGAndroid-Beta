@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ListIterator;
-public final class cqd extends ufc implements ListIterator {
+public final class cqd extends vfc implements ListIterator {
     public final int b;
     public int c;
     public final oqd d;
@@ -47,7 +47,7 @@ public final class cqd extends ufc implements ListIterator {
             this.c = i + 1;
             return a(i);
         }
-        u95.m();
+        w95.o();
         return null;
     }
 
@@ -63,7 +63,7 @@ public final class cqd extends ufc implements ListIterator {
             this.c = i;
             return a(i);
         }
-        u95.m();
+        w95.o();
         return null;
     }
 

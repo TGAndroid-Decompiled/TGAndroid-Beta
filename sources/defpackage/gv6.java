@@ -1,17 +1,31 @@
 package defpackage;
-public final class gv6 implements Runnable {
-    public final byte a;
-    public final gw6 b;
-    public final boolean c;
 
-    public gv6(gw6 gw6Var, boolean z, byte b) {
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class gv6 implements qic {
+    public final byte a;
+    public final iw6 b;
+    public final TLRPC.StickerSet c;
+
+    public gv6(iw6 iw6Var, TLRPC.StickerSet stickerSet, byte b) {
         this.a = b;
-        this.b = gw6Var;
-        this.c = z;
+        this.b = iw6Var;
+        this.c = stickerSet;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gv6.run():void");
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        iw6 iw6Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
+        switch (b) {
+            case 0:
+                iw6Var.h1(stickerSet.id, false);
+                return;
+            default:
+                iw6Var.i1(stickerSet.id, false);
+                return;
+        }
     }
 }

@@ -1,30 +1,14 @@
 package defpackage;
-public final class pe3 extends p74 {
-    public static final pe3 d;
-    public qz2 c;
+public final class pe3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    static {
-        int i = vpb.c;
-        int i2 = vpb.d;
-        long j = vpb.e;
-        String str = vpb.a;
-        ?? mz2Var = new mz2();
-        mz2Var.c = new qz2(i, j, str, i2);
-        d = mz2Var;
-    }
-
-    @Override
-    public final void c(jz2 jz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override
-    public final String toString() {
-        return "Dispatchers.Default";
+    public pe3(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

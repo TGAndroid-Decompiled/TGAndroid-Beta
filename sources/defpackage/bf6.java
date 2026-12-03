@@ -1,29 +1,45 @@
 package defpackage;
-public final class bf6 implements Runnable {
-    public final byte a;
-    public final ow5 b;
-    public final kf6 c;
 
-    public bf6(ow5 ow5Var, kf6 kf6Var, byte b) {
-        this.a = b;
-        this.b = ow5Var;
-        this.c = kf6Var;
+import android.content.Context;
+import android.os.Bundle;
+public final class bf6 implements nha {
+    public final Bundle a;
+
+    public bf6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        kf6 kf6Var = this.c;
-        ow5 ow5Var = this.b;
-        switch (b) {
-            case 0:
-                ow5Var.run();
-                kf6Var.a();
-                return;
-            default:
-                ow5Var.run();
-                kf6Var.a();
-                return;
+    public final Object a(xy2 xy2Var) {
+        return gfc.a;
+    }
+
+    @Override
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
+        return null;
+    }
+
+    @Override
+    public final eu3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new eu3(lqe.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), iu3.SECONDS));
+        }
+        return null;
+    }
+
+    @Override
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

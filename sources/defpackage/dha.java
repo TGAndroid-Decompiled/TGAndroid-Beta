@@ -3,55 +3,102 @@ package defpackage;
 import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
-public final class dha extends aec {
-    static {
-        aec.h(new aec());
-    }
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class dha extends LinearLayout implements ptb {
+    public final stb a;
+    public final r97 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public boolean n;
+    public boolean r;
 
-    public static bec i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        bec L = bec.L(dha.class);
-        L.m = str;
-        L.n = charSequence;
-        L.o = str2;
-        L.E = onClickListener;
-        L.p = charSequence2;
-        L.F = onClickListener2;
-        return L;
+    public dha(Context context, stb stbVar) {
+        super(context);
+        this.n = true;
+        this.a = stbVar;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        r97 r97Var = new r97((byte) 1);
+        this.b = r97Var;
+        frameLayout.setBackground(r97Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, sye.e(24, 24, 17));
+        LinearLayout i = ep9.i(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = op8.m(i, textView, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setTextSize(1, 13.0f);
+        TextView m2 = op8.m(i, m, sye.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
+        this.h = m2;
+        m2.setTextSize(1, 16.0f);
+        if (qf6.a0) {
+            addView(m2, sye.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(i, sye.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
+            addView(frameLayout, sye.t(28, 28, 21, 0, 0, 18, 0));
+        } else {
+            addView(frameLayout, sye.t(28, 28, 19, 18, 0, 0, 0));
+            addView(i, sye.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
+            addView(m2, sye.t(-2, -2, 16, 0, 0, 20, 0));
+        }
+        updateColors();
     }
 
     @Override
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        eha ehaVar = (eha) view;
-        CharSequence charSequence = becVar.m;
-        CharSequence charSequence2 = becVar.n;
-        CharSequence charSequence3 = becVar.o;
-        View.OnClickListener onClickListener = becVar.E;
-        CharSequence charSequence4 = becVar.p;
-        View.OnClickListener onClickListener2 = becVar.F;
-        a61 a61Var = ehaVar.e;
-        ma6 ma6Var = ehaVar.b;
-        int i = 0;
-        ma6Var.setText(sx3.m(charSequence, ma6Var.getPaint().getFontMetricsInt(), false, null, 0));
-        ma6 ma6Var2 = ehaVar.c;
-        ma6Var2.setText(sx3.m(charSequence2, ma6Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        a61 a61Var2 = ehaVar.d;
-        if (TextUtils.isEmpty(charSequence3)) {
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.y6));
+        hashSet.add(Integer.valueOf(wtb.n6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.r) {
+            f = 60.0f;
+        } else {
+            f = 50.0f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(pl.M(f), 1073741824));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i;
+        if (!TextUtils.isEmpty(charSequence)) {
+            i = 0;
+        } else {
             i = 8;
         }
-        a61Var2.setVisibility(i);
-        a61Var2.setText(charSequence3);
-        a61Var2.setOnClickListener(onClickListener);
-        a61Var.setText(charSequence4);
-        a61Var.setOnClickListener(onClickListener2);
+        TextView textView = this.h;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
     }
 
     @Override
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new eha(context, rtbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void updateColors() {
+        boolean z;
+        int i = wtb.G6;
+        stb stbVar = this.a;
+        this.e.setTextColor(wtb.v0(i, stbVar));
+        this.f.setTextColor(wtb.v0(wtb.y6, stbVar));
+        this.h.setTextColor(wtb.v0(wtb.n6, stbVar));
+        if (this.n && (stbVar == null ? wtb.I.o() : stbVar.b())) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b.b = z;
     }
 }

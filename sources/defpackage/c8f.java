@@ -18,7 +18,7 @@ public abstract class c8f {
 
     public static boolean b() {
         if (Build.VERSION.SDK_INT >= 29) {
-            return j7c.a();
+            return k7c.a();
         }
         try {
             Method method = b;
@@ -32,7 +32,7 @@ public abstract class c8f {
             if (e instanceof InvocationTargetException) {
                 Throwable cause = e.getCause();
                 if (!(cause instanceof RuntimeException)) {
-                    jnb.h(cause);
+                    knb.h(cause);
                     return false;
                 }
                 throw ((RuntimeException) cause);

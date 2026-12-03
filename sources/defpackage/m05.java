@@ -1,39 +1,66 @@
 package defpackage;
-public final class m05 implements Runnable {
-    public final byte a;
-    public final g15 b;
-    public final pic c;
 
-    public m05(g15 g15Var, pic picVar, byte b) {
-        this.a = b;
-        this.b = g15Var;
-        this.c = picVar;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public final class m05 implements ta4, c25, aj0 {
+    public final i15 a;
+
+    public m05(i15 i15Var) {
+        this.a = i15Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pic picVar = this.c;
-        g15 g15Var = this.b;
-        switch (b) {
-            case 0:
-                if (picVar != null) {
-                    picVar.a(Boolean.FALSE);
-                }
-                g15Var.dismiss();
-                return;
-            case 1:
-                if (picVar != null) {
-                    picVar.a(Boolean.FALSE);
-                }
-                g15Var.dismiss();
-                return;
-            default:
-                if (picVar != null) {
-                    picVar.a(Boolean.FALSE);
-                }
-                g15Var.dismiss();
-                return;
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        bra braVar = this.a.q2;
+        if (braVar != null) {
+            braVar.setTitlesAlpha(f);
         }
+    }
+
+    @Override
+    public final void f(fj0 fj0Var, List list) {
+        int i;
+        i15 i15Var = this.a;
+        ArrayList arrayList = i15Var.c2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            gu8 gu8Var = (gu8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    zz4 zz4Var = (zz4) obj;
+                    if (zz4Var.h() != null && zz4Var.h().equals(gu8Var.c)) {
+                        zz4Var.h = gu8Var;
+                        if (zz4Var.f() > j) {
+                            j = zz4Var.f();
+                        }
+                    }
+                }
+            }
+        }
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((zz4) obj2).g = j;
+        }
+        pl.e3(new vl4(i15Var, (byte) 18));
+    }
+
+    @Override
+    public final int g() {
+        return wtb.v0(wtb.b6, this.a.H0);
+    }
+
+    @Override
+    public final void G(float f, int i) {
     }
 }

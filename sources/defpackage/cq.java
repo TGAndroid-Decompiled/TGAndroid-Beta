@@ -1,52 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.ClipData;
-import android.os.Build;
-import android.text.Selection;
-import android.text.Spannable;
-import android.view.DragEvent;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.util.AttributeSet;
 import android.view.View;
-import android.widget.TextView;
-public abstract class cq {
-    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        ux2 ux2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
-        textView.beginBatchEdit();
-        try {
-            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
-            ClipData clipData = dragEvent.getClipData();
-            if (Build.VERSION.SDK_INT >= 31) {
-                ux2Var = new tx2(clipData, 3);
-            } else {
-                vx2 vx2Var = new vx2();
-                vx2Var.b = clipData;
-                vx2Var.c = (byte) 3;
-                ux2Var = vx2Var;
-            }
-            jnc.j(textView, ux2Var.build());
-            textView.endBatchEdit();
-            return true;
-        } catch (Throwable th) {
-            textView.endBatchEdit();
-            throw th;
-        }
+import android.widget.RatingBar;
+public final class cq extends RatingBar {
+    public final bj2 a;
+
+    public cq(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968908);
+        ywb.a(getContext(), this);
+        bj2 bj2Var = new bj2(this, (byte) 1);
+        this.a = bj2Var;
+        bj2Var.D(attributeSet, 2130968908);
     }
 
-    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        ux2 ux2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        ClipData clipData = dragEvent.getClipData();
-        if (Build.VERSION.SDK_INT >= 31) {
-            ux2Var = new tx2(clipData, 3);
-        } else {
-            vx2 vx2Var = new vx2();
-            vx2Var.b = clipData;
-            vx2Var.c = (byte) 3;
-            ux2Var = vx2Var;
+    @Override
+    public final synchronized void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Bitmap bitmap = (Bitmap) this.a.c;
+        if (bitmap != null) {
+            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
         }
-        jnc.j(view, ux2Var.build());
-        return true;
     }
 }

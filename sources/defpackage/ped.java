@@ -1,13 +1,13 @@
 package defpackage;
 
 import android.os.Bundle;
-public final class ped implements t35, u35 {
-    public final mo a;
+public final class ped implements v35, w35 {
+    public final no a;
     public final boolean b;
     public zcd c;
 
-    public ped(mo moVar, boolean z) {
-        this.a = moVar;
+    public ped(no noVar, boolean z) {
+        this.a = noVar;
         this.b = z;
     }
 
@@ -18,14 +18,14 @@ public final class ped implements t35, u35 {
     }
 
     @Override
-    public final void onConnectionFailed(ru2 ru2Var) {
-        mo moVar = this.a;
+    public final void onConnectionFailed(su2 su2Var) {
+        no noVar = this.a;
         boolean z = this.b;
         u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
         zcd zcdVar = this.c;
         zcdVar.a.lock();
         try {
-            zcdVar.m.x1(ru2Var, moVar, z);
+            zcdVar.m.x1(su2Var, noVar, z);
         } finally {
             zcdVar.a.unlock();
         }

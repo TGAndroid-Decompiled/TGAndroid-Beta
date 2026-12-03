@@ -1,4 +1,13 @@
 package defpackage;
-public interface t17 {
-    void b(s07 s07Var, int i);
+
+import android.os.Handler;
+import android.os.Looper;
+public final class t17 extends Handler {
+    public kl6 a;
+    public final w17 b;
+
+    public t17(w17 w17Var, Looper looper) {
+        super(looper);
+        this.b = w17Var;
+    }
 }

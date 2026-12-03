@@ -1,172 +1,67 @@
 package defpackage;
 
-import android.content.Context;
+import android.location.Location;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class pg5 extends kc9 {
-    public final Context c;
-    public int d;
-    public final ArrayList e = new ArrayList();
-    public final rg5 f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class pg5 implements bc9, sg6 {
+    public final tg5 a;
 
-    public pg5(rg5 rg5Var, Context context) {
-        this.f = rg5Var;
-        this.c = context;
+    public pg5(tg5 tg5Var) {
+        this.a = tg5Var;
     }
 
     @Override
-    public final void A(od9 od9Var) {
-        if (od9Var.f == 2) {
-            ((ug5) od9Var.a).a.getImageReceiver().c();
-        }
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        tg5 tg5Var = this.a;
+        Location location = tg5Var.V;
+        location.setLatitude(messageMedia.geo.lat);
+        location.setLongitude(messageMedia.geo._long);
+        tg5Var.U = messageMedia.address;
     }
 
     @Override
-    public final boolean D(od9 od9Var) {
-        int i = od9Var.f;
-        if (i != 3 && i != 4) {
-            if (i != 6 || !this.f.R) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+    public final boolean f0(View view) {
+        return false;
     }
 
     @Override
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((og5) this.e.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        arrayList.add(new ka(0, true));
-        rg5 rg5Var = this.f;
-        if (rg5Var.Q == 5) {
-            arrayList.add(new ka(6, true));
-            arrayList.add(new og5(of6.M0(2131750540, null)));
-        } else {
-            arrayList.add(new ka(4, true));
-            arrayList.add(new og5(of6.M0(2131749201, null)));
-        }
-        if (rg5Var.U != null) {
-            arrayList.add(new ka(1, true));
-            arrayList.add(new ka(3, true));
-            arrayList.add(new ka(0, true));
-        }
-        if (rg5Var.L.size() > 0) {
-            arrayList.add(new ka(1, true));
-            this.d = arrayList.size();
-            for (int i = 0; i < rg5Var.L.size(); i++) {
-                arrayList.add(new ka(2, true));
-            }
-            arrayList.add(new ka(7, true));
-        }
-        super.f();
-    }
-
-    @Override
-    public final void t(od9 od9Var, int i) {
-        String c0;
-        boolean z;
-        int i2 = od9Var.f;
-        View view = od9Var.a;
-        ArrayList arrayList = this.e;
-        boolean z2 = false;
-        rg5 rg5Var = this.f;
-        switch (i2) {
-            case 1:
-                fj5 fj5Var = (fj5) view;
-                if (rg5Var.U != null && i == 1) {
-                    fj5Var.setText(of6.M0(2131753946, null));
-                    return;
-                } else {
-                    fj5Var.setText(of6.G(rg5Var.L.size(), "Members", new Object[0]));
-                    return;
-                }
-            case 2:
-                ug5 ug5Var = (ug5) view;
-                ug5Var.d(rg5Var.getMessagesController().X1((Long) rg5Var.L.get(i - this.d)), null, null);
-                if (i != arrayList.size() - 1) {
-                    z2 = true;
-                }
-                ug5Var.setDrawDivider(z2);
-                return;
-            case 3:
-                ((nsb) view).b(rg5Var.U, false);
-                return;
-            case 4:
-                pqb pqbVar = (pqb) view;
-                int i3 = rg5Var.X;
-                if (i3 == 0) {
-                    c0 = of6.M0(2131747153, null);
-                } else {
-                    c0 = of6.c0(i3);
-                }
-                String str = c0;
-                String M0 = of6.M0(2131753835, null);
-                z = ((e) rg5Var).fragmentBeginToShow;
-                pqbVar.u(M0, str, z, 2131232068, false);
-                return;
-            case 5:
-                ((frb) view).setText(((og5) arrayList.get(i)).c);
-                return;
-            case 6:
-                pqb pqbVar2 = (pqb) view;
-                pqbVar2.n(2131232415, of6.M0(2131752239, null), true);
-                pqbVar2.getCheckBox().setAlpha(0.75f);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
-        fj5 fj5Var;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            if (i != 6) {
-                                if (i != 7) {
-                                    fj5Var = new nsb(context);
-                                } else {
-                                    View view = new View(context);
-                                    view.setTag(-33024);
-                                    fj5Var = view;
-                                }
-                            } else {
-                                fj5Var = new pqb(23, this.f.getResourceProvider(), context, false, true);
-                            }
-                        } else {
-                            fj5Var = new frb(context);
-                        }
-                    } else {
-                        fj5Var = new pqb(context);
-                    }
-                } else {
-                    fj5Var = new ug5(context, 0, 3, false);
-                }
+    public final void h(float f, float f2, int i, View view) {
+        boolean z = view instanceof osb;
+        tg5 tg5Var = this.a;
+        if (z) {
+            if (pl.J1(tg5Var)) {
+                wg6 wg6Var = new wg6(4);
+                wg6Var.m0 = 0L;
+                wg6Var.M0 = new pg5(tg5Var);
+                tg5Var.presentFragment(wg6Var);
             } else {
-                fj5 fj5Var2 = new fj5(context);
-                fj5Var2.setHeight(46);
-                fj5Var = fj5Var2;
+                return;
             }
-        } else {
-            fj5Var = new eia(context, (cn9) null);
         }
-        return new od9(fj5Var);
+        if ((view instanceof qqb) && tg5Var.Q != 5) {
+            m8 m8Var = tg5Var.x;
+            if (m8Var == null || !m8Var.isShowing()) {
+                y70 y70Var = new y70(tg5Var.getParentActivity(), null, new gj4(tg5Var, (byte) 7), true, 1, null);
+                y70Var.u(tg5Var.X);
+                m8 m8Var2 = new m8((ActionBarPopupWindow$ActionBarPopupWindowLayout) y70Var.b, -2, -2);
+                tg5Var.x = m8Var2;
+                m8Var2.e = true;
+                m8Var2.c = (short) 220;
+                m8Var2.setOutsideTouchable(true);
+                tg5Var.x.setClippingEnabled(true);
+                tg5Var.x.setAnimationStyle(2131755192);
+                tg5Var.x.setFocusable(true);
+                ((ActionBarPopupWindow$ActionBarPopupWindowLayout) y70Var.b).measure(View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(1000.0f), Integer.MIN_VALUE));
+                tg5Var.x.setInputMethodMode(2);
+                tg5Var.x.getContentView().setFocusableInTouchMode(true);
+                tg5Var.x.showAtLocation(tg5Var.getFragmentView(), 0, (int) (view.getX() + f), (int) ((((ActionBarPopupWindow$ActionBarPopupWindowLayout) y70Var.b).getMeasuredHeight() / 2.0f) + view.getY() + f2));
+                tg5Var.x.b();
+            }
+        }
+    }
+
+    @Override
+    public final void J(View view, float f, float f2) {
     }
 }

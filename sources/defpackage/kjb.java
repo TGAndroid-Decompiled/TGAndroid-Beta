@@ -1,10 +1,10 @@
 package defpackage;
 public final class kjb {
-    public final String a;
-    public final String b;
+    public final ys9 a;
+    public final njb b;
 
-    public kjb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public kjb(ys9 ys9Var, njb njbVar) {
+        this.b = njbVar;
+        this.a = ys9Var;
     }
 }

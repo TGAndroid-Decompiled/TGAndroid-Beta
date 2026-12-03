@@ -1,56 +1,26 @@
 package defpackage;
-
-import android.view.View;
-import android.widget.Toast;
-public final class vga implements View.OnClickListener {
+public final class vga implements Runnable {
     public final byte a;
-    public final fha b;
+    public final gha b;
 
-    public vga(fha fhaVar, byte b) {
+    public vga(gha ghaVar, byte b) {
         this.a = b;
-        this.b = fhaVar;
+        this.b = ghaVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        fha fhaVar = this.b;
+        gha ghaVar = this.b;
         switch (b) {
             case 0:
-                k11.u(fhaVar.getParentActivity(), fhaVar.getMessagesController().l4.y2.f);
-                fhaVar.getMessagesController().u4(0L, "PREMIUM_GRACE");
+                ghaVar.c0();
                 return;
             case 1:
-                fhaVar.getClass();
-                fhaVar.presentFragment(new u8(3));
-                return;
-            case 2:
-                fhaVar.getMessagesController().u4(0L, "VALIDATE_PHONE_NUMBER");
-                return;
-            case 3:
-                fhaVar.getClass();
-                fhaVar.presentFragment(new odc(8, null));
-                return;
-            case 4:
-                fhaVar.getMessagesController().u4(0L, "VALIDATE_PASSWORD");
-                return;
-            case 5:
-                fhaVar.d0();
+                l11.u(ghaVar.getParentActivity(), qf6.M0(2131752111, null));
                 return;
             default:
-                int i = fhaVar.R + 1;
-                fhaVar.R = i;
-                if (i < 2) {
-                    boolean z = d21.a;
-                    try {
-                        Toast.makeText(fhaVar.getParentActivity(), of6.M0(2131751582, null), 0).show();
-                        return;
-                    } catch (Exception e) {
-                        ue4.g(e, true);
-                        return;
-                    }
-                }
-                fhaVar.presentFragment(new mfc());
+                ghaVar.c.g3.O(true);
                 return;
         }
     }

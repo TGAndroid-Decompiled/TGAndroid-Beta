@@ -1,44 +1,40 @@
 package defpackage;
 
 import android.os.Build;
-public final class py extends b8d {
-    public final wy g;
+public final class py extends n9d {
+    public final byte J;
+    public final Object K;
 
-    public py(wy wyVar, ty tyVar) {
-        super(tyVar);
-        this.g = wyVar;
+    public py(Object obj, Runnable runnable, byte b) {
+        super(runnable);
+        this.J = b;
+        this.K = obj;
     }
 
     @Override
-    public final void b(o8d o8dVar) {
-        if ((o8dVar.a.c() & 8) != 0) {
-            wy wyVar = this.g;
-            wyVar.U = false;
-            wyVar.b.removeCallbacks(wyVar.V);
+    public final d9d b(d9d d9dVar) {
+        t8d p8dVar;
+        byte b = this.J;
+        Object obj = this.K;
+        switch (b) {
+            case 0:
+                if (d9dVar != null && !((xy) obj).i(d9dVar)) {
+                    int i = Build.VERSION.SDK_INT;
+                    if (i >= 34) {
+                        p8dVar = new s8d(d9dVar);
+                    } else if (i >= 30) {
+                        p8dVar = new r8d(d9dVar);
+                    } else if (i >= 29) {
+                        p8dVar = new q8d(d9dVar);
+                    } else {
+                        p8dVar = new p8d(d9dVar);
+                    }
+                    p8dVar.c(8, gu5.e);
+                    return p8dVar.b();
+                }
+                return d9dVar;
+            default:
+                return ((cw1) obj).Q6(d9dVar);
         }
-        super.b(o8dVar);
-    }
-
-    @Override
-    public final void c(o8d o8dVar) {
-        wy wyVar = this.g;
-        ny nyVar = wyVar.V;
-        ty tyVar = wyVar.b;
-        if (Build.VERSION.SDK_INT >= 30 && (o8dVar.a.c() & 8) != 0) {
-            wyVar.U = true;
-            tyVar.removeCallbacks(nyVar);
-            tyVar.postDelayed(nyVar, 150L);
-        }
-    }
-
-    @Override
-    public final ipb e(o8d o8dVar, ipb ipbVar) {
-        if ((o8dVar.a.c() & 8) != 0) {
-            wy wyVar = this.g;
-            wyVar.U = false;
-            wyVar.b.removeCallbacks(wyVar.V);
-        }
-        super.e(o8dVar, ipbVar);
-        return ipbVar;
     }
 }

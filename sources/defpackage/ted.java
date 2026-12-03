@@ -8,14 +8,14 @@ public final class ted extends c4 {
     public static final Parcelable.Creator<ted> CREATOR = new jcd((byte) 15);
     public final int a;
     public final IBinder b;
-    public final ru2 c;
+    public final su2 c;
     public final boolean d;
     public final boolean e;
 
-    public ted(int i, IBinder iBinder, ru2 ru2Var, boolean z, boolean z2) {
+    public ted(int i, IBinder iBinder, su2 su2Var, boolean z, boolean z2) {
         this.a = i;
         this.b = iBinder;
-        this.c = ru2Var;
+        this.c = su2Var;
         this.d = z;
         this.e = z2;
     }
@@ -34,8 +34,8 @@ public final class ted extends c4 {
                         } else {
                             int i = f5.b;
                             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                            if (queryLocalInterface instanceof qm5) {
-                                madVar = (qm5) queryLocalInterface;
+                            if (queryLocalInterface instanceof sm5) {
+                                madVar = (sm5) queryLocalInterface;
                             } else {
                                 madVar = new mad(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                             }
@@ -44,8 +44,8 @@ public final class ted extends c4 {
                         if (iBinder2 != null) {
                             int i2 = f5.b;
                             IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                            if (queryLocalInterface2 instanceof qm5) {
-                                obj2 = (qm5) queryLocalInterface2;
+                            if (queryLocalInterface2 instanceof sm5) {
+                                obj2 = (sm5) queryLocalInterface2;
                             } else {
                                 obj2 = new mad(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                             }

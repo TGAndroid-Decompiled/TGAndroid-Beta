@@ -1,25 +1,24 @@
 package defpackage;
+public final class l6a implements Runnable {
+    public final byte a;
+    public final pz b;
 
-import android.content.Context;
-public final class l6a extends m8b {
-    public final o5a H3;
-
-    public l6a(o5a o5aVar, Context context, int i, rtb rtbVar) {
-        super(i, rtbVar, context);
-        this.H3 = o5aVar;
+    public l6a(pz pzVar, byte b) {
+        this.a = b;
+        this.b = pzVar;
     }
 
     @Override
-    public final boolean I1() {
-        if (!fc6.e(16388) && this.H3.G.a0 != 4) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        pz pzVar = this.b;
+        switch (b) {
+            case 0:
+                pl.G3(((p5a) pzVar.g2).h);
+                return;
+            default:
+                pzVar.requestFocus();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void O1(int i) {
-        super.O1(i);
-        this.H3.d(false);
     }
 }

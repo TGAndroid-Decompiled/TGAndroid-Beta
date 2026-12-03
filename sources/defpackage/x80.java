@@ -1,18 +1,18 @@
 package defpackage;
-public final class x80 extends rr2 {
-    public final sa0 a;
+public final class x80 extends xk2 {
+    public final u80 a;
 
-    public x80(sa0 sa0Var) {
-        qr2 qr2Var = qr2.a;
-        this.a = sa0Var;
+    public x80(u80 u80Var) {
+        this.a = u80Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof rr2) {
-                if (this.a.equals(((x80) ((rr2) obj)).a)) {
-                    Object obj2 = qr2.a;
-                    if (obj2.equals(obj2)) {
+            if (obj instanceof xk2) {
+                xk2 xk2Var = (xk2) obj;
+                Object obj2 = wk2.a;
+                if (obj2.equals(obj2)) {
+                    if (this.a.equals(((x80) xk2Var).a)) {
                         return true;
                     }
                     return false;
@@ -25,10 +25,10 @@ public final class x80 extends rr2 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ qr2.a.hashCode();
+        return ((wk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + qr2.a + "}";
+        return "ClientInfo{clientType=" + wk2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

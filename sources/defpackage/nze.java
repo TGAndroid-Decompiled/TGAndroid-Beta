@@ -38,7 +38,7 @@ public abstract class nze {
             qyeVar.a((uye) xoeVar);
             return qyeVar.e();
         }
-        nf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        pf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
         return null;
     }
 }

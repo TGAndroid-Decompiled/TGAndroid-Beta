@@ -171,7 +171,7 @@ public final class hxd extends evd {
         if (!isEmpty()) {
             return this.x.get(0);
         }
-        u95.m();
+        w95.o();
         return null;
     }
 
@@ -205,7 +205,7 @@ public final class hxd extends evd {
             gtd gtdVar = this.x;
             return gtdVar.get(gtdVar.size() - 1);
         }
-        u95.m();
+        w95.o();
         return null;
     }
 
@@ -239,7 +239,7 @@ public final class hxd extends evd {
     }
 
     @Override
-    public final ufc u() {
+    public final vfc u() {
         return this.x.listIterator(0);
     }
 

@@ -1,60 +1,61 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-public final class a5a implements Runnable {
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+public final class a5a implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final x6a b;
+    public final y6a b;
 
-    public a5a(x6a x6aVar, byte b) {
+    public a5a(y6a y6aVar, byte b) {
         this.a = b;
-        this.b = x6aVar;
+        this.b = y6aVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        x6a x6aVar = this.b;
+        y6a y6aVar = this.b;
         switch (b) {
             case 0:
-                x6aVar.getClass();
-                HashSet hashSet = lm5.a;
-                py2 py2Var = br5.z().p;
-                if (((CountDownLatch) py2Var.c) == null) {
-                    py2Var.c = new CountDownLatch(1);
-                }
-                lm5.b = true;
-                lm5.e = false;
-                lm5.g = false;
-                ol.e3(new a5a(x6aVar, (byte) 2), 0L);
+                y6aVar.getClass();
+                y6aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 1:
-                ArrayList arrayList = x6aVar.C1;
-                if (arrayList != null) {
-                    arrayList.clear();
+                s5a s5aVar = y6aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y6aVar.setTranslationY((1.0f - floatValue) * pl.M(8.0f));
+                View view = y6aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
                 }
-                ArrayList arrayList2 = x6aVar.D1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
+                i82 i82Var = y6aVar.o0;
+                if (i82Var != null) {
+                    i82Var.setAlpha(floatValue * floatValue);
                 }
-                ArrayList arrayList3 = x6aVar.F1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                x6aVar.r0.E(true);
+                s5aVar.setAlpha(floatValue);
+                s5aVar.invalidate();
+                y6aVar.invalidate();
                 return;
             case 2:
-                x6aVar.W1.start();
-                return;
-            case 3:
-                x6aVar.B(true, true, true);
+                y6aVar.l();
                 return;
             default:
-                ds7 e = ds7.e();
-                a5a a5aVar = x6aVar.T1;
-                e.e.remove(a5aVar);
-                ds7.e().d(a5aVar);
+                View view2 = y6aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int v = wtb.v(wtb.v0(wtb.G8, y6aVar.a1), mo2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = y6aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                }
+                i82 i82Var2 = y6aVar.o0;
+                if (i82Var2 != null) {
+                    i82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                    return;
+                }
                 return;
         }
     }

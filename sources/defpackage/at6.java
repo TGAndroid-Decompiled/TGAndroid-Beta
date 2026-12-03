@@ -1,3 +1,5 @@
 package defpackage;
-public final class at6 extends zs6 {
+
+import android.support.v4.media.session.c;
+public class at6 extends c {
 }

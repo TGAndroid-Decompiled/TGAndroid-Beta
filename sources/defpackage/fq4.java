@@ -1,165 +1,205 @@
 package defpackage;
 
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class fq4 extends View implements otb {
-    public Matrix E;
-    public tn F;
-    public TextPaint a;
-    public TextPaint b;
-    public Paint c;
-    Path d;
-    public float[] e;
-    public mqb f;
-    public mqb h;
-    public mqb n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public Paint w;
-    public Paint x;
-    public Matrix y;
+public final class fq4 extends FrameLayout implements ptb {
+    public float E;
+    public boolean F;
+    public ValueAnimator G;
+    public tj2 H;
+    public int I;
+    public boolean J;
+    public Paint a;
+    public un b;
+    public un c;
+    public float d;
+    public um e;
+    public View f;
+    public ShapeDrawable h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
+    public float w;
+    public ValueAnimator x;
+    public int y;
 
-    public static CharSequence a(CharSequence charSequence) {
-        if ("ALL_CHATS".equals(charSequence.toString())) {
-            return of6.M0(2131750764, null);
+    public final void a(boolean z) {
+        float f;
+        if (this.r != z) {
+            ValueAnimator valueAnimator = this.s;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.s = null;
+            }
+            float f2 = this.n;
+            this.r = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new dq4(this, (byte) 2));
+            this.s.addListener(new ai4((byte) 2, this, z));
+            this.s.setDuration(320L);
+            this.s.setInterpolator(k63.h);
+            this.s.start();
         }
-        return charSequence;
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        un unVar = this.b;
+        if (z) {
+            unVar.a();
+        }
+        unVar.t(charSequence, z, true);
+        invalidate();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return false;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        Paint paint = this.c;
-        Matrix matrix = this.E;
-        Matrix matrix2 = this.y;
-        mqb mqbVar = this.n;
-        mqb mqbVar2 = this.f;
-        tn tnVar = this.F;
-        super.onDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        mqb mqbVar3 = this.h;
-        if (mqbVar3 != null) {
-            canvas.save();
-            float f7 = mqbVar3.c;
-            CharSequence charSequence = tnVar.i;
-            if (charSequence != null && charSequence.length() != 0) {
-                f6 = tnVar.c() + ol.M(15.32f);
-            } else {
-                f6 = 0.0f;
+        boolean z;
+        Paint paint = this.a;
+        un unVar = this.c;
+        un unVar2 = this.b;
+        this.f.draw(canvas);
+        if (this.n > 0.0f) {
+            if (this.H == null) {
+                this.H = new tj2(unVar2.a.getColor());
             }
-            float f8 = f7 + f6;
-            f2 = measuredWidth - (f8 / 2.0f);
-            f = 15.32f;
-            canvas.translate(f2, measuredHeight - (mqbVar3.h() / 2.0f));
-            mqbVar3.d(canvas);
-            canvas.restore();
-            f3 = f8;
-        } else {
-            f = 15.32f;
-            f2 = measuredWidth;
-            f3 = 0.0f;
+            int M = (int) ((1.0f - this.n) * pl.M(24.0f));
+            this.H.setBounds(0, M, getWidth(), getHeight() + M);
+            this.H.setAlpha((int) (this.n * 255.0f));
+            this.H.draw(canvas);
+            invalidate();
         }
-        CharSequence charSequence2 = tnVar.i;
-        if (charSequence2 != null && charSequence2.length() != 0) {
-            Rect rect = ol.Q;
-            f5 = 2.0f;
-            f4 = measuredHeight;
-            rect.set((int) (mqbVar3.c + f2 + ol.M(4.66f)), (int) (measuredHeight - ol.M(9.0f)), (int) (tnVar.c() + mqbVar3.c + f2 + ol.M(f)), (int) (f4 + ol.M(9.0f)));
-            RectF rectF = ol.P;
+        float f = this.n;
+        if (f < 1.0f) {
+            if (f != 0.0f) {
+                canvas.save();
+                canvas.translate(0.0f, (int) (this.n * pl.M(-24.0f)));
+                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
+                z = true;
+            } else {
+                z = false;
+            }
+            float c = unVar2.c();
+            float e = this.e.e(false, this.d);
+            float c2 = ((unVar.c() + pl.M(15.66f)) * e) + c;
+            Rect rect = pl.Q;
+            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - unVar2.e) / 2.0f) - pl.M(1.0f)), (int) en4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + unVar2.e) / 2.0f) - pl.M(1.0f)));
+            unVar2.C = (int) (pl.T1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
+            unVar2.setBounds(rect);
+            unVar2.draw(canvas);
+            rect.set((int) (dq1.z(getMeasuredWidth(), c2, 2.0f, c) + pl.M(5.0f)), (int) ((getMeasuredHeight() - pl.M(18.0f)) / 2.0f), (int) (Math.max(pl.M(9.0f), unVar.c()) + dq1.z(getMeasuredWidth(), c2, 2.0f, c) + pl.M(13.0f)), (int) ((pl.M(18.0f) + getMeasuredHeight()) / 2.0f));
+            RectF rectF = pl.P;
             rectF.set(rect);
-            canvas.drawRoundRect(rectF, ol.M(9.0f), ol.M(9.0f), paint);
-            rect.offset(-ol.M(0.33f), -ol.M(0.66f));
-            tnVar.setBounds(rect);
-            tnVar.draw(canvas);
+            if (this.w != 1.0f) {
+                canvas.save();
+                float f2 = this.w;
+                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
+            }
+            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
+            canvas.drawRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), paint);
+            rect.offset(-pl.M(0.3f), -pl.M(0.4f));
+            unVar.C = (int) en4.y(1.0f, this.n, 255.0f, e);
+            unVar.setBounds(rect);
+            unVar.draw(canvas);
+            if (this.w != 1.0f) {
+                canvas.restore();
+            }
+            if (z) {
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.b.i);
+        if (this.y > 0) {
+            str = ", ".concat(qf6.G(this.y, "Chats", new Object[0]));
         } else {
-            f4 = measuredHeight;
-            f5 = 2.0f;
+            str = "";
         }
-        float M = ol.M(30.0f);
-        float f9 = (f2 - M) - mqbVar2.c;
-        canvas.save();
-        canvas.translate(f9, (f4 - (mqbVar2.h() / f5)) + ol.M(1.0f));
-        mqbVar2.d(canvas);
-        canvas.restore();
-        float f10 = f2 + f3;
-        if (mqbVar != null) {
-            canvas.save();
-            canvas.translate(f10 + M, (f4 - (mqbVar.h() / f5)) + ol.M(1.0f));
-            mqbVar.d(canvas);
-            canvas.restore();
-            f10 += M + mqbVar.c;
+        sb.append(str);
+        accessibilityNodeInfo.setContentDescription(sb.toString());
+    }
+
+    @Override
+    public final void setEnabled(boolean z) {
+        float f;
+        if (this.F != z) {
+            ValueAnimator valueAnimator = this.G;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.G = null;
+            }
+            float f2 = this.E;
+            this.F = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new dq4(this, (byte) 0));
+            this.G.addListener(new AnimatorListenerAdapter());
+            this.G.start();
         }
-        float M2 = ol.M(12.0f) + (mqbVar3.h() / f5) + f4;
-        canvas.drawRect(0.0f, M2, getMeasuredWidth(), 1.0f + M2, this.a);
-        this.d.rewind();
-        RectF rectF2 = ol.P;
-        float f11 = f3 / f5;
-        float f12 = measuredWidth + f11;
-        rectF2.set((measuredWidth - f11) - ol.M(4.0f), M2 - ol.M(4.0f), ol.M(4.0f) + f12, M2);
-        this.d.addRoundRect(rectF2, this.e, Path.Direction.CW);
-        canvas.drawPath(this.d, paint);
-        canvas.save();
-        float max = Math.max(ol.M(8.0f), f9);
-        matrix2.reset();
-        matrix2.postTranslate(Math.min(f2, max + ol.M(8.0f)), 0.0f);
-        this.r.setLocalMatrix(matrix2);
-        float min = Math.min(getMeasuredWidth() - ol.M(8.0f), f10);
-        matrix.reset();
-        matrix.postTranslate(Math.max(f12, min - ol.M(88.0f)), 0.0f);
-        this.s.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.w);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x);
-        canvas.restore();
-        canvas.restore();
     }
 
     @Override
     public final void updateColors() {
-        Paint paint = this.c;
-        TextPaint textPaint = this.b;
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null && textPaint != null && paint != null) {
-            int i = wtb.vi;
-            textPaint2.setColor(wtb.p1(0.8f, wtb.w0(null, i, false)));
-            int i2 = wtb.o6;
-            textPaint.setColor(wtb.w0(null, i2, false));
-            paint.setColor(wtb.w0(null, wtb.Ki, false));
+        ShapeDrawable shapeDrawable = this.h;
+        un unVar = this.b;
+        Paint paint = this.a;
+        if (paint != null && unVar != null) {
+            int i = wtb.Fi;
+            int w0 = wtb.w0(null, i, false);
+            if (w0 != this.I || this.J != wtb.I.o()) {
+                this.I = w0;
+                this.J = wtb.I.o();
+                View view = this.f;
+                if (view != null) {
+                    view.setBackground(otb.d(0, otb.b(w0), 8.0f));
+                }
+                if (shapeDrawable != null) {
+                    shapeDrawable.getPaint().setColor(w0);
+                    shapeDrawable.invalidateSelf();
+                }
+            }
+            int i2 = wtb.Ji;
+            paint.setColor(wtb.w0(null, i2, false));
+            unVar.u(wtb.w0(null, i2, false));
             try {
-                tn tnVar = this.F;
-                if (tnVar != null) {
-                    tnVar.u(wtb.w0(null, wtb.d6, false));
-                }
-                int p1 = wtb.p1(0.8f, wtb.w0(null, i, false));
-                mqb mqbVar = this.f;
-                if (mqbVar != null) {
-                    mqbVar.m(p1);
-                }
-                mqb mqbVar2 = this.h;
-                if (mqbVar2 != null) {
-                    mqbVar2.m(wtb.w0(null, i2, false));
-                }
-                mqb mqbVar3 = this.n;
-                if (mqbVar3 != null) {
-                    mqbVar3.m(p1);
+                un unVar2 = this.c;
+                if (unVar2 != null) {
+                    unVar2.u(wtb.w0(null, i, false));
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
             invalidate();
         }
@@ -167,7 +207,7 @@ public final class fq4 extends View implements otb {
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.F && !super.verifyDrawable(drawable)) {
+        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;

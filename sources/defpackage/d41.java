@@ -1,84 +1,83 @@
 package defpackage;
 
-import android.os.Binder;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class d41 extends Binder {
-    public final is5 a;
+import java.util.ArrayList;
+import java.util.Collection;
+public abstract class d41 {
+    public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
 
-    public d41(List list) {
-        this.a = is5.q(list);
+    public static String a(byte[] bArr) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if (bArr == 0) {
+            return null;
+        }
+        int length = (((((bArr.length << 3) + 5) / 6) + 3) / 4) << 2;
+        StringBuilder sb = new StringBuilder(length);
+        int i6 = 0;
+        while (true) {
+            int i7 = i6 / 8;
+            if (bArr.length <= i7) {
+                i3 = -1;
+            } else {
+                if (bArr.length - 1 == i7) {
+                    i = 0;
+                } else {
+                    i = bArr[i7 + 1];
+                }
+                int i8 = (i6 % 24) / 6;
+                if (i8 != 0) {
+                    if (i8 != 1) {
+                        if (i8 != 2) {
+                            if (i8 != 3) {
+                                i3 = 0;
+                            } else {
+                                i2 = bArr[i7];
+                            }
+                        } else {
+                            i4 = (bArr[i7] << 2) & 60;
+                            i5 = (i >> 6) & 3;
+                        }
+                    } else {
+                        i4 = (bArr[i7] << 4) & 48;
+                        i5 = (i >> 4) & 15;
+                    }
+                    i3 = i4 | i5;
+                } else {
+                    i2 = bArr[i7] >> 2;
+                }
+                i3 = i2 & 63;
+            }
+            if (i3 < 0) {
+                break;
+            }
+            sb.append((char) a[i3]);
+            i6 += 6;
+        }
+        for (int length2 = sb.length(); length2 < length; length2++) {
+            sb.append('=');
+        }
+        return sb.toString();
     }
 
-    public static is5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof d41) {
-            return ((d41) iBinder).a;
-        }
-        fs5 p = is5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
+    public static te9 b(xu4 xu4Var, ArrayList arrayList) {
+        hs5 p = ks5.p();
+        for (int i = 0; i < arrayList.size(); i++) {
+            Bundle bundle = (Bundle) arrayList.get(i);
+            bundle.getClass();
+            p.c(xu4Var.apply(bundle));
         }
         return p.f();
     }
 
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
+    public static ArrayList c(Collection collection, xu4 xu4Var) {
+        ArrayList arrayList = new ArrayList(collection.size());
+        for (Object obj : collection) {
+            arrayList.add((Bundle) xu4Var.apply(obj));
         }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        is5 is5Var = this.a;
-        int size = is5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < m61.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) is5Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        parcel2.writeInt(i3);
-        return true;
+        return arrayList;
     }
 }

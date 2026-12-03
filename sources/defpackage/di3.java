@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class di3 implements pic {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class di3 implements Runnable {
     public final byte a;
-    public final int b;
+    public final oi3 b;
 
-    public di3(int i, byte b) {
+    public di3(oi3 oi3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = oi3Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
+        oi3 oi3Var = this.b;
         switch (b) {
             case 0:
-                mi3 mi3Var = (mi3) ((View) obj);
-                mi3Var.invalidate();
-                mi3Var.E.setTextColor(i);
+                oi3Var.p(true, false);
+                return;
+            case 1:
+                gk5 gk5Var = oi3Var.K;
+                if (gk5Var != null) {
+                    gk5Var.f(true);
+                }
+                oi3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        dm.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    return;
-                }
+                oi3Var.c();
                 return;
         }
     }

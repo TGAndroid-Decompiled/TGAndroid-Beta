@@ -1,7 +1,7 @@
 package defpackage;
-public final class uyd extends tk7 implements yjb {
+public final class uyd extends uk7 implements zjb {
     @Override
-    public final ab4[] a() {
-        return new ab4[]{wy7.c};
+    public final bb4[] a() {
+        return new bb4[]{xy7.c};
     }
 }

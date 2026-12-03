@@ -1,8 +1,8 @@
 package defpackage;
 public final class dt1 {
-    public final bw1 a;
+    public final cw1 a;
 
-    public dt1(bw1 bw1Var) {
-        this.a = bw1Var;
+    public dt1(cw1 cw1Var) {
+        this.a = cw1Var;
     }
 }

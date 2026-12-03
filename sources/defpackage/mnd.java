@@ -1,4 +1,4 @@
 package defpackage;
 public abstract class mnd {
-    public static final aea[] a = new aea[0];
+    public static final bea[] a = new bea[0];
 }

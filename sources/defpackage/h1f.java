@@ -13,16 +13,16 @@ public abstract class h1f {
                 if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
                     return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
                 }
-                StringBuilder p = wt2.p("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
-                p.append(bitmap.getWidth());
-                p.append("x");
-                g7d.h(bitmap.getHeight(), p);
+                StringBuilder o = zt2.o("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
+                o.append(bitmap.getWidth());
+                o.append("x");
+                h7d.h(bitmap.getHeight(), o);
                 return null;
             }
-            nf6.i("bitmap is recycled");
+            pf6.i("bitmap is recycled");
             return null;
         }
-        nf6.i("bitmap == null");
+        pf6.i("bitmap == null");
         return null;
     }
 

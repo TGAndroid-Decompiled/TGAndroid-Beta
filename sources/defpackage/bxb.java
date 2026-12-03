@@ -1,10 +1,10 @@
 package defpackage;
 public final class bxb {
     public final Object[] a;
-    public final fz2[] b;
+    public final gz2[] b;
 
-    public bxb(int i, jz2 jz2Var) {
+    public bxb(int i, kz2 kz2Var) {
         this.a = new Object[i];
-        this.b = new fz2[i];
+        this.b = new gz2[i];
     }
 }

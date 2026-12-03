@@ -1,23 +1,32 @@
 package defpackage;
-public abstract class tlb extends xy2 implements jv4 {
-    private final int arity;
 
-    public tlb(int i, wy2 wy2Var) {
-        super(wy2Var);
-        this.arity = i;
+import org.webrtc.SurfaceTextureHelper;
+public final class tlb implements Runnable {
+    public final byte a;
+    public final SurfaceTextureHelper b;
+
+    public tlb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
     @Override
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            be9.a.getClass();
-            return ce9.a(this);
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                surfaceTextureHelper.lambda$stopListening$1();
+                return;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                return;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                return;
+            default:
+                surfaceTextureHelper.lambda$forceFrame$3();
+                return;
         }
-        return super.toString();
     }
 }

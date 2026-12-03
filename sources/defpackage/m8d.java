@@ -10,12 +10,12 @@ public final class m8d extends n8d {
         this.e = windowInsetsAnimation;
     }
 
-    public static eu5 e(WindowInsetsAnimation.Bounds bounds) {
-        return eu5.c(bounds.getUpperBound());
+    public static gu5 e(WindowInsetsAnimation.Bounds bounds) {
+        return gu5.c(bounds.getUpperBound());
     }
 
-    public static eu5 f(WindowInsetsAnimation.Bounds bounds) {
-        return eu5.c(bounds.getLowerBound());
+    public static gu5 f(WindowInsetsAnimation.Bounds bounds) {
+        return gu5.c(bounds.getLowerBound());
     }
 
     public static void g(FrameLayout frameLayout, b8d b8dVar) {

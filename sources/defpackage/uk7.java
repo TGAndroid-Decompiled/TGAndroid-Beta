@@ -1,34 +1,44 @@
 package defpackage;
-public enum uk7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
 
-    uk7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class uk7 implements Closeable, f76 {
+    public static final x23 e = new x23("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final sm6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
+
+    public uk7(sm6 sm6Var, Executor executor) {
+        this.b = sm6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) sm6Var.b).incrementAndGet();
+        sm6Var.a(executor, xmd.a, cancellationTokenSource.getToken()).addOnFailureListener(qdf.f);
     }
 
-    public final int a(xjc xjcVar) {
-        char c;
-        byte b = xjcVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
+    public final synchronized Task c(eu5 eu5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new qk7("This detector is already closed!", 14));
+        } else if (eu5Var.b >= 32 && eu5Var.c >= 32) {
+            return this.b.a(this.d, new bqa(this, eu5Var), this.c.getToken());
         } else {
-            c = 2;
+            return Tasks.forException(new qk7("InputImage width and height should be at least 32!", 3));
         }
-        return this.a[c];
+    }
+
+    @Override
+    @cx7(w66.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.g(this.d);
+        }
     }
 }

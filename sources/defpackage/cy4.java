@@ -1,31 +1,49 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class cy4 implements d6b {
-    public final tic a;
-    public final TaskCompletionSource b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+public final class cy4 {
+    public static final int w = ViewConfiguration.getTapTimeout();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final dy4 f;
+    public final dy4 g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public MotionEvent m;
+    public MotionEvent n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final d1 e = new d1(this, (byte) 5);
 
-    public cy4(tic ticVar, TaskCompletionSource taskCompletionSource) {
-        this.a = ticVar;
-        this.b = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override
-    public final boolean b(fb0 fb0Var) {
-        if (fb0Var.b == 4 && !this.a.a(fb0Var)) {
-            String str = fb0Var.c;
-            if (str != null) {
-                this.b.setResult(new wa0(fb0Var.e, fb0Var.f, str));
-                return true;
-            }
-            g7d.j("Null token");
+    public cy4(Context context, dy4 dy4Var) {
+        this.f = dy4Var;
+        this.g = dy4Var;
+        if (context != null) {
+            this.t = true;
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+            this.a = scaledTouchSlop * scaledTouchSlop;
+            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
+            return;
         }
-        return false;
+        pf6.i("Context must not be null");
+        throw null;
     }
 }

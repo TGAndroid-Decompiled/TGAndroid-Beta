@@ -10,5 +10,5 @@ public interface j4e extends IInterface {
 
     String getStringFlagValue(String str, String str2, int i);
 
-    void init(uo5 uo5Var);
+    void init(wo5 wo5Var);
 }

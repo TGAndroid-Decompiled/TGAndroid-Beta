@@ -1,16 +1,27 @@
 package defpackage;
 
+import android.os.Build;
 import android.text.TextUtils;
-import j$.util.Objects;
-public class q27 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class q27 {
+    public u27 a;
 
     public q27(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+        if (str != null) {
+            if (!TextUtils.isEmpty(str)) {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    u27 u27Var = new u27(str, i, i2);
+                    f75.b(i, i2, str);
+                    this.a = u27Var;
+                    return;
+                }
+                this.a = new u27(str, i, i2);
+                return;
+            }
+            pf6.i("packageName should be nonempty");
+            throw null;
+        }
+        h7d.j("package shouldn't be null");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
@@ -20,26 +31,10 @@ public class q27 {
         if (!(obj instanceof q27)) {
             return false;
         }
-        q27 q27Var = (q27) obj;
-        int i = q27Var.c;
-        String str = q27Var.a;
-        int i2 = q27Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
+        return this.a.equals(((q27) obj).a);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return this.a.hashCode();
     }
 }

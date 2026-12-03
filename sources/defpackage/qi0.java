@@ -1,33 +1,38 @@
 package defpackage;
 public final class qi0 {
-    public static final String b;
-    public static final String c;
-    public static final qi0 d;
-    public static final qi0 e;
-    public final boolean a;
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
     static {
-        l41 l41Var = brb.c;
-        b = "\u200e";
-        c = "\u200f";
-        d = new qi0(false);
-        e = new qi0(true);
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
+        }
     }
 
-    public qi0(boolean z) {
-        l41 l41Var = brb.a;
-        this.a = z;
+    public qi0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
     }
 
-    public static int a(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi0.a(java.lang.CharSequence):int");
-    }
-
-    public static int b(java.lang.CharSequence r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi0.b(java.lang.CharSequence):int");
-    }
-
-    public final android.text.SpannableStringBuilder c(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi0.c(java.lang.CharSequence):android.text.SpannableStringBuilder");
+    public final byte a() {
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(this.c - 1);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
+        }
+        this.c = i - 1;
+        char c = this.d;
+        if (c < 1792) {
+            return e[c];
+        }
+        return Character.getDirectionality(c);
     }
 }

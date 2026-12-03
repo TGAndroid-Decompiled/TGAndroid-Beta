@@ -1,27 +1,65 @@
 package defpackage;
-public final class lj4 {
-    public long a;
-    public int b;
 
-    public lj4(int i, long j) {
-        this.a = j;
-        this.b = i;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
+public final class lj4 extends View implements ptb {
+    public final un a;
+    public hm0 b;
+    public String c;
+
+    public lj4(Activity activity) {
+        super(activity);
+        un unVar = new un(true, false, false);
+        this.a = unVar;
+        unVar.u(-1);
+        unVar.b = 17;
+        unVar.x(pl.o());
+        unVar.w(pl.M(14.0f));
+        unVar.setCallback(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        un unVar = this.a;
+        int O = (int) (pl.O(30.0f) + unVar.c());
+        int width = (getWidth() - O) / 2;
+        int i = O + width;
+        hm0 hm0Var = this.b;
+        if (hm0Var != null) {
+            hm0Var.setBounds(width, 0, i, getHeight());
+            this.b.draw(canvas);
         }
-        if (obj != null && lj4.class == obj.getClass()) {
-            lj4 lj4Var = (lj4) obj;
-            if (this.a == lj4Var.a && this.b == lj4Var.b) {
-                return true;
-            }
-        }
-        return false;
+        unVar.draw(canvas);
     }
 
-    public final int hashCode() {
-        return this.b;
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setBounds(0, 0, i, i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        hm0 hm0Var = this.b;
+        if (hm0Var != null) {
+            hm0Var.updateColors();
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && drawable != this.a) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

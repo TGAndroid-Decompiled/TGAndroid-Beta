@@ -1,60 +1,45 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
 import android.app.Activity;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.widget.TextView;
-public final class w20 extends z20 {
-    public final byte E;
-    public final Context F;
-    public final KeyEvent.Callback G;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class w20 extends FrameLayout {
+    public final bf0[] a;
+    public boolean b;
+    public AnimatorSet c;
+    public long d;
+    public final g30 e;
 
-    public w20(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = callback;
-        this.F = context2;
+    public w20(g30 g30Var, Activity activity) {
+        super(activity);
+        this.e = g30Var;
+        this.a = new bf0[2];
+        for (int i = 0; i < 2; i++) {
+            this.a[i] = new bf0(activity);
+            this.a[i].getImageReceiver().h1 = new eh(this, i, (byte) 1);
+            this.a[i].setRoundRadius(pl.M(4.0f));
+            if (i == 1) {
+                this.a[i].setVisibility(8);
+            }
+            addView(this.a[i], sye.c(-1.0f, -1));
+        }
     }
 
     @Override
-    public final TextView a() {
-        byte b = this.E;
-        KeyEvent.Callback callback = this.G;
-        Context context = this.F;
-        switch (b) {
-            case 0:
-                fp6 fp6Var = new fp6((Activity) context);
-                uub.X(fp6Var, wtb.Fj, ((f30) callback).H0);
-                fp6Var.setTextSize(1, 17.0f);
-                fp6Var.setTypeface(ol.o());
-                fp6Var.setEllipsize(TextUtils.TruncateAt.END);
-                fp6Var.setSingleLine(true);
-                return fp6Var;
-            case 1:
-                fp6 fp6Var2 = new fp6((Activity) context);
-                f30 f30Var = (f30) callback;
-                uub.X(fp6Var2, wtb.Jj, f30Var.H0);
-                fp6Var2.setTextSize(1, 13.0f);
-                fp6Var2.setEllipsize(TextUtils.TruncateAt.END);
-                fp6Var2.setSingleLine(true);
-                fp6Var2.setPadding(ol.M(6.0f), 0, ol.M(6.0f), ol.M(1.0f));
-                int i = wtb.i6;
-                eg0 Y = wtb.Y(wtb.v0(i, f30Var.H0), ol.M(4.0f), ol.M(4.0f));
-                qub M = uub.M(i);
-                rtb rtbVar = f30Var.H0;
-                fp6Var2.setBackground(Y);
-                uub.j(fp6Var2, Y, null, M, rtbVar);
-                fp6Var2.setOnClickListener(new t(this, fp6Var2, (byte) 21));
-                return fp6Var2;
-            default:
-                fp6 fp6Var3 = new fp6(context);
-                uub.X(fp6Var3, wtb.Jj, ((e4a) callback).O);
-                fp6Var3.setTextSize(1, 12.0f);
-                fp6Var3.setEllipsize(TextUtils.TruncateAt.END);
-                fp6Var3.setSingleLine(true);
-                fp6Var3.setPadding(ol.M(0.0f), 0, ol.M(0.0f), ol.M(0.0f));
-                return fp6Var3;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        g30 g30Var = this.e;
+        if (action == 0) {
+            if (this.a[this.b ? 1 : 0].getImageReceiver().B()) {
+                g30Var.L0(true, true);
+                this.d = SystemClock.elapsedRealtime();
+                return true;
+            }
+        } else if (action != 2 && SystemClock.elapsedRealtime() - this.d >= 400) {
+            g30Var.L0(false, true);
         }
+        return true;
     }
 }

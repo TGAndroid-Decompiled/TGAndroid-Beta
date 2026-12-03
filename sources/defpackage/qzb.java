@@ -1,5 +1,5 @@
 package defpackage;
-public final class qzb extends ey5 {
+public final class qzb extends gy5 {
     public final StringBuilder e;
     public final StringBuilder f;
     public final StringBuilder g;
@@ -12,10 +12,10 @@ public final class qzb extends ey5 {
     }
 
     @Override
-    public final ey5 s() {
-        ey5.t(this.e);
-        ey5.t(this.f);
-        ey5.t(this.g);
+    public final gy5 s() {
+        gy5.t(this.e);
+        gy5.t(this.f);
+        gy5.t(this.g);
         return this;
     }
 }

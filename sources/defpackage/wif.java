@@ -9,8 +9,8 @@ import java.nio.charset.Charset;
 import java.util.HashMap;
 public final class wif {
     public static final Charset b = Charset.forName("UTF-8");
-    public static final xs9 c;
-    public static final xs9 d;
+    public static final ys9 c;
+    public static final ys9 d;
     public static final ConcurrentHashMap e;
     public static final HashMap f;
     public static Boolean g;
@@ -19,14 +19,14 @@ public final class wif {
     public final Context a;
 
     static {
-        xs9 xs9Var = new xs9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", (byte) 21);
-        c = xs9Var;
-        d = new xs9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", (byte) 21);
+        ys9 ys9Var = new ys9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", (byte) 21);
+        c = ys9Var;
+        d = new ys9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", (byte) 21);
         e = new ConcurrentHashMap();
         f = new HashMap();
         g = null;
         h = null;
-        i = new zid(xs9Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+        i = new zid(ys9Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
     }
 
     public wif(Context context) {

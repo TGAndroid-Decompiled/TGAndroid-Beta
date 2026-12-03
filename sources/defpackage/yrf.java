@@ -24,7 +24,7 @@ public final class yrf extends sof implements RandomAccess {
             if (i2 < objArr.length) {
                 System.arraycopy(objArr, i, objArr, i3, i2 - i);
             } else {
-                Object[] objArr2 = new Object[my6.y(i2, 3, 2, 1)];
+                Object[] objArr2 = new Object[x07.y(i2, 3, 2, 1)];
                 System.arraycopy(objArr, 0, objArr2, 0, i);
                 System.arraycopy(this.b, i, objArr2, i3, this.c - i);
                 this.b = objArr2;
@@ -34,7 +34,7 @@ public final class yrf extends sof implements RandomAccess {
             ((AbstractList) this).modCount++;
             return;
         }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
     }
 
     @Override
@@ -47,7 +47,7 @@ public final class yrf extends sof implements RandomAccess {
         if (i >= 0 && i < this.c) {
             return;
         }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
     }
 
     @Override
@@ -86,7 +86,7 @@ public final class yrf extends sof implements RandomAccess {
         if (i >= this.c) {
             return new yrf(Arrays.copyOf(this.b, i), this.c, true);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

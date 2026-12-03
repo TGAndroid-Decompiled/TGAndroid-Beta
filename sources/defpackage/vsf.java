@@ -39,10 +39,10 @@ public abstract class vsf implements rod {
     }
 
     public final int hashCode() {
-        return ((br2) ((e3) a()).d).hashCode();
+        return ((cr2) ((e3) a()).d).hashCode();
     }
 
     public final String toString() {
-        return ((br2) ((e3) a()).d).toString();
+        return ((cr2) ((e3) a()).d).toString();
     }
 }

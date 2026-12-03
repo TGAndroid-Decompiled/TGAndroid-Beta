@@ -1,17 +1,24 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-public final class f55 implements RequestDelegate {
+public final class f55 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final j55 b;
 
-    public f55(Object obj, byte b) {
+    public f55(j55 j55Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = j55Var;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f55.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void run() {
+        byte b = this.a;
+        j55 j55Var = this.b;
+        switch (b) {
+            case 0:
+                k55.d(j55Var);
+                return;
+            default:
+                k55.d(j55Var);
+                return;
+        }
     }
 }

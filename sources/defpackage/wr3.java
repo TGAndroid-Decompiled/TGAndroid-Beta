@@ -1,45 +1,43 @@
 package defpackage;
-public final class wr3 implements c16 {
-    public static final wr3 a = new Object();
-    public static final ur8 b = new ur8("kotlin.Double", tr8.c);
 
-    @Override
-    public final void b(z30 z30Var, Object obj) {
-        double doubleValue = ((Number) obj).doubleValue();
-        xk1 xk1Var = (xk1) ((l41) z30Var.b).c;
-        if (z30Var.a) {
-            z30Var.k(String.valueOf(doubleValue));
-        } else {
-            xk1Var.c(String.valueOf(doubleValue));
-        }
-        if (!Double.isInfinite(doubleValue) && !Double.isNaN(doubleValue)) {
-            return;
-        }
-        Double valueOf = Double.valueOf(doubleValue);
-        String xk1Var2 = xk1Var.toString();
-        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) hxe.b(-1, xk1Var2)));
-    }
+import java.math.RoundingMode;
+public abstract class wr3 {
+    public static final int[] a;
 
-    @Override
-    public final Object c(prf prfVar) {
-        a8c a8cVar = (a8c) prfVar.d;
-        String k = a8cVar.k();
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
         try {
-            double parseDouble = Double.parseDouble(k);
-            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
-                return Double.valueOf(parseDouble);
-            }
-            Double valueOf = Double.valueOf(parseDouble);
-            a8c.m(a8cVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
-            throw null;
-        } catch (IllegalArgumentException unused) {
-            a8c.m(a8cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
-            throw null;
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    @Override
-    public final aea d() {
-        return b;
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

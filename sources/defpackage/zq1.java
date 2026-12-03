@@ -1,42 +1,44 @@
 package defpackage;
+
+import org.telegram.ui.ActionBar.e;
 public final class zq1 implements Runnable {
-    public final boolean a;
-    public final boolean b;
+    public final byte a;
+    public final ar1 b;
     public final int c;
     public final boolean d;
-    public final q99 e;
+    public final s99 e;
     public final float f;
     public final float h;
-    public final ea9 n;
-    public final s87 r;
-    public final bw1 s;
+    public final ga9 n;
 
-    public zq1(bw1 bw1Var, boolean z, boolean z2, int i, boolean z3, q99 q99Var, float f, float f2, ea9 ea9Var, s87 s87Var) {
-        this.s = bw1Var;
-        this.a = z;
-        this.b = z2;
+    public zq1(ar1 ar1Var, int i, boolean z, s99 s99Var, float f, float f2, ga9 ga9Var, byte b) {
+        this.a = b;
+        this.b = ar1Var;
         this.c = i;
-        this.d = z3;
-        this.e = q99Var;
+        this.d = z;
+        this.e = s99Var;
         this.f = f;
         this.h = f2;
-        this.n = ea9Var;
-        this.r = s87Var;
+        this.n = ga9Var;
     }
 
     @Override
     public final void run() {
-        if (!this.a) {
-            bw1 bw1Var = this.s;
-            if (bw1Var.bd != null) {
-                bw1Var.bd = null;
-                if (this.b) {
-                    bw1Var.z6(new yq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-                } else {
-                    bw1Var.z6(new kk1(this, this.r, (byte) 20));
+        int i;
+        switch (this.a) {
+            case 0:
+                pl.f3(new zq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
+                return;
+            default:
+                cw1 cw1Var = this.b.s;
+                hg0 L6 = cw1Var.L6(this.c, true);
+                if (this.d) {
+                    i = ((e) cw1Var).currentAccount;
+                    ca9.d(cw1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
+                    ca9.f();
+                    return;
                 }
-                bw1Var.M5(true);
-            }
+                return;
         }
     }
 }

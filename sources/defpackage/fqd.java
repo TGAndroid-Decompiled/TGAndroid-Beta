@@ -21,6 +21,6 @@ public final class fqd implements Serializable {
     }
 
     public final String toString() {
-        return ig4.y("Suppliers.ofInstance(", this.a.toString(), ")");
+        return en4.x("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

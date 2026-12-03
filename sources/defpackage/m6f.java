@@ -42,7 +42,7 @@ public abstract class m6f {
         return iArr;
     }
 
-    public static fob b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
+    public static gob b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
         float f;
         float measureText;
         float measureText2;
@@ -132,23 +132,23 @@ public abstract class m6f {
         }
         int size = arrayList.size();
         for (int i7 = 0; i7 < size; i7++) {
-            fob fobVar = (fob) arrayList.get(i7);
-            if (fobVar.b == 1 && (i5 = fobVar.a) >= 0 && i5 < i) {
-                iArr[i5] = Math.max(iArr[i5], fobVar.b(i2));
+            gob gobVar = (gob) arrayList.get(i7);
+            if (gobVar.b == 1 && (i5 = gobVar.a) >= 0 && i5 < i) {
+                iArr[i5] = Math.max(iArr[i5], gobVar.b(i2));
             }
         }
         int size2 = arrayList.size();
         for (int i8 = 0; i8 < size2; i8++) {
-            fob fobVar2 = (fob) arrayList.get(i8);
-            int i9 = fobVar2.b;
-            if (i9 > 1 && (i4 = fobVar2.a) >= 0 && i4 < i) {
+            gob gobVar2 = (gob) arrayList.get(i8);
+            int i9 = gobVar2.b;
+            if (i9 > 1 && (i4 = gobVar2.a) >= 0 && i4 < i) {
                 int min = Math.min(i, i4 + i9);
                 int i10 = 0;
-                for (int i11 = fobVar2.a; i11 < min; i11++) {
+                for (int i11 = gobVar2.a; i11 < min; i11++) {
                     i10 += iArr[i11];
                 }
-                int b = fobVar2.b(i2) - i10;
-                for (int i12 = fobVar2.a; i12 < min && b > 0; i12++) {
+                int b = gobVar2.b(i2) - i10;
+                for (int i12 = gobVar2.a; i12 < min && b > 0; i12++) {
                     int i13 = min - i12;
                     int i14 = ((b + i13) - 1) / i13;
                     iArr[i12] = iArr[i12] + i14;

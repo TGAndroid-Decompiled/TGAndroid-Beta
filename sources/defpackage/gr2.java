@@ -1,51 +1,28 @@
 package defpackage;
 
-import android.hardware.GeomagneticField;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.location.Location;
-public final class gr2 implements SensorEventListener {
-    public float E;
-    public boolean F;
-    public float G;
-    public boolean H;
-    public long I;
-    public final cg6 a;
-    public SensorManager b;
-    public Sensor c;
-    public Sensor d;
-    public Sensor e;
-    public boolean f;
-    public final float[] h = new float[9];
-    public final float[] n = new float[9];
-    public final float[] r = new float[4];
-    public final float[] s = new float[3];
-    public final float[] w = new float[3];
-    public boolean x;
-    public float y;
+import java.util.Comparator;
+public abstract class gr2 {
+    public static final er2 a = new Object();
+    public static final fr2 b = new fr2(-1);
+    public static final fr2 c = new fr2(1);
 
-    public gr2(cg6 cg6Var) {
-        this.a = cg6Var;
+    public gr2 a(int i, int i2) {
+        return er2.f(Integer.compare(i, i2));
     }
 
-    public final void a(Location location) {
-        if (location == null) {
-            return;
-        }
-        try {
-            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
+    public gr2 b(Object obj, Object obj2, Comparator comparator) {
+        return er2.f(comparator.compare(obj, obj2));
     }
 
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gr2.onSensorChanged(android.hardware.SensorEvent):void");
+    public gr2 c(boolean z, boolean z2) {
+        return er2.f(Boolean.compare(z, z2));
     }
 
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public gr2 d(boolean z, boolean z2) {
+        return er2.f(Boolean.compare(z2, z));
+    }
+
+    public int e() {
+        return 0;
     }
 }

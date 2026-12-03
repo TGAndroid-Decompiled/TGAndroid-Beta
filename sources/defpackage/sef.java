@@ -24,7 +24,7 @@ public abstract class sef {
                 } catch (Exception e) {
                     String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
                     Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = np8.p("<", str2, " threw ");
+                    StringBuilder p = op8.p("<", str2, " threw ");
                     p.append(e.getClass().getName());
                     p.append(">");
                     sb = p.toString();

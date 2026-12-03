@@ -1,68 +1,28 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class ut implements Runnable {
+public final class ut implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final float b;
-    public final Object c;
+    public final o b;
 
-    public ut(Object obj, float f, byte b) {
+    public ut(o oVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = oVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                ((o) obj).i0.N.c(true, f);
-                return;
-            case 1:
-                j21 j21Var = (j21) obj;
-                if (j21Var.a.getTranslationX() == f) {
-                    j21Var.E.b();
-                    return;
-                }
-                return;
-            case 2:
-                HttpGetFileTask.a((HttpGetFileTask) obj, f);
-                return;
-            case 3:
-                jt8 jt8Var = (jt8) obj;
-                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                jqc jqcVar = jt8Var.c;
-                int i2 = jqcVar.x;
-                if (i > 0) {
-                    if (i2 < 2) {
-                        jqcVar.c(i2 + 1, true);
-                    }
-                } else if (i2 > 0) {
-                    jqcVar.c(i2 - 1, true);
-                }
-                jt8Var.b = false;
-                return;
-            case 4:
-                nw9 nw9Var = ((cw9) obj).a;
-                if (nw9Var.t0 != f) {
-                    nw9Var.t0 = f;
-                    nw9Var.r();
-                    nw9Var.f.requestLayout();
-                    return;
-                }
+                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 return;
             default:
-                ax9 ax9Var = (ax9) obj;
-                ax9Var.i = f;
-                t84 t84Var = ax9Var.f;
-                if (t84Var != null) {
-                    t84Var.R(f);
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oVar.a1 = floatValue;
+                oVar.r0.setTranslationY(((1.0f - floatValue) * pl.M(51.0f)) + oVar.q0);
                 return;
         }
     }

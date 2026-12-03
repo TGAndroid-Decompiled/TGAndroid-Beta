@@ -15,12 +15,12 @@ import android.graphics.Region;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.concurrent.atomic.AtomicBoolean;
-public class lzb extends View implements hn4 {
+public class lzb extends View implements jn4 {
     private final Path a;
     public final Paint b;
     public final Paint c;
     public boolean d;
-    public final tm e;
+    public final um e;
     public Drawable f;
     public Bitmap h;
     public int n;
@@ -33,13 +33,13 @@ public class lzb extends View implements hn4 {
         this.b = paint;
         Paint paint2 = new Paint(3);
         this.c = paint2;
-        this.e = new tm(this, 0L, 380L, j63.h);
+        this.e = new um(this, 0L, 380L, k63.h);
         paint.setColor(-1);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
-    public final void a(sm2 sm2Var, boolean z) {
-        if (this.f == sm2Var) {
+    public final void a(tm2 tm2Var, boolean z) {
+        if (this.f == tm2Var) {
             return;
         }
         ValueAnimator valueAnimator = this.r;
@@ -49,11 +49,11 @@ public class lzb extends View implements hn4 {
         }
         if (z) {
             this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-            this.r.addUpdateListener(new uk(this, new AtomicBoolean(), sm2Var, (byte) 7));
+            this.r.addUpdateListener(new vk(this, new AtomicBoolean(), tm2Var, (byte) 7));
             this.r.start();
             return;
         }
-        setDrawable(sm2Var);
+        setDrawable(tm2Var);
     }
 
     public final void b(boolean z, boolean z2) {
@@ -76,7 +76,7 @@ public class lzb extends View implements hn4 {
             float d = this.e.d(this.d);
             int intrinsicWidth = this.f.getIntrinsicWidth();
             int intrinsicHeight = this.f.getIntrinsicHeight();
-            Rect rect = ol.Q;
+            Rect rect = pl.Q;
             rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
             if (d <= 0.0f) {
                 this.f.setBounds(rect);
@@ -84,7 +84,7 @@ public class lzb extends View implements hn4 {
             } else if (d < 1.0f) {
                 canvas.save();
                 this.a.rewind();
-                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f) * d, Path.Direction.CW);
+                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * d, Path.Direction.CW);
                 canvas.clipPath(this.a, Region.Op.DIFFERENCE);
                 this.f.setBounds(rect);
                 this.f.draw(canvas);
@@ -92,7 +92,7 @@ public class lzb extends View implements hn4 {
             }
             if (d > 0.0f) {
                 canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f) * d, this.b);
+                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * d, this.b);
                 canvas.save();
                 Bitmap bitmap = this.h;
                 if (bitmap != null) {
@@ -142,9 +142,9 @@ public class lzb extends View implements hn4 {
     public void setInvert(float f) {
         Drawable drawable = this.f;
         if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(lo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+            drawable.setColorFilter(new PorterDuffColorFilter(mo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
         }
-        this.b.setColor(lo2.f(f, -1, -16777216));
+        this.b.setColor(mo2.f(f, -1, -16777216));
         invalidate();
     }
 

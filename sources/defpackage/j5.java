@@ -8,14 +8,14 @@ public final class j5 {
     public String a;
     public String b;
 
-    public j5(aj2 aj2Var) {
-        Context context = (Context) aj2Var.b;
-        int e = yo2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+    public j5(bj2 bj2Var) {
+        Context context = (Context) bj2Var.b;
+        int e = zo2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
         if (e != 0) {
             this.a = "Unity";
             String string = context.getResources().getString(e);
             this.b = string;
-            String i = z00.i("Unity Editor version is: ", string);
+            String i = a10.i("Unity Editor version is: ", string);
             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                 Log.v("FirebaseCrashlytics", i, null);
                 return;
@@ -42,19 +42,19 @@ public final class j5 {
         this.b = null;
     }
 
-    public final t59 a() {
+    public final u59 a() {
         if (!"first_party".equals(this.b)) {
             if (this.a != null) {
                 if (this.b != null) {
-                    return new t59(this);
+                    return new u59(this);
                 }
-                nf6.i("Product type must be provided.");
+                pf6.i("Product type must be provided.");
                 return null;
             }
-            nf6.i("Product id must be provided.");
+            pf6.i("Product id must be provided.");
             return null;
         }
-        nf6.i("Serialized doc id must be provided for first party products.");
+        pf6.i("Serialized doc id must be provided for first party products.");
         return null;
     }
 

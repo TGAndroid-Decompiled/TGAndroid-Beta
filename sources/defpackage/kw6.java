@@ -1,10 +1,13 @@
 package defpackage;
-public final class kw6 {
-    public final byte[] a;
-    public final ie6 b;
 
-    public kw6(dm4 dm4Var) {
-        this.a = (byte[]) dm4Var.b;
-        this.b = (ie6) dm4Var.c;
+import android.media.MediaDescription;
+import android.net.Uri;
+public abstract class kw6 {
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
+    }
+
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

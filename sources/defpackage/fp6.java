@@ -1,157 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.TextView;
-public final class fp6 extends TextView {
-    public final Matrix a;
-    public LinearGradient b;
-    public int c;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+public final class fp6 {
+    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
+    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
+    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
+    public final ArrayList a = new ArrayList(0);
+    public dm5 b = new dm5("", 0, Collections.EMPTY_MAP, null);
+    public boolean c;
     public boolean d;
-    public boolean e;
-    public float f;
-    public long h;
-    public final pc6 n;
-    public boolean r;
-    public int s;
 
-    public fp6(Context context) {
-        super(context);
-        this.a = new Matrix();
-        this.n = new pc6(this, (byte) 16);
+    public fp6(wgf wgfVar, hl2 hl2Var) {
     }
 
-    public final void a() {
-        float min = Math.min(ol.M(10.0f) / this.c, 0.49f);
-        int currentTextColor = getCurrentTextColor();
-        int i = 1048575 & currentTextColor;
-        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
-        if (this.d) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
-        }
-        this.b.setLocalMatrix(this.a);
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
+    public static Map a(tzb tzbVar) {
         boolean z;
-        long j;
-        boolean z2;
-        int measuredWidth = getMeasuredWidth();
-        int M = ol.M(40.0f);
-        float f2 = this.f;
-        float f3 = measuredWidth;
-        if (f2 < f3) {
-            f = yze.a(f2 / ol.M(10.0f), 0.0f, 1.0f);
-        } else {
-            f = 0.0f;
-        }
-        Matrix matrix = this.a;
-        matrix.reset();
-        float f4 = this.c;
-        matrix.postScale(ig4.A(1.0f, f, ol.M(10.0f) / f4, 1.0f), 1.0f, f4, 0.0f);
-        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
-        matrix.postTranslate(this.f, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        canvas.save();
-        canvas.translate(-this.f, 0.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-        if (measuredWidth > 0) {
-            float f5 = this.f;
-            if (f5 > 0.0f && f5 + getWidth() > f3 && this.d && this.e) {
-                float f6 = -this.f;
-                float f7 = M;
-                matrix.postTranslate(f6 - ((f6 + f3) + f7), 0.0f);
-                this.b.setLocalMatrix(matrix);
-                canvas.save();
-                canvas.translate((-this.f) + f3 + f7, 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
+        fz fzVar = tzbVar.m;
+        int i = fzVar.a;
+        if (i > 0) {
+            HashMap hashMap = new HashMap(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 < fzVar.a) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    String str = fzVar.c[i2];
+                    String str2 = fzVar.b[i2];
+                    if (str == null) {
+                        str = "";
+                    }
+                    ?? obj = new Object();
+                    if (str2 != null) {
+                        obj.a = str2.trim();
+                        if (str2.length() != 0) {
+                            obj.b = str;
+                            obj.c = fzVar;
+                            i2++;
+                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
+                        } else {
+                            pf6.i("String must not be empty");
+                            return null;
+                        }
+                    } else {
+                        pf6.i("Object must not be null");
+                        return null;
+                    }
+                } else {
+                    return DesugarCollections.unmodifiableMap(hashMap);
+                }
             }
-        }
-        if (this.f < 1.0E-4d) {
-            z = true;
         } else {
-            z = false;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j2 = this.h;
-        if (j2 != 0 && !z) {
-            j = Math.min(uptimeMillis - j2, 120L);
-        } else {
-            j = 16;
-        }
-        this.h = uptimeMillis;
-        boolean z3 = this.d;
-        pc6 pc6Var = this.n;
-        if ((z3 && this.e) || !z) {
-            float B = z00.B((float) j, 1000.0f, ol.M(60.0f), this.f);
-            this.f = B;
-            if (B > measuredWidth + M) {
-                ol.r(pc6Var);
-                this.r = false;
-                this.e = false;
-                this.f = 0.0f;
-            }
-            invalidate();
-        }
-        if (this.d && !this.e && !(z2 = this.r) && !z2) {
-            this.r = true;
-            ol.e3(pc6Var, 1500L);
+            return Collections.EMPTY_MAP;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z = false;
-        super.onMeasure(0, i2);
-        this.c = View.MeasureSpec.getSize(i);
-        if (getMeasuredWidth() > this.c - this.s) {
-            z = true;
-        }
-        this.d = z;
-        a();
-    }
-
-    public void setCustomPaddingRight(int i) {
-        boolean z;
-        this.s = i;
-        if (getMeasuredWidth() > this.c - this.s) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
-        if (z) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        ol.r(this.n);
-        this.r = false;
-        this.e = false;
-        this.f = 0.0f;
-    }
-
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        a();
+    public final void b(java.lang.Appendable r17, java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fp6.b(java.lang.Appendable, java.lang.String):void");
     }
 }

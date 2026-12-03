@@ -1,13 +1,20 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Point;
 import android.view.View;
-import org.telegram.ui.ActionBar.a;
-public final class rx0 extends a {
+public final class rx0 extends xp0 {
+    public final vx0 s;
+
+    public rx0(vx0 vx0Var, Context context, stb stbVar) {
+        super(context, stbVar);
+        this.s = vx0Var;
+    }
+
     @Override
     public final void onMeasure(int i, int i2) {
-        if (ol.P1() && !ol.E && !ol.O1()) {
-            Point point = ol.q;
+        if (!this.s.f0 && pl.Q1() && !pl.E && !pl.P1()) {
+            Point point = pl.q;
             i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
         }
         super.onMeasure(i, i2);

@@ -23,7 +23,7 @@ public final class lfd extends lad implements IInterface {
                 GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ffd.a(parcel, GoogleSignInAccount.CREATOR);
                 Status status = (Status) ffd.a(parcel, Status.CREATOR);
                 ffd.b(parcel);
-                g7d.b();
+                h7d.b();
                 return false;
             case 102:
                 Status status2 = (Status) ffd.a(parcel, Status.CREATOR);

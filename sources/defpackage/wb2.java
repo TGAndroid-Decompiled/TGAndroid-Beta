@@ -1,24 +1,10 @@
 package defpackage;
-public final class wb2 implements Runnable {
-    public final byte a;
-    public final yb2 b;
 
-    public wb2(yb2 yb2Var, byte b) {
-        this.a = b;
-        this.b = yb2Var;
-    }
-
+import android.view.View;
+import android.widget.FrameLayout;
+public final class wb2 extends FrameLayout {
     @Override
-    public final void run() {
-        byte b = this.a;
-        yb2 yb2Var = this.b;
-        switch (b) {
-            case 0:
-                yb2Var.y.d.Q = false;
-                return;
-            default:
-                yb2Var.y.d.Q = false;
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

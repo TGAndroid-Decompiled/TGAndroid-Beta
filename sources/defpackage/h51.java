@@ -1,37 +1,42 @@
 package defpackage;
 
 import android.content.DialogInterface;
-import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class h51 implements DialogInterface.OnShowListener {
+public final class h51 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final KeyEvent.Callback b;
-    public final Object c;
+    public final View b;
 
-    public h51(KeyEvent.Callback callback, Object obj, byte b) {
+    public h51(View view, byte b) {
         this.a = b;
-        this.b = callback;
-        this.c = obj;
+        this.b = view;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                View view = (View) callback;
-                i51 i51Var = (i51) obj;
+                m51.e = null;
                 if (view != null) {
-                    view.clearFocus();
+                    view.requestFocus();
+                    return;
                 }
-                i51Var.requestFocus();
-                ol.F3(i51Var);
+                return;
+            case 1:
+                ra4.i = null;
+                view.requestFocus();
+                return;
+            case 2:
+                h69.f = null;
+                if (view != null) {
+                    view.requestFocus();
+                    return;
+                }
                 return;
             default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((ky0) callback, (Integer) obj, dialogInterface);
+                a2a.I = null;
+                view.requestFocus();
                 return;
         }
     }

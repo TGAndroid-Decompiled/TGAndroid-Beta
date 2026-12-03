@@ -1,12 +1,38 @@
 package defpackage;
 
-import android.text.PrecomputedText;
-public final class vfc extends wk7 {
+import java.util.Iterator;
+public abstract class vfc implements Iterator {
+    public final byte a;
+
     @Override
-    public final boolean c(CharSequence charSequence) {
-        if (!(charSequence instanceof PrecomputedText)) {
-            return false;
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            case 5:
+                throw new UnsupportedOperationException();
+            case 6:
+                throw new UnsupportedOperationException();
+            case 7:
+                throw new UnsupportedOperationException();
+            case 8:
+                throw new UnsupportedOperationException();
+            case 9:
+                throw new UnsupportedOperationException();
+            case 10:
+                throw new UnsupportedOperationException();
+            case 11:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        return true;
     }
 }

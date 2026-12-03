@@ -1,16 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class hjc extends ImageReceiver {
-    public final ijc K1;
+import org.telegram.tgnet.OutputSerializedData;
+public final class hjc implements qic {
+    public final byte a;
+    public final OutputSerializedData b;
 
-    public hjc(ijc ijcVar) {
-        super(null);
-        this.K1 = ijcVar;
+    public hjc(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
     }
 
     @Override
-    public final void invalidate() {
-        this.K1.invalidate();
+    public final void a(Object obj) {
+        byte b = this.a;
+        OutputSerializedData outputSerializedData = this.b;
+        switch (b) {
+            case 0:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                return;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                return;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
+                return;
+            default:
+                outputSerializedData.writeString((String) obj);
+                return;
+        }
     }
 }

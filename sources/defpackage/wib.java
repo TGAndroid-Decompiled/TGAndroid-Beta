@@ -1,22 +1,43 @@
 package defpackage;
-public final class wib implements c16 {
-    public static final wib a = new Object();
-    public static final ur8 b = new ur8("kotlin.String", tr8.f);
+public abstract class wib {
+    public static final String[] a;
+    public static final byte[] b;
 
-    @Override
-    public final void b(z30 z30Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        z30Var.k(str);
+    static {
+        String[] strArr = new String[93];
+        for (int i = 0; i < 32; i++) {
+            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+        }
+        strArr[34] = "\\\"";
+        strArr[92] = "\\\\";
+        strArr[9] = "\\t";
+        strArr[8] = "\\b";
+        strArr[10] = "\\n";
+        strArr[13] = "\\r";
+        strArr[12] = "\\f";
+        a = strArr;
+        byte[] bArr = new byte[93];
+        for (int i2 = 0; i2 < 32; i2++) {
+            bArr[i2] = 1;
+        }
+        bArr[34] = 34;
+        bArr[92] = 92;
+        bArr[9] = 116;
+        bArr[8] = 98;
+        bArr[10] = 110;
+        bArr[13] = 114;
+        bArr[12] = 102;
+        b = bArr;
     }
 
-    @Override
-    public final Object c(prf prfVar) {
-        return prfVar.m();
-    }
-
-    @Override
-    public final aea d() {
-        return b;
+    public static final char a(int i) {
+        int i2;
+        int i3 = i & 15;
+        if (i3 < 10) {
+            i2 = i3 + 48;
+        } else {
+            i2 = i3 + 87;
+        }
+        return (char) i2;
     }
 }

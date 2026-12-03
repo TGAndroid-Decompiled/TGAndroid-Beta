@@ -1,8 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface uc8 {
-    void B();
+import android.content.Context;
+import android.view.View;
+public final class uc8 extends psa {
+    public int q0;
+    public boolean r0;
+    public final wc8 s0;
 
-    void d(ArrayList arrayList);
+    public uc8(wc8 wc8Var, Context context) {
+        super(context, null);
+        this.s0 = wc8Var;
+    }
+
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uc8.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        uc8 uc8Var;
+        int i3;
+        float f;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = pl.M(20.0f);
+        int i4 = 0;
+        wc8 wc8Var = this.s0;
+        if (M >= 0) {
+            if (!pl.E) {
+                size2 -= wc8Var.P.getEmojiPadding();
+                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
+            }
+        } else {
+            this.r0 = true;
+            wc8Var.P.k();
+            this.r0 = false;
+        }
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                ow3 ow3Var = wc8Var.P;
+                if (ow3Var != null && ow3Var.n(childAt)) {
+                    if (!pl.E && !pl.Q1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (pl.Q1()) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        if (pl.Q1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(f), this.getPaddingTop() + (size2 - pl.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - pl.m), 1073741824));
+                    }
+                } else {
+                    uc8Var = this;
+                    i3 = i;
+                    uc8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = uc8Var;
+                    i = i3;
+                }
+            }
+            uc8Var = this;
+            i3 = i;
+            i4++;
+            this = uc8Var;
+            i = i3;
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.r0) {
+            return;
+        }
+        super.requestLayout();
+    }
 }

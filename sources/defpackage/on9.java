@@ -24,44 +24,44 @@ public final class on9 {
         xn9 xn9Var = this.e;
         ArrayList arrayList = xn9Var.t3;
         int i2 = this.a;
-        jl0 jl0Var = (jl0) arrayList.get(i2);
+        kl0 kl0Var = (kl0) arrayList.get(i2);
         ArrayList arrayList2 = xn9Var.t3;
         int i3 = this.b;
-        jl0 jl0Var2 = (jl0) arrayList2.get(i3);
-        TL_iv.PageBlock pageBlock = jl0Var.b;
-        TL_iv.PageBlock pageBlock2 = jl0Var2.b;
+        kl0 kl0Var2 = (kl0) arrayList2.get(i3);
+        TL_iv.PageBlock pageBlock = kl0Var.b;
+        TL_iv.PageBlock pageBlock2 = kl0Var2.b;
         int i4 = this.d;
         if (i2 == i3) {
             i = i4;
         } else {
             i = -1;
         }
-        TL_iv.PageBlock R42 = xn9Var.R4(jl0Var, this.c, i);
+        TL_iv.PageBlock R42 = xn9Var.R4(kl0Var, this.c, i);
         if (i2 == i3) {
             R4 = null;
         } else {
-            R4 = xn9Var.R4(jl0Var2, 0, i4);
+            R4 = xn9Var.R4(kl0Var2, 0, i4);
         }
         if (R42 != null) {
-            jl0Var.b = R42;
+            kl0Var.b = R42;
         }
         if (R4 != null) {
-            jl0Var2.b = R4;
+            kl0Var2.b = R4;
         }
         try {
             ArrayList<TL_iv.PageBlock> b3 = xn9Var.b3(i2, i3 + 1, 0, false);
             ArrayList<TLRPC.Photo> D2 = xn9Var.D2(i2, i3);
             ArrayList<TLRPC.Document> C2 = xn9Var.C2(i2, i3);
-            jl0Var.b = pageBlock;
-            jl0Var2.b = pageBlock2;
+            kl0Var.b = pageBlock;
+            kl0Var2.b = pageBlock2;
             TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
             richMessage.blocks = b3;
             richMessage.photos = D2;
             richMessage.documents = C2;
             return richMessage;
         } catch (Throwable th) {
-            jl0Var.b = pageBlock;
-            jl0Var2.b = pageBlock2;
+            kl0Var.b = pageBlock;
+            kl0Var2.b = pageBlock2;
             throw th;
         }
     }

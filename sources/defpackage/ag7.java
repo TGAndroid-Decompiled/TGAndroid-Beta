@@ -1,8 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ag7 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public int c;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class ag7 extends a81 {
+    public final ah7 e;
+
+    public ag7(ah7 ah7Var) {
+        this.e = ah7Var;
+    }
+
+    @Override
+    public final boolean b(Object obj) {
+        Integer num = (Integer) obj;
+        return true;
+    }
+
+    @Override
+    public final void e(int i, Object obj, jic jicVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.b(new wf7(i, (f) jicVar, (byte) 1));
+    }
+
+    @Override
+    public final void f(int i, Object obj, long j, z71 z71Var) {
+        Integer num = (Integer) obj;
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new xf7(z71Var, (byte) 1));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        pj7.a0(i).a.b(new fn3(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 27));
+    }
+
+    @Override
+    public final void h(int i, long j) {
+        SharedPreferences.Editor edit = this.e.a4.edit();
+        edit.putLong("effects_last_" + i, j).apply();
+    }
 }

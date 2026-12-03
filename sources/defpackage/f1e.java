@@ -47,14 +47,14 @@ public final class f1e extends kde {
         for (int i2 = 0; i2 < size3; i2++) {
             Object obj = arrayList.get(i2);
             if (obj == null) {
-                String n = ig4.n(ieeVar.size() - size2, "Element at index ", " is null.");
+                String n = en4.n(ieeVar.size() - size2, "Element at index ", " is null.");
                 int size4 = ieeVar.size();
                 while (true) {
                     size4--;
                     if (size4 >= size2) {
                         ieeVar.remove(size4);
                     } else {
-                        g7d.j(n);
+                        h7d.j(n);
                         return;
                     }
                 }

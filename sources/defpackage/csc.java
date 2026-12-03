@@ -1,29 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
+import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
-public final class csc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final VoIPService a;
-    public final int b;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class csc implements Runnable {
+    public final byte a;
+    public final AudioManager b;
 
-    public csc(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+    public csc(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
-    }
-
-    @Override
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
-    }
-
-    @Override
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.E(audioManager);
+                return;
+            default:
+                VoipAudioManager.a(audioManager);
+                return;
+        }
     }
 }

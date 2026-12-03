@@ -65,7 +65,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ThemeEditorView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
-public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
+public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
     public static final String C1 = UUID.randomUUID().toString();
     public static final Pattern D1 = Pattern.compile("^(?:http(?:s|)://|)([A-z0-9-]+?)\\.t\\.me");
     public static boolean E1;
@@ -73,15 +73,15 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     public static boolean G1;
     public static LaunchActivity H1;
     public static Pattern I1;
-    public static kt J1;
+    public static lt J1;
     public static LaunchActivity K1;
-    public flb A1;
-    public lqb B0;
+    public glb A1;
+    public mqb B0;
     public int B1;
-    public pl0 C0;
-    public pd E0;
+    public ql0 C0;
+    public qd E0;
     public View F0;
-    public pd G0;
+    public qd G0;
     public boolean H0;
     public HashMap I0;
     public HashMap J0;
@@ -101,57 +101,57 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     public CharSequence U;
     public boolean U0;
     public ArrayList V;
-    public pd V0;
+    public qd V0;
     public ArrayList W;
     public ArrayList X;
     public boolean X0;
     public Uri Y;
-    public baa Y0;
+    public caa Y0;
     public String Z;
-    public fw3 Z0;
+    public gw3 Z0;
     public ArrayList a0;
     public ArrayList b0;
     public Uri c0;
     public int d0;
-    public f54 e1;
-    public hk f1;
+    public g54 e1;
+    public ik f1;
     public b8d g1;
-    public c85 h0;
+    public e85 h0;
     public boolean h1;
     public ArrayList i0;
-    public du4 i1;
+    public fu4 i1;
     public ArrayList j0;
-    public w56 j1;
+    public y56 j1;
     public String k0;
-    public x56 k1;
+    public z56 k1;
     public ActionMode l0;
     public boolean l1;
     public boolean m0;
-    public gea m1;
+    public hea m1;
     public qwb n0;
-    public gea n1;
-    public b51 o0;
+    public hea n1;
+    public c51 o0;
     public ActionBarLayout p0;
-    public f56 p1;
+    public h56 p1;
     public ActionBarLayout q0;
-    public jg2 q1;
+    public kg2 q1;
     public ActionBarLayout r0;
     public boolean r1;
-    public y56 s0;
+    public a66 s0;
     public ViewGroup s1;
     public FrameLayout t0;
-    public final cz7 t1;
-    public w91 u0;
-    public pd u1;
-    public z56 v0;
-    public pd v1;
-    public u56 w0;
+    public final dz7 t1;
+    public x91 u0;
+    public qd u1;
+    public b66 v0;
+    public qd v1;
+    public w56 w0;
     public boolean w1;
-    public ez0 x0;
+    public fz0 x0;
     public long x1;
-    public et3 y0;
+    public ft3 y0;
     public int[] y1;
-    public f48 z0;
+    public g48 z0;
     public ValueAnimator z1;
     public final ArrayList Q = new ArrayList();
     public final ArrayList e0 = new ArrayList();
@@ -163,39 +163,39 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     public final ArrayList a1 = new ArrayList();
     public final SparseIntArray b1 = new SparseIntArray();
     public int c1 = 5934;
-    public final s56 d1 = new Object();
+    public final u56 d1 = new Object();
     public boolean o1 = true;
 
     public LaunchActivity() {
         System.identityHashCode(this);
-        this.t1 = new cz7(this);
+        this.t1 = new dz7(this);
         this.B1 = 0;
     }
 
-    public static void C0(k5 k5Var, rl3 rl3Var, CharSequence charSequence, long j, s87 s87Var, long j2, boolean z, int i, int i2) {
+    public static void C0(k5 k5Var, sl3 sl3Var, CharSequence charSequence, long j, u87 u87Var, long j2, boolean z, int i, int i2) {
         boolean z2;
-        gka gkaVar;
-        gka gkaVar2;
+        hka hkaVar;
+        hka hkaVar2;
         int i3 = k5Var.a;
-        if (rl3Var != null && (gkaVar2 = rl3Var.I2) != null && !gkaVar2.n) {
+        if (sl3Var != null && (hkaVar2 = sl3Var.I2) != null && !hkaVar2.n) {
             z2 = false;
         } else {
             z2 = true;
         }
         TLRPC.WebPage webPage = null;
-        if (z2 && rl3Var != null && (gkaVar = rl3Var.I2) != null) {
-            webPage = gkaVar.getLoadedWebPage();
+        if (z2 && sl3Var != null && (hkaVar = sl3Var.I2) != null) {
+            webPage = hkaVar.getLoadedWebPage();
         }
         TLRPC.WebPage webPage2 = webPage;
         if (!TextUtils.isEmpty(charSequence)) {
             if (webPage2 == null && z2) {
-                cda.Z(k5Var, charSequence, j, j2, z, i, i2);
+                dda.Z(k5Var, charSequence, j, j2, z, i, i2);
                 return;
             }
-            CharSequence G = cda.G(charSequence);
+            CharSequence G = dda.G(charSequence);
             if (G != null && G.length() != 0) {
                 CharSequence[] charSequenceArr = {G};
-                cda.B(i3).q0(ada.b(charSequenceArr[0].toString(), j, s87Var, s87Var, webPage2, z2, gw6.d0(i3).Y(charSequenceArr, true, true), null, null, z, i, i2, null, false));
+                dda.B(i3).q0(bda.b(charSequenceArr[0].toString(), j, u87Var, u87Var, webPage2, z2, iw6.d0(i3).Y(charSequenceArr, true, true), null, null, z, i, i2, null, false));
             }
         }
     }
@@ -212,62 +212,62 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         org.telegram.ui.ActionBar.e Q = Q();
         if (Q != null) {
             long j = tL_attachMenuBot.bot_id;
-            w5d b = w5d.b(i, j, j, tL_attachMenuBot.short_name, null, 1, 0, 0L, null, false, str, null, 2, false, false);
+            x5d b = x5d.b(i, j, j, tL_attachMenuBot.short_name, null, 1, 0, 0L, null, false, str, null, 2, false, false);
             if (launchActivity.O() != null && launchActivity.O().l(b) != null) {
                 return;
             }
-            TLRPC.User X1 = yg7.s1(i).X1(Long.valueOf(tL_attachMenuBot.bot_id));
+            TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(tL_attachMenuBot.bot_id));
             if (X1 == null) {
                 E12 = null;
             } else {
-                E12 = yg7.s1(i).E1(X1.restriction_reason);
+                E12 = ah7.s1(i).E1(X1.restriction_reason);
             }
             if (!TextUtils.isEmpty(E12)) {
-                yg7.s1(i);
-                yg7.e5(E12, Q);
+                ah7.s1(i);
+                ah7.g5(E12, Q);
                 return;
             }
-            ux0 ux0Var = new ux0(launchActivity, Q.getResourceProvider());
-            ux0Var.C0 = false;
-            ux0Var.B(z);
-            ux0Var.m0 = launchActivity;
-            ux0Var.x(Q, b);
-            ux0Var.show();
+            vx0 vx0Var = new vx0(launchActivity, Q.getResourceProvider());
+            vx0Var.C0 = false;
+            vx0Var.B(z);
+            vx0Var.m0 = launchActivity;
+            vx0Var.x(Q, b);
+            vx0Var.show();
         }
     }
 
     public static void K() {
-        v44 v44Var;
-        ArrayList<xg0> arrayList;
+        w44 w44Var;
+        ArrayList<yg0> arrayList;
         org.telegram.ui.ActionBar.e S = S();
         if (S != null) {
             if (S.getParentLayout() instanceof ActionBarLayout) {
-                v44Var = ((ActionBarLayout) S.getParentLayout()).v();
+                w44Var = ((ActionBarLayout) S.getParentLayout()).v();
             } else {
-                v44Var = null;
+                w44Var = null;
             }
-            if (v44Var != null && (arrayList = v44Var.sheetsStack) != null) {
+            if (w44Var != null && (arrayList = w44Var.sheetsStack) != null) {
                 for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    v44Var.sheetsStack.get(size).a(true);
+                    w44Var.sheetsStack.get(size).a(true);
                 }
             }
-            ArrayList<xg0> arrayList2 = S.sheetsStack;
+            ArrayList<yg0> arrayList2 = S.sheetsStack;
             if (arrayList2 != null) {
                 for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
                     S.sheetsStack.get(size2).a(true);
                 }
             }
             ArrayList arrayList3 = new ArrayList();
-            Iterator it = ux0.b1.iterator();
+            Iterator it = vx0.b1.iterator();
             while (it.hasNext()) {
-                arrayList3.add((ux0) it.next());
+                arrayList3.add((vx0) it.next());
             }
             int size3 = arrayList3.size();
             int i = 0;
             while (i < size3) {
                 Object obj = arrayList3.get(i);
                 i++;
-                ((ux0) obj).m(true);
+                ((vx0) obj).m(true);
             }
         }
     }
@@ -280,7 +280,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         }
         LaunchActivity launchActivity = H1;
         if (launchActivity != null && !launchActivity.Q.isEmpty()) {
-            return ((ActionBarLayout) ((qo5) z00.g(1, H1.Q))).r();
+            return ((ActionBarLayout) ((so5) a10.g(1, H1.Q))).r();
         }
         LaunchActivity launchActivity2 = H1;
         if (launchActivity2 != null && launchActivity2.N() != null) {
@@ -297,7 +297,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         }
         LaunchActivity launchActivity = H1;
         if (launchActivity != null && !launchActivity.Q.isEmpty()) {
-            return ((qo5) z00.g(1, H1.Q)).getLastFragment();
+            return ((so5) a10.g(1, H1.Q)).getLastFragment();
         }
         LaunchActivity launchActivity2 = H1;
         if (launchActivity2 != null && launchActivity2.N() != null) {
@@ -314,7 +314,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         }
         LaunchActivity launchActivity = H1;
         if (launchActivity != null && !launchActivity.Q.isEmpty()) {
-            return ((qo5) z00.g(1, H1.Q)).getSafeLastFragment();
+            return ((so5) a10.g(1, H1.Q)).getSafeLastFragment();
         }
         LaunchActivity launchActivity2 = H1;
         if (launchActivity2 != null && launchActivity2.N() != null) {
@@ -326,7 +326,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     public static String T(int i, String str, HashMap hashMap) {
         String str2 = (String) hashMap.get(str);
         if (str2 == null) {
-            return of6.M0(i, str);
+            return qf6.M0(i, str);
         }
         return str2;
     }
@@ -411,7 +411,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                         int parseInt5 = Integer.parseInt(str3);
                         return (Integer.parseInt(str5) * 86400) + (Integer.parseInt(str4) * 3600) + (parseInt5 * 60) + parseInt4;
                     } catch (Exception e) {
-                        ue4.g(e, true);
+                        ve4.g(e, true);
                         return -1;
                     }
                 }
@@ -435,63 +435,63 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     public static void a0(float f, float f2, float f3) {
         View decorView;
-        flb flbVar;
+        glb glbVar;
         LaunchActivity launchActivity = H1;
         if (launchActivity != null && (decorView = launchActivity.getWindow().getDecorView()) != null) {
-            if (Build.VERSION.SDK_INT >= 33 && ((flbVar = launchActivity.A1) == null || ((View) flbVar.a) != decorView)) {
-                launchActivity.A1 = new flb(decorView);
+            if (Build.VERSION.SDK_INT >= 33 && ((glbVar = launchActivity.A1) == null || ((View) glbVar.a) != decorView)) {
+                launchActivity.A1 = new glb(decorView);
             }
-            flb flbVar2 = launchActivity.A1;
-            if (flbVar2 != null) {
-                View view = (View) flbVar2.a;
-                ArrayList arrayList = flbVar2.b;
+            glb glbVar2 = launchActivity.A1;
+            if (glbVar2 != null) {
+                View view = (View) glbVar2.a;
+                ArrayList arrayList = glbVar2.b;
                 if (arrayList.size() < 7) {
-                    float max = (Math.max(Math.max(xze.a(0.0f, 0.0f, f, f2), xze.a(view.getWidth(), 0.0f, f, f2)), Math.max(xze.a(0.0f, view.getHeight(), f, f2), xze.a(view.getWidth(), view.getHeight(), f, f2))) * 2.0f) / (ol.p * 1200.0f);
+                    float max = (Math.max(Math.max(xze.a(0.0f, 0.0f, f, f2), xze.a(view.getWidth(), 0.0f, f, f2)), Math.max(xze.a(0.0f, view.getHeight(), f, f2), xze.a(view.getWidth(), view.getHeight(), f, f2))) * 2.0f) / (pl.p * 1200.0f);
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, max);
-                    elb elbVar = new elb(f, f2, f3);
-                    ofFloat.addUpdateListener(new sk(flbVar2, elbVar, (byte) 29));
-                    ofFloat.addListener(new zi8(flbVar2, elbVar, (byte) 19));
-                    ofFloat.setInterpolator(j63.g);
+                    flb flbVar = new flb(f, f2, f3);
+                    ofFloat.addUpdateListener(new tk(glbVar2, flbVar, (byte) 29));
+                    ofFloat.addListener(new aj8(glbVar2, flbVar, (byte) 19));
+                    ofFloat.setInterpolator(k63.g);
                     ofFloat.setDuration(max * 1000.0f);
-                    arrayList.add(elbVar);
-                    flbVar2.i();
+                    arrayList.add(flbVar);
+                    glbVar2.i();
                     ofFloat.start();
                 }
             }
         }
     }
 
-    public static a66 c0() {
+    public static c66 c0() {
         LaunchActivity launchActivity = H1;
         if (launchActivity != null) {
-            return new a66(launchActivity, true);
+            return new c66(launchActivity, true);
         }
         return null;
     }
 
     public final void A(boolean z) {
-        ji0 ji0Var;
+        ki0 ki0Var;
         int i;
         org.telegram.messenger.a.t();
         org.telegram.messenger.a.m();
         if (!z) {
-            boolean z2 = d21.a;
+            boolean z2 = e21.a;
         }
         org.telegram.messenger.a.a.getClass();
         ((ApplicationLoaderImpl) org.telegram.messenger.a.a).getClass();
-        mi0 e = mi0.e();
+        ni0 e = ni0.e();
         String str = e.a;
         if (str != null && (i = e.b) != 0) {
-            ji0Var = new ji0(str, i, e.c);
+            ki0Var = new ki0(str, i, e.c);
         } else {
-            ji0Var = null;
+            ki0Var = null;
         }
         boolean z3 = this.o1;
         this.o1 = false;
         org.telegram.messenger.a aVar = org.telegram.messenger.a.a;
-        ce7 ce7Var = new ce7(this, z3, ji0Var, (byte) 27);
+        ie7 ie7Var = new ie7(this, z3, ki0Var, (byte) 27);
         ((ApplicationLoaderImpl) aVar).getClass();
-        mi0.e().a(ce7Var, z);
+        ni0.e().a(ie7Var, z);
     }
 
     public final void A0(android.net.Uri r14) {
@@ -499,52 +499,52 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     }
 
     public final void B() {
-        if (this.P == xgc.t0 && this.m1 != null) {
+        if (this.P == ygc.t0 && this.m1 != null) {
             return;
         }
-        gea geaVar = this.m1;
-        if (geaVar != null) {
-            geaVar.a();
+        hea heaVar = this.m1;
+        if (heaVar != null) {
+            heaVar.a();
             this.m1 = null;
         }
-        int i = xgc.t0;
+        int i = ygc.t0;
         this.P = i;
-        gea geaVar2 = new gea(ds7.f(i), this);
-        geaVar2.b(ds7.o3);
-        geaVar2.b(ds7.H2);
-        geaVar2.b(ds7.j0);
-        geaVar2.b(ds7.Z4);
-        geaVar2.b(ds7.T1);
-        geaVar2.b(ds7.M0);
-        geaVar2.b(ds7.R0);
-        geaVar2.b(ds7.c1);
-        geaVar2.b(ds7.P);
-        geaVar2.b(ds7.N0);
-        geaVar2.b(ds7.Y1);
-        geaVar2.b(ds7.Z1);
-        geaVar2.b(ds7.v1);
-        geaVar2.b(ds7.v2);
-        geaVar2.b(ds7.x1);
-        geaVar2.b(ds7.l5);
-        geaVar2.b(ds7.i5);
-        geaVar2.b(ds7.u5);
-        geaVar2.b(ds7.T5);
-        this.m1 = geaVar2;
+        hea heaVar2 = new hea(es7.f(i), this);
+        heaVar2.b(es7.o3);
+        heaVar2.b(es7.H2);
+        heaVar2.b(es7.j0);
+        heaVar2.b(es7.Z4);
+        heaVar2.b(es7.T1);
+        heaVar2.b(es7.M0);
+        heaVar2.b(es7.R0);
+        heaVar2.b(es7.c1);
+        heaVar2.b(es7.P);
+        heaVar2.b(es7.N0);
+        heaVar2.b(es7.Y1);
+        heaVar2.b(es7.Z1);
+        heaVar2.b(es7.v1);
+        heaVar2.b(es7.v2);
+        heaVar2.b(es7.x1);
+        heaVar2.b(es7.l5);
+        heaVar2.b(es7.i5);
+        heaVar2.b(es7.u5);
+        heaVar2.b(es7.T5);
+        this.m1 = heaVar2;
     }
 
-    public final void B0(final int r66, final java.lang.String r67, final java.lang.String r68, final java.lang.String r69, final java.lang.String r70, final java.lang.String r71, final java.lang.String r72, final java.lang.String r73, final java.lang.String r74, final java.lang.String r75, final java.lang.String r76, final java.lang.String r77, final java.lang.String r78, final boolean r79, final java.lang.Integer r80, final java.lang.Long r81, final java.lang.Long r82, final java.lang.Integer r83, final java.lang.String r84, final java.util.HashMap r85, final java.lang.String r86, final java.lang.String r87, final java.lang.String r88, final java.lang.String r89, final org.telegram.tgnet.TLRPC.TL_wallPaper r90, final java.lang.String r91, final java.lang.String r92, final java.lang.String r93, final java.lang.String r94, final boolean r95, final java.lang.String r96, final int r97, final int r98, final java.lang.String r99, final java.lang.String r100, final java.lang.String r101, final java.lang.String r102, final java.lang.String r103, final defpackage.j11 r104, final boolean r105, final int r106, final boolean r107, final int r108, final int r109, final java.lang.String r110, final java.lang.String r111, final boolean r112, final java.lang.String r113, final boolean r114, final boolean r115, final boolean r116, final boolean r117, final boolean r118, final java.lang.String r119, final java.lang.Integer r120, final boolean r121, final byte[] r122) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.B0(int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, java.lang.Integer, java.lang.Long, java.lang.Long, java.lang.Integer, java.lang.String, java.util.HashMap, java.lang.String, java.lang.String, java.lang.String, java.lang.String, org.telegram.tgnet.TLRPC$TL_wallPaper, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, java.lang.String, int, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, j11, boolean, int, boolean, int, int, java.lang.String, java.lang.String, boolean, java.lang.String, boolean, boolean, boolean, boolean, boolean, java.lang.String, java.lang.Integer, boolean, byte[]):void");
+    public final void B0(final int r66, final java.lang.String r67, final java.lang.String r68, final java.lang.String r69, final java.lang.String r70, final java.lang.String r71, final java.lang.String r72, final java.lang.String r73, final java.lang.String r74, final java.lang.String r75, final java.lang.String r76, final java.lang.String r77, final java.lang.String r78, final boolean r79, final java.lang.Integer r80, final java.lang.Long r81, final java.lang.Long r82, final java.lang.Integer r83, final java.lang.String r84, final java.util.HashMap r85, final java.lang.String r86, final java.lang.String r87, final java.lang.String r88, final java.lang.String r89, final org.telegram.tgnet.TLRPC.TL_wallPaper r90, final java.lang.String r91, final java.lang.String r92, final java.lang.String r93, final java.lang.String r94, final boolean r95, final java.lang.String r96, final int r97, final int r98, final java.lang.String r99, final java.lang.String r100, final java.lang.String r101, final java.lang.String r102, final java.lang.String r103, final defpackage.k11 r104, final boolean r105, final int r106, final boolean r107, final int r108, final int r109, final java.lang.String r110, final java.lang.String r111, final boolean r112, final java.lang.String r113, final boolean r114, final boolean r115, final boolean r116, final boolean r117, final boolean r118, final java.lang.String r119, final java.lang.Integer r120, final boolean r121, final byte[] r122) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.B0(int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, java.lang.Integer, java.lang.Long, java.lang.Long, java.lang.Integer, java.lang.String, java.util.HashMap, java.lang.String, java.lang.String, java.lang.String, java.lang.String, org.telegram.tgnet.TLRPC$TL_wallPaper, java.lang.String, java.lang.String, java.lang.String, java.lang.String, boolean, java.lang.String, int, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, k11, boolean, int, boolean, int, int, java.lang.String, java.lang.String, boolean, java.lang.String, boolean, boolean, boolean, boolean, boolean, java.lang.String, java.lang.Integer, boolean, byte[]):void");
     }
 
     public final void C() {
         if (Build.VERSION.SDK_INT >= 24) {
-            du4 du4Var = this.i1;
-            if (du4Var == null && lka.n) {
-                du4Var = du4.a(this, this.v0);
-                this.i1 = du4Var;
+            fu4 fu4Var = this.i1;
+            if (fu4Var == null && mka.n) {
+                fu4Var = fu4.a(this, this.v0);
+                this.i1 = fu4Var;
             }
-            if (du4Var != null && !lka.n) {
-                du4Var.b();
+            if (fu4Var != null && !mka.n) {
+                fu4Var.b();
                 this.i1 = null;
             }
         }
@@ -552,28 +552,28 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     public final void D(int i) {
         K1 = this;
-        Set set = q70.a;
+        Set set = r70.a;
         int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-        if (Math.abs(currentTimeMillis - lka.F) >= 86400) {
-            lka.F = currentTimeMillis;
-            Utilities.f.c(new ge(currentTimeMillis, pe4.k(4), (byte) 5));
+        if (Math.abs(currentTimeMillis - mka.F) >= 86400) {
+            mka.F = currentTimeMillis;
+            Utilities.f.b(new he(currentTimeMillis, qe4.k(4), (byte) 5));
         }
-        if (d21.a) {
+        if (e21.a) {
             int currentTimeMillis2 = (int) (System.currentTimeMillis() / 1000);
-            if (Math.abs(currentTimeMillis2 - lka.G) >= 3600) {
-                lka.G = currentTimeMillis2;
-                Utilities.f.c(new dx0(currentTimeMillis2, (byte) 13));
+            if (Math.abs(currentTimeMillis2 - mka.G) >= 3600) {
+                mka.G = currentTimeMillis2;
+                Utilities.f.b(new ex0(currentTimeMillis2, (byte) 13));
             }
         }
         if ((Build.VERSION.SDK_INT >= 26 && i == 0) || this.w1) {
             return;
         }
-        Utilities.e.d(new ix1(this, i, (byte) 2), 2000L);
+        Utilities.e.c(new jx1(this, i, (byte) 2), 2000L);
     }
 
     public final void D0(int i) {
         this.y0.setInternalNavigationBarColor(i);
-        wy0 O = O();
+        xy0 O = O();
         if (O != null) {
             O.setNavigationBarColor(i);
         }
@@ -583,29 +583,29 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         ViewGroup view;
         int i;
         int indexOfChild = this.y0.indexOfChild(this.s0);
-        et3 et3Var = this.y0;
+        ft3 ft3Var = this.y0;
         if (indexOfChild != -1) {
             view = this.s0;
         } else {
             view = this.p0.getView();
         }
-        int indexOfChild2 = et3Var.indexOfChild(view);
+        int indexOfChild2 = ft3Var.indexOfChild(view);
         if (indexOfChild2 != -1) {
             this.y0.removeViewAt(indexOfChild2);
         }
-        if (ol.P1()) {
+        if (pl.Q1()) {
             getWindow().setSoftInputMode(16);
-            y56 y56Var = new y56(this, this);
-            this.s0 = y56Var;
-            et3 et3Var2 = this.y0;
+            a66 a66Var = new a66(this, this);
+            this.s0 = a66Var;
+            ft3 ft3Var2 = this.y0;
             if (indexOfChild2 != -1) {
-                et3Var2.addView(y56Var, indexOfChild2, sye.c(-1.0f, -1));
+                ft3Var2.addView(a66Var, indexOfChild2, sye.c(-1.0f, -1));
             } else {
-                et3Var2.addView(y56Var, sye.c(-1.0f, -1));
+                ft3Var2.addView(a66Var, sye.c(-1.0f, -1));
             }
-            w91 w91Var = new w91(this, null);
-            this.u0 = w91Var;
-            w91Var.setOccupyStatusBar(false);
+            x91 x91Var = new x91(this, null);
+            this.u0 = x91Var;
+            x91Var.setOccupyStatusBar(false);
             this.u0.W(wtb.r0());
             this.s0.addView(this.u0, sye.w(-1, -1));
             ViewGroup viewGroup = (ViewGroup) this.p0.getView().getParent();
@@ -632,7 +632,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             this.t0.setBackgroundColor(1056964608);
             this.s0.addView(this.t0);
             this.t0.setOnTouchListener(new a7(this, (byte) 9));
-            this.t0.setOnClickListener(new v10((byte) 9));
+            this.t0.setOnClickListener(new w10((byte) 9));
             ActionBarLayout actionBarLayout2 = new ActionBarLayout(this, false);
             this.q0 = actionBarLayout2;
             actionBarLayout2.T0 = true;
@@ -654,15 +654,15 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 viewGroup2.removeView(this.p0.getView());
             }
             this.p0.setFragmentStack(this.e0);
-            et3 et3Var3 = this.y0;
+            ft3 ft3Var3 = this.y0;
             ActionBarLayout actionBarLayout3 = this.p0;
             if (indexOfChild2 != -1) {
-                et3Var3.addView(actionBarLayout3.getView(), indexOfChild2, new ViewGroup.LayoutParams(-1, -1));
+                ft3Var3.addView(actionBarLayout3.getView(), indexOfChild2, new ViewGroup.LayoutParams(-1, -1));
             } else {
-                et3Var3.addView(actionBarLayout3.getView(), new ViewGroup.LayoutParams(-1, -1));
+                ft3Var3.addView(actionBarLayout3.getView(), new ViewGroup.LayoutParams(-1, -1));
             }
         }
-        rse.a(this, lka.s1, false);
+        rse.a(this, mka.s1, false);
     }
 
     @Override
@@ -674,15 +674,15 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         return false;
     }
 
-    public final pd F0(AlertDialog$Builder alertDialog$Builder) {
+    public final qd F0(AlertDialog$Builder alertDialog$Builder) {
         try {
-            pd o = alertDialog$Builder.o();
+            qd o = alertDialog$Builder.o();
             o.setCanceledOnTouchOutside(true);
-            o.setOnDismissListener(new of(this, o, (byte) 10));
+            o.setOnDismissListener(new pf(this, o, (byte) 10));
             this.D0.add(o);
             return o;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
             return null;
         }
     }
@@ -690,8 +690,8 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     public final void G() {
         int i;
         boolean z;
-        if (ol.P1() && this.r0 != null) {
-            Boolean bool = ol.L;
+        if (pl.Q1() && this.r0 != null) {
+            Boolean bool = pl.L;
             int i2 = 0;
             if (bool != null) {
                 boolean booleanValue = bool.booleanValue();
@@ -704,16 +704,16 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     return;
                 }
             }
-            if (!ol.E && (!ol.O1() || getResources().getConfiguration().orientation == 2)) {
+            if (!pl.E && (!pl.P1() || getResources().getConfiguration().orientation == 2)) {
                 this.N0 = false;
                 List<org.telegram.ui.ActionBar.e> fragmentStack = this.p0.getFragmentStack();
                 if (fragmentStack.size() >= 2) {
                     while (1 < fragmentStack.size()) {
                         org.telegram.ui.ActionBar.e eVar = fragmentStack.get(1);
-                        if (eVar instanceof bw1) {
-                            bw1 bw1Var = (bw1) eVar;
-                            bw1Var.m5 = true;
-                            bw1Var.n5 = true;
+                        if (eVar instanceof cw1) {
+                            cw1 cw1Var = (cw1) eVar;
+                            cw1Var.m5 = true;
+                            cw1Var.n5 = true;
                         }
                         eVar.onPause();
                         eVar.onFragmentDestroy();
@@ -721,8 +721,8 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                         fragmentStack.remove(eVar);
                         this.r0.b(-1, eVar);
                     }
-                    f48 f48Var = this.z0;
-                    if (f48Var == null || f48Var.b.getVisibility() != 0) {
+                    g48 g48Var = this.z0;
+                    if (g48Var == null || g48Var.b.getVisibility() != 0) {
                         this.p0.W(true, true);
                         this.r0.W(true, true);
                     }
@@ -734,11 +734,11 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     i = 0;
                 }
                 view.setVisibility(i);
-                w91 w91Var = this.u0;
+                x91 x91Var = this.u0;
                 if (!this.r0.getFragmentStack().isEmpty()) {
                     i2 = 8;
                 }
-                w91Var.setVisibility(i2);
+                x91Var.setVisibility(i2);
                 return;
             }
             this.N0 = true;
@@ -746,10 +746,10 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             if (!fragmentStack2.isEmpty()) {
                 while (fragmentStack2.size() > 0) {
                     org.telegram.ui.ActionBar.e eVar2 = fragmentStack2.get(0);
-                    if (eVar2 instanceof bw1) {
-                        bw1 bw1Var2 = (bw1) eVar2;
-                        bw1Var2.m5 = true;
-                        bw1Var2.n5 = true;
+                    if (eVar2 instanceof cw1) {
+                        cw1 cw1Var2 = (cw1) eVar2;
+                        cw1Var2.m5 = true;
+                        cw1Var2.n5 = true;
                     }
                     eVar2.onPause();
                     eVar2.onFragmentDestroy();
@@ -757,36 +757,36 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     fragmentStack2.remove(eVar2);
                     this.p0.b(-1, eVar2);
                 }
-                f48 f48Var2 = this.z0;
-                if (f48Var2 == null || f48Var2.b.getVisibility() != 0) {
+                g48 g48Var2 = this.z0;
+                if (g48Var2 == null || g48Var2.b.getVisibility() != 0) {
                     this.p0.W(true, true);
                 }
             }
             this.r0.getView().setVisibility(8);
-            w91 w91Var2 = this.u0;
+            x91 x91Var2 = this.u0;
             if (!this.p0.getFragmentStack().isEmpty()) {
                 i2 = 8;
             }
-            w91Var2.setVisibility(i2);
+            x91Var2.setVisibility(i2);
         }
     }
 
     public final void H(boolean z, boolean z2, boolean z3) {
         org.telegram.ui.ActionBar.e eVar;
         int w0;
-        zv1 zv1Var;
+        aw1 aw1Var;
         boolean z4;
         ArrayList arrayList = this.e0;
         boolean z5 = true;
         if (!arrayList.isEmpty()) {
-            eVar = (org.telegram.ui.ActionBar.e) z00.g(1, arrayList);
+            eVar = (org.telegram.ui.ActionBar.e) a10.g(1, arrayList);
         } else {
             eVar = null;
         }
         char c = 2;
         if (eVar != null && (eVar.isRemovingFromStack() || eVar.isInPreviewMode())) {
             if (arrayList.size() > 1) {
-                eVar = (org.telegram.ui.ActionBar.e) z00.g(2, arrayList);
+                eVar = (org.telegram.ui.ActionBar.e) a10.g(2, arrayList);
             } else {
                 eVar = null;
             }
@@ -800,24 +800,24 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 if (eVar.getParentLayout() instanceof ActionBarLayout) {
                     ActionBarLayout actionBarLayout = (ActionBarLayout) eVar.getParentLayout();
                     if (actionBarLayout.v() != null && actionBarLayout.v().getLastSheet() != null) {
-                        xg0 lastSheet = actionBarLayout.v().getLastSheet();
+                        yg0 lastSheet = actionBarLayout.v().getLastSheet();
                         if (lastSheet.s()) {
                             z4 = lastSheet.f();
                         }
                     } else {
-                        ArrayList<xg0> arrayList2 = eVar.sheetsStack;
+                        ArrayList<yg0> arrayList2 = eVar.sheetsStack;
                         if (arrayList2 != null && !arrayList2.isEmpty()) {
-                            xg0 xg0Var = (xg0) z00.g(1, eVar.sheetsStack);
-                            if (xg0Var.s()) {
-                                z4 = xg0Var.f();
+                            yg0 yg0Var = (yg0) a10.g(1, eVar.sheetsStack);
+                            if (yg0Var.s()) {
+                                z4 = yg0Var.f();
                             }
                         }
                     }
                 }
             } else {
-                z4 = lo2.h(wtb.w0(null, wtb.s8, true)) > 0.699999988079071d;
+                z4 = mo2.h(wtb.w0(null, wtb.s8, true)) > 0.699999988079071d;
             }
-            ol.l3(this, z4);
+            pl.m3(this, z4);
         }
         if (Build.VERSION.SDK_INT >= 26 && z3 && (!z || eVar == null || !eVar.isInPreviewMode())) {
             if (eVar != null && z) {
@@ -825,9 +825,9 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             } else {
                 w0 = wtb.w0(null, wtb.a7, true);
             }
-            if (eVar instanceof bw1) {
-                bw1 bw1Var = (bw1) eVar;
-                if (!bw1Var.xc || (bw1Var.w.s != 1 && ((zv1Var = bw1Var.Da) == null || !zv1Var.q))) {
+            if (eVar instanceof cw1) {
+                cw1 cw1Var = (cw1) eVar;
+                if (!cw1Var.xc || (cw1Var.w.s != 1 && ((aw1Var = cw1Var.Da) == null || !aw1Var.q))) {
                     c = 1;
                 }
             } else {
@@ -837,63 +837,63 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 c = 0;
             }
             if (this.p0.v() != null) {
-                v44 v = this.p0.v();
+                w44 v = this.p0.v();
                 if (v.sheetsStack != null) {
                     for (int i = 0; i < v.sheetsStack.size(); i++) {
-                        xg0 xg0Var2 = v.sheetsStack.get(i);
-                        if (xg0Var2.w()) {
-                            w0 = xg0Var2.e(w0);
+                        yg0 yg0Var2 = v.sheetsStack.get(i);
+                        if (yg0Var2.w()) {
+                            w0 = yg0Var2.e(w0);
                             c = 0;
                         }
                     }
                 }
             }
-            Iterator it = ux0.b1.iterator();
+            Iterator it = vx0.b1.iterator();
             while (it.hasNext()) {
-                w0 = ((ux0) it.next()).e(w0);
+                w0 = ((vx0) it.next()).e(w0);
                 c = 0;
             }
             D0(w0);
-            if ((c != 0 || ol.B(w0) < 0.721f) && c != 1) {
+            if ((c != 0 || pl.B(w0) < 0.721f) && c != 1) {
                 z5 = false;
             }
-            ol.i3(this, z5);
+            pl.j3(this, z5);
         }
         if (z2) {
             getWindow().setStatusBarColor(0);
         }
     }
 
-    public final void H0(iv4 iv4Var) {
+    public final void H0(kv4 kv4Var) {
         org.telegram.ui.ActionBar.e eVar;
         ArrayList arrayList = this.f0;
         if (!arrayList.isEmpty()) {
-            eVar = (org.telegram.ui.ActionBar.e) z00.g(1, arrayList);
+            eVar = (org.telegram.ui.ActionBar.e) a10.g(1, arrayList);
         } else {
             ArrayList arrayList2 = this.g0;
             if (!arrayList2.isEmpty()) {
-                eVar = (org.telegram.ui.ActionBar.e) z00.g(1, arrayList2);
+                eVar = (org.telegram.ui.ActionBar.e) a10.g(1, arrayList2);
             } else {
                 ArrayList arrayList3 = this.e0;
                 if (!arrayList3.isEmpty()) {
-                    eVar = (org.telegram.ui.ActionBar.e) z00.g(1, arrayList3);
+                    eVar = (org.telegram.ui.ActionBar.e) a10.g(1, arrayList3);
                 } else {
                     eVar = null;
                 }
             }
         }
-        if (b41.a(eVar)) {
-            iv4Var.a(b41.b0(eVar)).j();
+        if (c41.a(eVar)) {
+            kv4Var.a(c41.b0(eVar)).j();
         }
     }
 
     public final void I(boolean z) {
-        le2 le2Var;
+        me2 me2Var;
         long j;
         boolean z2;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         boolean z3 = false;
-        if (sharedInstance != null && (le2Var = sharedInstance.groupCall) != null) {
+        if (sharedInstance != null && (me2Var = sharedInstance.groupCall) != null) {
             boolean z4 = this.m0;
             TLRPC.InputPeer groupCallPeer = sharedInstance.getGroupCallPeer();
             if (groupCallPeer != null) {
@@ -906,9 +906,9 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     j = -j2;
                 }
             } else {
-                j = xgc.h(this.P).n;
+                j = ygc.h(this.P).n;
             }
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(j);
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var.d.f(j);
             if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted) {
                 z2 = true;
             } else {
@@ -918,7 +918,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 z3 = true;
             }
             this.m0 = z3;
-            if (!z && z4 && !z3 && !z2 && dd5.o5 == null) {
+            if (!z && z4 && !z3 && !z2 && fd5.o5 == null) {
                 M0(38);
                 return;
             }
@@ -931,20 +931,20 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         String str;
         String str2;
         byte b;
-        lf6 lf6Var;
-        if (xgc.h(this.P).o()) {
+        nf6 nf6Var;
+        if (ygc.h(this.P).o()) {
             try {
                 if (!this.H0 && !org.telegram.messenger.a.x) {
-                    String string = yg7.e1().getString("language_showed2", "");
-                    final String str3 = yg7.s1(this.P).t3;
+                    String string = ah7.e1().getString("language_showed2", "");
+                    final String str3 = ah7.s1(this.P).v3;
                     if (string.equals(str3)) {
-                        if (d21.a) {
-                            ue4.b("alert already showed for ".concat(string));
+                        if (e21.a) {
+                            ve4.b("alert already showed for ".concat(string));
                             return;
                         }
                         return;
                     }
-                    final lf6[] lf6VarArr = new lf6[2];
+                    final nf6[] nf6VarArr = new nf6[2];
                     byte b2 = 0;
                     if (str3.contains("-")) {
                         str = str3.split("-")[0];
@@ -962,16 +962,16 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     }
                     int i = 0;
                     while (true) {
-                        if (i < of6.D0().J.size()) {
-                            lf6 lf6Var2 = (lf6) of6.D0().J.get(i);
+                        if (i < qf6.D0().J.size()) {
+                            nf6 nf6Var2 = (nf6) qf6.D0().J.get(i);
                             b = b2;
-                            if (lf6Var2.c.equals("en")) {
-                                lf6VarArr[b] = lf6Var2;
+                            if (nf6Var2.c.equals("en")) {
+                                nf6VarArr[b] = nf6Var2;
                             }
-                            if (lf6Var2.c.replace("_", "-").equals(str3) || lf6Var2.c.equals(str) || lf6Var2.c.equals(str2)) {
-                                lf6VarArr[1] = lf6Var2;
+                            if (nf6Var2.c.replace("_", "-").equals(str3) || nf6Var2.c.equals(str) || nf6Var2.c.equals(str2)) {
+                                nf6VarArr[1] = nf6Var2;
                             }
-                            if (lf6VarArr[b] != null && lf6VarArr[1] != null) {
+                            if (nf6VarArr[b] != null && nf6VarArr[1] != null) {
                                 break;
                             }
                             i++;
@@ -981,16 +981,16 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                             break;
                         }
                     }
-                    lf6 lf6Var3 = lf6VarArr[b];
-                    if (lf6Var3 != null && (lf6Var = lf6VarArr[1]) != null && lf6Var3 != lf6Var) {
-                        if (d21.a) {
-                            ue4.b("show lang alert for " + lf6VarArr[b].b() + " and " + lf6VarArr[1].b());
+                    nf6 nf6Var3 = nf6VarArr[b];
+                    if (nf6Var3 != null && (nf6Var = nf6VarArr[1]) != null && nf6Var3 != nf6Var) {
+                        if (e21.a) {
+                            ve4.b("show lang alert for " + nf6VarArr[b].b() + " and " + nf6VarArr[1].b());
                         }
                         this.I0 = null;
                         this.J0 = null;
                         this.H0 = true;
                         TLRPC.TL_langpack_getStrings tL_langpack_getStrings = new TLRPC.TL_langpack_getStrings();
-                        tL_langpack_getStrings.lang_code = lf6VarArr[1].c();
+                        tL_langpack_getStrings.lang_code = nf6VarArr[1].c();
                         tL_langpack_getStrings.keys.add("English");
                         tL_langpack_getStrings.keys.add("ChooseYourLanguage");
                         tL_langpack_getStrings.keys.add("ChooseYourLanguageOther");
@@ -1019,14 +1019,14 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                             }
                                         }
                                         final LaunchActivity launchActivity = this.b;
-                                        final lf6[] lf6VarArr2 = lf6VarArr;
+                                        final nf6[] nf6VarArr2 = nf6VarArr;
                                         final String str5 = str3;
-                                        ol.d3(new Runnable() {
+                                        pl.e3(new Runnable() {
                                             @Override
                                             public final void run() {
                                                 byte b4 = r5;
                                                 String str6 = str5;
-                                                lf6[] lf6VarArr3 = lf6VarArr2;
+                                                nf6[] nf6VarArr3 = nf6VarArr2;
                                                 HashMap hashMap2 = hashMap;
                                                 LaunchActivity launchActivity2 = launchActivity;
                                                 switch (b4) {
@@ -1034,7 +1034,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str7 = LaunchActivity.C1;
                                                         launchActivity2.I0 = hashMap2;
                                                         if (launchActivity2.J0 != null) {
-                                                            launchActivity2.J0(lf6VarArr3[1], lf6VarArr3[0], str6);
+                                                            launchActivity2.J0(nf6VarArr3[1], nf6VarArr3[0], str6);
                                                             return;
                                                         }
                                                         return;
@@ -1042,7 +1042,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str8 = LaunchActivity.C1;
                                                         launchActivity2.J0 = hashMap2;
                                                         if (launchActivity2.I0 != null) {
-                                                            launchActivity2.J0(lf6VarArr3[1], lf6VarArr3[0], str6);
+                                                            launchActivity2.J0(nf6VarArr3[1], nf6VarArr3[0], str6);
                                                             return;
                                                         }
                                                         return;
@@ -1062,14 +1062,14 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                             }
                                         }
                                         final LaunchActivity launchActivity2 = this.b;
-                                        final lf6[] lf6VarArr3 = lf6VarArr;
+                                        final nf6[] nf6VarArr3 = nf6VarArr;
                                         final String str7 = str3;
-                                        ol.d3(new Runnable() {
+                                        pl.e3(new Runnable() {
                                             @Override
                                             public final void run() {
                                                 byte b4 = r5;
                                                 String str62 = str7;
-                                                lf6[] lf6VarArr32 = lf6VarArr3;
+                                                nf6[] nf6VarArr32 = nf6VarArr3;
                                                 HashMap hashMap22 = hashMap2;
                                                 LaunchActivity launchActivity22 = launchActivity2;
                                                 switch (b4) {
@@ -1077,7 +1077,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str72 = LaunchActivity.C1;
                                                         launchActivity22.I0 = hashMap22;
                                                         if (launchActivity22.J0 != null) {
-                                                            launchActivity22.J0(lf6VarArr32[1], lf6VarArr32[0], str62);
+                                                            launchActivity22.J0(nf6VarArr32[1], nf6VarArr32[0], str62);
                                                             return;
                                                         }
                                                         return;
@@ -1085,7 +1085,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str8 = LaunchActivity.C1;
                                                         launchActivity22.J0 = hashMap22;
                                                         if (launchActivity22.I0 != null) {
-                                                            launchActivity22.J0(lf6VarArr32[1], lf6VarArr32[0], str62);
+                                                            launchActivity22.J0(nf6VarArr32[1], nf6VarArr32[0], str62);
                                                             return;
                                                         }
                                                         return;
@@ -1097,7 +1097,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                             }
                         }, 8);
                         TLRPC.TL_langpack_getStrings tL_langpack_getStrings2 = new TLRPC.TL_langpack_getStrings();
-                        tL_langpack_getStrings2.lang_code = lf6VarArr[b3].c();
+                        tL_langpack_getStrings2.lang_code = nf6VarArr[b3].c();
                         tL_langpack_getStrings2.keys.add("English");
                         tL_langpack_getStrings2.keys.add("ChooseYourLanguage");
                         tL_langpack_getStrings2.keys.add("ChooseYourLanguageOther");
@@ -1125,14 +1125,14 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                             }
                                         }
                                         final LaunchActivity launchActivity = this.b;
-                                        final lf6[] lf6VarArr2 = lf6VarArr;
+                                        final nf6[] nf6VarArr2 = nf6VarArr;
                                         final String str5 = str3;
-                                        ol.d3(new Runnable() {
+                                        pl.e3(new Runnable() {
                                             @Override
                                             public final void run() {
                                                 byte b4 = r5;
                                                 String str62 = str5;
-                                                lf6[] lf6VarArr32 = lf6VarArr2;
+                                                nf6[] nf6VarArr32 = nf6VarArr2;
                                                 HashMap hashMap22 = hashMap;
                                                 LaunchActivity launchActivity22 = launchActivity;
                                                 switch (b4) {
@@ -1140,7 +1140,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str72 = LaunchActivity.C1;
                                                         launchActivity22.I0 = hashMap22;
                                                         if (launchActivity22.J0 != null) {
-                                                            launchActivity22.J0(lf6VarArr32[1], lf6VarArr32[0], str62);
+                                                            launchActivity22.J0(nf6VarArr32[1], nf6VarArr32[0], str62);
                                                             return;
                                                         }
                                                         return;
@@ -1148,7 +1148,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str8 = LaunchActivity.C1;
                                                         launchActivity22.J0 = hashMap22;
                                                         if (launchActivity22.I0 != null) {
-                                                            launchActivity22.J0(lf6VarArr32[1], lf6VarArr32[0], str62);
+                                                            launchActivity22.J0(nf6VarArr32[1], nf6VarArr32[0], str62);
                                                             return;
                                                         }
                                                         return;
@@ -1168,14 +1168,14 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                             }
                                         }
                                         final LaunchActivity launchActivity2 = this.b;
-                                        final lf6[] lf6VarArr3 = lf6VarArr;
+                                        final nf6[] nf6VarArr3 = nf6VarArr;
                                         final String str7 = str3;
-                                        ol.d3(new Runnable() {
+                                        pl.e3(new Runnable() {
                                             @Override
                                             public final void run() {
                                                 byte b4 = r5;
                                                 String str62 = str7;
-                                                lf6[] lf6VarArr32 = lf6VarArr3;
+                                                nf6[] nf6VarArr32 = nf6VarArr3;
                                                 HashMap hashMap22 = hashMap2;
                                                 LaunchActivity launchActivity22 = launchActivity2;
                                                 switch (b4) {
@@ -1183,7 +1183,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str72 = LaunchActivity.C1;
                                                         launchActivity22.I0 = hashMap22;
                                                         if (launchActivity22.J0 != null) {
-                                                            launchActivity22.J0(lf6VarArr32[1], lf6VarArr32[0], str62);
+                                                            launchActivity22.J0(nf6VarArr32[1], nf6VarArr32[0], str62);
                                                             return;
                                                         }
                                                         return;
@@ -1191,7 +1191,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                                         String str8 = LaunchActivity.C1;
                                                         launchActivity22.J0 = hashMap22;
                                                         if (launchActivity22.I0 != null) {
-                                                            launchActivity22.J0(lf6VarArr32[1], lf6VarArr32[0], str62);
+                                                            launchActivity22.J0(nf6VarArr32[1], nf6VarArr32[0], str62);
                                                             return;
                                                         }
                                                         return;
@@ -1205,7 +1205,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     }
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }
@@ -1221,7 +1221,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             ((org.telegram.ui.ActionBar.e) obj).onFragmentDestroy();
         }
         arrayList.clear();
-        if (ol.P1()) {
+        if (pl.Q1()) {
             ArrayList arrayList2 = this.f0;
             int size2 = arrayList2.size();
             int i3 = 0;
@@ -1242,16 +1242,16 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         }
     }
 
-    public final void J0(defpackage.lf6 r18, defpackage.lf6 r19, java.lang.String r20) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.J0(lf6, lf6, java.lang.String):void");
+    public final void J0(defpackage.nf6 r18, defpackage.nf6 r19, java.lang.String r20) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.J0(nf6, nf6, java.lang.String):void");
     }
 
-    public final void K0(boolean z, boolean z2, int i, int i2, bf3 bf3Var) {
+    public final void K0(boolean z, boolean z2, int i, int i2, cf3 cf3Var) {
         if (this.y0 != null && !isFinishing()) {
             if (this.z0 == null) {
-                this.z0 = new f48(this);
+                this.z0 = new g48(this);
             }
-            lka.v = true;
+            mka.v = true;
             int i3 = 0;
             if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
                 SecretMediaViewer.d().c(false, false);
@@ -1260,36 +1260,36 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             } else if (o.F() && o.u().W) {
                 o.u().l(false, true);
             }
-            nhb.w();
-            s87 s87Var = MediaController.y().v0;
-            if (s87Var != null && s87Var.g4()) {
-                MediaController.y().m(true, true, false, false);
+            ohb.w();
+            u87 u87Var = MediaController.z().v0;
+            if (u87Var != null && u87Var.h4()) {
+                MediaController.z().m(true, true, false, false);
             }
             this.z0.show();
-            e48 e48Var = this.z0.b;
+            f48 f48Var = this.z0.b;
             ArrayList arrayList = this.A0;
             arrayList.isEmpty();
-            e48Var.m(z2, i, i2, new nk5(this, bf3Var, (byte) 22));
+            f48Var.m(z2, i, i2, new pk5(this, cf3Var, (byte) 22));
             for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                d48 d48Var = (d48) arrayList.get(i4);
+                e48 e48Var = (e48) arrayList.get(i4);
                 if (z) {
                     arrayList.size();
                 }
-                d48Var.m(z2, i, i2, null);
+                e48Var.m(z2, i, i2, null);
             }
-            lka.A = true;
-            wd wdVar = new wd(this, (byte) 4);
-            this.z0.b.setDelegate(wdVar);
+            mka.A = true;
+            xd xdVar = new xd(this, (byte) 4);
+            this.z0.b.setDelegate(xdVar);
             int size = arrayList.size();
             while (i3 < size) {
                 Object obj = arrayList.get(i3);
                 i3++;
-                ((d48) obj).setDelegate(wdVar);
+                ((e48) obj).setDelegate(xdVar);
             }
             try {
-                eu7.n(xgc.t0).Y();
+                fu7.n(ygc.t0).Y();
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }
@@ -1303,7 +1303,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         if (this.B0 == null) {
             final ?? frameLayout = new FrameLayout(this);
             uub.h(wtb.d6, null, frameLayout);
-            int i2 = ol.m;
+            int i2 = pl.m;
             if (i2 > 0) {
                 View view = new View(this);
                 view.setBackgroundColor(-16777216);
@@ -1316,110 +1316,110 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             linearLayout.addView(imageView, sye.t(-2, -2, 3, 0, 28, 0, 0));
             TextView textView = new TextView(this);
             int i3 = wtb.G6;
-            ig4.w(textView, i3, null, 1, 17.0f);
-            textView.setText(of6.M0(2131746498, null));
+            zt2.t(textView, i3, null, 1, 17.0f);
+            textView.setText(qf6.M0(2131746498, null));
             linearLayout.addView(textView, sye.t(-2, -2, 3, 0, 20, 0, 0));
             TextView textView2 = new TextView(this);
             frameLayout.a = textView2;
             uub.X(textView2, i3, null);
             uub.G(textView2, wtb.J6, null);
             textView2.setTextSize(1, 15.0f);
-            textView2.setMovementMethod(new kl((byte) 0));
+            textView2.setMovementMethod(new ll((byte) 0));
             textView2.setGravity(51);
-            textView2.setLineSpacing(ol.M(2.0f), 1.0f);
+            textView2.setLineSpacing(pl.M(2.0f), 1.0f);
             linearLayout.addView(textView2, sye.t(-1, -2, 3, 0, 15, 0, 15));
             ScrollView scrollView = new ScrollView(this);
             scrollView.setVerticalScrollBarEnabled(false);
             scrollView.setOverScrollMode(2);
             f = 4.0f;
-            scrollView.setPadding(ol.M(24.0f), i2, ol.M(24.0f), ol.M(75.0f));
+            scrollView.setPadding(pl.M(24.0f), i2, pl.M(24.0f), pl.M(75.0f));
             scrollView.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
             frameLayout.addView(scrollView, sye.o(-1, -2));
             TextView textView3 = new TextView(this);
-            textView3.setText(of6.M0(2131751561, null).toUpperCase());
+            textView3.setText(qf6.M0(2131751561, null).toUpperCase());
             textView3.setGravity(17);
-            textView3.setTypeface(ol.o());
+            textView3.setTypeface(pl.o());
             int i4 = wtb.y6;
             uub.X(textView3, i4, null);
             textView3.setTextSize(1, 14.0f);
-            eg0 H0 = wtb.H0(ol.M(3.0f), wtb.w0(null, i4, false));
+            fg0 H0 = wtb.H0(pl.M(3.0f), wtb.w0(null, i4, false));
             qub g = uub.g(i4, 25);
             textView3.setBackground(H0);
             uub.j(textView3, H0, null, g, null);
-            textView3.setPadding(ol.M(20.0f), ol.M(10.0f), ol.M(20.0f), ol.M(10.0f));
+            textView3.setPadding(pl.M(20.0f), pl.M(10.0f), pl.M(20.0f), pl.M(10.0f));
             frameLayout.addView(textView3, sye.d(-2, -2.0f, 83, 16.0f, 0.0f, 16.0f, 16.0f));
             textView3.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view2) {
                     byte b = r2;
-                    lqb lqbVar = frameLayout;
+                    mqb mqbVar = frameLayout;
                     switch (b) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = of6.M0(2131743837, null);
-                            pd pdVar = alertDialog$Builder.a;
-                            pdVar.S = M0;
-                            alertDialog$Builder.j(of6.M0(2131751559, null), new jqb(lqbVar, (byte) 1));
-                            alertDialog$Builder.g(of6.M0(2131753741, null), null);
-                            pdVar.U = of6.M0(2131743616, null);
+                            String M0 = qf6.M0(2131743835, null);
+                            qd qdVar = alertDialog$Builder.a;
+                            qdVar.S = M0;
+                            alertDialog$Builder.j(qf6.M0(2131751559, null), new kqb(mqbVar, (byte) 1));
+                            alertDialog$Builder.g(qf6.M0(2131753741, null), null);
+                            qdVar.U = qf6.M0(2131743614, null);
                             alertDialog$Builder.o();
                             return;
                         default:
-                            if (lqbVar.c.min_age_confirm != 0) {
+                            if (mqbVar.c.min_age_confirm != 0) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = of6.M0(2131743619, null);
-                                pd pdVar2 = alertDialog$Builder2.a;
-                                pdVar2.S = M02;
-                                alertDialog$Builder2.j(of6.M0(2131754291, null), new jqb(lqbVar, (byte) 0));
-                                alertDialog$Builder2.g(of6.M0(2131752562, null), null);
-                                pdVar2.U = of6.a0("TosAgeText", null, 2131743620, of6.G(lqbVar.c.min_age_confirm, "Years", new Object[0]));
+                                String M02 = qf6.M0(2131743617, null);
+                                qd qdVar2 = alertDialog$Builder2.a;
+                                qdVar2.S = M02;
+                                alertDialog$Builder2.j(qf6.M0(2131754291, null), new kqb(mqbVar, (byte) 0));
+                                alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
+                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743618, qf6.G(mqbVar.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 return;
                             }
-                            lqbVar.a();
+                            mqbVar.a();
                             return;
                     }
                 }
             });
             TextView textView4 = new TextView(this);
-            textView4.setText(of6.M0(2131754712, null));
+            textView4.setText(qf6.M0(2131754712, null));
             textView4.setGravity(17);
-            textView4.setTypeface(ol.o());
+            textView4.setTypeface(pl.o());
             textView4.setTextColor(-1);
             textView4.setTextSize(1, 14.0f);
-            int M = ol.M(4.0f);
+            int M = pl.M(4.0f);
             textView4.setBackgroundDrawable(wtb.i0(M, M, M, M, -11491093, -12346402, -12346402));
-            textView4.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
+            textView4.setPadding(pl.M(34.0f), 0, pl.M(34.0f), 0);
             frameLayout.addView(textView4, sye.d(-2, 42.0f, 85, 16.0f, 0.0f, 16.0f, 16.0f));
             textView4.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public final void onClick(View view2) {
                     byte b = r2;
-                    lqb lqbVar = frameLayout;
+                    mqb mqbVar = frameLayout;
                     switch (b) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = of6.M0(2131743837, null);
-                            pd pdVar = alertDialog$Builder.a;
-                            pdVar.S = M0;
-                            alertDialog$Builder.j(of6.M0(2131751559, null), new jqb(lqbVar, (byte) 1));
-                            alertDialog$Builder.g(of6.M0(2131753741, null), null);
-                            pdVar.U = of6.M0(2131743616, null);
+                            String M0 = qf6.M0(2131743835, null);
+                            qd qdVar = alertDialog$Builder.a;
+                            qdVar.S = M0;
+                            alertDialog$Builder.j(qf6.M0(2131751559, null), new kqb(mqbVar, (byte) 1));
+                            alertDialog$Builder.g(qf6.M0(2131753741, null), null);
+                            qdVar.U = qf6.M0(2131743614, null);
                             alertDialog$Builder.o();
                             return;
                         default:
-                            if (lqbVar.c.min_age_confirm != 0) {
+                            if (mqbVar.c.min_age_confirm != 0) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = of6.M0(2131743619, null);
-                                pd pdVar2 = alertDialog$Builder2.a;
-                                pdVar2.S = M02;
-                                alertDialog$Builder2.j(of6.M0(2131754291, null), new jqb(lqbVar, (byte) 0));
-                                alertDialog$Builder2.g(of6.M0(2131752562, null), null);
-                                pdVar2.U = of6.a0("TosAgeText", null, 2131743620, of6.G(lqbVar.c.min_age_confirm, "Years", new Object[0]));
+                                String M02 = qf6.M0(2131743617, null);
+                                qd qdVar2 = alertDialog$Builder2.a;
+                                qdVar2.S = M02;
+                                alertDialog$Builder2.j(qf6.M0(2131754291, null), new kqb(mqbVar, (byte) 0));
+                                alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
+                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743618, qf6.G(mqbVar.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 return;
                             }
-                            lqbVar.a();
+                            mqbVar.a();
                             return;
                     }
                 }
@@ -1427,29 +1427,29 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             View view2 = new View(this);
             uub.h(wtb.d7, null, view2);
             FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, 1);
-            layoutParams.bottomMargin = ol.M(75.0f);
+            layoutParams.bottomMargin = pl.M(75.0f);
             layoutParams.gravity = 80;
             frameLayout.addView(view2, layoutParams);
             this.B0 = frameLayout;
             frameLayout.setAlpha(0.0f);
             this.y0.addView(this.B0, sye.c(-1.0f, -1));
-            this.B0.setDelegate(new n56(this));
+            this.B0.setDelegate(new p56(this));
         } else {
             f = 4.0f;
         }
-        TLRPC.TL_help_termsOfService tL_help_termsOfService2 = xgc.h(i).a0;
+        TLRPC.TL_help_termsOfService tL_help_termsOfService2 = ygc.h(i).a0;
         if (tL_help_termsOfService2 != tL_help_termsOfService && (tL_help_termsOfService2 == null || !tL_help_termsOfService2.id.data.equals(tL_help_termsOfService.id.data))) {
-            xgc.h(i).a0 = tL_help_termsOfService;
-            xgc.h(i).u(false);
+            ygc.h(i).a0 = tL_help_termsOfService;
+            ygc.h(i).u(false);
         }
-        lqb lqbVar = this.B0;
-        if (lqbVar.getVisibility() != 0) {
-            lqbVar.setVisibility(0);
+        mqb mqbVar = this.B0;
+        if (mqbVar.getVisibility() != 0) {
+            mqbVar.setVisibility(0);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_help_termsOfService.text);
-        s87.b(spannableStringBuilder, tL_help_termsOfService.entities, false, false, false, false, 0);
-        int M2 = ol.M(10.0f);
-        int M3 = ol.M(f);
+        u87.b(spannableStringBuilder, tL_help_termsOfService.entities, false, false, false, false, 0);
+        int M2 = pl.M(10.0f);
+        int M3 = pl.M(f);
         int length = spannableStringBuilder.length() - 2;
         for (int i5 = 0; i5 < length; i5++) {
             if (spannableStringBuilder.charAt(i5) == '\n') {
@@ -1457,17 +1457,17 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 if (spannableStringBuilder.charAt(i6) == '-') {
                     int i7 = i5 + 2;
                     if (spannableStringBuilder.charAt(i7) == ' ') {
-                        f21 f21Var = new f21(M2, M3);
+                        g21 g21Var = new g21(M2, M3);
                         spannableStringBuilder.replace(i6, i5 + 3, (CharSequence) "\u0000\u0000");
-                        spannableStringBuilder.setSpan(f21Var, i6, i7, 33);
+                        spannableStringBuilder.setSpan(g21Var, i6, i7, 33);
                     }
                 }
             }
         }
-        lqbVar.a.setText(spannableStringBuilder);
-        lqbVar.c = tL_help_termsOfService;
-        lqbVar.d = i;
-        this.B0.animate().alpha(1.0f).setDuration(150L).setInterpolator(ol.F).setListener(null).start();
+        mqbVar.a.setText(spannableStringBuilder);
+        mqbVar.c = tL_help_termsOfService;
+        mqbVar.d = i;
+        this.B0.animate().alpha(1.0f).setDuration(150L).setInterpolator(pl.F).setListener(null).start();
     }
 
     public final void M0(int i) {
@@ -1475,19 +1475,19 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         if (sharedInstance != null && !this.e0.isEmpty() && sharedInstance.groupCall != null) {
             TLRPC.Chat chat = sharedInstance.getChat();
             org.telegram.ui.ActionBar.e eVar = this.p0.getFragmentStack().get(this.p0.getFragmentStack().size() - 1);
-            if (eVar instanceof en6) {
-                eVar = ((en6) eVar).c0();
+            if (eVar instanceof gn6) {
+                eVar = ((gn6) eVar).c0();
             }
             UndoView undoView = null;
-            if (eVar instanceof bw1) {
-                bw1 bw1Var = (bw1) eVar;
-                if (chat != null && bw1Var.a() == (-chat.id)) {
+            if (eVar instanceof cw1) {
+                cw1 cw1Var = (cw1) eVar;
+                if (chat != null && cw1Var.a() == (-chat.id)) {
                     chat = null;
                 }
-                bw1Var.i6();
-                undoView = bw1Var.N3;
-            } else if (eVar instanceof rl3) {
-                undoView = ((rl3) eVar).w3();
+                cw1Var.i6();
+                undoView = cw1Var.N3;
+            } else if (eVar instanceof sl3) {
+                undoView = ((sl3) eVar).w3();
             } else if (eVar instanceof ProfileActivity) {
                 undoView = ((ProfileActivity) eVar).M;
             }
@@ -1500,20 +1500,20 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         }
     }
 
-    public final qo5 N() {
+    public final so5 N() {
         ActionBarLayout actionBarLayout = this.p0;
         ArrayList arrayList = this.Q;
         if (!arrayList.isEmpty()) {
-            return (qo5) z00.g(1, arrayList);
+            return (so5) a10.g(1, arrayList);
         }
         return actionBarLayout;
     }
 
     public final void N0(int i) {
-        O0(i, new u95((byte) 17));
+        O0(i, new w95((byte) 17));
     }
 
-    public final wy0 O() {
+    public final xy0 O() {
         ActionBarLayout actionBarLayout = this.r0;
         if (actionBarLayout != null && actionBarLayout.getBottomSheetTabs() != null) {
             return this.r0.getBottomSheetTabs();
@@ -1525,15 +1525,15 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         return null;
     }
 
-    public final void O0(int i, vx4 vx4Var) {
-        if (i != xgc.t0 && xgc.q(i)) {
+    public final void O0(int i, xx4 xx4Var) {
+        if (i != ygc.t0 && ygc.q(i)) {
             this.l1 = true;
             ConnectionsManager.getInstance(this.P).setAppPaused(true, false);
-            xgc.t0 = i;
-            xgc.h(0).u(false);
+            ygc.t0 = i;
+            ygc.h(0).u(false);
             B();
-            ds7.e().k(ds7.f4, Integer.valueOf(i));
-            if (ol.P1()) {
+            es7.e().k(es7.f4, Integer.valueOf(i));
+            if (pl.Q1()) {
                 this.q0.Z();
                 this.r0.Z();
                 if (!this.N0) {
@@ -1545,17 +1545,17 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 this.q0.getView().setVisibility(8);
             }
             this.p0.Z();
-            this.p0.b(-3, (en6) vx4Var.j(null));
+            this.p0.b(-3, (gn6) xx4Var.j(null));
             this.p0.W(true, true);
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 this.q0.W(true, true);
                 this.r0.W(true, true);
             }
             if (!org.telegram.messenger.a.x) {
                 ConnectionsManager.getInstance(this.P).setAppPaused(false, false);
             }
-            if (xgc.h(i).a0 != null) {
-                L0(i, xgc.h(i).a0);
+            if (ygc.h(i).a0 != null) {
+                L0(i, ygc.h(i).a0);
             }
             P0();
             this.l1 = false;
@@ -1563,10 +1563,10 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     }
 
     public final org.telegram.ui.ActionBar.e P() {
-        if (rl6.x1(this.P, false).getInt("currentViewNum", 0) != 0) {
-            return new rl6();
+        if (tl6.x1(this.P, false).getInt("currentViewNum", 0) != 0) {
+            return new tl6();
         }
-        return new sv5();
+        return new uv5();
     }
 
     public final void P0() {
@@ -1575,13 +1575,13 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         if (this.p0 != null) {
             int connectionState = ConnectionsManager.getInstance(this.P).getConnectionState();
             this.d0 = connectionState;
-            o36 o36Var = null;
+            q36 q36Var = null;
             if (connectionState == 2) {
                 str = "WaitingForNetwork";
-                i = 2131742850;
+                i = 2131742848;
             } else if (connectionState == 5) {
                 str = "Updating";
-                i = 2131743451;
+                i = 2131743449;
             } else if (connectionState == 4) {
                 str = "ConnectingToProxyWithDots";
                 i = 2131751762;
@@ -1593,14 +1593,14 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 str = null;
             }
             if (connectionState == 1 || connectionState == 4) {
-                o36Var = new o36(this, (byte) 7);
+                q36Var = new q36(this, (byte) 7);
             }
             ActionBarLayout actionBarLayout = this.p0;
             actionBarLayout.N0 = str;
             actionBarLayout.O0 = i;
-            actionBarLayout.P0 = o36Var;
+            actionBarLayout.P0 = q36Var;
             for (int i2 = 0; i2 < actionBarLayout.V0.size(); i2++) {
-                ((org.telegram.ui.ActionBar.e) actionBarLayout.V0.get(i2)).setTitleOverlayText(actionBarLayout.N0, actionBarLayout.O0, o36Var);
+                ((org.telegram.ui.ActionBar.e) actionBarLayout.V0.get(i2)).setTitleOverlayText(actionBarLayout.N0, actionBarLayout.O0, q36Var);
             }
         }
     }
@@ -1609,8 +1609,8 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         return this.e0.size();
     }
 
-    public final boolean V(android.content.Intent r129, boolean r130, boolean r131, boolean r132, defpackage.j11 r133, boolean r134, boolean r135) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.V(android.content.Intent, boolean, boolean, boolean, j11, boolean, boolean):boolean");
+    public final boolean V(android.content.Intent r129, boolean r130, boolean r131, boolean r132, defpackage.k11 r133, boolean r134, boolean r135) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.V(android.content.Intent, boolean, boolean, boolean, k11, boolean, boolean):boolean");
     }
 
     public final void W() {
@@ -1621,12 +1621,12 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         actionMode.finish();
     }
 
-    public final void X(int i, TLRPC.User user, String str, j11 j11Var) {
-        yg7 s1 = yg7.s1(i);
+    public final void X(int i, TLRPC.User user, String str, k11 k11Var) {
+        ah7 s1 = ah7.s1(i);
         TLRPC.TL_contacts_importNoPaidMessagesToken tL_contacts_importNoPaidMessagesToken = new TLRPC.TL_contacts_importNoPaidMessagesToken();
         tL_contacts_importNoPaidMessagesToken.user_id = s1.q1(user);
         tL_contacts_importNoPaidMessagesToken.token = str;
-        ConnectionsManager.getInstance(i).sendRequestTyped(tL_contacts_importNoPaidMessagesToken, new pc((byte) 0), new x75(this, j11Var, s1, i, user));
+        ConnectionsManager.getInstance(i).sendRequestTyped(tL_contacts_importNoPaidMessagesToken, new qc((byte) 0), new z75(this, k11Var, s1, i, user));
     }
 
     public final void Z() {
@@ -1657,57 +1657,57 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final void b(ActionBarLayout actionBarLayout, boolean z) {
-        if (ol.P1() && actionBarLayout == this.q0) {
+        if (pl.Q1() && actionBarLayout == this.q0) {
             this.r0.W(z, z);
             this.p0.W(z, z);
         }
     }
 
     public final void b0() {
-        qo5[] qo5VarArr = {this.p0, this.q0, this.r0};
+        so5[] so5VarArr = {this.p0, this.q0, this.r0};
         for (int i = 0; i < 3; i++) {
-            qo5 qo5Var = qo5VarArr[i];
-            if (qo5Var instanceof ActionBarLayout) {
-                ((ActionBarLayout) qo5Var).C();
+            so5 so5Var = so5VarArr[i];
+            if (so5Var instanceof ActionBarLayout) {
+                ((ActionBarLayout) so5Var).C();
             }
         }
     }
 
     public final boolean d0(boolean z) {
         boolean z2;
-        do4 do4Var = rse.a;
-        if (do4Var != null) {
-            if (do4Var.s) {
+        fo4 fo4Var = rse.a;
+        if (fo4Var != null) {
+            if (fo4Var.s) {
                 if (z) {
-                    do4Var.c(false);
+                    fo4Var.c(false);
                 }
             }
             return false;
         }
-        f48 f48Var = this.z0;
-        if (f48Var != null && f48Var.b.getVisibility() == 0) {
+        g48 g48Var = this.z0;
+        if (g48Var != null && g48Var.b.getVisibility() == 0) {
             if (z) {
                 finish();
                 return false;
             }
         } else {
-            ez0 ez0Var = this.x0;
-            if (ez0Var != null && (z2 = ez0Var.V)) {
+            fz0 fz0Var = this.x0;
+            if (fz0Var != null && (z2 = fz0Var.V)) {
                 if (z && z2) {
-                    ez0Var.a(false);
+                    fz0Var.a(false);
                     return false;
                 }
             } else {
-                pd pdVar = z1a.I;
-                if (pdVar != null) {
+                qd qdVar = a2a.I;
+                if (qdVar != null) {
                     if (z) {
-                        pdVar.dismiss();
-                        z1a.I = null;
+                        qdVar.dismiss();
+                        a2a.I = null;
                         return false;
                     }
-                } else if (oy2.g0 != null && oy2.e().E) {
+                } else if (py2.g0 != null && py2.e().E) {
                     if (z) {
-                        oy2.e().c();
+                        py2.e().c();
                         return false;
                     }
                 } else if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
@@ -1744,73 +1744,73 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     public final void e0() {
         HashSet hashSet;
-        fw3 fw3Var = this.Z0;
-        if (fw3Var != null) {
-            ol.r(fw3Var);
+        gw3 gw3Var = this.Z0;
+        if (gw3Var != null) {
+            pl.r(gw3Var);
             this.Z0 = null;
         }
         if (!this.R) {
             this.R = true;
-            gea geaVar = this.m1;
-            if (geaVar != null) {
-                geaVar.a();
+            hea heaVar = this.m1;
+            if (heaVar != null) {
+                heaVar.a();
                 this.m1 = null;
             }
-            gea geaVar2 = this.n1;
-            if (geaVar2 != null) {
-                geaVar2.a();
+            hea heaVar2 = this.n1;
+            if (heaVar2 != null) {
+                heaVar2.a();
                 this.n1 = null;
             }
-            f56 f56Var = this.p1;
-            if (f56Var != null && (hashSet = fc6.n) != null) {
-                hashSet.remove(f56Var);
+            h56 h56Var = this.p1;
+            if (h56Var != null && (hashSet = hc6.n) != null) {
+                hashSet.remove(h56Var);
             }
         }
     }
 
-    public final void f0(Intent intent, j11 j11Var) {
+    public final void f0(Intent intent, k11 k11Var) {
         super.onNewIntent(intent);
         Z();
         G();
-        V(intent, true, false, false, j11Var, true, false);
+        V(intent, true, false, false, k11Var, true, false);
     }
 
     public final void g0() {
         if (this.Z0 != null) {
-            if (d21.a) {
-                ue4.b("cancel lockRunnable onPasscodePause");
+            if (e21.a) {
+                ve4.b("cancel lockRunnable onPasscodePause");
             }
-            ol.r(this.Z0);
+            pl.r(this.Z0);
             this.Z0 = null;
         }
-        if (lka.q.length() != 0) {
-            lka.z = (int) (SystemClock.elapsedRealtime() / 1000);
-            fw3 fw3Var = new fw3(this, (byte) 21);
-            this.Z0 = fw3Var;
-            if (lka.v) {
-                ol.e3(fw3Var, 1000L);
-                if (d21.a) {
-                    ue4.b("schedule app lock in 1000");
+        if (mka.q.length() != 0) {
+            mka.z = (int) (SystemClock.elapsedRealtime() / 1000);
+            gw3 gw3Var = new gw3(this, (byte) 21);
+            this.Z0 = gw3Var;
+            if (mka.v) {
+                pl.f3(gw3Var, 1000L);
+                if (e21.a) {
+                    ve4.b("schedule app lock in 1000");
                 }
-            } else if (lka.w != 0) {
-                if (d21.a) {
-                    ue4.b("schedule app lock in " + ((lka.w * 1000) + 1000));
+            } else if (mka.w != 0) {
+                if (e21.a) {
+                    ve4.b("schedule app lock in " + ((mka.w * 1000) + 1000));
                 }
-                ol.e3(this.Z0, (lka.w * 1000) + 1000);
+                pl.f3(this.Z0, (mka.w * 1000) + 1000);
             }
         } else {
-            lka.z = 0;
+            mka.z = 0;
         }
-        lka.x();
+        mka.x();
     }
 
     @Override
     public final boolean h(org.telegram.ui.ActionBar.e eVar, ActionBarLayout actionBarLayout) {
         boolean z;
-        if (ol.P1()) {
-            boolean z2 = eVar instanceof rl3;
-            if (!z2 && !(eVar instanceof en6)) {
-                if ((eVar instanceof bw1) && !((bw1) eVar).W7()) {
+        if (pl.Q1()) {
+            boolean z2 = eVar instanceof sl3;
+            if (!z2 && !(eVar instanceof gn6)) {
+                if ((eVar instanceof cw1) && !((cw1) eVar).W7()) {
                     if (!this.N0) {
                         ActionBarLayout actionBarLayout2 = this.r0;
                         if (actionBarLayout != actionBarLayout2) {
@@ -1858,7 +1858,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                         int i = 0;
                         while (true) {
                             if (i < 4) {
-                                if (xgc.h(i).o()) {
+                                if (ygc.h(i).o()) {
                                     break;
                                 }
                                 i++;
@@ -1867,7 +1867,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                 break;
                             }
                         }
-                        if ((eVar instanceof rl6) && i == -1) {
+                        if ((eVar instanceof tl6) && i == -1) {
                             this.u0.setVisibility(0);
                             this.t0.setBackgroundColor(0);
                         } else {
@@ -1883,7 +1883,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 } else {
                     z = false;
                 }
-                if (z && z2 && !((rl3) eVar).J3()) {
+                if (z && z2 && !((sl3) eVar).J3()) {
                     z = false;
                 }
                 if (z) {
@@ -1903,29 +1903,29 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     public final void h0() {
         if (this.Z0 != null) {
-            if (d21.a) {
-                ue4.b("cancel lockRunnable onPasscodeResume");
+            if (e21.a) {
+                ve4.b("cancel lockRunnable onPasscodeResume");
             }
-            ol.r(this.Z0);
+            pl.r(this.Z0);
             this.Z0 = null;
         }
-        if (ol.o2(true)) {
+        if (pl.p2(true)) {
             K0(true, false, -1, -1, null);
         }
-        if (lka.z != 0) {
-            lka.z = 0;
-            lka.x();
-            if (d21.a) {
-                ue4.b("reset lastPauseTime onPasscodeResume");
+        if (mka.z != 0) {
+            mka.z = 0;
+            mka.x();
+            if (e21.a) {
+                ve4.b("reset lastPauseTime onPasscodeResume");
             }
         }
     }
 
     public final void i0() {
-        pd pdVar = this.V0;
-        if (pdVar != null) {
+        qd qdVar = this.V0;
+        if (qdVar != null) {
             try {
-                pdVar.dismiss();
+                qdVar.dismiss();
             } finally {
                 this.V0 = null;
             }
@@ -1959,7 +1959,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final boolean k(ActionBarLayout actionBarLayout) {
-        if (ol.P1()) {
+        if (pl.Q1()) {
             if (actionBarLayout == this.p0 && actionBarLayout.getFragmentStack().size() <= 1 && !this.l1) {
                 e0();
                 finish();
@@ -1984,11 +1984,11 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     public final void k0(TL_account.Password password) {
         String str;
-        rl6 rl6Var = new rl6();
-        o36 o36Var = new o36(this, (byte) 1);
-        rl6Var.G = (byte) 3;
-        rl6Var.a = 12;
-        rl6Var.e0 = o36Var;
+        tl6 tl6Var = new tl6();
+        q36 q36Var = new q36(this, (byte) 1);
+        tl6Var.G = (byte) 3;
+        tl6Var.a = 12;
+        tl6Var.e0 = q36Var;
         if (password != null && (str = password.login_email_pattern) != null) {
             SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(str);
             int indexOf = password.login_email_pattern.indexOf(42);
@@ -1999,29 +1999,29 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 obj.b = indexOf;
                 int i = lastIndexOf + 1;
                 obj.c = i;
-                valueOf.setSpan(new psb(obj, 0), indexOf, i, 0);
+                valueOf.setSpan(new qsb(obj, 0), indexOf, i, 0);
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-            pd pdVar = alertDialog$Builder.a;
-            pdVar.S = valueOf;
-            pdVar.U = of6.M0(2131751158, null);
-            alertDialog$Builder.j(of6.M0(2131752521, null), new x54(this, rl6Var, (byte) 11));
-            np8.y(null, 2131752562, alertDialog$Builder, null);
+            qd qdVar = alertDialog$Builder.a;
+            qdVar.S = valueOf;
+            qdVar.U = qf6.M0(2131751158, null);
+            alertDialog$Builder.j(qf6.M0(2131752521, null), new y54(this, tl6Var, (byte) 11));
+            op8.y(null, 2131752562, alertDialog$Builder, null);
             return;
         }
-        t0(rl6Var);
+        t0(tl6Var);
     }
 
     @Override
-    public final boolean l(org.telegram.ui.ActionBar.ActionBarLayout r13, defpackage.no5 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.l(org.telegram.ui.ActionBar.ActionBarLayout, no5):boolean");
+    public final boolean l(org.telegram.ui.ActionBar.ActionBarLayout r13, defpackage.po5 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.l(org.telegram.ui.ActionBar.ActionBarLayout, po5):boolean");
     }
 
     public final void l0(final long j, final Integer num, final String str, final Integer num2, final byte[] bArr, final Runnable runnable, final int i, final int i2) {
         if (num == null) {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", -j);
-            t0(q5c.G0(this, bundle));
+            t0(r5c.G0(this, bundle));
             if (runnable != null) {
                 runnable.run();
                 return;
@@ -2029,39 +2029,39 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             return;
         }
         TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
-        tL_channels_getMessages.channel = yg7.s1(this.P).h1(-j);
+        tL_channels_getMessages.channel = ah7.s1(this.P).h1(-j);
         tL_channels_getMessages.id.add(num);
         ConnectionsManager.getInstance(this.P).sendRequest(tL_channels_getMessages, new RequestDelegate() {
             @Override
             public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                 String str2 = LaunchActivity.C1;
-                ol.d3(new z36(LaunchActivity.this, tLObject, num, num2, bArr, j, runnable, str, i, i2));
+                pl.e3(new b46(LaunchActivity.this, tLObject, num, num2, bArr, j, runnable, str, i, i2));
             }
         });
     }
 
     public final void m0(int i, long j, TLRPC.TL_error tL_error) {
-        bw1 bw1Var = new bw1(my6.k(j, "user_id"));
-        t0(bw1Var);
-        ol.e3(new ow5(tL_error, bw1Var, yg7.s1(i).X1(Long.valueOf(j))), 300L);
+        cw1 cw1Var = new cw1(x07.k(j, "user_id"));
+        t0(cw1Var);
+        pl.f3(new qw5(tL_error, cw1Var, ah7.s1(i).X1(Long.valueOf(j))), 300L);
     }
 
-    public final void n0(int i, String str, String str2, j11 j11Var) {
-        if (j11Var != null) {
-            j11Var.d();
+    public final void n0(int i, String str, String str2, k11 k11Var) {
+        if (k11Var != null) {
+            k11Var.d();
         }
-        yg7 s1 = yg7.s1(i);
+        ah7 s1 = ah7.s1(i);
         TLRPC.TL_contacts_importContactToken tL_contacts_importContactToken = new TLRPC.TL_contacts_importContactToken();
         tL_contacts_importContactToken.token = str;
-        ConnectionsManager.getInstance(i).sendRequest(tL_contacts_importContactToken, new cv0(this, j11Var, s1, i, str2, (byte) 5));
+        ConnectionsManager.getInstance(i).sendRequest(tL_contacts_importContactToken, new dv0(this, k11Var, s1, i, str2, (byte) 5));
     }
 
-    public final void o0(int i, String str, String str2, j11 j11Var) {
-        if (j11Var != null) {
-            j11Var.d();
+    public final void o0(int i, String str, String str2, k11 k11Var) {
+        if (k11Var != null) {
+            k11Var.d();
         }
-        yg7 s1 = yg7.s1(i);
-        s1.a2().a(str, null, new g56(this, s1, j11Var, i, str2, (byte) 0));
+        ah7 s1 = ah7.s1(i);
+        s1.a2().a(str, null, new i56(this, s1, k11Var, i, str2, (byte) 0));
     }
 
     @Override
@@ -2077,7 +2077,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 aVar.setVisibility(0);
             }
             actionBarLayout.D0 = false;
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 ActionBarLayout actionBarLayout2 = this.r0;
                 org.telegram.ui.ActionBar.a aVar2 = actionBarLayout2.E;
                 if (aVar2 != null) {
@@ -2100,11 +2100,11 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         this.l0 = actionMode;
         try {
             Menu menu = actionMode.getMenu();
-            if (menu != null && !this.p0.q(menu) && ol.P1() && !this.r0.q(menu)) {
+            if (menu != null && !this.p0.q(menu) && pl.Q1() && !this.r0.q(menu)) {
                 this.q0.q(menu);
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
         if (actionMode.getType() != 1) {
             ActionBarLayout actionBarLayout = this.p0;
@@ -2113,7 +2113,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 aVar.setVisibility(8);
             }
             actionBarLayout.D0 = true;
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 ActionBarLayout actionBarLayout2 = this.r0;
                 org.telegram.ui.ActionBar.a aVar2 = actionBarLayout2.E;
                 if (aVar2 != null) {
@@ -2132,30 +2132,30 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final void onActivityResult(int i, int i2, Intent intent) {
-        nb8 currentPeerView;
-        rn2 rn2Var;
+        ob8 currentPeerView;
+        sn2 sn2Var;
         VoIPService sharedInstance;
         boolean z = false;
-        if (lka.q.length() != 0 && lka.z != 0) {
-            lka.z = 0;
-            if (d21.a) {
-                ue4.b("reset lastPauseTime onActivityResult");
+        if (mka.q.length() != 0 && mka.z != 0) {
+            mka.z = 0;
+            if (e21.a) {
+                ve4.b("reset lastPauseTime onActivityResult");
             }
-            xgc.h(this.P).u(false);
+            ygc.h(this.P).u(false);
         }
         if (i == 105) {
             boolean canDrawOverlays = Settings.canDrawOverlays(this);
             org.telegram.messenger.a.G = canDrawOverlays;
             if (canDrawOverlays) {
-                dd5 dd5Var = dd5.o5;
-                if (dd5Var != null) {
-                    dd5Var.E();
+                fd5 fd5Var = fd5.o5;
+                if (fd5Var != null) {
+                    fd5Var.E();
                 }
-                nw9 nw9Var = nw9.Q0;
-                if (nw9Var != null) {
-                    nw9Var.e();
+                ow9 ow9Var = ow9.Q0;
+                if (ow9Var != null) {
+                    ow9Var.e();
                 }
-                ol.e3(new o36(this, (byte) 4), 200L);
+                pl.f3(new q36(this, (byte) 4), 200L);
                 return;
             }
             return;
@@ -2163,12 +2163,12 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         super.onActivityResult(i, i2, intent);
         String str = null;
         if (i >= 22336 && i <= 22399) {
-            h75 h75Var = xue.b;
-            if (h75Var != null && h75Var.e == this && h75Var.f && h75Var.g == i) {
+            j75 j75Var = xue.b;
+            if (j75Var != null && j75Var.e == this && j75Var.f && j75Var.g == i) {
                 if (i2 != -1) {
                     str = "AUTH_CANCELED";
                 }
-                h75Var.c(str);
+                j75Var.c(str);
             }
         } else if (i == 520) {
             if (i2 == -1 && (sharedInstance = VoIPService.getSharedInstance()) != null) {
@@ -2176,24 +2176,24 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 sharedInstance.createCaptureDevice(true);
             }
         } else if (i == 140) {
-            ih6 f = ih6.f(this.P);
+            kh6 f = kh6.f(this.P);
             if (i2 == -1) {
                 z = true;
             }
-            Utilities.d.c(new wgc((byte) 25, f, z));
+            Utilities.d.b(new xgc((byte) 25, f, z));
         } else if (i == 521) {
-            jg2 jg2Var = this.q1;
-            if (jg2Var != null) {
+            kg2 kg2Var = this.q1;
+            if (kg2Var != null) {
                 if (i2 == -1) {
                     z = true;
                 }
-                jg2Var.a(Boolean.valueOf(z));
+                kg2Var.a(Boolean.valueOf(z));
                 this.q1 = null;
             }
         } else {
             ThemeEditorView themeEditorView = ThemeEditorView.p;
-            if (themeEditorView != null && (rn2Var = themeEditorView.m) != null) {
-                rn2Var.v(i, i2, intent);
+            if (themeEditorView != null && (sn2Var = themeEditorView.m) != null) {
+                sn2Var.v(i, i2, intent);
             }
             ActionBarLayout actionBarLayout = this.p0;
             if (actionBarLayout != null && actionBarLayout.getFragmentStack().size() != 0) {
@@ -2215,23 +2215,23 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                                 } else {
                                     currentPeerView.W0();
                                 }
-                                d51 d51Var = currentPeerView.C2;
-                                if (d51Var != null) {
-                                    d51Var.dismiss();
+                                e51 e51Var = currentPeerView.C2;
+                                if (e51Var != null) {
+                                    e51Var.dismiss();
                                 }
                                 currentPeerView.c0(true);
                             }
                         }
                     } else {
                         currentPeerView.l0();
-                        d51 d51Var2 = currentPeerView.C2;
-                        if (d51Var2 != null) {
-                            d51Var2.p1.z0(i, intent, null);
+                        e51 e51Var2 = currentPeerView.C2;
+                        if (e51Var2 != null) {
+                            e51Var2.p1.z0(i, intent, null);
                         }
                     }
                 }
             }
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 ActionBarLayout actionBarLayout2 = this.r0;
                 if (actionBarLayout2 != null && actionBarLayout2.getFragmentStack().size() != 0) {
                     this.r0.getFragmentStack().get(this.r0.getFragmentStack().size() - 1).onActivityResultFragment(i, i2, intent);
@@ -2241,14 +2241,14 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     this.q0.getFragmentStack().get(this.q0.getFragmentStack().size() - 1).onActivityResultFragment(i, i2, intent);
                 }
             }
-            ds7.e().k(ds7.f5, Integer.valueOf(i), Integer.valueOf(i2), intent);
+            es7.e().k(es7.f5, Integer.valueOf(i), Integer.valueOf(i2), intent);
         }
     }
 
     @Override
     public final void onBackPressed() {
         if (d0(true)) {
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 ActionBarLayout actionBarLayout = this.q0;
                 if (actionBarLayout != null && actionBarLayout.getView().getVisibility() == 0) {
                     this.q0.G();
@@ -2277,74 +2277,74 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         int j;
         float f2;
         float f3;
-        ol.v(this, configuration);
+        pl.v(this, configuration);
         this.t1.a();
-        ol.s3(getWindow());
+        pl.t3(getWindow());
         super.onConfigurationChanged(configuration);
-        ee3 b = ee3.b();
+        fe3 b = fe3.b();
         ArrayList arrayList = (ArrayList) b.c;
         LaunchActivity launchActivity = (LaunchActivity) b.f;
-        if (launchActivity == null || !ol.G1(launchActivity)) {
+        if (launchActivity == null || !pl.H1(launchActivity)) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                po4 po4Var = ((rj8) arrayList.get(i2)).e;
-                if (po4Var != null) {
-                    boolean z = po4Var.d;
-                    if (po4Var.j != null && !po4Var.N) {
-                        Activity activity = po4Var.c;
-                        ol.v(activity, activity.getResources().getConfiguration());
-                        zo3.c = null;
-                        zo3.d = null;
+                ro4 ro4Var = ((sj8) arrayList.get(i2)).e;
+                if (ro4Var != null) {
+                    boolean z = ro4Var.d;
+                    if (ro4Var.j != null && !ro4Var.N) {
+                        Activity activity = ro4Var.c;
+                        pl.v(activity, activity.getResources().getConfiguration());
+                        ap3.c = null;
+                        ap3.d = null;
                         if (z) {
-                            po4Var.D = 1.0f;
-                            i = po4Var.A;
-                            j = po4Var.B;
+                            ro4Var.D = 1.0f;
+                            i = ro4Var.A;
+                            j = ro4Var.B;
                         } else {
-                            Point point = ol.q;
-                            po4Var.D = (Math.min(point.x, point.y) - (po4.n() * 2.0f)) / po4Var.i();
-                            i = (int) (po4Var.i() * po4Var.C);
-                            nj8 nj8Var = po4Var.b;
-                            int S = nj8Var.S();
-                            int o0 = nj8Var.o0();
+                            Point point = pl.q;
+                            ro4Var.D = (Math.min(point.x, point.y) - (ro4.n() * 2.0f)) / ro4Var.i();
+                            i = (int) (ro4Var.i() * ro4Var.C);
+                            oj8 oj8Var = ro4Var.b;
+                            int S = oj8Var.S();
+                            int o0 = oj8Var.o0();
                             if (S > 0 && o0 > 0) {
                                 f = o0 / S;
                             } else {
                                 f = 0.5625f;
                             }
-                            j = (int) (((int) (po4.j(f) * f)) * po4Var.C);
+                            j = (int) (((int) (ro4.j(f) * f)) * ro4Var.C);
                         }
-                        if (po4Var.A != i || po4Var.B != j) {
-                            WindowManager.LayoutParams layoutParams = po4Var.f;
-                            po4Var.A = i;
+                        if (ro4Var.A != i || ro4Var.B != j) {
+                            WindowManager.LayoutParams layoutParams = ro4Var.f;
+                            ro4Var.A = i;
                             layoutParams.width = i;
-                            po4Var.B = j;
+                            ro4Var.B = j;
                             layoutParams.height = j;
-                            po4Var.v();
+                            ro4Var.v();
                         }
-                        mva mvaVar = po4Var.G;
-                        mvaVar.b = po4Var.E;
-                        mvaVar.c = true;
-                        mvaVar.m.i = po4.p(f2, po4Var.A);
-                        po4Var.G.h();
-                        mva mvaVar2 = po4Var.H;
-                        mvaVar2.b = po4Var.F;
-                        mvaVar2.c = true;
-                        mvaVar2.m.i = po4.e(f3, po4Var.B);
-                        po4Var.H.h();
+                        nva nvaVar = ro4Var.G;
+                        nvaVar.b = ro4Var.E;
+                        nvaVar.c = true;
+                        nvaVar.m.i = ro4.p(f2, ro4Var.A);
+                        ro4Var.G.h();
+                        nva nvaVar2 = ro4Var.H;
+                        nvaVar2.b = ro4Var.F;
+                        nvaVar2.c = true;
+                        nvaVar2.m.i = ro4.e(f3, ro4Var.B);
+                        ro4Var.H.h();
                     }
                 }
             }
         }
-        ol.Z2();
+        pl.a3();
         Z();
         G();
-        ol.d3(new o36(this, (byte) 5));
-        lx3 lx3Var = lx3.N1;
-        if (lx3Var != null) {
-            lx3Var.W(configuration);
+        pl.e3(new q36(this, (byte) 5));
+        mx3 mx3Var = mx3.N1;
+        if (mx3Var != null) {
+            mx3Var.W(configuration);
         }
-        ao0 ao0Var = ao0.k1;
-        if (ao0Var != null) {
-            ao0Var.W(configuration);
+        bo0 bo0Var = bo0.k1;
+        if (bo0Var != null) {
+            bo0Var.W(configuration);
         }
         Drawable[] drawableArr = PhotoViewer.e9;
         ThemeEditorView themeEditorView = ThemeEditorView.p;
@@ -2360,7 +2360,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     themeEditorView.j.updateViewLayout(themeEditorView.c, themeEditorView.i);
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
         if (wtb.o == 3) {
@@ -2375,30 +2375,30 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final void onDestroy() {
-        du4 du4Var;
+        fu4 fu4Var;
         ArrayList arrayList;
-        z56 z56Var;
-        h75 h75Var = xue.b;
-        if (h75Var != null && h75Var.e == this) {
-            h75Var.c("AUTH_CANCELED");
+        b66 b66Var;
+        j75 j75Var = xue.b;
+        if (j75Var != null && j75Var.e == this) {
+            j75Var.c("AUTH_CANCELED");
             xue.b.e();
         }
-        ee3 b = ee3.b();
+        fe3 b = fe3.b();
         ArrayList arrayList2 = (ArrayList) b.c;
         if (((LaunchActivity) b.f) == this) {
             for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                ((rj8) arrayList2.get(size)).b();
+                ((sj8) arrayList2.get(size)).b();
             }
-            ((tmb) b.e).c();
+            ((umb) b.e).c();
             b.f = null;
             ((ArrayList) b.d).clear();
         }
         int i = 0;
         E1 = false;
         F1--;
-        hk hkVar = this.f1;
-        if (hkVar != null) {
-            unregisterReceiver(hkVar);
+        ik ikVar = this.f1;
+        if (ikVar != null) {
+            unregisterReceiver(ikVar);
             this.f1 = null;
         }
         if (F1 == 0) {
@@ -2415,30 +2415,30 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     runnable.run();
                     d.o1 = null;
                 }
-                a66 a66Var = d.k1;
-                if (a66Var != null) {
-                    a66Var.a();
+                c66 c66Var = d.k1;
+                if (c66Var != null) {
+                    c66Var.a();
                     d.k1 = null;
                 }
-                ds7.f(d.a).n(d, ds7.v);
-                ds7.f(d.a).n(d, ds7.l0);
-                ds7.f(d.a).n(d, ds7.i0);
+                es7.f(d.a).n(d, es7.v);
+                es7.f(d.a).n(d, es7.l0);
+                es7.f(d.a).n(d, es7.i0);
                 d.s = false;
                 d.M = null;
-                fr5 fr5Var = d.h0;
-                if (fr5Var != null) {
-                    fr5Var.a();
+                hr5 hr5Var = d.h0;
+                if (hr5Var != null) {
+                    hr5Var.a();
                     d.h0 = null;
                 }
                 d.j();
-                if (d.b != null && (z56Var = d.d) != null) {
+                if (d.b != null && (b66Var = d.d) != null) {
                     try {
-                        if (z56Var.getParent() != null) {
+                        if (b66Var.getParent() != null) {
                             ((WindowManager) d.b.getSystemService("window")).removeViewImmediate(d.d);
                         }
                         d.d = null;
                     } catch (Exception e) {
-                        ue4.g(e, true);
+                        ve4.g(e, true);
                     }
                 }
                 SecretMediaViewer.w1 = null;
@@ -2446,8 +2446,8 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             if (o.F()) {
                 o.u().q();
             }
-            if (oy2.g0 != null) {
-                oy2 e2 = oy2.e();
+            if (py2.g0 != null) {
+                py2 e2 = py2.e();
                 e2.E = false;
                 e2.l = null;
                 e2.W = null;
@@ -2467,46 +2467,46 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                         }
                         e2.y = null;
                     } catch (Exception e3) {
-                        ue4.g(e3, true);
+                        ve4.g(e3, true);
                     }
-                    oy2.g0 = null;
-                    ds7.e().k(ds7.k1, 8);
+                    py2.g0 = null;
+                    es7.e().k(es7.k1, 8);
                 }
             }
-            dd5 dd5Var = dd5.o5;
-            if (dd5Var != null) {
-                dd5Var.E();
+            fd5 fd5Var = fd5.o5;
+            if (fd5Var != null) {
+                fd5Var.E();
             }
-            nw9 nw9Var = nw9.Q0;
-            if (nw9Var != null) {
-                nw9Var.e();
+            ow9 ow9Var = ow9.Q0;
+            if (ow9Var != null) {
+                ow9Var.e();
             }
             int i2 = wtb.a;
-            lx3 lx3Var = lx3.N1;
-            if (lx3Var != null) {
-                lx3Var.z0();
+            mx3 mx3Var = mx3.N1;
+            if (mx3Var != null) {
+                mx3Var.z0();
             }
             ThemeEditorView themeEditorView = ThemeEditorView.p;
             if (themeEditorView != null) {
                 themeEditorView.a();
             }
-            do4 do4Var = rse.a;
-            if (do4Var != null) {
-                do4Var.e.edit().putFloat("x", (float) do4Var.c.m.i).putFloat("y", (float) do4Var.d.m.i).commit();
+            fo4 fo4Var = rse.a;
+            if (fo4Var != null) {
+                fo4Var.e.edit().putFloat("x", (float) fo4Var.c.m.i).putFloat("y", (float) fo4Var.d.m.i).commit();
             }
             rse.a = null;
-            SparseArray sparseArray = dm.r;
+            SparseArray sparseArray = em.r;
             if (sparseArray != null) {
                 sparseArray.clear();
             }
         }
-        MediaController y = MediaController.y();
-        if (y.K0 == this) {
-            y.K0 = null;
+        MediaController z = MediaController.z();
+        if (z.K0 == this) {
+            z.K0 = null;
         }
-        MediaController y2 = MediaController.y();
-        if (y2.L0 == this.s1) {
-            y2.L0 = null;
+        MediaController z2 = MediaController.z();
+        if (z2.L0 == this.s1) {
+            z2.L0 = null;
         }
         while (true) {
             try {
@@ -2520,7 +2520,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 }
                 i++;
             } catch (Exception e4) {
-                ue4.g(e4, true);
+                ve4.g(e4, true);
             }
         }
         arrayList.clear();
@@ -2529,7 +2529,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 getWindow().getDecorView().getRootView().getViewTreeObserver().removeOnGlobalLayoutListener(this.h0);
             }
         } catch (Exception e5) {
-            ue4.g(e5, true);
+            ve4.g(e5, true);
         }
         int i3 = Build.VERSION.SDK_INT;
         if (i3 >= 34) {
@@ -2539,30 +2539,30 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         } else if (i3 >= 33 && this.j1 != null) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(this.k1);
         }
-        t31.h(this.v0);
+        u31.h(this.v0);
         VideoAds.dropCache();
         J();
         super.onDestroy();
         e0();
-        f54 f54Var = this.e1;
-        if (f54Var != null) {
-            f54Var.g();
+        g54 g54Var = this.e1;
+        if (g54Var != null) {
+            g54Var.g();
         }
-        if (i3 >= 24 && (du4Var = this.i1) != null) {
-            du4Var.b();
+        if (i3 >= 24 && (fu4Var = this.i1) != null) {
+            fu4Var.b();
         }
     }
 
     @Override
     public final boolean onKeyUp(int i, KeyEvent keyEvent) {
-        if (i == 82 && !lka.A) {
+        if (i == 82 && !mka.A) {
             if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
                 return super.onKeyUp(i, keyEvent);
             }
             if (o.F() && o.u().W) {
                 return super.onKeyUp(i, keyEvent);
             }
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 if (this.q0.getView().getVisibility() == 0 && !this.q0.getFragmentStack().isEmpty()) {
                     this.q0.getView().onKeyUp(i, keyEvent);
                 } else if (this.r0.getView().getVisibility() == 0 && !this.r0.getFragmentStack().isEmpty()) {
@@ -2583,7 +2583,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         ActionBarLayout actionBarLayout = this.p0;
         if (actionBarLayout != null) {
             actionBarLayout.K();
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 ActionBarLayout actionBarLayout2 = this.r0;
                 if (actionBarLayout2 != null) {
                     actionBarLayout2.K();
@@ -2598,7 +2598,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final void onMultiWindowModeChanged(boolean z) {
-        ol.E = z;
+        pl.E = z;
         this.t1.a();
         G();
         super.onMultiWindowModeChanged(z);
@@ -2616,42 +2616,42 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     public final void onPause() {
         boolean z;
         VoIPService sharedInstance;
-        po4 po4Var;
-        sj8 sj8Var;
+        ro4 ro4Var;
+        tj8 tj8Var;
         super.onPause();
         G1 = false;
-        b7d.q(true);
-        ee3 b = ee3.b();
+        c7d.q(true);
+        fe3 b = fe3.b();
         ArrayList arrayList = (ArrayList) b.c;
         if (this == ((LaunchActivity) b.f)) {
             b.b = false;
-            tmb tmbVar = (tmb) b.e;
-            LaunchActivity launchActivity = tmbVar.b;
-            if (launchActivity != null && Build.VERSION.SDK_INT >= 31 && tmbVar.f == null && tmbVar.e != null && ol.G1(launchActivity)) {
-                tmbVar.i(tmbVar.e);
+            umb umbVar = (umb) b.e;
+            LaunchActivity launchActivity = umbVar.b;
+            if (launchActivity != null && Build.VERSION.SDK_INT >= 31 && umbVar.f == null && umbVar.e != null && pl.H1(launchActivity)) {
+                umbVar.i(umbVar.e);
             }
             for (int i = 0; i < arrayList.size(); i++) {
-                rj8 rj8Var = (rj8) arrayList.get(i);
-                if (rj8Var.c == 1 && (po4Var = rj8Var.e) != null && !po4Var.g && (sj8Var = po4Var.l) != null && po4Var.n != null && sj8Var.isAvailable()) {
+                sj8 sj8Var = (sj8) arrayList.get(i);
+                if (sj8Var.c == 1 && (ro4Var = sj8Var.e) != null && !ro4Var.g && (tj8Var = ro4Var.l) != null && ro4Var.n != null && tj8Var.isAvailable()) {
                     try {
-                        Bitmap bitmap = po4Var.l.getBitmap();
+                        Bitmap bitmap = ro4Var.l.getBitmap();
                         if (bitmap != null) {
-                            po4Var.n.setImageBitmap(bitmap);
-                            po4Var.n.setVisibility(0);
-                            po4Var.l.setFirstFrameCallback(null);
+                            ro4Var.n.setImageBitmap(bitmap);
+                            ro4Var.n.setVisibility(0);
+                            ro4Var.l.setFirstFrameCallback(null);
                         }
                     } catch (Throwable th) {
-                        ue4.g(th, true);
+                        ve4.g(th, true);
                     }
                 }
             }
         }
-        ds7.e().k(ds7.j1, 4096);
+        es7.e().k(es7.j1, 4096);
         org.telegram.messenger.a.x = true;
-        Utilities.d.c(new dx0(this.P, (byte) 5));
+        Utilities.d.b(new ex0(this.P, (byte) 5));
         g0();
         this.p0.M();
-        if (ol.P1()) {
+        if (pl.Q1()) {
             ActionBarLayout actionBarLayout = this.r0;
             if (actionBarLayout != null) {
                 actionBarLayout.M();
@@ -2661,9 +2661,9 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 actionBarLayout2.M();
             }
         }
-        f48 f48Var = this.z0;
-        if (f48Var != null) {
-            f48Var.b.k();
+        g48 g48Var = this.z0;
+        if (g48Var != null) {
+            g48Var.b.k();
         }
         ArrayList arrayList2 = this.A0;
         int size = arrayList2.size();
@@ -2671,7 +2671,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         while (i2 < size) {
             Object obj = arrayList2.get(i2);
             i2++;
-            ((d48) obj).k();
+            ((e48) obj).k();
         }
         org.telegram.messenger.a aVar = org.telegram.messenger.a.a;
         ConnectionsManager.getInstance(this.P).setAppPaused(true, false);
@@ -2680,59 +2680,59 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             if (r0.k2 != null) {
                 r0.z(false, false);
             } else {
-                llc llcVar = r0.G2;
-                if (llcVar != null && r0.Z2) {
-                    llcVar.r0(ol.G1(r0.E));
+                mlc mlcVar = r0.G2;
+                if (mlcVar != null && r0.Z2) {
+                    mlcVar.r0(pl.H1(r0.E));
                 }
             }
         }
-        nhb nhbVar = nhb.H2;
-        if (nhbVar != null) {
-            nhbVar.u(false);
-            dhb dhbVar = nhbVar.d1;
-            if (dhbVar != null) {
-                dhbVar.f.u();
+        ohb ohbVar = ohb.H2;
+        if (ohbVar != null) {
+            ohbVar.u(false);
+            ehb ehbVar = ohbVar.d1;
+            if (ehbVar != null) {
+                ehbVar.f.u();
             }
-            chb chbVar = nhbVar.Y0;
-            if (chbVar != null) {
-                chbVar.x(0, true);
+            dhb dhbVar = ohbVar.Y0;
+            if (dhbVar != null) {
+                dhbVar.x(0, true);
             }
         }
-        grc.a(this);
-        pqc pqcVar = pqc.m1;
-        if (pqcVar != null) {
-            boolean isInteractive = ((PowerManager) pqcVar.b.getSystemService("power")).isInteractive();
-            boolean canDrawOverlays = Settings.canDrawOverlays(pqcVar.b);
-            if (!canDrawOverlays && !m2f.a(pqcVar.b)) {
+        hrc.a(this);
+        qqc qqcVar = qqc.m1;
+        if (qqcVar != null) {
+            boolean isInteractive = ((PowerManager) qqcVar.b.getSystemService("power")).isInteractive();
+            boolean canDrawOverlays = Settings.canDrawOverlays(qqcVar.b);
+            if (!canDrawOverlays && !m2f.a(qqcVar.b)) {
                 z = false;
             } else {
                 z = true;
             }
-            if (pqcVar.D0 && VoIPService.getSharedInstance() != null && !VoIPService.getSharedInstance().isConverting() && canDrawOverlays) {
-                int measuredHeight = pqc.m1.u0.getMeasuredHeight();
-                pqc pqcVar2 = pqc.m1;
-                grc.f(pqcVar2.b, pqcVar2.a, pqcVar2.u0.getMeasuredWidth(), measuredHeight, 0);
-                WindowInsets windowInsets = pqc.m1.r0;
+            if (qqcVar.D0 && VoIPService.getSharedInstance() != null && !VoIPService.getSharedInstance().isConverting() && canDrawOverlays) {
+                int measuredHeight = qqc.m1.u0.getMeasuredHeight();
+                qqc qqcVar2 = qqc.m1;
+                hrc.f(qqcVar2.b, qqcVar2.a, qqcVar2.u0.getMeasuredWidth(), measuredHeight, 0);
+                WindowInsets windowInsets = qqc.m1.r0;
                 if (windowInsets != null) {
-                    grc.W = windowInsets.getSystemWindowInsetTop();
-                    pqc.m1.r0.getSystemWindowInsetBottom();
+                    hrc.W = windowInsets.getSystemWindowInsetTop();
+                    qqc.m1.r0.getSystemWindowInsetBottom();
                 }
             }
-            if (pqcVar.n0 && ((!z || !isInteractive) && (sharedInstance = VoIPService.getSharedInstance()) != null)) {
+            if (qqcVar.n0 && ((!z || !isInteractive) && (sharedInstance = VoIPService.getSharedInstance()) != null)) {
                 sharedInstance.setVideoState(false, 1);
             }
-            if (grc.d() != null) {
-                grc.d().e();
+            if (hrc.d() != null) {
+                hrc.d().e();
             }
-        } else if (grc.d() != null) {
-            grc.d().e();
+        } else if (hrc.d() != null) {
+            hrc.d().e();
         }
-        HashMap hashMap = dva.n;
+        HashMap hashMap = eva.n;
         if (hashMap != null) {
-            for (dva dvaVar : hashMap.values()) {
-                cva cvaVar = dvaVar.f;
-                if (cvaVar != null) {
-                    cvaVar.b = true;
+            for (eva evaVar : hashMap.values()) {
+                dva dvaVar = evaVar.f;
+                if (dvaVar != null) {
+                    dvaVar.b = true;
                 }
             }
         }
@@ -2745,14 +2745,14 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final boolean onPictureInPictureRequested() {
-        ((tmb) ee3.b().e).g();
+        ((umb) fe3.b().e).g();
         return super.onPictureInPictureRequested();
     }
 
     @Override
     public final void onPictureInPictureUiStateChanged(PictureInPictureUiState pictureInPictureUiState) {
         super.onPictureInPictureUiStateChanged(pictureInPictureUiState);
-        ((tmb) ee3.b().e).f(pictureInPictureUiState);
+        ((umb) fe3.b().e).f(pictureInPictureUiState);
     }
 
     @Override
@@ -2766,7 +2766,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         if (this.p0.getFragmentStack().size() != 0) {
             this.p0.getFragmentStack().get(this.p0.getFragmentStack().size() - 1).onRequestPermissionsResultFragment(i, strArr, iArr);
         }
-        if (ol.P1()) {
+        if (pl.Q1()) {
             if (this.r0.getFragmentStack().size() != 0) {
                 this.r0.getFragmentStack().get(this.r0.getFragmentStack().size() - 1).onRequestPermissionsResultFragment(i, strArr, iArr);
             }
@@ -2774,116 +2774,116 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 this.q0.getFragmentStack().get(this.q0.getFragmentStack().size() - 1).onRequestPermissionsResultFragment(i, strArr, iArr);
             }
         }
-        pqc.h(iArr, i);
-        nhb nhbVar = nhb.H2;
-        if (nhbVar != null) {
-            w73 w73Var = nhbVar.a;
-            Activity activity = nhbVar.b;
+        qqc.h(iArr, i);
+        ohb ohbVar = ohb.H2;
+        if (ohbVar != null) {
+            x73 x73Var = ohbVar.a;
+            Activity activity = ohbVar.b;
             if (iArr != null && iArr.length == 1 && iArr[0] == 0) {
                 z = true;
             } else {
                 z = false;
             }
             if (i == 111) {
-                nhbVar.t2 = !z;
-                if (z && nhbVar.g0 == 0) {
-                    nhbVar.B0.setCameraThumb(null);
+                ohbVar.t2 = !z;
+                if (z && ohbVar.g0 == 0) {
+                    ohbVar.B0.setCameraThumb(null);
                     if (CameraController.getInstance().isCameraInitied()) {
-                        nhbVar.q();
+                        ohbVar.q();
                     } else {
-                        CameraController.getInstance().initCamera(new wfb(nhbVar, (byte) 0));
+                        CameraController.getInstance().initCamera(new xfb(ohbVar, (byte) 0));
                     }
                 }
             } else if (i == 114) {
                 if (z) {
-                    MediaController.Q();
-                    nhbVar.d(true);
+                    MediaController.R();
+                    ohbVar.d(true);
                 } else {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, w73Var, activity);
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, x73Var, activity);
                     int i2 = wtb.L5;
                     alertDialog$Builder.l(2131624121, 72, wtb.w0(null, i2, false), null);
                     alertDialog$Builder.m(i2, null);
-                    SpannableStringBuilder T2 = ol.T2(of6.M0(2131747013, null));
-                    pd pdVar = alertDialog$Builder.a;
-                    pdVar.U = T2;
-                    alertDialog$Builder.j(of6.M0(2131747014, null), new dgb(nhbVar, (byte) 1));
-                    alertDialog$Builder.g(of6.M0(2131751729, null), null);
-                    pdVar.show();
+                    SpannableStringBuilder U2 = pl.U2(qf6.M0(2131747013, null));
+                    qd qdVar = alertDialog$Builder.a;
+                    qdVar.U = U2;
+                    alertDialog$Builder.j(qf6.M0(2131747014, null), new dgb(ohbVar, (byte) 1));
+                    alertDialog$Builder.g(qf6.M0(2131751729, null), null);
+                    qdVar.show();
                 }
             } else if (i == 112) {
                 if (!z) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, w73Var, activity);
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, x73Var, activity);
                     int i3 = wtb.L5;
                     alertDialog$Builder2.l(2131624119, 72, wtb.w0(null, i3, false), null);
                     alertDialog$Builder2.m(i3, null);
-                    SpannableStringBuilder T22 = ol.T2(of6.M0(2131747023, null));
-                    pd pdVar2 = alertDialog$Builder2.a;
-                    pdVar2.U = T22;
-                    alertDialog$Builder2.j(of6.M0(2131747014, null), new dgb(nhbVar, (byte) 3));
-                    alertDialog$Builder2.g(of6.M0(2131751729, null), null);
-                    pdVar2.show();
+                    SpannableStringBuilder U22 = pl.U2(qf6.M0(2131747023, null));
+                    qd qdVar2 = alertDialog$Builder2.a;
+                    qdVar2.U = U22;
+                    alertDialog$Builder2.j(qf6.M0(2131747014, null), new dgb(ohbVar, (byte) 3));
+                    alertDialog$Builder2.g(qf6.M0(2131751729, null), null);
+                    qdVar2.show();
                 }
             } else if (i == 115) {
                 if (!z) {
-                    AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, w73Var, activity);
+                    AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, x73Var, activity);
                     int i4 = wtb.L5;
                     alertDialog$Builder3.l(2131624121, 72, wtb.w0(null, i4, false), null);
                     alertDialog$Builder3.m(i4, null);
-                    SpannableStringBuilder T23 = ol.T2(of6.M0(2131747027, null));
-                    pd pdVar3 = alertDialog$Builder3.a;
-                    pdVar3.U = T23;
-                    alertDialog$Builder3.j(of6.M0(2131747014, null), new dgb(nhbVar, (byte) 6));
-                    alertDialog$Builder3.g(of6.M0(2131751729, null), null);
-                    pdVar3.show();
+                    SpannableStringBuilder U23 = pl.U2(qf6.M0(2131747027, null));
+                    qd qdVar3 = alertDialog$Builder3.a;
+                    qdVar3.U = U23;
+                    alertDialog$Builder3.j(qf6.M0(2131747014, null), new dgb(ohbVar, (byte) 6));
+                    alertDialog$Builder3.g(qf6.M0(2131751729, null), null);
+                    qdVar3.show();
                 } else {
-                    en3 en3Var = nhbVar.z2;
-                    if (en3Var != null) {
-                        en3Var.run();
+                    fn3 fn3Var = ohbVar.z2;
+                    if (fn3Var != null) {
+                        fn3Var.run();
                     }
                 }
-                nhbVar.z2 = null;
+                ohbVar.z2 = null;
             }
         }
-        ds7.e().k(ds7.g5, Integer.valueOf(i), strArr, iArr);
+        es7.e().k(es7.g5, Integer.valueOf(i), strArr, iArr);
         SparseIntArray sparseIntArray = this.b1;
         if (sparseIntArray.get(i, -1) >= 0) {
             int i5 = sparseIntArray.get(i, -1);
             sparseIntArray.delete(i);
-            ds7.e().k(ds7.r5, Integer.valueOf(i5));
+            es7.e().k(es7.r5, Integer.valueOf(i5));
         }
-        ds7.e().k(ds7.s5, Integer.valueOf(i), strArr, iArr);
+        es7.e().k(es7.s5, Integer.valueOf(i), strArr, iArr);
     }
 
     @Override
     public final void onResume() {
-        wf9 wf9Var;
+        xf9 xf9Var;
         int i;
         boolean z;
         LaunchActivity launchActivity;
         super.onResume();
-        b7d.q(false);
+        c7d.q(false);
         G1 = true;
-        ee3 b = ee3.b();
+        fe3 b = fe3.b();
         ArrayList arrayList = (ArrayList) b.c;
         ArrayList arrayList2 = (ArrayList) b.d;
         if (this == ((LaunchActivity) b.f)) {
             b.b = true;
-            tmb tmbVar = (tmb) b.e;
-            if (tmbVar.f != null && (launchActivity = tmbVar.b) != null && !ol.G1(launchActivity)) {
-                tmbVar.d();
+            umb umbVar = (umb) b.e;
+            if (umbVar.f != null && (launchActivity = umbVar.b) != null && !pl.H1(launchActivity)) {
+                umbVar.d();
             }
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                rj8 rj8Var = (rj8) arrayList.get(i2);
-                po4 po4Var = rj8Var.e;
-                if (po4Var != null && rj8Var.c == 1 && po4Var.h && !po4Var.N) {
-                    if (!po4Var.d && po4Var.b.B() && Settings.canDrawOverlays(po4Var.c)) {
+                sj8 sj8Var = (sj8) arrayList.get(i2);
+                ro4 ro4Var = sj8Var.e;
+                if (ro4Var != null && sj8Var.c == 1 && ro4Var.h && !ro4Var.N) {
+                    if (!ro4Var.d && ro4Var.b.B() && Settings.canDrawOverlays(ro4Var.c)) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    if (z != po4Var.g) {
-                        po4Var.m();
-                        po4Var.a();
+                    if (z != ro4Var.g) {
+                        ro4Var.m();
+                        ro4Var.a();
                     }
                 }
             }
@@ -2903,49 +2903,49 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         if (wtb.o == 3) {
             wtb.E(false);
         }
-        ih6[] ih6VarArr = ih6.P;
+        kh6[] kh6VarArr = kh6.P;
         int i4 = 0;
         while (true) {
             if (i4 >= 4) {
                 break;
             }
-            if (xgc.h(i4).o() && !ih6.f(i4).J.isEmpty()) {
-                ih6.q();
+            if (ygc.h(i4).o() && !kh6.f(i4).J.isEmpty()) {
+                kh6.q();
                 break;
             }
             i4++;
         }
         I(true);
-        ds7.e().k(ds7.k1, 4096);
-        MediaController y = MediaController.y();
+        es7.e().k(es7.k1, 4096);
+        MediaController z2 = MediaController.z();
         ViewGroup view = this.p0.getView();
         this.s1 = view;
-        y.L0 = view;
+        z2.L0 = view;
         org.telegram.messenger.a.x = false;
-        yg7.s1(this.P).g5(null);
+        ah7.s1(this.P).i5(null);
         I0();
-        Utilities.d.c(new go3((byte) 21));
+        Utilities.d.b(new ho3((byte) 21));
         D(0);
-        hx4 hx4Var = hx4.n;
-        if (hx4Var != null) {
-            pz0 pz0Var = hx4Var.l;
-            if (hx4Var.e) {
-                ol.r(hx4Var.k);
-                if (!hx4Var.i && pz0Var.a < 0) {
+        jx4 jx4Var = jx4.n;
+        if (jx4Var != null) {
+            qz0 qz0Var = jx4Var.l;
+            if (jx4Var.e) {
+                pl.r(jx4Var.k);
+                if (!jx4Var.i && qz0Var.a < 0) {
                     i = 0;
                 } else {
                     i = 1;
                 }
-                pz0Var.a = -1L;
-                hx4Var.i = false;
-                hx4Var.d(i, 0);
+                qz0Var.a = -1L;
+                jx4Var.i = false;
+                jx4Var.d(i, 0);
             }
         }
         h0();
-        f48 f48Var = this.z0;
-        if (f48Var != null && f48Var.b.getVisibility() == 0) {
+        g48 g48Var = this.z0;
+        if (g48Var != null && g48Var.b.getVisibility() == 0) {
             this.p0.l();
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 ActionBarLayout actionBarLayout = this.r0;
                 if (actionBarLayout != null) {
                     actionBarLayout.l();
@@ -2962,11 +2962,11 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             while (i5 < size2) {
                 Object obj2 = arrayList4.get(i5);
                 i5++;
-                ((d48) obj2).l();
+                ((e48) obj2).l();
             }
         } else {
             this.p0.N();
-            if (ol.P1()) {
+            if (pl.Q1()) {
                 ActionBarLayout actionBarLayout3 = this.r0;
                 if (actionBarLayout3 != null) {
                     actionBarLayout3.N();
@@ -2981,34 +2981,34 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         P0();
         if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
             PhotoViewer r0 = PhotoViewer.r0();
-            ci8 ci8Var = r0.f0;
-            if (ci8Var != null) {
-                ci8Var.invalidate();
-                ol.e3(new mi7(r0, 0, (byte) 7), 100L);
+            di8 di8Var = r0.f0;
+            if (di8Var != null) {
+                di8Var.invalidate();
+                pl.f3(new oi7(r0, 0, (byte) 7), 100L);
             }
-            llc llcVar = r0.G2;
-            if (llcVar != null) {
-                llcVar.o0(llcVar.S() + 1);
+            mlc mlcVar = r0.G2;
+            if (mlcVar != null) {
+                mlcVar.o0(mlcVar.S() + 1);
                 if (r0.Z2) {
                     r0.G2.r0(true);
                 }
             }
-            jh8 jh8Var = r0.M1;
-            if (jh8Var != null && (wf9Var = jh8Var.Q0.d) != null) {
-                wf9Var.postRunnable(wf9Var.x);
+            kh8 kh8Var = r0.M1;
+            if (kh8Var != null && (xf9Var = kh8Var.Q0.d) != null) {
+                xf9Var.postRunnable(xf9Var.x);
             }
         }
-        nhb nhbVar = nhb.H2;
-        if (nhbVar != null) {
-            nhbVar.P();
+        ohb ohbVar = ohb.H2;
+        if (ohbVar != null) {
+            ohbVar.P();
         }
-        if (xgc.h(xgc.t0).a0 != null) {
-            int i6 = xgc.t0;
-            L0(i6, xgc.h(i6).a0);
+        if (ygc.h(ygc.t0).a0 != null) {
+            int i6 = ygc.t0;
+            L0(i6, ygc.h(i6).a0);
         } else {
-            TLRPC.TL_help_appUpdate tL_help_appUpdate = lka.e1;
+            TLRPC.TL_help_appUpdate tL_help_appUpdate = mka.e1;
             if (tL_help_appUpdate != null && tL_help_appUpdate.can_not_skip) {
-                int i7 = xgc.t0;
+                int i7 = ygc.t0;
                 if (this.C0 == null) {
                     ?? frameLayout = new FrameLayout(this);
                     GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
@@ -3016,22 +3016,22 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     frameLayout.x = new GradientDrawable(orientation, new int[]{wtb.w0(null, i8, false), 0});
                     frameLayout.y = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{wtb.w0(null, i8, false), 0});
                     uub.h(i8, null, frameLayout);
-                    int i9 = (int) (ol.m / ol.p);
+                    int i9 = (int) (pl.m / pl.p);
                     FrameLayout frameLayout2 = new FrameLayout(this);
-                    frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(-1, ol.M(176.0f) + ol.m));
+                    frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(-1, pl.M(176.0f) + pl.m));
                     ?? imageView = new ImageView(this);
                     imageView.f(2131624169, 108, 108, null);
                     imageView.d();
                     imageView.getAnimatedDrawable().G(1);
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
-                    imageView.setPadding(0, 0, 0, ol.M(14.0f));
+                    imageView.setPadding(0, 0, 0, pl.M(14.0f));
                     frameLayout2.addView((View) imageView, sye.d(-2, -2.0f, 17, 0.0f, i9, 0.0f, 0.0f));
-                    imageView.setOnClickListener(new ol0(frameLayout));
+                    imageView.setOnClickListener(new pl0(frameLayout));
                     FrameLayout frameLayout3 = new FrameLayout(this);
                     ScrollView scrollView = new ScrollView(this);
                     frameLayout.f = scrollView;
-                    ol.v3(scrollView, wtb.w0(null, wtb.s8, false));
-                    scrollView.setPadding(0, ol.M(16.0f), 0, ol.M(16.0f));
+                    pl.w3(scrollView, wtb.w0(null, wtb.s8, false));
+                    scrollView.setPadding(0, pl.M(16.0f), 0, pl.M(16.0f));
                     scrollView.setClipToPadding(false);
                     frameLayout.addView(scrollView, sye.d(-1, -1.0f, 51, 27.0f, i9 + 178, 27.0f, 130.0f));
                     scrollView.addView(frameLayout3);
@@ -3040,127 +3040,127 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     uub.X(textView, i10, null);
                     textView.setTextSize(1, 20.0f);
                     textView.setGravity(49);
-                    textView.setTypeface(ol.o());
-                    textView.setText(of6.M0(2131743457, null));
+                    textView.setTypeface(pl.o());
+                    textView.setText(qf6.M0(2131743455, null));
                     frameLayout3.addView(textView, sye.e(-2, -2, 49));
                     TextView textView2 = new TextView(this);
                     frameLayout.a = textView2;
                     uub.X(textView2, i10, null);
                     uub.G(textView2, wtb.J6, null);
                     textView2.setTextSize(1, 15.0f);
-                    textView2.setMovementMethod(new kl((byte) 0));
+                    textView2.setMovementMethod(new ll((byte) 0));
                     textView2.setGravity(49);
-                    textView2.setLineSpacing(ol.M(2.0f), 1.0f);
+                    textView2.setLineSpacing(pl.M(2.0f), 1.0f);
                     frameLayout3.addView(textView2, sye.d(-2, -2.0f, 51, 0.0f, 44.0f, 0.0f, 0.0f));
-                    gd gdVar = new gd(this, (byte) 3);
-                    frameLayout.d = gdVar;
-                    gdVar.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
-                    gdVar.setBackgroundDrawable(ntb.f(wtb.Fi, 4.0f));
-                    gdVar.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
-                    frameLayout.addView(gdVar, sye.d(-2, 46.0f, 81, 0.0f, 0.0f, 0.0f, 45.0f));
-                    gdVar.setOnClickListener(new ol0(frameLayout, this));
+                    hd hdVar = new hd(this, (byte) 3);
+                    frameLayout.d = hdVar;
+                    hdVar.setPadding(pl.M(34.0f), 0, pl.M(34.0f), 0);
+                    hdVar.setBackgroundDrawable(otb.f(wtb.Fi, 4.0f));
+                    hdVar.setPadding(pl.M(34.0f), 0, pl.M(34.0f), 0);
+                    frameLayout.addView(hdVar, sye.d(-2, 46.0f, 81, 0.0f, 0.0f, 0.0f, 45.0f));
+                    hdVar.setOnClickListener(new pl0(frameLayout, this));
                     TextView textView3 = new TextView(this);
                     frameLayout.b = textView3;
                     textView3.setGravity(17);
-                    textView3.setTypeface(ol.o());
+                    textView3.setTypeface(pl.o());
                     textView3.setTextColor(-1);
                     textView3.setTextSize(1, 14.0f);
-                    gdVar.addView(textView3, sye.e(-2, -2, 17));
-                    gd gdVar2 = new gd((byte) 4, this, (Object) frameLayout);
-                    frameLayout.c = gdVar2;
-                    gdVar2.setWillNotDraw(false);
-                    gdVar2.setAlpha(0.0f);
-                    gdVar2.setScaleX(0.1f);
-                    gdVar2.setScaleY(0.1f);
-                    gdVar2.setVisibility(4);
-                    p79 p79Var = new p79(gdVar2);
-                    frameLayout.e = p79Var;
-                    p79Var.d(null, true, false);
-                    p79Var.o = -1;
-                    gdVar.addView(gdVar2, sye.e(36, 36, 17));
+                    hdVar.addView(textView3, sye.e(-2, -2, 17));
+                    hd hdVar2 = new hd((byte) 4, this, (Object) frameLayout);
+                    frameLayout.c = hdVar2;
+                    hdVar2.setWillNotDraw(false);
+                    hdVar2.setAlpha(0.0f);
+                    hdVar2.setScaleX(0.1f);
+                    hdVar2.setScaleY(0.1f);
+                    hdVar2.setVisibility(4);
+                    q79 q79Var = new q79(hdVar2);
+                    frameLayout.e = q79Var;
+                    q79Var.d(null, true, false);
+                    q79Var.o = -1;
+                    hdVar.addView(hdVar2, sye.e(36, 36, 17));
                     this.C0 = frameLayout;
                     this.y0.addView((View) frameLayout, sye.c(-1.0f, -1));
                 }
-                pl0 pl0Var = this.C0;
-                pl0Var.w = 0;
-                pl0Var.n = tL_help_appUpdate;
-                pl0Var.s = i7;
+                ql0 ql0Var = this.C0;
+                ql0Var.w = 0;
+                ql0Var.n = tL_help_appUpdate;
+                ql0Var.s = i7;
                 TLRPC.Document document = tL_help_appUpdate.document;
                 if (document instanceof TLRPC.TL_document) {
-                    pl0Var.r = pe4.s(null, document);
+                    ql0Var.r = qe4.s(null, document);
                 }
-                if (pl0Var.getVisibility() != 0) {
-                    pl0Var.setVisibility(0);
+                if (ql0Var.getVisibility() != 0) {
+                    ql0Var.setVisibility(0);
                 }
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_help_appUpdate.text);
-                s87.b(spannableStringBuilder, tL_help_appUpdate.entities, false, false, false, false, 0);
-                pl0Var.a.setText(spannableStringBuilder);
-                boolean z2 = tL_help_appUpdate.document instanceof TLRPC.TL_document;
-                TextView textView4 = pl0Var.b;
-                if (z2) {
-                    textView4.setText(of6.M0(2131743463, null).concat(String.format(Locale.US, " (%1$s)", ol.j0(tL_help_appUpdate.document.size, false, false))));
+                u87.b(spannableStringBuilder, tL_help_appUpdate.entities, false, false, false, false, 0);
+                ql0Var.a.setText(spannableStringBuilder);
+                boolean z3 = tL_help_appUpdate.document instanceof TLRPC.TL_document;
+                TextView textView4 = ql0Var.b;
+                if (z3) {
+                    textView4.setText(qf6.M0(2131743461, null).concat(String.format(Locale.US, " (%1$s)", pl.j0(tL_help_appUpdate.document.size, false, false))));
                 } else {
-                    textView4.setText(of6.M0(2131743463, null));
+                    textView4.setText(qf6.M0(2131743461, null));
                 }
-                ds7.f(pl0Var.s).b(pl0Var, ds7.Y1);
-                ds7.f(pl0Var.s).b(pl0Var, ds7.Z1);
-                ds7.f(pl0Var.s).b(pl0Var, ds7.X1);
+                es7.f(ql0Var.s).b(ql0Var, es7.Y1);
+                es7.f(ql0Var.s).b(ql0Var, es7.Z1);
+                es7.f(ql0Var.s).b(ql0Var, es7.X1);
                 org.telegram.messenger.a.t();
             }
         }
         A(false);
         org.telegram.messenger.a.G = Settings.canDrawOverlays(this);
-        grc.a(this);
-        pqc pqcVar = pqc.m1;
-        if (pqcVar != null) {
-            if (grc.d() != null) {
-                grc.b();
+        hrc.a(this);
+        qqc qqcVar = qqc.m1;
+        if (qqcVar != null) {
+            if (hrc.d() != null) {
+                hrc.b();
             }
             VoIPService sharedInstance = VoIPService.getSharedInstance();
             if (sharedInstance != null) {
                 if (sharedInstance.getVideoState(false) == 1) {
                     sharedInstance.setVideoState(false, 2);
                 }
-                pqcVar.y();
+                qqcVar.y();
             } else if (VoIPService.getSharedState() == null) {
-                pqcVar.u0.b();
+                qqcVar.u0.b();
             }
-            pqcVar.J0 = ((KeyguardManager) pqcVar.b.getSystemService("keyguard")).inKeyguardRestrictedInputMode();
-            if (grc.d() != null) {
-                grc.d().getClass();
+            qqcVar.J0 = ((KeyguardManager) qqcVar.b.getSystemService("keyguard")).inKeyguardRestrictedInputMode();
+            if (hrc.d() != null) {
+                hrc.d().getClass();
                 VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                 if (sharedInstance2 != null && sharedInstance2.getVideoState(false) == 1) {
                     sharedInstance2.setVideoState(false, 2);
                 }
             }
-        } else if (grc.d() != null) {
-            grc.d().getClass();
+        } else if (hrc.d() != null) {
+            hrc.d().getClass();
             VoIPService sharedInstance3 = VoIPService.getSharedInstance();
             if (sharedInstance3 != null && sharedInstance3.getVideoState(false) == 1) {
                 sharedInstance3.setVideoState(false, 2);
             }
         }
         Z();
-        HashMap hashMap = dva.n;
+        HashMap hashMap = eva.n;
         if (hashMap != null) {
-            for (dva dvaVar : hashMap.values()) {
-                cva cvaVar = dvaVar.f;
-                if (cvaVar != null) {
-                    cvaVar.b = false;
+            for (eva evaVar : hashMap.values()) {
+                dva dvaVar = evaVar.f;
+                if (dvaVar != null) {
+                    dvaVar.b = false;
                 }
             }
         }
         org.telegram.messenger.a aVar = org.telegram.messenger.a.a;
-        kt ktVar = J1;
-        if (ktVar != null) {
-            ktVar.run();
+        lt ltVar = J1;
+        if (ltVar != null) {
+            ltVar.run();
             J1 = null;
         }
-        yg7 s1 = yg7.s1(this.P);
-        if (!s1.v3.contains("SETUP_LOGIN_EMAIL") && !s1.v3.contains("SETUP_LOGIN_EMAIL_NOSKIP")) {
+        ah7 s1 = ah7.s1(this.P);
+        if (!s1.x3.contains("SETUP_LOGIN_EMAIL") && !s1.x3.contains("SETUP_LOGIN_EMAIL_NOSKIP")) {
             return;
         }
-        Utilities.d.c(new se7(yg7.s1(this.P), (byte) 9));
+        Utilities.d.b(new oe7(ah7.s1(this.P), (byte) 10));
     }
 
     @Override
@@ -3175,46 +3175,46 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final void onStop() {
-        po4 po4Var;
+        ro4 ro4Var;
         super.onStop();
-        h75 h75Var = xue.b;
-        if (h75Var != null && h75Var.e == this && Build.VERSION.SDK_INT < 30) {
-            h75 h75Var2 = xue.b;
-            if (!h75Var2.f) {
-                h75Var2.c("AUTH_CANCELED");
+        j75 j75Var = xue.b;
+        if (j75Var != null && j75Var.e == this && Build.VERSION.SDK_INT < 30) {
+            j75 j75Var2 = xue.b;
+            if (!j75Var2.f) {
+                j75Var2.c("AUTH_CANCELED");
                 xue.b.e();
             }
         }
         this.r1 = false;
-        ee3 b = ee3.b();
+        fe3 b = fe3.b();
         ArrayList arrayList = (ArrayList) b.c;
         if (this == ((LaunchActivity) b.f)) {
             b.a = false;
-            ((tmb) b.e).getClass();
+            ((umb) b.e).getClass();
             for (int i = 0; i < arrayList.size(); i++) {
-                rj8 rj8Var = (rj8) arrayList.get(i);
-                byte b2 = rj8Var.c;
-                nj8 nj8Var = rj8Var.a;
-                if (b2 == 1 && (po4Var = rj8Var.e) != null && !po4Var.g && nj8Var.x0()) {
-                    nj8Var.b();
-                    rj8Var.e();
+                sj8 sj8Var = (sj8) arrayList.get(i);
+                byte b2 = sj8Var.c;
+                oj8 oj8Var = sj8Var.a;
+                if (b2 == 1 && (ro4Var = sj8Var.e) != null && !ro4Var.g && oj8Var.x0()) {
+                    oj8Var.b();
+                    sj8Var.e();
                 }
             }
         }
         if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
             PhotoViewer.r0().g1();
         }
-        k11.z(this);
+        l11.z(this);
         org.telegram.messenger.a.y = true;
-        le5.k(this);
-        dd5 dd5Var = dd5.o5;
-        if (dd5Var != null) {
-            dd5Var.h1();
+        ne5.k(this);
+        fd5 fd5Var = fd5.o5;
+        if (fd5Var != null) {
+            fd5Var.h1();
         }
-        nw9 nw9Var = nw9.Q0;
-        if (nw9Var != null) {
-            nw9Var.I0 = true;
-            nw9Var.v();
+        ow9 ow9Var = ow9.Q0;
+        if (ow9Var != null) {
+            ow9Var.I0 = true;
+            ow9Var.v();
         }
     }
 
@@ -3226,7 +3226,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final void onUserLeaveHint() {
-        ((tmb) ee3.b().e).g();
+        ((umb) fe3.b().e).g();
         ArrayList arrayList = this.a1;
         int size = arrayList.size();
         int i = 0;
@@ -3238,7 +3238,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         ActionBarLayout actionBarLayout = this.p0;
         if (actionBarLayout != null) {
             if (!actionBarLayout.V0.isEmpty()) {
-                ((org.telegram.ui.ActionBar.e) cq1.m(1, actionBarLayout.V0)).onUserLeaveHint();
+                ((org.telegram.ui.ActionBar.e) dq1.n(1, actionBarLayout.V0)).onUserLeaveHint();
             }
             k6 k6Var = actionBarLayout.H;
             if (k6Var != null) {
@@ -3250,12 +3250,12 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
     public final void p0(long[] jArr, boolean z) {
         boolean z2;
         ArrayList arrayList;
-        ecb a;
+        fcb a;
         long[] jArr2 = jArr;
         int i = 0;
         while (true) {
             if (i < jArr2.length) {
-                TLRPC.User X1 = yg7.s1(this.P).X1(Long.valueOf(jArr2[i]));
+                TLRPC.User X1 = ah7.s1(this.P).X1(Long.valueOf(jArr2[i]));
                 if (X1 != null && !X1.stories_hidden) {
                     z2 = false;
                     break;
@@ -3268,7 +3268,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         }
         org.telegram.ui.ActionBar.e Q = Q();
         if (Q != null) {
-            wbb O1 = yg7.s1(this.P).O1();
+            xbb O1 = ah7.s1(this.P).O1();
             if (z2) {
                 arrayList = O1.h;
             } else {
@@ -3281,7 +3281,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             if (!z3) {
                 ArrayList arrayList5 = new ArrayList();
                 for (int i2 = 0; i2 < jArr2.length; i2++) {
-                    TLRPC.User X12 = yg7.s1(this.P).X1(Long.valueOf(jArr2[i2]));
+                    TLRPC.User X12 = ah7.s1(this.P).X1(Long.valueOf(jArr2[i2]));
                     if (X12 == null || !X12.stories_hidden) {
                         arrayList5.add(Long.valueOf(jArr2[i2]));
                     }
@@ -3307,9 +3307,9 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 }
             }
             if (!arrayList4.isEmpty() && z) {
-                yg7 s1 = yg7.s1(this.P);
+                ah7 s1 = ah7.s1(this.P);
                 int[] iArr = {arrayList4.size()};
-                ow5 ow5Var = new ow5(this, iArr, jArr2, (byte) 7);
+                qw5 qw5Var = new qw5(this, iArr, jArr2, (byte) 7);
                 for (int i5 = 0; i5 < arrayList4.size(); i5++) {
                     long longValue = ((Long) arrayList4.get(i5)).longValue();
                     TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
@@ -3318,46 +3318,46 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     if (j1 instanceof TLRPC.TL_inputPeerEmpty) {
                         iArr[0] = iArr[0] - 1;
                     } else {
-                        ConnectionsManager.getInstance(this.P).sendRequest(tL_stories_getPeerStories, new rc7(s1, longValue, ow5Var, (byte) 3));
+                        ConnectionsManager.getInstance(this.P).sendRequest(tL_stories_getPeerStories, new qc7(s1, longValue, qw5Var, (byte) 3));
                     }
                 }
                 return;
             }
-            long e = xgc.h(this.P).e();
+            long e = ygc.h(this.P).e();
             for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                long n = uh3.n(((TL_stories.PeerStories) arrayList2.get(i6)).peer);
+                long n = vh3.n(((TL_stories.PeerStories) arrayList2.get(i6)).peer);
                 if (n != e && !arrayList3.contains(Long.valueOf(n)) && O1.K(n)) {
                     arrayList3.add(Long.valueOf(n));
                 }
             }
             if (!arrayList3.isEmpty()) {
-                if (Q instanceof rl3) {
+                if (Q instanceof sl3) {
                     try {
-                        a = ecb.a(((rl3) Q).F0.h);
+                        a = fcb.a(((sl3) Q).F0.h);
                     } catch (Exception unused) {
                     }
-                    ecb ecbVar = a;
+                    fcb fcbVar = a;
                     Q.getOrCreateStoryViewer().z();
-                    Q.getOrCreateStoryViewer().K(this, null, arrayList3, 0, null, null, ecbVar, false);
+                    Q.getOrCreateStoryViewer().K(this, null, arrayList3, 0, null, null, fcbVar, false);
                 }
                 a = null;
-                ecb ecbVar2 = a;
+                fcb fcbVar2 = a;
                 Q.getOrCreateStoryViewer().z();
-                Q.getOrCreateStoryViewer().K(this, null, arrayList3, 0, null, null, ecbVar2, false);
+                Q.getOrCreateStoryViewer().K(this, null, arrayList3, 0, null, null, fcbVar2, false);
             }
         }
     }
 
     public final void q0(final int i, final long j, final boolean z) {
         TL_stories.StoryItem storyItem;
-        pbb pbbVar;
-        pbb z2;
-        s87 f;
-        s87 f2;
+        qbb qbbVar;
+        qbb z2;
+        u87 f;
+        u87 f2;
         TL_stories.StoryItem storyItem2;
-        wbb O1 = yg7.s1(this.P).O1();
+        xbb O1 = ah7.s1(this.P).O1();
         TL_stories.PeerStories x = O1.x(j);
-        ecb ecbVar = null;
+        fcb fcbVar = null;
         if (x != null) {
             int i2 = 0;
             while (true) {
@@ -3376,20 +3376,20 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 storyItem2.dialogId = j;
                 org.telegram.ui.ActionBar.e Q = Q();
                 if (Q != null) {
-                    if (Q instanceof rl3) {
+                    if (Q instanceof sl3) {
                         try {
-                            ecbVar = ecb.a(((rl3) Q).F0.h);
+                            fcbVar = fcb.a(((sl3) Q).F0.h);
                         } catch (Exception unused) {
                         }
                     }
-                    ecb ecbVar2 = ecbVar;
+                    fcb fcbVar2 = fcbVar;
                     Q.getOrCreateStoryViewer().z();
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(Long.valueOf(storyItem2.dialogId));
                     if (z) {
                         Q.getOrCreateStoryViewer().w1 = true;
                     }
-                    Q.getOrCreateStoryViewer().K(this, storyItem2, arrayList, 0, null, x, ecbVar2, false);
+                    Q.getOrCreateStoryViewer().K(this, storyItem2, arrayList, 0, null, x, fcbVar2, false);
                     return;
                 }
                 return;
@@ -3399,7 +3399,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             storyItem = null;
         }
         if (storyItem == null) {
-            pbb z3 = O1.z(0, -1, j, true);
+            qbb z3 = O1.z(0, -1, j, true);
             if (z3 != null && (f2 = z3.f(i)) != null) {
                 storyItem = f2.l;
             } else {
@@ -3407,48 +3407,48 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
             }
             if (storyItem == null && (z2 = O1.z(1, -1, j, true)) != null && (f = z2.f(i)) != null) {
                 storyItem = f.l;
-                pbbVar = z2;
+                qbbVar = z2;
             } else {
-                pbbVar = z3;
+                qbbVar = z3;
             }
-            if (storyItem != null && pbbVar != null) {
+            if (storyItem != null && qbbVar != null) {
                 storyItem.dialogId = j;
                 org.telegram.ui.ActionBar.e Q2 = Q();
                 if (Q2 == null) {
                     return;
                 }
-                if (Q2 instanceof rl3) {
+                if (Q2 instanceof sl3) {
                     try {
-                        ecbVar = ecb.a(((rl3) Q2).F0.h);
+                        fcbVar = fcb.a(((sl3) Q2).F0.h);
                     } catch (Exception unused2) {
                     }
                 }
-                ecb ecbVar3 = ecbVar;
+                fcb fcbVar3 = fcbVar;
                 Q2.getOrCreateStoryViewer().z();
                 ArrayList arrayList2 = new ArrayList();
                 arrayList2.add(Long.valueOf(storyItem.dialogId));
                 if (z) {
                     Q2.getOrCreateStoryViewer().w1 = true;
                 }
-                Q2.getOrCreateStoryViewer().K(this, storyItem, arrayList2, 0, pbbVar, null, ecbVar3, false);
+                Q2.getOrCreateStoryViewer().K(this, storyItem, arrayList2, 0, qbbVar, null, fcbVar3, false);
                 return;
             }
         }
         TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-        tL_stories_getStoriesByID.peer = yg7.s1(this.P).j1(j);
+        tL_stories_getStoriesByID.peer = ah7.s1(this.P).j1(j);
         tL_stories_getStoriesByID.id.add(Integer.valueOf(i));
         ConnectionsManager.getInstance(this.P).sendRequest(tL_stories_getStoriesByID, new RequestDelegate() {
             @Override
             public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                 String str = LaunchActivity.C1;
-                ol.d3(new kp3(LaunchActivity.this, tLObject, i, j, z));
+                pl.e3(new lp3(LaunchActivity.this, tLObject, i, j, z));
             }
         });
     }
 
     @Override
-    public final boolean r(defpackage.rl3 r49, java.util.ArrayList r50, final java.lang.CharSequence r51, boolean r52, boolean r53, int r54, final int r55, defpackage.q5c r56) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.r(rl3, java.util.ArrayList, java.lang.CharSequence, boolean, boolean, int, int, q5c):boolean");
+    public final boolean r(defpackage.sl3 r49, java.util.ArrayList r50, final java.lang.CharSequence r51, boolean r52, boolean r53, int r54, final int r55, defpackage.r5c r56) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.r(sl3, java.util.ArrayList, java.lang.CharSequence, boolean, boolean, int, int, r5c):boolean");
     }
 
     public final void r0(TLRPC.TL_theme tL_theme, TLRPC.TL_wallPaper tL_wallPaper, vtb vtbVar) {
@@ -3470,15 +3470,15 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
 
     @Override
     public final void setRequestedOrientation(int i) {
-        ol.g = -10;
-        ol.h = -10;
-        ol.i = null;
+        pl.g = -10;
+        pl.h = -10;
+        pl.i = null;
         super.setRequestedOrientation(i);
     }
 
     @Override
-    public final boolean t(defpackage.rl3 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.t(rl3):boolean");
+    public final boolean t(defpackage.sl3 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.t(sl3):boolean");
     }
 
     public final void t0(org.telegram.ui.ActionBar.e eVar) {
@@ -3494,9 +3494,9 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         while (true) {
             ArrayList arrayList = this.D0;
             if (i < arrayList.size()) {
-                if (arrayList.get(i) instanceof ux0) {
-                    ux0 ux0Var = (ux0) arrayList.get(i);
-                    if (ux0Var.isShowing() && ux0Var.J == j) {
+                if (arrayList.get(i) instanceof vx0) {
+                    vx0 vx0Var = (vx0) arrayList.get(i);
+                    if (vx0Var.isShowing() && vx0Var.J == j) {
                         return;
                     }
                 }
@@ -3510,7 +3510,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                         }
                     }
                 }
-                v44 v = this.p0.v();
+                w44 v = this.p0.v();
                 if (v != null && v.sheetsStack != null) {
                     for (int i3 = 0; i3 < v.sheetsStack.size(); i3++) {
                         if (v.sheetsStack.get(i3).s()) {
@@ -3518,40 +3518,40 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                         }
                     }
                 }
-                f56 f56Var = new f56(this, (byte) 0);
-                TLRPC.User X1 = yg7.s1(this.P).X1(Long.valueOf(j));
+                h56 h56Var = new h56(this, (byte) 0);
+                TLRPC.User X1 = ah7.s1(this.P).X1(Long.valueOf(j));
                 if (X1 != null) {
-                    f56Var.a(X1);
+                    h56Var.a(X1);
                     return;
                 } else {
-                    oj7.a0(this.P).a.c(new kg2(this, j, f56Var, (byte) 27));
+                    pj7.a0(this.P).a.b(new lg2(this, j, h56Var, (byte) 27));
                     return;
                 }
             }
         }
     }
 
-    public final void w0(Long l, nk5 nk5Var, j11 j11Var, ld2 ld2Var) {
-        yh1 G0 = yg7.s1(this.P).G0();
-        if (j11Var != null) {
-            j11Var.d();
+    public final void w0(Long l, pk5 pk5Var, k11 k11Var, md2 md2Var) {
+        zh1 G0 = ah7.s1(this.P).G0();
+        if (k11Var != null) {
+            k11Var.d();
         }
-        G0.a(l.longValue(), new f85(this, j11Var, nk5Var, G0, l, ld2Var, (byte) 2));
+        G0.a(l.longValue(), new h85(this, k11Var, pk5Var, G0, l, md2Var, (byte) 2));
     }
 
-    public final void x0(final int i, final String str, final String str2, final String str3, final String str4, final String str5, final String str6, final String str7, final String str8, final String str9, final String str10, final String str11, final String str12, final boolean z, final Integer num, final Long l, final Long l2, final Integer num2, final String str13, final HashMap hashMap, final String str14, final String str15, final String str16, final String str17, final TLRPC.TL_wallPaper tL_wallPaper, final String str18, final String str19, final String str20, final String str21, final boolean z2, final String str22, final int i2, final int i3, final String str23, final String str24, final String str25, String str26, final String str27, final j11 j11Var, final boolean z3, final int i4, final int i5, final int i6, final boolean z4, final String str28, final TLRPC.User user, final nk5 nk5Var, final boolean z5, final boolean z6, final boolean z7, final boolean z8, final boolean z9, final boolean z10, final boolean z11, final String str29, final boolean z12) {
+    public final void x0(final int i, final String str, final String str2, final String str3, final String str4, final String str5, final String str6, final String str7, final String str8, final String str9, final String str10, final String str11, final String str12, final boolean z, final Integer num, final Long l, final Long l2, final Integer num2, final String str13, final HashMap hashMap, final String str14, final String str15, final String str16, final String str17, final TLRPC.TL_wallPaper tL_wallPaper, final String str18, final String str19, final String str20, final String str21, final boolean z2, final String str22, final int i2, final int i3, final String str23, final String str24, final String str25, String str26, final String str27, final k11 k11Var, final boolean z3, final int i4, final int i5, final int i6, final boolean z4, final String str28, final TLRPC.User user, final pk5 pk5Var, final boolean z5, final boolean z6, final boolean z7, final boolean z8, final boolean z9, final boolean z10, final boolean z11, final String str29, final boolean z12) {
         TLRPC.TL_messages_getBotApp tL_messages_getBotApp = new TLRPC.TL_messages_getBotApp();
         TLRPC.TL_inputBotAppShortName tL_inputBotAppShortName = new TLRPC.TL_inputBotAppShortName();
-        tL_inputBotAppShortName.bot_id = yg7.s1(i).q1(user);
+        tL_inputBotAppShortName.bot_id = ah7.s1(i).q1(user);
         tL_inputBotAppShortName.short_name = str26;
         tL_messages_getBotApp.app = tL_inputBotAppShortName;
         ConnectionsManager.getInstance(i).sendRequest(tL_messages_getBotApp, new RequestDelegate() {
             @Override
             public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                 String str30 = LaunchActivity.C1;
-                final j11 j11Var2 = j11Var;
-                if (j11Var2 != null) {
-                    j11Var2.b();
+                final k11 k11Var2 = k11Var;
+                if (k11Var2 != null) {
+                    k11Var2.b();
                 }
                 final LaunchActivity launchActivity = LaunchActivity.this;
                 final int i7 = i;
@@ -3605,7 +3605,7 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                     final String str57 = str29;
                     final boolean z23 = z12;
                     final int i12 = z19 ? 1 : 0;
-                    ol.d3(new Runnable() {
+                    pl.e3(new Runnable() {
                         @Override
                         public final void run() {
                             String str58 = LaunchActivity.C1;
@@ -3642,29 +3642,29 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                             boolean z25 = z18;
                             String str80 = str52;
                             boolean z26 = i12;
-                            launchActivity2.B0(i13, str59, str60, str61, str62, str63, str64, str65, str66, str67, str68, str69, str70, z24, num5, l5, l6, num6, str71, hashMap3, str72, str73, str74, str75, tL_wallPaper3, str76, str77, str78, str79, z25, str80, z26 ? 1 : 0, i8, str53, str54, str55, null, null, j11Var2, z13, i9, false, i10, i11, null, null, z20, str56, z14, z15, z16, z21, z22, str57, null, z23, null);
+                            launchActivity2.B0(i13, str59, str60, str61, str62, str63, str64, str65, str66, str67, str68, str69, str70, z24, num5, l5, l6, num6, str71, hashMap3, str72, str73, str74, str75, tL_wallPaper3, str76, str77, str78, str79, z25, str80, z26 ? 1 : 0, i8, str53, str54, str55, null, null, k11Var2, z13, i9, false, i10, i11, null, null, z20, str56, z14, z15, z16, z21, z22, str57, null, z23, null);
                         }
                     });
                     return;
                 }
                 final TLRPC.TL_messages_botApp tL_messages_botApp = (TLRPC.TL_messages_botApp) tLObject;
-                final nk5 nk5Var2 = nk5Var;
+                final pk5 pk5Var2 = pk5Var;
                 final TLRPC.User user2 = user;
                 final String str58 = str27;
                 final boolean z24 = z6;
                 final boolean z25 = z5;
-                ol.d3(new Runnable() {
+                pl.e3(new Runnable() {
                     @Override
                     public final void run() {
                         e eVar;
                         String str59 = LaunchActivity.C1;
-                        nk5Var2.run();
+                        pk5Var2.run();
                         AtomicBoolean atomicBoolean = new AtomicBoolean();
                         LaunchActivity launchActivity2 = LaunchActivity.this;
                         ArrayList arrayList = launchActivity2.e0;
-                        qc5 qc5Var = null;
+                        sc5 sc5Var = null;
                         if (arrayList != null && !arrayList.isEmpty()) {
-                            eVar = (e) z00.g(1, arrayList);
+                            eVar = (e) a10.g(1, arrayList);
                         } else {
                             eVar = null;
                         }
@@ -3676,20 +3676,20 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                         boolean z27 = z15;
                         boolean z28 = z16;
                         boolean z29 = z13;
-                        s46 s46Var = new s46(launchActivity2, eVar, i13, user3, tL_messages_botApp2, atomicBoolean, str60, z26, z27, z28, z29);
+                        u46 u46Var = new u46(launchActivity2, eVar, i13, user3, tL_messages_botApp2, atomicBoolean, str60, z26, z27, z28, z29);
                         if (z24) {
-                            s46Var.run();
+                            u46Var.run();
                         } else if (tL_messages_botApp2.inactive && z25) {
-                            wl3 wl3Var = new wl3(s46Var, (byte) 20);
-                            j11 j11Var3 = j11Var2;
-                            if (j11Var3 != null) {
-                                qc5Var = new qc5(j11Var3, (byte) 25);
+                            xl3 xl3Var = new xl3(u46Var, (byte) 20);
+                            k11 k11Var3 = k11Var2;
+                            if (k11Var3 != null) {
+                                sc5Var = new sc5(k11Var3, (byte) 25);
                             }
-                            v3d.a(launchActivity2, wl3Var, qc5Var);
+                            w3d.a(launchActivity2, xl3Var, sc5Var);
                         } else if (!tL_messages_botApp2.request_write_access && !z29) {
-                            s46Var.run();
+                            u46Var.run();
                         } else {
-                            qj.m(eVar, atomicBoolean, user3, s46Var);
+                            rj.m(eVar, atomicBoolean, user3, u46Var);
                         }
                     }
                 });
@@ -3724,20 +3724,20 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
         }
         ValueAnimator ofArgb = ValueAnimator.ofArgb(i2, i);
         this.z1 = ofArgb;
-        ofArgb.addUpdateListener(new d56(this, (byte) 1));
-        this.z1.addListener(new pn(this, i, (byte) 5));
-        this.z1.setInterpolator(j63.h);
+        ofArgb.addUpdateListener(new f56(this, (byte) 1));
+        this.z1.addListener(new qn(this, i, (byte) 5));
+        this.z1.setInterpolator(k63.h);
         this.z1.setDuration(320L);
         this.z1.start();
     }
 
-    public final int z0(final int i, final nk5 nk5Var, final Integer num, final Integer num2, final Long l, final Integer num3, final byte[] bArr, final TLRPC.Chat chat, final Runnable runnable, final String str, final int i2, final int i3) {
+    public final int z0(final int i, final pk5 pk5Var, final Integer num, final Integer num2, final Long l, final Integer num3, final byte[] bArr, final TLRPC.Chat chat, final Runnable runnable, final String str, final int i2, final int i3) {
         int longValue;
         if (chat == null) {
             return 0;
         }
         final TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage = new TLRPC.TL_messages_getDiscussionMessage();
-        tL_messages_getDiscussionMessage.peer = yg7.l1(chat);
+        tL_messages_getDiscussionMessage.peer = ah7.l1(chat);
         if (num2 != null) {
             longValue = num.intValue();
         } else {
@@ -3761,11 +3761,11 @@ public class LaunchActivity extends rh0 implements mo5, zr7, ll3 {
                 final int i5 = i2;
                 final int i6 = i3;
                 final TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage2 = tL_messages_getDiscussionMessage;
-                final nk5 nk5Var2 = nk5Var;
-                ol.d3(new Runnable() {
+                final pk5 pk5Var2 = pk5Var;
+                pl.e3(new Runnable() {
                     @Override
                     public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.g46.run():void");
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.i46.run():void");
                     }
                 });
             }

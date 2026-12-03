@@ -1,21 +1,23 @@
 package defpackage;
-public final class c70 implements wv7 {
+public final class c70 implements xv7 {
     public static final c70 a = new Object();
-    public static final kd4 b = kd4.c("type");
-    public static final kd4 c = kd4.c("reason");
-    public static final kd4 d = kd4.c("frames");
-    public static final kd4 e = kd4.c("causedBy");
-    public static final kd4 f = kd4.c("overflowCount");
+    public static final ld4 b = ld4.c("threads");
+    public static final ld4 c = ld4.c("exception");
+    public static final ld4 d = ld4.c("appExitInfo");
+    public static final ld4 e = ld4.c("profilingManagerInfo");
+    public static final ld4 f = ld4.c("signal");
+    public static final ld4 g = ld4.c("binaries");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        i13 i13Var = (i13) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, ((v90) i13Var).a);
-        v90 v90Var = (v90) i13Var;
-        xv7Var.a(c, v90Var.b);
-        xv7Var.a(d, v90Var.c);
-        xv7Var.a(e, v90Var.d);
-        xv7Var.e(f, v90Var.e);
+        n13 n13Var = (n13) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((u90) n13Var).a);
+        u90 u90Var = (u90) n13Var;
+        yv7Var.a(c, u90Var.b);
+        yv7Var.a(d, u90Var.c);
+        yv7Var.a(e, u90Var.d);
+        yv7Var.a(f, u90Var.e);
+        yv7Var.a(g, u90Var.f);
     }
 }

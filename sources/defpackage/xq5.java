@@ -1,12 +1,35 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class xq5 {
-    public final BitmapDrawable a;
-    public final String b;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class xq5 implements Runnable {
+    public final byte a;
+    public final yq5 b;
+    public final long c;
+    public final long d;
 
-    public xq5(String str, BitmapDrawable bitmapDrawable) {
-        this.b = str;
-        this.a = bitmapDrawable;
+    public xq5(yq5 yq5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = yq5Var;
+        this.c = j;
+        this.d = j2;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                yq5 yq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = yq5Var.h.u;
+                String str = yq5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                pl.e3(new xq5(yq5Var, j, j2, (byte) 1));
+                return;
+            default:
+                rq5 rq5Var = this.b.a;
+                es7.f(rq5Var.o).k(142, rq5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
+        }
     }
 }

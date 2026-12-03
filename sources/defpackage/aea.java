@@ -1,24 +1,62 @@
 package defpackage;
 
-import java.util.List;
-public interface aea {
-    String a();
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
+public final class aea implements Executor {
+    public static final Logger f = Logger.getLogger(aea.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final qv4 e = new qv4(this);
 
-    boolean c();
+    public aea(Executor executor) {
+        u2f.h(executor);
+        this.a = executor;
+    }
 
-    int d(String str);
+    @Override
+    public final void execute(Runnable runnable) {
+        u2f.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i != 4 && i != 3) {
+                long j = this.d;
+                boolean z = true;
+                zx9 zx9Var = new zx9(runnable, (byte) 1);
+                this.b.add(zx9Var);
+                this.c = 2;
+                try {
+                    this.a.execute(this.e);
+                    if (this.c == 2) {
+                        synchronized (this.b) {
+                            if (this.d == j && this.c == 2) {
+                                this.c = 3;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Error | RuntimeException e) {
+                    synchronized (this.b) {
+                        int i2 = this.c;
+                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(zx9Var)) {
+                            z = false;
+                        }
+                        if (!(e instanceof RejectedExecutionException) || z) {
+                            throw e;
+                        }
+                    }
+                    return;
+                }
+            }
+            this.b.add(runnable);
+        }
+    }
 
-    h5f e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    aea i(int i);
-
-    boolean isInline();
+    public final String toString() {
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    }
 }

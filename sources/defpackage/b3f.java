@@ -35,7 +35,7 @@ public abstract class b3f {
                 return i10 + i2;
             }
         } else {
-            nf6.i("Step is zero.");
+            pf6.i("Step is zero.");
             return 0;
         }
         return i2;

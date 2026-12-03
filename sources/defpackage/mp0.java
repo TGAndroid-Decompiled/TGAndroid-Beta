@@ -2,123 +2,81 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-public final class mp0 extends Drawable {
-    public final RectF a = new RectF();
-    public final int b;
-    public final rtb c;
-    public final mqb d;
-    public final mqb e;
-    public final Drawable f;
-    public final Drawable g;
-    public int h;
-    public int i;
-    public final Paint j;
-    public int k;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public abstract class mp0 extends View {
+    public final stb a;
+    public final np0 b;
+    public final b4c c;
+    public int d;
+    public float e;
 
-    public mp0(int i, rtb rtbVar, Context context) {
-        Paint paint = new Paint(1);
-        this.j = paint;
-        this.b = i;
-        this.c = rtbVar;
-        mqb mqbVar = new mqb(of6.M0(2131753053, null), 14.0f, ol.o());
-        this.d = mqbVar;
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        mqbVar.a();
-        mqb mqbVar2 = new mqb("", 13.0f, null);
-        this.e = mqbVar2;
-        mqbVar2.l(4);
-        mqbVar2.a();
-        this.f = context.getResources().getDrawable(2131231182).mutate();
-        Drawable e = z00.e(context, 2131230874);
-        this.g = e;
-        e.setAlpha(153);
-        paint.setColor(-16777216);
-        paint.setAlpha(30);
+    public mp0(int i, stb stbVar, Context context) {
+        super(context);
+        this.a = stbVar;
+        this.b = new np0(i, stbVar, context);
+        b4c b4cVar = new b4c(i, this, stbVar, true);
+        this.c = b4cVar;
+        b4cVar.e = new nqb("", 14.0f, pl.o());
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        boolean b1;
-        rtb rtbVar = this.c;
-        if (wtb.g1(rtbVar)) {
-            int v0 = wtb.v0(wtb.Fa, rtbVar);
-            i = wtb.v0(wtb.Ga, rtbVar);
-            i2 = v0;
-        } else {
-            i = -1;
-            i2 = -1;
-        }
-        int i3 = this.k;
-        Drawable drawable = this.g;
-        Drawable drawable2 = this.f;
-        if (i3 != i || drawable2.getColorFilter() == null) {
-            this.k = i;
-            int i4 = this.k;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
-        }
-        Paint U0 = wtb.U0("paintChatActionBackground", rtbVar);
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), U0);
-        if (rtbVar != null) {
-            b1 = rtbVar.h();
-        } else {
-            b1 = wtb.b1();
-        }
-        if (b1) {
-            canvas.drawRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), wtb.U0("paintChatActionBackgroundDarken", rtbVar));
-        }
-        canvas.save();
-        canvas.translate(0.0f, rectF.top + ol.M(17.0f));
-        canvas.drawCircle(rectF.centerX(), ol.M(35.0f), ol.M(35.0f), this.j);
-        int centerX = (int) (rectF.centerX() - ol.M(20.0f));
-        int M = ol.M(15.0f);
-        drawable2.setBounds(centerX, M, ol.M(40.0f) + centerX, ol.M(40.0f) + M);
-        drawable2.draw(canvas);
-        canvas.translate(0.0f, ol.M(70.0f));
-        canvas.translate(0.0f, ol.M(14.0f));
-        float centerX2 = rectF.centerX();
-        mqb mqbVar = this.d;
-        this.d.c(centerX2 - (mqbVar.j() / 2.0f), mqbVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, mqbVar.h());
-        canvas.translate(0.0f, ol.M(4.0f));
-        float centerX3 = rectF.centerX();
-        mqb mqbVar2 = this.e;
-        this.e.c(centerX3 - (mqbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, mqbVar2.h());
-        canvas.translate(0.0f, ol.M(2.0f));
-        drawable.setBounds((int) (rectF.centerX() - ol.M(10.0f)), 0, (int) (rectF.centerX() + ol.M(10.0f)), ol.M(20.0f));
-        drawable.draw(canvas);
-        canvas.restore();
+    public final void a(float f, int i) {
+        this.d = i;
+        this.e = f;
     }
 
-    @Override
-    public final int getOpacity() {
+    public int getSideMenuWidth() {
         return 0;
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.set(rect);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int sideMenuWidth = getSideMenuWidth();
+        int measuredWidth = getMeasuredWidth();
+        np0 np0Var = this.b;
+        int i = ((measuredWidth - np0Var.h) + sideMenuWidth) / 2;
+        int M = pl.M(34.0f);
+        int measuredWidth2 = getMeasuredWidth();
+        float f = sideMenuWidth;
+        float f2 = f / 2.0f;
+        int i2 = this.d;
+        float f3 = this.e;
+        stb stbVar = this.a;
+        if (stbVar != null) {
+            stbVar.c(f2, f3, measuredWidth2, i2);
+        } else {
+            wtb.q(f2, f3, measuredWidth2, i2);
+        }
+        this.c.c(canvas, getWidth(), f, 0.0f, 1.0f, 1.0f, false);
+        np0Var.setBounds(i, M, np0Var.h + i, np0Var.i + M);
+        np0Var.draw(canvas);
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), op8.E(40.0f, this.b.i, 1073741824));
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setDialogId(long j) {
+        np0 np0Var = this.b;
+        nqb nqbVar = np0Var.d;
+        TLRPC.User X1 = ah7.s1(np0Var.b).X1(Long.valueOf(j));
+        nqb nqbVar2 = np0Var.e;
+        nqbVar2.l(1);
+        nqbVar2.o(9999.0f);
+        nqbVar2.p(qf6.a0(null, null, 2131753055, mhc.r(X1)));
+        float b = (nqbVar2.b() / 2.0f) * 1.2f;
+        nqbVar2.l(4);
+        float f = (int) (pl.q.x * 0.95f);
+        nqbVar2.o(Math.min(f, b));
+        if (nqbVar2.b.getLineCount() > 2) {
+            nqbVar2.o(Math.min(f, b * 1.2f));
+        }
+        float min = Math.min(Math.max(Math.max(0.0f, nqbVar2.b()), nqbVar.b()) + pl.M(32.0f), f);
+        float h = nqbVar.h();
+        float h2 = nqbVar2.h();
+        np0Var.h = (int) min;
+        np0Var.i = (int) (h2 + h + pl.M(17.0f) + 0.0f + pl.M(70.0f) + pl.M(14.0f) + pl.M(4.0f) + pl.M(2.0f) + pl.M(20.0f) + pl.M(5.0f));
     }
 }

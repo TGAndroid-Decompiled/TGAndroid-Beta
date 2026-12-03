@@ -37,7 +37,7 @@ public final class nme extends eud {
                 if (z) {
                     return (nme) eudVar;
                 }
-                throw new IOException(new pr2().getMessage());
+                throw new IOException(new qr2().getMessage());
             }
             throw new RuntimeException();
         } catch (IOException e) {
@@ -82,7 +82,7 @@ public final class nme extends eud {
             case 7:
                 break;
             default:
-                g7d.b();
+                h7d.b();
                 break;
         }
         return null;

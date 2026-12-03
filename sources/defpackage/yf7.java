@@ -1,43 +1,36 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-public final class yf7 extends z71 {
-    public final yg7 e;
+public final class yf7 extends a81 {
+    public final ah7 e;
 
-    public yf7(yg7 yg7Var) {
-        this.e = yg7Var;
+    public yf7(ah7 ah7Var) {
+        this.e = ah7Var;
     }
 
     @Override
-    public final boolean b(Object obj) {
+    public final void e(int i, Object obj, jic jicVar) {
         Integer num = (Integer) obj;
-        return true;
+        this.e.getMessagesStorage().a.b(new wf7(i, (f) jicVar, (byte) 0));
     }
 
     @Override
-    public final void e(int i, Object obj, iic iicVar) {
+    public final void f(int i, Object obj, long j, z71 z71Var) {
         Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.c(new uf7(i, (f) iicVar, (byte) 1));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, y71 y71Var) {
-        Integer num = (Integer) obj;
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new vf7(y71Var, (byte) 1));
+        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
+        tL_help_getAppConfig.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new xf7(z71Var, (byte) 0));
     }
 
     @Override
     public final void g(int i, Object obj, Object obj2) {
         Integer num = (Integer) obj;
-        oj7.a0(i).a.c(new en3(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 27));
+        pj7.a0(i).a.b(new fn3(i, (TLRPC.TL_help_appConfig) obj2, (byte) 26));
     }
 
     @Override
-    public final void h(int i, long j) {
-        SharedPreferences.Editor edit = this.e.Y3.edit();
-        edit.putLong("effects_last_" + i, j).apply();
+    public final boolean j(Object obj) {
+        Integer num = (Integer) obj;
+        return false;
     }
 }

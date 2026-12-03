@@ -1,28 +1,6 @@
 package defpackage;
-public final class ni2 extends ez5 implements mi2 {
-    public final pi2 e;
+public interface ni2 extends gr3 {
+    boolean a(Throwable th);
 
-    public ni2(pi2 pi2Var) {
-        this.e = pi2Var;
-    }
-
-    @Override
-    public final boolean a(Throwable th) {
-        return j().m(th);
-    }
-
-    @Override
-    public final az5 getParent() {
-        return j();
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        ((oz5) this.e).i(j());
-    }
+    cz5 getParent();
 }

@@ -1,3 +1,7 @@
 package defpackage;
-public interface nmc {
+
+import android.graphics.Bitmap;
+public final class nmc {
+    public Bitmap a;
+    public float b;
 }

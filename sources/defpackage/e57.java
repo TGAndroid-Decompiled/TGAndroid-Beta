@@ -1,104 +1,262 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class e57 implements RequestDelegate {
-    public final byte a = 1;
-    public final boolean b;
-    public final zr7 c;
-    public final Serializable d;
-    public final Object e;
-    public final Serializable f;
-    public final Object g;
-    public final Object h;
+public final class e57 extends LinearLayout {
+    public final bf0 a;
+    public final xb b;
+    public final TextView c;
+    public final pc0 d;
+    public final stb e;
+    public Drawable f;
+    public boolean h;
+    public boolean n;
 
-    public e57(o57 o57Var, String str, boolean z, TLRPC.User user, String str2, oj7 oj7Var, String str3) {
-        this.c = o57Var;
-        this.d = str;
-        this.b = z;
-        this.g = user;
-        this.e = str2;
-        this.h = oj7Var;
-        this.f = str3;
+    public e57(Context context, stb stbVar) {
+        super(context);
+        this.h = false;
+        this.e = stbVar;
+        setOrientation(0);
+        pc0 pc0Var = new pc0((stb) null);
+        this.d = pc0Var;
+        pc0Var.s(pl.M(18.0f));
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        bf0Var.setRoundRadius(pl.M(14.0f));
+        addView(bf0Var, sye.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
+        xb xbVar = new xb(context, (byte) 26);
+        this.b = xbVar;
+        uub.X(xbVar, wtb.G6, stbVar);
+        xbVar.setTextSize(1, 15.0f);
+        xbVar.setSingleLine(true);
+        xbVar.setGravity(3);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        xbVar.setEllipsize(truncateAt);
+        addView(xbVar, sye.t(-2, -2, 16, 12, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        uub.X(textView, wtb.A6, stbVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setSingleLine(true);
+        textView.setGravity(3);
+        textView.setEllipsize(truncateAt);
+        addView(textView, sye.t(-2, -2, 16, 12, 0, 8, 0));
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean z;
-        boolean[] zArr;
-        Object obj;
-        byte b = this.a;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        Serializable serializable = this.f;
-        Object obj4 = this.e;
-        Serializable serializable2 = this.d;
-        zr7 zr7Var = this.c;
-        switch (b) {
-            case 0:
-                ol.d3(new ku6((o57) zr7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj3, (String) obj4, (oj7) obj2, (String) serializable, (byte) 4));
-                return;
-            default:
-                cda cdaVar = (cda) zr7Var;
-                ArrayList arrayList = (ArrayList) serializable2;
-                TLObject tLObject2 = (TLObject) obj4;
-                ArrayList arrayList2 = (ArrayList) serializable;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                oca ocaVar = (oca) obj2;
-                boolean z2 = this.b;
-                if (tL_error != null && pf4.r(tL_error.text)) {
-                    int c = pf4.c(tL_error.text);
-                    if (arrayList != null) {
-                        ArrayList arrayList4 = new ArrayList(arrayList);
-                        if (c >= 0) {
-                            for (int i = 0; i < arrayList4.size(); i++) {
-                                if (c == i) {
-                                    obj = arrayList4.get(i);
-                                } else {
-                                    obj = null;
-                                }
-                                arrayList4.set(i, obj);
-                            }
-                        }
-                        cdaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, ocaVar, Boolean.valueOf(z2)}, arrayList4);
-                        return;
-                    } else if (ocaVar != null) {
-                        if (c >= 0 && (zArr = ocaVar.s) != null && c < zArr.length) {
-                            z = zArr[c];
-                        } else {
-                            z = ocaVar.r;
-                        }
-                        if (!z) {
-                            if (c < 0) {
-                                ocaVar.r = true;
-                            } else {
-                                boolean[] zArr2 = ocaVar.s;
-                                if (zArr2 == null) {
-                                    zArr2 = new boolean[ocaVar.x.size()];
-                                    ocaVar.s = zArr2;
-                                }
-                                zArr2[c] = true;
-                            }
-                            ol.d3(new z55(cdaVar, tLObject2, c, ocaVar, arrayList2, z2, (byte) 4));
-                            return;
-                        }
-                    }
-                }
-                ol.d3(new nba(cdaVar, tL_error, tLObject, z2, arrayList2, arrayList3, tLObject2));
-                return;
+    public final void a() {
+        this.b.setPadding(0, 0, 0, 0);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            if (drawable instanceof em) {
+                ((em) drawable).o(this);
+            }
+            this.f = null;
+            invalidate();
         }
     }
 
-    public e57(cda cdaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, oca ocaVar, boolean z) {
-        this.c = cdaVar;
-        this.d = arrayList;
-        this.e = tLObject;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.h = ocaVar;
-        this.b = z;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        super.dispatchDraw(canvas);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            if (drawable instanceof em) {
+                f = 24.0f;
+            } else {
+                f = 20.0f;
+            }
+            int M = pl.M(f);
+            if (this.f instanceof em) {
+                f2 = -2.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            int M2 = pl.M(f2);
+            Drawable drawable2 = this.f;
+            xb xbVar = this.b;
+            drawable2.setBounds(xbVar.getLeft() + M2, ((xbVar.getBottom() + xbVar.getTop()) - M) / 2, xbVar.getLeft() + M2 + M, ((xbVar.getBottom() + xbVar.getTop()) + M) / 2);
+            Drawable drawable3 = this.f;
+            if (drawable3 instanceof em) {
+                ((em) drawable3).p(System.currentTimeMillis());
+            }
+            this.f.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.n = true;
+        Drawable drawable = this.f;
+        if (drawable instanceof em) {
+            ((em) drawable).b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.n = false;
+        Drawable drawable = this.f;
+        if (drawable instanceof em) {
+            ((em) drawable).o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.h) {
+            canvas.drawLine(pl.M(52.0f), getHeight() - 1, getWidth() - pl.M(8.0f), getHeight() - 1, wtb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(36.0f), 1073741824));
+    }
+
+    public void setChat(TLRPC.Chat chat) {
+        a();
+        xb xbVar = this.b;
+        TextView textView = this.c;
+        bf0 bf0Var = this.a;
+        if (chat == null) {
+            xbVar.setText("");
+            textView.setText("");
+            bf0Var.setImageDrawable(null);
+            return;
+        }
+        pc0 pc0Var = this.d;
+        pc0Var.p(chat);
+        TLRPC.ChatPhoto chatPhoto = chat.photo;
+        if (chatPhoto != null && chatPhoto.photo_small != null) {
+            bf0Var.g(chat, pc0Var);
+        } else {
+            bf0Var.setImageDrawable(pc0Var);
+        }
+        xbVar.setText(chat.title);
+        String K = oe2.K(chat, false);
+        if (K != null) {
+            textView.setText("@".concat(K));
+        } else {
+            textView.setText("");
+        }
+        bf0Var.setVisibility(0);
+        textView.setVisibility(0);
+    }
+
+    public void setDivider(boolean z) {
+        if (z != this.h) {
+            this.h = z;
+            setWillNotDraw(!z);
+            invalidate();
+        }
+    }
+
+    public void setEmojiSuggestion(ew6 ew6Var) {
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        String str = ew6Var.a;
+        if (str != null && str.startsWith("animated_")) {
+            try {
+                Drawable drawable = this.f;
+                if (drawable instanceof em) {
+                    ((em) drawable).o(this);
+                    this.f = null;
+                }
+                em m = em.m(ygc.t0, Long.parseLong(ew6Var.a.substring(9)), null, 0);
+                this.f = m;
+                if (this.n) {
+                    m.b(this);
+                }
+            } catch (Exception unused) {
+                this.f = tx3.g(ew6Var.a);
+            }
+        } else {
+            this.f = tx3.g(ew6Var.a);
+        }
+        Drawable drawable2 = this.f;
+        xb xbVar = this.b;
+        if (drawable2 == null) {
+            xbVar.setPadding(0, 0, 0, 0);
+            StringBuilder sb = new StringBuilder();
+            sb.append(ew6Var.a);
+            sb.append(":  ");
+            sb.append(ew6Var.b);
+            xbVar.setText(sb);
+            return;
+        }
+        xbVar.setPadding(pl.M(22.0f), 0, 0, 0);
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(":  ");
+        sb2.append(ew6Var.b);
+        xbVar.setText(sb2);
+    }
+
+    public void setIsDarkTheme(boolean z) {
+        TextView textView = this.c;
+        xb xbVar = this.b;
+        if (z) {
+            uub.q(xbVar);
+            uub.q(textView);
+            xbVar.setTextColor(-1);
+            textView.setTextColor(-4473925);
+            return;
+        }
+        int i = wtb.G6;
+        stb stbVar = this.e;
+        uub.X(xbVar, i, stbVar);
+        uub.X(textView, wtb.A6, stbVar);
+    }
+
+    public void setText(String str) {
+        a();
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        this.b.setText(str);
+    }
+
+    public void setUser(TLRPC.User user) {
+        a();
+        xb xbVar = this.b;
+        TextView textView = this.c;
+        bf0 bf0Var = this.a;
+        if (user == null) {
+            xbVar.setText("");
+            textView.setText("");
+            bf0Var.setImageDrawable(null);
+            return;
+        }
+        pc0 pc0Var = this.d;
+        pc0Var.q(user);
+        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+        if (userProfilePhoto != null && userProfilePhoto.photo_small != null) {
+            bf0Var.g(user, pc0Var);
+        } else {
+            bf0Var.setImageDrawable(pc0Var);
+        }
+        xbVar.setText(mhc.r(user));
+        if (mhc.p(user) != null) {
+            textView.setText("@" + mhc.p(user));
+        } else {
+            textView.setText("");
+        }
+        bf0Var.setVisibility(0);
+        textView.setVisibility(0);
     }
 }

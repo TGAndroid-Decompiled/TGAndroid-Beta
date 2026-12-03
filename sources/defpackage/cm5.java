@@ -1,6 +1,22 @@
 package defpackage;
-public final class cm5 extends dm5 {
-    public final String toString() {
-        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
+
+import java.util.regex.Pattern;
+public final class cm5 extends rt5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+
+    @Override
+    public final zm6 b() {
+        String a = a(e);
+        if (a != null) {
+            ol2 ol2Var = new ol2((byte) 1);
+            ol2Var.h = a;
+            return ol2Var;
+        }
+        return null;
+    }
+
+    @Override
+    public final char c() {
+        return '<';
     }
 }

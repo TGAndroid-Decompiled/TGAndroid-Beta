@@ -17,7 +17,7 @@ public abstract class yfe extends sad implements Set, j$.util.Set {
         } else if (max < 1073741824) {
             return 1073741824;
         } else {
-            nf6.i("collection too large");
+            pf6.i("collection too large");
             return 0;
         }
     }
@@ -49,7 +49,7 @@ public abstract class yfe extends sad implements Set, j$.util.Set {
                             }
                         }
                     } else {
-                        g7d.j(cn9.k(i5, "at index "));
+                        h7d.j(ep9.j(i5, "at index "));
                         return null;
                     }
                 }

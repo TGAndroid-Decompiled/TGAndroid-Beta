@@ -35,8 +35,8 @@ public final class ryb {
         }
         long j2 = this.c;
         if (j2 != -9223372036854775807L) {
-            String str = gic.a;
-            long b0 = gic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            String str = hic.a;
+            long b0 = hic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
             long j3 = (4294967296L + b0) / 8589934592L;
             long j4 = ((j3 - 1) * 8589934592L) + j;
             long j5 = (j3 * 8589934592L) + j;
@@ -47,8 +47,8 @@ public final class ryb {
             }
         }
         long j6 = j;
-        String str2 = gic.a;
-        return a(gic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+        String str2 = hic.a;
+        return a(hic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
     public final synchronized long c(long j) {
@@ -57,8 +57,8 @@ public final class ryb {
         }
         long j2 = this.c;
         if (j2 != -9223372036854775807L) {
-            String str = gic.a;
-            long b0 = gic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            String str = hic.a;
+            long b0 = hic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
             long j3 = b0 / 8589934592L;
             Long.signum(j3);
             long j4 = (j3 * 8589934592L) + j;
@@ -70,8 +70,8 @@ public final class ryb {
             }
         }
         long j6 = j;
-        String str2 = gic.a;
-        return a(gic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+        String str2 = hic.a;
+        return a(hic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
     public final synchronized long d() {

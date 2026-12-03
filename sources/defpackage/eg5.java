@@ -1,22 +1,36 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class eg5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) tLObject;
-            return ix2.m(0, user.first_name, user.last_name);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            return ((TLRPC.Chat) tLObject).title;
-        } else {
-            return "";
-        }
+import android.content.Context;
+public final class eg5 extends ot4 {
+    public final ng5 r;
+
+    public eg5(ng5 ng5Var, Context context, int i) {
+        super(context, i);
+        this.r = ng5Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    public final void a(vg5 vg5Var) {
+        super.a(vg5Var);
+        this.r.v0();
+    }
+
+    @Override
+    public final void b() {
+        super.b();
+        this.r.v0();
+    }
+
+    @Override
+    public final void c(vg5 vg5Var) {
+        ng5 ng5Var = this.r;
+        if (vg5Var == ng5Var.Y) {
+            ng5Var.Y = null;
+        }
+        if (vg5Var == ng5Var.Z) {
+            ng5Var.Z = null;
+        }
+        super.c(vg5Var);
+        ng5Var.v0();
     }
 }

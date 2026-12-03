@@ -1,21 +1,46 @@
 package defpackage;
-public final class uf4 extends xy2 {
-    public wf4 a;
-    public df4 b;
-    public boolean c;
-    public Object d;
-    public final wf4 e;
-    public int f;
 
-    public uf4(wf4 wf4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.e = wf4Var;
+import java.io.File;
+public final class uf4 extends y26 implements lu4 {
+    public final byte b;
+    public final Object c;
+
+    public uf4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.a(null, this);
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                Object obj = vf4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    vf4.d.remove(file.getAbsolutePath());
+                }
+                return gfc.a;
+            case 1:
+                ((fi5) this.c).dispose();
+                return gfc.a;
+            case 2:
+                File file2 = (File) ((ep8) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                String str = "";
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if (lastIndexOf != -1) {
+                    str = name.substring(lastIndexOf + 1, name.length());
+                }
+                if (str.equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
+                }
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+            default:
+                return eod.c((unc) this.c);
+        }
     }
 }

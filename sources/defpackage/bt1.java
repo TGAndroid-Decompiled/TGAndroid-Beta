@@ -1,13 +1,11 @@
 package defpackage;
-public final class bt1 extends ua2 {
-    public boolean U0;
 
-    @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.U0) {
-            n0();
-            this.U0 = true;
-        }
+import android.app.Activity;
+public final class bt1 extends eac {
+    public final cw1 E;
+
+    public bt1(cw1 cw1Var, Activity activity, cw1 cw1Var2, stb stbVar) {
+        super(cw1Var2, stbVar, activity);
+        this.E = cw1Var;
     }
 }

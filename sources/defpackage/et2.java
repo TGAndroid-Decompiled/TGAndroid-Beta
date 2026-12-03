@@ -1,67 +1,41 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
-public abstract class et2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class et2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    public static ct2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str != null && (c = c(str)) != null) {
-            if (num == null) {
-                num = (Integer) c.first;
-            }
-            dt2 dt2Var = new dt2(num.intValue(), 0);
-            if (num2 == null) {
-                num2 = (Integer) c.second;
-            }
-            dt2 dt2Var2 = new dt2(num2.intValue(), 1);
-            ?? ox3Var = new ox3();
-            ox3Var.c = dt2Var;
-            ox3Var.d = dt2Var2;
-            return ox3Var;
+    public et2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
         }
-        return null;
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
         }
-        return a.indexOf(str.substring(str.length() - 2));
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new ce2(this, (byte) 16));
     }
 
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        int i2 = -1;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    if (i >= 0) {
-                        i2 = i;
-                    }
-                    split = str.split("\u200d");
-                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
-                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
-                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
-                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
-                            }
-                            return null;
-                        }
-                        return null;
-                    }
-                    return null;
-                }
-            }
-            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
-        }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length != 2 ? null : null;
+    public final int hashCode() {
+        return this.c;
     }
 }

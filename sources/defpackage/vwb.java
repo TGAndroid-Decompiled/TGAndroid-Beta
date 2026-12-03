@@ -24,7 +24,7 @@ public final class vwb {
         this.b = new Paint(1);
         this.c = new Paint(1);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStrokeWidth(pl.M(2.0f));
     }
 
     public final void a(Canvas canvas, float f) {
@@ -43,8 +43,8 @@ public final class vwb {
         wwb wwbVar = this.f;
         ImageReceiver imageReceiver = wwbVar.Q;
         float f11 = wwbVar.e;
-        r77 r77Var = wwbVar.T;
-        r77 r77Var2 = wwbVar.S;
+        t77 t77Var = wwbVar.T;
+        t77 t77Var2 = wwbVar.S;
         float f12 = wwbVar.d;
         float f13 = wwbVar.c;
         byte b2 = wwbVar.L;
@@ -54,21 +54,21 @@ public final class vwb {
             f2 = 255.0f;
             f3 = 4.0f;
         } else {
-            dg2 dg2Var = wwbVar.H;
+            eg2 eg2Var = wwbVar.H;
             f2 = 255.0f;
-            g14 g14Var = (g14) dg2Var.a.f.get(dg2Var.c);
+            h14 h14Var = (h14) eg2Var.a.f.get(eg2Var.c);
             if (wwbVar.H.a.l()) {
                 i = wtb.v0(wtb.Fi, wwbVar.y);
             } else {
-                i = g14Var.j;
+                i = h14Var.j;
             }
             Paint paint = this.a;
             paint.setColor(i);
             paint.setAlpha((int) (wwbVar.N * f * 255.0f));
             f3 = 4.0f;
             f4 = 0.5f;
-            float A = ig4.A(1.0f, wwbVar.N, ol.M(4.0f), paint.getStrokeWidth() * 0.5f);
-            rectF.set(A, A, wwbVar.getWidth() - A, wwbVar.getHeight() - A);
+            float z = en4.z(1.0f, wwbVar.N, pl.M(4.0f), paint.getStrokeWidth() * 0.5f);
+            rectF.set(z, z, wwbVar.getWidth() - z, wwbVar.getHeight() - z);
             float f14 = wwbVar.a;
             canvas.drawRoundRect(rectF, f14, f14, paint);
         }
@@ -78,22 +78,22 @@ public final class vwb {
         Paint paint3 = this.c;
         paint3.setAlpha(i2);
         rectF.set(f13, f13, wwbVar.getWidth() - f13, wwbVar.getHeight() - f13);
-        h14 h14Var = wwbVar.H.a;
-        if (h14Var != null) {
-            if (h14Var.l()) {
+        i14 i14Var = wwbVar.H.a;
+        if (i14Var != null) {
+            if (i14Var.l()) {
                 wwbVar.H.a.getClass();
             } else if (b2 != 4) {
                 if (b2 == 2) {
                     wwbVar.H.getClass();
                     return;
                 }
-                float M = ol.M(8.0f) + f13;
+                float M = pl.M(8.0f) + f13;
                 if (b2 == 3) {
                     f5 = 5.0f;
                 } else {
                     f5 = 22.0f;
                 }
-                float M2 = ol.M(f5) + f13;
+                float M2 = pl.M(f5) + f13;
                 if (b2 != 0 && b2 != 3) {
                     M = 0.12f * wwbVar.getMeasuredHeight();
                     f6 = f11;
@@ -113,9 +113,9 @@ public final class vwb {
                 if (b2 != 0 && b2 != 3) {
                     f9 = 2.0f;
                     f8 = f12;
-                    r77Var2.setBounds((int) rectF.left, ((int) rectF.top) - ol.M(2.0f), ol.M(f3) + ((int) rectF.right), ol.M(2.0f) + ((int) rectF.bottom));
-                    r77Var2.Q = (int) (rectF.height() * f4);
-                    r77Var2.c(canvas, paint2);
+                    t77Var2.setBounds((int) rectF.left, ((int) rectF.top) - pl.M(2.0f), pl.M(f3) + ((int) rectF.right), pl.M(2.0f) + ((int) rectF.bottom));
+                    t77Var2.Q = (int) (rectF.height() * f4);
+                    t77Var2.c(canvas, paint2);
                 } else {
                     f8 = f12;
                     f9 = 2.0f;
@@ -125,8 +125,8 @@ public final class vwb {
                     rectF.set(wwbVar.getMeasuredWidth() * 0.1f, wwbVar.getMeasuredHeight() * 0.35f, wwbVar.getMeasuredWidth() * 0.65f, wwbVar.getMeasuredHeight() * 0.55f);
                     b = 3;
                 } else {
-                    float M3 = f13 + ol.M(5.0f);
-                    float M4 = f8 + ol.M(f3) + M;
+                    float M3 = f13 + pl.M(5.0f);
+                    float M4 = f8 + pl.M(f3) + M;
                     b = 3;
                     if (b2 == 3) {
                         f10 = 0.8f;
@@ -136,9 +136,9 @@ public final class vwb {
                     rectF.set(M3, M4, (f6 * f10) + M3, M4 + f8);
                 }
                 if (b2 != 0 && b2 != b) {
-                    r77Var.setBounds(((int) rectF.left) - ol.M(f3), ((int) rectF.top) - ol.M(f9), (int) rectF.right, ol.M(f9) + ((int) rectF.bottom));
-                    r77Var.Q = (int) (rectF.height() * f4);
-                    r77Var.c(canvas, paint3);
+                    t77Var.setBounds(((int) rectF.left) - pl.M(f3), ((int) rectF.top) - pl.M(f9), (int) rectF.right, pl.M(f9) + ((int) rectF.bottom));
+                    t77Var.Q = (int) (rectF.height() * f4);
+                    t77Var.c(canvas, paint3);
                     return;
                 }
                 canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
@@ -146,7 +146,7 @@ public final class vwb {
                     float centerY = rectF.centerY();
                     float height = (rectF.height() / f9) + rectF.left;
                     float height2 = rectF.right - (rectF.height() / f9);
-                    rectF.set(height - ol.M(8.0f), centerY - ol.M(8.0f), height + ol.M(8.0f), ol.M(8.0f) + centerY);
+                    rectF.set(height - pl.M(8.0f), centerY - pl.M(8.0f), height + pl.M(8.0f), pl.M(8.0f) + centerY);
                     imageReceiver.k0(rectF);
                     imageReceiver.h(canvas, null);
                     Drawable drawable = this.e;
@@ -156,7 +156,7 @@ public final class vwb {
                     }
                     int i3 = (int) height2;
                     int i4 = (int) centerY;
-                    drawable.setBounds(i3 - ol.M(8.0f), i4 - ol.M(8.0f), ol.M(8.0f) + i3, ol.M(8.0f) + i4);
+                    drawable.setBounds(i3 - pl.M(8.0f), i4 - pl.M(8.0f), pl.M(8.0f) + i3, pl.M(8.0f) + i4);
                     this.e.draw(canvas);
                     return;
                 }
@@ -170,14 +170,14 @@ public final class vwb {
             canvas.drawRoundRect(rectF, f15, f15, wwbVar.s);
             canvas.save();
             noThemeStaticLayout = wwbVar.getNoThemeStaticLayout();
-            canvas.translate((wwbVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, ol.M(18.0f));
+            canvas.translate((wwbVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, pl.M(18.0f));
             noThemeStaticLayout.draw(canvas);
             canvas.restore();
         }
     }
 
     public final void b(Canvas canvas, float f) {
-        h14 h14Var;
+        i14 i14Var;
         Path path;
         int[] iArr;
         int i;
@@ -207,11 +207,11 @@ public final class vwb {
             this.d.setAlpha((int) (255.0f * f));
             this.d.draw(canvas);
             Drawable drawable2 = this.d;
-            if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof ml7) && (i = (iArr = ((ml7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
+            if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof nl7) && (i = (iArr = ((nl7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
                 int alpha = paint.getAlpha();
                 paint.setAlpha((int) (alpha * f));
                 float f3 = wwbVar.c;
-                RectF rectF = ol.P;
+                RectF rectF = pl.P;
                 rectF.set(f3, f3, wwbVar.getWidth() - f3, wwbVar.getHeight() - f3);
                 canvas.drawRoundRect(rectF, f2, f2, paint);
                 paint.setAlpha(alpha);
@@ -219,8 +219,8 @@ public final class vwb {
             canvas.restore();
             return;
         }
-        dg2 dg2Var = wwbVar.H;
-        if (dg2Var != null && (h14Var = dg2Var.a) != null && h14Var.l() && wwbVar.O != null) {
+        eg2 eg2Var = wwbVar.H;
+        if (eg2Var != null && (i14Var = eg2Var.a) != null && i14Var.l() && wwbVar.O != null) {
             return;
         }
         canvas.drawRoundRect(wwbVar.w, f2, f2, wwbVar.s);

@@ -1,143 +1,523 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebView;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import org.telegram.ui.ProfileActivity;
-public final class bh0 implements sm5 {
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.io.File;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.BubbleActivity;
+import org.telegram.ui.Components.Switch;
+import org.telegram.ui.LaunchActivity;
+public final class bh0 implements b25, nd, ta4, r76, oic, kic, cc9, lw7, p5d, c48, xl0, bc9, mqa, lqa, rsa, cib, pb9, CameraView.CameraViewDelegate, id1 {
     public final byte a;
     public final Object b;
-    public final Object c;
 
-    public bh0(Object obj, Object obj2, byte b) {
+    public bh0(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = obj;
     }
 
     @Override
-    public final void a(mkb mkbVar, RectF rectF) {
-        byte b = this.a;
-        mkbVar.b = true;
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        ((Switch) this.b).invalidate();
     }
 
     @Override
-    public final void e(Canvas canvas, RectF rectF) {
-        RectF rectF2;
-        float f;
-        float f2;
-        RectF rectF3 = rectF;
+    public final void a(e48 e48Var) {
+        BubbleActivity bubbleActivity = (BubbleActivity) this.b;
+        BubbleActivity bubbleActivity2 = BubbleActivity.b0;
+        mka.A = false;
+        Intent intent = bubbleActivity.V;
+        if (intent != null) {
+            bubbleActivity.z(intent, bubbleActivity.W, bubbleActivity.Y, true, bubbleActivity.X);
+            bubbleActivity.V = null;
+        }
+        bubbleActivity.T.e0();
+        es7.e().k(es7.o0, e48Var);
+    }
+
+    @Override
+    public final float b(RecyclerView recyclerView) {
+        return nqa.j(recyclerView);
+    }
+
+    @Override
+    public final boolean c(int i, View view) {
+        rla rlaVar = ((es0) this.b).a0;
+        if (!rlaVar.H.F1 && (view instanceof yoa)) {
+            u87 messageObject = ((yoa) view).getMessageObject();
+            if (rlaVar.c(messageObject)) {
+                rlaVar.g(messageObject);
+                return true;
+            }
+            rlaVar.e(messageObject);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        mc9 mc9Var = (mc9) recyclerView;
+        sl0.a(mc9Var, canvas, rectF, mc9Var, (nqa) this.b);
+    }
+
+    @Override
+    public final void e() {
+        ((f25) this.b).g();
+    }
+
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
-            case 0:
-                x3a x3aVar = (x3a) obj2;
-                rl0.a(x3aVar, canvas, rectF3, x3aVar, (FrameLayout) obj);
-                return;
-            case 1:
-                lc9 lc9Var = (lc9) obj2;
-                rl0.a(lc9Var, canvas, rectF3, lc9Var, (FrameLayout) obj);
-                return;
-            case 2:
-                ((yt0) obj2).f.d(canvas, rectF3, (rd) obj);
-                return;
-            case 3:
-                ((x71) obj2).c0.d(canvas, rectF3, (ah0) obj);
-                return;
-            case 4:
-                za3 za3Var = (za3) obj2;
-                b6 b6Var = (b6) obj;
-                int childCount = za3Var.a.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = za3Var.a.getChildAt(i);
-                    if (childAt instanceof lc9) {
-                        lc9 lc9Var2 = (lc9) childAt;
-                        rl0.a(lc9Var2, canvas, rectF3, lc9Var2, b6Var);
-                    }
-                }
-                return;
-            case 5:
-                ((ni5) obj2).n.w(canvas, rectF3, (FrameLayout) obj);
-                return;
-            case 6:
-                ((cq6) obj2).S.w(canvas, rectF3, (z56) obj);
-                return;
-            case 7:
-                wq7 wq7Var = (wq7) obj2;
-                z56 z56Var = (z56) obj;
-                tq7[] tq7VarArr = wq7Var.b;
-                int length = tq7VarArr.length;
-                int i2 = 0;
-                while (i2 < length) {
-                    tq7 tq7Var = tq7VarArr[i2];
-                    sq7 sq7Var = tq7Var.g;
-                    if (sq7Var != null && sq7Var.H && sq7Var.getVisibility() == 0 && sq7Var.getAlpha() > 0.0f) {
-                        float alpha = sq7Var.getAlpha();
-                        if (tq7Var != tq7VarArr[2]) {
-                            if (wq7Var.x.getVisibility() == 0 && wq7Var.x.getAlpha() > 0.0f) {
-                                alpha *= wq7Var.x.getAlpha();
-                            }
-                        }
-                        rectF2 = rectF3;
-                        rl0.b(sq7Var, canvas, rectF2, sq7Var, z56Var, (int) (Math.min(1.0f, alpha) * 255.0f));
-                        i2++;
-                        rectF3 = rectF2;
-                    }
-                    rectF2 = rectF3;
-                    i2++;
-                    rectF3 = rectF2;
-                }
-                return;
-            case 8:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                mnc mncVar = (mnc) obj;
-                RectF rectF4 = ProfileActivity.Z6;
-                Paint paint = profileActivity.T6;
-                ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
-                pw8 pw8Var = profileActivity.O;
-                if (pw8Var != null && pw8Var.getParent() == profileActivity.a) {
-                    f = profileActivity.W5;
-                } else {
-                    f = 0.0f;
-                }
-                int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-                if (i3 < 0) {
-                    rx8 rx8Var = profileActivity.d1;
-                    RectF rectF5 = ProfileActivity.Z6;
-                    if (yoc.c(rx8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
-                        rl0.a(new js0(profileActivity, (byte) 8), canvas, rectF3, profileActivity.d1, viewGroup);
-                    }
-                    hv8 hv8Var = profileActivity.a;
-                    Objects.requireNonNull(hv8Var);
-                    rl0.a(new js0(hv8Var, (byte) 9), canvas, rectF3, profileActivity.a, viewGroup);
-                    mncVar.e(canvas, rectF3);
-                }
-                if (f > 0.0f) {
-                    if (i3 < 0) {
-                        f2 = profileActivity.O.getY() + profileActivity.a.getY();
-                    } else {
-                        f2 = Float.MAX_VALUE;
-                    }
-                    paint.setColor(wtb.v0(wtb.a7, profileActivity.A0));
-                    paint.setAlpha((int) (f * 255.0f));
-                    canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, f2), paint);
-                }
-                profileActivity.O.w(canvas, rectF3, viewGroup);
-                ProfileActivity.F1(profileActivity.u0, canvas, rectF3, viewGroup);
-                ProfileActivity.F1(profileActivity.o0, canvas, rectF3, viewGroup);
-                ProfileActivity.F1(profileActivity.n0, canvas, rectF3, viewGroup);
-                return;
             case 9:
-                ((e5b) obj2).V.d(canvas, rectF3, (b4b) obj);
+                View view = (View) obj2;
+                Integer num = (Integer) number;
+                Float f = (Float) serializable;
+                Float f2 = (Float) serializable2;
+                ((tp0) obj3).a0((cec) obj);
                 return;
             default:
-                ((onb) obj2).V.d(canvas, rectF3, (b4b) obj);
+                yt0 yt0Var = (yt0) obj3;
+                cec cecVar = (cec) obj;
+                View view2 = (View) obj2;
+                Integer num2 = (Integer) number;
+                Float f3 = (Float) serializable;
+                Float f4 = (Float) serializable2;
+                zt0 zt0Var = yt0Var.r;
+                if (cecVar.H instanceof TL_stars.StarsTransaction) {
+                    f5b.l1(yt0Var.getContext(), true, zt0Var.b, zt0.c0(zt0Var), (TL_stars.StarsTransaction) cecVar.H, zt0.d0(zt0Var));
+                    return;
+                } else if (yt0Var.h) {
+                    yt0Var.h = false;
+                    yt0Var.a();
+                    return;
+                } else {
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override
+    public final Object g(Integer num, Object obj) {
+        rla rlaVar = (rla) this.b;
+        Integer num2 = (Integer) obj;
+        if (num.intValue() == -1) {
+            new hs0(rlaVar.a, qf6.M0(2131746407, null), new kg2(rlaVar, (byte) 8)).show();
+            return Boolean.TRUE;
+        }
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void h(float f, float f2, int i, View view) {
+        c71 c71Var = (c71) this.b;
+        ArrayList arrayList = c71Var.c;
+        if (((b71) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putBoolean("onlySelect", true);
+            bundle.putBoolean("checkCanWrite", false);
+            int i2 = c71Var.e;
+            if (i2 == 1) {
+                bundle.putInt("dialogsType", 6);
+            } else if (i2 == 2) {
+                bundle.putInt("dialogsType", 5);
+            } else {
+                bundle.putInt("dialogsType", 4);
+            }
+            bundle.putBoolean("allowGlobalSearch", false);
+            sl3 sl3Var = new sl3(bundle);
+            sl3Var.E2 = new g11(c71Var, sl3Var, (byte) 3);
+            c71Var.presentFragment(sl3Var);
+        } else if (((b71) arrayList.get(i)).a == 2) {
+            t61 t61Var = ((b71) arrayList.get(i)).c;
+            l16 l16Var = new l16(c71Var, view.getContext());
+            l16Var.h(false);
+            l16Var.setParentWindow(rj.N(c71Var, l16Var, view, f, f2));
+            l16Var.setCallback(new z61(c71Var, t61Var, (byte) 1));
+        } else if (((b71) arrayList.get(i)).a == 4) {
+            qd qdVar = rj.L(c71Var.getParentActivity(), qf6.M0(2131747627, null), qf6.M0(2131747628, null), qf6.M0(2131751555, null), new ts0(c71Var, (byte) 13), null).a;
+            qdVar.show();
+            qdVar.h();
+        }
+    }
+
+    @Override
+    public final RecyclerView i(View view) {
+        return ((k71) this.b).a(view);
+    }
+
+    @Override
+    public final void j(WebView webView, ey eyVar, Uri uri, boolean z, az5 az5Var) {
+        String uri2;
+        lw0 lw0Var = (lw0) this.b;
+        pw0 pw0Var = lw0Var.R;
+        if (webView == lw0Var && pw0Var != null) {
+            if (webView == pw0Var.a && !eyVar.b) {
+                if (uri == null) {
+                    uri2 = null;
+                } else {
+                    uri2 = uri.toString();
+                }
+                String i = pw0.i(uri2);
+                if (pw0Var.u0 && (TextUtils.isEmpty(pw0Var.H0) || !TextUtils.equals(pw0Var.H0, i) || !TextUtils.equals(pw0Var.H0, pw0Var.getOriginHost()))) {
+                    pw0Var.e("onBotWebMessage ignored: untrusted origin");
+                    return;
+                }
+                nw0 d = pw0Var.d();
+                try {
+                    eyVar.b(0);
+                    String str = (String) eyVar.c;
+                    if (str != null && str.length() <= 1048576) {
+                        JSONObject jSONObject = new JSONObject(str);
+                        String string = jSONObject.getString("eventType");
+                        if (!string.isEmpty() && string.length() <= 128) {
+                            pl.e3(new pe7(pw0Var, webView, d, string, jSONObject.optString("eventData", null), (byte) 7));
+                            return;
+                        } else {
+                            pw0Var.e("onBotWebMessage ignored: invalid event type");
+                            return;
+                        }
+                    }
+                    pw0Var.e("onBotWebMessage ignored: invalid payload length");
+                    return;
+                } catch (JSONException e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            }
+            pw0Var.e("onBotWebMessage ignored: invalid source or payload");
+        }
+    }
+
+    @Override
+    public final void k(int i) {
+        mka.q().edit().putInt("cache_limit", ((Integer) ((ArrayList) this.b).get(i)).intValue()).apply();
+    }
+
+    @Override
+    public final void l(Canvas canvas, RectF rectF, float f) {
+        k91 k91Var = (k91) ((rfd) this.b).a;
+        Paint paint = k91Var.x;
+        TextPaint textPaint = k91Var.e;
+        paint.setAlpha((int) (80.0f * f));
+        float T1 = pl.T1(0.0f, Math.min(rectF.width(), rectF.height()) / 2.0f, f);
+        canvas.drawRoundRect(rectF, T1, T1, paint);
+        float i = Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f);
+        if (i > 0.0f) {
+            int alpha = textPaint.getAlpha();
+            textPaint.setAlpha((int) (alpha * i));
+            canvas.save();
+            float min = Math.min(2.0f, Math.min(rectF.height(), rectF.width()) / pl.M(44.0f));
+            canvas.scale(min, min, rectF.centerX(), rectF.centerY());
+            canvas.drawText(Integer.toString(k91Var.i0 + 1), rectF.centerX(), rectF.centerY() + pl.M(5.0f), textPaint);
+            canvas.restore();
+            textPaint.setAlpha(alpha);
+        }
+    }
+
+    @Override
+    public final void m(Canvas canvas, int i) {
+        ((y21) this.b).dispatchDrawImplBlur(canvas, i);
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                sh0 sh0Var = (sh0) obj;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sh0Var.startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 4:
+                ((z7a) obj).run();
+                return;
+            case 5:
+                ((z7a) obj).run();
+                return;
+            case 6:
+                ((ry4) obj).run();
+                return;
+            case 7:
+                TLRPC.TL_payments_giveawayInfoResults tL_payments_giveawayInfoResults = (TLRPC.TL_payments_giveawayInfoResults) obj;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    dz4.U0(Q, tL_payments_giveawayInfoResults.gift_code_slug, null);
+                    return;
+                }
+                return;
+            case 15:
+                ((pe7) obj).run();
+                return;
+            case 23:
+                q71 q71Var = (q71) obj;
+                p71 p71Var = new p71((byte) 0, q71Var.getContext(), false);
+                p71Var.F();
+                p71Var.b0 = false;
+                p71Var.setCancelable(false);
+                Context context = q71Var.getContext();
+                fu fuVar = new fu(context, (byte) 4);
+                ?? imageView = new ImageView(context);
+                imageView.setAutoRepeat(true);
+                imageView.f(2131624313, 150, 150, null);
+                fuVar.addView((View) imageView, sye.d(150, 150.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+                imageView.d();
+                vn vnVar = new vn(context, false, true, true);
+                fuVar.b = vnVar;
+                k63 k63Var = k63.g;
+                vnVar.b(0.35f, 120L, k63Var);
+                vnVar.setGravity(1);
+                int i2 = wtb.j5;
+                uub.U(vnVar, i2, null);
+                vnVar.setTextSize(pl.M(24.0f));
+                vnVar.setTypeface(pl.o());
+                fuVar.addView(vnVar, sye.d(-1, 32.0f, 49, 0.0f, 176.0f, 0.0f, 0.0f));
+                ?? view = new View(context);
+                Paint paint = new Paint(1);
+                view.a = paint;
+                Paint paint2 = new Paint(1);
+                view.b = paint2;
+                view.d = new um(350L, (View) view, k63Var);
+                int i3 = wtb.N6;
+                paint.setColor(wtb.w0(null, i3, false));
+                paint2.setColor(wtb.p1(0.2f, wtb.w0(null, i3, false)));
+                fuVar.c = view;
+                fuVar.addView((View) view, sye.d(240, 5.0f, 49, 0.0f, 226.0f, 0.0f, 0.0f));
+                TextView textView = new TextView(context);
+                textView.setGravity(1);
+                zt2.t(textView, i2, null, 1, 16.0f);
+                textView.setText(qf6.M0(2131752003, null));
+                fuVar.addView(textView, sye.d(-1, -2.0f, 49, 0.0f, 261.0f, 0.0f, 0.0f));
+                TextView textView2 = new TextView(context);
+                textView2.setGravity(1);
+                uub.X(textView2, i2, null);
+                zt2.q(14.0f, 1, 2131752002, textView2, null);
+                fuVar.addView(textView2, sye.d(240, -2.0f, 49, 0.0f, 289.0f, 0.0f, 0.0f));
+                fuVar.f(0.0f);
+                p71Var.N = fuVar;
+                boolean[] zArr = {false};
+                float[] fArr = {0.0f};
+                boolean[] zArr2 = {false};
+                dd7 dd7Var = new dd7(q71Var, fuVar, fArr, zArr2, (byte) 17);
+                long[] jArr = {-1};
+                pl.f3(new dd7(q71Var, zArr, jArr, p71Var, (byte) 18), 150L);
+                y71 y71Var = q71Var.d;
+                p pVar = new p(fArr, zArr2, dd7Var, (byte) 5);
+                o71 o71Var = new o71(zArr, fuVar, jArr, p71Var, (byte) 0);
+                c81 c81Var = y71Var.e0;
+                if (c81Var != null) {
+                    c81Var.d();
+                }
+                k71 k71Var = y71Var.N;
+                if (k71Var != null) {
+                    k71Var.e();
+                    y71Var.N.f(false);
+                }
+                y71Var.getFileLoader().c();
+                y71Var.getFileLoader().getClass();
+                qe4.K.b(new g71(y71Var, pVar, o71Var, (byte) 0));
+                y71Var.e0 = null;
+                k71 k71Var2 = y71Var.N;
+                if (k71Var2 != null) {
+                    k71Var2.setCacheModel(null);
+                    return;
+                }
+                return;
+            default:
+                ohb ohbVar = ((ehb) ((zc1) obj)).S1;
+                dhb dhbVar = ohbVar.Y0;
+                if (dhbVar != null) {
+                    dhbVar.s(null, null, true);
+                }
+                sgb sgbVar = ohbVar.w1;
+                if (sgbVar != null) {
+                    sgbVar.p0();
+                }
+                ehb ehbVar = ohbVar.d1;
+                if (ehbVar != null) {
+                    ehbVar.setHasRoundVideo(false);
+                }
+                wdb wdbVar = ohbVar.L1;
+                if (wdbVar != null) {
+                    File file = wdbVar.o0;
+                    if (file != null) {
+                        try {
+                            file.delete();
+                        } catch (Exception unused) {
+                        }
+                        wdbVar = ohbVar.L1;
+                        wdbVar.o0 = null;
+                    }
+                    if (wdbVar.p0 != null) {
+                        try {
+                            new File(ohbVar.L1.p0).delete();
+                        } catch (Exception unused2) {
+                        }
+                        ohbVar.L1.p0 = null;
+                        return;
+                    }
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void o(int i) {
+        boolean z;
+        dh0 dh0Var = (dh0) this.b;
+        f25 f25Var = dh0Var.a;
+        t15 t15Var = dh0Var.g;
+        if (Build.VERSION.SDK_INT >= 31 && t15Var != null) {
+            if (dh0Var.l || f25.f().a) {
+                if (a0e.a(i, 4) || a0e.a(i, 2)) {
+                    p25 e = f25Var.e();
+                    ViewGroup viewGroup = dh0Var.n;
+                    if (viewGroup != null) {
+                        e.b(viewGroup.getY(), dh0Var.m.getWidth(), dh0Var.n.getY() + dh0Var.n.getHeight());
+                    }
+                    t15Var.g(e);
+                }
+                t15Var.c = dh0Var.o;
+                t15Var.d = dh0Var.m;
+                if (f25Var.j > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                t15Var.f(!z);
+                int i2 = f25Var.k;
+                int i3 = f25Var.l;
+                t15Var.t = i2;
+                t15Var.u = i3;
+                t15Var.h();
+                t15Var.e();
+                Runnable runnable = dh0Var.j;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onCameraInit() {
+        mb1 mb1Var = (mb1) this.b;
+        HandlerThread handlerThread = mb1Var.e;
+        handlerThread.start();
+        mb1Var.f = new Handler(handlerThread.getLooper());
+        pl.f3(mb1Var.f0, 0L);
+        if (mb1Var.f0()) {
+            nva nvaVar = mb1Var.F;
+            if (nvaVar != null) {
+                nvaVar.d();
+                mb1Var.F = null;
+            }
+            nva nvaVar2 = new nva(new qn4(0.0f));
+            mb1Var.F = nvaVar2;
+            nvaVar2.b(new gb1(mb1Var, (byte) 1));
+            mb1Var.F.a(new gx0(mb1Var, (byte) 3));
+            mb1Var.F.m = new ova(500.0f);
+            mb1Var.F.m.a(0.8f);
+            mb1Var.F.m.b(250.0f);
+            mb1Var.F.h();
+        }
+    }
+
+    @Override
+    public final d9d p0(View view, d9d d9dVar) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 12:
+                gu5 I0 = pl.I0(d9dVar, false);
+                qs0 qs0Var = ((ps0) obj).d;
+                int i = I0.a;
+                int i2 = I0.b;
+                int i3 = I0.c;
+                int i4 = I0.d;
+                Rect rect = qs0Var.x;
+                if (rect.left != i || rect.top != i2 || rect.right != i3 || rect.bottom != i4) {
+                    rect.set(i, i2, i3, i4);
+                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) qs0Var.n.getLayoutParams();
+                    layoutParams.bottomMargin = rect.bottom;
+                    layoutParams.leftMargin = rect.left;
+                    layoutParams.rightMargin = rect.right;
+                    qs0Var.requestLayout();
+                    qs0Var.h();
+                }
+                return d9d.b;
+            case 16:
+                fz0 fz0Var = (fz0) obj;
+                fz0Var.s = d9dVar.a.f(2).d;
+                fz0Var.invalidate();
+                return d9d.b;
+            default:
+                gu5 I02 = pl.I0(d9dVar, false);
+                m21 m21Var = ((n21) obj).a;
+                if (m21Var != null) {
+                    m21Var.setPadding(I02.a, I02.b, I02.c, I02.d);
+                }
+                view.requestLayout();
+                return d9d.b;
+        }
+    }
+
+    @Override
+    public final void q(RecyclerView recyclerView) {
+        ep9.d(recyclerView);
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void G(float f, int i) {
+    }
+
+    @Override
+    public final void J(View view, float f, float f2) {
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class lj9 extends m35 {
+
+import android.content.res.Resources;
+public abstract class lj9 extends Resources {
 }

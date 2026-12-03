@@ -1,31 +1,66 @@
 package defpackage;
-public final class sr1 implements o7, lu1 {
-    public final bw1 a;
 
-    public sr1(bw1 bw1Var) {
-        this.a = bw1Var;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class sr1 extends u92 {
+    public final cw1 B0;
+
+    public sr1(cw1 cw1Var, Context context, cw1 cw1Var2, boolean z, stb stbVar) {
+        super(context, cw1Var2, z, stbVar);
+        this.B0 = cw1Var;
     }
 
     @Override
-    public final void Z() {
-        vz9.d(new qm1(this.a, (byte) 0));
+    public final boolean a() {
+        boolean z;
+        cw1 cw1Var = this.B0;
+        if (!cw1Var.ob && !cw1Var.isInPreviewMode()) {
+            z = ((e) cw1Var).inBubbleMode;
+            if (!z && cw1Var.k0 != null && !cw1Var.H3) {
+                if (!cw1Var.j8() || cw1Var.x4) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
     }
 
     @Override
-    public final void h(String str) {
-        this.a.sa(str, false);
+    public final boolean d() {
+        cw1 cw1Var = this.B0;
+        TLRPC.User user = cw1Var.f;
+        if (user != null && user.linked_community_id != 0) {
+            cw1Var.showDialog(new oq2(cw1Var, cw1Var.f.linked_community_id, null, null));
+            return true;
+        }
+        TLRPC.Chat chat = cw1Var.e;
+        if (chat != null && chat.linked_community_id != 0) {
+            cw1Var.showDialog(new oq2(cw1Var, cw1Var.e.linked_community_id, null, null));
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void j(int i) {
-        this.a.k(i, 0, true, 0, true, 0);
+    public final void f() {
+        String str;
+        cw1 cw1Var = this.B0;
+        if (cw1Var.i8()) {
+            str = "";
+        } else {
+            str = null;
+        }
+        cw1Var.Ba(str);
     }
 
     @Override
-    public final void J() {
-    }
-
-    @Override
-    public final void b(boolean z, boolean z2) {
+    public final boolean o() {
+        if (this.B0.g4 == 3) {
+            return true;
+        }
+        return false;
     }
 }

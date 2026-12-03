@@ -1,58 +1,157 @@
 package defpackage;
 
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.p;
-public final class n78 extends d6 {
-    public final p a;
+public final class n78 extends WebViewClient {
+    public final byte a;
+    public final Context b;
+    public final p c;
 
-    public n78(p pVar) {
-        this.a = pVar;
+    public n78(p pVar, Context context, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = context;
     }
 
     @Override
-    public final void b(int i) {
-        p pVar = this.a;
-        if (i == -1) {
-            if (!pVar.Q0) {
-                pVar.finishFragment();
-            }
-        } else if (i == 1 && !pVar.Q0) {
-            if (pVar.v0 != 3) {
-                ol.u1(pVar.getParentActivity().getCurrentFocus());
-            }
-            byte b = pVar.v0;
-            if (b != 0) {
-                int i2 = 0;
-                if (b != 1) {
-                    if (b != 2) {
-                        if (b != 3) {
-                            if (b == 6) {
-                                pVar.G0(false);
-                                return;
-                            }
-                            return;
-                        }
-                        pVar.a0();
-                        return;
-                    }
-                    pVar.D0();
-                    return;
-                }
-                while (true) {
-                    r79[] r79VarArr = pVar.h;
-                    if (i2 >= r79VarArr.length) {
-                        break;
-                    } else if (r79VarArr[i2].b.f) {
-                        pVar.H0 = pVar.F0.shipping_options.get(i2);
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                pVar.i0();
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.N0(true, false);
+                pVar.Q0();
                 return;
-            }
-            pVar.J0(true);
-            pVar.F0();
+            default:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.N0(true, false);
+                pVar.Q0();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (pl.M1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        qd qdVar = alertDialog$Builder.a;
+                        qdVar.S = qf6.M0(2131752061, null);
+                        qdVar.U = pl.P2(qf6.M0(2131752062, null), -1, 0, new v58(this, (byte) 1), null);
+                        alertDialog$Builder.j(qf6.M0(2131747545, null), null);
+                        alertDialog$Builder.o();
+                    }
+                    return true;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return false;
+                }
+            default:
+                try {
+                    if (pl.M1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        qd qdVar2 = alertDialog$Builder2.a;
+                        qdVar2.S = qf6.M0(2131752061, null);
+                        qdVar2.U = pl.P2(qf6.M0(2131752062, null), -1, 0, new v58(this, (byte) 3), null);
+                        alertDialog$Builder2.j(qf6.M0(2131747545, null), null);
+                        alertDialog$Builder2.o();
+                    }
+                    return true;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return false;
+                }
+        }
+    }
+
+    @Override
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        boolean z;
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z2 = false;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        pVar.i0();
+                    } else if (!p.i1.contains(parse2.getScheme())) {
+                        if (p.h1.contains(parse2.getScheme())) {
+                            return false;
+                        }
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            qd qdVar = alertDialog$Builder.a;
+                            qdVar.S = pVar.q0;
+                            qdVar.U = qf6.M0(2131747143, null);
+                            alertDialog$Builder.j(qf6.M0(2131747545, null), null);
+                            alertDialog$Builder.o();
+                        }
+                    }
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                pVar.E = !str.equals(pVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    pVar.i0();
+                    return true;
+                } else if (p.i1.contains(parse.getScheme())) {
+                    return true;
+                } else {
+                    if (!p.h1.contains(parse.getScheme())) {
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z2 = true;
+                            }
+                            if (!z2) {
+                                return true;
+                            }
+                            pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
+                            return true;
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            qd qdVar2 = alertDialog$Builder2.a;
+                            qdVar2.S = pVar.q0;
+                            qdVar2.U = qf6.M0(2131747143, null);
+                            alertDialog$Builder2.j(qf6.M0(2131747545, null), null);
+                            alertDialog$Builder2.o();
+                            return true;
+                        }
+                    }
+                    return super.shouldOverrideUrlLoading(webView, str);
+                }
         }
     }
 }

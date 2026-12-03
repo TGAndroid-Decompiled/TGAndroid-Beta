@@ -83,7 +83,7 @@ public class ggf implements hyd {
         try {
             executor.execute(runnable);
         } catch (RuntimeException e2) {
-            e.logp(Level.SEVERE, "com.android.billingclient.util.concurrent.AbstractResolvableFuture", "executeListener", ig4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
+            e.logp(Level.SEVERE, "com.android.billingclient.util.concurrent.AbstractResolvableFuture", "executeListener", en4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
         }
     }
 
@@ -105,7 +105,7 @@ public class ggf implements hyd {
 
     public String a() {
         if (this instanceof ScheduledFuture) {
-            return np8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
+            return op8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
         }
         return null;
     }
@@ -299,14 +299,14 @@ public class ggf implements hyd {
                     concat = str2.concat(" ");
                 }
                 if (z) {
-                    concat = np8.n(nanos2, concat, " nanoseconds ");
+                    concat = op8.n(nanos2, concat, " nanoseconds ");
                 }
                 str = concat.concat("delay)");
             }
             if (isDone()) {
                 throw new TimeoutException(str.concat(" but future completed as timeout expired"));
             }
-            throw new TimeoutException(ig4.y(str, " for ", ggfVar));
+            throw new TimeoutException(en4.x(str, " for ", ggfVar));
         }
         throw new InterruptedException();
     }
@@ -340,7 +340,7 @@ public class ggf implements hyd {
                 concat = "Exception thrown from implementation: ".concat(String.valueOf(e2.getClass()));
             }
             if (concat != null && !concat.isEmpty()) {
-                np8.z("PENDING, info=[", concat, "]", sb);
+                op8.z("PENDING, info=[", concat, "]", sb);
             } else if (isDone()) {
                 e(sb);
             } else {

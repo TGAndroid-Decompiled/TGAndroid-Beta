@@ -1,9 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.List;
-public interface lt5 {
-    List a();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lt5 extends c4 {
+    public static final Parcelable.Creator<lt5> CREATOR = new y9e((byte) 7);
 
-    Object b(Context context);
+    public final boolean equals(Object obj) {
+        if (this == obj || (obj instanceof lt5)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        v4f.s(parcel, v4f.r(parcel, 20293));
+    }
 }

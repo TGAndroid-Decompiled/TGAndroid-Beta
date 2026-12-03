@@ -1,32 +1,18 @@
 package defpackage;
 
-import android.content.Context;
+import android.util.Log;
 import java.util.ArrayList;
 public final class ak {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+    public final bk a;
 
-    public ak(xy7 xy7Var) {
-        qaf qafVar = new qaf((byte) 18);
-        jj5 jj5Var = new jj5((byte) 28);
-        this.c = qafVar;
-        this.b = new ArrayList();
-        this.a = jj5Var;
-        xy7Var.a(new ig(this));
-    }
-
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            gsd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
+    public final void a(ew2 ew2Var) {
+        bk bkVar = this.a;
+        synchronized (bkVar) {
+            ((ArrayList) bkVar.b).add(ew2Var);
+            Object obj = bkVar.c;
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
+            }
         }
-    }
-
-    public ak(Object obj) {
-        this.b = obj;
     }
 }

@@ -1,52 +1,57 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class g64 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
+public final class g64 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final j64 b;
+    public final k64 b;
 
-    public g64(j64 j64Var, byte b) {
+    public g64(k64 k64Var, byte b) {
         this.a = b;
-        this.b = j64Var;
+        this.b = k64Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        j64 j64Var = this.b;
+        k64 k64Var = this.b;
         switch (b) {
             case 0:
-                if (animator == j64Var.c0) {
-                    j64Var.c0 = null;
-                    return;
-                }
+                k64Var.g(pl.b2(k64Var.N, k64Var.k0, k64Var.S.getAnimatedFraction()));
                 return;
             case 1:
-                if (animator == j64Var.d0) {
-                    j64Var.d0 = null;
-                    return;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k64Var.p0 = floatValue;
+                k64Var.setAlpha(floatValue);
+                j64 j64Var = k64Var.J;
+                if (j64Var != null) {
+                    j64Var.setScaleX(Utilities.i(k64Var.p0 * 1.25f, 1.0f, 0.0f) * pl.T1(0.9f, 1.0f, k64Var.l0));
+                    k64Var.J.setScaleY(Utilities.i(k64Var.p0 * 1.25f, 1.0f, 0.0f) * pl.T1(0.9f, 1.0f, k64Var.l0));
+                    k64Var.J.setAlpha(Math.max(0.0f, k64Var.p0 - 0.8f) * k64Var.l0 * 5.0f);
                 }
+                k64Var.invalidate();
                 return;
             case 2:
-                if (animator == j64Var.R) {
-                    j64Var.R = null;
-                    j64Var.Q = 0.0f;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k64Var.l0 = floatValue2;
+                j64 j64Var2 = k64Var.J;
+                if (j64Var2 != null) {
+                    j64Var2.setScaleX(Utilities.i(k64Var.p0 * 1.25f, 1.0f, 0.0f) * pl.T1(0.9f, 1.0f, floatValue2));
+                    k64Var.J.setScaleY(Utilities.i(k64Var.p0 * 1.25f, 1.0f, 0.0f) * pl.T1(0.9f, 1.0f, k64Var.l0));
+                    k64Var.J.setAlpha(Math.max(0.0f, k64Var.p0 - 0.8f) * k64Var.l0 * 5.0f);
                     return;
                 }
                 return;
             case 3:
-                if (animator == j64Var.S) {
-                    j64Var.S = null;
-                    return;
-                }
+                k64Var.k();
+                return;
+            case 4:
+                k64Var.k();
                 return;
             default:
-                if (!j64Var.n0) {
-                    ol.C2(j64Var.J);
-                    j64Var.J = null;
-                    return;
-                }
+                float b2 = pl.b2(k64Var.k0, k64Var.N, valueAnimator.getAnimatedFraction());
+                k64Var.Q = b2;
+                k64Var.g(b2);
                 return;
         }
     }

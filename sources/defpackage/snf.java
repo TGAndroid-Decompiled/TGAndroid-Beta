@@ -5,10 +5,10 @@ public final class snf {
     public final Integer c;
     public final Integer d;
 
-    public snf(c5d c5dVar) {
-        this.a = (Integer) c5dVar.b;
-        this.b = (Integer) c5dVar.c;
-        this.c = (Integer) c5dVar.d;
-        this.d = (Integer) c5dVar.e;
+    public snf(d5d d5dVar) {
+        this.a = (Integer) d5dVar.b;
+        this.b = (Integer) d5dVar.c;
+        this.c = (Integer) d5dVar.d;
+        this.d = (Integer) d5dVar.e;
     }
 }

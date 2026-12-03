@@ -1,24 +1,12 @@
 package defpackage;
+
+import java.util.HashSet;
 public final class r73 {
-    public final s59 a;
-    public final boolean b;
+    public final wr2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    public r73(s59 s59Var, boolean z) {
-        this.a = s59Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof r73) {
-            r73 r73Var = (r73) obj;
-            if (r73Var.a.equals(this.a) && r73Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    public r73(wr2 wr2Var) {
+        this.a = wr2Var;
     }
 }

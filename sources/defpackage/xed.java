@@ -24,7 +24,7 @@ public final class xed extends lad {
         if (u8f.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
             return;
         }
-        throw new SecurityException(ig4.n(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
+        throw new SecurityException(en4.n(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class xed extends lad {
                     return false;
                 }
                 ffd.b(parcel);
-                p6f.a((Status) ffd.a(parcel, Status.CREATOR), (gi0) ffd.a(parcel, gi0.CREATOR), (TaskCompletionSource) obj);
+                p6f.a((Status) ffd.a(parcel, Status.CREATOR), (hi0) ffd.a(parcel, hi0.CREATOR), (TaskCompletionSource) obj);
                 return true;
             default:
                 RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
@@ -52,12 +52,12 @@ public final class xed extends lad {
                     rfd.c1(revocationBoundService).d1();
                 } else {
                     T();
-                    uab a = uab.a(revocationBoundService);
+                    vab a = vab.a(revocationBoundService);
                     GoogleSignInAccount b2 = a.b();
                     GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.w;
                     if (b2 != null) {
                         String e2 = a.e("defaultGoogleSignInAccount");
-                        if (!TextUtils.isEmpty(e2) && (e = a.e(uab.f("googleSignInOptions", e2))) != null) {
+                        if (!TextUtils.isEmpty(e2) && (e = a.e(vab.f("googleSignInOptions", e2))) != null) {
                             try {
                                 googleSignInOptions = GoogleSignInOptions.b(e);
                             } catch (JSONException unused) {
@@ -65,7 +65,7 @@ public final class xed extends lad {
                         }
                         googleSignInOptions = null;
                     }
-                    id4 a2 = rue.a(revocationBoundService, googleSignInOptions);
+                    jd4 a2 = rue.a(revocationBoundService, googleSignInOptions);
                     if (b2 != null) {
                         fdd fddVar = a2.i;
                         Context context = a2.a;
@@ -75,11 +75,11 @@ public final class xed extends lad {
                             z = false;
                         }
                         qfd.a.a("Revoking access", new Object[0]);
-                        String e3 = uab.a(context).e("refreshToken");
+                        String e3 = vab.a(context).e("refreshToken");
                         qfd.b(context);
                         if (z) {
                             if (e3 == null) {
-                                ji0 ji0Var = cfd.c;
+                                ki0 ki0Var = cfd.c;
                                 Status status = new Status(4, null, null, null);
                                 u2f.a("Status code must not be SUCCESS", !status.b());
                                 basePendingResult = new udd(status);

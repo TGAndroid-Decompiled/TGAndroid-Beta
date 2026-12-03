@@ -7,11 +7,11 @@ import android.os.RemoteException;
 import android.util.Log;
 public final class cae extends wfd {
     public final IBinder g;
-    public final fh0 h;
+    public final gh0 h;
 
-    public cae(fh0 fh0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(fh0Var, i, bundle);
-        this.h = fh0Var;
+    public cae(gh0 gh0Var, int i, IBinder iBinder, Bundle bundle) {
+        super(gh0Var, i, bundle);
+        this.h = gh0Var;
         this.g = iBinder;
     }
 
@@ -21,11 +21,11 @@ public final class cae extends wfd {
         try {
             u2f.h(iBinder);
             String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            fh0 fh0Var = this.h;
-            String l = fh0Var.l();
-            fw8 fw8Var = fh0Var.t;
+            gh0 gh0Var = this.h;
+            String l = gh0Var.l();
+            gw8 gw8Var = gh0Var.t;
             if (!l.equals(interfaceDescriptor)) {
-                String l2 = fh0Var.l();
+                String l2 = gh0Var.l();
                 StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
                 sb.append("service descriptor mismatch: ");
                 sb.append(l2);
@@ -34,14 +34,14 @@ public final class cae extends wfd {
                 Log.w("GmsClient", sb.toString());
                 return false;
             }
-            IInterface b = fh0Var.b(iBinder);
-            if (b == null || (!fh0Var.y(2, 4, b) && !fh0Var.y(3, 4, b))) {
+            IInterface b = gh0Var.b(iBinder);
+            if (b == null || (!gh0Var.y(2, 4, b) && !gh0Var.y(3, 4, b))) {
                 return false;
             }
-            fh0Var.z = null;
-            Bundle g = fh0Var.g();
-            if (fw8Var != null) {
-                ((t35) fw8Var.b).onConnected(g);
+            gh0Var.z = null;
+            Bundle g = gh0Var.g();
+            if (gw8Var != null) {
+                ((v35) gw8Var.b).onConnected(g);
                 return true;
             }
             return true;
@@ -52,12 +52,12 @@ public final class cae extends wfd {
     }
 
     @Override
-    public final void b(ru2 ru2Var) {
-        fh0 fh0Var = this.h;
-        u59 u59Var = fh0Var.u;
-        if (u59Var != null) {
-            ((u35) u59Var.b).onConnectionFailed(ru2Var);
+    public final void b(su2 su2Var) {
+        gh0 gh0Var = this.h;
+        v59 v59Var = gh0Var.u;
+        if (v59Var != null) {
+            ((w35) v59Var.b).onConnectionFailed(su2Var);
         }
-        fh0Var.s(ru2Var);
+        gh0Var.s(su2Var);
     }
 }

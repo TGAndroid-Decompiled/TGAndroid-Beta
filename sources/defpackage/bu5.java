@@ -1,17 +1,6 @@
 package defpackage;
 
-import android.content.ClipDescription;
-import android.net.Uri;
+import android.os.Bundle;
 public interface bu5 {
-    Uri f();
-
-    ClipDescription getDescription();
-
-    void h();
-
-    Uri i();
-
-    Object l();
-
-    void n();
+    boolean a(do4 do4Var, int i, Bundle bundle);
 }

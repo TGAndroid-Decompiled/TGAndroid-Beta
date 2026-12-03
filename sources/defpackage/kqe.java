@@ -11,7 +11,7 @@ public final class kqe extends zqe {
     public kqe(wud wudVar) {
         wudVar.getClass();
         this.b = wudVar;
-        ufc u = wudVar.entrySet().u();
+        vfc u = wudVar.entrySet().u();
         int i = 0;
         while (u.hasNext()) {
             Map.Entry entry = (Map.Entry) u.next();
@@ -49,8 +49,8 @@ public final class kqe extends zqe {
         if (wudVar2.d.size() != wudVar.d.size()) {
             return wudVar2.d.size() - wudVar.d.size();
         }
-        ufc u = wudVar2.entrySet().u();
-        ufc u2 = wudVar.entrySet().u();
+        vfc u = wudVar2.entrySet().u();
+        vfc u2 = wudVar.entrySet().u();
         do {
             if (!u.hasNext() && !u2.hasNext()) {
                 return 0;
@@ -86,7 +86,7 @@ public final class kqe extends zqe {
             return "{}";
         }
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        ufc u = wudVar.entrySet().u();
+        vfc u = wudVar.entrySet().u();
         while (u.hasNext()) {
             Map.Entry entry = (Map.Entry) u.next();
             linkedHashMap.put(((zqe) entry.getKey()).toString().replace("\n", "\n  "), ((zqe) entry.getValue()).toString().replace("\n", "\n  "));
@@ -98,7 +98,7 @@ public final class kqe extends zqe {
             sb.append("\n}");
             return sb.toString();
         } catch (IOException e) {
-            a37.c(e);
+            c37.c(e);
             return null;
         }
     }

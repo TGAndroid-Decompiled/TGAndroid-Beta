@@ -1,16 +1,16 @@
 package defpackage;
-public enum m0c extends p2c {
+public enum m0c extends q2c {
     public m0c() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        if (jl1Var.m('-')) {
-            zzbVar.f('-');
-            zzbVar.a(p2c.N);
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        if (kl1Var.m('-')) {
+            a0cVar.f('-');
+            a0cVar.a(q2c.K);
             return;
         }
-        zzbVar.c = p2c.f;
+        a0cVar.c = q2c.f;
     }
 }

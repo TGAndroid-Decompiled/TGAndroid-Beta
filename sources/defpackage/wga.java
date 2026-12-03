@@ -1,46 +1,57 @@
 package defpackage;
 
 import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
-public final class wga implements nic, oic, kw7 {
-    public final fha a;
+import android.widget.Toast;
+public final class wga implements View.OnClickListener {
+    public final byte a;
+    public final gha b;
 
-    public wga(fha fhaVar) {
-        this.a = fhaVar;
+    public wga(gha ghaVar, byte b) {
+        this.a = b;
+        this.b = ghaVar;
     }
 
     @Override
-    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(becVar, view));
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.i0((bec) obj);
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        eu5 I0 = ol.I0(d9dVar, false);
-        int i = I0.d;
-        fha fhaVar = this.a;
-        fhaVar.d0 = i;
-        int i2 = I0.b;
-        if (fhaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = fhaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                fhaVar.Q.setLayoutParams(layoutParams);
-            }
+    public final void onClick(View view) {
+        byte b = this.a;
+        gha ghaVar = this.b;
+        switch (b) {
+            case 0:
+                l11.u(ghaVar.getParentActivity(), ghaVar.getMessagesController().n4.y2.f);
+                ghaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                return;
+            case 1:
+                ghaVar.getClass();
+                ghaVar.presentFragment(new u8(3));
+                return;
+            case 2:
+                ghaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
+                return;
+            case 3:
+                ghaVar.getClass();
+                ghaVar.presentFragment(new pdc(8, null));
+                return;
+            case 4:
+                ghaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                return;
+            case 5:
+                ghaVar.d0();
+                return;
+            default:
+                int i = ghaVar.R + 1;
+                ghaVar.R = i;
+                if (i < 2) {
+                    boolean z = e21.a;
+                    try {
+                        Toast.makeText(ghaVar.getParentActivity(), qf6.M0(2131751582, null), 0).show();
+                        return;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
+                    }
+                }
+                ghaVar.presentFragment(new nfc());
+                return;
         }
-        ch0.i(fhaVar.c, i2, i, ol.M(12.0f), fhaVar.e0);
-        return d9d.b;
     }
 }

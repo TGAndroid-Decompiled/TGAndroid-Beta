@@ -1,20 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
-public final class rv8 extends ny8 {
-    public final ProfileActivity t1;
-
-    public rv8(ProfileActivity profileActivity, Context context, long j, a aVar, hv8 hv8Var, qv8 qv8Var, jy8 jy8Var, fy8 fy8Var) {
-        super(context, j, aVar, hv8Var, qv8Var, jy8Var, fy8Var);
-        this.t1 = profileActivity;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class rv8 extends rw8 {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        vl vlVar;
+        super.dispatchDraw(canvas);
+        em emVar = this.e;
+        if (emVar != null && (vlVar = emVar.k) != null) {
+            vlVar.w0(false);
+        }
     }
 
     @Override
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.t5 = f;
-        profileActivity.I1();
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (getImageReceiver().E()) {
+            accessibilityNodeInfo.setText(qf6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(2131747531, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, qf6.M0(2131754813, null)));
+            return;
+        }
+        accessibilityNodeInfo.setVisibleToUser(false);
     }
 }

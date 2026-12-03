@@ -1,184 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-public final class rc5 {
-    public final mqb d;
-    public final mqb e;
-    public final mqb f;
-    public tb g;
-    public int j;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final sc5[] c = new sc5[4];
-    public boolean h = true;
-    public final tm i = new tm(new qc5(this, (byte) 0), 320, j63.h, 0);
-    public final RectF k = new RectF();
-    public final RectF l = new RectF();
-    private final Path m = new Path();
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import org.telegram.ui.LaunchActivity;
+public final class rc5 extends Dialog {
+    public final po4 a;
+    public final tb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public rc5() {
-        int i = 0;
-        while (true) {
-            sc5[] sc5VarArr = this.c;
-            if (i < sc5VarArr.length) {
-                sc5VarArr[i] = new sc5(i);
-                i++;
-            } else {
-                this.a.setColor(wtb.w0(null, wtb.kh, false));
-                this.d = new mqb(of6.M0(2131751778, null), 12.0f, ol.o());
-                mqb mqbVar = new mqb(of6.M0(2131751776, null), 11.0f, null);
-                mqbVar.l(99);
-                mqbVar.o(ol.M(200.0f));
-                mqbVar.k(ol.M(2.66f));
-                this.e = mqbVar;
-                this.f = new mqb(of6.M0(2131751777, null), 14.0f, ol.o());
-                b(null);
-                return;
-            }
+    public rc5(LaunchActivity launchActivity, tb tbVar) {
+        super(launchActivity, 2131755352);
+        this.f = new Matrix();
+        this.b = tbVar;
+        tbVar.setVisibility(4);
+        pl.l2(new v65(this, tbVar, (byte) 6), 14.0f);
+        po4 po4Var = new po4(this, launchActivity, tbVar);
+        this.a = po4Var;
+        po4Var.setOnClickListener(new lj3(this, (byte) 27));
+    }
+
+    public final void a(float f, qc5 qc5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new yh4(this, (byte) 9));
+        this.n.addListener(new hn4(this, f, qc5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(k63.h);
+        this.n.start();
+    }
+
+    public final void b() {
+        super.dismiss();
+    }
+
+    @Override
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new qc5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    public final boolean a(Canvas canvas, float f, float f2) {
-        int M;
-        canvas.save();
-        mqb mqbVar = this.d;
-        mqbVar.p = f - ol.M(132.0f);
-        int f3 = lo2.f(f2, this.j, wtb.w0(null, wtb.kh, false));
-        Paint paint = this.a;
-        paint.setColor(f3);
-        float d = this.i.d(this.h);
-        float j = mqbVar.j() + ol.M(86.0f) + ol.M(14.0f);
-        float M2 = ol.M(28.0f);
-        float M3 = ol.M(232.0f);
-        float h = this.e.h() + ol.M(54.0f) + ol.M(50.0f);
-        float S1 = ol.S1(j, M3, f2);
-        float S12 = ol.S1(M2, h, f2);
-        float V1 = ol.V1(f2, ol.M(14.0f), ol.M(16.0f));
-        RectF rectF = ol.P;
-        rectF.set((f - S1) / 2.0f, 0.0f, (f + S1) / 2.0f, S12);
-        canvas.drawRoundRect(rectF, V1, V1, paint);
-        this.m.rewind();
-        this.m.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.clipPath(this.m);
-        int M4 = ol.M(18.0f);
-        int M5 = ol.M(30.0f);
-        int i = M4 / 2;
-        int centerY = ((int) rectF.centerY()) - i;
-        int centerY2 = ((int) rectF.centerY()) + i;
-        int M6 = ol.M(7.0f);
-        int M7 = ol.M(10.0f);
-        float f4 = M4 / 2.0f;
-        float f5 = centerY;
-        int M8 = ol.M(7.0f) + ((int) rectF.left);
-        float f6 = centerY2;
-        RectF rectF2 = this.k;
-        rectF2.set((M7 + (M6 + ((int) rectF.left))) - f4, f5, ol.M(10.0f) + M8 + f4, f6);
-        float f7 = f / 2.0f;
-        float f8 = f7 - (M << 1);
-        float M9 = (int) ((M3 - ol.M(32.0f)) / 4.0f);
-        float f9 = (int) ((0.5f * M9) + f8);
-        float f10 = M5 / 2.0f;
-        RectF rectF3 = this.l;
-        rectF3.set(f9 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f9 + f10, (int) (rectF.top + ol.M(27.33f) + f10));
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        sc5[] sc5VarArr = this.c;
-        boolean b = sc5VarArr[0].b(canvas, rectF3, f2);
-        rectF2.set((ol.M(10.0f) + (ol.M(27.0f) + ((int) rectF.left))) - f4, f5, ol.M(10.0f) + ol.M(27.0f) + ((int) rectF.left) + f4, f6);
-        float f11 = (int) ((1.5f * M9) + f8);
-        boolean z = b;
-        rectF3.set(f11 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f11 + f10, (int) (rectF.top + ol.M(27.33f) + f10));
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        boolean z2 = true;
-        if (sc5VarArr[1].b(canvas, rectF3, f2)) {
-            z = true;
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = e21.a;
+        attributes.flags = i | (-2013060864);
+        pl.h2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
         }
-        mqbVar.c(f7 - (mqbVar.j() / 2.0f), M2 / 2.0f, ol.S1(1.0f, 0.75f, d) * (1.0f - f2), -1, canvas);
-        rectF2.set((ol.M(10.0f) + (((int) rectF.right) - ol.M(47.0f))) - f4, f5, ol.M(10.0f) + (((int) rectF.right) - ol.M(47.0f)) + f4, f6);
-        float f12 = (int) ((M9 * 2.5f) + f8);
-        rectF3.set(f12 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f12 + f10, (int) (rectF.top + ol.M(27.33f) + f10));
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        if (sc5VarArr[2].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        rectF2.set((ol.M(10.0f) + (((int) rectF.right) - ol.M(27.0f))) - f4, f5, ol.M(10.0f) + (((int) rectF.right) - ol.M(27.0f)) + f4, f6);
-        float f13 = (int) ((M9 * 3.5f) + f8);
-        rectF3.set(f13 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f13 + f10, (int) (rectF.top + ol.M(27.33f) + f10));
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        if (!sc5VarArr[3].b(canvas, rectF3, f2)) {
-            z2 = z;
-        }
-        if (f2 > 0.0f) {
-            this.e.c(ol.M(16.0f) + (rectF.centerX() - (M3 / 2.0f)), ol.M(54.0f), f2, -1, canvas);
-            Paint paint2 = this.b;
-            paint2.setColor(-16777216);
-            paint2.setAlpha((int) (255.0f * f2));
-            canvas.drawRect(rectF.left, h - ol.M(40.0f), rectF.right, ol.M(0.66f) + (h - ol.M(40.0f)), paint2);
-            this.f.c(rectF.centerX() - (this.f.j() / 2.0f), h - ol.M(20.0f), f2, -1, canvas);
-        }
-        canvas.restore();
-        return z2;
+        window.setAttributes(attributes);
     }
 
-    public final void b(String[] strArr) {
-        boolean z;
-        String str;
-        boolean z2;
-        if (strArr == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        for (int i = 0; i < 4; i++) {
-            sc5 sc5Var = this.c[i];
-            if (strArr == null) {
-                str = null;
-            } else {
-                str = strArr[i];
-            }
-            wc2 wc2Var = sc5Var.k;
-            boolean z3 = sc5Var.f;
-            if (str != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            sc5Var.f = z2;
-            if (str != null && (sc5Var.d == null || !TextUtils.equals(sc5Var.l, str))) {
-                dm dmVar = sc5Var.d;
-                if (dmVar != null) {
-                    dmVar.n(wc2Var);
-                }
-                sc5Var.c = sx3.g(str);
-                int k = xgc.k();
-                ?? drawable = new Drawable();
-                drawable.l = 1.0f;
-                drawable.n = null;
-                drawable.o = null;
-                drawable.g = 21;
-                drawable.h = k;
-                drawable.x();
-                dm.w();
-                sc5Var.d = drawable;
-                sc5Var.l = str;
-                drawable.q(str);
-                sc5Var.c();
-                if (sc5Var.j) {
-                    sc5Var.d.a(wc2Var);
-                }
-            }
-            if (sc5Var.f && !z3) {
-                sc5Var.e = false;
-            }
-        }
-        tb tbVar = this.g;
-        if (tbVar != null) {
-            tbVar.invalidate();
-        }
+    @Override
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        pl.f3(new qc5(this, (byte) 1), 16L);
     }
 }

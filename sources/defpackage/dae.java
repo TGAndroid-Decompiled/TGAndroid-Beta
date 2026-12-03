@@ -33,7 +33,7 @@ public final class dae extends Binder implements IInterface {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.dae.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
     }
 
-    public dae(id4 id4Var, TaskCompletionSource taskCompletionSource) {
+    public dae(jd4 jd4Var, TaskCompletionSource taskCompletionSource) {
         this.a = (byte) 1;
         this.b = taskCompletionSource;
         attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");

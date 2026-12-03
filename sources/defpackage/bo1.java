@@ -1,113 +1,104 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class bo1 implements an8, ll3 {
-    public final boolean a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import android.content.DialogInterface;
+public final class bo1 implements Runnable {
+    public final byte a;
+    public final cw1 b;
+    public final qd[] c;
+    public final int d;
 
-    public bo1(bw1 bw1Var, boolean z, s87 s87Var, int i) {
-        this.c = bw1Var;
-        this.a = z;
-        this.d = s87Var;
-        this.b = i;
+    public bo1(cw1 cw1Var, qd[] qdVarArr, int i, byte b) {
+        this.a = b;
+        this.b = cw1Var;
+        this.c = qdVarArr;
+        this.d = i;
     }
 
     @Override
-    public final boolean F() {
-        return false;
-    }
-
-    @Override
-    public final void a(TLRPC.MessageMedia messageMedia) {
-        int i;
-        bw1 bw1Var = (bw1) this.c;
-        s87 s87Var = (s87) this.d;
-        if (this.a) {
-            TLRPC.TL_messages_appendTodoList tL_messages_appendTodoList = new TLRPC.TL_messages_appendTodoList();
-            tL_messages_appendTodoList.peer = bw1Var.getMessagesController().j1(s87.B0(s87Var.k));
-            tL_messages_appendTodoList.msg_id = s87Var.e1();
-            if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
-                TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
-                int i2 = 0;
-                int i3 = 0;
-                while (true) {
-                    i = this.b;
-                    if (i2 >= i) {
-                        break;
-                    }
-                    i3 = Math.max(i3, tL_messageMediaToDo.todo.list.get(i2).id);
-                    i2++;
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        qd[] qdVarArr = this.c;
+        final cw1 cw1Var = this.b;
+        switch (b) {
+            case 0:
+                qd qdVar = qdVarArr[0];
+                if (qdVar != null) {
+                    qdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            cw1 cw1Var2 = cw1Var;
+                            switch (b2) {
+                                case 0:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                case 1:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                default:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                            }
+                        }
+                    });
+                    cw1Var.showDialog(qdVarArr[0]);
+                    return;
                 }
-                while (i < tL_messageMediaToDo.todo.list.size()) {
-                    TLRPC.TodoItem todoItem = tL_messageMediaToDo.todo.list.get(i);
-                    if (todoItem.id <= i3) {
-                        todoItem.id = i3 + 1;
-                    }
-                    tL_messages_appendTodoList.list.add(todoItem);
-                    i3 = Math.max(i3, todoItem.id);
-                    i++;
+                return;
+            case 1:
+                qd qdVar2 = qdVarArr[0];
+                if (qdVar2 != null) {
+                    qdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            cw1 cw1Var2 = cw1Var;
+                            switch (b2) {
+                                case 0:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                case 1:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                default:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                            }
+                        }
+                    });
+                    cw1Var.showDialog(qdVarArr[0]);
+                    return;
                 }
-                TLRPC.MessageMedia messageMedia2 = s87Var.k.media;
-                if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
-                    tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
+                return;
+            default:
+                qd qdVar3 = qdVarArr[0];
+                if (qdVar3 != null) {
+                    qdVar3.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b2 = r3;
+                            int i2 = i;
+                            cw1 cw1Var2 = cw1Var;
+                            switch (b2) {
+                                case 0:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                case 1:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                                default:
+                                    cw1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    return;
+                            }
+                        }
+                    });
+                    cw1Var.showDialog(qdVarArr[0]);
+                    return;
                 }
-            }
-            s87Var.k.media = messageMedia;
-            bw1Var.getConnectionsManager().sendRequest(tL_messages_appendTodoList, null);
-            return;
+                return;
         }
-        if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
-            TLRPC.MessageMedia messageMedia3 = s87Var.k.media;
-            if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
-                ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
-            }
-        }
-        s87Var.k.media = messageMedia;
-        bw1Var.getSendMessagesHelper().s(s87Var, null, null, null, null, null, null, null, false, false, null);
-    }
-
-    @Override
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        String str = (String) this.d;
-        String str2 = LaunchActivity.C1;
-        long j = ((nj7) arrayList.get(0)).a;
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("scrollToTopOnResume", true);
-        bundle.putBoolean("hasUrl", this.a);
-        if (uh3.B(j)) {
-            bundle.putInt("enc_id", (int) (4294967295L & j));
-        } else if (uh3.D(j)) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        int i3 = this.b;
-        if (!yg7.s1(i3).C(bundle, rl3Var, null, null)) {
-            return true;
-        }
-        ds7.f(i3).k(ds7.s, new Object[0]);
-        gw6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
-        qo5 N = launchActivity.N();
-        ((ActionBarLayout) N).U(new bw1(bundle), true, false);
-        return true;
-    }
-
-    @Override
-    public final boolean t(rl3 rl3Var) {
-        return false;
-    }
-
-    public bo1(LaunchActivity launchActivity, boolean z, int i, String str) {
-        this.c = launchActivity;
-        this.a = z;
-        this.b = i;
-        this.d = str;
     }
 }

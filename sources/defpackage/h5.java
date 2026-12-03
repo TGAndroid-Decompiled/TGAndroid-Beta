@@ -29,12 +29,12 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 6:
                 return;
             default:
-                b7d.i = false;
+                c7d.i = false;
                 return;
         }
     }
 
-    public h5(rc rcVar, boolean[] zArr, byte b) {
+    public h5(sc scVar, boolean[] zArr, byte b) {
         this.a = b;
     }
 

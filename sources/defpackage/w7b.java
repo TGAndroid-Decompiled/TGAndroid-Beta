@@ -1,22 +1,19 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class w7b extends BasePendingResult {
-    public final byte o;
-
-    public w7b(fdd fddVar, byte b) {
-        super(fddVar);
-        this.o = b;
+import android.graphics.drawable.Drawable;
+public abstract class w7b extends Drawable {
+    public final void a() {
+        zi2 d = zi2.d();
+        zi2.c();
+        d.d.add(this);
     }
 
-    @Override
-    public final sj9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new hod(status, (byte) 0);
-        }
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b(int i) {
     }
 }

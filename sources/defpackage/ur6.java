@@ -4,8 +4,8 @@ import java.io.File;
 public final class ur6 extends File {
     @Override
     public final boolean delete() {
-        if (d21.a) {
-            ue4.d("delete voice file");
+        if (e21.a) {
+            ve4.d("delete voice file (joined)");
         }
         return super.delete();
     }

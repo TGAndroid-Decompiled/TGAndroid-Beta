@@ -4,13 +4,13 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.Switch;
 public final class pea implements View.OnClickListener {
-    public final d02 a;
+    public final e02 a;
     public final TLRPC.TL_authorization b;
-    public final rea c;
+    public final sea c;
 
-    public pea(rea reaVar, d02 d02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = reaVar;
-        this.a = d02Var;
+    public pea(sea seaVar, e02 e02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = seaVar;
+        this.a = e02Var;
         this.b = tL_authorization;
     }
 
@@ -18,7 +18,7 @@ public final class pea implements View.OnClickListener {
     public final void onClick(View view) {
         Switch r3 = (Switch) this.a.f;
         r3.c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
+        this.b.encrypted_requests_disabled = !r3.h;
         this.c.z0();
     }
 }

@@ -1,7 +1,10 @@
 package defpackage;
-public final class gl0 extends el0 {
-    @Override
-    public final void a(axd axdVar) {
-        axdVar.a(this);
+public final class gl0 {
+    public final byte[] a;
+    public final byte[] b;
+
+    public gl0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

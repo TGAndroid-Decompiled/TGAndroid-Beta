@@ -1,20 +1,43 @@
 package defpackage;
-public final class yl6 implements c16 {
-    public static final yl6 a = new Object();
-    public static final ur8 b = new ur8("kotlin.Long", tr8.e);
 
-    @Override
-    public final void b(z30 z30Var, Object obj) {
-        z30Var.e(((Number) obj).longValue());
-    }
+import java.math.RoundingMode;
+public abstract class yl6 {
+    public static final int[] a;
 
-    @Override
-    public final Object c(prf prfVar) {
-        return Long.valueOf(prfVar.g());
-    }
-
-    @Override
-    public final aea d() {
-        return b;
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

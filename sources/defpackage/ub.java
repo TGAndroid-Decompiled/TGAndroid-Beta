@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class ub extends a61 {
+public final class ub extends b61 {
     public final byte m0;
 
-    public ub(Context context, boolean z, rtb rtbVar, byte b) {
-        super(rtbVar, context, z);
+    public ub(Context context, boolean z, stb stbVar, byte b) {
+        super(stbVar, context, z);
         this.m0 = b;
     }
 

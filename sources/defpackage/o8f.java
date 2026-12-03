@@ -6,7 +6,7 @@ import android.graphics.Typeface;
 import java.io.File;
 import java.util.List;
 public abstract class o8f {
-    public static yq4 e(yq4[] yq4VarArr, int i) {
+    public static ar4 e(ar4[] ar4VarArr, int i) {
         int i2;
         boolean z;
         int i3;
@@ -20,27 +20,27 @@ public abstract class o8f {
         } else {
             z = false;
         }
-        yq4 yq4Var = null;
+        ar4 ar4Var = null;
         int i4 = Integer.MAX_VALUE;
-        for (yq4 yq4Var2 : yq4VarArr) {
-            int abs = Math.abs(yq4Var2.c - i2) << 1;
-            if (yq4Var2.d == z) {
+        for (ar4 ar4Var2 : ar4VarArr) {
+            int abs = Math.abs(ar4Var2.c - i2) << 1;
+            if (ar4Var2.d == z) {
                 i3 = 0;
             } else {
                 i3 = 1;
             }
             int i5 = abs + i3;
-            if (yq4Var == null || i4 > i5) {
-                yq4Var = yq4Var2;
+            if (ar4Var == null || i4 > i5) {
+                ar4Var = ar4Var2;
                 i4 = i5;
             }
         }
-        return yq4Var;
+        return ar4Var;
     }
 
-    public abstract Typeface a(Context context, uq4 uq4Var, Resources resources, int i);
+    public abstract Typeface a(Context context, wq4 wq4Var, Resources resources, int i);
 
-    public abstract Typeface b(Context context, yq4[] yq4VarArr, int i);
+    public abstract Typeface b(Context context, ar4[] ar4VarArr, int i);
 
     public Typeface c(Context context, List list, int i) {
         throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");

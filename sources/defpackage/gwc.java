@@ -1,15 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class gwc {
-    public final TL_stars.TL_starGiftUnique a;
-    public final TL_wallet.nftItem b;
-    public final xwc c;
+import android.content.Context;
+import android.widget.TextView;
+public final class gwc extends TextView {
+    public final hqc a;
+    public final a75 b;
 
-    public gwc(xwc xwcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = xwcVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public gwc(Context context, a75 a75Var) {
+        super(context);
+        this.b = a75Var;
+        this.a = new hqc(this, (byte) 13);
+    }
+
+    public final void a() {
+        String M0;
+        hqc hqcVar = this.a;
+        removeCallbacks(hqcVar);
+        int k = this.b.k();
+        if (k > 0) {
+            M0 = qf6.a0(null, null, 2131742575, a75.a(k));
+        } else {
+            M0 = qf6.M0(2131742574, null);
+        }
+        setText(M0);
+        if (k > 0 && isAttachedToWindow()) {
+            postDelayed(hqcVar, 1000L);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

@@ -1,143 +1,281 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class vs0 implements RequestDelegate {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+public final class vs0 {
+    public final SensorManager a;
+    public Sensor b;
+    public long c;
+    public Sensor d;
+    public long e;
+    public Sensor f;
+    public Sensor g;
+    public long h;
+    public Sensor i;
+    public long j;
+    public lw0 k;
+    public boolean l;
+    public f00 m;
+    public f00 o;
+    public f00 q;
+    public ts0 s;
+    public final rs0 n = new rs0(this, (byte) 0);
+    public final rs0 p = new rs0(this, (byte) 1);
+    public final ss0 r = new ss0(this);
+    public final us0 t = new us0(this);
 
-    public vs0(int i, pd pdVar, Context context, long j, rtb rtbVar, zu0 zu0Var, p pVar) {
-        this.b = i;
-        this.d = pdVar;
-        this.e = context;
-        this.c = j;
-        this.f = rtbVar;
-        this.g = zu0Var;
-        this.h = pVar;
+    public vs0(Context context) {
+        this.a = (SensorManager) context.getSystemService("sensor");
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.e;
-        Object obj4 = this.f;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                ol.d3(new ys0(tLObject, this.b, (pd) obj5, (Context) obj3, this.c, (rtb) obj4, (zu0) obj2, (p) obj));
-                return;
-            case 1:
-                ol.d3(new ys0(this.b, tL_error, (ot0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (uz) obj2, (e) obj, this.c));
-                return;
-            case 2:
-                dd5 dd5Var = (dd5) obj5;
-                HashSet hashSet = (HashSet) obj3;
-                AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                le2 le2Var = (le2) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                long j = this.c;
-                if (z) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    yg7.s1(dd5Var.a).X3(updates, false);
-                    ol.d3(new kg2(dd5Var, updates, j, (byte) 24));
-                } else {
-                    dd5Var.getClass();
-                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
-                        hashSet.add(Long.valueOf(j));
-                    }
+    public static int a(long j) {
+        if (j >= 160) {
+            return 3;
+        }
+        if (j >= 60) {
+            return 2;
+        }
+        return 1;
+    }
+
+    public final void b() {
+        if (!this.l) {
+            this.l = true;
+            SensorManager sensorManager = this.a;
+            if (sensorManager != null) {
+                Sensor sensor = this.b;
+                if (sensor != null) {
+                    sensorManager.unregisterListener(this.n, sensor);
                 }
-                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    ol.d3(new y95(dd5Var, hashSet, le2Var, str, (byte) 1));
-                    return;
+                f00 f00Var = this.m;
+                if (f00Var != null) {
+                    pl.r(f00Var);
+                    this.m = null;
                 }
-                return;
-            case 3:
-                String str2 = LaunchActivity.C1;
-                ol.d3(new ys0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
-                return;
-            default:
-                Activity activity = (Activity) obj5;
-                rtb rtbVar = (rtb) obj4;
-                byte[] bArr = (byte[]) obj3;
-                bw1 bw1Var = (bw1) obj2;
-                s87 s87Var = (s87) obj;
-                if (tLObject != null) {
-                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        ol.d3(new pt6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, rtbVar, this.c, bArr, bw1Var, s87Var, (byte) 4));
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        ol.e3(new ng9(bw1Var, activity, rtbVar, s87Var, (byte) 0), 200L);
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        ol.e3(new um1(bw1Var, i, s87Var), 200L);
-                        return;
-                    } else {
-                        return;
-                    }
-                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    ol.e3(new ng9(bw1Var, activity, rtbVar, s87Var, (byte) 1), 200L);
-                    return;
-                } else {
-                    return;
+                Sensor sensor2 = this.d;
+                if (sensor2 != null) {
+                    sensorManager.unregisterListener(this.p, sensor2);
                 }
+                f00 f00Var2 = this.o;
+                if (f00Var2 != null) {
+                    pl.r(f00Var2);
+                    this.o = null;
+                }
+                Sensor sensor3 = this.g;
+                ss0 ss0Var = this.r;
+                if (sensor3 != null) {
+                    sensorManager.unregisterListener(ss0Var, sensor3);
+                }
+                Sensor sensor4 = this.f;
+                if (sensor4 != null) {
+                    sensorManager.unregisterListener(ss0Var, sensor4);
+                }
+                f00 f00Var3 = this.q;
+                if (f00Var3 != null) {
+                    pl.r(f00Var3);
+                    this.q = null;
+                }
+                Sensor sensor5 = this.i;
+                if (sensor5 != null) {
+                    sensorManager.unregisterListener(this.t, sensor5);
+                }
+                ts0 ts0Var = this.s;
+                if (ts0Var != null) {
+                    pl.r(ts0Var);
+                    this.s = null;
+                }
+            }
         }
     }
 
-    public vs0(int i, ot0 ot0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, uz uzVar, e eVar, long j) {
-        this.b = i;
-        this.d = ot0Var;
-        this.e = tL_inputCheckPasswordSRP;
-        this.f = twoStepVerificationActivity;
-        this.g = uzVar;
-        this.h = eVar;
-        this.c = j;
+    public final boolean c(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            if (this.b == null) {
+                Sensor defaultSensor = sensorManager.getDefaultSensor(1);
+                this.b = defaultSensor;
+                if (defaultSensor == null) {
+                    return false;
+                }
+                this.c = j;
+                if (!this.l) {
+                    sensorManager.registerListener(this.n, defaultSensor, a(j));
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
-    public vs0(dd5 dd5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, le2 le2Var, String str) {
-        this.d = dd5Var;
-        this.c = j;
-        this.e = hashSet;
-        this.f = atomicInteger;
-        this.b = i;
-        this.g = le2Var;
-        this.h = str;
+    public final boolean d(long j) {
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            if (this.d == null) {
+                Sensor defaultSensor = sensorManager.getDefaultSensor(4);
+                this.d = defaultSensor;
+                if (defaultSensor == null) {
+                    return false;
+                }
+                this.e = j;
+                if (!this.l) {
+                    sensorManager.registerListener(this.p, defaultSensor, a(j));
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
-    public vs0(Activity activity, rtb rtbVar, long j, byte[] bArr, bw1 bw1Var, s87 s87Var, int i) {
-        this.d = activity;
-        this.f = rtbVar;
-        this.c = j;
-        this.e = bArr;
-        this.g = bw1Var;
-        this.h = s87Var;
-        this.b = i;
+    public final boolean e(long j, boolean z) {
+        Sensor sensor;
+        SensorManager sensorManager = this.a;
+        if (sensorManager != null) {
+            us0 us0Var = this.t;
+            ss0 ss0Var = this.r;
+            if (z) {
+                if (this.i != null) {
+                    ts0 ts0Var = this.s;
+                    if (ts0Var != null) {
+                        pl.r(ts0Var);
+                        this.s = null;
+                    }
+                    if (!this.l && (sensor = this.i) != null) {
+                        sensorManager.unregisterListener(us0Var, sensor);
+                    }
+                    this.i = null;
+                }
+                if (this.f == null || this.g == null) {
+                    this.g = sensorManager.getDefaultSensor(1);
+                    Sensor defaultSensor = sensorManager.getDefaultSensor(2);
+                    this.f = defaultSensor;
+                    Sensor sensor2 = this.g;
+                    if (sensor2 != null && defaultSensor != null) {
+                        this.h = j;
+                        if (!this.l) {
+                            sensorManager.registerListener(ss0Var, sensor2, a(j));
+                            sensorManager.registerListener(ss0Var, this.f, a(j));
+                            return true;
+                        }
+                    } else {
+                        return false;
+                    }
+                }
+            } else {
+                if (this.f != null || this.g != null) {
+                    f00 f00Var = this.q;
+                    if (f00Var != null) {
+                        pl.r(f00Var);
+                        this.q = null;
+                    }
+                    if (!this.l) {
+                        Sensor sensor3 = this.g;
+                        if (sensor3 != null) {
+                            sensorManager.unregisterListener(ss0Var, sensor3);
+                        }
+                        Sensor sensor4 = this.f;
+                        if (sensor4 != null) {
+                            sensorManager.unregisterListener(ss0Var, sensor4);
+                        }
+                    }
+                    this.g = null;
+                    this.f = null;
+                }
+                if (this.i == null) {
+                    Sensor defaultSensor2 = sensorManager.getDefaultSensor(15);
+                    this.i = defaultSensor2;
+                    if (defaultSensor2 == null) {
+                        return false;
+                    }
+                    this.j = j;
+                    if (!this.l) {
+                        sensorManager.registerListener(us0Var, defaultSensor2, a(j));
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
-    public vs0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
-        this.d = launchActivity;
-        this.b = i;
-        this.e = str;
-        this.f = str2;
-        this.g = user;
-        this.h = str3;
-        this.c = j;
+    public final boolean f() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.b;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.n, sensor);
+        }
+        f00 f00Var = this.m;
+        if (f00Var != null) {
+            pl.r(f00Var);
+            this.m = null;
+        }
+        this.b = null;
+        return true;
+    }
+
+    public final boolean g() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.d;
+        if (sensor == null) {
+            return true;
+        }
+        if (!this.l) {
+            sensorManager.unregisterListener(this.p, sensor);
+        }
+        f00 f00Var = this.o;
+        if (f00Var != null) {
+            pl.r(f00Var);
+            this.o = null;
+        }
+        this.d = null;
+        return true;
+    }
+
+    public final boolean h() {
+        SensorManager sensorManager = this.a;
+        if (sensorManager == null) {
+            return false;
+        }
+        Sensor sensor = this.g;
+        if (sensor == null && this.f == null && this.i == null) {
+            return true;
+        }
+        if (!this.l) {
+            ss0 ss0Var = this.r;
+            if (sensor != null) {
+                sensorManager.unregisterListener(ss0Var, sensor);
+            }
+            Sensor sensor2 = this.f;
+            if (sensor2 != null) {
+                sensorManager.unregisterListener(ss0Var, sensor2);
+            }
+            Sensor sensor3 = this.i;
+            if (sensor3 != null) {
+                sensorManager.unregisterListener(this.t, sensor3);
+            }
+        }
+        f00 f00Var = this.q;
+        if (f00Var != null) {
+            pl.r(f00Var);
+            this.q = null;
+        }
+        ts0 ts0Var = this.s;
+        if (ts0Var != null) {
+            pl.r(ts0Var);
+            this.s = null;
+        }
+        this.g = null;
+        this.f = null;
+        this.i = null;
+        return true;
     }
 }

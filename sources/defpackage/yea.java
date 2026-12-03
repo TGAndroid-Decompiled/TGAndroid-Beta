@@ -1,85 +1,89 @@
 package defpackage;
+public final class yea {
+    public static final xea Companion = new Object();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-import java.util.Map;
-public final class yea implements sx4 {
-    public static final yea a;
-    private static final aea descriptor;
-
-    static {
-        ?? obj = new Object();
-        a = obj;
-        zl8 zl8Var = new zl8("com.google.firebase.sessions.SessionData", obj, 3);
-        zl8Var.j("sessionDetails", false);
-        zl8Var.j("backgroundTime", true);
-        zl8Var.j("processDataMap", true);
-        descriptor = zl8Var;
-    }
-
-    @Override
-    public final c16[] a() {
-        return new c16[]{cfa.a, k1e.a(ixb.a), k1e.a((c16) afa.d[2].getValue())};
-    }
-
-    @Override
-    public final void b(z30 z30Var, Object obj) {
-        afa afaVar = (afa) obj;
-        afaVar.getClass();
-        aea aeaVar = descriptor;
-        z30 a2 = z30Var.a(aeaVar);
-        d66[] d66VarArr = afa.d;
-        cfa cfaVar = cfa.a;
-        efa efaVar = afaVar.a;
-        Map map = afaVar.c;
-        kxb kxbVar = afaVar.b;
-        a2.i(aeaVar, 0, cfaVar, efaVar);
-        if (a2.p(aeaVar) || kxbVar != null) {
-            a2.h(aeaVar, 1, ixb.a, kxbVar);
+    public yea(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 == (i & 31)) {
+            this.a = bool;
+            this.b = d;
+            this.c = num;
+            this.d = num2;
+            this.e = l;
+            return;
         }
-        if (a2.p(aeaVar) || map != null) {
-            a2.h(aeaVar, 2, (c16) d66VarArr[2].getValue(), map);
-        }
-        a2.l(aeaVar);
+        o2f.a(i, 31, wea.a.d());
+        throw null;
     }
 
-    @Override
-    public final Object c(prf prfVar) {
-        aea aeaVar = descriptor;
-        prf a2 = prfVar.a(aeaVar);
-        d66[] d66VarArr = afa.d;
-        efa efaVar = null;
-        boolean z = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yea)) {
+            return false;
+        }
+        yea yeaVar = (yea) obj;
+        if (qv5.a(this.a, yeaVar.a) && qv5.a(this.b, yeaVar.b) && qv5.a(this.c, yeaVar.c) && qv5.a(this.d, yeaVar.d) && qv5.a(this.e, yeaVar.e)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
         int i = 0;
-        kxb kxbVar = null;
-        Map map = null;
-        while (z) {
-            int b = a2.b(aeaVar);
-            if (b != -1) {
-                if (b != 0) {
-                    if (b != 1) {
-                        if (b == 2) {
-                            map = (Map) a2.j(aeaVar, 2, (c16) d66VarArr[2].getValue(), map);
-                            i |= 4;
-                        } else {
-                            throw new t06(b);
-                        }
-                    } else {
-                        kxbVar = (kxb) a2.j(aeaVar, 1, ixb.a, kxbVar);
-                        i |= 2;
-                    }
-                } else {
-                    efaVar = (efa) a2.k(aeaVar, 0, cfa.a, efaVar);
-                    i |= 1;
-                }
-            } else {
-                z = false;
-            }
+        Boolean bool = this.a;
+        if (bool == null) {
+            hashCode = 0;
+        } else {
+            hashCode = bool.hashCode();
         }
-        a2.o(aeaVar);
-        return new afa(i, efaVar, kxbVar, map);
+        int i2 = hashCode * 31;
+        Double d = this.b;
+        if (d == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = d.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        Integer num = this.c;
+        if (num == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = num.hashCode();
+        }
+        int i4 = (i3 + hashCode3) * 31;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = num2.hashCode();
+        }
+        int i5 = (i4 + hashCode4) * 31;
+        Long l = this.e;
+        if (l != null) {
+            i = l.hashCode();
+        }
+        return i5 + i;
     }
 
-    @Override
-    public final aea d() {
-        return descriptor;
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public yea(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

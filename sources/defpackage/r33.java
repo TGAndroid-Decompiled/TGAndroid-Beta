@@ -1,18 +1,8 @@
 package defpackage;
+public final class r33 extends z23 {
+    public final String d;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public final class r33 extends a33 {
-    public r33(String str, Bundle bundle) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        nf6.i("registrationResponseJson must not be empty, and must be a valid JSON");
-        throw null;
+    public r33(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r33.<init>(java.lang.String):void");
     }
 }

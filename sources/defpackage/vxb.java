@@ -9,7 +9,7 @@ public final class vxb {
     public static final String D;
     public static final String E;
     public static final Object p = new Object();
-    public static final bx6 q;
+    public static final dx6 q;
     public static final String r;
     public static final String s;
     public static final String t;
@@ -20,14 +20,14 @@ public final class vxb {
     public static final String y;
     public static final String z;
     public Object a = p;
-    public bx6 b = q;
+    public dx6 b = q;
     public Object c;
     public long d;
     public long e;
     public long f;
     public boolean g;
     public boolean h;
-    public vw6 i;
+    public xw6 i;
     public boolean j;
     public long k;
     public long l;
@@ -36,10 +36,10 @@ public final class vxb {
     public long o;
 
     static {
-        ow6 ow6Var = new ow6();
-        ow6Var.a = "androidx.media3.common.Timeline";
-        ow6Var.b = Uri.EMPTY;
-        q = ow6Var.a();
+        qw6 qw6Var = new qw6();
+        qw6Var.a = "androidx.media3.common.Timeline";
+        qw6Var.b = Uri.EMPTY;
+        q = qw6Var.a();
         r = "1";
         s = "2";
         t = "3";
@@ -63,19 +63,19 @@ public final class vxb {
         return false;
     }
 
-    public final void b(Object obj, bx6 bx6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, vw6 vw6Var, long j4, long j5, int i, int i2, long j6) {
+    public final void b(Object obj, dx6 dx6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, xw6 xw6Var, long j4, long j5, int i, int i2, long j6) {
         this.a = obj;
-        if (bx6Var == null) {
-            bx6Var = q;
+        if (dx6Var == null) {
+            dx6Var = q;
         }
-        this.b = bx6Var;
+        this.b = dx6Var;
         this.c = obj2;
         this.d = j;
         this.e = j2;
         this.f = j3;
         this.g = z2;
         this.h = z3;
-        this.i = vw6Var;
+        this.i = xw6Var;
         this.k = j4;
         this.l = j5;
         this.m = i;
@@ -109,9 +109,9 @@ public final class vxb {
             hashCode = obj.hashCode();
         }
         int i2 = (hashCode2 + hashCode) * 31;
-        vw6 vw6Var = this.i;
-        if (vw6Var != null) {
-            i = vw6Var.hashCode();
+        xw6 xw6Var = this.i;
+        if (xw6Var != null) {
+            i = xw6Var.hashCode();
         }
         long j = this.d;
         long j2 = this.e;

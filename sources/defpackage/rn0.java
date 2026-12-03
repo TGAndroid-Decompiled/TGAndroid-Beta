@@ -1,26 +1,26 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class rn0 implements Runnable {
-    public final byte a;
-    public final AtomicBoolean b;
+import android.view.View;
+public final class rn0 implements nd, lw7, c25 {
+    public final ly0 a;
 
-    public rn0(AtomicBoolean atomicBoolean, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
+    public rn0(ly0 ly0Var) {
+        this.a = ly0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                atomicBoolean.set(true);
-                return;
-            default:
-                atomicBoolean.set(true);
-                return;
-        }
+    public final int g() {
+        return wtb.v0(wtb.h5, this.a.H0);
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        this.a.dismiss();
+        l05.a1(false, null);
+    }
+
+    @Override
+    public final d9d p0(View view, d9d d9dVar) {
+        return this.a.V(d9dVar);
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 public abstract class jse {
-    public static boolean a(c38 c38Var, ym4 ym4Var, int i, t21 t21Var) {
+    public static boolean a(d38 d38Var, zm4 zm4Var, int i, u21 u21Var) {
         boolean z;
         boolean z2;
         boolean z3;
-        long C = c38Var.C();
+        long C = d38Var.C();
         long j = C >>> 16;
         if (j != i) {
             return false;
@@ -24,27 +24,27 @@ public abstract class jse {
             z2 = false;
         }
         if (i4 <= 7) {
-            if (i4 != ym4Var.g - 1) {
+            if (i4 != zm4Var.g - 1) {
                 return false;
             }
-        } else if (i4 > 10 || ym4Var.g != 2) {
+        } else if (i4 > 10 || zm4Var.g != 2) {
             return false;
         }
-        if ((i5 != 0 && i5 != ym4Var.i) || z2) {
+        if ((i5 != 0 && i5 != zm4Var.i) || z2) {
             return false;
         }
         try {
-            long I = c38Var.I();
+            long I = d38Var.I();
             if (!z) {
-                I *= ym4Var.b;
+                I *= zm4Var.b;
             }
-            long j2 = ym4Var.j;
+            long j2 = zm4Var.j;
             if (j2 != 0 && I > j2) {
                 return false;
             }
-            t21Var.a = I;
-            int b = b(i2, c38Var);
-            long j3 = ym4Var.j;
+            u21Var.a = I;
+            int b = b(i2, d38Var);
+            long j3 = zm4Var.j;
             if (j3 != 0 && I + b < j3) {
                 z3 = false;
             } else {
@@ -53,23 +53,23 @@ public abstract class jse {
             if (b == -1) {
                 return false;
             }
-            if ((!z3 && b < ym4Var.a) || b > ym4Var.b) {
+            if ((!z3 && b < zm4Var.a) || b > zm4Var.b) {
                 return false;
             }
-            int i6 = ym4Var.e;
+            int i6 = zm4Var.e;
             if (i3 != 0) {
                 if (i3 <= 11) {
-                    if (i3 != ym4Var.f) {
+                    if (i3 != zm4Var.f) {
                         return false;
                     }
                 } else if (i3 == 12) {
-                    if (c38Var.A() * 1000 != i6) {
+                    if (d38Var.A() * 1000 != i6) {
                         return false;
                     }
                 } else if (i3 > 14) {
                     return false;
                 } else {
-                    int H = c38Var.H();
+                    int H = d38Var.H();
                     if (i3 == 14) {
                         H *= 10;
                     }
@@ -78,20 +78,20 @@ public abstract class jse {
                     }
                 }
             }
-            int A = c38Var.A();
-            int i7 = c38Var.b;
-            byte[] bArr = c38Var.a;
+            int A = d38Var.A();
+            int i7 = d38Var.b;
+            byte[] bArr = d38Var.a;
             int i8 = i7 - 1;
             int i9 = 0;
-            for (int i10 = c38Var.b; i10 < i8; i10++) {
-                i9 = gic.l[i9 ^ (bArr[i10] & 255)];
+            for (int i10 = d38Var.b; i10 < i8; i10++) {
+                i9 = hic.l[i9 ^ (bArr[i10] & 255)];
             }
-            String str = gic.a;
+            String str = hic.a;
             if (A != i9) {
                 return false;
             }
-            if (c38Var.a() != 0) {
-                int j4 = c38Var.j();
+            if (d38Var.a() != 0) {
+                int j4 = d38Var.j();
                 if ((j4 & 128) != 0) {
                     return false;
                 }
@@ -107,7 +107,7 @@ public abstract class jse {
         }
     }
 
-    public static int b(int i, c38 c38Var) {
+    public static int b(int i, d38 d38Var) {
         int i2;
         int i3;
         int A;
@@ -122,10 +122,10 @@ public abstract class jse {
                 i3 = 576;
                 return i3 << i2;
             case 6:
-                A = c38Var.A();
+                A = d38Var.A();
                 return A + 1;
             case 7:
-                A = c38Var.H();
+                A = d38Var.H();
                 return A + 1;
             case 8:
             case 9:

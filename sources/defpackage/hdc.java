@@ -1,32 +1,69 @@
 package defpackage;
-public final class hdc implements Runnable {
-    public final byte a;
-    public final odc b;
-    public final byte[] c;
 
-    public hdc(odc odcVar, byte[] bArr, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hdc implements RequestDelegate {
+    public final byte a;
+    public final pdc b;
+
+    public hdc(pdc pdcVar, byte b) {
         this.a = b;
-        this.b = odcVar;
-        this.c = bArr;
+        this.b = pdcVar;
     }
 
     @Override
-    public final void run() {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        byte[] bArr = this.c;
-        odc odcVar = this.b;
+        final pdc pdcVar = this.b;
         switch (b) {
             case 0:
-                odcVar.s0(bArr);
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        pdc pdcVar2 = pdcVar;
+                        switch (b2) {
+                            case 0:
+                                pdcVar2.p0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                pdcVar2.q0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                pl.e3(new kdc(pdcVar, tL_error, (byte) 0));
+                return;
+            case 2:
+                pl.e3(new kdc(pdcVar, tL_error, (byte) 1));
+                return;
+            case 3:
+                pl.e3(new kdc(pdcVar, tL_error, (byte) 2));
                 return;
             default:
-                odcVar.B0();
-                odcVar.W = bArr;
-                odcVar.getMessagesController().u4(0L, "VALIDATE_PASSWORD");
-                odc odcVar2 = new odc(9, odcVar.V);
-                odcVar2.I = odcVar.I;
-                odcVar2.H = odcVar.H;
-                odcVar.presentFragment(odcVar2, true);
+                pdcVar.getClass();
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        pdc pdcVar2 = pdcVar;
+                        switch (b2) {
+                            case 0:
+                                pdcVar2.p0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                pdcVar2.q0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

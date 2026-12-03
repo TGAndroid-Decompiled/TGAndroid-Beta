@@ -1,4 +1,4 @@
 package defpackage;
 public interface fff {
-    void a(dy dyVar);
+    void a(ey eyVar);
 }

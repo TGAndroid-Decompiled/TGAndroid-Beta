@@ -1,84 +1,38 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class wg0 implements p21 {
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.ProfileActivity;
+public final class wg0 implements iic {
     public final byte a;
-    public final e b;
+    public final Object b;
 
-    public wg0(e eVar, byte b) {
+    public wg0(Object obj, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = obj;
     }
 
     @Override
-    public final boolean a() {
+    public final Object run() {
         byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void c(t31 t31Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        byte b = this.a;
-        e eVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (eVar.isSupportEdgeToEdge()) {
-                    return ol.n;
-                }
-                return 0;
+                return ((e) obj).getSimpleMenuOverlay();
+            case 1:
+                return ((x22) obj).n0();
+            case 2:
+                return Boolean.valueOf(((EditTextBoldCursor) obj).x());
+            case 3:
+                return ((tr5) obj).getCloseIntoObject();
+            case 4:
+                return Boolean.valueOf(((aw3) obj).x());
+            case 5:
+                return ((ProfileActivity) obj).getSimpleMenuOverlay();
+            case 6:
+                return ((ow9) obj).K;
             default:
-                return eVar.getBottomInset();
+                return ((q0b) obj).j();
         }
-    }
-
-    @Override
-    public final boolean f(int i) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void g(t31 t31Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int h(int i) {
-        byte b = this.a;
-        return 0;
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(t31 t31Var) {
-    }
-
-    private final void l(t31 t31Var) {
-    }
-
-    private final void m(t31 t31Var) {
-    }
-
-    private final void n(t31 t31Var) {
     }
 }

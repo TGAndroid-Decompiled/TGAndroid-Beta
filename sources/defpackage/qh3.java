@@ -1,42 +1,38 @@
 package defpackage;
 
 import android.app.Dialog;
-import android.view.View;
-public final class qh3 extends aue {
-    public final byte a = 0;
-    public final yr4 b;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class qh3 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Object b;
 
-    public qh3(rh3 rh3Var, qh3 qh3Var) {
-        this.b = rh3Var;
+    public qh3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final View b(int i) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        yr4 yr4Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((rh3) yr4Var).w0;
+                sh3 sh3Var = (sh3) obj;
+                Dialog dialog = sh3Var.w0;
                 if (dialog != null) {
-                    return dialog.findViewById(i);
+                    sh3Var.onDismiss(dialog);
+                    return;
                 }
-                return null;
+                return;
             default:
-                throw new IllegalStateException("Fragment " + yr4Var + " does not have a view");
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new v58(this, (byte) 16)).setDuration(150L).start();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((rh3) this.b).A0;
-            default:
-                return false;
-        }
-    }
-
-    public qh3(yr4 yr4Var) {
-        this.b = yr4Var;
     }
 }

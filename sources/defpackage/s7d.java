@@ -1,6 +1,6 @@
 package defpackage;
 public final class s7d {
-    public final t6d a;
+    public final u6d a;
     public final t7d[] b;
     public final double c;
     public final int d;
@@ -10,11 +10,11 @@ public final class s7d {
     public final boolean h;
     public final boolean i;
 
-    public s7d(t6d t6dVar, t7d[] t7dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, z7d z7dVar, boolean z, boolean z2) {
+    public s7d(u6d u6dVar, t7d[] t7dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, z7d z7dVar, boolean z, boolean z2) {
         this.g = z7dVar;
         this.h = z;
         this.i = z2;
-        this.a = t6dVar;
+        this.a = u6dVar;
         this.b = t7dVarArr;
         this.c = d;
         this.d = i;

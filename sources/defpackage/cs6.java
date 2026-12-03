@@ -1,146 +1,45 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class cs6 extends TLObject {
-    public Matrix B;
-    public boolean C;
-    public float a;
-    public float b;
-    public float d;
-    public int i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
-    public float o;
-    public Matrix r;
-    public int s;
-    public int t;
-    public boolean u;
-    public float v;
-    public int z;
-    public float c = 1.0f;
-    public float e = 1.0f;
-    public float f = 1.0f;
+import java.util.AbstractList;
+import java.util.ArrayList;
+public final class cs6 {
+    public final int a;
+    public final boolean b;
+    public final String c;
+    public final ms6 d;
+    public final AbstractList e;
+    public final cw4 f;
+    public final yw4 g;
 
-    public final cs6 clone() {
-        cs6 cs6Var = new cs6();
-        cs6Var.a = this.a;
-        cs6Var.b = this.b;
-        cs6Var.c = this.c;
-        cs6Var.d = this.d;
-        cs6Var.e = this.e;
-        cs6Var.f = this.f;
-        cs6Var.i = this.i;
-        cs6Var.j = this.j;
-        cs6Var.k = this.k;
-        cs6Var.l = this.l;
-        cs6Var.m = this.m;
-        cs6Var.o = this.o;
-        cs6Var.r = this.r;
-        cs6Var.s = this.s;
-        cs6Var.t = this.t;
-        cs6Var.u = this.u;
-        cs6Var.v = this.v;
-        cs6Var.z = this.z;
-        cs6Var.C = this.C;
-        cs6Var.B = this.B;
-        return cs6Var;
-    }
-
-    public final boolean b() {
-        Matrix matrix = this.r;
-        if (matrix == null || matrix.isIdentity()) {
-            Matrix matrix2 = this.B;
-            if ((matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readFloat(z);
-        this.b = inputSerializedData.readFloat(z);
-        this.c = inputSerializedData.readFloat(z);
-        this.d = inputSerializedData.readFloat(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readFloat(z);
-        this.i = inputSerializedData.readInt32(z);
-        this.j = inputSerializedData.readInt32(z);
-        this.k = inputSerializedData.readInt32(z);
-        this.l = inputSerializedData.readBool(z);
-        this.m = inputSerializedData.readFloat(z);
-        this.o = inputSerializedData.readFloat(z);
-        float[] fArr = new float[9];
-        for (int i = 0; i < 9; i++) {
-            fArr[i] = inputSerializedData.readFloat(z);
-        }
-        Matrix matrix = new Matrix();
-        this.r = matrix;
-        matrix.setValues(fArr);
-        this.s = inputSerializedData.readInt32(z);
-        this.t = inputSerializedData.readInt32(z);
-        this.u = inputSerializedData.readBool(z);
-        this.v = inputSerializedData.readFloat(z);
-        if (inputSerializedData.readInt32(z) == 178403937) {
-            for (int i2 = 0; i2 < 9; i2++) {
-                fArr[i2] = inputSerializedData.readFloat(z);
-            }
-            Matrix matrix2 = new Matrix();
-            this.B = matrix2;
-            matrix2.setValues(fArr);
-        }
-        this.C = inputSerializedData.readBool(z);
-        this.z = inputSerializedData.readInt32(z);
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1151577037);
-        outputSerializedData.writeFloat(this.a);
-        outputSerializedData.writeFloat(this.b);
-        outputSerializedData.writeFloat(this.c);
-        outputSerializedData.writeFloat(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeFloat(this.f);
-        outputSerializedData.writeInt32(this.i);
-        outputSerializedData.writeInt32(this.j);
-        outputSerializedData.writeInt32(this.k);
-        outputSerializedData.writeBool(this.l);
-        outputSerializedData.writeFloat(this.m);
-        outputSerializedData.writeFloat(this.o);
-        float[] fArr = new float[9];
-        Matrix matrix = this.r;
-        if (matrix != null) {
-            matrix.getValues(fArr);
+    public cs6(cw4 cw4Var, yw4 yw4Var) {
+        boolean z;
+        ms6 ms6Var;
+        this.a = cw4Var.b;
+        this.c = cw4Var.c;
+        if (cw4Var.a == 2) {
+            z = true;
         } else {
-            for (int i = 0; i < 9; i++) {
-                fArr[i] = 0.0f;
-            }
+            z = false;
         }
-        for (int i2 = 0; i2 < 9; i2++) {
-            outputSerializedData.writeFloat(fArr[i2]);
-        }
-        outputSerializedData.writeInt32(this.s);
-        outputSerializedData.writeInt32(this.t);
-        outputSerializedData.writeBool(this.u);
-        outputSerializedData.writeFloat(this.v);
-        if (this.B == null) {
-            outputSerializedData.writeInt32(1450380236);
+        this.b = z;
+        fw4 fw4Var = cw4Var.d;
+        if (fw4Var != null) {
+            ms6Var = yw4Var.a(fw4Var);
         } else {
-            outputSerializedData.writeInt32(178403937);
-            this.B.getValues(fArr);
-            for (int i3 = 0; i3 < 9; i3++) {
-                outputSerializedData.writeFloat(fArr[i3]);
-            }
+            ms6Var = null;
         }
-        outputSerializedData.writeBool(this.C);
-        outputSerializedData.writeInt32(this.z);
+        this.d = ms6Var;
+        this.e = new vw4(cw4Var.e, yw4Var);
+        this.f = cw4Var;
+        this.g = yw4Var;
+    }
+
+    public cs6() {
+        this.a = -1;
+        this.c = null;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = null;
+        this.g = null;
     }
 }

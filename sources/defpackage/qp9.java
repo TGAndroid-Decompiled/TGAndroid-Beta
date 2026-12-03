@@ -1,235 +1,139 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-public final class qp9 extends mp9 {
-    public final pq9 Z;
-    public final pq9 a0;
-    public final boolean b0;
-    public final isb[] c0;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+public final class qp9 extends ReplacementSpan {
+    public final op9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public qp9(qq9 qq9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
-        super(qq9Var, rect, i);
-        pq9 pq9Var;
-        if (!TextUtils.isEmpty(spannableStringBuilder)) {
-            pq9Var = new pq9(qq9Var, spannableStringBuilder, this.c);
-        } else {
-            pq9Var = null;
-        }
-        this.Z = pq9Var;
-        pq9 pq9Var2 = TextUtils.isEmpty(spannableStringBuilder2) ? null : new pq9(qq9Var, spannableStringBuilder2, this.c);
-        this.a0 = pq9Var2;
-        this.b0 = qq9Var.H();
-        ArrayList arrayList = new ArrayList(2);
-        if (pq9Var != null) {
-            arrayList.add(pq9Var);
-        }
-        if (pq9Var2 != null) {
-            arrayList.add(pq9Var2);
-        }
-        this.c0 = (isb[]) arrayList.toArray(new isb[0]);
+    public qp9(defpackage.rq9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qp9.<init>(rq9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    }
+
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
     }
 
     @Override
-    public final int J() {
-        int i;
-        Rect rect = this.b;
-        int i2 = rect.top;
-        int i3 = 0;
-        pq9 pq9Var = this.Z;
-        if (pq9Var != null) {
-            i = pq9Var.b.getHeight();
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        op9 op9Var = this.a;
+        int i7 = op9Var.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
         } else {
-            i = 0;
+            i6 = 0;
         }
-        int k0 = k0() + i + i2;
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
-            i3 = pq9Var2.b.getHeight();
-        }
-        return k0 + i3 + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        int i;
-        int i2;
-        Rect rect = this.b;
-        pq9 pq9Var = this.a0;
-        if (pq9Var != null) {
-            i = pq9Var.q() + rect.left;
-            i2 = rect.right;
-        } else {
-            i = rect.left;
-            pq9 pq9Var2 = this.Z;
-            if (pq9Var2 != null) {
-                return pq9Var2.q() + i + rect.right;
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            oq9[] oq9VarArr = (oq9[]) ((Spanned) charSequence).getSpans(i, i2, oq9.class);
+            int length = oq9VarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((oq9VarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
+                } else {
+                    i9++;
+                }
             }
-            i2 = rect.right;
         }
-        return i + i2;
-    }
-
-    @Override
-    public final int L() {
-        int i = 0;
-        pq9 pq9Var = this.Z;
-        if (pq9Var != null) {
-            i = Math.max(0, pq9Var.r());
-        }
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
-            i = Math.max(i, pq9Var2.r());
-        }
-        Rect rect = this.b;
-        return rect.left + i + rect.right;
-    }
-
-    @Override
-    public final isb[] M() {
-        return this.c0;
-    }
-
-    @Override
-    public final void U() {
-        pq9 pq9Var = this.Z;
-        if (pq9Var != null) {
-            pq9Var.k(this.Y);
-        }
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
-            pq9Var2.k(this.Y);
-        }
-    }
-
-    @Override
-    public final void W() {
-        pq9 pq9Var = this.Z;
-        if (pq9Var != null) {
-            pq9Var.h(this.Y);
-        }
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
-            pq9Var2.h(this.Y);
-        }
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        pq9 pq9Var = this.Z;
-        if (pq9Var != null) {
-            pq9Var.d(canvas, pq9Var.T);
-        }
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
-            canvas.save();
-            float j0 = j0();
-            if (pq9Var != null) {
-                i = pq9Var.b.getHeight();
-            } else {
-                i = 0;
-            }
-            canvas.translate(j0, k0() + i);
-            pq9Var2.d(canvas, pq9Var2.T);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        int i;
-        Rect rect;
-        int i2;
-        pq9 pq9Var = this.Z;
-        if (pq9Var != null) {
-            i = pq9Var.b.getHeight();
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
         } else {
-            i = 0;
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
         }
-        int k0 = k0();
-        float y = motionEvent.getY();
-        int i3 = this.b.top;
-        float f = y - i3;
-        if (pq9Var != null && f >= 0.0f && f < i) {
-            motionEvent.offsetLocation(0.0f, -i3);
-            boolean t = pq9Var.t(motionEvent);
-            motionEvent.offsetLocation(0.0f, rect.top);
-            return t;
+        canvas.save();
+        if (!op9Var.s) {
+            i8 = pl.M(1.0f);
         }
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 == null || f < i + k0) {
-            return false;
-        }
-        int j0 = j0();
-        motionEvent.offsetLocation(-j0, -i2);
-        boolean t2 = pq9Var2.t(motionEvent);
-        motionEvent.offsetLocation(j0, i3 + i + k0);
-        return t2;
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (op9Var.c() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + op9Var.e, op9Var.c() + ceil);
+        canvas.translate(f3, f4);
+        op9Var.a(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void a0(int i, int i2, int i3) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        boolean z;
+        int i3;
         int i4;
-        this.V = i;
-        this.W = i2;
-        this.X = i3;
-        pq9 pq9Var = this.Z;
-        if (pq9Var != null) {
-            pq9Var.c = i - pq9Var.f;
-            pq9Var.d = i2;
-            pq9Var.e = i3;
+        int i5;
+        int i6;
+        int i7;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        pq9 pq9Var2 = this.a0;
-        if (pq9Var2 != null) {
-            pq9Var2.c = (j0() + i) - pq9Var2.f;
-            if (pq9Var != null) {
-                i4 = pq9Var.b.getHeight();
-            } else {
-                i4 = 0;
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = pl.M(8.0f);
+        int M2 = pl.M(10.0f);
+        op9 op9Var = this.a;
+        if (fontMetricsInt != null && op9Var.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
             }
-            pq9Var2.d = k0() + i4 + i2;
-            pq9Var2.e = i3;
         }
-    }
-
-    public final int j0() {
-        pq9 pq9Var = this.a0;
-        if (pq9Var == null || !this.b0) {
-            return 0;
+        int i16 = op9Var.e;
+        if (!op9Var.s) {
+            i8 = pl.M(1.0f) << 1;
         }
-        int i = this.a.C;
-        Rect rect = this.b;
-        return Math.max(0, ((i - rect.left) - rect.right) - pq9Var.r());
-    }
-
-    public final int k0() {
-        if (this.Z != null && this.a0 != null) {
-            return ol.M(4.0f);
-        }
-        return 0;
-    }
-
-    @Override
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        StaticLayout staticLayout;
-        mp9.n(spannableStringBuilder, this.Z, null);
-        pq9 pq9Var = this.a0;
-        if (pq9Var != null && (staticLayout = pq9Var.b) != null && !TextUtils.isEmpty(staticLayout.getText())) {
-            if (spannableStringBuilder.length() > 0 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
-                spannableStringBuilder.append('\n');
-            }
-            spannableStringBuilder.append(staticLayout.getText());
-        }
-    }
-
-    @Override
-    public final boolean w() {
-        return false;
+        return i16 + i8;
     }
 }

@@ -1,113 +1,182 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public abstract class j15 extends ky0 {
-    public static final int h1 = 0;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
+public final class j15 extends vgc {
+    public final TextView c0;
+    public final FrameLayout d0;
+    public Drawable e0;
+    public Drawable f0;
+    public TL_stories.Boost g0;
+    public final a03 h0;
 
-    public j15(Activity activity, e eVar) {
-        super(activity, true);
+    public j15(Context context) {
+        super(context, 0, 0, false);
         int i;
-        int i2 = 0;
-        this.u0 = false;
-        this.t0 = false;
-        LinearLayout m = wt2.m(activity, 1);
-        this.N = m;
-        ?? imageView = new ImageView(activity);
-        imageView.setAutoRepeat(true);
-        imageView.f(2131624320, 120, 120, null);
-        imageView.d();
-        m.addView((View) imageView, sye.t(160, 160, 49, 17, 30, 17, 0));
-        TextView textView = new TextView(activity);
-        np8.v(textView, 1, 24.0f);
-        np8.x(textView, wtb.j5, null, null, 2131749317);
-        m.addView(textView, sye.t(-2, -2, 49, 17, 18, 17, 0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        m.addView(linearLayout, sye.t(-2, -2, 1, 0, 12, 0, 0));
-        int i3 = 0;
-        while (true) {
-            if (i3 < 3) {
-                LinearLayout m2 = wt2.m(activity, i2);
-                if (of6.a0) {
-                    i = 5;
-                } else {
-                    i = 3;
-                }
-                linearLayout.addView(m2, sye.t(-2, -2, i, 0, 8, 0, 0));
-                ImageView imageView2 = new ImageView(activity);
-                int i4 = wtb.r5;
-                uub.s(imageView2, i4, null, PorterDuff.Mode.MULTIPLY);
-                imageView2.setImageResource(2131231630);
-                TextView textView2 = new TextView(activity);
-                int i5 = i2;
-                textView2.setTextSize(1, 15.0f);
-                uub.X(textView2, i4, null);
-                textView2.setGravity((of6.a0 ? 5 : 3) | 16);
-                textView2.setMaxWidth(ol.M(260.0f));
-                if (i3 != 0) {
-                    if (i3 != 1) {
-                        if (i3 == 2) {
-                            textView2.setText(of6.M0(2131749319, null));
-                        }
-                    } else {
-                        textView2.setText(of6.M0(2131749320, null));
-                    }
-                } else {
-                    textView2.setText(of6.M0(2131749321, null));
-                }
-                if (of6.a0) {
-                    m2.addView(textView2, sye.o(-2, -2));
-                    m2.addView(imageView2, sye.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
-                } else {
-                    m2.addView(imageView2, sye.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                    m2.addView(textView2, sye.o(-2, -2));
-                }
-                i3++;
-                i2 = i5;
-            } else {
-                int i6 = i2;
-                ?? frameLayout = new FrameLayout(activity);
-                View view = new View(activity);
-                frameLayout.a = view;
-                int i7 = wtb.Fi;
-                float[] fArr = new float[1];
-                fArr[i6] = 4.0f;
-                view.setBackground(ntb.f(i7, fArr));
-                frameLayout.addView(view, sye.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-                TextView textView3 = new TextView(activity);
-                frameLayout.b = textView3;
-                textView3.setLines(1);
-                textView3.setSingleLine(true);
-                textView3.setGravity(1);
-                textView3.setEllipsize(TextUtils.TruncateAt.END);
-                textView3.setGravity(17);
-                ig4.w(textView3, wtb.Ji, null, 1, 14.0f);
-                frameLayout.addView(textView3, sye.e(-2, -2, 17));
-                frameLayout.setBackground(null);
-                frameLayout.setText(of6.M0(2131749318, null));
-                view.setOnClickListener(new tz4(this, activity, eVar, (byte) 2));
-                m.addView((View) frameLayout, sye.t(-1, 50, 51, 0, 29, 0, 0));
-                TextView textView4 = new TextView(activity);
-                textView4.setTextSize(1, 14.0f);
-                np8.x(textView4, wtb.n5, null, null, 2131749323);
-                textView4.setGravity(17);
-                m.addView(textView4, sye.t(-2, 48, 49, 17, 0, 17, 16));
-                textView4.setOnClickListener(new kj3(this, (byte) 26));
-                return;
-            }
+        int i2;
+        this.h0 = new a03(getContext());
+        this.d0 = new FrameLayout(getContext());
+        TextView textView = new TextView(getContext());
+        this.c0 = textView;
+        textView.setTextColor(wtb.v0(wtb.G6, this.E));
+        this.c0.setTypeface(pl.o());
+        this.c0.setTextSize(12.0f);
+        this.c0.setGravity(17);
+        this.d0.addView(this.c0, sye.c(22.0f, -2));
+        this.d0.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
+        FrameLayout frameLayout = this.d0;
+        boolean z = qf6.a0;
+        if (z) {
+            i = 3;
+        } else {
+            i = 5;
+        }
+        int i3 = i | 48;
+        if (z) {
+            i2 = 9;
+        } else {
+            i2 = 0;
+        }
+        addView(frameLayout, sye.d(-2, -2.0f, i3, i2, 9.0f, z ? 0 : 9, 0.0f));
+    }
+
+    private void setAvatarColorByMonths(int i) {
+        pc0 pc0Var = this.F;
+        if (i == 12) {
+            pc0Var.h(-31392, -2796986);
+        } else if (i == 6) {
+            pc0Var.h(-10703110, -12481584);
+        } else {
+            pc0Var.h(-6631068, -11945404);
         }
     }
 
-    public abstract void z0();
+    public TL_stories.Boost getBoost() {
+        return this.g0;
+    }
 
-    public void y0() {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.T) {
+            if (qf6.a0) {
+                M = 0.0f;
+            } else {
+                M = pl.M(70.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (qf6.a0) {
+                i = pl.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
+        }
+    }
+
+    public void setStatus(TL_stories.Boost boost) {
+        int i;
+        this.g0 = boost;
+        boolean z = boost.gift;
+        FrameLayout frameLayout = this.d0;
+        TextView textView = this.c0;
+        int i2 = 0;
+        ura uraVar = this.b;
+        if (!z && !boost.giveaway) {
+            frameLayout.setVisibility(8);
+        } else {
+            frameLayout.setVisibility(0);
+            int i3 = ((boost.expires - boost.date) / 30) / 86400;
+            long j = boost.stars;
+            int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            kc0 kc0Var = this.a;
+            pc0 pc0Var = this.F;
+            if (i4 > 0) {
+                uraVar.l(qf6.G((int) j, "BoostingBoostStars", new Object[0]), false);
+                pc0Var.f(26);
+                kc0Var.g(null, pc0Var);
+                uraVar.i(null);
+            } else if (boost.unclaimed) {
+                uraVar.l(qf6.M0(2131753162, null), false);
+                pc0Var.f(18);
+                setAvatarColorByMonths(i3);
+                kc0Var.g(null, pc0Var);
+                uraVar.i(null);
+            } else if (boost.user_id == -1) {
+                uraVar.l(qf6.M0(2131753163, null), false);
+                pc0Var.f(19);
+                setAvatarColorByMonths(i3);
+                kc0Var.g(null, pc0Var);
+                uraVar.i(null);
+            }
+            String format = qf6.D0().n0().format(new Date(boost.expires * 1000));
+            int i5 = (boost.stars > 0L ? 1 : (boost.stars == 0L ? 0 : -1));
+            ura uraVar2 = this.c;
+            if (i5 > 0) {
+                uraVar2.l(qf6.a0(null, null, 2131753229, format), false);
+            } else {
+                uraVar2.l(qf6.a0(null, null, 2131753509, format), false);
+            }
+            if (boost.gift) {
+                if (this.f0 == null) {
+                    Drawable drawable = getResources().getDrawable(2131231954);
+                    this.f0 = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(-3240417, PorterDuff.Mode.MULTIPLY));
+                }
+                textView.setTextColor(-3240417);
+                textView.setCompoundDrawablesWithIntrinsicBounds(this.f0, (Drawable) null, (Drawable) null, (Drawable) null);
+                textView.setCompoundDrawablePadding(pl.M(4.0f));
+                textView.setText(qf6.M0(2131753486, null));
+                frameLayout.setBackground(wtb.c0(pl.M(12.0f), pl.M(12.0f), wtb.p1(0.2f, -3240417)));
+            }
+            if (boost.giveaway) {
+                if (this.e0 == null) {
+                    Drawable drawable2 = getResources().getDrawable(2131231960);
+                    this.e0 = drawable2;
+                    drawable2.setColorFilter(new PorterDuffColorFilter(-13397548, PorterDuff.Mode.MULTIPLY));
+                }
+                textView.setTextColor(-13397548);
+                textView.setCompoundDrawablesWithIntrinsicBounds(this.e0, (Drawable) null, (Drawable) null, (Drawable) null);
+                textView.setCompoundDrawablePadding(pl.M(4.0f));
+                textView.setText(qf6.M0(2131753477, null));
+                frameLayout.setBackground(wtb.c0(pl.M(12.0f), pl.M(12.0f), wtb.p1(0.2f, -13397548)));
+            }
+        }
+        int i6 = boost.multiplier;
+        if (i6 > 0) {
+            String valueOf = String.valueOf(i6);
+            a03 a03Var = this.h0;
+            a03Var.c = valueOf;
+            a03Var.e = a03Var.b.measureText(valueOf);
+            a03Var.invalidateSelf();
+            uraVar.i(a03Var);
+        } else {
+            uraVar.i(null);
+        }
+        if (frameLayout.getVisibility() == 0) {
+            int M = pl.M(22.0f) + ((int) textView.getPaint().measureText(textView.getText().toString()));
+            if (qf6.a0) {
+                i = M;
+            } else {
+                i = 0;
+            }
+            int paddingTop = uraVar.getPaddingTop();
+            if (!qf6.a0) {
+                i2 = M;
+            }
+            uraVar.setPadding(i, paddingTop, i2, uraVar.getPaddingBottom());
+            return;
+        }
+        uraVar.setPadding(0, uraVar.getPaddingTop(), 0, uraVar.getPaddingBottom());
     }
 }

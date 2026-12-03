@@ -2,43 +2,73 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 public final class xic extends c4 {
-    public static final Parcelable.Creator<xic> CREATOR = new ukd((byte) 23);
-    public final int a;
-    public final short b;
-    public final short c;
+    public static final Parcelable.Creator<xic> CREATOR = new ukd((byte) 22);
+    public final ArrayList a;
 
-    public xic(int i, short s, short s2) {
-        this.a = i;
-        this.b = s;
-        this.c = s2;
+    public xic(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    yic yicVar = (yic) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) yicVar.c);
+                    jSONArray2.put((int) yicVar.b);
+                    jSONArray2.put((int) yicVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            rkc.f("Error encoding UvmEntries to JSON object", e);
+            return null;
+        }
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof xic)) {
-            return false;
+        if (obj instanceof xic) {
+            ArrayList arrayList = ((xic) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                if (arrayList == null) {
+                    return true;
+                }
+                return false;
+            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
+            } else {
+                return false;
+            }
         }
-        xic xicVar = (xic) obj;
-        if (this.a != xicVar.a || this.b != xicVar.b || this.c != xicVar.c) {
-            return false;
-        }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
+        HashSet hashSet;
+        ArrayList arrayList = this.a;
+        if (arrayList == null) {
+            hashSet = null;
+        } else {
+            hashSet = new HashSet(arrayList);
+        }
+        return Arrays.hashCode(new Object[]{hashSet});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
+        v4f.p(parcel, 1, this.a);
         v4f.s(parcel, r);
     }
 }

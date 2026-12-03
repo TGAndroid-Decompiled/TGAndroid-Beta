@@ -1,20 +1,26 @@
 package defpackage;
-public final class lk5 {
-    public final xk5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
 
-    public lk5(xk5 xk5Var, long j, int i) {
-        boolean z;
-        this.a = xk5Var;
-        this.b = j;
-        this.c = i;
-        if ((xk5Var instanceof uk5) && ((uk5) xk5Var).y) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+import java.util.List;
+public final class lk5 extends ph0 {
+    public final List d;
+    public final long e;
+
+    public lk5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
+    }
+
+    @Override
+    public final long a() {
+        b();
+        return this.e + ((zk5) this.d.get((int) this.c)).e;
+    }
+
+    @Override
+    public final long i() {
+        b();
+        zk5 zk5Var = (zk5) this.d.get((int) this.c);
+        return this.e + zk5Var.e + zk5Var.c;
     }
 }

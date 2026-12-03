@@ -1,147 +1,94 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class kj1 implements mv4 {
-    public final jz2 a;
-    public final int b;
-    public final v11 c;
-    public final byte d;
-    public final Object e;
+import java.util.List;
+import org.json.JSONObject;
+public final class kj1 extends ulb implements bv4 {
+    public final byte a;
+    public boolean b;
+    public Object c;
+    public final Object d;
 
-    public kj1(Object obj, jz2 jz2Var, int i, v11 v11Var, byte b) {
-        this.d = b;
-        this.a = jz2Var;
-        this.b = i;
-        this.c = v11Var;
-        this.e = obj;
+    public kj1(Object obj, Object obj2, xy2 xy2Var, byte b) {
+        super(2, xy2Var);
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
     }
 
     @Override
-    public final ep4 D(int i, v11 v11Var) {
-        v11 v11Var2;
-        jz2 jz2Var = this.a;
-        jz2Var.getClass();
-        v11 v11Var3 = v11.a;
-        v11 v11Var4 = this.c;
-        int i2 = this.b;
-        if (v11Var != v11Var3) {
-            v11Var2 = v11Var;
-        } else {
-            if (i2 != -3) {
-                if (i != -3) {
-                    if (i2 != -2) {
-                        if (i != -2) {
-                            i += i2;
-                            if (i < 0) {
-                                i = Integer.MAX_VALUE;
-                            }
-                        }
-                    }
-                }
-                i = i2;
-            }
-            v11Var2 = v11Var4;
-        }
-        if (jz2Var.equals(jz2Var) && i == i2 && v11Var2 == v11Var4) {
-            return this;
-        }
-        byte b = this.d;
-        Object obj = this.e;
+    public final xy2 create(Object obj, xy2 xy2Var) {
+        byte b = this.a;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                return new kj1((z93) obj, jz2Var, i, v11Var2, (byte) 0);
-            default:
-                return new kj1((ep4) obj, jz2Var, i, v11Var2, (byte) 1);
-        }
-    }
-
-    public final Object a(fp4 fp4Var, wy2 wy2Var) {
-        Object b = hle.b(new ij1(fp4Var, this, null, (byte) 0), wy2Var);
-        if (b == sz2.a) {
-            return b;
-        }
-        return ffc.a;
-    }
-
-    public final String b() {
-        ArrayList arrayList = new ArrayList(4);
-        x44 x44Var = x44.a;
-        jz2 jz2Var = this.a;
-        if (jz2Var != x44Var) {
-            arrayList.add("context=" + jz2Var);
-        }
-        int i = this.b;
-        if (i != -3) {
-            arrayList.add("capacity=" + i);
-        }
-        v11 v11Var = v11.a;
-        v11 v11Var2 = this.c;
-        if (v11Var2 != v11Var) {
-            arrayList.add("onBufferOverflow=" + v11Var2);
-        }
-        return getClass().getSimpleName() + '[' + jn2.f(arrayList, ", ", null, null, null, 62) + ']';
-    }
-
-    @Override
-    public final Object k(fp4 fp4Var, wy2 wy2Var) {
-        Object a;
-        jz2 a2;
-        switch (this.d) {
+                kj1 kj1Var = new kj1((lj1) obj2, xy2Var, (byte) 0);
+                kj1Var.c = obj;
+                return kj1Var;
             case 1:
-                int i = this.b;
-                sz2 sz2Var = sz2.a;
-                ffc ffcVar = ffc.a;
-                if (i == -3) {
-                    jz2 context = wy2Var.getContext();
-                    Boolean bool = Boolean.FALSE;
-                    no2 no2Var = new no2((byte) 2);
-                    jz2 jz2Var = this.a;
-                    if (!((Boolean) jz2Var.fold(bool, no2Var)).booleanValue()) {
-                        a2 = context.plus(jz2Var);
-                    } else {
-                        a2 = oke.a(context, jz2Var, false);
-                    }
-                    if (ov5.a(a2, context)) {
-                        a = ((ep4) this.e).k(fp4Var, wy2Var);
-                        if (a != sz2Var) {
-                            a = ffcVar;
-                        }
-                        if (a != sz2Var) {
-                            return ffcVar;
-                        }
-                    } else {
-                        gl2 gl2Var = gl2.b;
-                        if (ov5.a(a2.get(gl2Var), context.get(gl2Var))) {
-                            jz2 context2 = wy2Var.getContext();
-                            if (!(fp4Var instanceof pda)) {
-                                fp4Var = new qp4(fp4Var, context2);
-                            }
-                            a = l2e.a(a2, fp4Var, wod.b(a2), new jj1(this, null, (byte) 1), wy2Var);
-                            if (a != sz2Var) {
-                                return ffcVar;
-                            }
-                        }
-                    }
-                    return a;
-                }
-                a = a(fp4Var, wy2Var);
-                if (a != sz2Var) {
-                    return ffcVar;
-                }
-                return a;
+                kj1 kj1Var2 = new kj1((lj1) obj2, xy2Var, (byte) 1);
+                kj1Var2.c = obj;
+                return kj1Var2;
+            case 2:
+                kj1 kj1Var3 = new kj1((z9a) obj2, xy2Var, (byte) 2);
+                kj1Var3.c = obj;
+                return kj1Var3;
+            case 3:
+                kj1 kj1Var4 = new kj1((List) obj2, xy2Var, (byte) 3);
+                kj1Var4.c = obj;
+                return kj1Var4;
+            case 4:
+                return new kj1((bv4) this.c, (k83) obj2, xy2Var, (byte) 4);
+            case 5:
+                kj1 kj1Var5 = new kj1((oa3) obj2, xy2Var, (byte) 5);
+                kj1Var5.c = obj;
+                return kj1Var5;
+            case 6:
+                return new kj1((yy5) this.c, (nu4) obj2, xy2Var, (byte) 6);
+            case 7:
+                kj1 kj1Var6 = new kj1((kf9) obj2, xy2Var, (byte) 7);
+                kj1Var6.c = obj;
+                return kj1Var6;
             default:
-                return a(fp4Var, wy2Var);
+                kj1 kj1Var7 = new kj1((hp4) obj2, xy2Var, (byte) 8);
+                kj1Var7.c = obj;
+                return kj1Var7;
         }
     }
 
-    public final String toString() {
-        byte b = this.d;
-        Object obj = this.e;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        gfc gfcVar = gfc.a;
         switch (b) {
             case 0:
-                return "block[" + ((z93) obj) + "] -> " + b();
+                return ((kj1) create((bu8) obj, (xy2) obj2)).invokeSuspend(gfcVar);
+            case 1:
+                return ((kj1) create((hp4) obj, (xy2) obj2)).invokeSuspend(gfcVar);
+            case 2:
+                return ((kj1) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfcVar);
+            case 3:
+                return ((kj1) create((r93) obj, (xy2) obj2)).invokeSuspend(gfcVar);
+            case 4:
+                return ((kj1) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfcVar);
+            case 5:
+                return ((kj1) create((j77) obj, (xy2) obj2)).invokeSuspend(gfcVar);
+            case 6:
+                return ((kj1) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfcVar);
+            case 7:
+                return ((kj1) create((JSONObject) obj, (xy2) obj2)).invokeSuspend(gfcVar);
             default:
-                return ((ep4) obj) + " -> " + b();
+                return ((kj1) create(obj, (xy2) obj2)).invokeSuspend(gfcVar);
         }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kj1.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public kj1(Object obj, xy2 xy2Var, byte b) {
+        super(2, xy2Var);
+        this.a = b;
+        this.d = obj;
     }
 }

@@ -24,17 +24,17 @@ import java.util.HashSet;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class l extends FrameLayout implements otb {
+public final class l extends FrameLayout implements ptb {
     public int A0;
     public final int[] B0;
     public final int[] C0;
-    public zl0 D0;
-    public final oc1 E;
+    public am0 D0;
+    public final pc1 E;
     public boolean E0;
     public final Drawable F;
-    public gm0 F0;
+    public hm0 F0;
     public final Drawable G;
-    public gm0 G0;
+    public hm0 G0;
     public final k H;
     public boolean H0;
     public int I;
@@ -51,11 +51,11 @@ public final class l extends FrameLayout implements otb {
     public final Matrix N0;
     public final float[] O;
     public final RectF O0;
-    public final tm P;
-    public final gm0[] P0;
+    public final um P;
+    public final hm0[] P0;
     public final RectF Q;
-    public final wk7 Q0;
-    public gm0 R;
+    public final xk7 Q0;
+    public hm0 R;
     public int R0;
     public final Paint S;
     public int S0;
@@ -63,14 +63,14 @@ public final class l extends FrameLayout implements otb {
     public boolean T0;
     public final Paint U;
     public boolean U0;
-    public final tm V;
+    public final um V;
     public boolean V0;
-    public final tm W;
+    public final um W;
     public final ChatActivityEnterView W0;
-    public e02 a;
-    public final tm a0;
-    public e02 b;
-    public final tm b0;
+    public f02 a;
+    public final um a0;
+    public f02 b;
+    public final um b0;
     public ShapeDrawable c;
     public boolean c0;
     public final Drawable d;
@@ -81,8 +81,8 @@ public final class l extends FrameLayout implements otb {
     private final Path f0;
     public final Paint g0;
     public float h;
-    public final tm h0;
-    public final tm i0;
+    public final um h0;
+    public final um i0;
     public final Paint j0;
     public final Paint k0;
     private final Path l0;
@@ -95,17 +95,17 @@ public final class l extends FrameLayout implements otb {
     public final Paint r;
     public final RectF r0;
     public final Paint s;
-    public gm0 s0;
+    public hm0 s0;
     public final RectF t0;
     public final Paint u0;
     private final Path v0;
     public final Paint w;
     private final Path w0;
     Path x;
-    public final tm x0;
+    public final um x0;
     public final Paint y;
-    public final tm y0;
-    public final tm z0;
+    public final um y0;
+    public final um z0;
 
     public l(ChatActivityEnterView chatActivityEnterView, Context context) {
         super(context);
@@ -123,22 +123,22 @@ public final class l extends FrameLayout implements otb {
         this.M = new Path();
         this.N = r12;
         this.O = r13;
-        j63 j63Var = j63.h;
-        this.P = new tm(this, 0L, 350L, j63Var);
+        k63 k63Var = k63.h;
+        this.P = new um(this, 0L, 350L, k63Var);
         this.Q = new RectF();
         this.S = new Paint(1);
         this.T = new Paint(1);
         this.U = new Paint(1);
-        this.V = new tm(this, 0L, 320L, j63Var);
-        this.W = new tm(this, 0L, 260L, j63.k);
-        this.a0 = new tm(this, 0L, 60L, j63Var);
-        this.b0 = new tm(this, 0L, 180L, j63Var);
+        this.V = new um(this, 0L, 320L, k63Var);
+        this.W = new um(this, 0L, 260L, k63.k);
+        this.a0 = new um(this, 0L, 60L, k63Var);
+        this.b0 = new um(this, 0L, 180L, k63Var);
         this.d0 = new Path();
         this.e0 = new Path();
         this.f0 = new Path();
         this.g0 = new Paint(1);
-        this.h0 = new tm(this, 0L, 220L, j63Var);
-        this.i0 = new tm(this, 0L, 220L, j63Var);
+        this.h0 = new um(this, 0L, 220L, k63Var);
+        this.i0 = new um(this, 0L, 220L, k63Var);
         this.j0 = new Paint(1);
         this.k0 = new Paint(1);
         this.l0 = new Path();
@@ -156,9 +156,9 @@ public final class l extends FrameLayout implements otb {
         this.u0 = new Paint(1);
         this.v0 = new Path();
         this.w0 = new Path();
-        this.x0 = new tm(this, 0L, 380L, j63Var);
-        this.y0 = new tm(this, 0L, 300L, j63Var);
-        this.z0 = new tm(this, 0L, 180L, j63Var);
+        this.x0 = new um(this, 0L, 380L, k63Var);
+        this.y0 = new um(this, 0L, 300L, k63Var);
+        this.z0 = new um(this, 0L, 180L, k63Var);
         this.A0 = -1;
         this.B0 = new int[2];
         this.C0 = new int[2];
@@ -168,30 +168,30 @@ public final class l extends FrameLayout implements otb {
         this.M0 = new Path();
         this.N0 = new Matrix();
         this.O0 = new RectF();
-        this.P0 = new gm0[3];
-        this.Q0 = new wk7((byte) 15);
+        this.P0 = new hm0[3];
+        this.Q0 = new xk7((byte) 15);
         k kVar = new k(this, this);
         this.H = kVar;
-        jnc.l(this, kVar);
-        oc1 oc1Var = new oc1(5);
-        this.E = oc1Var;
-        oc1Var.setCallback(this);
-        oc1Var.p = true;
-        oc1Var.f(1, chatActivityEnterView.P, false);
+        knc.l(this, kVar);
+        pc1 pc1Var = new pc1(5);
+        this.E = pc1Var;
+        pc1Var.setCallback(this);
+        pc1Var.p = true;
+        pc1Var.f(1, chatActivityEnterView.P, false);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(ol.O(1.7f));
+        paint.setStrokeWidth(pl.O(1.7f));
         Drawable drawable = getResources().getDrawable(2131231648);
         chatActivityEnterView.J4 = drawable;
         uub.x(this, drawable, wtb.Se, chatActivityEnterView.K4, PorterDuff.Mode.MULTIPLY);
-        this.c = wtb.b0(ol.M(5.0f), chatActivityEnterView.J0(wtb.hg));
-        textPaint.setTextSize(ol.M(14.0f));
+        this.c = wtb.b0(pl.M(5.0f), chatActivityEnterView.I0(wtb.hg));
+        textPaint.setTextSize(pl.M(14.0f));
         this.d = context.getDrawable(2131232811);
-        this.e = of6.M0(2131745027, "SlideUpToLock");
-        float M = ol.M(3.0f);
+        this.e = qf6.M0(2131745025, "SlideUpToLock");
+        float M = pl.M(3.0f);
         float[] fArr = {M, M, 0.0f, 0.0f, 0.0f, 0.0f, M, M};
         float[] fArr2 = {0.0f, 0.0f, r3, r3, r3, r3, 0.0f, 0.0f};
-        float M2 = ol.M(3.0f);
+        float M2 = pl.M(3.0f);
         this.F = getResources().getDrawable(2131231513).mutate();
         this.G = getResources().getDrawable(2131231521).mutate();
         setWillNotDraw(false);
@@ -207,57 +207,57 @@ public final class l extends FrameLayout implements otb {
     }
 
     private void setupHintPaint(float f) {
-        int J0;
+        int I0;
         Paint.Style style = Paint.Style.STROKE;
         Paint paint = this.g0;
         paint.setStyle(style);
-        paint.setStrokeWidth(ol.O(1.6f));
+        paint.setStrokeWidth(pl.O(1.6f));
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
         int i = wtb.d6;
         ChatActivityEnterView chatActivityEnterView = this.W0;
-        if (ol.B(chatActivityEnterView.J0(i)) < 0.5f) {
-            J0 = this.s.getColor();
+        if (pl.B(chatActivityEnterView.I0(i)) < 0.5f) {
+            I0 = this.s.getColor();
         } else {
-            J0 = chatActivityEnterView.J0(wtb.eg);
+            I0 = chatActivityEnterView.I0(wtb.eg);
         }
-        paint.setColor(J0);
-        paint.setAlpha((int) (Color.alpha(J0) * f));
+        paint.setColor(I0);
+        paint.setAlpha((int) (Color.alpha(I0) * f));
     }
 
     public final void a() {
         if (!this.d0.isEmpty()) {
             return;
         }
-        float O = ol.O(0.3f);
-        float O2 = ol.O(3.9f) + O;
-        float O3 = ol.O(6.2f);
-        float O4 = ol.O(4.6f);
+        float O = pl.O(0.3f);
+        float O2 = pl.O(3.9f) + O;
+        float O3 = pl.O(6.2f);
+        float O4 = pl.O(4.6f);
         Path path = this.d0;
         path.moveTo(O2 - O4, O3);
-        path.lineTo(O2, -ol.O(6.2f));
+        path.lineTo(O2, -pl.O(6.2f));
         path.lineTo(O2 + O4, O3);
         float f = O4 * 0.6f;
-        path.moveTo(O2 - f, ol.O(2.1f));
-        path.lineTo(O2 + f, ol.O(2.1f));
-        float f2 = -ol.O(0.6f);
-        float O5 = O - ol.O(2.6f);
+        path.moveTo(O2 - f, pl.O(2.1f));
+        path.lineTo(O2 + f, pl.O(2.1f));
+        float f2 = -pl.O(0.6f);
+        float O5 = O - pl.O(2.6f);
         Path path2 = this.e0;
-        path2.moveTo(O - ol.O(9.2f), f2);
+        path2.moveTo(O - pl.O(9.2f), f2);
         path2.lineTo(O5, f2);
-        path2.moveTo(O5 - ol.O(3.2f), f2 - ol.O(4.0f));
+        path2.moveTo(O5 - pl.O(3.2f), f2 - pl.O(4.0f));
         path2.lineTo(O5, f2);
-        path2.lineTo(O5 - ol.O(3.2f), ol.O(4.0f) + f2);
-        this.f0.moveTo(-ol.O(5.0f), ol.O(4.0f));
+        path2.lineTo(O5 - pl.O(3.2f), pl.O(4.0f) + f2);
+        this.f0.moveTo(-pl.O(5.0f), pl.O(4.0f));
         this.f0.lineTo(0.0f, 0.0f);
-        this.f0.lineTo(ol.O(5.0f), ol.O(4.0f));
+        this.f0.lineTo(pl.O(5.0f), pl.O(4.0f));
     }
 
     public final void b(float r33, float r34, float r35, float r36, android.graphics.Canvas r37) {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.l.b(float, float, float, float, android.graphics.Canvas):void");
     }
 
-    public final void c(Canvas canvas, RectF rectF, float f, float f2, float f3, float f4, gm0 gm0Var) {
+    public final void c(Canvas canvas, RectF rectF, float f, float f2, float f3, float f4, hm0 hm0Var) {
         boolean z;
         float f5;
         int i;
@@ -266,7 +266,7 @@ public final class l extends FrameLayout implements otb {
         float f6;
         int i3 = wtb.d6;
         ChatActivityEnterView chatActivityEnterView = this.W0;
-        if (ol.B(chatActivityEnterView.J0(i3)) < 0.5f) {
+        if (pl.B(chatActivityEnterView.I0(i3)) < 0.5f) {
             z = true;
         } else {
             z = false;
@@ -288,9 +288,9 @@ public final class l extends FrameLayout implements otb {
         }
         Paint paint = this.L0;
         paint.setColor(-16777216);
-        vtc vtcVar = chatActivityEnterView.r1;
-        if (vtcVar != null && (((b = vtcVar.c) == 2 || b == 3) && !vtcVar.K)) {
-            float O = ol.O(1.2f);
+        wtc wtcVar = chatActivityEnterView.r1;
+        if (wtcVar != null && (((b = wtcVar.c) == 2 || b == 3) && !wtcVar.K)) {
+            float O = pl.O(1.2f);
             if (z) {
                 f6 = 0.36f;
             } else {
@@ -298,8 +298,8 @@ public final class l extends FrameLayout implements otb {
             }
             paint.setShadowLayer(O, 0.0f, 0.0f, wtb.p1(f6 * 1.0f, -16777216));
         } else {
-            float O2 = ol.O(8.0f);
-            float O3 = ol.O(2.0f);
+            float O2 = pl.O(8.0f);
+            float O3 = pl.O(2.0f);
             if (z) {
                 f5 = 0.4f;
             } else {
@@ -311,13 +311,13 @@ public final class l extends FrameLayout implements otb {
         canvas.restore();
         canvas.save();
         canvas.clipPath(this.M0);
-        if (gm0Var != null) {
+        if (hm0Var != null) {
             Path path2 = this.M0;
             RectF rectF2 = this.O0;
             path2.computeBounds(rectF2, true);
-            gm0Var.setBounds(((int) rectF2.left) - ol.M(3.0f), ((int) rectF2.top) - ol.M(3.0f), ol.M(3.0f) + ((int) rectF2.right), ol.M(3.0f) + ((int) rectF2.bottom));
-            gm0Var.setAlpha(255);
-            gm0Var.draw(canvas);
+            hm0Var.setBounds(((int) rectF2.left) - pl.M(3.0f), ((int) rectF2.top) - pl.M(3.0f), pl.M(3.0f) + ((int) rectF2.right), pl.M(3.0f) + ((int) rectF2.bottom));
+            hm0Var.setAlpha(255);
+            hm0Var.draw(canvas);
         }
         if (z) {
             i = -1943655888;
@@ -332,7 +332,7 @@ public final class l extends FrameLayout implements otb {
         Paint.Style style = Paint.Style.STROKE;
         Paint paint3 = this.K0;
         paint3.setStyle(style);
-        paint3.setStrokeWidth(Math.max(1.0f, ol.O(0.5f)));
+        paint3.setStrokeWidth(Math.max(1.0f, pl.O(0.5f)));
         if (z) {
             i2 = 620756991;
         } else {
@@ -359,7 +359,7 @@ public final class l extends FrameLayout implements otb {
         }
         RectF rectF = this.r0;
         path.computeBounds(rectF, true);
-        rectF.inset(-ol.M(3.0f), -ol.M(3.0f));
+        rectF.inset(-pl.M(3.0f), -pl.M(3.0f));
         Paint paint3 = this.p0;
         paint3.set(paint);
         int saveLayer = canvas.saveLayer(rectF, paint3);
@@ -375,32 +375,32 @@ public final class l extends FrameLayout implements otb {
         return true;
     }
 
-    public final gm0 e(int i) {
-        im0 im0Var = this.W0.K1;
-        if (im0Var == null) {
+    public final hm0 e(int i) {
+        jm0 jm0Var = this.W0.K1;
+        if (jm0Var == null) {
             return null;
         }
-        gm0[] gm0VarArr = this.P0;
-        if (gm0VarArr[i] == null) {
-            gm0 c = im0Var.c(this, this.Q0, false);
-            gm0VarArr[i] = c;
+        hm0[] hm0VarArr = this.P0;
+        if (hm0VarArr[i] == null) {
+            hm0 c = jm0Var.c(this, this.Q0, false);
+            hm0VarArr[i] = c;
             c.s(0.0f);
-            gm0VarArr[i].X = 0.0f;
+            hm0VarArr[i].X = 0.0f;
         }
-        return gm0VarArr[i];
+        return hm0VarArr[i];
     }
 
     public final void f() {
-        e02 e02Var = this.a;
-        if (e02Var != null) {
-            e02Var.r0 = new a02(this, e02Var, (byte) 0);
-            e02Var.f(true);
+        f02 f02Var = this.a;
+        if (f02Var != null) {
+            f02Var.r0 = new b02(this, f02Var, (byte) 0);
+            f02Var.f(true);
             this.a = null;
         }
-        e02 e02Var2 = this.b;
-        if (e02Var2 != null) {
-            e02Var2.r0 = new a02(this, e02Var2, (byte) 1);
-            e02Var2.f(true);
+        f02 f02Var2 = this.b;
+        if (f02Var2 != null) {
+            f02Var2.r0 = new b02(this, f02Var2, (byte) 1);
+            f02Var2.f(true);
             this.b = null;
         }
     }
@@ -408,9 +408,9 @@ public final class l extends FrameLayout implements otb {
     public final int h(float f, float f2) {
         RectF rectF = this.t0;
         if (!rectF.isEmpty() && this.x0.c >= 0.8f) {
-            RectF rectF2 = ol.P;
+            RectF rectF2 = pl.P;
             rectF2.set(rectF);
-            rectF2.inset(-ol.M(6.0f), -ol.M(6.0f));
+            rectF2.inset(-pl.M(6.0f), -pl.M(6.0f));
             if (rectF2.contains(f, f2)) {
                 return 0;
             }
@@ -421,9 +421,9 @@ public final class l extends FrameLayout implements otb {
     public final void i() {
         int i;
         f();
-        e02 e02Var = new e02(getContext());
-        this.b = e02Var;
-        e02Var.o(1.0f, 0.0f);
+        f02 f02Var = new f02(getContext());
+        this.b = f02Var;
+        f02Var.o(1.0f, 0.0f);
         this.b.q(true);
         this.b.n(15.0f, 8.0f, 8.0f, 8.0f);
         ChatActivityEnterView chatActivityEnterView = this.W0;
@@ -431,31 +431,31 @@ public final class l extends FrameLayout implements otb {
         boolean z2 = chatActivityEnterView.P;
         if (z) {
             if (z2) {
-                i = 2131743220;
+                i = 2131743218;
             } else {
-                i = 2131743221;
+                i = 2131743219;
             }
         } else if (z2) {
-            i = 2131743148;
+            i = 2131743146;
         } else {
-            i = 2131743149;
+            i = 2131743147;
         }
-        this.b.u(ol.T2(of6.M0(i, null)));
-        e02 e02Var2 = this.b;
-        e02Var2.h = ek5.a(e02Var2.getText(), this.b.getTextPaint());
+        this.b.u(pl.U2(qf6.M0(i, null)));
+        f02 f02Var2 = this.b;
+        f02Var2.h = gk5.a(f02Var2.getText(), this.b.getTextPaint());
         if (chatActivityEnterView.P) {
-            e02 e02Var3 = this.b;
-            e02Var3.getClass();
-            k79 k79Var = new k79(2131624021, ol.M(34.0f), ol.M(34.0f));
-            k79Var.start();
-            e02Var3.m(k79Var);
+            f02 f02Var3 = this.b;
+            f02Var3.getClass();
+            l79 l79Var = new l79(2131624021, pl.M(34.0f), pl.M(34.0f));
+            l79Var.start();
+            f02Var3.m(l79Var);
         } else {
-            yg7.e1().edit().putInt("voiceoncehint", yg7.e1().getInt("voiceoncehint", 0) + 1).apply();
+            ah7.e1().edit().putInt("voiceoncehint", ah7.e1().getInt("voiceoncehint", 0) + 1).apply();
         }
         addView(this.b, sye.d(-1, -1.0f, 119, 0.0f, 0.0f, 54.0f, 58.0f));
-        e02 e02Var4 = this.b;
-        e02Var4.r0 = new a02(this, e02Var4, (byte) 3);
-        e02Var4.w();
+        f02 f02Var4 = this.b;
+        f02Var4.r0 = new b02(this, f02Var4, (byte) 3);
+        f02Var4.w();
     }
 
     @Override
@@ -466,10 +466,10 @@ public final class l extends FrameLayout implements otb {
     @Override
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        int M = ol.M(250.0f);
+        int M = pl.M(250.0f);
         if (this.I != size) {
             this.I = size;
-            StaticLayout staticLayout = new StaticLayout(this.e, this.n, ol.M(220.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+            StaticLayout staticLayout = new StaticLayout(this.e, this.n, pl.M(220.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
             this.f = staticLayout;
             int lineCount = staticLayout.getLineCount();
             this.h = 0.0f;
@@ -508,7 +508,7 @@ public final class l extends FrameLayout implements otb {
             } else if (this.A0 >= 0) {
                 if (actionMasked == 1) {
                     if (h(x, y) >= 0) {
-                        chatActivityEnterView.c2(!chatActivityEnterView.T1, true);
+                        chatActivityEnterView.b2(!chatActivityEnterView.T1, true);
                         try {
                             performHapticFeedback(3, 2);
                         } catch (Exception unused) {
@@ -530,9 +530,9 @@ public final class l extends FrameLayout implements otb {
         RectF rectF2 = this.K;
         if (action == 0) {
             if (chatActivityEnterView.j5) {
-                RectF rectF3 = ol.P;
+                RectF rectF3 = pl.P;
                 rectF3.set(rectF);
-                rectF3.inset(-ol.M(10.0f), -ol.M(10.0f));
+                rectF3.inset(-pl.M(10.0f), -pl.M(10.0f));
                 if (!rectF.isEmpty() && rectF3.contains(x, y)) {
                     z = true;
                 } else {
@@ -544,21 +544,21 @@ public final class l extends FrameLayout implements otb {
                 this.U0 = rectF2.contains(x, y);
             }
         } else if (motionEvent.getAction() == 1) {
-            RectF rectF4 = ol.P;
+            RectF rectF4 = pl.P;
             rectF4.set(rectF);
-            rectF4.inset(-ol.M(10.0f), -ol.M(10.0f));
+            rectF4.inset(-pl.M(10.0f), -pl.M(10.0f));
             if (this.V0 && rectF4.contains(x, y)) {
                 if (chatActivityEnterView.l1 && !chatActivityEnterView.d1) {
                     this.U0 = false;
                     this.V0 = false;
                     if (chatActivityEnterView.u3) {
                         if (!chatActivityEnterView.U6) {
-                            vy1 vy1Var = chatActivityEnterView.F0;
-                            if (vy1Var != null && vy1Var.length() != 0) {
+                            wy1 wy1Var = chatActivityEnterView.F0;
+                            if (wy1Var != null && wy1Var.length() != 0) {
                                 chatActivityEnterView.q0(true, true);
-                                cp3 cp3Var = chatActivityEnterView.j1;
-                                if (cp3Var != null && cp3Var.p0 && cp3Var.r == 1) {
-                                    cp3Var.w();
+                                dp3 dp3Var = chatActivityEnterView.j1;
+                                if (dp3Var != null && dp3Var.p0 && dp3Var.r == 1) {
+                                    dp3Var.w();
                                 }
                             } else {
                                 chatActivityEnterView.o0();
@@ -566,7 +566,7 @@ public final class l extends FrameLayout implements otb {
                             }
                         } else {
                             chatActivityEnterView.q0(false, true);
-                            chatActivityEnterView.D0().M(true);
+                            chatActivityEnterView.C0().M(true);
                         }
                         try {
                             chatActivityEnterView.performHapticFeedback(3, 2);
@@ -583,36 +583,36 @@ public final class l extends FrameLayout implements otb {
                     }
                     chatActivityEnterView.O3.R0();
                 } else {
-                    ap1 ap1Var = new ap1(this, (byte) 18);
-                    e02 e02Var = this.a;
-                    if (e02Var != null && e02Var.W) {
+                    cp1 cp1Var = new cp1(this, (byte) 18);
+                    f02 f02Var = this.a;
+                    if (f02Var != null && f02Var.W) {
                         f();
                     }
                     if (chatActivityEnterView.J1) {
-                        chatActivityEnterView.c2(false, false);
-                        ol.r(chatActivityEnterView.W1);
-                        chatActivityEnterView.V1(true);
+                        chatActivityEnterView.b2(false, false);
+                        pl.r(chatActivityEnterView.W1);
+                        chatActivityEnterView.U1(true);
                     }
-                    fb9 fb9Var = chatActivityEnterView.i1;
-                    if (fb9Var != null) {
-                        fb9Var.setPlaying(false);
+                    gb9 gb9Var = chatActivityEnterView.i1;
+                    if (gb9Var != null) {
+                        gb9Var.setPlaying(false);
                     }
-                    if (MediaController.y().I() && (chatActivityEnterView.i1.getAudioLeft() > 0.01f || chatActivityEnterView.i1.getAudioRight() < 0.99f)) {
-                        fz1 fz1Var = new fz1(this, ap1Var, (byte) 3);
-                        if (yg7.e1().getBoolean("trimvoicehint", true)) {
+                    if (MediaController.z().J() && (chatActivityEnterView.i1.getAudioLeft() > 0.01f || chatActivityEnterView.i1.getAudioRight() < 0.99f)) {
+                        gz1 gz1Var = new gz1(this, cp1Var, (byte) 3);
+                        if (ah7.e1().getBoolean("trimvoicehint", true)) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, chatActivityEnterView.K4, getContext());
-                            String M0 = of6.M0(2131746062, null);
-                            pd pdVar = alertDialog$Builder.a;
-                            pdVar.S = M0;
-                            pdVar.U = of6.M0(2131746063, null);
-                            alertDialog$Builder.j(of6.M0(2131747545, null), new re1(fz1Var, (byte) 15));
-                            alertDialog$Builder.g(of6.M0(2131752562, null), null);
+                            String M0 = qf6.M0(2131746062, null);
+                            qd qdVar = alertDialog$Builder.a;
+                            qdVar.S = M0;
+                            qdVar.U = qf6.M0(2131746063, null);
+                            alertDialog$Builder.j(qf6.M0(2131747545, null), new se1(gz1Var, (byte) 15));
+                            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                         } else {
-                            fz1Var.run();
+                            gz1Var.run();
                         }
                     } else {
-                        ap1Var.run();
+                        cp1Var.run();
                     }
                 }
                 this.U0 = false;
@@ -622,11 +622,11 @@ public final class l extends FrameLayout implements otb {
                 boolean z2 = !chatActivityEnterView.P;
                 chatActivityEnterView.P = z2;
                 this.E.f(1, z2, true);
-                gw6 d0 = gw6.d0(chatActivityEnterView.R);
+                iw6 d0 = iw6.d0(chatActivityEnterView.R);
                 long j2 = chatActivityEnterView.F3;
-                bw1 bw1Var = chatActivityEnterView.E3;
-                if (bw1Var != null && bw1Var.x4) {
-                    j = bw1Var.c();
+                cw1 cw1Var = chatActivityEnterView.E3;
+                if (cw1Var != null && cw1Var.x4) {
+                    j = cw1Var.c();
                 } else {
                     j = 0;
                 }
@@ -659,33 +659,33 @@ public final class l extends FrameLayout implements otb {
         super.setAlpha(f);
     }
 
-    public void setBlurredBackgroundFactory(im0 im0Var) {
+    public void setBlurredBackgroundFactory(jm0 jm0Var) {
         this.E0 = true;
         ChatActivityEnterView chatActivityEnterView = this.W0;
-        chatActivityEnterView.K1 = im0Var;
-        zl0 zl0Var = this.D0;
-        if (zl0Var == null) {
-            zl0Var = new zl0(wtb.Re, chatActivityEnterView.K4);
-            this.D0 = zl0Var;
+        chatActivityEnterView.K1 = jm0Var;
+        am0 am0Var = this.D0;
+        if (am0Var == null) {
+            am0Var = new am0(wtb.Re, chatActivityEnterView.K4);
+            this.D0 = am0Var;
         }
-        gm0 c = im0Var.c(this, zl0Var, false);
+        hm0 c = jm0Var.c(this, am0Var, false);
         this.F0 = c;
-        c.s(ol.M(18.0f));
-        this.F0.r(ol.M(3.0f));
-        gm0 c2 = im0Var.c(this, this.D0, false);
+        c.s(pl.M(18.0f));
+        this.F0.r(pl.M(3.0f));
+        hm0 c2 = jm0Var.c(this, this.D0, false);
         this.G0 = c2;
-        c2.s(ol.M(18.0f));
-        this.G0.r(ol.M(3.0f));
-        gm0 c3 = im0Var.c(this, this.D0, false);
+        c2.s(pl.M(18.0f));
+        this.G0.r(pl.M(3.0f));
+        hm0 c3 = jm0Var.c(this, this.D0, false);
         this.s0 = c3;
-        c3.s(ol.M(18.0f));
-        this.s0.r(ol.M(3.0f));
-        gm0 c4 = im0Var.c(this, this.D0, false);
+        c3.s(pl.M(18.0f));
+        this.s0.r(pl.M(3.0f));
+        hm0 c4 = jm0Var.c(this, this.D0, false);
         this.R = c4;
-        c4.s(ol.M(18.0f));
-        gm0 gm0Var = this.R;
-        gm0Var.X = 0.0f;
-        gm0Var.r(ol.M(3.0f));
+        c4.s(pl.M(18.0f));
+        hm0 hm0Var = this.R;
+        hm0Var.X = 0.0f;
+        hm0Var.r(pl.M(3.0f));
         this.H0 = false;
         updateColors();
     }
@@ -700,27 +700,27 @@ public final class l extends FrameLayout implements otb {
         int i3;
         int i4;
         int i5;
-        oc1 oc1Var = this.E;
-        if (oc1Var != null && (textPaint = this.n) != null && (drawable = this.F) != null && (drawable2 = this.G) != null) {
-            zl0 zl0Var = this.D0;
-            if (zl0Var != null) {
-                zl0Var.d();
+        pc1 pc1Var = this.E;
+        if (pc1Var != null && (textPaint = this.n) != null && (drawable = this.F) != null && (drawable2 = this.G) != null) {
+            am0 am0Var = this.D0;
+            if (am0Var != null) {
+                am0Var.d();
             }
-            gm0 gm0Var = this.F0;
-            if (gm0Var != null) {
-                gm0Var.updateColors();
+            hm0 hm0Var = this.F0;
+            if (hm0Var != null) {
+                hm0Var.updateColors();
             }
-            gm0 gm0Var2 = this.G0;
-            if (gm0Var2 != null) {
-                gm0Var2.updateColors();
+            hm0 hm0Var2 = this.G0;
+            if (hm0Var2 != null) {
+                hm0Var2.updateColors();
             }
-            gm0 gm0Var3 = this.s0;
-            if (gm0Var3 != null) {
-                gm0Var3.updateColors();
+            hm0 hm0Var3 = this.s0;
+            if (hm0Var3 != null) {
+                hm0Var3.updateColors();
             }
-            gm0 gm0Var4 = this.R;
-            if (gm0Var4 != null) {
-                gm0Var4.updateColors();
+            hm0 hm0Var4 = this.R;
+            if (hm0Var4 != null) {
+                hm0Var4.updateColors();
             }
             if (this.E0) {
                 i = wtb.Nl;
@@ -728,48 +728,48 @@ public final class l extends FrameLayout implements otb {
                 i = wtb.Qe;
             }
             ChatActivityEnterView chatActivityEnterView = this.W0;
-            oc1Var.g(chatActivityEnterView.J0(i), chatActivityEnterView.J0(wtb.Uf), -1);
-            textPaint.setColor(chatActivityEnterView.J0(wtb.gg));
+            pc1Var.g(chatActivityEnterView.I0(i), chatActivityEnterView.I0(wtb.Uf), -1);
+            textPaint.setColor(chatActivityEnterView.I0(wtb.gg));
             ShapeDrawable shapeDrawable = this.c;
             if (shapeDrawable != null) {
                 i2 = wtb.hg;
-                wtb.A1(chatActivityEnterView.J0(i2), shapeDrawable);
+                wtb.A1(chatActivityEnterView.I0(i2), shapeDrawable);
             } else {
-                int M = ol.M(5.0f);
+                int M = pl.M(5.0f);
                 i2 = wtb.hg;
-                this.c = wtb.b0(M, chatActivityEnterView.J0(i2));
+                this.c = wtb.b0(M, chatActivityEnterView.I0(i2));
             }
-            int J0 = chatActivityEnterView.J0(i2);
+            int I0 = chatActivityEnterView.I0(i2);
             Drawable drawable3 = this.d;
-            if (drawable3 != null && J0 != this.R0) {
-                this.R0 = J0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(J0, PorterDuff.Mode.SRC_IN));
+            if (drawable3 != null && I0 != this.R0) {
+                this.R0 = I0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
             }
-            this.r.setColor(chatActivityEnterView.J0(wtb.Re));
+            this.r.setColor(chatActivityEnterView.I0(wtb.Re));
             if (this.E0) {
                 i3 = wtb.Nl;
             } else {
                 i3 = wtb.Qe;
             }
-            this.s.setColor(chatActivityEnterView.J0(i3));
+            this.s.setColor(chatActivityEnterView.I0(i3));
             if (this.E0) {
                 i4 = wtb.Nl;
             } else {
                 i4 = wtb.Qe;
             }
-            this.w.setColor(chatActivityEnterView.J0(i4));
+            this.w.setColor(chatActivityEnterView.I0(i4));
             if (this.E0) {
                 i5 = wtb.Nl;
             } else {
                 i5 = wtb.Qe;
             }
-            int J02 = chatActivityEnterView.J0(i5);
-            if (!this.T0 || J02 != this.S0) {
+            int I02 = chatActivityEnterView.I0(i5);
+            if (!this.T0 || I02 != this.S0) {
                 this.T0 = true;
-                this.S0 = J02;
+                this.S0 = I02;
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                drawable.setColorFilter(new PorterDuffColorFilter(J02, mode));
-                drawable2.setColorFilter(new PorterDuffColorFilter(J02, mode));
+                drawable.setColorFilter(new PorterDuffColorFilter(I02, mode));
+                drawable2.setColorFilter(new PorterDuffColorFilter(I02, mode));
             }
         }
     }

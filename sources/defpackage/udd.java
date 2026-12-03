@@ -11,7 +11,7 @@ public final class udd extends BasePendingResult {
     }
 
     @Override
-    public final sj9 d(Status status) {
+    public final tj9 d(Status status) {
         return this.o;
     }
 }

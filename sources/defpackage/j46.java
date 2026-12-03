@@ -1,32 +1,32 @@
 package defpackage;
 
+import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
-public final class j46 implements z78 {
+public final class j46 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final baa b;
+    public final LaunchActivity b;
 
-    public j46(baa baaVar, byte b) {
+    public j46(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = baaVar;
+        this.b = launchActivity;
     }
 
     @Override
-    public final void c(int i) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        baa baaVar = this.b;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.C1;
-                if (i == 1) {
-                    baaVar.run();
-                    return;
-                }
+                launchActivity.w1 = false;
+                return;
+            case 1:
+                String str2 = LaunchActivity.C1;
+                pl.f3(new q36(launchActivity, (byte) 10), 30000L);
                 return;
             default:
-                if (i == 1) {
-                    baaVar.run();
-                    return;
-                }
+                String str3 = LaunchActivity.C1;
+                pl.f3(new q36(launchActivity, (byte) 0), 30000L);
                 return;
         }
     }

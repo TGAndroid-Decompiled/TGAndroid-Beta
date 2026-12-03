@@ -1,10 +1,10 @@
 package defpackage;
 public abstract class k1e {
-    public static final c16 a(c16 c16Var) {
-        c16Var.getClass();
-        if (c16Var.d().c()) {
-            return c16Var;
+    public static final e16 a(e16 e16Var) {
+        e16Var.getClass();
+        if (e16Var.d().c()) {
+            return e16Var;
         }
-        return new yu7(c16Var);
+        return new zu7(e16Var);
     }
 }

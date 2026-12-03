@@ -1,25 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class u72 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.tgnet.TLRPC;
+public final class u72 implements b62, nd {
     public final byte a;
-    public final o82 b;
+    public final qic b;
 
-    public u72(o82 o82Var, byte b) {
+    public u72(qic qicVar, byte b) {
         this.a = b;
-        this.b = o82Var;
+        this.b = qicVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new mm8(messageMedia));
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        o82 o82Var = this.b;
+        qic qicVar = this.b;
         switch (b) {
-            case 0:
-                o82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+            case 1:
+                if (qicVar != null) {
+                    qicVar.a(Boolean.FALSE);
+                    return;
+                }
                 return;
             default:
-                o82Var.Q.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                qicVar.a(qdVar.g(i, true, true));
                 return;
         }
     }

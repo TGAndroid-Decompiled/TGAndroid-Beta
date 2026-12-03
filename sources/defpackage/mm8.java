@@ -1,53 +1,29 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class mm8 extends em8 {
-    public final s87 b;
-    public final RadialProgress2 c;
+public final class mm8 extends fm8 {
+    public final TLRPC.MessageMedia b;
 
-    public mm8(s87 s87Var) {
-        this.b = s87Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = s87Var.F0();
-        if (s87.W2(F0)) {
-            TLRPC.PhotoSize x = pe4.x(F0.thumbs, ol.M(22.0f), true, null, false);
-            radialProgress2.j(pe4.x(F0.thumbs, ol.M(44.0f), true, x, true), x, F0, s87Var);
-        } else {
-            String t0 = s87.t0(F0, true);
-            if (!TextUtils.isEmpty(t0)) {
-                radialProgress2.h(t0);
-            } else {
-                radialProgress2.i(null, null, null);
-            }
+    public mm8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.q0(pl.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
         }
-        radialProgress2.g(wtb.Ze, wtb.af, wtb.ld, wtb.md);
-    }
-
-    @Override
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.c.f();
+        int min = Math.min(2, (int) Math.ceil(pl.p));
+        int i = b4d.i;
+        imageReceiver.a0(er5.p(b4d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
     @Override
     public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

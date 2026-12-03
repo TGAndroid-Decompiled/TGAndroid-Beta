@@ -1,62 +1,83 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.Serializable;
-public final class lt0 implements sa4, iqa, kqa, md, nic {
-    public final yt0 a;
+import android.text.SpannableStringBuilder;
+public final class lt0 implements Runnable {
+    public final byte a;
+    public final zt0 b;
 
-    public lt0(yt0 yt0Var) {
-        this.a = yt0Var;
+    public lt0(zt0 zt0Var, byte b) {
+        this.a = b;
+        this.b = zt0Var;
     }
 
     @Override
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        this.a.y0();
-    }
-
-    @Override
-    public final float b(RecyclerView recyclerView) {
-        return mqa.j(recyclerView);
-    }
-
-    @Override
-    public final int c() {
-        return this.a.n;
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.v0((bec) obj);
-    }
-
-    @Override
-    public final RecyclerView i(View view) {
-        yt0 yt0Var = this.a;
-        if (yt0Var.a) {
-            return ((xt0) view).c;
+    public final void run() {
+        boolean z;
+        String H;
+        byte b = this.a;
+        zt0 zt0Var = this.b;
+        switch (b) {
+            case 0:
+                lt0 lt0Var = zt0Var.t0;
+                int currentTime = zt0Var.getConnectionsManager().getCurrentTime();
+                ub ubVar = zt0Var.b0;
+                if (zt0Var.Z <= 0 && zt0Var.Q <= currentTime) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                ubVar.setEnabled(z);
+                int i = zt0Var.Q;
+                ub ubVar2 = zt0Var.b0;
+                if (currentTime < i) {
+                    ubVar2.i(qf6.M0(2131752941, null), true, true);
+                    if (zt0Var.s0 == null) {
+                        zt0Var.s0 = new SpannableStringBuilder("l");
+                        no2 no2Var = new no2(2131231983, 0);
+                        no2Var.n = 1;
+                        zt0Var.s0.setSpan(no2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) zt0Var.s0).append((CharSequence) zt0.x0(zt0Var.Q - currentTime));
+                    zt0Var.b0.g(spannableStringBuilder, true);
+                    u31 u31Var = zt0Var.k0;
+                    if (u31Var != null) {
+                        y21 y21Var = u31Var.e;
+                        if ((y21Var instanceof b31) && y21Var.isAttachedToWindow()) {
+                            ep9.q(null, null, 2131752925, new Object[]{zt0.x0(zt0Var.Q - currentTime)}, ((b31) zt0Var.k0.e).b);
+                        }
+                    }
+                    pl.r(lt0Var);
+                    pl.f3(lt0Var, 1000L);
+                    return;
+                }
+                ubVar2.g(null, true);
+                ub ubVar3 = zt0Var.b0;
+                if (zt0Var.Y) {
+                    H = qf6.M0(2131752942, null);
+                } else {
+                    H = qf6.H(' ', "BotStarsButtonWithdrawShort", (int) zt0Var.Z);
+                }
+                ubVar3.i(f5b.Z0(false, H, zt0Var.d0), true, true);
+                return;
+            case 1:
+                zt0Var.u0();
+                return;
+            case 2:
+                l11.u(zt0Var.getParentActivity(), qf6.M0(2131752929, null));
+                return;
+            case 3:
+                zt0Var.s0();
+                return;
+            case 4:
+                l11.u(zt0Var.getParentActivity(), qf6.M0(2131753005, null));
+                return;
+            case 5:
+                l11.u(zt0Var.getParentActivity(), qf6.M0(2131753025, null));
+                return;
+            default:
+                zt0Var.c0.setLoading(false);
+                return;
         }
-        yt0Var.L.getClass();
-        return ((b5b) view).a;
-    }
-
-    @Override
-    public final void n(pd pdVar, int i) {
-        yt0 yt0Var = this.a;
-        yt0Var.getClass();
-        yt0Var.presentFragment(new odc(6, null));
-    }
-
-    @Override
-    public final void q(RecyclerView recyclerView) {
-        cn9.d(recyclerView);
-    }
-
-    @Override
-    public final void G(float f, int i) {
     }
 }

@@ -1,25 +1,26 @@
 package defpackage;
 public final class ip2 implements Runnable {
     public final byte a;
-    public final np2 b;
+    public final op2 b;
+    public final long c;
 
-    public ip2(np2 np2Var, byte b) {
+    public ip2(op2 op2Var, long j, byte b) {
         this.a = b;
-        this.b = np2Var;
+        this.b = op2Var;
+        this.c = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        np2 np2Var = this.b;
+        long j = this.c;
+        op2 op2Var = this.b;
         switch (b) {
             case 0:
-                np2Var.b0();
+                op2Var.a0(j);
                 return;
             default:
-                ds7 notificationCenter = np2Var.getNotificationCenter();
-                int i = yg7.s5;
-                notificationCenter.k(2, 8192);
+                op2Var.presentFragment(cw1.ga(j));
                 return;
         }
     }

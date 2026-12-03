@@ -5,12 +5,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Message;
 import android.util.Log;
-public final class tdd extends ke9 {
+public final class tdd extends le9 {
     public final Context a;
-    public final r35 b;
+    public final t35 b;
 
-    public tdd(defpackage.r35 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tdd.<init>(r35, android.content.Context):void");
+    public tdd(defpackage.t35 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tdd.<init>(t35, android.content.Context):void");
     }
 
     @Override
@@ -24,20 +24,20 @@ public final class tdd extends ke9 {
             Log.w("GoogleApiAvailability", sb.toString());
             return;
         }
-        int i2 = s35.a;
-        r35 r35Var = this.b;
+        int i2 = u35.a;
+        t35 t35Var = this.b;
         Context context = this.a;
-        int c = r35Var.c(context, i2);
-        int i3 = l45.e;
+        int c = t35Var.c(context, i2);
+        int i3 = n45.e;
         if (c != 1 && c != 2 && c != 3 && c != 9) {
             return;
         }
-        Intent a = r35Var.a(c, context, "n");
+        Intent a = t35Var.a(c, context, "n");
         if (a == null) {
             activity = null;
         } else {
             activity = PendingIntent.getActivity(context, 0, a, 201326592);
         }
-        r35Var.g(context, c, activity);
+        t35Var.g(context, c, activity);
     }
 }

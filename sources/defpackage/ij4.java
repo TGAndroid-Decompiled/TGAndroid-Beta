@@ -1,33 +1,92 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ij4 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final z42 b;
+import android.text.TextUtils;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ij4 extends fd9 {
+    public final uj4 a;
 
-    public ij4(z42 z42Var) {
-        this.b = z42Var;
+    public ij4(uj4 uj4Var) {
+        this.a = uj4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z42 z42Var = this.b;
-        switch (b) {
-            case 0:
-                ((tj4) z42Var.d).m0.e();
-                return;
-            default:
-                kn4 kn4Var = z42Var.b;
-                kn4Var.setAlpha(1.0f);
-                zc9.w0(kn4Var);
-                ((tj4) z42Var.d).b.removeView(kn4Var);
-                return;
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            pl.v1(this.a.L.getCurrentFocus());
         }
     }
 
-    public ij4(z42 z42Var, zc9 zc9Var) {
-        this.b = z42Var;
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        u87 u87Var;
+        uj4 uj4Var = this.a;
+        lj4 lj4Var = uj4Var.n0;
+        w86 w86Var = uj4Var.k0;
+        dn0 dn0Var = uj4Var.a;
+        yx3 yx3Var = uj4Var.o0;
+        if (recyclerView.getAdapter() != null && uj4Var.d != null) {
+            int K0 = w86Var.K0();
+            int M0 = w86Var.M0();
+            int abs = Math.abs(M0 - K0) + 1;
+            int b = recyclerView.getAdapter().b();
+            if (!uj4Var.N && abs > 0 && M0 >= b - 10 && !uj4Var.O) {
+                pl.e3(new yx3(this, (byte) 26));
+            }
+            if (uj4Var.d == uj4Var.V) {
+                if (i2 != 0 && !uj4Var.f.isEmpty() && TextUtils.isEmpty(uj4Var.R)) {
+                    pl.r(yx3Var);
+                    pl.f3(yx3Var, 1650L);
+                    dn0Var.a(true, true);
+                }
+                pd9 L = recyclerView.L(K0);
+                if (L != null && L.f == 0) {
+                    View view = L.a;
+                    if (view instanceof zoa) {
+                        zoa zoaVar = (zoa) view;
+                        if (zoaVar.e <= 0) {
+                            u87Var = null;
+                        } else {
+                            u87Var = zoaVar.b[0];
+                        }
+                        if (u87Var != null) {
+                            int i3 = u87Var.k.date;
+                            lj4Var.getClass();
+                            String u = qf6.u(i3, false);
+                            if (!TextUtils.equals(lj4Var.c, u)) {
+                                lj4Var.c = u;
+                                lj4Var.a.t(u, true, true);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            View pinnedHeader = uj4Var.b.getPinnedHeader();
+            if (pinnedHeader instanceof i95) {
+                i95 i95Var = (i95) pinnedHeader;
+                CharSequence text = i95Var.getText();
+                if (!TextUtils.isEmpty(text) && i95Var.getAlpha() > 0.0f) {
+                    String charSequence = text.toString();
+                    if (!TextUtils.equals(lj4Var.c, charSequence)) {
+                        lj4Var.c = charSequence;
+                        lj4Var.a.t(charSequence, true, true);
+                    }
+                    if (i2 != 0) {
+                        pl.r(yx3Var);
+                        pl.f3(yx3Var, 1650L);
+                        dn0Var.a(true, true);
+                        return;
+                    }
+                    return;
+                }
+            }
+            pl.r(yx3Var);
+            dn0Var.a(false, true);
+        }
     }
 }

@@ -1,7 +1,9 @@
 package defpackage;
 
-import java.util.concurrent.ScheduledFuture;
-public final class qb1 implements rb1 {
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.camera.CameraView;
+import org.webrtc.SurfaceTextureHelper;
+public final class qb1 implements SurfaceTexture.OnFrameAvailableListener {
     public final byte a;
     public final Object b;
 
@@ -11,32 +13,26 @@ public final class qb1 implements rb1 {
     }
 
     @Override
-    public final void a(Throwable th) {
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ScheduledFuture) obj).cancel(false);
+                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                ((lu4) obj).invoke(th);
+                ((mi4) obj).b(false, true, true);
+                return;
+            case 2:
+                xu9 xu9Var = (xu9) obj;
+                synchronized (xu9Var.b) {
+                    xu9Var.m = true;
+                    xu9Var.b.notifyAll();
+                }
                 return;
             default:
-                ((fr3) obj).dispose();
+                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
                 return;
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
-            case 1:
-                return "CancelHandler.UserSupplied[" + ((lu4) obj).getClass().getSimpleName() + '@' + kb3.a(this) + ']';
-            default:
-                return "DisposeOnCancel[" + ((fr3) obj) + ']';
         }
     }
 }

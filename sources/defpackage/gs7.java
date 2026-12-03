@@ -1,32 +1,42 @@
 package defpackage;
 
-import android.app.Notification;
-import android.media.session.MediaSession;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public abstract class gs7 {
-    public static Notification.MediaStyle a() {
-        return new Notification.MediaStyle();
-    }
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+public final class gs7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final df9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
 
-    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
-        if (iArr != null) {
-            e(mediaStyle, iArr);
+    public gs7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, df9[] df9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
         }
-        if (mediaSessionCompat$Token != null) {
-            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        this.h = rs7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = df9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
+    }
+
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat == null && (i = this.g) != 0) {
+            IconCompat e = IconCompat.e(null, "", i);
+            this.b = e;
+            return e;
         }
-        return mediaStyle;
-    }
-
-    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
-        mediaStyle.setMediaSession(token);
-    }
-
-    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
-        builder.setStyle(mediaStyle);
-    }
-
-    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
-        mediaStyle.setShowActionsInCompactView(iArr);
+        return iconCompat;
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class d36 {
-    public final b9f a;
-    public final lhe b;
-    public final r74 c;
 
-    public d36(lhe lheVar, r74 r74Var) {
-        b9f d;
-        this.b = lheVar;
-        this.c = r74Var;
-        lheVar.getClass();
-        synchronized (maf.class) {
-            d = maf.d(new o7f("language-id"));
+import java.util.Arrays;
+public final class d36 {
+    public static final d36 a = new Object();
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof d36) && p1f.a(null, null) && p1f.a(null, null)) {
+                return true;
+            }
+            return false;
         }
-        this.a = d;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

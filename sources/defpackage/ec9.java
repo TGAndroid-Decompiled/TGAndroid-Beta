@@ -1,132 +1,51 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-public final class ec9 extends by4 {
-    public View a;
-    public final cy5 b;
+public final class ec9 implements Runnable {
+    public final View a;
+    public final int b;
+    public final float c;
+    public final float d;
+    public final fc9 e;
 
-    public ec9(cy5 cy5Var) {
-        this.b = cy5Var;
+    public ec9(fc9 fc9Var, View view, int i, float f, float f2) {
+        this.e = fc9Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
     }
 
     @Override
-    public final boolean a() {
-        if (((lc9) this.b.b).X0 != null) {
-            return true;
+    public final void run() {
+        ey5 ey5Var = this.e.b;
+        mc9 mc9Var = (mc9) ey5Var.b;
+        if (this == mc9Var.R1) {
+            mc9Var.R1 = null;
         }
-        return false;
-    }
-
-    public final void b(View view, MotionEvent motionEvent) {
-        lc9 lc9Var = (lc9) this.b.b;
-        if (view != null) {
-            if (lc9Var.U0 != null || lc9Var.V0 != null) {
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                lc9Var.r1(view, x, y, true);
-                int i = lc9Var.N1;
-                if (lc9Var.Q1 && i != -1) {
-                    try {
-                        view.playSoundEffect(0);
-                    } catch (Exception unused) {
-                    }
-                    view.sendAccessibilityEvent(1);
-                    zb9 zb9Var = lc9Var.U0;
-                    if (zb9Var != null) {
-                        zb9Var.c(i, view);
-                    } else {
-                        ac9 ac9Var = lc9Var.V0;
-                        if (ac9Var != null) {
-                            ac9Var.h(x - view.getX(), y - view.getY(), i, view);
-                        }
-                    }
-                }
-                dc9 dc9Var = new dc9(this, view, i, x, y);
-                lc9Var.R1 = dc9Var;
-                ol.e3(dc9Var, ViewConfiguration.getPressedStateDuration());
-                tv4 tv4Var = lc9Var.d1;
-                if (tv4Var != null) {
-                    ol.r(tv4Var);
-                    lc9Var.d1 = null;
-                    lc9Var.M1 = null;
-                    lc9Var.O1 = false;
-                    lc9Var.u1(view, motionEvent);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        ac9 ac9Var;
-        lc9 lc9Var = (lc9) this.b.b;
         View view = this.a;
-        if (view != null && (ac9Var = lc9Var.V0) != null && ac9Var.f0(view)) {
-            lc9Var.V0.J(this.a, motionEvent.getX(), motionEvent.getY());
-            this.a = null;
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-        int i;
-        lc9 lc9Var = (lc9) this.b.b;
-        View view = lc9Var.M1;
-        if (view != null && (i = lc9Var.N1) != -1) {
-            bc9 bc9Var = lc9Var.W0;
-            if (bc9Var == null) {
-                cc9 cc9Var = lc9Var.X0;
-                if (cc9Var != null && cc9Var.mo17h(motionEvent.getX() - lc9Var.M1.getX(), motionEvent.getY() - lc9Var.M1.getY(), i, view)) {
-                    try {
-                        view.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    view.sendAccessibilityEvent(2);
-                    lc9Var.Y0 = true;
-                }
-            } else if (bc9Var.c(i, view)) {
+        if (view != null) {
+            mc9Var.r1(view, 0.0f, 0.0f, false);
+            if (!((mc9) ey5Var.b).Q1) {
                 try {
-                    view.performHapticFeedback(0);
-                } catch (Exception unused2) {
+                    view.playSoundEffect(0);
+                } catch (Exception unused) {
                 }
-                view.sendAccessibilityEvent(2);
+                view.sendAccessibilityEvent(1);
+                int i = this.b;
+                if (i != -1) {
+                    mc9 mc9Var2 = (mc9) ey5Var.b;
+                    ac9 ac9Var = mc9Var2.U0;
+                    if (ac9Var != null) {
+                        ac9Var.c(i, view);
+                        return;
+                    }
+                    bc9 bc9Var = mc9Var2.V0;
+                    if (bc9Var != null) {
+                        bc9Var.h(this.c - view.getX(), this.d - view.getY(), i, view);
+                    }
+                }
             }
         }
-    }
-
-    @Override
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        ac9 ac9Var;
-        View view = this.a;
-        if (view != null && (ac9Var = ((lc9) this.b.b).V0) != null && ac9Var.f0(view)) {
-            b(this.a, motionEvent);
-            this.a = null;
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        lc9 lc9Var = (lc9) this.b.b;
-        View view = lc9Var.M1;
-        if (view != null) {
-            ac9 ac9Var = lc9Var.V0;
-            if (ac9Var != null && ac9Var.f0(view)) {
-                this.a = lc9Var.M1;
-                return false;
-            }
-            b(lc9Var.M1, motionEvent);
-        }
-        return false;
     }
 }

@@ -1,11 +1,17 @@
 package defpackage;
-public enum g0c extends p2c {
+public enum g0c extends q2c {
     public g0c() {
-        super("RawtextEndTagName", 15);
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        p2c.b(zzbVar, jl1Var, p2c.e);
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        if (kl1Var.o()) {
+            a0cVar.d(false);
+            a0cVar.c = q2c.F;
+            return;
+        }
+        a0cVar.h("</");
+        a0cVar.c = q2c.e;
     }
 }

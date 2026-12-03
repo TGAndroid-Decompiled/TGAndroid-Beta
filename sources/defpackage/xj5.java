@@ -1,17 +1,38 @@
 package defpackage;
-public abstract class xj5 {
-    public static int[] a() {
-        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+
+import android.view.View;
+import android.view.ViewGroup;
+public final class xj5 implements qic {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final View d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final ViewGroup h;
+    public final Object i;
+    public final Object j;
+    public final Object k;
+    public final Object l;
+
+    public xj5(Object obj, View view, Object obj2, Object obj3, Object obj4, int i, ViewGroup viewGroup, Object obj5, Object obj6, Object obj7, Object obj8, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = view;
+        this.e = obj2;
+        this.f = obj3;
+        this.g = obj4;
+        this.b = i;
+        this.h = viewGroup;
+        this.i = obj5;
+        this.j = obj6;
+        this.k = obj7;
+        this.l = obj8;
     }
 
-    public static int b(int i, int i2, int i3) {
-        int[] iArr = yg7.s1(i).U3;
-        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
-            int i5 = i4 * 7;
-            if (i2 >= iArr[i5]) {
-                return iArr[i5 + 1 + i3];
-            }
-        }
-        return 0;
+    @Override
+    public final void a(java.lang.Object r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xj5.a(java.lang.Object):void");
     }
 }

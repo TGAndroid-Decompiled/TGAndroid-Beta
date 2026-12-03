@@ -1,36 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class geb implements Runnable {
+import android.view.View;
+public final class geb implements View.OnClickListener {
     public final byte a;
-    public final leb b;
+    public final meb b;
 
-    public geb(leb lebVar, byte b) {
+    public geb(meb mebVar, byte b) {
         this.a = b;
-        this.b = lebVar;
+        this.b = mebVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        leb lebVar = this.b;
+        meb mebVar = this.b;
         switch (b) {
             case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = lebVar.P1.d.getText().toString();
-                lebVar.Z1 = ConnectionsManager.getInstance(lebVar.a).sendRequest(getwebpagepreview, new hv9(lebVar, (byte) 13));
-                return;
-            case 1:
-                lebVar.X0();
+                mebVar.U0();
                 return;
             default:
-                bw3 bw3Var = lebVar.P1;
-                if (lebVar.isShowing()) {
-                    bw3Var.d.requestFocus();
-                    ol.F3(bw3Var.d);
-                    return;
-                }
+                mebVar.X0();
                 return;
         }
     }

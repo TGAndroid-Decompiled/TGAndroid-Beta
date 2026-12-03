@@ -1,26 +1,18 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class hw4 implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+import java.util.Comparator;
+public final class hw4 implements Comparator {
     public final byte a;
-    public final zm0 b;
+    public final ArrayList b;
 
-    public hw4(zm0 zm0Var, byte b) {
+    public hw4(ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = zm0Var;
+        this.b = arrayList;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zm0 zm0Var = this.b;
-        switch (b) {
-            case 0:
-                ((rw4) zm0Var.c).invalidate();
-                return;
-            default:
-                ((rw4) zm0Var.c).invalidate();
-                return;
-        }
+    public final int compare(java.lang.Object r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw4.compare(java.lang.Object, java.lang.Object):int");
     }
 }

@@ -1,59 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class lx0 extends q32 {
-    public final byte d0;
-    public final Object e0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class lx0 extends AnimatorListenerAdapter {
+    public final int a;
+    public final int b;
+    public final qw0 c;
+    public final vx0 d;
 
-    public lx0(byte b, Context context, Object obj) {
-        super(context);
-        this.d0 = b;
-        this.e0 = obj;
+    public lx0(vx0 vx0Var, int i, int i2, qw0 qw0Var) {
+        this.d = vx0Var;
+        this.a = i;
+        this.b = i2;
+        this.c = qw0Var;
     }
 
     @Override
-    public final void onMeasure(int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx0.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.d0) {
-            case 0:
-                if (!((ux0) this.e0).H) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                super.requestLayout();
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.d0) {
-            case 0:
-                super.setTranslationY(f);
-                ux0 ux0Var = (ux0) this.e0;
-                vq0 vq0Var = ux0Var.o0;
-                if (vq0Var != null) {
-                    vq0Var.setTranslationY(ol.M(24.0f) + f);
-                }
-                FrameLayout frameLayout = ux0Var.r0;
-                if (frameLayout != null) {
-                    int currentActionBarHeight = a.getCurrentActionBarHeight() - ol.M(24.0f);
-                    int M = ol.M(70.0f) + ux0Var.n.top;
-                    frameLayout.setTranslationY(ux0Var.x.getTranslationY() + ol.V1(ux0Var.h0, currentActionBarHeight, M));
-                    return;
-                }
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
+    public final void onAnimationEnd(Animator animator) {
+        int f = mo2.f(1.0f, this.a, this.b);
+        vx0 vx0Var = this.d;
+        vx0Var.S = f;
+        vx0Var.i();
+        ux0 ux0Var = vx0Var.f;
+        ux0Var.invalidate();
+        sx0 sx0Var = vx0Var.Y;
+        sx0Var.setBackgroundColor(vx0Var.S);
+        qw0 qw0Var = this.c;
+        qw0Var.b(sx0Var, 1.0f);
+        vx0Var.a = qw0Var.a(wtb.zj);
+        ux0Var.invalidate();
     }
 }

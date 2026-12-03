@@ -1,96 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class nv1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final bw1 c;
+public final class nv1 extends x3f {
+    public u87 a;
+    public int b = 0;
+    public boolean c = true;
+    public int d = 0;
+    public int e;
+    public boolean f;
+    public int g;
+    public final cw1 h;
 
-    public nv1(bw1 bw1Var, Context context) {
-        super(context);
-        this.c = bw1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
+    public nv1(cw1 cw1Var) {
+        this.h = cw1Var;
     }
 
+    @Override
     public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        bw1 bw1Var = this.c;
-        arrayList.add(bw1Var.Z1);
-        arrayList.add(bw1Var.A0);
-        arrayList.add(bw1Var.Z);
-        arrayList.add(bw1Var.Z3);
-        arrayList.add(bw1Var.X1);
-        arrayList.add(bw1Var.m3);
-        arrayList.add(bw1Var.a0);
-        arrayList.add(bw1Var.y1);
-        arrayList.add(bw1Var.U);
-        arrayList.add(bw1Var.g2);
-        arrayList.removeAll(Collections.singleton(null));
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bw1 bw1Var = this.c;
-        bw1Var.rd = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
-        }
-        arrayList.clear();
-        bw1Var.rd = false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        bw1 bw1Var = this.c;
-        bw1Var.rd = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
+        u87 u87Var = this.a;
+        cw1 cw1Var = this.h;
+        lu1 lu1Var = cw1Var.D0;
+        if (u87Var != null) {
+            lu1Var.O();
+            int indexOf = cw1Var.M6.indexOf(this.a) + cw1Var.D0.K;
+            if (indexOf >= 0) {
+                cw1Var.C0.h1(indexOf, (int) ((this.e + this.g) - cw1Var.R9), this.f);
             }
+        } else {
+            lu1Var.O();
+            cw1Var.C0.h1(this.b, this.d, this.c);
         }
-        bw1Var.rd = false;
+        this.a = null;
+        cw1Var.B3 = true;
+        cw1Var.Gd(false);
+        pl.e3(new cp1(this, (byte) 11));
     }
 
     @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
+    public final void c() {
+        cw1 cw1Var = this.h;
+        cw1Var.ha = cw1Var.getNotificationCenter().p(cw1.Nd, cw1Var.ha, true);
+        xs1 xs1Var = cw1Var.Va;
+        if (xs1Var.n) {
+            xs1Var.e();
+        }
+    }
+
+    @Override
+    public final void d(View view) {
+        if (view instanceof md2) {
+            md2 md2Var = (md2) view;
+            md2Var.setDelegate(null);
+            md2Var.setResourcesProvider(null);
         }
     }
 }

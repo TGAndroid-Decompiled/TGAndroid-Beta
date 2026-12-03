@@ -5,11 +5,11 @@ import java.lang.ref.ReferenceQueue;
 import java.util.Set;
 public final class syd extends PhantomReference {
     public final Set a;
-    public final ew b;
+    public final fw b;
 
-    public syd(ek2 ek2Var, ReferenceQueue referenceQueue, Set set, ew ewVar) {
-        super(ek2Var, referenceQueue);
+    public syd(fk2 fk2Var, ReferenceQueue referenceQueue, Set set, fw fwVar) {
+        super(fk2Var, referenceQueue);
         this.a = set;
-        this.b = ewVar;
+        this.b = fwVar;
     }
 }

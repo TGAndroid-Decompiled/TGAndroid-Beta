@@ -1,37 +1,35 @@
 package defpackage;
+public final class xe0 implements Runnable {
+    public final byte a;
+    public final kx4 b;
+    public final Object c;
 
-import java.util.regex.Pattern;
-public final class xe0 extends pt5 {
-    public static final Pattern e = ep6.m;
-
-    @Override
-    public final xm6 b() {
-        int i = this.d + 1;
-        this.d = i;
-        ep6 ep6Var = this.a;
-        ep6Var.g = i;
-        if (ep6Var.d() == '\n') {
-            s44 s44Var = new s44((byte) 1);
-            this.d++;
-            return s44Var;
-        }
-        if (this.d < this.c.length()) {
-            String str = this.c;
-            int i2 = this.d;
-            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
-                String str2 = this.c;
-                int i3 = this.d;
-                this.a.getClass();
-                nqb nqbVar = new nqb(str2.substring(i3, i3 + 1));
-                this.d++;
-                return nqbVar;
-            }
-        }
-        return e("\\");
+    public xe0(kx4 kx4Var, Object obj, byte b) {
+        this.a = b;
+        this.b = kx4Var;
+        this.c = obj;
     }
 
     @Override
-    public final char c() {
-        return '\\';
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        kx4 kx4Var = this.b;
+        switch (b) {
+            case 0:
+                if (kx4Var.a == 0) {
+                    kx4Var.t(obj);
+                    return;
+                }
+                return;
+            default:
+                int i = kx4Var.a - 1;
+                kx4Var.a = i;
+                if (i == 0) {
+                    kx4Var.t(obj);
+                    return;
+                }
+                return;
+        }
     }
 }

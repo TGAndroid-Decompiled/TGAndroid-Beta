@@ -1,24 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zk7 extends c4 {
-    public static final Parcelable.Creator<zk7> CREATOR = new i17((byte) 29);
-    public final boolean a;
-    public final int b;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class zk7 extends FutureTask {
+    public final ay a;
 
-    public zk7(int i, boolean z) {
-        this.a = z;
-        this.b = i;
+    public zk7(ay ayVar, yk7 yk7Var) {
+        super(yk7Var);
+        this.a = ayVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        v4f.s(parcel, r);
+    public final void done() {
+        ay ayVar = this.a;
+        AtomicBoolean atomicBoolean = ayVar.d;
+        try {
+            Object obj = get();
+            if (!atomicBoolean.get()) {
+                ayVar.b(obj);
+            }
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (!atomicBoolean.get()) {
+                ayVar.b(null);
+            }
+        } catch (ExecutionException e2) {
+            rkc.f("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            rkc.f("An error occurred while executing doInBackground()", th);
+        }
     }
 }

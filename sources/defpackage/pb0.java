@@ -1,41 +1,36 @@
 package defpackage;
-public final class pb0 {
-    public final String a;
-    public final long b;
-    public final int c;
 
-    public pb0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
+import android.os.Build;
+public final class pb0 {
+    public final boolean a;
+
+    public pb0(boolean z) {
+        String str = Build.VERSION.RELEASE;
+        String str2 = Build.VERSION.CODENAME;
+        if (str != null) {
+            if (str2 != null) {
+                this.a = z;
+                return;
+            } else {
+                h7d.j("Null osCodeName");
+                throw null;
+            }
+        }
+        h7d.j("Null osRelease");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
             if (obj instanceof pb0) {
                 pb0 pb0Var = (pb0) obj;
-                String str = pb0Var.a;
-                String str2 = this.a;
-                if (str2 == null) {
-                    if (str != null) {
-                        return false;
-                    }
-                } else if (!str2.equals(str)) {
-                    return false;
-                }
-                if (this.b == pb0Var.b) {
-                    int i = pb0Var.c;
-                    int i2 = this.c;
-                    if (i2 == 0) {
-                        if (i == 0) {
-                            return true;
-                        }
-                        return false;
-                    } else if (np8.c(i2, i)) {
+                String str = Build.VERSION.RELEASE;
+                if (str.equals(str)) {
+                    String str2 = Build.VERSION.CODENAME;
+                    if (str2.equals(str2) && this.a == pb0Var.a) {
                         return true;
-                    } else {
-                        return false;
                     }
+                    return false;
                 }
                 return false;
             }
@@ -45,46 +40,17 @@ public final class pb0 {
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
+        int i;
+        int hashCode = (((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003;
+        if (this.a) {
+            i = 1231;
         } else {
-            hashCode = str.hashCode();
+            i = 1237;
         }
-        long j = this.b;
-        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i3 = this.c;
-        if (i3 != 0) {
-            i = np8.F(i3);
-        }
-        return i2 ^ i;
+        return hashCode ^ i;
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    str = "null";
-                } else {
-                    str = "AUTH_ERROR";
-                }
-            } else {
-                str = "BAD_CONFIG";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append("}");
-        return sb.toString();
+        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
     }
 }

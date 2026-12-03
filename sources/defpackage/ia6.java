@@ -1,27 +1,39 @@
 package defpackage;
-public final class ia6 implements Runnable {
-    public final byte a;
-    public final ja6 b;
-    public final na6 c;
 
-    public ia6(ja6 ja6Var, na6 na6Var, byte b) {
-        this.a = b;
-        this.b = ja6Var;
-        this.c = na6Var;
-    }
+import java.util.ArrayList;
+public final class ia6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        na6 na6Var = this.c;
-        ja6 ja6Var = this.b;
-        switch (b) {
-            case 0:
-                ja6Var.l(na6Var, false);
-                return;
-            default:
-                ja6Var.l(na6Var, false);
-                return;
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
         }
+        String a = x64.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = x64.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? zm6Var = new zm6();
+        zm6Var.g = str2;
+        zm6Var.h = a;
+        zm6Var.i = str;
+        this.c.add(zm6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

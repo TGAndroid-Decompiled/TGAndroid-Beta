@@ -55,8 +55,8 @@ public final class qyb {
             }
             if (this.b && this.f) {
                 float f3 = (i3 + 1) / j;
-                pybVar.a = ol.S1(this.g, centerX, f3);
-                pybVar.b = ol.S1(this.h, centerY, f3);
+                pybVar.a = pl.T1(this.g, centerX, f3);
+                pybVar.b = pl.T1(this.h, centerY, f3);
             } else {
                 pybVar.a = centerX;
                 pybVar.b = centerY;
@@ -70,7 +70,7 @@ public final class qyb {
             pybVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
             double d4 = nextInt;
             pyb pybVar3 = pybVar;
-            pybVar3.d = (float) np8.d(d4, d2, Math.sin(nextInt) * d3);
+            pybVar3.d = (float) op8.d(d4, d2, Math.sin(nextInt) * d3);
             pybVar3.f = 1.0f;
             pybVar3.h = 0.0f;
             if (this.b) {
@@ -105,12 +105,12 @@ public final class qyb {
                 i4--;
                 size2--;
             } else {
-                pybVar4.f = 1.0f - ol.F.getInterpolation(f4 / f5);
+                pybVar4.f = 1.0f - pl.F.getInterpolation(f4 / f5);
                 float f6 = pybVar4.a;
                 float f7 = pybVar4.c;
                 float f8 = pybVar4.e;
                 float f9 = (float) min;
-                pybVar4.a = my6.d(f7 * f8, f9, 200.0f, f6);
+                pybVar4.a = en4.A(f7 * f8, f9, 200.0f, f6);
                 pybVar4.b = (((pybVar4.d * f8) * f9) / 200.0f) + pybVar4.b;
                 pybVar4.h += f9;
             }

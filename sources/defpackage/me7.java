@@ -1,26 +1,28 @@
 package defpackage;
+
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 public final class me7 implements Runnable {
     public final byte a;
-    public final lv2 b;
-    public final int c;
+    public final ah7 b;
+    public final TLRPC.Updates c;
+    public final boolean d;
 
-    public me7(lv2 lv2Var, int i, byte b) {
+    public me7(ah7 ah7Var, TLRPC.Updates updates, boolean z, byte b) {
         this.a = b;
-        this.b = lv2Var;
-        this.c = i;
+        this.b = ah7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        lv2 lv2Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                lv2Var.accept(Integer.valueOf(i));
+                Utilities.d.b(new me7(this.b, this.c, this.d, (byte) 1));
                 return;
             default:
-                lv2Var.accept(Integer.valueOf(i));
+                this.b.Z3(this.c, this.d);
                 return;
         }
     }

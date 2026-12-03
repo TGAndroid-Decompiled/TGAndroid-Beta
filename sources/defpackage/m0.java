@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.m;
-public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32, hr5, zhc, oj {
+public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32, jr5, aic, pj {
     public final byte a;
     public final Object b;
 
@@ -28,13 +28,13 @@ public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32,
         switch (b) {
             case 21:
                 ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                duration.addUpdateListener(new g0((ky) obj, (byte) 8));
+                duration.addUpdateListener(new g0((ly) obj, (byte) 8));
                 duration.start();
                 return;
             default:
-                af0 af0Var = (af0) obj;
+                bf0 bf0Var = (bf0) obj;
                 if (z && !z2) {
-                    af0Var.a();
+                    bf0Var.a();
                     return;
                 }
                 return;
@@ -48,42 +48,42 @@ public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32,
 
     @Override
     public final void K() {
-        wm wmVar = (wm) this.b;
-        wmVar.b();
-        wmVar.e();
+        xm xmVar = (xm) this.b;
+        xmVar.b();
+        xmVar.e();
     }
 
     @Override
     public final void a(int i, ArrayList arrayList) {
-        ol.e3(new w30((p1) this.b, arrayList, (byte) 4), 100L);
+        pl.f3(new x30((p1) this.b, arrayList, (byte) 4), 100L);
     }
 
     @Override
     public final void b(int i) {
-        ee eeVar = (ee) this.b;
+        fe feVar = (fe) this.b;
         if (i == 0) {
-            eeVar.run();
+            feVar.run();
         }
     }
 
     @Override
     public final void c(boolean z) {
         m mVar = (m) this.b;
-        ex exVar = mVar.M.L;
-        if (exVar != null) {
+        fx fxVar = mVar.M.L;
+        if (fxVar != null) {
             mVar.h = true;
-            exVar.a(true);
+            fxVar.a(true);
         }
     }
 
     @Override
-    public final void e(ev7 ev7Var, int i) {
-        zi ziVar = (zi) this.b;
+    public final void e(fv7 fv7Var, int i) {
+        aj ajVar = (aj) this.b;
         try {
             if (i == 0) {
-                ziVar.setText(of6.M0(2131751391, null));
+                ajVar.setText(qf6.M0(2131751391, null));
             } else {
-                ziVar.setText(of6.M0(2131745255, null));
+                ajVar.setText(qf6.M0(2131745253, null));
             }
         } catch (Exception unused) {
         }
@@ -96,13 +96,13 @@ public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32,
 
     @Override
     public final void g(float f) {
-        nu nuVar = (nu) this.b;
-        s87 s87Var = nuVar.N;
-        if (s87Var == null) {
+        ou ouVar = (ou) this.b;
+        u87 u87Var = ouVar.N;
+        if (u87Var == null) {
             return;
         }
-        s87Var.b0 = f;
-        MediaController.y().j0(nuVar.N, f);
+        u87Var.b0 = f;
+        MediaController.z().k0(ouVar.N, f);
     }
 
     @Override
@@ -134,17 +134,17 @@ public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32,
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 s0 s0Var = (s0) obj;
-                j11 g = pdVar.g(-1, true, true);
+                k11 g = qdVar.g(-1, true, true);
                 g.d();
                 TL_aicompose.deleteTone deletetone = new TL_aicompose.deleteTone();
                 deletetone.tone = TL_aicompose.InputAiComposeTone.from(s0Var.a2);
-                ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(deletetone, new pc((byte) 0), new p(s0Var, g, pdVar, (byte) 2));
+                ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(deletetone, new qc((byte) 0), new p(s0Var, g, qdVar, (byte) 2));
                 return;
             case 1:
             case 2:
@@ -154,7 +154,7 @@ public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32,
             case 9:
             case 15:
             default:
-                ((uz) obj).run();
+                ((vz) obj).run();
                 return;
             case 6:
                 cc ccVar = (cc) obj;
@@ -162,42 +162,42 @@ public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32,
                 TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
                 updatestarrefprogram.bot = ccVar.getMessagesController().o1(ccVar.S);
                 updatestarrefprogram.commission_permille = 0;
-                pd pdVar2 = new pd(3, null, ccVar.getParentActivity());
-                pdVar2.q(150L);
-                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, pdVar2, (byte) 0));
+                qd qdVar2 = new qd(3, null, ccVar.getParentActivity());
+                qdVar2.q(150L);
+                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, qdVar2, (byte) 0));
                 return;
             case 7:
                 ((pb) obj).run();
                 return;
             case 8:
-                pd pdVar3 = (pd) obj;
-                DialogInterface.OnCancelListener onCancelListener = pdVar3.K;
+                qd qdVar3 = (qd) obj;
+                DialogInterface.OnCancelListener onCancelListener = qdVar3.K;
                 if (onCancelListener != null) {
-                    onCancelListener.onCancel(pdVar3);
+                    onCancelListener.onCancel(qdVar3);
                 }
-                pdVar3.dismiss();
+                qdVar3.dismiss();
                 return;
             case 10:
-                ((vt) obj).run();
+                ((wt) obj).run();
                 return;
             case 11:
-                ((af) obj).run();
-                return;
-            case 12:
                 ((bf) obj).run();
                 return;
+            case 12:
+                ((cf) obj).run();
+                return;
             case 13:
-                ((fg3) obj).run();
+                ((gg3) obj).run();
                 return;
             case 14:
-                ((s72) obj).run();
-                pdVar.dismiss();
+                ((t72) obj).run();
+                qdVar.dismiss();
                 return;
             case 16:
-                ((hg2) obj).run();
+                ((ig2) obj).run();
                 return;
             case 17:
-                ((qd7) obj).run();
+                ((dd7) obj).run();
                 return;
         }
     }
@@ -225,14 +225,14 @@ public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32,
     @Override
     public final void y(int i, int i2, boolean z) {
         int i3;
-        w70 w70Var = (w70) this.b;
+        x70 x70Var = (x70) this.b;
         int i4 = i * 60;
         if (i == 0) {
             i3 = 71;
         } else {
             i3 = 70;
         }
-        w70Var.N(i4, i3);
+        x70Var.N(i4, i3);
     }
 
     private final void o(ImageReceiver imageReceiver) {

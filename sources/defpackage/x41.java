@@ -1,29 +1,83 @@
 package defpackage;
-public final class x41 implements Runnable {
-    public final byte a;
-    public final e51 b;
 
-    public x41(e51 e51Var, byte b) {
-        this.a = b;
-        this.b = e51Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class x41 {
+    public static volatile x41[] g = new x41[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public long b;
+    public TL_account.connectedBots c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
+
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e51 e51Var = this.b;
-        switch (b) {
-            case 0:
-                e51Var.j0();
+    public x41(int i) {
+        this.a = i;
+    }
+
+    public static x41 a(int i) {
+        x41 x41Var;
+        x41 x41Var2 = g[i];
+        if (x41Var2 == null) {
+            synchronized (h[i]) {
+                x41Var = g[i];
+                if (x41Var == null) {
+                    x41[] x41VarArr = g;
+                    x41 x41Var3 = new x41(i);
+                    x41VarArr[i] = x41Var3;
+                    x41Var = x41Var3;
+                }
+            }
+            return x41Var;
+        }
+        return x41Var2;
+    }
+
+    public final void b() {
+        this.f = false;
+        c(null);
+    }
+
+    public final void c(qic qicVar) {
+        boolean z;
+        if (qicVar != null) {
+            this.d.add(qicVar);
+        }
+        if (!this.e) {
+            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
+                if (z) {
+                    d();
+                    return;
+                }
                 return;
-            case 1:
-                e51Var.n0();
+            }
+            this.e = true;
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new gf(this, (byte) 8));
+        }
+    }
+
+    public final void d() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                if (arrayList.get(i) != null) {
+                    ((qic) arrayList.get(i)).a(this.c);
+                }
+                i++;
+            } else {
+                arrayList.clear();
+                es7.f(this.a).k(es7.b4, new Object[0]);
                 return;
-            default:
-                x41 x41Var = e51Var.e;
-                ol.r(x41Var);
-                ol.e3(x41Var, 5000L);
-                return;
+            }
         }
     }
 }

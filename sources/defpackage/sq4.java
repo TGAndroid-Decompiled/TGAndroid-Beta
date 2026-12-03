@@ -1,116 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.os.Trace;
-import java.util.List;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public abstract class sq4 {
-    public static final jm6 a = new jm6(16);
-    public static final ThreadPoolExecutor b;
-    public static final Object c;
-    public static final kra d;
+import java.util.ArrayList;
+public final class sq4 implements mv2 {
+    public final byte a;
+    public final Object b;
 
-    static {
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), (ThreadFactory) new Object());
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        b = threadPoolExecutor;
-        c = new Object();
-        d = new kra(0);
+    public sq4(jv2 jv2Var, kv2 kv2Var) {
+        this.a = (byte) 3;
+        this.b = kv2Var;
     }
 
-    public static String a(int i, List list) {
-        StringBuilder sb = new StringBuilder();
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            sb.append(((mq4) list.get(i2)).e);
-            sb.append("-");
-            sb.append(i);
-            if (i2 < list.size() - 1) {
-                sb.append(";");
-            }
-        }
-        return sb.toString();
-    }
-
-    public static rq4 b(String str, Context context, List list, int i) {
-        rq4 rq4Var;
-        int i2;
-        Typeface b2;
-        jm6 jm6Var = a;
-        c8f.a("getFontSync");
-        try {
-            Typeface typeface = (Typeface) jm6Var.a(str);
-            if (typeface != null) {
-                rq4Var = new rq4(typeface);
-            } else {
-                try {
-                    xq4 a2 = lq4.a(context, list);
-                    List list2 = a2.b;
-                    boolean z = a2.c;
-                    if (z) {
-                        if (z) {
-                            i2 = -2;
-                        }
-                        i2 = -3;
-                    } else {
-                        yq4[] yq4VarArr = (yq4[]) list2.get(0);
-                        if (yq4VarArr != null && yq4VarArr.length != 0) {
-                            int length = yq4VarArr.length;
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 < length) {
-                                    int i4 = yq4VarArr[i3].e;
-                                    if (i4 != 0) {
-                                        if (i4 >= 0) {
-                                            i2 = i4;
-                                        }
-                                    } else {
-                                        i3++;
-                                    }
-                                } else {
-                                    i2 = 0;
-                                    break;
-                                }
-                            }
-                            i2 = -3;
-                        } else {
-                            i2 = 1;
-                        }
-                    }
-                    if (i2 != 0) {
-                        rq4Var = new rq4(i2);
-                    } else {
-                        if (list2.size() > 1 && Build.VERSION.SDK_INT >= 29) {
-                            o8f o8fVar = rdc.a;
-                            c8f.a("TypefaceCompat.createFromFontInfoWithFallback");
-                            b2 = rdc.a.c(context, list2, i);
-                            Trace.endSection();
-                        } else {
-                            yq4[] yq4VarArr2 = (yq4[]) list2.get(0);
-                            o8f o8fVar2 = rdc.a;
-                            c8f.a("TypefaceCompat.createFromFontInfo");
-                            b2 = rdc.a.b(context, yq4VarArr2, i);
-                            Trace.endSection();
-                        }
-                        if (b2 != null) {
-                            jm6Var.b(str, b2);
-                            rq4Var = new rq4(b2);
-                        } else {
-                            rq4Var = new rq4(-3);
-                        }
-                    }
-                } catch (PackageManager.NameNotFoundException unused) {
-                    rq4Var = new rq4(-1);
+    @Override
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 0:
+                tq4 tq4Var = (tq4) obj;
+                if (tq4Var == null) {
+                    tq4Var = new tq4(-3);
                 }
-            }
-            return rq4Var;
-        } finally {
-            Trace.endSection();
+                ((o17) this.b).N(tq4Var);
+                return;
+            case 1:
+                tq4 tq4Var2 = (tq4) obj;
+                synchronized (uq4.c) {
+                    lra lraVar = uq4.d;
+                    ArrayList arrayList = (ArrayList) lraVar.get((String) this.b);
+                    if (arrayList != null) {
+                        lraVar.remove((String) this.b);
+                        for (int i = 0; i < arrayList.size(); i++) {
+                            ((mv2) arrayList.get(i)).accept(tq4Var2);
+                        }
+                        return;
+                    }
+                    return;
+                }
+            case 2:
+                ArrayList arrayList2 = new ArrayList();
+                ((aj0) ((bh0) this.b).b).f((fj0) obj, arrayList2);
+                return;
+            default:
+                ((kv2) this.b).d((fj0) obj);
+                return;
         }
+    }
+
+    public sq4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

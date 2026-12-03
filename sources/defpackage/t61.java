@@ -1,13 +1,10 @@
 package defpackage;
+public final class t61 {
+    public final long a;
+    public int b;
 
-import java.io.File;
-public class t61 {
-    public final File a;
-    public int b = -1;
-    public int c = 2;
-    public boolean d;
-
-    public t61(File file) {
-        this.a = file;
+    public t61(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 }

@@ -1,38 +1,48 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
 import android.widget.FrameLayout;
-public final class j21 extends FrameLayout {
-    public final t31 E;
-    public final x21 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final FrameLayout y;
+public final class j21 implements Runnable {
+    public final byte a;
+    public final u31 b;
 
-    public j21(t31 t31Var, x21 x21Var, FrameLayout frameLayout) {
-        super(x21Var.getContext());
-        this.E = t31Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = x21Var;
-        GestureDetector gestureDetector = new GestureDetector(x21Var.getContext(), new i31(this, x21Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(x21Var);
+    public j21(u31 u31Var, byte b) {
+        this.a = b;
+        this.b = u31Var;
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j21.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void run() {
+        byte b = this.a;
+        u31 u31Var = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = u31Var.h;
+                y21 y21Var = u31Var.e;
+                q21 q21Var = u31Var.q;
+                if (q21Var != null && !y21Var.top) {
+                    q21Var.b(0.0f);
+                    u31Var.q.c(u31Var);
+                }
+                y21Var.transitionRunningExit = false;
+                y21Var.onExitTransitionEnd();
+                y21Var.onHide();
+                frameLayout.removeView(u31Var.f);
+                frameLayout.removeOnLayoutChangeListener(u31Var.c);
+                y21Var.onDetach();
+                Runnable runnable = u31Var.w;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                FrameLayout frameLayout2 = u31Var.h;
+                frameLayout2.removeView(u31Var.f);
+                frameLayout2.removeOnLayoutChangeListener(u31Var.c);
+                return;
+            default:
+                u31Var.b();
+                return;
+        }
     }
 }

@@ -1,19 +1,20 @@
 package defpackage;
-public final class np4 extends xy2 {
-    public op4 a;
-    public Object b;
-    public final op4 c;
-    public int d;
+public final class np4 extends yy2 {
+    public Object a;
+    public int b;
+    public final o17 c;
+    public o17 d;
+    public hp4 e;
 
-    public np4(op4 op4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = op4Var;
+    public np4(o17 o17Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = o17Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.k(null, this);
     }
 }

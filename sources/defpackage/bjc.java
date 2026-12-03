@@ -1,58 +1,43 @@
 package defpackage;
-
-import android.graphics.RectF;
 public final class bjc {
-    public final RectF e = new RectF();
-    public final ajc a = new ajc(0.0f);
-    public final ajc b = new ajc(0.0f);
-    public final ajc c = new ajc(0.0f);
-    public final ajc d = new ajc(0.0f);
+    public float a;
+    public float b;
+    public float c;
+
+    public bjc(float f) {
+        d(f);
+    }
 
     public final boolean a(float f) {
-        boolean z;
-        boolean z2;
-        boolean a = this.a.a(f);
-        if (!this.b.a(f) && !a) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!this.c.a(f) && !z) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (this.d.a(f) || z2) {
+        float f2 = this.b;
+        float z = en4.z(this.c, f2, f, f2);
+        if (this.a != z) {
+            this.a = z;
             return true;
         }
         return false;
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
-            return false;
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
     }
 
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

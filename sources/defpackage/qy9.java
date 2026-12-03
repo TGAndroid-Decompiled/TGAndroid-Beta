@@ -1,47 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class qy9 extends un {
-    public boolean s;
-    public final tm w;
-    public final SaveToGallerySettingsActivity x;
+import j$.util.Objects;
+public final class qy9 extends ka {
+    public final sy9 c;
+    public final String d;
 
-    public qy9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new tm(this);
-        getDrawable().K = true;
+    public qy9(int i, String str) {
+        super(i, false);
+        this.d = str;
+        this.c = null;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.s) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final boolean equals(Object obj) {
+        sy9 sy9Var;
+        if (this == obj) {
+            return true;
         }
-        tm tmVar = this.w;
-        tmVar.e(false, f);
-        int i = wtb.y6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(lo2.f(tmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(wtb.n6)));
-        super.dispatchDraw(canvas);
+        if (obj == null || qy9.class != obj.getClass()) {
+            return false;
+        }
+        qy9 qy9Var = (qy9) obj;
+        if (this.a != qy9Var.a) {
+            return false;
+        }
+        String str = this.d;
+        if (str != null) {
+            return Objects.equals(str, qy9Var.d);
+        }
+        sy9 sy9Var2 = this.c;
+        if (sy9Var2 == null || (sy9Var = qy9Var.c) == null || sy9Var2.d == sy9Var.d) {
+            return true;
+        }
+        return false;
     }
 
-    public final void e(boolean z, boolean z2) {
-        float f;
-        if (this.s != z) {
-            this.s = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.w.e(z2, f);
-            invalidate();
-        }
+    public qy9(sy9 sy9Var) {
+        super(2, false);
+        this.c = sy9Var;
+    }
+
+    public qy9(int i) {
+        super(i, false);
+        this.c = null;
     }
 }

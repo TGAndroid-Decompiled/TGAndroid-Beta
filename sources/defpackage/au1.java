@@ -1,15 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class au1 extends ai8 {
-    public final bw1 a;
+import android.app.Activity;
+public final class au1 extends gk5 {
+    public final cw1 X0;
 
-    public au1(bw1 bw1Var) {
-        this.a = bw1Var;
+    public au1(cw1 cw1Var, Activity activity) {
+        super(activity, 3);
+        this.X0 = cw1Var;
     }
 
     @Override
-    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.c7(s87Var, fileLocation, i, z, false);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - pl.M(120.0f)) + this.X0.R1);
     }
 }

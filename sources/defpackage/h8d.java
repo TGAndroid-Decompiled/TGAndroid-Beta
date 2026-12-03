@@ -19,17 +19,17 @@ public final class h8d implements c8 {
     public Context b;
     public ActionBarOverlayLayout c;
     public ActionBarContainer d;
-    public yb3 e;
+    public zb3 e;
     public ActionBarContextView f;
     public final View g;
     public boolean h;
     public g8d i;
     public g8d j;
-    public aj2 k;
+    public bj2 k;
     public boolean l;
     public boolean p;
     public boolean q;
-    public cpc s;
+    public dpc s;
     public boolean t;
     public final ArrayList m = new ArrayList();
     public int n = 0;
@@ -37,7 +37,7 @@ public final class h8d implements c8 {
     public boolean r = true;
     public final f8d u = new f8d(this, (byte) 0);
     public final f8d v = new f8d(this, (byte) 1);
-    public final xc9 w = new xc9(this, (byte) 19);
+    public final yc9 w = new yc9(this, (byte) 19);
 
     public h8d(Activity activity, boolean z) {
         View decorView = activity.getWindow().getDecorView();
@@ -48,8 +48,8 @@ public final class h8d implements c8 {
     }
 
     public final void a(boolean z) {
-        apc i;
-        apc apcVar;
+        bpc i;
+        bpc bpcVar;
         long j;
         boolean z2 = this.q;
         if (z) {
@@ -70,28 +70,28 @@ public final class h8d implements c8 {
             d(false);
         }
         ActionBarContainer actionBarContainer = this.d;
-        WeakHashMap weakHashMap = jnc.a;
+        WeakHashMap weakHashMap = knc.a;
         boolean isLaidOut = actionBarContainer.isLaidOut();
-        yb3 yb3Var = this.e;
+        zb3 zb3Var = this.e;
         if (isLaidOut) {
             if (z) {
-                i3c i3cVar = (i3c) yb3Var;
-                i = jnc.a(i3cVar.a);
+                j3c j3cVar = (j3c) zb3Var;
+                i = knc.a(j3cVar.a);
                 i.a(0.0f);
                 i.c(100L);
-                i.d(new h3c(i3cVar, 4));
-                apcVar = this.f.i(0, 200L);
+                i.d(new i3c(j3cVar, 4));
+                bpcVar = this.f.i(0, 200L);
             } else {
-                i3c i3cVar2 = (i3c) yb3Var;
-                apc a = jnc.a(i3cVar2.a);
+                j3c j3cVar2 = (j3c) zb3Var;
+                bpc a = knc.a(j3cVar2.a);
                 a.a(1.0f);
                 a.c(200L);
-                a.d(new h3c(i3cVar2, 0));
+                a.d(new i3c(j3cVar2, 0));
                 i = this.f.i(8, 100L);
-                apcVar = a;
+                bpcVar = a;
             }
-            cpc cpcVar = new cpc();
-            ArrayList arrayList = (ArrayList) cpcVar.c;
+            dpc dpcVar = new dpc();
+            ArrayList arrayList = (ArrayList) dpcVar.c;
             arrayList.add(i);
             View view = (View) i.a.get();
             if (view != null) {
@@ -99,32 +99,32 @@ public final class h8d implements c8 {
             } else {
                 j = 0;
             }
-            View view2 = (View) apcVar.a.get();
+            View view2 = (View) bpcVar.a.get();
             if (view2 != null) {
                 view2.animate().setStartDelay(j);
             }
-            arrayList.add(apcVar);
-            cpcVar.b();
+            arrayList.add(bpcVar);
+            dpcVar.b();
         } else if (z) {
-            ((i3c) yb3Var).a.setVisibility(4);
+            ((j3c) zb3Var).a.setVisibility(4);
             this.f.setVisibility(0);
         } else {
-            ((i3c) yb3Var).a.setVisibility(0);
+            ((j3c) zb3Var).a.setVisibility(0);
             this.f.setVisibility(8);
         }
     }
 
     public final void b(View view) {
         String str;
-        yb3 wrapper;
+        zb3 wrapper;
         ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) view.findViewById(2131296413);
         this.c = actionBarOverlayLayout;
         if (actionBarOverlayLayout != null) {
             actionBarOverlayLayout.setActionBarVisibilityCallback(this);
         }
         View findViewById = view.findViewById(2131296305);
-        if (findViewById instanceof yb3) {
-            wrapper = (yb3) findViewById;
+        if (findViewById instanceof zb3) {
+            wrapper = (zb3) findViewById;
         } else if (findViewById instanceof Toolbar) {
             wrapper = ((Toolbar) findViewById).getWrapper();
         } else {
@@ -139,46 +139,46 @@ public final class h8d implements c8 {
         this.f = (ActionBarContextView) view.findViewById(2131296313);
         ActionBarContainer actionBarContainer = (ActionBarContainer) view.findViewById(2131296307);
         this.d = actionBarContainer;
-        yb3 yb3Var = this.e;
-        if (yb3Var != null && this.f != null && actionBarContainer != null) {
-            Context context = ((i3c) yb3Var).a.getContext();
+        zb3 zb3Var = this.e;
+        if (zb3Var != null && this.f != null && actionBarContainer != null) {
+            Context context = ((j3c) zb3Var).a.getContext();
             this.a = context;
-            if ((((i3c) this.e).b & 4) != 0) {
+            if ((((j3c) this.e).b & 4) != 0) {
                 this.h = true;
             }
             int i = context.getApplicationInfo().targetSdkVersion;
             this.e.getClass();
             if (!context.getResources().getBoolean(2131034112)) {
-                ((i3c) this.e).getClass();
+                ((j3c) this.e).getClass();
                 this.d.setTabContainer(null);
             } else {
                 this.d.setTabContainer(null);
-                ((i3c) this.e).getClass();
+                ((j3c) this.e).getClass();
             }
             this.e.getClass();
-            ((i3c) this.e).a.setCollapsible(false);
+            ((j3c) this.e).a.setCollapsible(false);
             this.c.setHasNonEmbeddedTabs(false);
-            TypedArray obtainStyledAttributes = this.a.obtainStyledAttributes(null, f79.a, 2130968581, 0);
+            TypedArray obtainStyledAttributes = this.a.obtainStyledAttributes(null, g79.a, 2130968581, 0);
             if (obtainStyledAttributes.getBoolean(14, false)) {
                 ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
                 if (actionBarOverlayLayout2.n) {
                     this.t = true;
                     actionBarOverlayLayout2.setHideOnContentScrollEnabled(true);
                 } else {
-                    jnb.g("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
+                    knb.g("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
                     return;
                 }
             }
             int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(12, 0);
             if (dimensionPixelSize != 0) {
                 ActionBarContainer actionBarContainer2 = this.d;
-                WeakHashMap weakHashMap = jnc.a;
-                bnc.h(actionBarContainer2, dimensionPixelSize);
+                WeakHashMap weakHashMap = knc.a;
+                cnc.h(actionBarContainer2, dimensionPixelSize);
             }
             obtainStyledAttributes.recycle();
             return;
         }
-        jnb.g(h8d.class.getSimpleName().concat(" can only be used with a compatible window decor layout"));
+        knb.g(h8d.class.getSimpleName().concat(" can only be used with a compatible window decor layout"));
     }
 
     public final void c(boolean z) {
@@ -189,10 +189,10 @@ public final class h8d implements c8 {
             } else {
                 i = 0;
             }
-            i3c i3cVar = (i3c) this.e;
-            int i2 = i3cVar.b;
+            j3c j3cVar = (j3c) this.e;
+            int i2 = j3cVar.b;
             this.h = true;
-            i3cVar.a((i & 4) | (i2 & (-5)));
+            j3cVar.a((i & 4) | (i2 & (-5)));
         }
     }
 
@@ -207,15 +207,15 @@ public final class h8d implements c8 {
             z2 = true;
         }
         boolean z4 = this.r;
-        zoc zocVar = null;
-        xc9 xc9Var = this.w;
+        apc apcVar = null;
+        yc9 yc9Var = this.w;
         View view = this.g;
         if (z2) {
             if (!z4) {
                 this.r = true;
-                cpc cpcVar = this.s;
-                if (cpcVar != null) {
-                    cpcVar.a();
+                dpc dpcVar = this.s;
+                if (dpcVar != null) {
+                    dpcVar.a();
                 }
                 this.d.setVisibility(0);
                 int i = this.n;
@@ -228,40 +228,40 @@ public final class h8d implements c8 {
                         f -= iArr2[1];
                     }
                     this.d.setTranslationY(f);
-                    cpc cpcVar2 = new cpc();
-                    ArrayList arrayList = (ArrayList) cpcVar2.c;
-                    apc a = jnc.a(this.d);
+                    dpc dpcVar2 = new dpc();
+                    ArrayList arrayList = (ArrayList) dpcVar2.c;
+                    bpc a = knc.a(this.d);
                     a.e(0.0f);
                     View view2 = (View) a.a.get();
                     if (view2 != null) {
-                        if (xc9Var != null) {
-                            zocVar = new zoc(xc9Var, view2, (byte) 0);
+                        if (yc9Var != null) {
+                            apcVar = new apc(yc9Var, view2, (byte) 0);
                         }
-                        view2.animate().setUpdateListener(zocVar);
+                        view2.animate().setUpdateListener(apcVar);
                     }
-                    if (!cpcVar2.b) {
+                    if (!dpcVar2.b) {
                         arrayList.add(a);
                     }
                     if (this.o && view != null) {
                         view.setTranslationY(f);
-                        apc a2 = jnc.a(view);
+                        bpc a2 = knc.a(view);
                         a2.e(0.0f);
-                        if (!cpcVar2.b) {
+                        if (!dpcVar2.b) {
                             arrayList.add(a2);
                         }
                     }
-                    boolean z5 = cpcVar2.b;
+                    boolean z5 = dpcVar2.b;
                     if (!z5) {
-                        cpcVar2.d = y;
+                        dpcVar2.d = y;
                     }
                     if (!z5) {
-                        cpcVar2.a = 250L;
+                        dpcVar2.a = 250L;
                     }
                     if (!z5) {
-                        cpcVar2.e = f8dVar;
+                        dpcVar2.e = f8dVar;
                     }
-                    this.s = cpcVar2;
-                    cpcVar2.b();
+                    this.s = dpcVar2;
+                    dpcVar2.b();
                 } else {
                     this.d.setAlpha(1.0f);
                     this.d.setTranslationY(0.0f);
@@ -272,66 +272,66 @@ public final class h8d implements c8 {
                 }
                 ActionBarOverlayLayout actionBarOverlayLayout = this.c;
                 if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = jnc.a;
-                    zmc.c(actionBarOverlayLayout);
+                    WeakHashMap weakHashMap = knc.a;
+                    anc.c(actionBarOverlayLayout);
                 }
             }
         } else if (z4) {
             this.r = false;
-            cpc cpcVar3 = this.s;
-            if (cpcVar3 != null) {
-                cpcVar3.a();
+            dpc dpcVar3 = this.s;
+            if (dpcVar3 != null) {
+                dpcVar3.a();
             }
             int i2 = this.n;
             f8d f8dVar2 = this.u;
             if (i2 == 0 && z) {
                 this.d.setAlpha(1.0f);
                 this.d.setTransitioning(true);
-                cpc cpcVar4 = new cpc();
-                ArrayList arrayList2 = (ArrayList) cpcVar4.c;
+                dpc dpcVar4 = new dpc();
+                ArrayList arrayList2 = (ArrayList) dpcVar4.c;
                 float f2 = -this.d.getHeight();
                 if (z) {
                     this.d.getLocationInWindow(new int[]{0, 0});
                     f2 -= iArr[1];
                 }
-                apc a3 = jnc.a(this.d);
+                bpc a3 = knc.a(this.d);
                 a3.e(f2);
                 View view3 = (View) a3.a.get();
                 if (view3 != null) {
-                    if (xc9Var != null) {
-                        zocVar = new zoc(xc9Var, view3, (byte) 0);
+                    if (yc9Var != null) {
+                        apcVar = new apc(yc9Var, view3, (byte) 0);
                     }
-                    view3.animate().setUpdateListener(zocVar);
+                    view3.animate().setUpdateListener(apcVar);
                 }
-                if (!cpcVar4.b) {
+                if (!dpcVar4.b) {
                     arrayList2.add(a3);
                 }
                 if (this.o && view != null) {
-                    apc a4 = jnc.a(view);
+                    bpc a4 = knc.a(view);
                     a4.e(f2);
-                    if (!cpcVar4.b) {
+                    if (!dpcVar4.b) {
                         arrayList2.add(a4);
                     }
                 }
-                boolean z6 = cpcVar4.b;
+                boolean z6 = dpcVar4.b;
                 if (!z6) {
-                    cpcVar4.d = x;
+                    dpcVar4.d = x;
                 }
                 if (!z6) {
-                    cpcVar4.a = 250L;
+                    dpcVar4.a = 250L;
                 }
                 if (!z6) {
-                    cpcVar4.e = f8dVar2;
+                    dpcVar4.e = f8dVar2;
                 }
-                this.s = cpcVar4;
-                cpcVar4.b();
+                this.s = dpcVar4;
+                dpcVar4.b();
                 return;
             }
             f8dVar2.c();
         }
     }
 
-    public h8d(pp ppVar) {
-        b(ppVar.getWindow().getDecorView());
+    public h8d(qp qpVar) {
+        b(qpVar.getWindow().getDecorView());
     }
 }

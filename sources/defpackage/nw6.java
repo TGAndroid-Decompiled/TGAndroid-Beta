@@ -1,30 +1,19 @@
 package defpackage;
 
 import android.net.Uri;
-public final class nw6 {
-    public static final String b;
-    public final Uri a;
+import java.io.IOException;
+import java.util.Map;
+public final class nw6 extends IOException {
+    public final n93 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
 
-    static {
-        String str = gic.a;
-        b = "0";
-    }
-
-    public nw6(fj4 fj4Var) {
-        this.a = (Uri) fj4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof nw6) && this.a.equals(((nw6) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public nw6(n93 n93Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = n93Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

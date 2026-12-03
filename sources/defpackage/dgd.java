@@ -17,25 +17,25 @@ public final class dgd implements Parcelable.Creator {
     public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                return new kf0[i];
+                return new lf0[i];
             case 1:
-                return new ll2[i];
+                return new ml2[i];
             case 2:
-                return new ru2[i];
+                return new su2[i];
             case 3:
-                return new ph6[i];
+                return new rh6[i];
             case 4:
-                return new t68[i];
+                return new u68[i];
             case 5:
-                return new jt7[i];
+                return new kt7[i];
             case 6:
                 return new itf[i];
             case 7:
                 return new dtf[i];
             case 8:
-                return new qh6[i];
+                return new sh6[i];
             case 9:
-                return new u68[i];
+                return new v68[i];
             case 10:
                 return new wgd[i];
             case 11:
@@ -43,15 +43,15 @@ public final class dgd implements Parcelable.Creator {
             case 12:
                 return new fhd[i];
             case 13:
-                return new b88[i];
+                return new c88[i];
             case 14:
                 return new jhd[i];
             case 15:
-                return new c88[i];
+                return new d88[i];
             case 16:
-                return new q45[i];
+                return new s45[i];
             case 17:
-                return new ls9[i];
+                return new ms9[i];
             case 18:
                 return new cid[i];
             case 19:
@@ -61,21 +61,21 @@ public final class dgd implements Parcelable.Creator {
             case 21:
                 return new gjd[i];
             case 22:
-                return new tpa[i];
+                return new upa[i];
             case 23:
-                return new f39[i];
+                return new g39[i];
             case 24:
-                return new d39[i];
+                return new e39[i];
             case 25:
-                return new j8c[i];
+                return new k8c[i];
             case 26:
                 return new zjd[i];
             case 27:
-                return new g39[i];
-            case 28:
                 return new h39[i];
-            default:
+            case 28:
                 return new i39[i];
+            default:
+                return new j39[i];
         }
     }
 }

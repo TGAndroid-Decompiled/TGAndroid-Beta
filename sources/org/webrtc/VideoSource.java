@@ -111,7 +111,7 @@ public class VideoSource extends MediaSource {
     }
 
     public void lambda$setVideoProcessor$3(VideoFrame videoFrame) {
-        runWithReference(new imc(this, videoFrame, (byte) 0));
+        runWithReference(new jmc(this, videoFrame, (byte) 0));
     }
 
     public void adaptOutputFormat(int i, int i2, int i3, int i4, int i5) {
@@ -133,7 +133,7 @@ public class VideoSource extends MediaSource {
     }
 
     public void setIsScreencast(boolean z) {
-        runWithReference(new q88((byte) 26, this, z));
+        runWithReference(new r88((byte) 23, this, z));
     }
 
     public void setVideoProcessor(VideoProcessor videoProcessor) {
@@ -147,7 +147,7 @@ public class VideoSource extends MediaSource {
             }
             this.videoProcessor = videoProcessor;
             if (videoProcessor != null) {
-                videoProcessor.setSink(new a11(this, (byte) 2));
+                videoProcessor.setSink(new b11(this, (byte) 2));
                 if (this.isCapturerRunning) {
                     videoProcessor.onCapturerStarted(true);
                 }
@@ -162,6 +162,6 @@ public class VideoSource extends MediaSource {
     }
 
     public void adaptOutputFormat(AspectRatio aspectRatio, Integer num, AspectRatio aspectRatio2, Integer num2, Integer num3) {
-        runWithReference(new c7a(this, aspectRatio, num, aspectRatio2, num2, num3, (byte) 13));
+        runWithReference(new d7a(this, aspectRatio, num, aspectRatio2, num2, num3, (byte) 13));
     }
 }

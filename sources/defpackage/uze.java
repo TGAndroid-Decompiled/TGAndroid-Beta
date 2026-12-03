@@ -1,14 +1,14 @@
 package defpackage;
 public abstract class uze {
-    public static int a(qk0 qk0Var, boolean z) {
+    public static int a(rk0 rk0Var, boolean z) {
         byte b;
-        int i = qk0Var.b;
-        int i2 = qk0Var.c;
+        int i = rk0Var.b;
+        int i2 = rk0Var.c;
         if (!z) {
             i2 = i;
             i = i2;
         }
-        byte[][] bArr = (byte[][]) qk0Var.d;
+        byte[][] bArr = (byte[][]) rk0Var.d;
         int i3 = 0;
         for (int i4 = 0; i4 < i2; i4++) {
             byte b2 = -1;

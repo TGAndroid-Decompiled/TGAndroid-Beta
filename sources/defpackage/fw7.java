@@ -1,103 +1,100 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class fw7 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+import java.util.List;
+public final class fw7 implements fa4 {
+    public ha4 a;
+    public rib b;
+    public boolean c;
 
-    public fw7(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
+    @Override
+    public final int b(defpackage.ga4 r25, defpackage.u21 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fw7.b(ga4, u21):int");
+    }
+
+    @Override
+    public final boolean c(ga4 ga4Var) {
+        try {
+            return g((cd3) ga4Var);
+        } catch (g38 unused) {
+            return false;
         }
     }
 
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
-        byte b;
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
-        if (z) {
-            b = 2;
-        } else {
-            b = 0;
+    @Override
+    public final void d(long j, long j2) {
+        rib ribVar = this.b;
+        if (ribVar != null) {
+            hw7 hw7Var = ribVar.a;
+            iw7 iw7Var = hw7Var.a;
+            iw7Var.a = (short) 0;
+            iw7Var.b = 0L;
+            iw7Var.c = (short) 0;
+            iw7Var.d = 0;
+            iw7Var.e = 0;
+            hw7Var.b.K(0);
+            hw7Var.c = -1;
+            hw7Var.e = false;
+            if (j == 0) {
+                ribVar.d(!ribVar.l);
+            } else if (ribVar.h != 0) {
+                long j3 = (ribVar.i * j2) / 1000000;
+                ribVar.e = j3;
+                jw7 jw7Var = ribVar.d;
+                String str = hic.a;
+                jw7Var.p0(j3);
+                ribVar.h = (byte) 2;
+            }
         }
-        byteBuffer.put(b);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(y8f.a(i2));
     }
 
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & 255) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
+    @Override
+    public final List e() {
+        is5 is5Var = ks5.b;
+        return te9.e;
     }
 
-    public final boolean b() {
-        if (a(1) == 1) {
+    @Override
+    public final void f(ha4 ha4Var) {
+        this.a = ha4Var;
+    }
+
+    public final boolean g(cd3 cd3Var) {
+        boolean z;
+        iw7 iw7Var = new iw7();
+        if (iw7Var.a(cd3Var, true) && (iw7Var.a & 2) == 2) {
+            int min = Math.min(iw7Var.e, 8);
+            d38 d38Var = new d38(min);
+            cd3Var.d(d38Var.a, 0, min, false);
+            d38Var.N(0);
+            if (d38Var.a() >= 5 && d38Var.A() == 127 && d38Var.C() == 1179402563) {
+                this.b = new rib();
+                return true;
+            }
+            d38Var.N(0);
+            try {
+                z = o9f.c(1, d38Var, true);
+            } catch (g38 unused) {
+                z = false;
+            }
+            if (z) {
+                this.b = new rib();
+            } else {
+                d38Var.N(0);
+                if (az7.e(d38Var, az7.o)) {
+                    this.b = new rib();
+                }
+            }
             return true;
         }
         return false;
     }
 
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        int i6 = 1;
-        if (i2 <= i5) {
-            int i7 = byteBuffer.get((i4 / 8) + i3);
-            if (i7 < 0) {
-                i7 += 256;
-            }
-            int i8 = i7 + (i << (i5 - i2));
-            int i9 = (this.c / 8) + i3;
-            if (i8 > 127) {
-                i8 -= 256;
-            }
-            byteBuffer.put(i9, (byte) i8);
-            this.c += i2;
-        } else {
-            int i10 = i2 - i5;
-            c(i >> i10, i5);
-            c(i & ((1 << i10) - 1), i10);
-        }
-        int i11 = this.c;
-        int i12 = (i11 / 8) + i3;
-        if (i11 % 8 <= 0) {
-            i6 = 0;
-        }
-        byteBuffer.position(i12 + i6);
+    @Override
+    public final fa4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

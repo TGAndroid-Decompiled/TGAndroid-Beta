@@ -1,27 +1,27 @@
 package defpackage;
-public final class tjd extends zq2 {
+public final class tjd extends ar2 {
     public final byte f;
-    public final br2 h;
+    public final cr2 h;
 
-    public tjd(br2 br2Var, byte b) {
-        super(br2Var, (char) 0);
+    public tjd(cr2 cr2Var, byte b) {
+        super(cr2Var, (char) 0);
         this.f = b;
-        this.h = br2Var;
+        this.h = cr2Var;
     }
 
     @Override
     public final Object b(int i) {
         byte b = this.f;
-        br2 br2Var = this.h;
+        cr2 cr2Var = this.h;
         switch (b) {
             case 0:
-                Object[] objArr = br2Var.d;
+                Object[] objArr = cr2Var.d;
                 objArr.getClass();
                 return objArr[i];
             case 1:
-                return new tkd(br2Var, i);
+                return new tkd(cr2Var, i);
             default:
-                Object[] objArr2 = br2Var.e;
+                Object[] objArr2 = cr2Var.e;
                 objArr2.getClass();
                 return objArr2[i];
         }

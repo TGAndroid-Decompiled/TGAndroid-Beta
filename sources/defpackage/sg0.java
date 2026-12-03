@@ -1,33 +1,47 @@
 package defpackage;
-public final class sg0 extends ug0 {
-    public final char[] e;
 
-    public sg0(rg0 rg0Var) {
-        super(rg0Var, (Character) null);
-        boolean z;
-        this.e = new char[512];
-        char[] cArr = rg0Var.b;
-        if (cArr.length == 16) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.f(z);
-        for (int i = 0; i < 256; i++) {
-            char[] cArr2 = this.e;
-            cArr2[i] = cArr[i >>> 4];
-            cArr2[i | 256] = cArr[i & 15];
-        }
+import java.util.Arrays;
+public final class sg0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    public sg0(java.lang.String r5, char[] r6, byte[] r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sg0.<init>(java.lang.String, char[], byte[], boolean):void");
     }
 
-    @Override
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        v2f.n(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    public final boolean equals(Object obj) {
+        if (obj instanceof sg0) {
+            sg0 sg0Var = (sg0) obj;
+            if (this.h == sg0Var.h && Arrays.equals(this.b, sg0Var.b)) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (this.h) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    public sg0(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sg0.<init>(java.lang.String, char[]):void");
     }
 }

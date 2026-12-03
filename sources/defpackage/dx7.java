@@ -1,4 +1,4 @@
 package defpackage;
 public interface dx7 {
-    void a();
+    zx2 a(zx2 zx2Var);
 }

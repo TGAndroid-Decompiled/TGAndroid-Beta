@@ -1,72 +1,71 @@
 package defpackage;
 
-import android.media.AudioRecord;
-import java.util.Arrays;
+import android.content.Context;
+import org.telegram.ui.Dictation.DictationAsr;
 public final class so3 {
-    public final Object a = new Object();
-    public byte[] b = new byte[320000];
-    public int c;
-    public boolean d;
-    public AudioRecord e;
-    public Thread f;
-    public volatile yp3 g;
-    public double h;
-    public int i;
+    public boolean a;
+    public boolean b;
+    public long c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public final void a(int i, byte[] bArr) {
-        synchronized (this.a) {
-            int i2 = this.c + i;
-            if (i2 > 19200000) {
-                return;
-            }
-            byte[] bArr2 = this.b;
-            if (i2 > bArr2.length) {
-                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
-                this.b = bArr2;
-            }
-            System.arraycopy(bArr, 0, bArr2, this.c, i);
-            this.c += i;
-            this.a.notifyAll();
-        }
+    public so3(Context context, wkc wkcVar) {
+        this.d = context.getApplicationContext();
+        this.e = wkcVar;
+        this.c = 15000L;
+        this.h = new xkc();
+        this.g = rmb.a;
     }
 
-    public final byte[] b(int i, int i2) {
-        byte[] copyOfRange;
-        synchronized (this.a) {
-            int max = Math.max(0, Math.min(i, this.c));
-            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
-        }
-        return copyOfRange;
-    }
-
-    public final int c() {
+    public static so3 c(oo3 oo3Var, tc6 tc6Var) {
         int i;
-        synchronized (this.a) {
-            i = this.c;
+        long nativeSessionNew;
+        mo3 mo3Var = (mo3) oo3Var.b;
+        long h = DictationAsr.h(mo3Var);
+        if (h == 0) {
+            return null;
         }
-        return i;
+        so3 so3Var = new so3(oo3Var, tc6Var);
+        String a = mo3Var.a((String) oo3Var.c);
+        String str = a.split(",")[0];
+        if (DictationAsr.B()) {
+            i = 4;
+        } else {
+            i = 2;
+        }
+        nativeSessionNew = DictationAsr.nativeSessionNew(h, a, str, i, !DictationAsr.B());
+        so3Var.c = nativeSessionNew;
+        if (nativeSessionNew == 0) {
+            DictationAsr.a0(mo3Var);
+            return null;
+        }
+        return so3Var;
     }
 
-    public final void d() {
-        synchronized (this.a) {
-            this.d = true;
-            this.a.notifyAll();
+    public final void a() {
+        String nativeSessionFinish;
+        long j = this.c;
+        if (j != 0) {
+            nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
+            b(nativeSessionFinish);
+            DictationAsr.nativeSessionFree(this.c);
+            this.c = 0L;
+            DictationAsr.a0((mo3) this.e);
         }
-        AudioRecord audioRecord = this.e;
-        if (audioRecord != null) {
-            try {
-                audioRecord.stop();
-            } catch (Exception unused) {
-            }
-            try {
-                Thread thread = this.f;
-                if (thread != null) {
-                    thread.join(300L);
-                }
-            } catch (InterruptedException unused2) {
-            }
-            this.e.release();
-            this.e = null;
-        }
+    }
+
+    public final void b(java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.so3.b(java.lang.String):void");
+    }
+
+    public so3(oo3 oo3Var, tc6 tc6Var) {
+        this.g = new StringBuilder();
+        this.h = "";
+        this.d = oo3Var;
+        this.e = (mo3) oo3Var.b;
+        this.f = tc6Var;
     }
 }

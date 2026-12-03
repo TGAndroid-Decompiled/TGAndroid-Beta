@@ -1,19 +1,13 @@
 package defpackage;
+public final class m85 extends l0e {
+    public final b61 a;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class m85 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public TL_wallet.tonConnectSession e;
-    public boolean f;
+    public m85(b61 b61Var) {
+        this.a = b61Var;
+    }
 
-    public m85(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
-        this.e = tonconnectsession;
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
+    @Override
+    public final boolean b() {
+        return !this.a.R;
     }
 }

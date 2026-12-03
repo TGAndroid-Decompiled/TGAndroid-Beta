@@ -57,7 +57,7 @@ public class unf extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override
     public final Future submit(Runnable runnable) {
-        return (ub6) super.submit(runnable);
+        return (wb6) super.submit(runnable);
     }
 
     public final String toString() {
@@ -68,12 +68,12 @@ public class unf extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override
     public final Future submit(Runnable runnable, Object obj) {
-        return (ub6) super.submit(runnable, obj);
+        return (wb6) super.submit(runnable, obj);
     }
 
     @Override
     public final Future submit(Callable callable) {
-        return (ub6) super.submit(callable);
+        return (wb6) super.submit(callable);
     }
 
     @Override

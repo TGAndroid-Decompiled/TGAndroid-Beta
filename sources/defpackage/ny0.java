@@ -1,27 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public abstract class ny0 extends lz0 {
-    public final LinearLayout O1;
-    public FrameLayout P1;
-    public a61 Q1;
+import android.view.MotionEvent;
+import android.view.View;
+public final class ny0 extends View {
+    public int a;
 
-    public ny0(Context context, rtb rtbVar) {
-        super(context, null, false, false, rtbVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.O1 = linearLayout;
-        linearLayout.setOrientation(1);
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
     @Override
-    public final CharSequence E0() {
-        return null;
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.k1.setTitle(charSequence);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 }

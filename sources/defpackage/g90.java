@@ -1,28 +1,32 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class g90 extends a13 {
-    public final String a;
-    public final byte[] b;
+import java.util.List;
+public final class g90 extends c13 {
+    public final List a;
+    public final String b;
 
-    public g90(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
+    public g90(String str, List list) {
+        this.a = list;
+        this.b = str;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof a13) {
-                a13 a13Var = (a13) obj;
-                g90 g90Var = (g90) a13Var;
+            if (obj instanceof c13) {
+                g90 g90Var = (g90) ((c13) obj);
                 if (this.a.equals(g90Var.a)) {
-                    if (a13Var instanceof g90) {
-                        g90Var = (g90) a13Var;
-                    }
-                    if (Arrays.equals(this.b, g90Var.b)) {
+                    String str = g90Var.b;
+                    String str2 = this.b;
+                    if (str2 == null) {
+                        if (str == null) {
+                            return true;
+                        }
+                        return false;
+                    } else if (str2.equals(str)) {
                         return true;
+                    } else {
+                        return false;
                     }
-                    return false;
                 }
                 return false;
             }
@@ -32,10 +36,21 @@ public final class g90 extends a13 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        return hashCode2 ^ hashCode;
     }
 
     public final String toString() {
-        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("FilesPayload{files=");
+        sb.append(this.a);
+        sb.append(", orgId=");
+        return a10.k(sb, this.b, "}");
     }
 }

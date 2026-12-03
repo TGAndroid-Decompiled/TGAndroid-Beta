@@ -1,28 +1,28 @@
 package defpackage;
-public final class h3c extends epc {
-    public boolean a = false;
-    public final byte b;
-    public final i3c c;
 
-    public h3c(i3c i3cVar, int i) {
-        this.c = i3cVar;
-        this.b = i;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h3c extends x1 {
+    public static final Parcelable.Creator<h3c> CREATOR = new w1((byte) 3);
+    public int c;
+    public boolean d;
 
-    @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override
-    public final void c() {
-        if (!this.a) {
-            this.c.a.setVisibility(this.b);
+    public h3c(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        boolean z;
+        this.c = parcel.readInt();
+        if (parcel.readInt() != 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.d = z;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class cnf implements ub6 {
+public abstract class cnf implements wb6 {
     public static final boolean d;
     public static final Logger e;
     public static final sff f;
@@ -109,7 +109,7 @@ public abstract class cnf implements ub6 {
         try {
             executor.execute(runnable);
         } catch (RuntimeException e2) {
-            e.logp(Level.SEVERE, "com.google.common.util.concurrent.AbstractFuture", "executeListener", ig4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
+            e.logp(Level.SEVERE, "com.google.common.util.concurrent.AbstractFuture", "executeListener", en4.q("RuntimeException while executing runnable ", String.valueOf(runnable), " with executor ", String.valueOf(executor)), (Throwable) e2);
         }
     }
 
@@ -131,7 +131,7 @@ public abstract class cnf implements ub6 {
 
     public String a() {
         if (this instanceof ScheduledFuture) {
-            return np8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
+            return op8.n(((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS), "remaining delay=[", " ms]");
         }
         return null;
     }

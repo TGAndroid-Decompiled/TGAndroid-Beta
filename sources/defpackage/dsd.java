@@ -1,3 +1,3 @@
 package defpackage;
-public final class dsd extends xs9 {
+public final class dsd extends ys9 {
 }

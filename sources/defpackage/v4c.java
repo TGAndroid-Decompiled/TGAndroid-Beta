@@ -1,17 +1,15 @@
 package defpackage;
-public final class v4c extends hy5 {
-    public final q5c T;
+public final class v4c extends fd9 {
+    public int a;
+    public int b;
+    public final r5c c;
 
-    public v4c(q5c q5cVar, p5c p5cVar) {
-        super(p5cVar);
-        this.T = q5cVar;
+    public v4c(r5c r5cVar) {
+        this.c = r5cVar;
     }
 
     @Override
-    public final boolean r() {
-        if (this.T.y > 0) {
-            return true;
-        }
-        return false;
+    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v4c.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
     }
 }

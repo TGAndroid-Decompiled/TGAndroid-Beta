@@ -1,33 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_feed;
-public final class dq7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class dq7 implements RequestDelegate {
     public final byte a;
-    public final wq7 b;
-    public final tq7 c;
+    public final xq7 b;
 
-    public dq7(wq7 wq7Var, tq7 tq7Var, byte b) {
+    public dq7(xq7 xq7Var, byte b) {
         this.a = b;
-        this.b = wq7Var;
-        this.c = tq7Var;
+        this.b = xq7Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        tq7 tq7Var = this.c;
-        wq7 wq7Var = this.b;
+        xq7 xq7Var = this.b;
         switch (b) {
             case 0:
-                wq7Var.T0(tq7Var);
+                pl.e3(new sp7(xq7Var, tLObject, (byte) 3));
                 return;
             default:
-                wq7Var.getClass();
-                tq7Var.H = null;
-                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
-                tL_feed_readFeed.max_position = tq7Var.G;
-                wq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new cq7(wq7Var, (byte) 1));
-                return;
+                if (tLObject instanceof TLRPC.Updates) {
+                    xq7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                } else {
+                    xq7Var.getClass();
+                    return;
+                }
         }
     }
 }

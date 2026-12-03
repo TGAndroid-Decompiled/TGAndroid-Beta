@@ -1,35 +1,37 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
+import android.net.Uri;
 import java.util.ArrayList;
-import java.util.List;
-public abstract class eh9 {
-    public final cr4 a;
-    public final is5 b;
-    public final long c;
-    public final List d;
-    public final w79 e;
+public final class eh9 extends fh9 {
+    public final x79 f;
+    public final yt8 h;
 
-    public eh9(cr4 cr4Var, is5 is5Var, x4a x4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        v2f.f(!is5Var.isEmpty());
-        this.a = cr4Var;
-        this.b = is5.q(is5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = x4aVar.b(this);
-        long j = x4aVar.c;
-        long j2 = x4aVar.b;
-        String str = gic.a;
-        this.c = gic.b0(j, 1000000L, j2, RoundingMode.DOWN);
+    public eh9(er4 er4Var, ks5 ks5Var, x4a x4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(er4Var, ks5Var, x4aVar, arrayList, arrayList2, arrayList3);
+        x79 x79Var;
+        Uri.parse(((vh0) ks5Var.get(0)).a);
+        long j = x4aVar.e;
+        if (j <= 0) {
+            x79Var = null;
+        } else {
+            x79Var = new x79(x4aVar.d, j, null);
+        }
+        this.f = x79Var;
+        this.h = x79Var == null ? new yt8(new x79(0L, -1L, null), (byte) 17) : null;
     }
 
-    public String a() {
+    @Override
+    public final String a() {
         return null;
     }
 
-    public abstract i83 b();
+    @Override
+    public final j83 b() {
+        return this.h;
+    }
 
-    public w79 c() {
-        return null;
+    @Override
+    public final x79 c() {
+        return this.f;
     }
 }

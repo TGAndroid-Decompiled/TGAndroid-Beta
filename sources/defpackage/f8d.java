@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import androidx.appcompat.widget.ActionBarOverlayLayout;
 import java.util.WeakHashMap;
-public final class f8d extends epc {
+public final class f8d extends fpc {
     public final byte a;
     public final h8d b;
 
@@ -26,16 +26,16 @@ public final class f8d extends epc {
                 h8dVar.d.setVisibility(8);
                 h8dVar.d.setTransitioning(false);
                 h8dVar.s = null;
-                aj2 aj2Var = h8dVar.k;
-                if (aj2Var != null) {
-                    aj2Var.G(h8dVar.j);
+                bj2 bj2Var = h8dVar.k;
+                if (bj2Var != null) {
+                    bj2Var.G(h8dVar.j);
                     h8dVar.j = null;
                     h8dVar.k = null;
                 }
                 ActionBarOverlayLayout actionBarOverlayLayout = h8dVar.c;
                 if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = jnc.a;
-                    zmc.c(actionBarOverlayLayout);
+                    WeakHashMap weakHashMap = knc.a;
+                    anc.c(actionBarOverlayLayout);
                     return;
                 }
                 return;

@@ -39,7 +39,7 @@ public final class ppe {
                                     ((Integer) this.c[i3]).getClass();
                                     b2 = k7e.b(i5 << 3) + 4;
                                 } else {
-                                    bqa.k(new vee());
+                                    cqa.k(new vee());
                                     return 0;
                                 }
                             } else {
@@ -49,7 +49,7 @@ public final class ppe {
                         } else {
                             int b3 = k7e.b(i5 << 3);
                             int j = ((h6e) this.c[i3]).j();
-                            i2 = ttb.h(j, j, b3, i2);
+                            i2 = zzb.h(j, j, b3, i2);
                         }
                     } else {
                         ((Long) this.c[i3]).getClass();
@@ -79,7 +79,7 @@ public final class ppe {
             this.a = i2 + 1;
             return;
         }
-        g7d.b();
+        h7d.b();
     }
 
     public final void d(gxd gxdVar) {
@@ -96,7 +96,7 @@ public final class ppe {
                                 if (i3 == 5) {
                                     ((k7e) gxdVar.a).f(i4, ((Integer) obj).intValue());
                                 } else {
-                                    jnb.h(new vee());
+                                    knb.h(new vee());
                                     return;
                                 }
                             } else {

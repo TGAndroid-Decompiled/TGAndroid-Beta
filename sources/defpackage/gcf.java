@@ -4,14 +4,14 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Set;
 public abstract class gcf {
-    public static boolean a(rga rgaVar, Collection collection) {
+    public static boolean a(sga sgaVar, Collection collection) {
         collection.getClass();
         if (collection instanceof iqd) {
             collection = ((iqd) collection).zza();
         }
         boolean z = false;
-        if ((collection instanceof Set) && collection.size() > rgaVar.size()) {
-            Iterator<E> it = rgaVar.iterator();
+        if ((collection instanceof Set) && collection.size() > sgaVar.size()) {
+            Iterator<E> it = sgaVar.iterator();
             while (it.hasNext()) {
                 if (collection.contains(it.next())) {
                     it.remove();
@@ -21,7 +21,7 @@ public abstract class gcf {
             return z;
         }
         for (Object obj : collection) {
-            z |= rgaVar.remove(obj);
+            z |= sgaVar.remove(obj);
         }
         return z;
     }

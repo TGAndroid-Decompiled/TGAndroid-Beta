@@ -1,3 +1,3 @@
 package defpackage;
-public final class pmd extends xs9 {
+public final class pmd extends ys9 {
 }

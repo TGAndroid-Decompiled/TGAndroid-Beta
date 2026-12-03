@@ -1,5 +1,5 @@
 package defpackage;
-public final class fad implements o4a {
+public final class fad implements p4a {
     public final long a;
     public final int b;
     public final long c;
@@ -42,17 +42,17 @@ public final class fad implements o4a {
     }
 
     @Override
-    public final i4a e(long j) {
+    public final j4a e(long j) {
         double d;
         double d2;
         boolean c = c();
         int i = this.b;
         long j2 = this.a;
         if (!c) {
-            l4a l4aVar = new l4a(0L, j2 + i);
-            return new i4a(l4aVar, l4aVar);
+            m4a m4aVar = new m4a(0L, j2 + i);
+            return new j4a(m4aVar, m4aVar);
         }
-        long j3 = gic.j(j, 0L, this.c);
+        long j3 = hic.j(j, 0L, this.c);
         double d3 = (j3 * 100.0d) / this.c;
         double d4 = 0.0d;
         if (d3 <= 0.0d) {
@@ -75,8 +75,8 @@ public final class fad implements o4a {
             d4 = ((d2 - d5) * (d3 - i2)) + d5;
         }
         long j4 = this.e;
-        l4a l4aVar2 = new l4a(j3, j2 + gic.j(Math.round((d4 / d) * j4), i, j4 - 1));
-        return new i4a(l4aVar2, l4aVar2);
+        m4a m4aVar2 = new m4a(j3, j2 + hic.j(Math.round((d4 / d) * j4), i, j4 - 1));
+        return new j4a(m4aVar2, m4aVar2);
     }
 
     @Override
@@ -88,7 +88,7 @@ public final class fad implements o4a {
             long[] jArr = this.g;
             jArr.getClass();
             double d2 = (j3 * 256.0d) / this.e;
-            int f = gic.f(jArr, (long) d2, true);
+            int f = hic.f(jArr, (long) d2, true);
             long j4 = this.c;
             long j5 = (f * j4) / 100;
             long j6 = jArr[f];

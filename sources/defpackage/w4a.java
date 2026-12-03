@@ -1,16 +1,27 @@
 package defpackage;
-public final class w4a extends x4a {
-    public final long d;
-    public final long e;
+public final class w4a {
+    public final long a;
+    public final long b;
 
-    public w4a(w79 w79Var, long j, long j2, long j3, long j4) {
-        super(w79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+    public w4a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final x4a a() {
-        return new w4a(this.a, this.b, 0L, this.d, this.e);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && w4a.class == obj.getClass()) {
+            w4a w4aVar = (w4a) obj;
+            if (this.a == w4aVar.a && this.b == w4aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

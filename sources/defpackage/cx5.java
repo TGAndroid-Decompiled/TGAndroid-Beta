@@ -1,108 +1,172 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class cx5 extends kc9 {
-    public ArrayList c = new ArrayList();
-    public ArrayList d = new ArrayList();
-    public final b1a e;
-    public int f;
-    public Runnable h;
-    public final gx5 n;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cx5 extends lc9 {
+    public final ix5 c;
 
-    public cx5(gx5 gx5Var) {
-        this.n = gx5Var;
-        b1a b1aVar = new b1a(false);
-        this.e = b1aVar;
-        b1aVar.a = new n35(this, (byte) 15);
+    public cx5(ix5 ix5Var) {
+        this.c = ix5Var;
     }
 
     @Override
-    public final boolean D(od9 od9Var) {
-        if (od9Var.f == 1) {
+    public final boolean D(pd9 pd9Var) {
+        int i = pd9Var.f;
+        if (i == 3 || i == 1) {
             return true;
         }
         return false;
     }
 
+    public final TLObject E(int i) {
+        ix5 ix5Var = this.c;
+        if (ix5Var.c2 != null) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) ix5Var.d2.get(i - ix5Var.O1);
+            boolean D = vh3.D(dialog.id);
+            int i2 = ix5Var.a;
+            if (D) {
+                return ah7.s1(i2).X1(Long.valueOf(dialog.id));
+            }
+            return ah7.s1(i2).M0(Long.valueOf(-dialog.id));
+        }
+        return (TLObject) ix5Var.U1.get(i - ix5Var.O1);
+    }
+
     @Override
     public final int b() {
-        int size = this.c.size();
-        b1a b1aVar = this.e;
-        int size2 = b1aVar.d.size();
-        int size3 = b1aVar.e.size();
-        int i = size + size2;
-        if (size3 != 0) {
-            i += size3 + 1;
-        }
-        int i2 = i + 2;
-        this.f = i2;
-        return i2;
+        return this.c.S1;
     }
 
     @Override
     public final int d(int i) {
+        ix5 ix5Var = this.c;
+        if (i == ix5Var.N1) {
+            return 1;
+        }
         if (i == 0) {
             return 2;
         }
-        if (i == this.f - 1) {
+        if (i >= ix5Var.O1 && i < ix5Var.P1) {
+            return 3;
+        }
+        if (i == ix5Var.R1) {
             return 4;
         }
-        if (i - 1 != this.e.d.size() + this.c.size()) {
-            return 1;
+        if (i == ix5Var.Q1) {
+            return 5;
         }
         return 0;
     }
 
     @Override
-    public final void t(defpackage.od9 r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cx5.t(od9, int):void");
+    public final void t(pd9 pd9Var, int i) {
+        long j;
+        boolean z;
+        long j2;
+        boolean z2;
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 != 2) {
+            if (i2 == 3) {
+                wg5 wg5Var = (wg5) view;
+                TLObject E = E(i);
+                Object object = wg5Var.getObject();
+                if (object instanceof TLRPC.User) {
+                    j = ((TLRPC.User) object).id;
+                } else if (object instanceof TLRPC.Chat) {
+                    j = -((TLRPC.Chat) object).id;
+                } else {
+                    j = 0;
+                }
+                ix5 ix5Var = this.c;
+                boolean z3 = false;
+                if (i != ix5Var.P1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                wg5Var.e(E, null, null, z);
+                if (E instanceof TLRPC.User) {
+                    j2 = ((TLRPC.User) E).id;
+                } else if (E instanceof TLRPC.Chat) {
+                    j2 = -((TLRPC.Chat) E).id;
+                } else {
+                    j2 = 0;
+                }
+                if (j2 != 0) {
+                    bm6 bm6Var = ix5Var.J1;
+                    if (bm6Var != null && bm6Var.h(j2) >= 0) {
+                        wg5Var.c(true, false);
+                        wg5Var.setCheckBoxEnabled(false);
+                        return;
+                    }
+                    if (ix5Var.V1.h(j2) >= 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (j == j2) {
+                        z3 = true;
+                    }
+                    wg5Var.c(z2, z3);
+                    wg5Var.setCheckBoxEnabled(true);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        view.requestLayout();
     }
 
     @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int i2;
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View tbVar;
+        jn6 jn6Var;
+        boolean z;
         Context context = viewGroup.getContext();
-        if (i != 1) {
-            if (i != 2) {
+        if (i != 2) {
+            ix5 ix5Var = this.c;
+            if (i != 3) {
                 if (i != 4) {
-                    ?? frameLayout = new FrameLayout(context);
-                    uub.h(wtb.e7, null, frameLayout);
-                    Drawable drawable = frameLayout.getResources().getDrawable(2131232743);
-                    frameLayout.a = drawable;
-                    uub.x(frameLayout, drawable, wtb.Qi, null, PorterDuff.Mode.MULTIPLY);
-                    TextView textView = new TextView(frameLayout.getContext());
-                    frameLayout.b = textView;
-                    wt2.t(textView, 1, 14.0f);
-                    uub.X(textView, wtb.Ri, null);
-                    int i3 = 3;
-                    if (of6.a0) {
-                        i2 = 5;
+                    if (i != 5) {
+                        jn6 jn6Var2 = new jn6(context);
+                        jn6Var2.b(2131232211, 7, qf6.M0(2131743026, null), true);
+                        int i2 = wtb.n5;
+                        jn6Var2.a(i2, i2);
+                        jn6Var = jn6Var2;
                     } else {
-                        i2 = 3;
+                        kg5 kg5Var = new kg5(context, null, 0, null, (byte) 1);
+                        kg5Var.setLayoutParams(new bd9(-1, -1));
+                        kg5Var.e.setVisibility(8);
+                        jw3 jw3Var = ix5Var.c2;
+                        lva lvaVar = kg5Var.d;
+                        if (jw3Var != null) {
+                            lvaVar.setText(qf6.M0(2131750683, null));
+                        } else {
+                            lvaVar.setText(qf6.M0(2131747941, null));
+                        }
+                        kg5Var.setAnimateLayoutChange(true);
+                        jn6Var = kg5Var;
                     }
-                    textView.setGravity(i2 | 16);
-                    if (of6.a0) {
-                        i3 = 5;
-                    }
-                    frameLayout.addView(textView, sye.d(-1, -1.0f, i3 | 48, 16.0f, 0.0f, 16.0f, 0.0f));
-                    view = frameLayout;
                 } else {
-                    view = new View(context);
+                    jn6Var = new View(context);
                 }
-            } else {
-                view = new tb((byte) 18, context, this);
+                return new pd9(jn6Var);
             }
+            if (ix5Var.c2 != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            tbVar = new wg5(context, 1, 0, z);
         } else {
-            view = new ug5(context, 1, 0, false);
+            tbVar = new tb((byte) 17, context, this);
         }
-        return new od9(view);
+        jn6Var = tbVar;
+        return new pd9(jn6Var);
     }
 }

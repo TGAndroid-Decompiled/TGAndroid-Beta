@@ -1,131 +1,69 @@
 package defpackage;
+public final class oo2 implements bv4 {
+    public final byte a;
 
-import java.io.Serializable;
-public final class oo2 implements jz2, Serializable {
-    public final jz2 a;
-    public final hz2 b;
-
-    public oo2(hz2 hz2Var, jz2 jz2Var) {
-        jz2Var.getClass();
-        this.a = jz2Var;
-        this.b = hz2Var;
+    public oo2(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj instanceof oo2) {
-                oo2 oo2Var = (oo2) obj;
-                int i = 2;
-                oo2 oo2Var2 = oo2Var;
-                int i2 = 2;
-                while (true) {
-                    jz2 jz2Var = oo2Var2.a;
-                    if (jz2Var instanceof oo2) {
-                        oo2Var2 = (oo2) jz2Var;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        po2 po2Var;
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                iz2 iz2Var = (iz2) obj2;
+                str.getClass();
+                iz2Var.getClass();
+                if (str.length() == 0) {
+                    return iz2Var.toString();
+                }
+                return str + ", " + iz2Var;
+            case 1:
+                kz2 kz2Var = (kz2) obj;
+                iz2 iz2Var2 = (iz2) obj2;
+                kz2Var.getClass();
+                iz2Var2.getClass();
+                kz2 minusKey = kz2Var.minusKey(iz2Var2.getKey());
+                y44 y44Var = y44.a;
+                if (minusKey != y44Var) {
+                    hl2 hl2Var = hl2.b;
+                    nz2 nz2Var = (nz2) minusKey.get(hl2Var);
+                    if (nz2Var == null) {
+                        po2Var = new po2(iz2Var2, minusKey);
                     } else {
-                        oo2Var2 = null;
-                    }
-                    if (oo2Var2 == null) {
-                        break;
-                    }
-                    i2++;
-                }
-                oo2 oo2Var3 = this;
-                while (true) {
-                    jz2 jz2Var2 = oo2Var3.a;
-                    if (jz2Var2 instanceof oo2) {
-                        oo2Var3 = (oo2) jz2Var2;
-                    } else {
-                        oo2Var3 = null;
-                    }
-                    if (oo2Var3 == null) {
-                        break;
-                    }
-                    i++;
-                }
-                if (i2 == i) {
-                    while (true) {
-                        hz2 hz2Var = this.b;
-                        if (!ov5.a(oo2Var.get(hz2Var.getKey()), hz2Var)) {
-                            z = false;
-                            break;
+                        kz2 minusKey2 = minusKey.minusKey(hl2Var);
+                        if (minusKey2 == y44Var) {
+                            return new po2(nz2Var, iz2Var2);
                         }
-                        jz2 jz2Var3 = this.a;
-                        if (jz2Var3 instanceof oo2) {
-                            this = (oo2) jz2Var3;
-                        } else {
-                            jz2Var3.getClass();
-                            hz2 hz2Var2 = (hz2) jz2Var3;
-                            z = ov5.a(oo2Var.get(hz2Var2.getKey()), hz2Var2);
-                            break;
-                        }
+                        po2Var = new po2(nz2Var, new po2(iz2Var2, minusKey2));
                     }
-                    if (z) {
-                        return true;
-                    }
+                    return po2Var;
                 }
-            }
-            return false;
+                return iz2Var2;
+            case 2:
+                iz2 iz2Var3 = (iz2) obj2;
+                return Boolean.valueOf(((Boolean) obj).booleanValue());
+            case 3:
+                return ((kz2) obj).plus((iz2) obj2);
+            case 4:
+                return ((kz2) obj).plus((iz2) obj2);
+            case 5:
+                iz2 iz2Var4 = (iz2) obj2;
+                return Integer.valueOf(((Integer) obj).intValue() + 1);
+            case 6:
+                iz2 iz2Var5 = (iz2) obj2;
+                return obj;
+            case 7:
+                if (obj == null) {
+                    iz2 iz2Var6 = (iz2) obj2;
+                    return null;
+                }
+                rkc.c();
+                return null;
+            default:
+                iz2 iz2Var7 = (iz2) obj2;
+                return (bxb) obj;
         }
-        return true;
-    }
-
-    @Override
-    public final Object fold(Object obj, zu4 zu4Var) {
-        return zu4Var.invoke(this.a.fold(obj, zu4Var), this.b);
-    }
-
-    @Override
-    public final hz2 get(iz2 iz2Var) {
-        iz2Var.getClass();
-        while (true) {
-            hz2 hz2Var = this.b.get(iz2Var);
-            if (hz2Var != null) {
-                return hz2Var;
-            }
-            jz2 jz2Var = this.a;
-            if (jz2Var instanceof oo2) {
-                this = (oo2) jz2Var;
-            } else {
-                return jz2Var.get(iz2Var);
-            }
-        }
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
-    }
-
-    @Override
-    public final jz2 minusKey(iz2 iz2Var) {
-        iz2Var.getClass();
-        hz2 hz2Var = this.b;
-        hz2 hz2Var2 = hz2Var.get(iz2Var);
-        jz2 jz2Var = this.a;
-        if (hz2Var2 != null) {
-            return jz2Var;
-        }
-        jz2 minusKey = jz2Var.minusKey(iz2Var);
-        if (minusKey == jz2Var) {
-            return this;
-        }
-        if (minusKey == x44.a) {
-            return hz2Var;
-        }
-        return new oo2(hz2Var, minusKey);
-    }
-
-    @Override
-    public final jz2 plus(jz2 jz2Var) {
-        jz2Var.getClass();
-        if (jz2Var == x44.a) {
-            return this;
-        }
-        return (jz2) jz2Var.fold(this, new no2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new no2((byte) 0))) + ']';
     }
 }

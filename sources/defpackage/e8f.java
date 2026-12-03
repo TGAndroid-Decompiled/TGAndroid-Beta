@@ -6,7 +6,7 @@ public interface e8f {
 
     void c(Object obj, byte[] bArr, int i, int i2, dmd dmdVar);
 
-    void d(Object obj, xc9 xc9Var);
+    void d(Object obj, yc9 yc9Var);
 
     void e(uye uyeVar, uye uyeVar2);
 

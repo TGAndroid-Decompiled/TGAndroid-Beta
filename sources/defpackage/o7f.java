@@ -21,6 +21,6 @@ public final class o7f {
     }
 
     public final String toString() {
-        return ig4.y("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
+        return en4.x("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

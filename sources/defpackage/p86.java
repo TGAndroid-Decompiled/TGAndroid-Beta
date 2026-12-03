@@ -1,377 +1,132 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-public abstract class p86 extends ViewGroup {
-    public int E;
-    public int F;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public float h;
-    public boolean n;
-    public int[] r;
-    public int[] s;
-    public Drawable w;
-    public int x;
-    public int y;
-
-    public p86(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.a = true;
-        this.b = -1;
-        this.c = 0;
-        this.e = 8388659;
-        int[] iArr = f79.n;
-        xs9 v = xs9.v(context, attributeSet, iArr, i);
-        jnc.k(this, context, iArr, attributeSet, (TypedArray) v.c, i);
-        TypedArray typedArray = (TypedArray) v.c;
-        int i2 = typedArray.getInt(1, -1);
-        if (i2 >= 0) {
-            setOrientation(i2);
-        }
-        int i3 = typedArray.getInt(0, -1);
-        if (i3 >= 0) {
-            setGravity(i3);
-        }
-        boolean z = typedArray.getBoolean(2, true);
-        if (!z) {
-            setBaselineAligned(z);
-        }
-        this.h = typedArray.getFloat(4, -1.0f);
-        this.b = typedArray.getInt(3, -1);
-        this.n = typedArray.getBoolean(7, false);
-        setDividerDrawable(v.o(5));
-        this.E = typedArray.getInt(8, 0);
-        this.F = typedArray.getDimensionPixelSize(6, 0);
-        v.y();
-    }
-
-    public final void c(Canvas canvas, int i) {
-        this.w.setBounds(getPaddingLeft() + this.F, i, (getWidth() - getPaddingRight()) - this.F, this.y + i);
-        this.w.draw(canvas);
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class p86 extends ng0 {
+    @Override
+    public final n86 h(pl1 pl1Var) {
+        return new n86(pl1Var, false, null);
     }
 
     @Override
-    public boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return layoutParams instanceof o86;
-    }
-
-    public final void d(Canvas canvas, int i) {
-        this.w.setBounds(i, getPaddingTop() + this.F, this.x + i, (getHeight() - getPaddingBottom()) - this.F);
-        this.w.draw(canvas);
+    public final void k(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p86.k(android.graphics.Canvas):void");
     }
 
     @Override
-    public o86 generateDefaultLayoutParams() {
-        int i = this.d;
-        if (i == 0) {
-            return new LinearLayout.LayoutParams(-2, -2);
-        }
-        if (i == 1) {
-            return new LinearLayout.LayoutParams(-1, -2);
-        }
-        return null;
-    }
-
-    @Override
-    public o86 generateLayoutParams(AttributeSet attributeSet) {
-        return new LinearLayout.LayoutParams(getContext(), attributeSet);
-    }
-
-    @Override
-    public o86 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return new LinearLayout.LayoutParams(layoutParams);
-    }
-
-    @Override
-    public int getBaseline() {
+    public final void n(Canvas canvas) {
+        boolean z;
+        ArrayList arrayList;
         int i;
-        if (this.b < 0) {
-            return super.getBaseline();
-        }
-        int childCount = getChildCount();
-        int i2 = this.b;
-        if (childCount > i2) {
-            View childAt = getChildAt(i2);
-            int baseline = childAt.getBaseline();
-            if (baseline == -1) {
-                if (this.b == 0) {
-                    return -1;
-                }
-                dl4.i("mBaselineAlignedChildIndex of LinearLayout points to a View that doesn't know how to get its baseline.");
-                return 0;
-            }
-            int i3 = this.c;
-            if (this.d == 1 && (i = this.e & 112) != 48) {
-                if (i != 16) {
-                    if (i == 80) {
-                        i3 = ((getBottom() - getTop()) - getPaddingBottom()) - this.f;
-                    }
+        float f;
+        ArrayList arrayList2;
+        int i2;
+        float f2;
+        float f3;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.i0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                n86 n86Var = (n86) arrayList3.get(i3);
+                boolean z2 = n86Var.n;
+                float[] fArr = n86Var.l;
+                Paint paint = n86Var.b;
+                float f4 = 0.0f;
+                if (!z2 && n86Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
                 } else {
-                    i3 = np8.g(((getBottom() - getTop()) - getPaddingTop()) - getPaddingBottom(), this.f, 2, i3);
-                }
-            }
-            return i3 + ((LinearLayout.LayoutParams) ((o86) childAt.getLayoutParams())).topMargin + baseline;
-        }
-        dl4.i("mBaselineAlignedChildIndex of LinearLayout set to an index that is out of bounds.");
-        return 0;
-    }
-
-    public int getBaselineAlignedChildIndex() {
-        return this.b;
-    }
-
-    public Drawable getDividerDrawable() {
-        return this.w;
-    }
-
-    public int getDividerPadding() {
-        return this.F;
-    }
-
-    public int getDividerWidth() {
-        return this.x;
-    }
-
-    public int getGravity() {
-        return this.e;
-    }
-
-    public int getOrientation() {
-        return this.d;
-    }
-
-    public int getShowDividers() {
-        return this.E;
-    }
-
-    public int getVirtualChildCount() {
-        return getChildCount();
-    }
-
-    public float getWeightSum() {
-        return this.h;
-    }
-
-    public final boolean h(int i) {
-        if (i == 0) {
-            if ((this.E & 1) == 0) {
-                return false;
-            }
-            return true;
-        }
-        int childCount = getChildCount();
-        int i2 = this.E;
-        if (i == childCount) {
-            if ((i2 & 4) == 0) {
-                return false;
-            }
-            return true;
-        }
-        if ((i2 & 2) != 0) {
-            for (int i3 = i - 1; i3 >= 0; i3--) {
-                if (getChildAt(i3).getVisibility() != 8) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int right;
-        int left;
-        int i;
-        int left2;
-        int bottom;
-        if (this.w != null) {
-            int i2 = 0;
-            if (this.d == 1) {
-                int virtualChildCount = getVirtualChildCount();
-                while (i2 < virtualChildCount) {
-                    View childAt = getChildAt(i2);
-                    if (childAt != null && childAt.getVisibility() != 8 && h(i2)) {
-                        c(canvas, (childAt.getTop() - ((LinearLayout.LayoutParams) ((o86) childAt.getLayoutParams())).topMargin) - this.y);
+                    n86Var.e.reset();
+                    int length = this.i0.b.length;
+                    long[] jArr = n86Var.a.a;
+                    n86Var.f.reset();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (true) {
+                        z = ng0.B1;
+                        if (i4 >= length) {
+                            break;
+                        }
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i2 = size;
+                            f = f5;
+                        } else {
+                            f = f5;
+                            ql1 ql1Var = this.i0;
+                            arrayList2 = arrayList3;
+                            float f6 = ql1Var.b[i4] * this.D0;
+                            if (ng0.C1) {
+                                f3 = this.k0;
+                                f2 = this.l0;
+                                i2 = size;
+                            } else {
+                                i2 = size;
+                                float f7 = (float) ql1Var.e;
+                                f2 = (float) ql1Var.f;
+                                f3 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.C0;
+                            if (z) {
+                                int i6 = i5 + 1;
+                                if (i5 == 0) {
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
+                                } else {
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
+                                }
+                            } else {
+                                Path path = n86Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
+                            }
+                        }
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
+                        arrayList3 = arrayList2;
+                        size = i2;
                     }
-                    i2++;
-                }
-                if (h(virtualChildCount)) {
-                    View childAt2 = getChildAt(virtualChildCount - 1);
-                    if (childAt2 == null) {
-                        bottom = (getHeight() - getPaddingBottom()) - this.y;
-                    } else {
-                        bottom = childAt2.getBottom() + ((LinearLayout.LayoutParams) ((o86) childAt2.getLayoutParams())).bottomMargin;
-                    }
-                    c(canvas, bottom);
-                    return;
-                }
-                return;
-            }
-            int virtualChildCount2 = getVirtualChildCount();
-            boolean a = gpc.a(this);
-            while (i2 < virtualChildCount2) {
-                View childAt3 = getChildAt(i2);
-                if (childAt3 != null && childAt3.getVisibility() != 8 && h(i2)) {
-                    o86 o86Var = (o86) childAt3.getLayoutParams();
-                    if (a) {
-                        left2 = childAt3.getRight() + ((LinearLayout.LayoutParams) o86Var).rightMargin;
-                    } else {
-                        left2 = (childAt3.getLeft() - ((LinearLayout.LayoutParams) o86Var).leftMargin) - this.x;
-                    }
-                    d(canvas, left2);
-                }
-                i2++;
-            }
-            if (h(virtualChildCount2)) {
-                View childAt4 = getChildAt(virtualChildCount2 - 1);
-                if (childAt4 == null) {
-                    if (a) {
-                        right = getPaddingLeft();
-                    } else {
-                        left = getWidth() - getPaddingRight();
-                        i = this.x;
-                        right = left - i;
-                    }
-                } else {
-                    o86 o86Var2 = (o86) childAt4.getLayoutParams();
-                    if (a) {
-                        left = childAt4.getLeft() - ((LinearLayout.LayoutParams) o86Var2).leftMargin;
-                        i = this.x;
-                        right = left - i;
-                    } else {
-                        right = childAt4.getRight() + ((LinearLayout.LayoutParams) o86Var2).rightMargin;
+                    arrayList = arrayList3;
+                    i = size;
+                    float f9 = f4;
+                    n86Var.j = i5;
+                    if (n86Var.n || n86Var.o != f9) {
+                        paint.setAlpha((int) (n86Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, n86Var.j, paint);
+                        } else {
+                            canvas.drawPath(n86Var.e, paint);
+                        }
                     }
                 }
-                d(canvas, right);
+                i3++;
+                arrayList3 = arrayList;
+                size = i;
             }
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
-    }
-
-    @Override
-    public void onLayout(boolean r23, int r24, int r25, int r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p86.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public void onMeasure(int r39, int r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p86.onMeasure(int, int):void");
-    }
-
-    public void setBaselineAligned(boolean z) {
-        this.a = z;
-    }
-
-    public void setBaselineAlignedChildIndex(int i) {
-        if (i >= 0 && i < getChildCount()) {
-            this.b = i;
-            return;
-        }
-        int childCount = getChildCount();
-        throw new IllegalArgumentException("base aligned child index out of range (0, " + childCount + ")");
-    }
-
-    public void setDividerDrawable(Drawable drawable) {
-        if (drawable == this.w) {
-            return;
-        }
-        this.w = drawable;
-        boolean z = false;
-        if (drawable != null) {
-            this.x = drawable.getIntrinsicWidth();
-            this.y = drawable.getIntrinsicHeight();
-        } else {
-            this.x = 0;
-            this.y = 0;
-            z = true;
-        }
-        setWillNotDraw(z);
-        requestLayout();
-    }
-
-    public void setDividerPadding(int i) {
-        this.F = i;
-    }
-
-    public void setGravity(int i) {
-        if (this.e != i) {
-            if ((8388615 & i) == 0) {
-                i |= 8388611;
-            }
-            if ((i & 112) == 0) {
-                i |= 48;
-            }
-            this.e = i;
-            requestLayout();
-        }
-    }
-
-    public void setHorizontalGravity(int i) {
-        int i2 = i & 8388615;
-        int i3 = this.e;
-        if ((8388615 & i3) != i2) {
-            this.e = (i3 & (-8388616)) | i2;
-            requestLayout();
-        }
-    }
-
-    public void setMeasureWithLargestChildEnabled(boolean z) {
-        this.n = z;
-    }
-
-    public void setOrientation(int i) {
-        if (this.d != i) {
-            this.d = i;
-            requestLayout();
-        }
-    }
-
-    public void setShowDividers(int i) {
-        if (i != this.E) {
-            requestLayout();
-        }
-        this.E = i;
-    }
-
-    public void setVerticalGravity(int i) {
-        int i2 = i & 112;
-        int i3 = this.e;
-        if ((i3 & 112) != i2) {
-            this.e = (i3 & (-113)) | i2;
-            requestLayout();
-        }
-    }
-
-    public void setWeightSum(float f) {
-        this.h = Math.max(0.0f, f);
-    }
-
-    @Override
-    public final boolean shouldDelayChildPressedState() {
-        return false;
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

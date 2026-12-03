@@ -1,812 +1,383 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import android.util.SparseIntArray;
-import j$.util.Objects;
-import java.nio.charset.StandardCharsets;
+import android.os.Bundle;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class a8c implements v3a {
-    public final byte a;
-    public int b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+import java.util.HashMap;
+import java.util.HashSet;
+public class a8c {
+    public static final a8c J = new a8c(new z7c());
+    public static final String K;
+    public static final String L;
+    public static final String M;
+    public static final String N;
+    public static final String O;
+    public static final String P;
+    public static final String Q;
+    public static final String R;
+    public static final String S;
+    public static final String T;
+    public static final String U;
+    public static final String V;
+    public static final String W;
+    public static final String X;
+    public static final String Y;
+    public static final String Z;
+    public static final String a0;
+    public static final String b0;
+    public static final String c0;
+    public static final String d0;
+    public static final String e0;
+    public static final String f0;
+    public static final String g0;
+    public static final String h0;
+    public static final String i0;
+    public static final String j0;
+    public static final String k0;
+    public static final String l0;
+    public static final String m0;
+    public static final String n0;
+    public static final String o0;
+    public static final String p0;
+    public static final String q0;
+    public static final String r0;
+    public static final String s0;
+    public static final String t0;
+    public static final String u0;
+    public static final String v0;
+    public final int A;
+    public final boolean B;
+    public final int C;
+    public final boolean D;
+    public final boolean E;
+    public final boolean F;
+    public final boolean G;
+    public final os5 H;
+    public final ws5 I;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final boolean k;
+    public final boolean l;
+    public final te9 m;
+    public final te9 n;
+    public final te9 o;
+    public final int p;
+    public final te9 q;
+    public final te9 r;
+    public final int s;
+    public final int t;
+    public final int u;
+    public final te9 v;
+    public final y7c w;
+    public final boolean x;
+    public final te9 y;
+    public final te9 z;
 
-    public a8c(lob lobVar, job[] jobVarArr) {
-        this.a = (byte) 4;
-        this.f = lobVar;
-        int length = jobVarArr.length;
-        this.c = new job[length];
-        this.b = length - 1;
-        int e = lobVar.e() + 1;
-        job[][] jobVarArr2 = new job[e];
-        int[] iArr = new int[e];
-        for (job jobVar : jobVarArr) {
-            int i = jobVar.a.a;
-            iArr[i] = iArr[i] + 1;
-        }
-        for (int i2 = 0; i2 < e; i2++) {
-            jobVarArr2[i2] = new job[iArr[i2]];
-        }
-        Arrays.fill(iArr, 0);
-        for (job jobVar2 : jobVarArr) {
-            int i3 = jobVar2.a.a;
-            job[] jobVarArr3 = jobVarArr2[i3];
-            int i4 = iArr[i3];
-            iArr[i3] = i4 + 1;
-            jobVarArr3[i4] = jobVar2;
-        }
-        this.d = jobVarArr2;
-        this.e = new int[((lob) this.f).e() + 1];
+    static {
+        String str = hic.a;
+        K = "1";
+        L = "2";
+        M = "3";
+        N = "4";
+        O = "5";
+        P = "6";
+        Q = "7";
+        R = "8";
+        S = "9";
+        T = "a";
+        U = "b";
+        V = "c";
+        W = "d";
+        X = "e";
+        Y = "f";
+        Z = "g";
+        a0 = "h";
+        b0 = "i";
+        c0 = "j";
+        d0 = "k";
+        e0 = "l";
+        f0 = "m";
+        g0 = "n";
+        h0 = "o";
+        i0 = "p";
+        j0 = "q";
+        k0 = "r";
+        l0 = "s";
+        m0 = "t";
+        n0 = "u";
+        o0 = "v";
+        p0 = "w";
+        q0 = "x";
+        r0 = "y";
+        s0 = "z";
+        t0 = "10";
+        u0 = "11";
+        v0 = "12";
     }
 
-    public static void d(float[] fArr, int i, float f, float f2, float f3, float f4) {
-        int i2 = i << 3;
-        fArr[i2] = f;
-        fArr[i2 + 1] = f2;
-        fArr[i2 + 2] = f3;
-        fArr[i2 + 3] = f2;
-        fArr[i2 + 4] = f3;
-        fArr[i2 + 5] = f4;
-        fArr[i2 + 6] = f;
-        fArr[i2 + 7] = f4;
+    public a8c(z7c z7cVar) {
+        this.a = z7cVar.a;
+        this.b = z7cVar.b;
+        this.c = z7cVar.c;
+        this.d = z7cVar.d;
+        this.e = z7cVar.e;
+        this.f = z7cVar.f;
+        this.g = z7cVar.g;
+        this.h = z7cVar.h;
+        this.i = z7cVar.i;
+        this.j = z7cVar.j;
+        this.k = z7cVar.k;
+        this.l = z7cVar.l;
+        this.m = z7cVar.m;
+        this.n = z7cVar.n;
+        this.o = z7cVar.o;
+        this.p = z7cVar.p;
+        this.q = z7cVar.q;
+        this.s = z7cVar.s;
+        this.t = z7cVar.t;
+        this.r = z7cVar.r;
+        this.u = z7cVar.u;
+        this.v = z7cVar.v;
+        this.w = z7cVar.w;
+        this.x = z7cVar.x;
+        this.y = z7cVar.y;
+        this.A = z7cVar.z;
+        this.B = z7cVar.A;
+        this.z = z7cVar.B;
+        this.C = z7cVar.C;
+        this.D = z7cVar.D;
+        this.E = z7cVar.E;
+        this.F = z7cVar.F;
+        this.G = z7cVar.G;
+        this.H = os5.b(z7cVar.H);
+        this.I = ws5.q(z7cVar.I);
     }
 
-    public static void m(a8c a8cVar, String str, int i, int i2) {
-        String str2;
-        if ((i2 & 2) != 0) {
-            i = a8cVar.b;
-        }
-        if ((i2 & 4) != 0) {
-            str2 = "";
+    public static a8c b(Bundle bundle) {
+        boolean z;
+        y7c y7cVar;
+        te9 b;
+        ?? obj = new Object();
+        a8c a8cVar = J;
+        obj.a = bundle.getInt(P, a8cVar.a);
+        obj.b = bundle.getInt(Q, a8cVar.b);
+        obj.c = bundle.getInt(R, a8cVar.c);
+        obj.d = bundle.getInt(S, a8cVar.d);
+        obj.e = bundle.getInt(T, a8cVar.e);
+        obj.f = bundle.getInt(U, a8cVar.f);
+        obj.g = bundle.getInt(V, a8cVar.g);
+        obj.h = bundle.getInt(W, a8cVar.h);
+        obj.i = bundle.getInt(X, a8cVar.i);
+        int i = bundle.getInt(Y, a8cVar.j);
+        obj.j = i;
+        boolean z2 = true;
+        if (obj.i == Integer.MAX_VALUE && i == Integer.MAX_VALUE && bundle.getBoolean(q0, a8cVar.k)) {
+            z = true;
         } else {
-            str2 = "It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'";
+            z = false;
         }
-        a8cVar.l(i, str, str2);
-        throw null;
+        obj.k = z;
+        obj.l = bundle.getBoolean(Z, a8cVar.l);
+        String[] stringArray = bundle.getStringArray(a0);
+        String[] strArr = new String[0];
+        if (stringArray == null) {
+            stringArray = strArr;
+        }
+        obj.m = ks5.r(stringArray);
+        String[] stringArray2 = bundle.getStringArray(t0);
+        String[] strArr2 = new String[0];
+        if (stringArray2 == null) {
+            stringArray2 = strArr2;
+        }
+        obj.n = ks5.r(stringArray2);
+        String[] stringArray3 = bundle.getStringArray(p0);
+        String[] strArr3 = new String[0];
+        if (stringArray3 == null) {
+            stringArray3 = strArr3;
+        }
+        obj.o = ks5.r(stringArray3);
+        obj.p = bundle.getInt(i0, a8cVar.p);
+        String[] stringArray4 = bundle.getStringArray(K);
+        String[] strArr4 = new String[0];
+        if (stringArray4 == null) {
+            stringArray4 = strArr4;
+        }
+        obj.q = z7c.e(stringArray4);
+        String[] stringArray5 = bundle.getStringArray(u0);
+        String[] strArr5 = new String[0];
+        if (stringArray5 == null) {
+            stringArray5 = strArr5;
+        }
+        obj.r = ks5.r(stringArray5);
+        obj.s = bundle.getInt(L, a8cVar.s);
+        obj.t = bundle.getInt(b0, a8cVar.t);
+        obj.u = bundle.getInt(c0, a8cVar.u);
+        String[] stringArray6 = bundle.getStringArray(d0);
+        String[] strArr6 = new String[0];
+        if (stringArray6 == null) {
+            stringArray6 = strArr6;
+        }
+        obj.v = ks5.r(stringArray6);
+        Bundle bundle2 = bundle.getBundle(n0);
+        if (bundle2 != null) {
+            w02 w02Var = new w02();
+            String str = y7c.e;
+            y7c y7cVar2 = y7c.d;
+            w02Var.a = bundle2.getInt(str, y7cVar2.a);
+            w02Var.b = bundle2.getBoolean(y7c.f, y7cVar2.b);
+            w02Var.c = bundle2.getBoolean(y7c.g, y7cVar2.c);
+            y7cVar = new y7c(w02Var);
+        } else {
+            w02 w02Var2 = new w02();
+            y7c y7cVar3 = y7c.d;
+            w02Var2.a = bundle.getInt(k0, y7cVar3.a);
+            w02Var2.b = bundle.getBoolean(l0, y7cVar3.b);
+            w02Var2.c = bundle.getBoolean(m0, y7cVar3.c);
+            y7cVar = new y7c(w02Var2);
+        }
+        obj.w = y7cVar;
+        obj.x = bundle.getBoolean(s0, a8cVar.x);
+        String[] stringArray7 = bundle.getStringArray(M);
+        String[] strArr7 = new String[0];
+        if (stringArray7 == null) {
+            stringArray7 = strArr7;
+        }
+        obj.y = z7c.e(stringArray7);
+        obj.z = bundle.getInt(N, a8cVar.A);
+        obj.A = (obj.y.isEmpty() && obj.z == 0 && bundle.getBoolean(r0, a8cVar.B)) ? false : false;
+        obj.C = bundle.getInt(j0, a8cVar.C);
+        String[] stringArray8 = bundle.getStringArray(v0);
+        String[] strArr8 = new String[0];
+        if (stringArray8 == null) {
+            stringArray8 = strArr8;
+        }
+        obj.B = ks5.r(stringArray8);
+        obj.D = bundle.getBoolean(O, a8cVar.D);
+        obj.E = bundle.getBoolean(o0, a8cVar.E);
+        obj.F = bundle.getBoolean(e0, a8cVar.F);
+        obj.G = bundle.getBoolean(f0, a8cVar.G);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList(g0);
+        if (parcelableArrayList == null) {
+            b = te9.e;
+        } else {
+            b = d41.b(new o41((byte) 19), parcelableArrayList);
+        }
+        obj.H = new HashMap();
+        for (int i2 = 0; i2 < b.d; i2++) {
+            x7c x7cVar = (x7c) b.get(i2);
+            obj.H.put(x7cVar.a, x7cVar);
+        }
+        int[] intArray = bundle.getIntArray(h0);
+        int[] iArr = new int[0];
+        if (intArray == null) {
+            intArray = iArr;
+        }
+        obj.I = new HashSet();
+        for (int i3 : intArray) {
+            obj.I.add(Integer.valueOf(i3));
+        }
+        return new a8c(obj);
     }
 
-    public final int a(int i, CharSequence charSequence) {
-        int i2 = i + 4;
-        if (i2 >= charSequence.length()) {
-            this.b = i;
-            if (i2 < charSequence.length()) {
-                return a(this.b, charSequence);
-            }
-            m(this, "Unexpected EOF during unicode escape", 0, 6);
-            throw null;
-        }
-        ((StringBuilder) this.e).append((char) (o(i + 3, charSequence) + (o(i, charSequence) << 12) + (o(i + 1, charSequence) << 8) + (o(i + 2, charSequence) << 4)));
-        return i2;
+    public z7c a() {
+        ?? obj = new Object();
+        obj.d(this);
+        return obj;
     }
 
-    @Override
-    public final void b(c38 c38Var) {
-        ryb rybVar;
-        int i;
-        ryb rybVar2;
-        SparseArray sparseArray;
-        int i2;
-        ze1 ze1Var;
-        int i3;
-        jcc c0;
-        int i4;
-        int i5;
-        ryb rybVar3;
-        SparseArray sparseArray2 = (SparseArray) this.d;
-        SparseIntArray sparseIntArray = (SparseIntArray) this.e;
-        ze1 ze1Var2 = (ze1) this.c;
-        gcc gccVar = (gcc) this.f;
-        SparseArray sparseArray3 = gccVar.h;
-        SparseBooleanArray sparseBooleanArray = gccVar.i;
-        ld ldVar = gccVar.f;
-        List list = gccVar.c;
-        byte b = gccVar.a;
-        if (c38Var.A() == 2) {
-            if (b != 1 && b != 2 && gccVar.n != 1) {
-                rybVar = new ryb(((ryb) list.get(0)).d());
-                list.add(rybVar);
-            } else {
-                rybVar = (ryb) list.get(0);
-            }
-            if ((c38Var.A() & 128) != 0) {
-                c38Var.O(1);
-                int H = c38Var.H();
-                c38Var.O(3);
-                c38Var.k(0, 2, ze1Var2.b);
-                ze1Var2.l(0);
-                ze1Var2.n(3);
-                gccVar.t = ze1Var2.f(13);
-                c38Var.k(0, 2, ze1Var2.b);
-                ze1Var2.l(0);
-                ze1Var2.n(4);
-                c38Var.O(ze1Var2.f(12));
-                if (b == 2 && gccVar.r == null) {
-                    jcc c02 = ldVar.c0(21, new c39(21, null, 0, null, gic.b));
-                    gccVar.r = c02;
-                    if (c02 != null) {
-                        c02.c(rybVar, gccVar.m, new icc(H, 21, 8192));
-                    }
-                }
-                sparseArray2.clear();
-                sparseIntArray.clear();
-                int a = c38Var.a();
-                while (a > 0) {
-                    c38Var.k(0, 5, ze1Var2.b);
-                    ze1Var2.l(0);
-                    int f = ze1Var2.f(8);
-                    ze1Var2.n(3);
-                    int f2 = ze1Var2.f(13);
-                    ze1Var2.n(4);
-                    int f3 = ze1Var2.f(12);
-                    int i6 = c38Var.b;
-                    int i7 = i6 + f3;
-                    int i8 = -1;
-                    String str = null;
-                    ArrayList arrayList = null;
-                    int i9 = 0;
-                    int i10 = a;
-                    while (true) {
-                        if (c38Var.b < i7) {
-                            int A = c38Var.A();
-                            ze1Var = ze1Var2;
-                            int A2 = c38Var.b + c38Var.A();
-                            if (A2 > i7) {
-                                break;
-                            }
-                            SparseArray sparseArray4 = sparseArray3;
-                            if (A == 5) {
-                                long C = c38Var.C();
-                                if (C == 1094921523) {
-                                    i8 = 129;
-                                } else if (C == 1161904947) {
-                                    i8 = 135;
-                                } else {
-                                    if (C != 1094921524) {
-                                        if (C == 1212503619) {
-                                            i8 = 36;
-                                        }
-                                    }
-                                    i8 = 172;
-                                }
-                                i4 = A2;
-                                i5 = H;
-                                rybVar3 = rybVar;
-                            } else if (A == 106) {
-                                i4 = A2;
-                                i5 = H;
-                                rybVar3 = rybVar;
-                                i8 = 129;
-                            } else if (A == 122) {
-                                i5 = H;
-                                rybVar3 = rybVar;
-                                i8 = 135;
-                                i4 = A2;
-                            } else {
-                                if (A == 127) {
-                                    int A3 = c38Var.A();
-                                    if (A3 != 21) {
-                                        if (A3 == 14) {
-                                            i8 = 136;
-                                        } else if (A3 == 33) {
-                                            i8 = 139;
-                                        }
-                                    }
-                                    i8 = 172;
-                                } else if (A == 123) {
-                                    i8 = 138;
-                                } else if (A == 10) {
-                                    str = c38Var.y(3, StandardCharsets.UTF_8).trim();
-                                    i4 = A2;
-                                    i9 = c38Var.A();
-                                    i5 = H;
-                                    rybVar3 = rybVar;
-                                } else if (A == 89) {
-                                    ArrayList arrayList2 = new ArrayList();
-                                    while (c38Var.b < A2) {
-                                        String trim = c38Var.y(3, StandardCharsets.UTF_8).trim();
-                                        c38Var.A();
-                                        ryb rybVar4 = rybVar;
-                                        byte[] bArr = new byte[4];
-                                        c38Var.k(0, 4, bArr);
-                                        arrayList2.add(new hcc(trim, bArr));
-                                        rybVar = rybVar4;
-                                        A2 = A2;
-                                        H = H;
-                                    }
-                                    i4 = A2;
-                                    i5 = H;
-                                    rybVar3 = rybVar;
-                                    arrayList = arrayList2;
-                                    i8 = 89;
-                                } else {
-                                    i4 = A2;
-                                    i5 = H;
-                                    rybVar3 = rybVar;
-                                    if (A == 111) {
-                                        i8 = 257;
-                                    }
-                                }
-                                i4 = A2;
-                                i5 = H;
-                                rybVar3 = rybVar;
-                            }
-                            c38Var.O(i4 - c38Var.b);
-                            rybVar = rybVar3;
-                            ze1Var2 = ze1Var;
-                            sparseArray3 = sparseArray4;
-                            H = i5;
-                        } else {
-                            ze1Var = ze1Var2;
-                            break;
-                        }
-                    }
-                    SparseArray sparseArray5 = sparseArray3;
-                    int i11 = H;
-                    ryb rybVar5 = rybVar;
-                    c38Var.N(i7);
-                    c39 c39Var = new c39(i8, str, i9, arrayList, Arrays.copyOfRange(c38Var.a, i6, i7));
-                    if (f == 6 || f == 5) {
-                        f = i8;
-                    }
-                    int i12 = i10 - (f3 + 5);
-                    if (b == 2) {
-                        i3 = f;
-                    } else {
-                        i3 = f2;
-                    }
-                    if (!sparseBooleanArray.get(i3)) {
-                        if (b == 2 && f == 21) {
-                            c0 = gccVar.r;
-                        } else {
-                            c0 = ldVar.c0(f, c39Var);
-                        }
-                        if (b != 2 || f2 < sparseIntArray.get(i3, 8192)) {
-                            sparseIntArray.put(i3, f2);
-                            sparseArray2.put(i3, c0);
-                        }
-                    }
-                    a = i12;
-                    rybVar = rybVar5;
-                    ze1Var2 = ze1Var;
-                    sparseArray3 = sparseArray5;
-                    H = i11;
-                }
-                SparseArray sparseArray6 = sparseArray3;
-                int i13 = H;
-                ryb rybVar6 = rybVar;
-                int size = sparseIntArray.size();
-                int i14 = 0;
-                while (i14 < size) {
-                    int keyAt = sparseIntArray.keyAt(i14);
-                    int valueAt = sparseIntArray.valueAt(i14);
-                    sparseBooleanArray.put(keyAt, true);
-                    gccVar.j.put(valueAt, true);
-                    jcc jccVar = (jcc) sparseArray2.valueAt(i14);
-                    if (jccVar != null) {
-                        if (jccVar != gccVar.r) {
-                            i2 = i13;
-                            rybVar2 = rybVar6;
-                            jccVar.c(rybVar2, gccVar.m, new icc(i2, keyAt, 8192));
-                        } else {
-                            rybVar2 = rybVar6;
-                            i2 = i13;
-                        }
-                        sparseArray = sparseArray6;
-                        sparseArray.put(valueAt, jccVar);
-                    } else {
-                        rybVar2 = rybVar6;
-                        sparseArray = sparseArray6;
-                        i2 = i13;
-                    }
-                    i14++;
-                    sparseArray6 = sparseArray;
-                    i13 = i2;
-                    rybVar6 = rybVar2;
-                }
-                SparseArray sparseArray7 = sparseArray6;
-                if (b == 2) {
-                    if (!gccVar.o) {
-                        gccVar.m.B();
-                        gccVar.n = 0;
-                        gccVar.o = true;
-                        return;
-                    }
-                    return;
-                }
-                sparseArray7.remove(this.b);
-                if (b == 1) {
-                    i = 0;
-                } else {
-                    i = gccVar.n - 1;
-                }
-                gccVar.n = i;
-                if (i == 0) {
-                    gccVar.m.B();
-                    gccVar.o = true;
-                }
-            }
+    public Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(P, this.a);
+        bundle.putInt(Q, this.b);
+        bundle.putInt(R, this.c);
+        bundle.putInt(S, this.d);
+        bundle.putInt(T, this.e);
+        bundle.putInt(U, this.f);
+        bundle.putInt(V, this.g);
+        bundle.putInt(W, this.h);
+        bundle.putInt(X, this.i);
+        bundle.putInt(Y, this.j);
+        bundle.putBoolean(q0, this.k);
+        bundle.putBoolean(Z, this.l);
+        te9 te9Var = this.m;
+        bundle.putStringArray(a0, (String[]) te9Var.toArray(new String[0]));
+        bundle.putStringArray(p0, (String[]) this.o.toArray(new String[0]));
+        bundle.putStringArray(t0, (String[]) this.n.toArray(new String[0]));
+        bundle.putInt(i0, this.p);
+        bundle.putStringArray(K, (String[]) this.q.toArray(new String[0]));
+        bundle.putInt(L, this.s);
+        bundle.putInt(b0, this.t);
+        bundle.putInt(c0, this.u);
+        bundle.putStringArray(u0, (String[]) this.r.toArray(new String[0]));
+        bundle.putStringArray(d0, (String[]) this.v.toArray(new String[0]));
+        bundle.putBoolean(s0, this.x);
+        bundle.putStringArray(M, (String[]) this.y.toArray(new String[0]));
+        bundle.putInt(N, this.A);
+        bundle.putBoolean(r0, this.B);
+        bundle.putStringArray(v0, (String[]) this.z.toArray(new String[0]));
+        bundle.putInt(j0, this.C);
+        bundle.putBoolean(O, this.D);
+        y7c y7cVar = this.w;
+        bundle.putInt(k0, y7cVar.a);
+        boolean z = y7cVar.b;
+        bundle.putBoolean(l0, z);
+        boolean z2 = y7cVar.c;
+        bundle.putBoolean(m0, z2);
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(y7c.e, y7cVar.a);
+        bundle2.putBoolean(y7c.f, z);
+        bundle2.putBoolean(y7c.g, z2);
+        bundle.putBundle(n0, bundle2);
+        bundle.putBoolean(o0, this.E);
+        bundle.putBoolean(e0, this.F);
+        bundle.putBoolean(f0, this.G);
+        es5<x7c> values = this.H.values();
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(values.size());
+        for (x7c x7cVar : values) {
+            x7cVar.getClass();
+            Bundle bundle3 = new Bundle();
+            bundle3.putBundle(x7c.c, x7cVar.a.c());
+            bundle3.putIntArray(x7c.d, twe.e(x7cVar.b));
+            arrayList.add(bundle3);
         }
+        bundle.putParcelableArrayList(g0, arrayList);
+        bundle.putIntArray(h0, twe.e(this.I));
+        return bundle;
     }
 
-    public final boolean e() {
-        int i = this.b;
-        if (i == -1) {
+    public boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && getClass() == obj.getClass()) {
+                a8c a8cVar = (a8c) obj;
+                if (this.a == a8cVar.a && this.b == a8cVar.b && this.c == a8cVar.c && this.d == a8cVar.d && this.e == a8cVar.e && this.f == a8cVar.f && this.g == a8cVar.g && this.h == a8cVar.h && this.l == a8cVar.l && this.i == a8cVar.i && this.j == a8cVar.j && this.k == a8cVar.k && this.m.equals(a8cVar.m) && this.n.equals(a8cVar.n) && this.o.equals(a8cVar.o) && this.p == a8cVar.p && this.q.equals(a8cVar.q) && this.s == a8cVar.s && this.t == a8cVar.t && this.r.equals(a8cVar.r) && this.u == a8cVar.u && this.v.equals(a8cVar.v) && this.w.equals(a8cVar.w) && this.x == a8cVar.x && this.z.equals(a8cVar.z) && this.y.equals(a8cVar.y) && this.A == a8cVar.A && this.B == a8cVar.B && this.C == a8cVar.C && this.D == a8cVar.D && this.E == a8cVar.E && this.F == a8cVar.F && this.G == a8cVar.G && tze.b(this.H, a8cVar.H) && this.I.equals(a8cVar.I)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        String str = (String) this.f;
-        while (i < str.length()) {
-            char charAt = str.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                this.b = i;
-                if (charAt == ',' || charAt == ':' || charAt == ']' || charAt == '}') {
-                    return false;
-                }
-                return true;
-            }
-            i++;
-        }
-        this.b = i;
-        return false;
-    }
-
-    public final void f(int i, String str) {
-        String str2 = (String) this.f;
-        if (str2.length() - i >= str.length()) {
-            int length = str.length();
-            for (int i2 = 0; i2 < length; i2++) {
-                if (str.charAt(i2) != (str2.charAt(i + i2) | ' ')) {
-                    m(this, "Expected valid boolean literal prefix, but had '" + k() + '\'', 0, 6);
-                    throw null;
-                }
-            }
-            this.b = str.length() + i;
-            return;
-        }
-        m(this, "Unexpected end of boolean literal", 0, 6);
-        throw null;
-    }
-
-    public final String g() {
-        String str;
-        char c;
-        StringBuilder sb = (StringBuilder) this.e;
-        String str2 = (String) this.f;
-        h('\"');
-        int i = this.b;
-        int g = zib.g(str2, '\"', i, 4);
-        if (g != -1) {
-            int i2 = i;
-            while (i2 < g) {
-                if (str2.charAt(i2) == '\\') {
-                    int i3 = this.b;
-                    char charAt = str2.charAt(i2);
-                    boolean z = false;
-                    while (charAt != '\"') {
-                        if (charAt == '\\') {
-                            sb.append((CharSequence) str2, i3, i2);
-                            int r = r(i2 + 1);
-                            if (r != -1) {
-                                int i4 = r + 1;
-                                char charAt2 = str2.charAt(r);
-                                if (charAt2 == 'u') {
-                                    i4 = a(i4, str2);
-                                } else {
-                                    if (charAt2 < 'u') {
-                                        c = yk1.a[charAt2];
-                                    } else {
-                                        c = 0;
-                                    }
-                                    if (c != 0) {
-                                        sb.append(c);
-                                    } else {
-                                        m(this, "Invalid escaped char '" + charAt2 + '\'', 0, 6);
-                                        throw null;
-                                    }
-                                }
-                                i3 = r(i4);
-                                if (i3 == -1) {
-                                    m(this, "Unexpected EOF", i3, 4);
-                                    throw null;
-                                }
-                            } else {
-                                m(this, "Expected escape sequence to continue, got EOF", 0, 6);
-                                throw null;
-                            }
-                        } else {
-                            i2++;
-                            if (i2 >= str2.length()) {
-                                sb.append((CharSequence) str2, i3, i2);
-                                i3 = r(i2);
-                                if (i3 == -1) {
-                                    m(this, "Unexpected EOF", i3, 4);
-                                    throw null;
-                                }
-                            } else {
-                                continue;
-                                charAt = str2.charAt(i2);
-                            }
-                        }
-                        i2 = i3;
-                        z = true;
-                        charAt = str2.charAt(i2);
-                    }
-                    if (!z) {
-                        str = str2.subSequence(i3, i2).toString();
-                    } else {
-                        sb.append((CharSequence) str2, i3, i2);
-                        String sb2 = sb.toString();
-                        sb.setLength(0);
-                        str = sb2;
-                    }
-                    this.b = i2 + 1;
-                    return str;
-                }
-                i2++;
-            }
-            this.b = g + 1;
-            return str2.substring(i, g);
-        }
-        k();
-        n((byte) 1, false);
-        throw null;
-    }
-
-    public final void h(char c) {
-        int i = this.b;
-        if (i != -1) {
-            String str = (String) this.f;
-            while (i < str.length()) {
-                int i2 = i + 1;
-                char charAt = str.charAt(i);
-                if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                    this.b = i2;
-                    if (charAt == c) {
-                        return;
-                    }
-                    v(c);
-                    throw null;
-                }
-                i = i2;
-            }
-            this.b = -1;
-            v(c);
-            throw null;
-        }
-        v(c);
-        throw null;
-    }
-
-    public final long i() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a8c.i():long");
-    }
-
-    public final String j() {
-        String str = (String) this.d;
-        if (str != null) {
-            str.getClass();
-            this.d = null;
-            return str;
-        }
-        return g();
-    }
-
-    public final String k() {
-        String str;
-        StringBuilder sb = (StringBuilder) this.e;
-        String str2 = (String) this.f;
-        String str3 = (String) this.d;
-        if (str3 != null) {
-            str3.getClass();
-            this.d = null;
-            return str3;
-        }
-        int t = t();
-        if (t < str2.length() && t != -1) {
-            byte a = owd.a(str2.charAt(t));
-            if (a == 1) {
-                return j();
-            }
-            if (a == 0) {
-                boolean z = false;
-                while (owd.a(str2.charAt(t)) == 0) {
-                    t++;
-                    if (t >= str2.length()) {
-                        sb.append((CharSequence) str2, this.b, t);
-                        int r = r(t);
-                        if (r == -1) {
-                            this.b = t;
-                            sb.append((CharSequence) str2, 0, 0);
-                            String sb2 = sb.toString();
-                            sb.setLength(0);
-                            return sb2;
-                        }
-                        t = r;
-                        z = true;
-                    }
-                }
-                int i = this.b;
-                if (!z) {
-                    str = str2.subSequence(i, t).toString();
-                } else {
-                    sb.append((CharSequence) str2, i, t);
-                    String sb3 = sb.toString();
-                    sb.setLength(0);
-                    str = sb3;
-                }
-                this.b = t;
-                return str;
-            }
-            m(this, "Expected beginning of the string, but got " + str2.charAt(t), 0, 6);
-            throw null;
-        }
-        m(this, "EOF", t, 4);
-        throw null;
-    }
-
-    public final void l(int i, String str, String str2) {
-        String concat;
-        String str3;
-        str2.getClass();
-        if (str2.length() == 0) {
-            concat = "";
-        } else {
-            concat = "\n".concat(str2);
-        }
-        StringBuilder l = z00.l(str, " at path: ");
-        l.append(((wp) this.c).m());
-        l.append(concat);
-        String sb = l.toString();
-        ((String) this.f).getClass();
-        String str4 = sb + "\nJSON input: " + ((Object) hxe.b(i, str3));
-        if (i >= 0) {
-            str4 = "Unexpected JSON token at offset " + i + ": " + str4;
-        }
-        throw new IllegalArgumentException(str4);
-    }
-
-    public final void n(byte b, boolean z) {
-        String str;
-        int i;
-        String str2;
-        String str3 = (String) this.f;
-        if (b == 1) {
-            str = "quotation mark '\"'";
-        } else if (b == 2) {
-            str = "string escape sequence '\\'";
-        } else if (b == 4) {
-            str = "comma ','";
-        } else if (b == 5) {
-            str = "colon ':'";
-        } else if (b == 6) {
-            str = "start of the object '{'";
-        } else if (b == 7) {
-            str = "end of the object '}'";
-        } else if (b == 8) {
-            str = "start of the array '['";
-        } else if (b == 9) {
-            str = "end of the array ']'";
-        } else if (b == 10) {
-            str = "end of the input";
-        } else if (b == Byte.MAX_VALUE) {
-            str = "invalid token";
-        } else {
-            str = "valid token";
-        }
-        int i2 = this.b;
-        if (z) {
-            i = i2 - 1;
-        } else {
-            i = i2;
-        }
-        if (i2 != str3.length() && i >= 0) {
-            str2 = String.valueOf(str3.charAt(i));
-        } else {
-            str2 = "EOF";
-        }
-        m(this, z00.j("Expected ", str, ", but had '", str2, "' instead"), i, 4);
-        throw null;
-    }
-
-    public final int o(int i, CharSequence charSequence) {
-        char charAt = charSequence.charAt(i);
-        if ('0' <= charAt && charAt < ':') {
-            return charAt - '0';
-        }
-        if ('a' <= charAt && charAt < 'g') {
-            return charAt - 'W';
-        }
-        if ('A' <= charAt && charAt < 'G') {
-            return charAt - '7';
-        }
-        m(this, "Invalid toHexChar char '" + charAt + "' in unicode escape", 0, 6);
-        throw null;
-    }
-
-    public final boolean p(a8c a8cVar, int i) {
-        if (Objects.equals(((zf9[]) this.c)[i], ((zf9[]) a8cVar.c)[i]) && Objects.equals(((f94[]) this.d)[i], ((f94[]) a8cVar.d)[i])) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean q(int i) {
-        if (((zf9[]) this.c)[i] != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int r(int i) {
-        if (i < ((String) this.f).length()) {
-            return i;
-        }
-        return -1;
-    }
-
-    public final void s(int i, int i2) {
-        int[] iArr = (int[]) this.f;
-        int i3 = i << 2;
-        iArr[i3] = i2;
-        iArr[i3 + 1] = i2;
-        iArr[i3 + 2] = i2;
-        iArr[i3 + 3] = i2;
-    }
-
-    public final int t() {
-        char charAt;
-        int i = this.b;
-        if (i == -1) {
-            return i;
-        }
-        String str = (String) this.f;
-        while (i < str.length() && ((charAt = str.charAt(i)) == ' ' || charAt == '\n' || charAt == '\r' || charAt == '\t')) {
-            i++;
-        }
-        this.b = i;
-        return i;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                StringBuilder sb = new StringBuilder(200);
-                sb.append("<<\n mode: ");
-                sb.append((uk7) this.c);
-                sb.append("\n ecLevel: ");
-                sb.append((t64) this.d);
-                sb.append("\n version: ");
-                sb.append((xjc) this.e);
-                sb.append("\n maskPattern: ");
-                sb.append(this.b);
-                if (((qk0) this.f) == null) {
-                    sb.append("\n matrix: null\n");
-                } else {
-                    sb.append("\n matrix:\n");
-                    sb.append((qk0) this.f);
-                }
-                sb.append(">>\n");
-                return sb.toString();
-            case 3:
-                return "JsonReader(source='" + ((Object) ((String) this.f)) + "', currentPosition=" + this.b + ')';
-            default:
-                return super.toString();
-        }
-    }
-
-    public final boolean u() {
-        int t = t();
-        String str = (String) this.f;
-        if (t >= str.length() || t == -1 || str.charAt(t) != ',') {
-            return false;
-        }
-        this.b++;
         return true;
     }
 
-    public final void v(char c) {
-        int i = this.b;
-        if (i > 0 && c == '\"') {
-            try {
-                this.b = i - 1;
-                String k = k();
-                this.b = i;
-                if (ov5.a(k, "null")) {
-                    l(this.b - 1, "Expected string literal but 'null' literal was found", "Use 'coerceInputValues = true' in 'Json {}' builder to coerce nulls if property has a default value.");
-                    throw null;
-                }
-            } catch (Throwable th) {
-                this.b = i;
-                throw th;
-            }
-        }
-        n(owd.a(c), true);
-        throw null;
-    }
-
-    public final void w(int i) {
-        job[] jobVarArr;
-        int[] iArr = (int[]) this.e;
-        if (iArr[i] != 0) {
-            return;
-        }
-        iArr[i] = 1;
-        for (job jobVar : ((job[][]) this.d)[i]) {
-            w(jobVar.a.b);
-            int i2 = this.b;
-            this.b = i2 - 1;
-            ((job[]) this.c)[i2] = jobVar;
-        }
-        iArr[i] = 2;
-    }
-
-    @Override
-    public final void c(ryb rybVar, ga4 ga4Var, icc iccVar) {
-    }
-
-    public a8c(int i) {
-        this.a = (byte) 1;
-        this.b = i;
-        int i2 = i << 3;
-        this.c = new float[i2];
-        this.d = new float[i2];
-        this.e = new short[i * 6];
-        this.f = new int[i << 2];
-        for (short s = 0; s < i; s = (short) (s + 1)) {
-            int i3 = s * 6;
-            int i4 = s << 2;
-            short[] sArr = (short[]) this.e;
-            short s2 = (short) i4;
-            sArr[i3] = s2;
-            sArr[i3 + 1] = (short) (i4 + 1);
-            short s3 = (short) (i4 + 2);
-            sArr[i3 + 2] = s3;
-            sArr[i3 + 3] = s3;
-            sArr[i3 + 4] = (short) (i4 + 3);
-            sArr[i3 + 5] = s2;
-        }
-    }
-
-    public a8c(zf9[] zf9VarArr, f94[] f94VarArr, c8c c8cVar, ix4 ix4Var) {
-        this.a = (byte) 0;
-        v2f.f(zf9VarArr.length == f94VarArr.length);
-        this.c = zf9VarArr;
-        this.d = (f94[]) f94VarArr.clone();
-        this.e = c8cVar;
-        this.f = ix4Var;
-        this.b = zf9VarArr.length;
-    }
-
-    public a8c(String str) {
-        this.a = (byte) 3;
-        str.getClass();
-        wp wpVar = new wp((byte) 6, false);
-        wpVar.c = new Object[8];
-        int[] iArr = new int[8];
-        for (int i = 0; i < 8; i++) {
-            iArr[i] = -1;
-        }
-        wpVar.d = iArr;
-        wpVar.b = -1;
-        this.c = wpVar;
-        this.e = new StringBuilder();
-        this.f = str;
-    }
-
-    public a8c(gcc gccVar, int i) {
-        this.a = (byte) 5;
-        this.f = gccVar;
-        this.c = new ze1(5, new byte[5]);
-        this.d = new SparseArray();
-        this.e = new SparseIntArray();
-        this.b = i;
-    }
-
-    public a8c() {
-        this.a = (byte) 2;
+    public int hashCode() {
+        int hashCode = this.m.hashCode();
+        int hashCode2 = this.n.hashCode();
+        int hashCode3 = this.o.hashCode();
+        int hashCode4 = this.q.hashCode();
+        int hashCode5 = this.r.hashCode();
+        int hashCode6 = this.v.hashCode();
+        int hashCode7 = this.w.hashCode();
+        int hashCode8 = this.y.hashCode();
+        int hashCode9 = this.z.hashCode();
+        int hashCode10 = this.H.hashCode();
+        return this.I.hashCode() + ((hashCode10 + ((((((((((((hashCode9 + ((((((hashCode8 + ((((hashCode7 + ((hashCode6 + ((((hashCode5 + ((((((hashCode4 + ((((hashCode3 + ((hashCode2 + ((hashCode + ((((((((((((((((((((((((this.a + 31) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + (this.l ? 1 : 0)) * 31) + this.i) * 31) + this.j) * 31) + (this.k ? 1 : 0)) * 31)) * 31)) * 31)) * 31) + this.p) * 31)) * 31) + this.s) * 31) + this.t) * 31)) * 31) + this.u) * 31)) * 31)) * 31) + (this.x ? 1 : 0)) * 31)) * 31) + this.A) * 31) + (this.B ? 1 : 0)) * 31)) * 31) + this.C) * 31) + (this.D ? 1 : 0)) * 31) + (this.E ? 1 : 0)) * 31) + (this.F ? 1 : 0)) * 31) + (this.G ? 1 : 0)) * 31)) * 31);
     }
 }

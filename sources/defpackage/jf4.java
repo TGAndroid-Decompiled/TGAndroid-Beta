@@ -1,17 +1,17 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.TLRPC;
 public final class jf4 implements Runnable {
     public final byte a;
-    public final pf4 b;
-    public final TL_ephemeral.TL_sendMessage c;
+    public final rf4 b;
+    public final TLRPC.TL_messages_sendMultiMedia c;
     public final Object[] d;
 
-    public jf4(pf4 pf4Var, TL_ephemeral.TL_sendMessage tL_sendMessage, Object[] objArr, byte b) {
+    public jf4(rf4 rf4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
         this.a = b;
-        this.b = pf4Var;
-        this.c = tL_sendMessage;
+        this.b = rf4Var;
+        this.c = tL_messages_sendMultiMedia;
         this.d = objArr;
     }
 
@@ -19,14 +19,14 @@ public final class jf4 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object[] objArr = this.d;
-        pf4 pf4Var = this.b;
+        rf4 rf4Var = this.b;
         switch (b) {
             case 0:
                 boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                pf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (oca) objArr[4], booleanValue);
+                rf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (pca) objArr[4], booleanValue);
                 return;
             default:
-                pf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (oca) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                rf4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (pca) objArr[4], ((Boolean) objArr[5]).booleanValue());
                 return;
         }
     }

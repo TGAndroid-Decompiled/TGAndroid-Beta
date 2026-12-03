@@ -14,34 +14,34 @@ import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
-public final class qve extends m35 {
+public final class qve extends o35 {
     public final ExecutorService F;
-    public final ed4 G;
-    public final ed4 H;
-    public final ed4 I;
-    public final ed4 J;
-    public final ed4 K;
-    public final ed4 L;
-    public final ed4 M;
-    public final ed4 N;
-    public final ed4 O;
-    public final ed4 P;
+    public final fd4 G;
+    public final fd4 H;
+    public final fd4 I;
+    public final fd4 J;
+    public final fd4 K;
+    public final fd4 L;
+    public final fd4 M;
+    public final fd4 N;
+    public final fd4 O;
+    public final fd4 P;
     public final axe Q;
 
-    public qve(yf4 yf4Var, t35 t35Var, u35 u35Var, Context context, Looper looper) {
-        super(14, yf4Var, t35Var, u35Var, context, looper);
+    public qve(ag4 ag4Var, v35 v35Var, w35 w35Var, Context context, Looper looper) {
+        super(14, ag4Var, v35Var, w35Var, context, looper);
         ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
         axe a = axe.a(context);
-        this.G = new ed4((byte) 1);
-        this.H = new ed4((byte) 1);
-        this.I = new ed4((byte) 1);
-        this.J = new ed4((byte) 1);
-        this.K = new ed4((byte) 1);
-        this.L = new ed4((byte) 1);
-        this.M = new ed4((byte) 1);
-        this.N = new ed4((byte) 1);
-        this.O = new ed4((byte) 1);
-        this.P = new ed4((byte) 1);
+        this.G = new fd4((byte) 1);
+        this.H = new fd4((byte) 1);
+        this.I = new fd4((byte) 1);
+        this.J = new fd4((byte) 1);
+        this.K = new fd4((byte) 1);
+        this.L = new fd4((byte) 1);
+        this.M = new fd4((byte) 1);
+        this.N = new fd4((byte) 1);
+        this.O = new fd4((byte) 1);
+        this.P = new fd4((byte) 1);
         u2f.h(unconfigurableExecutorService);
         this.F = unconfigurableExecutorService;
         this.Q = a;
@@ -56,7 +56,7 @@ public final class qve extends m35 {
     }
 
     @Override
-    public final void a(dh0 dh0Var) {
+    public final void a(eh0 eh0Var) {
         int i;
         and andVar = this.k;
         AtomicInteger atomicInteger = this.C;
@@ -76,19 +76,19 @@ public final class qve extends m35 {
                         intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
                     }
                     PendingIntent activity = PendingIntent.getActivity(context, 0, intent, oyd.a);
-                    u2f.i(dh0Var, "Connection progress callbacks cannot be null.");
-                    this.o = dh0Var;
+                    u2f.i(eh0Var, "Connection progress callbacks cannot be null.");
+                    this.o = eh0Var;
                     andVar.sendMessage(andVar.obtainMessage(3, atomicInteger.get(), 6, activity));
                     return;
                 }
             } catch (PackageManager.NameNotFoundException unused) {
-                u2f.i(dh0Var, "Connection progress callbacks cannot be null.");
-                this.o = dh0Var;
+                u2f.i(eh0Var, "Connection progress callbacks cannot be null.");
+                this.o = eh0Var;
                 andVar.sendMessage(andVar.obtainMessage(3, atomicInteger.get(), 16, null));
                 return;
             }
         }
-        super.a(dh0Var);
+        super.a(eh0Var);
     }
 
     @Override
@@ -104,7 +104,7 @@ public final class qve extends m35 {
     }
 
     @Override
-    public final ab4[] f() {
+    public final bb4[] f() {
         return hqd.a;
     }
 

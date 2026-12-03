@@ -1,306 +1,181 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
-public final class ov extends FrameLayout implements ks3, xrb {
-    public int E;
-    public boolean F;
-    public int G;
-    public boolean H;
-    public TLRPC.PhotoSize I;
-    public String J;
-    public TLRPC.PhotoSize K;
-    public String L;
-    public TLRPC.Photo M;
-    public final int N;
-    public TL_iv.pageBlockPhoto O;
-    public TLObject P;
-    public TL_iv.PageBlock Q;
-    public boolean R;
-    public k87 S;
-    public Drawable T;
-    public boolean U;
-    public final rm5 a;
-    public final px b;
-    public nw c;
-    public nw d;
-    public final ImageReceiver e;
-    public final RadialProgress2 f;
-    public final qu h;
-    public final byte n;
-    public boolean r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+public final class ov extends View implements yrb, qw {
+    public final tm5 a;
+    public final qx b;
+    public ow c;
+    public int d;
+    public int e;
+    public TL_iv.pageBlockParagraph f;
 
-    public ov(Context context, rm5 rm5Var, px pxVar, int i) {
-        super(context);
-        this.a = rm5Var;
-        this.b = pxVar;
-        setWillNotDraw(false);
-        this.e = new ImageReceiver(this);
-        qu quVar = new qu(context, rm5Var, pxVar, 1);
-        this.h = quVar;
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
-        this.f = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        this.N = ms3.q(((o) rm5Var).Y).k();
-        addView(quVar, sye.c(-2.0f, -1));
-        this.n = i;
-    }
-
-    private int getIconForCurrentState() {
-        int i = this.G;
-        if (i == 0) {
-            return 2;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        return 4;
+    public ov(Activity activity, tm5 tm5Var, qx qxVar) {
+        super(activity);
+        this.a = tm5Var;
+        this.b = qxVar;
     }
 
     @Override
-    public final void B(boolean z) {
-        b(false);
+    public int getBoundLeft() {
+        ow owVar = this.c;
+        if (owVar == null) {
+            return -1;
+        }
+        int i = owVar.s;
+        return op8.h(this.a, 18.0f, owVar.m() + i);
     }
 
     @Override
-    public final void O(String str) {
-        this.f.o(true, 1.0f);
-        b(true);
-    }
-
-    public final void a(TL_iv.pageBlockPhoto pageblockphoto, TLObject tLObject, boolean z, boolean z2) {
-        this.Q = null;
-        this.O = pageblockphoto;
-        this.P = tLObject;
-        this.R = z;
-        this.r = z2;
-        this.h.setVisibility(4);
-        if (!TextUtils.isEmpty(this.O.url)) {
-            this.T = getResources().getDrawable(2131232199);
+    public int getBoundRight() {
+        ow owVar = this.c;
+        if (owVar == null) {
+            return -1;
         }
-        TL_iv.pageBlockPhoto pageblockphoto2 = this.O;
-        if (pageblockphoto2 != null) {
-            TLRPC.Photo d = ox.d(pageblockphoto2.photo_id, this.P);
-            if (d != null) {
-                this.I = pe4.x(d.sizes, ol.Z0(false), false, null, false);
-            } else {
-                this.I = null;
-            }
-        } else {
-            this.I = null;
-        }
-        b(false);
-        requestLayout();
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        int i = ((o) this.a).Y;
-        String s = pe4.s(null, this.I);
-        pe4.H(i);
-        File L = pe4.L(this.I, null, true, true);
-        pe4.H(i);
-        File L2 = pe4.L(this.I, null, false, true);
-        if (!L.exists() && (L2 == null || !L2.exists())) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        boolean isEmpty = TextUtils.isEmpty(s);
-        RadialProgress2 radialProgress2 = this.f;
-        if (isEmpty) {
-            radialProgress2.setIcon(4, false, false);
-            return;
-        }
-        if (z2) {
-            ms3.q(i).v(this);
-            this.G = -1;
-            radialProgress2.setIcon(getIconForCurrentState(), false, z);
-        } else {
-            ms3.q(i).a(s, null, this);
-            float f = 0.0f;
-            if (!this.U && !pe4.H(i).U(s)) {
-                this.G = 0;
-            } else {
-                this.G = 1;
-                Float s2 = br5.z().s(s);
-                if (s2 != null) {
-                    f = s2.floatValue();
-                }
-            }
-            radialProgress2.setIcon(getIconForCurrentState(), true, z);
-            radialProgress2.o(false, f);
-        }
-        invalidate();
-    }
-
-    public View getChannelCell() {
-        return this.h;
-    }
-
-    public TL_iv.pageBlockPhoto getCurrentBlock() {
-        return this.O;
-    }
-
-    public TLObject getCurrentPage() {
-        return this.P;
-    }
-
-    public ImageReceiver getImageView() {
-        return this.e;
+        int i = owVar.s;
+        return op8.C(this.a, 18.0f, owVar.n() + i);
     }
 
     @Override
-    public int getObserverTag() {
-        return this.N;
+    public int getLastLineBoundRight() {
+        ow owVar = this.c;
+        if (owVar == null) {
+            return -1;
+        }
+        int i = owVar.s;
+        return op8.C(this.a, 18.0f, owVar.o() + i);
     }
 
-    @Override
-    public final void h(long j, long j2) {
-        this.f.o(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-        if (this.G != 1) {
-            b(true);
-        }
+    public int getMinWidth() {
+        return op8.a(this);
     }
 
     @Override
     public final void k(ArrayList arrayList) {
-        nw nwVar = this.c;
-        if (nwVar != null) {
-            arrayList.add(nwVar);
-        }
-        nw nwVar2 = this.d;
-        if (nwVar2 != null) {
-            arrayList.add(nwVar2);
+        ow owVar = this.c;
+        if (owVar != null) {
+            arrayList.add(owVar);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.e.I();
-        b(false);
-        nw nwVar = this.c;
-        if (nwVar != null) {
-            nwVar.k(this);
-        }
-        nw nwVar2 = this.d;
-        if (nwVar2 != null) {
-            nwVar2.k(this);
+        ow owVar = this.c;
+        if (owVar != null) {
+            owVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.e.K();
-        ms3.q(((o) this.a).Y).v(this);
-        nw nwVar = this.c;
-        if (nwVar != null) {
-            nwVar.h(this);
-        }
-        nw nwVar2 = this.d;
-        if (nwVar2 != null) {
-            nwVar2.h(this);
+        ow owVar = this.c;
+        if (owVar != null) {
+            owVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.O == null) {
+        if (this.f == null) {
             return;
         }
-        ImageReceiver imageReceiver = this.e;
-        if (imageReceiver.B() && imageReceiver.i1 == 1.0f) {
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), o.q1);
+        ow owVar = this.c;
+        tm5 tm5Var = this.a;
+        if (owVar != null) {
+            canvas.save();
+            canvas.translate(this.d, this.e);
+            o.s(tm5Var, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
         }
-        imageReceiver.h(canvas2, null);
-        if (imageReceiver.R0) {
-            this.f.draw(canvas2);
-        }
-        if (!TextUtils.isEmpty(this.O.url) && !(this.M instanceof h4d)) {
-            int measuredWidth = getMeasuredWidth() - ol.M(35.0f);
-            int M = (int) (imageReceiver.M0 + ol.M(11.0f));
-            this.T.setBounds(measuredWidth, M, ol.M(24.0f) + measuredWidth, ol.M(24.0f) + M);
-            this.T.draw(canvas2);
-        }
-        nw nwVar = this.c;
-        rm5 rm5Var = this.a;
-        int i = 0;
-        if (nwVar != null) {
-            canvas2.save();
-            canvas2.translate(this.s, this.w);
-            o.s(rm5Var, canvas2, this, 0);
-            this.c.d(canvas2, this);
-            canvas2.restore();
-            i = 1;
-        }
-        if (this.d != null) {
-            canvas2.save();
-            canvas2.translate(this.s, this.w + this.x);
-            o.s(rm5Var, canvas2, this, i);
-            this.d.d(canvas2, this);
-            canvas2.restore();
-        }
-        o.r(canvas2, rm5Var, this.O, getMeasuredHeight());
+        o.r(canvas, tm5Var, this.f, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(of6.M0(2131753933, null));
-        if (this.c != null) {
-            sb.append(", ");
-            sb.append(this.c.d.getText());
+        ow owVar = this.c;
+        if (owVar == null) {
+            return;
         }
-        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setText(o.g(this.a, this.b, owVar));
     }
 
     @Override
-    public final void onMeasure(int r30, int r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ov.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ov.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setParentBlock(TL_iv.PageBlock pageBlock) {
-        TL_iv.pageBlockChannel pageblockchannel;
-        this.Q = pageBlock;
-        px pxVar = this.b;
-        if (pxVar != null && (pageblockchannel = pxVar.G) != null && (pageBlock instanceof TL_iv.pageBlockCover)) {
-            qu quVar = this.h;
-            quVar.setBlock(pageblockchannel);
-            quVar.setVisibility(0);
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        Layout.Alignment alignment;
+        int C;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockParagraph pageblockparagraph = this.f;
+        if (pageblockparagraph != null) {
+            int i4 = pageblockparagraph.level;
+            tm5 tm5Var = this.a;
+            i3 = 0;
+            if (i4 == 0) {
+                tm5Var.getClass();
+                this.e = pl.M(8.0f);
+                tm5Var.getClass();
+                this.d = pl.M(18.0f);
+            } else {
+                this.e = 0;
+                tm5Var.getClass();
+                this.d = pl.M((this.f.level * 14) + 18);
+            }
+            if (this.f.text instanceof TL_iv.textMath) {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            } else {
+                qx qxVar = this.b;
+                if (qxVar != null && qxVar.H) {
+                    alignment = g6b.a();
+                } else {
+                    alignment = Layout.Alignment.ALIGN_NORMAL;
+                }
+            }
+            Layout.Alignment alignment2 = alignment;
+            TL_iv.RichText richText = this.f.text;
+            tm5 tm5Var2 = this.a;
+            ow n = o.n(tm5Var2, this, null, richText, op8.h(tm5Var2, 18.0f, size) - this.d, this.e, this.f, alignment2, 0, this.b);
+            this.c = n;
+            if (n != null) {
+                int height = n.d.getHeight();
+                if (this.f.level > 0) {
+                    C = op8.C(tm5Var, 8.0f, height);
+                } else {
+                    C = op8.C(tm5Var, 16.0f, height);
+                }
+                i3 = C;
+                ow owVar = this.c;
+                owVar.s = this.d;
+                owVar.w = this.e;
+            }
+        } else {
+            i3 = 1;
         }
+        setMeasuredDimension(size, i3);
     }
 
     @Override
-    public final void m(long j, long j2) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void setBlock(TL_iv.pageBlockParagraph pageblockparagraph) {
+        this.f = pageblockparagraph;
+        requestLayout();
     }
 }

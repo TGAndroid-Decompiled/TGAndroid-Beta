@@ -1,87 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.l;
-public final class mo1 implements Runnable {
-    public final byte a = 0;
-    public final bw1 b;
-    public final boolean c;
-    public final long d;
+import org.telegram.ui.ActionBar.e;
+public final class mo1 implements qic {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final Long d;
+    public final Object e;
 
-    public mo1(bw1 bw1Var, long j, boolean z) {
-        this.b = bw1Var;
-        this.d = j;
-        this.c = z;
+    public mo1(Object obj, long j, long j2, Long l, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = j;
+        this.c = j2;
+        this.d = l;
     }
 
     @Override
-    public final void run() {
-        long j;
-        long j2;
+    public final void a(Object obj) {
+        int i;
         byte b = this.a;
-        long j3 = this.d;
-        boolean z = this.c;
-        bw1 bw1Var = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                bw1Var.p9(j3, z);
+                ((cw1) obj2).S9(this.b, this.c, this.d, (Boolean) obj);
                 return;
             default:
-                ns1 ns1Var = bw1Var.a0;
-                if (ns1Var != null) {
-                    MediaController y = MediaController.y();
-                    if (!ns1Var.N2 && !ns1Var.u3 && y.H() && !y.I() && y.h1 == ns1Var.v3) {
-                        ns1Var.d1 = false;
-                        by1 by1Var = ns1Var.c1;
-                        if (by1Var != null) {
-                            by1Var.j(h02.a, false);
-                        }
-                        ns1Var.x4 = true;
-                        ns1Var.u3 = true;
-                        zz1 zz1Var = ns1Var.O3;
-                        if (zz1Var != null) {
-                            zz1Var.z0(1);
-                        }
-                        ns1Var.D2(0, true);
-                        if (z) {
-                            ns1Var.P = true;
-                            l lVar = ns1Var.D2;
-                            if (lVar != null) {
-                                lVar.E.f(1, true, false);
-                            }
-                            gw6 d0 = gw6.d0(ns1Var.R);
-                            long j4 = ns1Var.F3;
-                            bw1 bw1Var2 = ns1Var.E3;
-                            if (bw1Var2 != null && bw1Var2.x4) {
-                                j2 = bw1Var2.c();
-                            } else {
-                                j2 = 0;
-                            }
-                            d0.h2(j4, j2, true);
-                        }
-                        if (j3 > 0) {
-                            j = System.currentTimeMillis() - j3;
-                        } else {
-                            j = y.l1;
-                        }
-                        ns1Var.X1 = j;
-                        f02 f02Var = ns1Var.Z0;
-                        if (f02Var != null) {
-                            f02Var.a(j);
-                        }
-                        ns1Var.j5 = true;
-                        ns1Var.o2();
-                        return;
-                    }
-                    return;
+                Boolean bool = (Boolean) obj;
+                i = ((e) ((qr1) obj2).b).currentAccount;
+                boolean z = false;
+                c3b v = c3b.v(i, false);
+                if (this.d.longValue() > 0 && bool.booleanValue()) {
+                    z = true;
                 }
+                v.h0(this.b, this.c, z, true);
                 return;
         }
-    }
-
-    public mo1(bw1 bw1Var, boolean z, long j) {
-        this.b = bw1Var;
-        this.c = z;
-        this.d = j;
     }
 }

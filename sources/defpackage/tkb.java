@@ -1,25 +1,43 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface tkb {
-    boolean a();
+import android.content.Context;
+import android.view.MotionEvent;
+public final class tkb extends mc9 {
+    public boolean f3;
+    public boolean g3;
+    public final wkb h3;
 
-    void d(TextWatcher textWatcher);
+    public tkb(wkb wkbVar, Context context) {
+        super(context, null);
+        this.h3 = wkbVar;
+    }
 
-    EditTextBoldCursor getEditField();
+    @Override
+    public final void o0(int i) {
+        boolean canScrollHorizontally = canScrollHorizontally(-1);
+        boolean canScrollHorizontally2 = canScrollHorizontally(1);
+        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
+            return;
+        }
+        beb bebVar = this.h3.d;
+        if (bebVar != null) {
+            bebVar.invalidate();
+        }
+        this.f3 = canScrollHorizontally;
+        this.g3 = canScrollHorizontally2;
+    }
 
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        ny2 previewDelegate;
+        py2 e = py2.e();
+        wkb wkbVar = this.h3;
+        tkb tkbVar = wkbVar.e;
+        previewDelegate = wkbVar.getPreviewDelegate();
+        boolean h = e.h(motionEvent, tkbVar, previewDelegate, this.o2);
+        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
+            return false;
+        }
+        return true;
+    }
 }

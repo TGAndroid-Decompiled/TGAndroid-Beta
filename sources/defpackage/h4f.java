@@ -32,7 +32,7 @@ public final class h4f extends LinkedHashMap {
         } else if (!(obj instanceof ize)) {
             return obj.hashCode();
         } else {
-            g7d.b();
+            h7d.b();
             return 0;
         }
     }
@@ -41,7 +41,7 @@ public final class h4f extends LinkedHashMap {
         if (this.a) {
             return;
         }
-        g7d.b();
+        h7d.b();
     }
 
     @Override

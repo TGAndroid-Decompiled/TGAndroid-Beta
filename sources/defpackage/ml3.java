@@ -1,10 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ml3 extends TLRPC.Dialog {
-    public final byte a;
+import java.util.ArrayList;
+public interface ml3 {
+    boolean F();
 
-    public ml3(int i) {
-        this.a = i;
-    }
+    boolean r(sl3 sl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar);
+
+    boolean t(sl3 sl3Var);
 }

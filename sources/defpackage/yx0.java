@@ -1,51 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class yx0 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class yx0 implements Runnable {
     public final byte a;
-    public final ky0 b;
+    public final ly0 b;
 
-    public yx0(ky0 ky0Var, byte b) {
+    public yx0(ly0 ly0Var, byte b) {
         this.a = b;
-        this.b = ky0Var;
+        this.b = ly0Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        ky0 ky0Var = this.b;
+        ly0 ly0Var = this.b;
         switch (b) {
             case 0:
-                ky0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                by0 by0Var = ky0Var.c;
-                if (by0Var != null) {
-                    by0Var.invalidate();
-                    return;
-                }
+                cy0 cy0Var = ly0Var.c;
+                pl.D2(cy0Var);
+                ly0Var.f1.getLayoutContainer().addView(cy0Var);
                 return;
             case 1:
-                ky0Var.b0();
+                ly0Var.dismiss();
                 return;
             case 2:
-                ky0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                by0 by0Var2 = ky0Var.c;
-                if (by0Var2 != null) {
-                    by0Var2.invalidate();
+                try {
+                    ly0Var.E();
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 3:
+                ly0Var.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
                     return;
                 }
                 return;
-            case 3:
-                ky0Var.b0();
-                return;
             case 4:
-                ky0Var.b0();
-                return;
-            case 5:
-                ky0Var.b0();
+                ly0Var.dismiss();
+                es7.f(ygc.t0).k(191, new Object[0]);
+                pl.f3(new sk6((byte) 18), 220L);
                 return;
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ky0Var.s0(ky0Var.X.intValue(), intValue, intValue);
+                ly0Var.b0 = true;
+                ly0Var.c0 = true;
                 return;
         }
     }

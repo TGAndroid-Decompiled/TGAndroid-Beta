@@ -1,20 +1,20 @@
 package defpackage;
-public final class xra extends xy2 {
-    public yn7 a;
-    public boolean b;
+public final class xra extends yy2 {
+    public Object a;
+    public zn7 b;
     public Object c;
-    public final zra d;
+    public final asa d;
     public int e;
 
-    public xra(zra zraVar, wy2 wy2Var) {
-        super(wy2Var);
-        this.d = zraVar;
+    public xra(asa asaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = asaVar;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, this);
+        return this.d.c(null, this);
     }
 }

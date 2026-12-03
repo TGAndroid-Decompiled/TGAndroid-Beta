@@ -1,15 +1,24 @@
 package defpackage;
+public final class y5d extends d6 {
+    public final a6d a;
 
-import android.webkit.JavascriptInterface;
-public final class y5d {
-    public final z5d a;
-
-    public y5d(z5d z5dVar) {
-        this.a = z5dVar;
+    public y5d(a6d a6dVar) {
+        this.a = a6dVar;
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        ol.d3(new pzc(this, str, (byte) 15));
+    @Override
+    public final void b(int i) {
+        a6d a6dVar = this.a;
+        u87 u87Var = a6dVar.n;
+        if (i == -1) {
+            a6dVar.finishFragment();
+        } else if (i == 1) {
+            if (u87Var != null) {
+                u87Var.k.with_my_score = false;
+                a6dVar.showDialog(zja.B0(a6dVar.getParentActivity(), u87Var, null, false, a6dVar.h));
+            }
+        } else if (i == 2) {
+            a6d.a0(a6dVar.d, u87Var, a6dVar.getParentActivity(), a6dVar.r, a6dVar.e);
+        }
     }
 }

@@ -1,161 +1,56 @@
 package defpackage;
-
-import java.util.Arrays;
 public final class tv7 {
-    public transient Object[] a;
-    public transient int[] b;
-    public transient int c;
-    public transient int[] d;
-    public transient long[] e;
-    public transient float f;
-    public transient int g;
+    public final Object a;
+    public int b;
+    public final uv7 c;
 
-    public final void a(int i) {
-        if (i > this.e.length) {
-            f(i);
-        }
-        if (i >= this.g) {
-            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
-        }
+    public tv7(uv7 uv7Var, int i) {
+        this.c = uv7Var;
+        this.a = uv7Var.a[i];
+        this.b = i;
     }
 
-    public final int b(Object obj) {
-        int c = c(obj);
-        if (c == -1) {
+    public final int a() {
+        int i = this.b;
+        Object obj = this.a;
+        uv7 uv7Var = this.c;
+        if (i == -1 || i >= uv7Var.c || !n1f.a(obj, uv7Var.a[i])) {
+            this.b = uv7Var.c(obj);
+        }
+        int i2 = this.b;
+        if (i2 == -1) {
             return 0;
         }
-        return this.b[c];
+        return uv7Var.b[i2];
     }
 
-    public final int c(Object obj) {
-        int b = yue.b(obj);
-        int[] iArr = this.d;
-        int i = iArr[(iArr.length - 1) & b];
-        while (i != -1) {
-            long j = this.e[i];
-            if (((int) (j >>> 32)) == b && n1f.a(obj, this.a[i])) {
-                return i;
+    public final boolean equals(Object obj) {
+        if (obj instanceof tv7) {
+            tv7 tv7Var = (tv7) obj;
+            if (a() == tv7Var.a() && n1f.a(this.a, tv7Var.a)) {
+                return true;
             }
-            i = (int) j;
         }
-        return -1;
+        return false;
     }
 
-    public final void d(int i) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
+    public final int hashCode() {
+        int hashCode;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
         } else {
-            z = false;
+            hashCode = obj.hashCode();
         }
-        v2f.e("Initial capacity must be non-negative", z);
-        int max = Math.max(i, 2);
-        int highestOneBit = Integer.highestOneBit(max);
-        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
-            highestOneBit = 1073741824;
-        }
-        int[] iArr = new int[highestOneBit];
-        Arrays.fill(iArr, -1);
-        this.d = iArr;
-        this.f = 1.0f;
-        this.a = new Object[i];
-        this.b = new int[i];
-        long[] jArr = new long[i];
-        Arrays.fill(jArr, -1L);
-        this.e = jArr;
-        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
+        return hashCode ^ a();
     }
 
-    public final void e(int i, Object obj) {
-        long j;
-        if (i > 0) {
-            long[] jArr = this.e;
-            Object[] objArr = this.a;
-            int[] iArr = this.b;
-            int b = yue.b(obj);
-            int[] iArr2 = this.d;
-            int length = (iArr2.length - 1) & b;
-            int i2 = this.c;
-            int i3 = iArr2[length];
-            if (i3 == -1) {
-                iArr2[length] = i2;
-                j = 4294967295L;
-            } else {
-                while (true) {
-                    long j2 = jArr[i3];
-                    j = 4294967295L;
-                    if (((int) (j2 >>> 32)) == b && n1f.a(obj, objArr[i3])) {
-                        int i4 = iArr[i3];
-                        iArr[i3] = i;
-                        return;
-                    }
-                    int i5 = (int) j2;
-                    if (i5 == -1) {
-                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
-                        break;
-                    }
-                    i3 = i5;
-                }
-            }
-            int i6 = Integer.MAX_VALUE;
-            if (i2 != Integer.MAX_VALUE) {
-                int i7 = i2 + 1;
-                int length2 = this.e.length;
-                if (i7 > length2) {
-                    int max = Math.max(1, length2 >>> 1) + length2;
-                    if (max >= 0) {
-                        i6 = max;
-                    }
-                    if (i6 != length2) {
-                        f(i6);
-                    }
-                }
-                this.e[i2] = (b << 32) | j;
-                this.a[i2] = obj;
-                this.b[i2] = i;
-                this.c = i7;
-                if (i2 >= this.g) {
-                    g(this.d.length << 1);
-                    return;
-                }
-                return;
-            }
-            jnb.g("Cannot contain more than Integer.MAX_VALUE elements!");
-            return;
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int a = a();
+        if (a == 1) {
+            return valueOf;
         }
-        nf6.i(cn9.k(i, "count must be positive but was: "));
-    }
-
-    public final void f(int i) {
-        this.a = Arrays.copyOf(this.a, i);
-        this.b = Arrays.copyOf(this.b, i);
-        long[] jArr = this.e;
-        int length = jArr.length;
-        long[] copyOf = Arrays.copyOf(jArr, i);
-        if (i > length) {
-            Arrays.fill(copyOf, length, i, -1L);
-        }
-        this.e = copyOf;
-    }
-
-    public final void g(int i) {
-        if (this.d.length >= 1073741824) {
-            this.g = Integer.MAX_VALUE;
-            return;
-        }
-        int i2 = ((int) (i * this.f)) + 1;
-        int[] iArr = new int[i];
-        Arrays.fill(iArr, -1);
-        long[] jArr = this.e;
-        int i3 = i - 1;
-        for (int i4 = 0; i4 < this.c; i4++) {
-            int i5 = (int) (jArr[i4] >>> 32);
-            int i6 = i5 & i3;
-            int i7 = iArr[i6];
-            iArr[i6] = i4;
-            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
-        }
-        this.g = i2;
-        this.d = iArr;
+        return valueOf + " x " + a;
     }
 }

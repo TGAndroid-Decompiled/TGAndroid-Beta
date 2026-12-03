@@ -1,30 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yg2 implements df2 {
-    public final TLObject a;
-    public final rh2 b;
+import java.util.Comparator;
+public final class yg2 implements Comparator {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public yg2(rh2 rh2Var, TLObject tLObject) {
-        this.b = rh2Var;
-        this.a = tLObject;
+    public yg2(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
-        }
+    public final int compare(java.lang.Object r17, java.lang.Object r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yg2.compare(java.lang.Object, java.lang.Object):int");
     }
 }

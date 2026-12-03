@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.HashMap;
-public final class gkd implements p54 {
+public final class gkd implements q54 {
     public final byte a;
     public final HashMap b;
     public final HashMap c;
@@ -25,21 +25,21 @@ public final class gkd implements p54 {
     }
 
     @Override
-    public final p54 a(Class cls, wv7 wv7Var) {
+    public final q54 a(Class cls, xv7 xv7Var) {
         byte b = this.a;
         HashMap hashMap = this.c;
         HashMap hashMap2 = this.b;
         switch (b) {
             case 0:
-                hashMap2.put(cls, wv7Var);
+                hashMap2.put(cls, xv7Var);
                 hashMap.remove(cls);
                 return this;
             case 1:
-                hashMap2.put(cls, wv7Var);
+                hashMap2.put(cls, xv7Var);
                 hashMap.remove(cls);
                 return this;
             default:
-                hashMap2.put(cls, wv7Var);
+                hashMap2.put(cls, xv7Var);
                 hashMap.remove(cls);
                 return this;
         }

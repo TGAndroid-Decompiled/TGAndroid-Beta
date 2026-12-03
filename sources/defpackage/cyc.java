@@ -1,18 +1,50 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.SurfaceTexture;
 import android.view.MotionEvent;
-public final class cyc extends wn3 {
-    public final eyc M;
+public final class cyc extends bw4 {
+    public final fyc j0;
 
-    public cyc(eyc eycVar, Context context) {
-        super(context);
-        this.M = eycVar;
+    public cyc(fyc fycVar, Context context) {
+        super(context, 1, 4);
+        this.j0 = fycVar;
+    }
+
+    @Override
+    public final void h() {
+        fyc fycVar = this.j0;
+        if (fycVar.e == this) {
+            fycVar.h();
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.E = round;
+        this.y = round;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
+        }
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.M.y && super.onTouchEvent(motionEvent)) {
+        if (!this.j0.y && super.onTouchEvent(motionEvent)) {
             return true;
         }
         return false;

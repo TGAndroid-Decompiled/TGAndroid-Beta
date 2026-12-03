@@ -1,52 +1,26 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class cp implements Runnable {
-    public final byte a;
-    public final np b;
+import java.lang.ref.WeakReference;
+public abstract class cp {
+    public static final int a = -100;
+    public static final et b = new et(0);
+    public static final Object c = new Object();
 
-    public cp(np npVar, byte b) {
-        this.a = b;
-        this.b = npVar;
-    }
-
-    @Override
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        np npVar = this.b;
-        switch (b) {
-            case 0:
-                if ((npVar.j0 & 1) != 0) {
-                    npVar.j(0);
+    public static void b(op opVar) {
+        synchronized (c) {
+            et etVar = b;
+            etVar.getClass();
+            zs zsVar = new zs(etVar);
+            while (zsVar.hasNext()) {
+                cp cpVar = (cp) ((WeakReference) zsVar.next()).get();
+                if (cpVar == opVar || cpVar == null) {
+                    zsVar.remove();
                 }
-                if ((npVar.j0 & 4096) != 0) {
-                    npVar.j(108);
-                }
-                npVar.i0 = false;
-                npVar.j0 = 0;
-                return;
-            default:
-                npVar.F.showAtLocation(npVar.E, 55, 0, 0);
-                apc apcVar = npVar.H;
-                if (apcVar != null) {
-                    apcVar.b();
-                }
-                if (npVar.J && (viewGroup = npVar.K) != null) {
-                    WeakHashMap weakHashMap = jnc.a;
-                    if (viewGroup.isLaidOut()) {
-                        npVar.E.setAlpha(0.0f);
-                        apc a = jnc.a(npVar.E);
-                        a.a(1.0f);
-                        npVar.H = a;
-                        a.d(new dp(this, (byte) 0));
-                        return;
-                    }
-                }
-                npVar.E.setAlpha(1.0f);
-                npVar.E.setVisibility(0);
-                return;
+            }
         }
     }
+
+    public abstract void a();
+
+    public abstract boolean c(int i);
 }

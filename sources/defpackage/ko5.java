@@ -1,17 +1,11 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class ko5 extends ActionBarLayout {
-    public final m0 z1;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+public interface ko5 extends IInterface {
+    void C(go5 go5Var);
 
-    public ko5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
-    }
+    void F(go5 go5Var);
 
-    @Override
-    public final ky0 getBottomSheet() {
-        return ((ky0[]) this.z1.b)[0];
-    }
+    PlaybackStateCompat h();
 }

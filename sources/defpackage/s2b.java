@@ -1,462 +1,347 @@
 package defpackage;
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class s2b implements t2b {
+public final class s2b {
     public final int a;
     public final long b;
-    public int d;
-    public Boolean h;
-    public boolean i;
+    public boolean c;
+    public boolean d;
+    public t2b g;
     public boolean j;
-    public String k;
-    public int n;
-    public boolean o;
-    public ArrayList q;
-    public boolean c = false;
-    public boolean e = true;
-    public boolean f = false;
-    public int g = 783;
-    public final ArrayList l = new ArrayList();
-    public int m = -1;
-    public long p = 0;
+    public boolean k;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final HashMap h = new HashMap();
+    public int i = -1;
 
-    public s2b(int i, long j, boolean z) {
+    public s2b(int i, long j) {
         this.a = i;
         this.b = j;
-        if (z) {
-            a();
-        }
+        i();
     }
 
-    @Override
-    public final void a() {
-        boolean z;
-        TL_stars.getSavedStarGifts getsavedstargifts;
-        if (!this.i && !this.j) {
-            if (this.k == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.i = true;
-            int i = (this.p > 0L ? 1 : (this.p == 0L ? 0 : -1));
-            int i2 = 30;
-            String str = "";
-            int i3 = this.a;
-            if (i != 0) {
-                TL_stars.getCraftStarGifts getcraftstargifts = new TL_stars.getCraftStarGifts();
-                getcraftstargifts.gift_id = this.p;
-                if (!z) {
-                    str = this.k;
-                }
-                getcraftstargifts.offset = str;
-                if (z) {
-                    i2 = 15;
-                }
-                getcraftstargifts.limit = i2;
-                getsavedstargifts = getcraftstargifts;
-            } else {
-                TL_stars.getSavedStarGifts getsavedstargifts2 = new TL_stars.getSavedStarGifts();
-                getsavedstargifts2.sort_by_value = !this.e;
-                getsavedstargifts2.exclude_unupgradable = !TLObject.hasFlag(this.g, 2);
-                getsavedstargifts2.exclude_upgradable = !TLObject.hasFlag(this.g, 4);
-                getsavedstargifts2.exclude_unlimited = !TLObject.hasFlag(this.g, 1);
-                getsavedstargifts2.exclude_unique = !TLObject.hasFlag(this.g, 8);
-                getsavedstargifts2.exclude_saved = !TLObject.hasFlag(this.g, 256);
-                getsavedstargifts2.exclude_unsaved = !TLObject.hasFlag(this.g, 512);
-                getsavedstargifts2.peer_color_available = this.f;
-                long j = this.b;
-                if (j == 0) {
-                    getsavedstargifts2.peer = new TLRPC.TL_inputPeerSelf();
-                } else {
-                    getsavedstargifts2.peer = yg7.s1(i3).j1(j);
-                }
-                if (!z) {
-                    str = this.k;
-                }
-                getsavedstargifts2.offset = str;
-                if (z) {
-                    i2 = Math.max(yg7.s1(i3).l4.T1.f(), 15);
-                }
-                getsavedstargifts2.limit = i2;
-                getsavedstargifts = getsavedstargifts2;
-                if (this.c) {
-                    getsavedstargifts2.flags |= 64;
-                    getsavedstargifts2.collection_id = this.d;
-                    getsavedstargifts = getsavedstargifts2;
-                }
-            }
-            int sendRequest = ConnectionsManager.getInstance(i3).sendRequest(getsavedstargifts, new wj1(this, r2, z, (byte) 13));
-            this.m = sendRequest;
-            int[] iArr = {sendRequest};
+    public final void a(int i, ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
         }
+        t2b e = e(i);
+        int i2 = 0;
+        long j = this.b;
+        int i3 = this.a;
+        if (e != null) {
+            e.l.addAll(0, arrayList);
+            e.n = arrayList.size() + e.n;
+            es7.f(i3).k(es7.H3, Long.valueOf(j), e);
+            o(i);
+        }
+        TL_stars.updateStarGiftCollection updatestargiftcollection = new TL_stars.updateStarGiftCollection();
+        updatestargiftcollection.peer = ah7.s1(i3).j1(j);
+        updatestargiftcollection.collection_id = i;
+        updatestargiftcollection.flags |= 4;
+        int size = arrayList.size();
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+            m(savedStarGift, i, true);
+            if (savedStarGift.msg_id > 0) {
+                TL_stars.TL_inputSavedStarGiftUser tL_inputSavedStarGiftUser = new TL_stars.TL_inputSavedStarGiftUser();
+                tL_inputSavedStarGiftUser.msg_id = savedStarGift.msg_id;
+                updatestargiftcollection.add_stargift.add(tL_inputSavedStarGiftUser);
+            } else if (savedStarGift.saved_id != 0) {
+                TL_stars.TL_inputSavedStarGiftChat tL_inputSavedStarGiftChat = new TL_stars.TL_inputSavedStarGiftChat();
+                tL_inputSavedStarGiftChat.peer = ah7.s1(i3).j1(j);
+                tL_inputSavedStarGiftChat.saved_id = savedStarGift.saved_id;
+                updatestargiftcollection.add_stargift.add(tL_inputSavedStarGiftChat);
+            } else {
+                ve4.l("can't convert gift to inputgift to add into the collection");
+            }
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(updatestargiftcollection, new q2b(this, (byte) 1));
     }
 
-    @Override
-    public final int b(int i) {
-        if (!p0b.B1(this.a, this.b)) {
-            return -1;
+    public final void b(qic qicVar, String str) {
+        if (this.k) {
+            return;
         }
-        int i2 = i + 1;
+        this.k = true;
+        TL_stars.TL_starGiftCollection tL_starGiftCollection = new TL_stars.TL_starGiftCollection();
+        tL_starGiftCollection.collection_id = -1;
+        tL_starGiftCollection.title = str;
+        this.e.add(tL_starGiftCollection);
+        j();
+        int i = this.a;
+        long j = this.b;
+        t2b t2bVar = new t2b(i, j, false);
+        t2bVar.c = true;
+        t2bVar.d = -1;
+        t2bVar.n = 0;
+        t2bVar.j = true;
+        this.h.put(-1, t2bVar);
+        TL_stars.createStarGiftCollection createstargiftcollection = new TL_stars.createStarGiftCollection();
+        createstargiftcollection.peer = ah7.s1(i).j1(j);
+        createstargiftcollection.title = str;
+        ConnectionsManager.getInstance(i).sendRequest(createstargiftcollection, new zu0(this, tL_starGiftCollection, t2bVar, qicVar, (byte) 23));
+    }
+
+    public final TL_stars.TL_starGiftCollection c(int i) {
+        int i2 = 0;
         while (true) {
-            ArrayList arrayList = this.l;
+            ArrayList arrayList = this.e;
             if (i2 < arrayList.size()) {
-                if (((TL_stars.SavedStarGift) arrayList.get(i2)).can_upgrade) {
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) arrayList.get(i2);
+                if (i == tL_starGiftCollection.collection_id) {
+                    return tL_starGiftCollection;
+                }
+                i2++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final ArrayList d() {
+        if (h()) {
+            return this.e;
+        }
+        return this.f;
+    }
+
+    public final t2b e(int i) {
+        return (t2b) this.h.get(Integer.valueOf(i));
+    }
+
+    public final int f(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (i == ((TL_stars.TL_starGiftCollection) arrayList.get(i2)).collection_id) {
                     return i2;
                 }
                 i2++;
             } else {
-                for (int i3 = i - 1; i3 >= 0; i3--) {
-                    if (((TL_stars.SavedStarGift) arrayList.get(i3)).can_upgrade) {
-                        return i3;
-                    }
-                }
                 return -1;
             }
         }
     }
 
-    @Override
-    public final int c() {
-        return this.n;
-    }
-
-    @Override
-    public final void d() {
-        ds7.f(this.a).k(ds7.H3, Long.valueOf(this.b), this);
-    }
-
-    @Override
-    public final int e() {
-        return this.l.size();
-    }
-
-    public final void f() {
-        if (this.m != -1) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.m, true);
-            this.m = -1;
+    public final void g() {
+        if (this.i != -1) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.i, true);
+            this.i = -1;
         }
-        this.i = false;
-    }
-
-    public final void g(int i, boolean z) {
-        int i2;
-        if ((i & 15) != 0) {
-            i2 = 15;
-        } else if ((i & 768) != 0) {
-            i2 = 768;
-        } else {
-            i2 = 0;
-        }
-        int i3 = this.g;
-        int i4 = ((~i2) & i3) | i;
-        if (i3 != i4) {
-            this.g = i4;
-            if (z) {
-                k(true);
-            }
+        this.c = false;
+        this.d = false;
+        if (this.j) {
+            i();
         }
     }
 
-    @Override
-    public final Object get(int i) {
+    public final boolean h() {
+        long j = this.b;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.a;
         if (i >= 0) {
-            ArrayList arrayList = this.l;
-            if (i < arrayList.size()) {
-                return arrayList.get(i);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final TL_stars.InputSavedStarGift h(TL_stars.SavedStarGift savedStarGift) {
-        if (savedStarGift == null) {
-            return null;
-        }
-        if ((savedStarGift.flags & 8) != 0) {
-            TL_stars.TL_inputSavedStarGiftUser tL_inputSavedStarGiftUser = new TL_stars.TL_inputSavedStarGiftUser();
-            tL_inputSavedStarGiftUser.msg_id = savedStarGift.msg_id;
-            return tL_inputSavedStarGiftUser;
-        }
-        TL_stars.TL_inputSavedStarGiftChat tL_inputSavedStarGiftChat = new TL_stars.TL_inputSavedStarGiftChat();
-        tL_inputSavedStarGiftChat.peer = yg7.s1(this.a).j1(this.b);
-        tL_inputSavedStarGiftChat.saved_id = savedStarGift.saved_id;
-        return tL_inputSavedStarGiftChat;
-    }
-
-    public final ArrayList i() {
-        ArrayList arrayList = new ArrayList();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.l;
-            if (i < arrayList2.size()) {
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList2.get(i);
-                if (savedStarGift.pinned_to_top && !savedStarGift.unsaved) {
-                    arrayList.add(savedStarGift);
-                }
-                i++;
-            } else {
-                return arrayList;
-            }
-        }
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        return this.l.indexOf(obj);
-    }
-
-    public final boolean j(String str) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.l;
-            if (i >= arrayList.size()) {
+            if (i != 0 && j != ygc.h(i2).e()) {
                 return false;
             }
-            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(i);
-            if (savedStarGift != null) {
-                TL_stars.StarGift starGift = savedStarGift.gift;
-                if ((starGift instanceof TL_stars.TL_starGiftUnique) && TextUtils.equals(starGift.slug, str)) {
-                    return true;
-                }
-            }
-            i++;
+            return true;
         }
+        return oe2.w(5, ah7.s1(i2).M0(Long.valueOf(-j)));
     }
 
-    public final void k(boolean z) {
-        if (this.m != -1) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.m, true);
-            this.m = -1;
-        }
-        this.i = false;
-        this.l.clear();
-        this.k = null;
-        this.j = false;
-        if (!z && !this.o) {
-            return;
-        }
-        a();
-    }
-
-    public final void l(ArrayList arrayList, TL_stars.StarGift starGift) {
-        boolean isEmpty = arrayList.isEmpty();
-        int i = this.a;
-        if (!isEmpty) {
+    public final void i() {
+        if (!this.c && !this.d) {
+            this.c = true;
+            TL_stars.getStarGiftCollections getstargiftcollections = new TL_stars.getStarGiftCollections();
+            int i = this.a;
+            getstargiftcollections.peer = ah7.s1(i).j1(this.b);
+            ArrayList arrayList = this.e;
             int size = arrayList.size();
-            boolean z = false;
+            long j = 0;
             int i2 = 0;
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                TL_stars.StarGift starGift2 = (TL_stars.StarGift) obj;
-                int i3 = 0;
-                while (true) {
-                    ArrayList arrayList2 = this.l;
-                    if (i3 < arrayList2.size()) {
-                        TL_stars.StarGift starGift3 = ((TL_stars.SavedStarGift) arrayList2.get(i3)).gift;
-                        if (starGift3 != null && starGift3.id == starGift2.id) {
-                            arrayList2.remove(i3);
-                            this.n = Math.max(0, this.n - 1);
-                            z = true;
-                            break;
-                        }
-                        i3++;
-                    } else {
-                        break;
-                    }
-                }
+                j = iw6.r(j, ((TL_stars.TL_starGiftCollection) obj).hash);
             }
-            if (z) {
-                ds7.f(i).k(ds7.H3, Long.valueOf(this.b), this);
-            }
-        }
-        if (starGift != null) {
-            TL_stars.getSavedStarGift getsavedstargift = new TL_stars.getSavedStarGift();
-            TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
-            tL_inputSavedStarGiftSlug.slug = starGift.slug;
-            getsavedstargift.stargift.add(tL_inputSavedStarGiftSlug);
-            ConnectionsManager.getInstance(i).sendRequest(getsavedstargift, new hv9(this, (byte) 4));
+            getstargiftcollections.hash = j;
+            this.i = ConnectionsManager.getInstance(i).sendRequest(getstargiftcollections, new q2b(this, (byte) 0));
         }
     }
 
-    public final boolean m(TL_stars.SavedStarGift savedStarGift) {
+    public final void j() {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
         int i = 0;
         while (true) {
-            ArrayList arrayList = this.l;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (b3b.h((TL_stars.SavedStarGift) arrayList.get(i), savedStarGift)) {
-                arrayList.remove(i);
-                this.n = Math.max(0, this.n - 1);
-                ds7.f(this.a).k(ds7.H3, Long.valueOf(this.b), this);
-                return true;
-            }
-            i++;
-        }
-    }
-
-    public final void n(int i, int i2) {
-        ArrayList arrayList = this.l;
-        int j = Utilities.j(i, arrayList.size() - 1, 0);
-        if (j >= 0 && j < arrayList.size()) {
-            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.remove(j);
-            int j2 = Utilities.j(i2, arrayList.size() - 1, 0);
-            if (j2 >= 0 && j2 < arrayList.size()) {
-                arrayList.add(j2, savedStarGift);
-            }
-        }
-    }
-
-    public final void o(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        ArrayList arrayList = this.l;
-        int size = arrayList.size();
-        boolean z = false;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-            TL_stars.StarGift starGift = savedStarGift.gift;
-            if ((starGift instanceof TL_stars.TL_starGiftUnique) && starGift != tL_starGiftUnique && TextUtils.equals(((TL_stars.TL_starGiftUnique) starGift).slug, tL_starGiftUnique.slug)) {
-                savedStarGift.gift = tL_starGiftUnique;
-                z = true;
-            }
-        }
-        if (z) {
-            d();
-        }
-    }
-
-    public final void p() {
-        boolean z = this.c;
-        int i = 0;
-        long j = this.b;
-        int i2 = this.a;
-        if (z) {
-            TL_stars.updateStarGiftCollection updatestargiftcollection = new TL_stars.updateStarGiftCollection();
-            updatestargiftcollection.peer = yg7.s1(i2).j1(j);
-            updatestargiftcollection.collection_id = this.d;
-            updatestargiftcollection.flags |= 8;
-            ArrayList arrayList = this.l;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) arrayList2.get(i);
+                if (tL_starGiftCollection.gifts_count > 0) {
+                    arrayList.add(tL_starGiftCollection);
+                }
                 i++;
-                updatestargiftcollection.order.add(h((TL_stars.SavedStarGift) obj));
+            } else {
+                return;
             }
-            ConnectionsManager.getInstance(i2).sendRequest(updatestargiftcollection, null, 64);
+        }
+    }
+
+    public final void k(int i, TL_stars.SavedStarGift savedStarGift) {
+        char c;
+        boolean z;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(savedStarGift);
+        if (arrayList.isEmpty()) {
             return;
         }
-        TL_stars.toggleStarGiftsPinnedToTop togglestargiftspinnedtotop = new TL_stars.toggleStarGiftsPinnedToTop();
-        togglestargiftspinnedtotop.peer = yg7.s1(i2).j1(j);
-        ArrayList i3 = i();
-        int size2 = i3.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = i3.get(i4);
-            i4++;
-            togglestargiftspinnedtotop.stargift.add(h((TL_stars.SavedStarGift) obj2));
-        }
-        ConnectionsManager.getInstance(i2).sendRequest(togglestargiftspinnedtotop, new ng2((byte) 0), 64);
-    }
-
-    public final boolean q(TL_stars.SavedStarGift savedStarGift, boolean z, boolean z2) {
-        boolean z3;
-        ArrayList arrayList;
-        if (savedStarGift != null) {
-            ArrayList i = i();
-            boolean contains = i.contains(savedStarGift);
-            int i2 = this.a;
-            if (contains) {
-                if (!z) {
-                    i.remove(savedStarGift);
-                    z3 = false;
-                    savedStarGift.pinned_to_top = z;
-                    arrayList = this.l;
-                    arrayList.removeAll(i);
-                    if (this.e && !this.c) {
-                        Collections.sort(arrayList, new xsa((byte) 2));
+        t2b e = e(i);
+        char c2 = 1;
+        boolean z2 = false;
+        if (e != null) {
+            ArrayList arrayList2 = e.l;
+            if (!arrayList2.isEmpty()) {
+                int i2 = 0;
+                while (i2 < arrayList2.size()) {
+                    TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) arrayList2.get(i2);
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= arrayList.size()) {
+                            break;
+                        } else if (c3b.h(savedStarGift2, (TL_stars.SavedStarGift) arrayList.get(i3))) {
+                            arrayList2.remove(i2);
+                            e.n = Math.max(0, e.n - 1);
+                            i2--;
+                            break;
+                        } else {
+                            i3++;
+                        }
                     }
-                    arrayList.addAll(0, i);
-                    ds7.f(i2).k(ds7.H3, Long.valueOf(this.b), this);
-                    p();
-                    return z3;
+                    i2++;
                 }
-            } else if (z) {
-                if (i.size() + 1 > yg7.s1(i2).l4.T1.f()) {
-                    if (!z2) {
-                        return true;
-                    }
-                    while (i.size() > 0 && i.size() + 1 > yg7.s1(i2).l4.T1.f()) {
-                        ((TL_stars.SavedStarGift) ig4.l(1, i)).pinned_to_top = false;
-                    }
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                i.add(savedStarGift);
-                savedStarGift.pinned_to_top = z;
-                arrayList = this.l;
-                arrayList.removeAll(i);
-                if (this.e) {
-                    Collections.sort(arrayList, new xsa((byte) 2));
-                }
-                arrayList.addAll(0, i);
-                ds7.f(i2).k(ds7.H3, Long.valueOf(this.b), this);
-                p();
-                return z3;
             }
         }
-        return false;
+        o(i);
+        TL_stars.updateStarGiftCollection updatestargiftcollection = new TL_stars.updateStarGiftCollection();
+        int i4 = this.a;
+        ah7 s1 = ah7.s1(i4);
+        long j = this.b;
+        updatestargiftcollection.peer = s1.j1(j);
+        updatestargiftcollection.collection_id = i;
+        updatestargiftcollection.flags |= 2;
+        int size = arrayList.size();
+        int i5 = 0;
+        while (i5 < size) {
+            Object obj = arrayList.get(i5);
+            i5++;
+            TL_stars.SavedStarGift savedStarGift3 = (TL_stars.SavedStarGift) obj;
+            m(savedStarGift3, i, z2);
+            if (savedStarGift3.msg_id > 0) {
+                TL_stars.TL_inputSavedStarGiftUser tL_inputSavedStarGiftUser = new TL_stars.TL_inputSavedStarGiftUser();
+                tL_inputSavedStarGiftUser.msg_id = savedStarGift3.msg_id;
+                updatestargiftcollection.delete_stargift.add(tL_inputSavedStarGiftUser);
+                c = c2;
+                z = z2;
+            } else if (savedStarGift3.saved_id != 0) {
+                TL_stars.TL_inputSavedStarGiftChat tL_inputSavedStarGiftChat = new TL_stars.TL_inputSavedStarGiftChat();
+                tL_inputSavedStarGiftChat.peer = ah7.s1(i4).j1(j);
+                c = c2;
+                z = z2;
+                tL_inputSavedStarGiftChat.saved_id = savedStarGift3.saved_id;
+                updatestargiftcollection.delete_stargift.add(tL_inputSavedStarGiftChat);
+            } else {
+                c = c2;
+                z = z2;
+                ve4.l("can't convert gift to inputgift to add into the collection");
+            }
+            c2 = c;
+            z2 = z;
+        }
+        updatestargiftcollection.delete_stargift.size();
+        ConnectionsManager.getInstance(i4).sendRequest(updatestargiftcollection, new q2b(this, (byte) 2));
+        es7 f = es7.f(i4);
+        Object[] objArr = new Object[2];
+        objArr[z2 ? 1 : 0] = Long.valueOf(j);
+        objArr[c2] = e;
+        f.k(es7.H3, objArr);
     }
 
-    public final void r(TL_stars.SavedStarGift savedStarGift, int i, boolean z) {
-        ArrayList arrayList = this.l;
-        int size = arrayList.size();
+    public final void l(ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        ArrayList arrayList2 = this.e;
+        int size = arrayList2.size();
+        int i = 0;
         int i2 = 0;
         while (i2 < size) {
-            Object obj = arrayList.get(i2);
+            Object obj = arrayList2.get(i2);
             i2++;
-            TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj;
-            if (b3b.h(savedStarGift2, savedStarGift)) {
-                ArrayList<Integer> arrayList2 = savedStarGift2.collection_id;
-                if (z) {
-                    if (!arrayList2.contains(Integer.valueOf(i))) {
-                        savedStarGift2.collection_id.add(Integer.valueOf(i));
-                    }
-                } else {
-                    arrayList2.remove(Integer.valueOf(i));
-                }
+            TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+            hashMap.put(Integer.valueOf(tL_starGiftCollection.collection_id), tL_starGiftCollection);
+        }
+        ArrayList arrayList3 = new ArrayList();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj2;
+            num.getClass();
+            TL_stars.TL_starGiftCollection tL_starGiftCollection2 = (TL_stars.TL_starGiftCollection) hashMap.get(num);
+            if (tL_starGiftCollection2 != null) {
+                arrayList3.add(tL_starGiftCollection2);
             }
+        }
+        arrayList2.clear();
+        arrayList2.addAll(arrayList3);
+        j();
+    }
+
+    public final void m(TL_stars.SavedStarGift savedStarGift, int i, boolean z) {
+        for (t2b t2bVar : this.h.values()) {
+            t2bVar.s(savedStarGift, i, z);
+        }
+        t2b t2bVar2 = this.g;
+        if (t2bVar2 != null) {
+            t2bVar2.s(savedStarGift, i, z);
         }
     }
 
-    public final void s(TL_stars.SavedStarGift savedStarGift, boolean z) {
-        ArrayList arrayList = this.l;
-        int size = arrayList.size();
-        boolean z2 = false;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj;
-            if (b3b.h(savedStarGift2, savedStarGift) && savedStarGift2.unsaved != z) {
-                savedStarGift2.unsaved = z;
-                z2 = true;
-            }
+    public final void n(TL_stars.SavedStarGift savedStarGift, boolean z) {
+        for (t2b t2bVar : this.h.values()) {
+            t2bVar.t(savedStarGift, z);
         }
-        if (z2) {
-            ds7.f(this.a).k(ds7.H3, Long.valueOf(this.b), this);
+        t2b t2bVar2 = this.g;
+        if (t2bVar2 != null) {
+            t2bVar2.t(savedStarGift, z);
+        }
+    }
+
+    public final void o(int i) {
+        TL_stars.SavedStarGift savedStarGift;
+        t2b e = e(i);
+        TL_stars.TL_starGiftCollection c = c(i);
+        if (e != null) {
+            ArrayList arrayList = e.l;
+            if (c != null) {
+                if (arrayList.isEmpty()) {
+                    savedStarGift = null;
+                } else {
+                    savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
+                }
+                int i2 = c.flags;
+                if (savedStarGift == null) {
+                    c.flags = i2 & (-2);
+                    c.icon = null;
+                } else {
+                    c.flags = i2 | 1;
+                    c.icon = savedStarGift.gift.getDocument();
+                }
+                es7.f(this.a).k(es7.I3, Long.valueOf(this.b), this);
+            }
         }
     }
 }

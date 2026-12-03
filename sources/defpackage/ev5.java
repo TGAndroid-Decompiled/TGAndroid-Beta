@@ -1,17 +1,61 @@
 package defpackage;
-public final class ev5 {
-    public volatile boolean a;
-    public volatile int b;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = lha.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
+import java.util.Iterator;
+public final class ev5 implements Iterable {
+    public static final ev5 d = new ev5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
+
+    public ev5(int i, int i2, int i3) {
+        if (i3 != 0) {
+            if (i3 != Integer.MIN_VALUE) {
+                this.a = i;
+                this.b = b3f.a(i, i2, i3);
+                this.c = i3;
+                return;
             }
+            pf6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
         }
-        return this.b;
+        pf6.i("Step must be non-zero.");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ev5) {
+            if (!isEmpty() || !((ev5) obj).isEmpty()) {
+                ev5 ev5Var = (ev5) obj;
+                if (this.a == ev5Var.a && this.b == ev5Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        if (this.a > this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new dv5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

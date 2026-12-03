@@ -38,7 +38,7 @@ public abstract class ofe {
             if (length >= 4) {
                 return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
             }
-            jnb.g(zbf.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
+            knb.g(zbf.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
             return 0;
         }
         int i = bArr[0] & 255;

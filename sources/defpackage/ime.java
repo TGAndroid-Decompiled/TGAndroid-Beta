@@ -1,6 +1,6 @@
 package defpackage;
 public interface ime {
-    void a(Object obj, byte[] bArr, int i, int i2, np6 np6Var);
+    void a(Object obj, byte[] bArr, int i, int i2, pp6 pp6Var);
 
     boolean b(kde kdeVar, kde kdeVar2);
 

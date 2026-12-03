@@ -6,7 +6,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 public abstract class r3f {
     public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = e39.a;
+        LinkedHashMap linkedHashMap = f39.a;
         String optString = jSONObject.optString("challenge", "");
         optString.getClass();
         if (optString.length() != 0) {

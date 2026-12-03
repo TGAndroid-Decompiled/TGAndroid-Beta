@@ -1,62 +1,114 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.text.Editable;
 import org.telegram.tgnet.tl.TL_iv;
-public final class br9 implements isb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final gr9 d;
+public final class br9 implements ml9 {
+    public final kr9 a;
+    public final hr9 b;
 
-    public br9(gr9 gr9Var, Layout layout, int i, int i2) {
-        this.d = gr9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public br9(hr9 hr9Var, kr9 kr9Var) {
+        this.b = hr9Var;
+        this.a = kr9Var;
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
+    public final boolean F(nl9 nl9Var) {
+        return false;
     }
 
     @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        TL_iv.RichText richText;
-        jl0 jl0Var = this.d.a;
-        if (jl0Var != null) {
-            TL_iv.PageBlock pageBlock = jl0Var.b;
-            if ((pageBlock instanceof TL_iv.pageBlockTable) && (richText = ((TL_iv.pageBlockTable) pageBlock).title) != null) {
-                return vr9.r(richText, null, true);
-            }
-            return "";
+    public final void M(CharSequence charSequence) {
+        fn9 fn9Var = this.b.F;
+        if (fn9Var != null && charSequence != null && charSequence.length() > 0) {
+            fn9Var.a.B4(charSequence.toString());
         }
-        return "";
     }
 
     @Override
-    public final int getX() {
-        return this.b;
+    public final void O(Editable editable) {
+        TL_iv.pageTableCell pagetablecell = this.a.b;
+        if (pagetablecell != null) {
+            xob.d(pagetablecell, editable);
+        }
+        hr9 hr9Var = this.b;
+        hr9Var.w.requestLayout();
+        fn9 fn9Var = hr9Var.F;
+        if (fn9Var != null && hr9Var.a != null) {
+            fn9Var.a();
+        }
     }
 
     @Override
-    public final int getY() {
-        return this.c;
+    public final boolean S(boolean z) {
+        return this.b.u(this.a, z);
+    }
+
+    @Override
+    public final void e(nl9 nl9Var) {
+        fn9 fn9Var = this.b.F;
+        if (fn9Var != null) {
+            xn9 xn9Var = fn9Var.a;
+            xn9Var.p4(nl9Var);
+            xn9Var.p3.g(nl9Var, true);
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        hr9 hr9Var = this.b;
+        fn9 fn9Var = hr9Var.F;
+        if (fn9Var != null && hr9Var.a != null) {
+            return fn9Var.a.c5();
+        }
+        return false;
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        lm9 lm9Var;
+        hr9 hr9Var = this.b;
+        fn9 fn9Var = hr9Var.F;
+        if (fn9Var != null && hr9Var.a != null && (lm9Var = fn9Var.a.R3) != null) {
+            lm9Var.f(i, i2);
+        }
+    }
+
+    @Override
+    public final void s(final nl9 nl9Var, final int i, final int i2) {
+        fn9 fn9Var;
+        final zrb textSelectionHelper;
+        final int l;
+        hr9 hr9Var = this.b;
+        if (!hr9Var.H && i != i2 && (fn9Var = hr9Var.F) != null && (textSelectionHelper = fn9Var.a.getTextSelectionHelper()) != null) {
+            if ((!textSelectionHelper.w() || textSelectionHelper.W != hr9Var) && (l = hr9Var.l(this.a.b)) >= 0) {
+                hr9Var.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        hr9 hr9Var2 = br9.this.b;
+                        nl9 nl9Var2 = nl9Var;
+                        int length = nl9Var2.length();
+                        int i3 = i2;
+                        if (length >= i3 && nl9Var2.getSelectionStart() != nl9Var2.getSelectionEnd() && textSelectionHelper.i0(hr9Var2, l, i, i3)) {
+                            hr9Var2.H = true;
+                            nl9Var2.setSelection(i3);
+                            hr9Var2.H = false;
+                        }
+                    }
+                });
+            }
+        }
+    }
+
+    @Override
+    public final boolean z(nl9 nl9Var) {
+        return false;
+    }
+
+    @Override
+    public final void G() {
+    }
+
+    @Override
+    public final void P(nl9 nl9Var) {
     }
 }

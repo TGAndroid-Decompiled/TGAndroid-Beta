@@ -1,7 +1,9 @@
 package defpackage;
-public final class a00 extends kaa {
+
+import android.view.MotionEvent;
+public final class a00 extends c15 {
     @Override
-    public final b41 U0() {
-        return new b41(this.c, this.H0);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

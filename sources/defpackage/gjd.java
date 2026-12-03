@@ -162,7 +162,7 @@ public final class gjd extends c4 {
             String obj = jSONObject.toString();
             return "PrfExtension{" + obj + "}";
         } catch (JSONException e) {
-            return ig4.y("PrfExtension{Exception:", e.getMessage(), "}");
+            return en4.x("PrfExtension{Exception:", e.getMessage(), "}");
         }
     }
 

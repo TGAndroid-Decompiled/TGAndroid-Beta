@@ -3,22 +3,22 @@ package defpackage;
 import java.util.concurrent.atomic.AtomicReference;
 public final class orf extends vhd {
     public final AtomicReference c;
-    public final ke9 d;
+    public final le9 d;
 
     public orf(fsf fsfVar) {
         super((byte) 1);
         this.c = new AtomicReference(fsfVar);
-        this.d = new ke9(fsfVar.i, (byte) 3);
+        this.d = new le9(fsfVar.i, (byte) 3);
     }
 
     @Override
-    public final void T(is isVar, String str, String str2, boolean z) {
+    public final void T(js jsVar, String str, String str2, boolean z) {
         fsf fsfVar = (fsf) this.c.get();
         if (fsfVar == null) {
             return;
         }
-        fsfVar.F = isVar;
-        fsfVar.T = isVar.a;
+        fsfVar.F = jsVar;
+        fsfVar.T = jsVar.a;
         fsfVar.U = str2;
         fsfVar.L = str;
         synchronized (fsf.Y) {
@@ -42,7 +42,7 @@ public final class orf extends vhd {
             fsfVar.U = null;
             fsfVar.D(i);
             if (fsfVar.H != null) {
-                this.d.post(new dg0(fsfVar, i, (byte) 6));
+                this.d.post(new eg0(fsfVar, i, (byte) 6));
             }
         }
     }
@@ -148,6 +148,6 @@ public final class orf extends vhd {
             return;
         }
         fsf.X.b("Receive (type=text, ns=%s) %s", str, str2);
-        this.d.post(new wz1(fsfVar, str, str2, false, (byte) 10));
+        this.d.post(new xz1(fsfVar, str, str2, false, (byte) 10));
     }
 }

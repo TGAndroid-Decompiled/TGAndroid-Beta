@@ -17,7 +17,7 @@ public final class txb {
     public boolean f;
 
     static {
-        String str = gic.a;
+        String str = hic.a;
         g = "0";
         h = "1";
         i = "2";

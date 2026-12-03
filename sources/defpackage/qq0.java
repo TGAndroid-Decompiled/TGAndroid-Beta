@@ -2,11 +2,11 @@ package defpackage;
 public final class qq0 {
     public final long a;
     public final long b;
-    public final s87 c;
+    public final int c;
 
-    public qq0(long j, long j2, s87 s87Var) {
+    public qq0(long j, int i, long j2) {
         this.a = j;
         this.b = j2;
-        this.c = s87Var;
+        this.c = i;
     }
 }

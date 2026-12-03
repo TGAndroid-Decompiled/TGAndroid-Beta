@@ -7,28 +7,28 @@ import android.os.AsyncTask;
 import android.os.Parcel;
 import android.os.RemoteException;
 public final class gae extends AsyncTask {
-    public static final ii6 c = new ii6("FetchBitmapTask", null);
+    public static final ki6 c = new ki6("FetchBitmapTask", null);
     public final ete a;
-    public final rn2 b;
+    public final sn2 b;
 
-    public gae(Context context, int i, int i2, rn2 rn2Var) {
+    public gae(Context context, int i, int i2, sn2 sn2Var) {
         ete eteVar;
-        this.b = rn2Var;
+        this.b = sn2Var;
         Context applicationContext = context.getApplicationContext();
         bhd bhdVar = new bhd(this);
-        ii6 ii6Var = did.a;
+        ki6 ki6Var = did.a;
         try {
             yid b = did.b(applicationContext.getApplicationContext());
-            yv7 yv7Var = new yv7(applicationContext.getApplicationContext());
+            zv7 zv7Var = new zv7(applicationContext.getApplicationContext());
             Parcel T = b.T(b.R(), 8);
             int readInt = T.readInt();
             T.recycle();
             if (readInt >= 233700000) {
-                eteVar = b.d0(yv7Var, new yv7(this), bhdVar, i, i2);
+                eteVar = b.d0(zv7Var, new zv7(this), bhdVar, i, i2);
             } else {
-                eteVar = b.c0(new yv7(this), bhdVar, i, i2);
+                eteVar = b.c0(new zv7(this), bhdVar, i, i2);
             }
-        } catch (RemoteException | dl7 e) {
+        } catch (RemoteException | el7 e) {
             did.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", yid.class.getSimpleName());
             eteVar = null;
         }
@@ -59,13 +59,13 @@ public final class gae extends AsyncTask {
     @Override
     public final void onPostExecute(Object obj) {
         Bitmap bitmap = (Bitmap) obj;
-        rn2 rn2Var = this.b;
-        if (rn2Var != null) {
-            hgd hgdVar = (hgd) rn2Var.f;
+        sn2 sn2Var = this.b;
+        if (sn2Var != null) {
+            hgd hgdVar = (hgd) sn2Var.f;
             if (hgdVar != null) {
                 hgdVar.g(bitmap);
             }
-            rn2Var.e = null;
+            sn2Var.e = null;
         }
     }
 }

@@ -1,17 +1,25 @@
 package defpackage;
-public final class nz4 extends c02 {
-    @Override
-    public final boolean b() {
-        return false;
+
+import android.app.Activity;
+import android.view.Menu;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class nz4 extends ChatActivityEnterView {
+    public final rz4 Z7;
+
+    public nz4(rz4 rz4Var, Activity activity, mz4 mz4Var) {
+        super(activity, mz4Var, null, false, null);
+        this.Z7 = rz4Var;
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final void E0(Menu menu) {
+        cw1.E6(menu, null, false, false, false, false);
     }
 
     @Override
-    public final boolean j() {
-        return true;
+    public final void e1(float f) {
+        rz4 rz4Var = this.Z7;
+        rz4Var.l1.setInputBubbleHeight(f);
+        rz4Var.y0();
     }
 }

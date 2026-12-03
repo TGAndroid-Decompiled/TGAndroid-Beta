@@ -5,7 +5,7 @@ import android.util.Log;
 import java.math.BigInteger;
 import java.util.Map;
 public final class mbf {
-    public static final ii6 d = new ii6("ApplicationAnalyticsUtils", null);
+    public static final ki6 d = new ki6("ApplicationAnalyticsUtils", null);
     public static final String e = "21.4.0";
     public final String a;
     public final Map b;
@@ -67,8 +67,8 @@ public final class mbf {
                 j = new BigInteger(replace.substring(0, Math.min(16, replace.length())), 16).longValue();
             } catch (NumberFormatException e2) {
                 Object[] objArr = {str4};
-                ii6 ii6Var = d;
-                Log.w(ii6Var.a, ii6Var.d("receiverSessionId %s is not valid for hash", objArr), e2);
+                ki6 ki6Var = d;
+                Log.w(ki6Var.a, ki6Var.d("receiverSessionId %s is not valid for hash", objArr), e2);
                 j = 0;
             }
             l2.c();

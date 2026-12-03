@@ -2,15 +2,15 @@ package defpackage;
 
 import java.util.Collection;
 import java.util.Iterator;
-public final class ngd extends rga {
-    public final br2 b;
+public final class ngd extends sga {
+    public final cr2 b;
     public final tid c;
 
-    public ngd(tid tidVar, br2 br2Var) {
+    public ngd(tid tidVar, cr2 cr2Var) {
         super((byte) 2);
         this.c = tidVar;
-        br2Var.getClass();
-        this.b = br2Var;
+        cr2Var.getClass();
+        this.b = cr2Var;
     }
 
     @Override

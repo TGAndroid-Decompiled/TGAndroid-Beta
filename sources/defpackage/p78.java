@@ -1,59 +1,116 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
-public final class p78 implements y78 {
-    public final Runnable a;
+public final class p78 implements TextWatcher {
+    public final byte a;
     public final p b;
 
-    public p78(p pVar, Runnable runnable) {
+    public p78(p pVar, byte b) {
+        this.a = b;
         this.b = pVar;
-        this.a = runnable;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        String str3;
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
         p pVar = this.b;
-        pVar.z0 = tL_paymentSavedCredentialsCard;
-        pVar.x0 = str;
-        pVar.V0 = z;
-        pVar.y0 = str2;
-        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
-        arb[] arbVarArr = pVar.Z;
-        arb arbVar = arbVarArr[0];
-        if (arbVar != null) {
-            arbVar.setVisibility(0);
-            arb arbVar2 = arbVarArr[0];
-            String str4 = pVar.y0;
-            if (str4 != null && str4.length() > 1) {
-                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
-            } else {
-                str3 = pVar.y0;
-            }
-            arbVar2.b(2131232281, str3, of6.M0(2131747128, null), true);
-            arb arbVar3 = arbVarArr[1];
-            if (arbVar3 != null) {
-                arbVar3.setVisibility(0);
-            }
+        switch (b) {
+            case 0:
+                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
+                    pVar.G0(false);
+                    return;
+                }
+                return;
+            default:
+                HashMap hashMap = pVar.c;
+                if (!pVar.n0) {
+                    pVar.n0 = true;
+                    String i = fc8.i(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(i);
+                    bk5 bk5Var = (bk5) pVar.f[9];
+                    if (i.length() == 0) {
+                        bk5Var.setHintText((String) null);
+                        bk5Var.setHint(qf6.M0(2131747086, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        pVar.f[8].setText(substring);
+                                        str = i.substring(i2) + pVar.f[9].getText().toString();
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
+                            bk5Var.setHintText(str2.replace('X', (char) 8211));
+                            bk5Var.setHint((CharSequence) null);
+                        } else {
+                            bk5Var.setHintText((String) null);
+                            bk5Var.setHint(qf6.M0(2131747086, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            bk5Var.requestFocus();
+                            bk5Var.setText(str);
+                            bk5Var.setSelection(bk5Var.length());
+                        }
+                    }
+                    pVar.n0 = false;
+                    return;
+                }
+                return;
         }
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-        }
-        return false;
     }
 
     @Override
-    public final void a(TL_account.Password password) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final void b() {
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

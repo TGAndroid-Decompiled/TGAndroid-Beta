@@ -1,17 +1,24 @@
 package defpackage;
-public final class l7c {
-    public int a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public cr4 g;
-    public boolean h;
-    public o7c[] i;
-    public int j;
-    public ks5 k;
-    public ks5 l;
-    public boolean m;
-    public int n;
+
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class l7c {
+    public static final int a = 0;
+
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+            }
+        }
+    }
 }

@@ -1,39 +1,38 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class gc0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class gc0 implements ValueAnimator.AnimatorUpdateListener {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final mc0 d;
 
-    public final gc0 a() {
-        ?? obj = new Object();
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.b = this.b;
-        return obj;
+    public gc0(mc0 mc0Var, float f, float f2, boolean z) {
+        this.d = mc0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        a aVar;
+        a aVar2;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        mc0 mc0Var = this.d;
+        mc0Var.O = floatValue;
+        float T1 = pl.T1(this.a, this.b, floatValue);
+        aVar = ((e) mc0Var).actionBar;
+        aVar.getTitleTextView().setAlpha(mc0Var.O);
+        if (mc0Var.G && !this.c) {
+            mc0Var.n0(false, 1.0f - mc0Var.O);
         }
-        if (!(obj instanceof gc0)) {
-            return false;
-        }
-        gc0 gc0Var = (gc0) obj;
-        if (this.c == gc0Var.c && this.d == gc0Var.d && this.e == gc0Var.e && this.f == gc0Var.f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
+        mc0Var.r.setTranslationY(T1);
+        mc0Var.y.setTranslationY(T1);
+        mc0Var.fragmentView.invalidate();
+        aVar2 = ((e) mc0Var).actionBar;
+        aVar2.invalidate();
     }
 }

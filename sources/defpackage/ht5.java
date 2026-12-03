@@ -1,23 +1,59 @@
 package defpackage;
+public final class ht5 implements p4a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final gt5 d;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class ht5 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+    public ht5(long j, long j2, long j3) {
+        this.d = new gt5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = y0f.a(j3 - j2, j);
+    }
 
-    public ht5(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    @Override
+    public final long a() {
+        return this.b;
+    }
+
+    @Override
+    public final long b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.d.c();
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final j4a e(long j) {
+        return this.d.e(j);
+    }
+
+    @Override
+    public final long f(long j) {
+        gt5 gt5Var = this.d;
+        md mdVar = gt5Var.b;
+        if (mdVar.b == 0) {
+            return -9223372036854775807L;
+        }
+        return mdVar.i0(hic.c(gt5Var.a, j));
+    }
+
+    @Override
+    public final int g() {
+        return this.c;
+    }
+
+    @Override
+    public final long h() {
+        return this.d.c;
     }
 }

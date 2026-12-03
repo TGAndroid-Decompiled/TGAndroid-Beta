@@ -1,93 +1,198 @@
 package defpackage;
-public final class bl2 extends pr4 {
-    public final long f;
-    public final long g;
-    public final long h;
-    public final boolean i;
+public final class bl2 implements vx6, ux6 {
+    public final vx6 a;
+    public ux6 b;
+    public al2[] c = new al2[0];
+    public long d;
+    public boolean e;
+    public boolean f;
+    public long h;
+    public long n;
+    public long r;
+    public dl2 s;
 
-    public bl2(wxb wxbVar, long j, long j2, boolean z) {
-        super(wxbVar);
-        long max;
-        int i = (j2 > Long.MIN_VALUE ? 1 : (j2 == Long.MIN_VALUE ? 0 : -1));
-        if (i != 0 && j2 < j) {
-            throw new cl2(j, 2, j2);
+    public bl2(vx6 vx6Var, boolean z, long j, long j2, int i) {
+        long j3;
+        this.a = vx6Var;
+        if (z) {
+            j3 = j;
+        } else {
+            j3 = -9223372036854775807L;
         }
-        boolean z2 = false;
-        if (wxbVar.h() == 1) {
-            vxb m = wxbVar.m(0, new vxb(), 0L);
-            long max2 = Math.max(0L, j);
-            if (!z && !m.j && max2 != 0 && !m.g) {
-                throw new cl2(1);
-            }
-            if (i == 0) {
-                max = m.l;
-            } else {
-                max = Math.max(0L, j2);
-            }
-            long j3 = m.l;
-            int i2 = (j3 > (-9223372036854775807L) ? 1 : (j3 == (-9223372036854775807L) ? 0 : -1));
-            if (i2 != 0) {
-                max = max > j3 ? j3 : max;
-                if (max2 > max) {
-                    max2 = max;
-                }
-            }
-            this.f = max2;
-            this.g = max;
-            int i3 = (max > (-9223372036854775807L) ? 1 : (max == (-9223372036854775807L) ? 0 : -1));
-            this.h = i3 != 0 ? max - max2 : -9223372036854775807L;
-            if (m.h && (i3 == 0 || (i2 != 0 && max == j3))) {
-                z2 = true;
-            }
-            this.i = z2;
+        this.d = j3;
+        this.h = -9223372036854775807L;
+        this.n = j;
+        this.r = j2;
+    }
+
+    @Override
+    public final void a(vx6 vx6Var) {
+        if (this.s != null) {
             return;
         }
-        throw new cl2(0);
+        ux6 ux6Var = this.b;
+        ux6Var.getClass();
+        ux6Var.a(this);
     }
 
-    @Override
-    public final txb f(int i, txb txbVar, boolean z) {
-        this.e.f(0, txbVar, z);
-        long j = txbVar.e - this.f;
-        long j2 = this.h;
-        long j3 = -9223372036854775807L;
-        if (j2 != -9223372036854775807L) {
-            j3 = j2 - j;
+    public final boolean b() {
+        if (this.d != -9223372036854775807L && !this.e) {
+            return true;
         }
-        Object obj = txbVar.a;
-        Object obj2 = txbVar.b;
-        ea eaVar = ea.c;
-        txbVar.h(obj, obj2, 0, j3, j, txbVar.f);
-        return txbVar;
+        return false;
     }
 
     @Override
-    public final vxb m(int i, vxb vxbVar, long j) {
-        this.e.m(0, vxbVar, 0L);
-        long j2 = vxbVar.o;
-        long j3 = this.f;
-        vxbVar.o = j2 + j3;
-        vxbVar.l = this.h;
-        vxbVar.h = this.i;
-        long j4 = vxbVar.k;
-        if (j4 != -9223372036854775807L) {
-            long max = Math.max(j4, j3);
-            vxbVar.k = max;
-            long j5 = this.g;
-            if (j5 != -9223372036854775807L) {
-                max = Math.min(max, j5);
+    public final long c(defpackage.g94[] r18, boolean[] r19, defpackage.ky9[] r20, boolean[] r21, long r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl2.c(g94[], boolean[], ky9[], boolean[], long):long");
+    }
+
+    @Override
+    public final void d() {
+        this.f = true;
+        this.a.d();
+    }
+
+    @Override
+    public final long e() {
+        long e = this.a.e();
+        if (e != Long.MIN_VALUE) {
+            long j = this.r;
+            if (j == Long.MIN_VALUE || e < j) {
+                return e;
             }
-            vxbVar.k = max - j3;
         }
-        long i0 = gic.i0(j3);
-        long j6 = vxbVar.d;
-        if (j6 != -9223372036854775807L) {
-            vxbVar.d = j6 + i0;
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override
+    public final long h(long j, l4a l4aVar) {
+        long j2;
+        long j3 = this.n;
+        if (j == j3) {
+            return j3;
         }
-        long j7 = vxbVar.e;
-        if (j7 != -9223372036854775807L) {
-            vxbVar.e = j7 + i0;
+        long j4 = hic.j(l4aVar.a, 0L, j - j3);
+        long j5 = l4aVar.b;
+        long j6 = this.r;
+        if (j6 == Long.MIN_VALUE) {
+            j2 = Long.MAX_VALUE;
+        } else {
+            j2 = j6 - j;
         }
-        return vxbVar;
+        long j7 = hic.j(j5, 0L, j2);
+        if (j4 != l4aVar.a || j7 != l4aVar.b) {
+            l4aVar = new l4a(j4, j7);
+        }
+        return this.a.h(j, l4aVar);
+    }
+
+    @Override
+    public final void j() {
+        dl2 dl2Var = this.s;
+        if (dl2Var == null) {
+            this.a.j();
+            return;
+        }
+        throw dl2Var;
+    }
+
+    @Override
+    public final long k(long j) {
+        al2[] al2VarArr;
+        this.d = -9223372036854775807L;
+        for (al2 al2Var : this.c) {
+            if (al2Var != null) {
+                al2Var.c = false;
+            }
+        }
+        long k = this.a.k(j);
+        long j2 = this.n;
+        long j3 = this.r;
+        long max = Math.max(k, j2);
+        if (j3 != Long.MIN_VALUE) {
+            return Math.min(max, j3);
+        }
+        return max;
+    }
+
+    @Override
+    public final void l(long j) {
+        this.a.l(j);
+    }
+
+    @Override
+    public final long n() {
+        if (b()) {
+            this.e = true;
+            long j = this.d;
+            this.d = -9223372036854775807L;
+            this.h = j;
+            long n = n();
+            if (n != -9223372036854775807L) {
+                return n;
+            }
+            return j;
+        }
+        long n2 = this.a.n();
+        if (n2 != -9223372036854775807L) {
+            long j2 = this.n;
+            long j3 = this.r;
+            long max = Math.max(n2, j2);
+            if (j3 != Long.MIN_VALUE) {
+                max = Math.min(max, j3);
+            }
+            if (max != this.h) {
+                this.h = max;
+                return max;
+            }
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override
+    public final void o(ux6 ux6Var, long j) {
+        this.b = ux6Var;
+        this.a.o(this, j);
+    }
+
+    @Override
+    public final s7c q() {
+        return this.a.q();
+    }
+
+    @Override
+    public final boolean r(ye6 ye6Var) {
+        return this.a.r(ye6Var);
+    }
+
+    @Override
+    public final long s() {
+        long s = this.a.s();
+        if (s != Long.MIN_VALUE) {
+            long j = this.r;
+            if (j == Long.MIN_VALUE || s < j) {
+                return s;
+            }
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final void t(vda vdaVar) {
+        vx6 vx6Var = (vx6) vdaVar;
+        ux6 ux6Var = this.b;
+        ux6Var.getClass();
+        ux6Var.t(this);
+    }
+
+    @Override
+    public final void u(long j) {
+        this.a.u(j);
     }
 }

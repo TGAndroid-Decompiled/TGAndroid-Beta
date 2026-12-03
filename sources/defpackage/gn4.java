@@ -1,11 +1,48 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class gn4 extends ImageView implements hn4 {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+public final class gn4 extends View {
+    public final byte a;
+    public final kn4 b;
+
+    public gn4(kn4 kn4Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = kn4Var;
+    }
+
     @Override
-    public void setInvert(float f) {
-        setColorFilter(new PorterDuffColorFilter(lo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        kn4 kn4Var = this.b;
+        switch (b) {
+            case 0:
+                kn4Var.q.reset();
+                kn4Var.b(canvas, true);
+                return;
+            default:
+                Matrix matrix = kn4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + pl.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                kn4Var.b(canvas, false);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 }

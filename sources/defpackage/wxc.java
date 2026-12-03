@@ -1,26 +1,14 @@
 package defpackage;
-
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
 public final class wxc {
-    public final xxc a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile vxc e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-    public wxc(xxc xxcVar, Surface surface, int i) {
-        this.a = xxcVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    public wxc(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

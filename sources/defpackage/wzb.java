@@ -21,7 +21,7 @@ public enum wzb implements Parcelable {
                 return wzbVar;
             }
         }
-        throw new Exception(ig4.y("TokenBindingStatus ", str, " not supported"));
+        throw new Exception(en4.x("TokenBindingStatus ", str, " not supported"));
     }
 
     @Override

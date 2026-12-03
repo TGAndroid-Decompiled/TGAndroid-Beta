@@ -9,7 +9,7 @@ public abstract class maf {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                nf6.i(cn9.k(i2, "negative size: "));
+                pf6.i(ep9.j(i2, "negative size: "));
                 return;
             }
             a2 = naf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
@@ -43,7 +43,7 @@ public abstract class maf {
         if (i2 >= 0) {
             return naf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        nf6.i(cn9.k(i2, "negative size: "));
+        pf6.i(ep9.j(i2, "negative size: "));
         return null;
     }
 

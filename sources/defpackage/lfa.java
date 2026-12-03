@@ -1,41 +1,27 @@
 package defpackage;
-
-import java.util.Locale;
-import java.util.UUID;
 public final class lfa {
-    public final oxb a;
-    public final vic b;
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final cl4 a;
+    public final ll4 b;
+    public final oga c;
+    public final a74 d;
+    public final kz2 e;
 
-    public lfa(oxb oxbVar, vic vicVar) {
-        oxbVar.getClass();
-        vicVar.getClass();
-        this.a = oxbVar;
-        this.b = vicVar;
+    public lfa(cl4 cl4Var, ll4 ll4Var, oga ogaVar, a74 a74Var, kz2 kz2Var) {
+        cl4Var.getClass();
+        ll4Var.getClass();
+        ogaVar.getClass();
+        a74Var.getClass();
+        kz2Var.getClass();
+        this.a = cl4Var;
+        this.b = ll4Var;
+        this.c = ogaVar;
+        this.d = a74Var;
+        this.e = kz2Var;
     }
 
-    public final efa a(efa efaVar) {
-        String str;
-        int i;
-        String str2;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = hjb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        if (efaVar != null && (str2 = efaVar.b) != null) {
-            str = str2;
-        } else {
-            str = lowerCase;
-        }
-        if (efaVar != null) {
-            i = efaVar.c + 1;
-        } else {
-            i = 0;
-        }
-        int i2 = i;
-        this.a.getClass();
-        return new efa(lowerCase, str, i2, oxb.a().b);
+    public final java.lang.Object a(defpackage.yy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lfa.a(yy2):java.lang.Object");
     }
 }

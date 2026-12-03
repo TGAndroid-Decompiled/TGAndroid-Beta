@@ -39,11 +39,11 @@ public final class bo9 extends HorizontalScrollView {
 
     @Override
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        yrb textSelectionHelper;
+        zrb textSelectionHelper;
         switch (this.a) {
             case 1:
                 super.onScrollChanged(i, i2, i3, i4);
-                fn9 fn9Var = ((gr9) this.b).F;
+                fn9 fn9Var = ((hr9) this.b).F;
                 if (fn9Var != null && (textSelectionHelper = fn9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
                     textSelectionHelper.v();
                 }

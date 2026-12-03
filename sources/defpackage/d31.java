@@ -1,69 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class d31 implements p99 {
-    public final e31 a;
+public final class d31 implements Runnable {
+    public final byte a = 1;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public d31(e31 e31Var) {
-        this.a = e31Var;
+    public d31(e31 e31Var, ga9 ga9Var, boolean z, int i, int i2) {
+        this.e = e31Var;
+        this.f = ga9Var;
+        this.d = z;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void k(View view, ea9 ea9Var, boolean z, boolean z2) {
-        boolean z3;
-        e31 e31Var = this.a;
-        e eVar = e31Var.f;
-        if (e31Var.e == null) {
-            return;
-        }
-        long e = xgc.h(eVar.getCurrentAccount()).e();
-        if ((eVar instanceof bw1) && ((bw1) eVar).a() == e) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < e31Var.e.size(); i2++) {
-            int keyAt = e31Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            s87 s87Var = new s87(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(ea9Var);
-            eVar.getSendMessagesHelper().r0(s87Var, arrayList, ea9Var, false, false, e31Var.f, null);
-            i = message.id;
-        }
-        e31Var.j();
-        t31.e();
-        ol.e3(new c31(this, ea9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d31.run():void");
     }
 
-    @Override
-    public final boolean l() {
-        return true;
+    public d31(cw1 cw1Var, int i, int i2, boolean z, s99 s99Var) {
+        this.e = cw1Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.f = s99Var;
     }
 
-    @Override
-    public final boolean m() {
-        return false;
+    public d31(dda ddaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = ddaVar;
+        this.f = message;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override
-    public final boolean u() {
-        return false;
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public d31(TLObject tLObject, int i, boolean z, int i2, String str) {
+        this.e = tLObject;
+        this.b = i;
+        this.d = z;
+        this.c = i2;
+        this.f = str;
     }
 }

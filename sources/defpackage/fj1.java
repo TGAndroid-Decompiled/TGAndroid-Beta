@@ -1,67 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public final class fj1 extends RadialProgressView {
-    public final byte O;
-    public final Object P;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class fj1 extends o79 {
+    public final byte r;
+    public final Object s;
 
-    public fj1(rr5 rr5Var, Context context, byte b) {
-        super(context, null);
-        this.O = b;
-        this.P = rr5Var;
+    public fj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
     @Override
     public final void invalidate() {
-        switch (this.O) {
-            case 3:
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
                 super.invalidate();
-                ci8 ci8Var = ((PhotoViewer) this.P).f0;
-                if (ci8Var != null) {
-                    ci8Var.invalidate();
-                    return;
-                }
+                ((ij1) obj).h.invalidate();
                 return;
+            case 1:
             default:
                 super.invalidate();
+                return;
+            case 2:
+                super.invalidate();
+                ((kd5) obj).invalidate();
+                return;
+            case 3:
+                super.invalidate();
+                ((tg5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate();
+                ((fk6) obj).h.invalidate();
                 return;
         }
     }
 
     @Override
-    public final void setAlpha(float f) {
-        byte b = this.O;
-        Object obj = this.P;
-        switch (b) {
-            case 0:
-                super.setAlpha(f);
-                ((hj1) obj).h.invalidate();
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
             case 1:
-                super.setAlpha(f);
-                ((rg5) obj).e.invalidate();
-                return;
-            case 2:
-                super.setAlpha(f);
-                ((dk6) obj).h.invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                ci8 ci8Var = ((PhotoViewer) obj).f0;
-                if (ci8Var != null) {
-                    ci8Var.invalidate();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (((fg2) this.s).C1) {
+                    accessibilityNodeInfo.setText(qf6.M0(2131754746, null));
+                    return;
+                } else {
+                    accessibilityNodeInfo.setText(qf6.M0(2131754745, null));
                     return;
                 }
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 return;
         }
     }
 
-    public fj1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, rtb rtbVar) {
-        super(contextThemeWrapper, rtbVar);
-        this.O = (byte) 3;
-        this.P = photoViewer;
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((ij1) obj).h.invalidate();
+                return;
+            case 1:
+            case 2:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((tg5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((fk6) obj).h.invalidate();
+                return;
+        }
     }
 }

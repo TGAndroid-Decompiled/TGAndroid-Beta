@@ -1,49 +1,38 @@
 package defpackage;
+public final class o71 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final fu c;
+    public final long[] d;
+    public final p71 e;
 
-import android.content.Context;
-public final class o71 extends ky0 {
-    public static final int i1 = 0;
-    public final byte h1;
-
-    public o71(int i, rtb rtbVar, Context context, boolean z) {
-        super(i, rtbVar, context, z);
-        this.h1 = (byte) 2;
+    public o71(boolean[] zArr, fu fuVar, long[] jArr, p71 p71Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = fuVar;
+        this.d = jArr;
+        this.e = p71Var;
     }
 
     @Override
-    public final boolean A() {
-        switch (this.h1) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return false;
+                pl.e3(new o71(this.b, this.c, this.d, this.e, (byte) 1));
+                return;
             default:
-                return super.A();
-        }
-    }
-
-    @Override
-    public final void l0() {
-        switch (this.h1) {
-            case 2:
-                super.l0();
-                try {
-                    int v0 = wtb.v0(wtb.h5, this.H0);
-                    if (this.F0 != v0) {
-                        H(v0);
-                        return;
-                    }
+                this.b[0] = true;
+                this.c.f(1.0f);
+                long[] jArr = this.d;
+                int i = (jArr[0] > 0L ? 1 : (jArr[0] == 0L ? 0 : -1));
+                p71 p71Var = this.e;
+                if (i > 0) {
+                    pl.f3(new ts0(p71Var, (byte) 15), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
                     return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
+                } else {
+                    p71Var.dismiss();
                     return;
                 }
-            default:
-                super.l0();
-                return;
         }
-    }
-
-    public o71(byte b, Context context, boolean z) {
-        super(context, z);
-        this.h1 = b;
     }
 }

@@ -1,93 +1,53 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public final class jv3 extends EdgeEffect {
+import java.util.ArrayList;
+public final class jv3 {
     public final byte a;
-    public final iv3 b;
-    public final RecyclerView c;
-    public final bf3 d;
-    public boolean e;
-    public boolean f;
+    public final Object b;
 
-    public jv3(RecyclerView recyclerView, int i, iv3 iv3Var) {
-        super(recyclerView.getContext());
-        this.d = new bf3(this, (byte) 19);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = iv3Var;
+    public jv3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        boolean b;
-        if (!this.f && this.e != (b = b())) {
-            this.e = b;
-            iv3 iv3Var = this.b;
-            if (iv3Var != null) {
-                iv3Var.a(this.a, b);
-            }
+    public final void a(int i, boolean z) {
+        wa waVar;
+        byte b = this.a;
+        int i2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((lv3) obj).b;
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    ((jv3) obj2).a(i, z);
+                }
+                return;
+            case 1:
+                f25 f25Var = (f25) obj;
+                f25Var.h++;
+                int i4 = f25Var.j;
+                if (!z) {
+                    i2 = -1;
+                }
+                f25Var.j = i4 + i2;
+                return;
+            case 2:
+                ((Runnable) obj).run();
+                return;
+            default:
+                ywc ywcVar = (ywc) obj;
+                ppa ppaVar = ywcVar.w;
+                if ((i == 1 || i == 3) && (waVar = ywcVar.a) != null) {
+                    ywcVar.s = z;
+                    waVar.removeCallbacks(ppaVar);
+                    ppaVar.run();
+                    return;
+                }
+                return;
         }
-    }
-
-    public final boolean b() {
-        if (!isFinished()) {
-            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
-    }
-
-    @Override
-    public final void finish() {
-        super.finish();
-        a();
-    }
-
-    @Override
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
-    }
-
-    @Override
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
-    }
-
-    @Override
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
     }
 }

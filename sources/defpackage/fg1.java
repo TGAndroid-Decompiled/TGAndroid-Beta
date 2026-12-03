@@ -1,30 +1,28 @@
 package defpackage;
-public final class fg1 implements Runnable {
-    public final byte a;
-    public final xg1 b;
 
-    public fg1(xg1 xg1Var, byte b) {
-        this.a = b;
-        this.b = xg1Var;
+import android.view.View;
+import java.util.ArrayList;
+public final class fg1 implements Runnable {
+    public final yg1 a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final View e;
+    public final float f;
+    public final float h;
+
+    public fg1(yg1 yg1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+        this.a = yg1Var;
+        this.b = arrayList;
+        this.c = arrayList2;
+        this.d = arrayList3;
+        this.e = view;
+        this.f = f;
+        this.h = f2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        xg1 xg1Var = this.b;
-        switch (b) {
-            case 0:
-                xg1Var.I0 = Integer.MAX_VALUE;
-                xg1Var.i1();
-                xg1Var.J0 = null;
-                return;
-            case 1:
-                xg1Var.a1(false);
-                xg1Var.F.f();
-                return;
-            default:
-                xg1Var.Z0();
-                return;
-        }
+        this.a.T0(this.b, this.c, this.d, this.e, this.f, this.h);
     }
 }

@@ -1,46 +1,72 @@
 package defpackage;
+public final class lf2 implements Runnable {
+    public final byte a;
+    public final nf2 b;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class lf2 extends q99 {
-    public float n1;
-    public long o1;
-
-    @Override
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
-        this.o1 = System.currentTimeMillis();
-        RectF rectF = ol.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.n1;
-            if (f != 0.0f) {
-                this.n1 = cq1.x((float) min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.n1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.n1;
-            if (f2 != 1.0f) {
-                this.n1 = my6.z((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public lf2(nf2 nf2Var, byte b) {
+        this.a = b;
+        this.b = nf2Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8 && this.n1 != 0.0f) {
-            this.n1 = 0.0f;
+    public final void run() {
+        boolean z;
+        int i;
+        byte b;
+        byte b2 = this.a;
+        nf2 nf2Var = this.b;
+        switch (b2) {
+            case 0:
+                nf2Var.c(true);
+                return;
+            default:
+                nf2Var.e = nf2Var.b();
+                byte b3 = nf2Var.f;
+                byte b4 = nf2Var.h;
+                cw1 cw1Var = nf2Var.a;
+                if (nf2Var.b == null) {
+                    if (cw1Var.getUserConfig().e() == cw1Var.a()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        i = 3;
+                    } else {
+                        i = 0;
+                    }
+                    ?? s99Var = new s99(i, cw1Var.getCurrentAccount(), cw1Var.getResourceProvider(), nf2Var.getContext(), nf2Var.a);
+                    s99Var.n1 = 1.0f;
+                    s99Var.setWillNotDraw(false);
+                    nf2Var.b = s99Var;
+                    int M = pl.M(4.0f);
+                    if (qf6.a0) {
+                        b = 0;
+                    } else {
+                        b = b4;
+                    }
+                    int i2 = M + b;
+                    int M2 = pl.M(4.0f);
+                    int M3 = pl.M(4.0f);
+                    if (!qf6.a0) {
+                        b4 = 0;
+                    }
+                    s99Var.setPadding(i2, M2, M3 + b4, pl.M(b3));
+                    nf2Var.b.setDelegate(new ls9(nf2Var, (byte) 21));
+                    nf2Var.b.setClipChildren(false);
+                    nf2Var.b.setClipToPadding(false);
+                    nf2Var.addView(nf2Var.b, sye.e(-2, b3 + 70, 5));
+                }
+                nf2Var.c(false);
+                if (nf2Var.b.isEnabled()) {
+                    nf2Var.y = true;
+                    nf2Var.b.m(nf2Var.e, cw1Var.s8, true);
+                    nf2Var.b.p(false);
+                    return;
+                }
+                nf2Var.y = false;
+                nf2Var.b.setTransitionProgress(1.0f);
+                return;
         }
     }
 }

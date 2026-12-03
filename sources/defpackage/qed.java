@@ -5,12 +5,12 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Looper;
-public final class qed extends m35 {
-    public final gqb F;
+public final class qed extends o35 {
+    public final hqb F;
 
-    public qed(Context context, Looper looper, yf4 yf4Var, gqb gqbVar, t35 t35Var, u35 u35Var) {
-        super(270, yf4Var, t35Var, u35Var, context, looper);
-        this.F = gqbVar;
+    public qed(Context context, Looper looper, ag4 ag4Var, hqb hqbVar, v35 v35Var, w35 w35Var) {
+        super(270, ag4Var, v35Var, w35Var, context, looper);
+        this.F = hqbVar;
     }
 
     @Override
@@ -26,16 +26,16 @@ public final class qed extends m35 {
     }
 
     @Override
-    public final ab4[] f() {
+    public final bb4[] f() {
         return kpd.c;
     }
 
     @Override
     public final Bundle h() {
-        gqb gqbVar = this.F;
-        gqbVar.getClass();
+        hqb hqbVar = this.F;
+        hqbVar.getClass();
         Bundle bundle = new Bundle();
-        String str = gqbVar.a;
+        String str = hqbVar.a;
         if (str != null) {
             bundle.putString("api", str);
         }

@@ -19,7 +19,7 @@ public final class w9d implements ServiceConnection {
     public boolean f;
 
     public w9d(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new hv7("Firebase-FirebaseInstanceIdServiceConnection"));
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new iv7("Firebase-FirebaseInstanceIdServiceConnection"));
         scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
         scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
         this.d = new ArrayDeque();
@@ -58,7 +58,7 @@ public final class w9d implements ServiceConnection {
         }
         v9dVar = new v9d(intent);
         ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        v9dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new dzb(scheduledThreadPoolExecutor.schedule(new z6d(v9dVar, (byte) 2), 20L, TimeUnit.SECONDS), (byte) 26));
+        v9dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new dzb(scheduledThreadPoolExecutor.schedule(new y6d(v9dVar, (byte) 3), 20L, TimeUnit.SECONDS), (byte) 26));
         this.d.add(v9dVar);
         a();
         return v9dVar.b.getTask();

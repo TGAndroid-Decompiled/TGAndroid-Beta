@@ -1,6 +1,12 @@
 package defpackage;
 public interface pt3 {
-    public static final cc3 t = new cc3((byte) 26);
+    void I(int i, t37 t37Var);
 
-    void release();
+    void N(int i, t37 t37Var, hl2 hl2Var);
+
+    void h(int i, t37 t37Var, Exception exc);
+
+    void n(int i, t37 t37Var, int i2);
+
+    void y(int i, t37 t37Var);
 }

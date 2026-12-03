@@ -9,44 +9,44 @@ public final class gn9 {
         this.a = xn9Var;
     }
 
-    public final void a(jl0 jl0Var) {
-        jl0 jl0Var2;
+    public final void a(kl0 kl0Var) {
+        kl0 kl0Var2;
         xn9 xn9Var = this.a;
         ArrayList arrayList = xn9Var.t3;
-        int indexOf = arrayList.indexOf(jl0Var);
-        if (indexOf >= 0 && xn9.A3(jl0Var)) {
+        int indexOf = arrayList.indexOf(kl0Var);
+        if (indexOf >= 0 && xn9.A3(kl0Var)) {
             int T3 = xn9Var.T3(indexOf);
             if (T3 >= arrayList.size()) {
                 T3 = arrayList.size() - 1;
             }
-            km9 km9Var = xn9Var.R3;
-            if (km9Var != null) {
-                km9Var.d();
+            lm9 lm9Var = xn9Var.R3;
+            if (lm9Var != null) {
+                lm9Var.d();
             }
             while (T3 >= indexOf) {
                 arrayList.remove(T3);
                 T3--;
             }
-            jl0 jl0Var3 = null;
+            kl0 kl0Var3 = null;
             if (indexOf > 0) {
-                jl0Var2 = (jl0) arrayList.get(indexOf - 1);
+                kl0Var2 = (kl0) arrayList.get(indexOf - 1);
             } else {
-                jl0Var2 = null;
+                kl0Var2 = null;
             }
-            if (jl0Var2 != null && !jl0Var2.i && !xn9.A3(jl0Var2) && !xn9.H3(jl0Var2.b)) {
-                jl0Var3 = jl0Var2;
+            if (kl0Var2 != null && !kl0Var2.i && !xn9.A3(kl0Var2) && !xn9.H3(kl0Var2.b)) {
+                kl0Var3 = kl0Var2;
             }
             if (arrayList.isEmpty()) {
-                jl0Var3 = new jl0(new TL_iv.pageBlockParagraph(), 0, 0);
-                arrayList.add(jl0Var3);
+                kl0Var3 = new kl0(new TL_iv.pageBlockParagraph(), 0, 0);
+                arrayList.add(kl0Var3);
             }
             xn9Var.g3.O(false);
-            km9 km9Var2 = xn9Var.R3;
-            if (km9Var2 != null) {
-                km9Var2.h();
+            lm9 lm9Var2 = xn9Var.R3;
+            if (lm9Var2 != null) {
+                lm9Var2.h();
             }
-            if (jl0Var3 != null) {
-                xn9Var.post(new rm9(xn9Var, jl0Var3, (byte) 23));
+            if (kl0Var3 != null) {
+                xn9Var.post(new sm9(xn9Var, kl0Var3, (byte) 23));
             }
         }
     }

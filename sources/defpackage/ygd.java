@@ -4,7 +4,7 @@ public final class ygd {
     public final long b = System.currentTimeMillis();
     public long c;
 
-    public ygd(b10 b10Var) {
-        this.a = b10Var.a;
+    public ygd(c10 c10Var) {
+        this.a = c10Var.a;
     }
 }

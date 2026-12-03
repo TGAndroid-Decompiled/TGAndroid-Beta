@@ -1,29 +1,25 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
-public final class i87 implements am {
-    public final byte a;
-    public final Object b;
-
-    public i87(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import org.telegram.tgnet.tl.TL_stories;
+public final class i87 extends TLRPC.TL_messageMediaStory {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.via_mention = inputSerializedData.readBool(z);
+        this.peer = ah7.s1(ygc.t0).y1(this.user_id);
     }
 
     @Override
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ol.d3(new lr6((s87) obj, document, (byte) 17));
-                return;
-            case 1:
-                ol.d3(new b49((l49) obj, document));
-                return;
-            default:
-                ol.d3(new o2b((j9b) obj, document, (byte) 6));
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147811);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.via_mention);
     }
 }

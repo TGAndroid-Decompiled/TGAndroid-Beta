@@ -1,160 +1,99 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class iu extends t3d {
-    public final o C0;
+import android.view.View;
+public final class iu extends k11 {
+    public final byte d = 1;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public iu(o oVar, Activity activity) {
-        super(activity);
-        this.C0 = oVar;
+    public iu(mv1 mv1Var, u87 u87Var, md2 md2Var) {
+        this.g = mv1Var;
+        this.e = u87Var;
+        this.f = md2Var;
     }
 
     @Override
-    public final g4d getInstantViewLoader() {
-        m mVar = this.C0.v0[0];
-        if (!mVar.e()) {
-            g4d g4dVar = mVar.F;
-            if (g4dVar != null) {
-                g4dVar.a();
-                g4d g4dVar2 = mVar.F;
-                TLRPC.TL_webPage tL_webPage = g4dVar2.j;
-                if (tL_webPage != null) {
-                    i4d.o(tL_webPage);
-                    g4dVar2.j = null;
+    public final void b() {
+        switch (this.d) {
+            case 0:
+                tm5 tm5Var = (tm5) this.e;
+                tm5Var.c.m(tm5Var.w, true);
+                View view = tm5Var.s;
+                if (view != null) {
+                    view.invalidate();
                 }
-                mVar.F = null;
-                return null;
-            }
-        } else {
-            kw0 webView = mVar.getWebView();
-            g4d g4dVar3 = mVar.F;
-            if (webView == null) {
-                if (g4dVar3 != null) {
-                    g4dVar3.a();
-                    g4d g4dVar4 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage2 = g4dVar4.j;
-                    if (tL_webPage2 != null) {
-                        i4d.o(tL_webPage2);
-                        g4dVar4.j = null;
-                    }
-                    mVar.F = null;
-                }
-            } else if (g4dVar3 != null && (g4dVar3.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
-                mVar.F.d(mVar.getWebView());
-                return mVar.F;
-            } else if (mVar.F != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.F.d)) {
-                return mVar.F;
-            } else {
-                g4d g4dVar5 = mVar.F;
-                if (g4dVar5 != null) {
-                    g4dVar5.a();
-                    g4d g4dVar6 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage3 = g4dVar6.j;
-                    if (tL_webPage3 != null) {
-                        i4d.o(tL_webPage3);
-                        g4dVar6.j = null;
-                    }
-                    mVar.F = null;
-                }
-                g4d g4dVar7 = new g4d(mVar.M.Y);
-                mVar.F = g4dVar7;
-                kw0 webView2 = mVar.getWebView();
-                if (!g4dVar7.b) {
-                    g4dVar7.b = true;
-                    g4dVar7.d = webView2.getUrl();
-                    g4dVar7.e = webView2.getProgress();
-                    g4dVar7.f = webView2.b;
-                    g4dVar7.l = i4d.e(webView2, new f4d(g4dVar7, (byte) 0));
-                    TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
-                    tL_messages_getWebPage.url = g4dVar7.d;
-                    tL_messages_getWebPage.hash = 0;
-                    g4dVar7.k = ConnectionsManager.getInstance(g4dVar7.a).sendRequest(tL_messages_getWebPage, new hv9(g4dVar7, (byte) 27));
-                }
-                return mVar.F;
-            }
-        }
-        return null;
-    }
-
-    public final void j(float f) {
-        int f2 = lo2.f(this.b0, this.x, this.E);
-        de0 de0Var = this.N;
-        de0Var.a(f2);
-        de0Var.b(lo2.f(this.b0, this.x, this.E));
-        this.M.invalidate();
-        o oVar = this.C0;
-        fb fbVar = oVar.j0;
-        if (fbVar != null) {
-            fbVar.setOpenProgress(f);
-        }
-        ex exVar = oVar.L;
-        if (exVar != null) {
-            exVar.u();
-        }
-    }
-
-    public final void k(boolean z) {
-        float f;
-        long j;
-        if (this.a0 != z) {
-            ValueAnimator valueAnimator = this.x0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.a0 = z;
-            vt0 vt0Var = this.c0;
-            if (z) {
-                int i = this.d0;
-                int i2 = lka.l0;
-                if (i != i2) {
-                    this.d0 = i2;
-                    vt0Var.setHint(of6.a0(null, null, 2131754344, l1a.a().a));
-                }
-            }
-            vt0Var.setVisibility(0);
-            float f2 = 0.0f;
-            if (!this.v0 && !z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.N.c(true, f);
-            float f3 = this.b0;
-            if (z) {
-                f2 = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
-            this.x0 = ofFloat;
-            ofFloat.addUpdateListener(new s2c(this, (byte) 25));
-            this.x0.addListener(new s6a((byte) 18, this, z));
-            this.x0.setInterpolator(j63.h);
-            this.x0.setDuration(360L);
-            this.x0.start();
-            ol.r(new m3d(this, (byte) 0));
-            m3d m3dVar = new m3d(this, (byte) 0);
-            if (this.a0) {
-                j = 100;
-            } else {
-                j = 0;
-            }
-            ol.e3(m3dVar, j);
-        }
-        fb fbVar = this.C0.j0;
-        if (fbVar != null) {
-            fbVar.setOpened(z);
+                c(false);
+                return;
+            default:
+                super.b();
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((ViewGroup.MarginLayoutParams) this.C0.j0.getLayoutParams()).topMargin = getMeasuredHeight();
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 1:
+                if (!z) {
+                    pl.f3(new bq1(((mv1) this.g).a, (byte) 7), 250L);
+                    return;
+                }
+                return;
+            default:
+                super.c(z);
+                return;
+        }
+    }
+
+    @Override
+    public final void d() {
+        View view;
+        byte b = this.d;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.g;
+        switch (b) {
+            case 0:
+                pa6 pa6Var = (pa6) obj3;
+                tm5 tm5Var = (tm5) obj2;
+                tm5Var.getClass();
+                la6 la6Var = tm5Var.c;
+                ow owVar = (ow) obj;
+                if (owVar != null) {
+                    view = owVar.b;
+                } else {
+                    view = null;
+                }
+                tm5Var.s = view;
+                nrb nrbVar = (nrb) pa6Var.i;
+                la6Var.m(tm5Var.w, true);
+                if (owVar != null) {
+                    tm5Var.w = la6.j(owVar.d, pa6Var.i, 0.0f);
+                    int w0 = wtb.w0(null, wtb.Ce, false);
+                    tm5Var.w.g(wtb.p1(0.8f, w0), wtb.p1(1.3f, w0), wtb.p1(1.0f, w0), wtb.p1(4.0f, w0));
+                    tm5Var.w.x.setStrokeWidth(pl.O(1.25f));
+                    la6Var.b(tm5Var.w, owVar);
+                }
+                View view2 = tm5Var.s;
+                if (view2 != null) {
+                    view2.invalidate();
+                }
+                super.d();
+                return;
+            default:
+                cw1 cw1Var = ((mv1) obj3).a;
+                cw1Var.pc = ((u87) obj2).f1();
+                cw1Var.qc = 0;
+                cw1Var.rc = null;
+                ((md2) obj).invalidate();
+                return;
+        }
+    }
+
+    public iu(tm5 tm5Var, ow owVar, pa6 pa6Var) {
+        this.e = tm5Var;
+        this.f = owVar;
+        this.g = pa6Var;
     }
 }

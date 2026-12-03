@@ -1,3 +1,3 @@
 package defpackage;
-public final class rpf extends mad implements qm5 {
+public final class rpf extends mad implements sm5 {
 }

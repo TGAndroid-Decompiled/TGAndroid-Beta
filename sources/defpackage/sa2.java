@@ -1,55 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class sa2 extends pqb {
-    public final byte a0 = 0;
+import org.telegram.tgnet.TLRPC;
+public final class sa2 extends bi8 {
+    public final va2 a;
 
-    public sa2(fx8 fx8Var, Context context, rtb rtbVar) {
-        super(18, rtbVar, context, false, false);
+    public sa2(va2 va2Var) {
+        this.a = va2Var;
     }
 
     @Override
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.Z6;
-                return i;
-            default:
-                return i;
-        }
+    public final void F() {
+        this.a.e.getImageReceiver().v0(true, true);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a0) {
-            case 0:
-                if (of6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = ol.M(20.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (of6.a0) {
-                    i = ol.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final defpackage.ii8 M(defpackage.u87 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa2.M(u87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ii8");
     }
 
-    public sa2(Context context) {
-        super(context);
+    @Override
+    public final boolean N() {
+        va2 va2Var = this.a;
+        long j = va2Var.C0;
+        if (j == 0) {
+            return true;
+        }
+        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+        tL_photos_updateProfilePhoto.bot = va2Var.getMessagesController().o1(j);
+        tL_photos_updateProfilePhoto.flags |= 2;
+        tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
+        va2Var.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new gf(this, (byte) 12));
+        return false;
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.s.p(str, str2, z);
+    }
+
+    @Override
+    public final int x() {
+        return 1;
     }
 }

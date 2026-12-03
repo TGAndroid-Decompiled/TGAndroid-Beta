@@ -1,40 +1,25 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class w57 extends yc9 {
-    public final x57 a;
+import org.telegram.tgnet.TLRPC;
+public final class w57 extends bi8 {
+    public final a67 a;
 
-    public w57(x57 x57Var) {
-        this.a = x57Var;
+    public w57(a67 a67Var) {
+        this.a = a67Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
-        int S;
-        int i = 0;
-        rect.left = 0;
-        rect.right = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        zc9 layoutManager = recyclerView.getLayoutManager();
-        y57 y57Var = this.a.j3;
-        if (layoutManager == y57Var.d && (S = RecyclerView.S(view)) != 0 && !y57Var.f.N()) {
-            if (y57Var.f.I() == null && y57Var.f.V == null) {
-                rect.top = ol.M(2.0f);
-            } else {
-                S--;
-                r57 r57Var = y57Var.d;
-                r57Var.z1();
-                if (S > r57Var.U) {
-                    rect.top = ol.M(2.0f);
-                }
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            a67 a67Var = this.a;
+            if (i < a67Var.R.size()) {
+                a67Var.y.y((TLRPC.BotInlineResult) a67Var.R.get(i), z, i2);
             }
-            if (!y57Var.d.C1(S)) {
-                i = ol.M(2.0f);
-            }
-            rect.right = i;
         }
+    }
+
+    @Override
+    public final defpackage.ii8 M(defpackage.u87 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w57.M(u87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ii8");
     }
 }

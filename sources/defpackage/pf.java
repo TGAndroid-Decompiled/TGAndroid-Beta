@@ -1,10 +1,22 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class pf implements TextView.OnEditorActionListener {
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.webkit.JsPromptResult;
+import android.widget.EditText;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+public final class pf implements DialogInterface.OnDismissListener {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -16,97 +28,207 @@ public final class pf implements TextView.OnEditorActionListener {
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        int b;
-        int b2;
-        byte b3 = this.a;
-        od9 od9Var = null;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        Runnable runnable;
+        e lastFragment;
+        HashMap hashMap;
+        HashMap hashMap2;
+        k0d k0dVar;
+        byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
-        switch (b3) {
+        switch (b) {
             case 0:
-                pd pdVar = (pd) obj2;
-                nf nfVar = (nf) obj;
-                if ((i != 6 && keyEvent.getKeyCode() != 66) || !pdVar.isShowing()) {
-                    return false;
-                }
-                nfVar.n(pdVar, 0);
-                return true;
+                pl.v1((EditText) obj2);
+                pl.v1((EditText) obj);
+                return;
             case 1:
-                jk1 jk1Var = (jk1) obj2;
-                o7b o7bVar = (o7b) obj;
-                if (i != 5) {
-                    return false;
+                mv2 mv2Var = (mv2) obj;
+                if (!((AtomicBoolean) obj2).get()) {
+                    mv2Var.accept(Boolean.FALSE);
+                    return;
                 }
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                qj1 qj1Var = new qj1(jk1Var, twoStepVerificationActivity, (byte) 1);
-                twoStepVerificationActivity.a0 = (byte) 1;
-                twoStepVerificationActivity.c0 = qj1Var;
-                jk1Var.G0.setLoading(true);
-                twoStepVerificationActivity.x0(new rj1(jk1Var, o7bVar, twoStepVerificationActivity, (byte) 1));
-                return true;
+                return;
             case 2:
-                m82 m82Var = (m82) obj;
-                o82 o82Var = (o82) ((p30) obj2).e;
-                mub mubVar = o82Var.L;
-                if (i != 5) {
-                    return false;
+                e eVar = (e) obj2;
+                DialogInterface.OnDismissListener onDismissListener = (DialogInterface.OnDismissListener) obj;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(dialogInterface);
                 }
-                View G = mubVar.G(m82Var);
-                if (G != null) {
-                    od9Var = mubVar.U(G);
+                eVar.onDialogDismiss((Dialog) dialogInterface);
+                if (dialogInterface == eVar.visibleDialog) {
+                    eVar.visibleDialog = null;
+                    return;
                 }
-                if (od9Var != null && (b = od9Var.b()) != -1) {
-                    int i2 = b - o82Var.F0;
-                    int i3 = o82Var.b0;
-                    if (i2 == i3 - 1) {
-                        if (i3 < o82Var.V) {
-                            o82Var.c0();
-                        } else {
-                            o82Var.d.j(m82Var.getTextView());
-                        }
+                return;
+            case 3:
+                e eVar2 = (e) obj2;
+                zg0 zg0Var = (zg0) obj;
+                eVar2.onPause();
+                eVar2.onFragmentDestroy();
+                if (zg0Var != null && (runnable = zg0Var.b) != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 4:
+                wt wtVar = (wt) obj;
+                if (!((AtomicBoolean) obj2).get()) {
+                    wtVar.run();
+                    return;
+                }
+                return;
+            case 5:
+                boolean[] zArr = (boolean[]) obj2;
+                jv0 jv0Var = (jv0) obj;
+                if (!zArr[0]) {
+                    jv0Var.a(Boolean.FALSE);
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+            case 6:
+                boolean[] zArr2 = (boolean[]) obj2;
+                gv0 gv0Var = (gv0) obj;
+                if (!zArr2[0]) {
+                    zArr2[0] = true;
+                    gv0Var.a(null);
+                    return;
+                }
+                return;
+            case 7:
+                ((Runnable) obj).run();
+                ((pw0) obj2).d0 = null;
+                return;
+            case 8:
+                boolean[] zArr3 = (boolean[]) obj2;
+                JsPromptResult jsPromptResult = (JsPromptResult) obj;
+                if (!zArr3[0]) {
+                    zArr3[0] = true;
+                    jsPromptResult.cancel();
+                    return;
+                }
+                return;
+            case 9:
+                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj2;
+                ArrayList arrayList = ExternalActionActivity.y;
+                externalActionActivity.setResult(1, new Intent().putExtra("error", ((TLRPC.TL_error) obj).text));
+                externalActionActivity.finish();
+                return;
+            case 10:
+                LaunchActivity launchActivity = (LaunchActivity) obj2;
+                qd qdVar = (qd) obj;
+                String str = LaunchActivity.C1;
+                if (qdVar == launchActivity.G0) {
+                    ActionBarLayout actionBarLayout = launchActivity.p0;
+                    if (actionBarLayout == null) {
+                        lastFragment = null;
                     } else {
-                        od9 L = mubVar.L(b + 1);
-                        if (L != null) {
-                            View view = L.a;
-                            if (view instanceof en8) {
-                                ((en8) view).getTextView().requestFocus();
-                            }
-                        }
+                        lastFragment = actionBarLayout.getLastFragment();
                     }
+                    try {
+                        String str2 = qf6.D0().B.c;
+                        if (lastFragment != null) {
+                            c41 b0 = c41.b0(lastFragment);
+                            if (str2.equals("en")) {
+                                hashMap2 = launchActivity.J0;
+                            } else {
+                                hashMap2 = launchActivity.I0;
+                            }
+                            u31 Q = b0.Q(2131624104, 36, LaunchActivity.T(2131752518, "ChangeLanguageLater", hashMap2));
+                            Q.j = 5000;
+                            Q.j();
+                        } else {
+                            c41 c41Var = new c41(n21.a(launchActivity), null);
+                            if (str2.equals("en")) {
+                                hashMap = launchActivity.J0;
+                            } else {
+                                hashMap = launchActivity.I0;
+                            }
+                            u31 Q2 = c41Var.Q(2131624104, 36, LaunchActivity.T(2131752518, "ChangeLanguageLater", hashMap));
+                            Q2.j = 5000;
+                            Q2.j();
+                        }
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                    }
+                    launchActivity.G0 = null;
+                } else if (qdVar == launchActivity.E0) {
+                    ah7.e1();
+                    SharedPreferences.Editor edit = ah7.e1().edit();
+                    edit.putBoolean("proxy_enabled", false);
+                    edit.commit();
+                    ConnectionsManager.setProxySettings(false, null);
+                    es7.e().k(281, new Object[0]);
+                    launchActivity.E0 = null;
                 }
-                return true;
+                launchActivity.D0.remove(qdVar);
+                return;
+            case 11:
+                q57 q57Var = (q57) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    q57Var.Q();
+                    return;
+                }
+                return;
+            case 12:
+                no1 no1Var = (no1) obj;
+                if (!((boolean[]) obj2)[0]) {
+                    no1Var.run();
+                    return;
+                }
+                return;
+            case 13:
+                e88 e88Var = (e88) obj;
+                if (!((boolean[]) obj2)[0]) {
+                    e88Var.a(Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 14:
+                n5a n5aVar = (n5a) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    n5aVar.a(true);
+                }
+                n5aVar.x = null;
+                return;
+            case 15:
+                ((boolean[]) obj2)[0] = true;
+                Runnable runnable2 = ((Runnable[]) obj)[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
+            case 16:
+                aaa aaaVar = (aaa) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    aaaVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                return;
+            case 17:
+                qqc qqcVar = (qqc) obj2;
+                if (!((boolean[]) obj)[0]) {
+                    qqcVar.u0.b();
+                    return;
+                }
+                return;
             default:
-                ym8 ym8Var = (ym8) obj;
-                bn8 bn8Var = ((zm8) obj2).d;
-                if (i != 5) {
-                    return false;
-                }
-                mub mubVar2 = bn8Var.c;
-                View G2 = mubVar2.G(ym8Var);
-                if (G2 != null) {
-                    od9Var = mubVar2.U(G2);
-                }
-                if (od9Var != null && (b2 = od9Var.b()) != -1) {
-                    int i4 = b2 - bn8Var.o0;
-                    int i5 = bn8Var.E;
-                    if (i4 == i5 - 1) {
-                        if (i5 < bn8Var.n) {
-                            bn8Var.h0();
-                        } else {
-                            ol.u1(ym8Var.getTextView());
-                        }
+                TLRPC.User user = (TLRPC.User) obj2;
+                TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = (TL_wallet.walletTransactionPeerUser) obj;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (user != null) {
+                        k0dVar = new k0d(user);
                     } else {
-                        od9 L2 = bn8Var.c.L(b2 + 1);
-                        if (L2 != null) {
-                            View view2 = L2.a;
-                            if (view2 instanceof en8) {
-                                ((en8) view2).getTextView().requestFocus();
-                            }
-                        }
+                        k0dVar = new k0d(wallettransactionpeeruser.address);
+                        k0dVar.A0(wallettransactionpeeruser.domain);
                     }
+                    S.presentFragment(k0dVar);
+                    return;
                 }
-                return true;
+                return;
         }
     }
 }

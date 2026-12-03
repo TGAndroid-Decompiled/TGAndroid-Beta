@@ -1,205 +1,152 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-public final class a35 implements v25, hm0, e25 {
-    public final v25 a;
-    public pf9 c;
-    public us3 d;
-    public int e;
-    public v25 f;
-    public q15 h;
-    public boolean n;
-    public boolean r;
-    public RecordingCanvas s;
-    public final ae9 w = new ae9(0, false);
-    public final RenderNode b = wl1.k();
+import java.util.Iterator;
+public final class a35 implements x25, im0, g25 {
+    public final x25 a;
+    public final x25 b;
+    public final be9 c = new be9(0, false);
+    public float d;
 
-    public a35(v25 v25Var) {
-        this.a = v25Var;
+    public a35(x25 x25Var, x25 x25Var2) {
+        this.a = x25Var;
+        this.b = x25Var2;
+    }
+
+    public static g25 i(x25 x25Var) {
+        if (x25Var instanceof g25) {
+            g25 g25Var = (g25) x25Var;
+            if (g25Var.h()) {
+                return g25Var;
+            }
+        }
+        return null;
     }
 
     @Override
     public final int a() {
-        q15 q15Var = this.h;
-        if (q15Var == null) {
-            q15Var = null;
-        }
-        if (q15Var != null) {
-            return q15Var.a();
-        }
-        return 0;
+        return j().a();
     }
 
     @Override
-    public final gm0 b() {
-        gm0 gm0Var = new gm0(this, this, this);
-        c(gm0Var);
-        return gm0Var;
+    public final hm0 b() {
+        hm0 hm0Var = new hm0(this, this, this);
+        c(hm0Var);
+        return hm0Var;
     }
 
     @Override
-    public final void c(gm0 gm0Var) {
-        this.w.add(gm0Var);
+    public final void c(hm0 hm0Var) {
+        this.c.add(hm0Var);
     }
 
     @Override
     public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        us3 us3Var;
-        q15 q15Var = this.h;
-        if (q15Var == null) {
-            q15Var = null;
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        if (this.d < 1.0f) {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            i(this.a).d(f3, f4, i2, canvas2, rectF2);
+        } else {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
         }
-        if (this.f != null || q15Var == null) {
-            canvas.save();
-            float f3 = 1.0f / i;
-            canvas.scale(f3, f3);
-            canvas.translate(-f, -f2);
-            v25 v25Var = this.f;
-            if (v25Var != null) {
-                float f4 = i << 1;
-                v25Var.e(rectF.left - f4, rectF.top - f4, rectF.right + f4, rectF.bottom + f4, canvas);
+        float f5 = this.d;
+        if (f5 > 0.0f) {
+            if (f5 < 1.0f) {
+                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
             }
-            if (q15Var == null && Build.VERSION.SDK_INT >= 31 && (us3Var = this.d) != null) {
-                us3Var.c(canvas, this.e);
+            RectF rectF3 = rectF2;
+            Canvas canvas3 = canvas2;
+            int i3 = i2;
+            i(this.b).d(f3, f4, i3, canvas3, rectF3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
             }
-            canvas.restore();
-        }
-        if (q15Var != null) {
-            q15Var.d(f, f2, i, canvas, rectF);
         }
     }
 
     @Override
     public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        if (!canvas.isHardwareAccelerated()) {
-            v25 v25Var = this.a;
-            if (v25Var != null) {
-                v25Var.e(f, f2, f3, f4, canvas);
-            }
-        } else if (!this.r) {
-            v25 v25Var2 = this.f;
-            if (v25Var2 != null) {
-                v25Var2.e(f, f2, f3, f4, canvas);
-            }
-            canvas.save();
-            if (!this.n) {
-                canvas.clipRect(f, f2, f3, f4);
-            }
-            if (Build.VERSION.SDK_INT >= 31) {
-                q15 q15Var = this.h;
-                if (q15Var != null) {
-                    q15Var.e(f, f2, f3, f4, canvas);
-                } else {
-                    us3 us3Var = this.d;
-                    if (us3Var != null) {
-                        us3Var.c(canvas, this.e);
-                    }
-                }
-                canvas.restore();
-            }
-            canvas.drawRenderNode(this.b);
-            canvas.restore();
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Canvas canvas2;
+        if (this.d < 1.0f) {
+            this.a.e(f, f2, f3, f4, canvas);
+            f5 = f;
+            canvas2 = canvas;
+            f8 = f4;
+            f7 = f3;
+            f6 = f2;
         } else {
-            jnb.c();
+            f5 = f;
+            f6 = f2;
+            f7 = f3;
+            f8 = f4;
+            canvas2 = canvas;
+        }
+        float f9 = this.d;
+        if (f9 > 0.0f) {
+            if (f9 < 1.0f) {
+                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
+            }
+            Canvas canvas3 = canvas2;
+            this.b.e(f5, f6, f7, f8, canvas3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
         }
     }
 
     @Override
     public final int f() {
-        us3 us3Var;
-        ss3 ss3Var;
-        q15 q15Var = this.h;
-        if (q15Var == null) {
-            q15Var = null;
-        }
-        if (q15Var != null) {
-            return q15Var.f();
-        }
-        if (Build.VERSION.SDK_INT >= 31 && (us3Var = this.d) != null) {
-            int i = this.e;
-            if (us3Var.a && us3Var.k != 0) {
-                ts3 ts3Var = (ts3) us3Var.j.get(0);
-                if ((i == -2 || i == -4) && (ss3Var = ts3Var.c) != null) {
-                    return ss3Var.e;
-                }
-                return ts3Var.b.e;
-            }
-            return 1;
-        }
-        return 1;
+        return j().f();
     }
 
     @Override
     public final int g() {
-        q15 q15Var = this.h;
-        if (q15Var == null) {
-            q15Var = null;
-        }
-        if (q15Var != null) {
-            return q15Var.g();
-        }
-        return 0;
+        return j().g();
     }
 
     @Override
     public final boolean h() {
-        if (f() > 1) {
+        if (i(this.a) != null && i(this.b) != null) {
             return true;
         }
         return false;
     }
 
-    public final RecordingCanvas i(int i, int i2) {
-        if (!this.r) {
-            this.r = true;
-            this.b.setPosition(0, 0, i, i2);
-            RecordingCanvas beginRecording = this.b.beginRecording(i, i2);
-            this.s = beginRecording;
-            return beginRecording;
+    public final g25 j() {
+        g25 i = i(this.a);
+        g25 i2 = i(this.b);
+        if (i.f() <= i2.f()) {
+            return i;
         }
-        jnb.c();
-        return null;
+        return i2;
     }
 
-    public final void j() {
-        if (this.r) {
-            this.b.endRecording();
-            this.r = false;
-            this.s = null;
-            return;
+    public final void k(float f) {
+        if (this.d != f) {
+            this.d = f;
+            Iterator it = this.c.iterator();
+            while (it.hasNext()) {
+                hm0 hm0Var = (hm0) it.next();
+                hm0Var.updateColors();
+                hm0Var.invalidateSelf();
+            }
         }
-        jnb.c();
-    }
-
-    public final boolean k(int i, int i2) {
-        if (this.b.hasDisplayList() && this.b.getWidth() == i && this.b.getHeight() == i2) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void l(float f) {
-        RenderEffect renderEffect;
-        RenderNode renderNode = this.b;
-        if (f > 0.0f) {
-            renderEffect = RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP);
-        } else {
-            renderEffect = null;
-        }
-        renderNode.setRenderEffect(renderEffect);
-    }
-
-    public final void m(float f, RenderEffect renderEffect) {
-        this.b.setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP), renderEffect));
-    }
-
-    public final void n(int i, int i2) {
-        this.b.setPosition(0, 0, i, i2);
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public abstract class cld {
-    public static final gl2 a = new gl2((byte) 20);
+    public static final hl2 a = new hl2((byte) 20);
 }

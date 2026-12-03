@@ -1,17 +1,24 @@
 package defpackage;
-public enum i0c extends p2c {
+public enum i0c extends q2c {
     public i0c() {
-        super("ScriptDataEndTagOpen", 17);
+        super("ScriptDataLessthanSign", 16);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        if (jl1Var.o()) {
-            zzbVar.d(false);
-            zzbVar.c = p2c.I;
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        char d = kl1Var.d();
+        if (d != '!') {
+            if (d != '/') {
+                a0cVar.h("<");
+                kl1Var.q();
+                a0cVar.c = q2c.f;
+                return;
+            }
+            a0cVar.e();
+            a0cVar.c = q2c.H;
             return;
         }
-        zzbVar.h("</");
-        zzbVar.c = p2c.f;
+        a0cVar.h("<!");
+        a0cVar.c = q2c.J;
     }
 }

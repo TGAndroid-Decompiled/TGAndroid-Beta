@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.MappedByteBuffer;
 public abstract class n0f {
-    public static dk7 a(MappedByteBuffer mappedByteBuffer) {
+    public static ek7 a(MappedByteBuffer mappedByteBuffer) {
         long j;
         ByteBuffer duplicate = mappedByteBuffer.duplicate();
         duplicate.order(ByteOrder.BIG_ENDIAN);
@@ -38,22 +38,22 @@ public abstract class n0f {
                     duplicate.getInt();
                     if (1164798569 == i5 || 1701669481 == i5) {
                         duplicate.position((int) (j3 + j));
-                        ?? unbVar = new unb();
+                        ?? vnbVar = new vnb();
                         duplicate.order(ByteOrder.LITTLE_ENDIAN);
                         int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                        unbVar.b = duplicate;
-                        unbVar.a = position;
+                        vnbVar.b = duplicate;
+                        vnbVar.a = position;
                         int i6 = position - duplicate.getInt(position);
-                        unbVar.c = i6;
-                        unbVar.d = unbVar.b.getShort(i6);
-                        return unbVar;
+                        vnbVar.c = i6;
+                        vnbVar.d = vnbVar.b.getShort(i6);
+                        return vnbVar;
                     }
                 }
             }
-            xt3.e("Cannot read metadata.");
+            yt3.e("Cannot read metadata.");
             return null;
         }
-        xt3.e("Cannot read metadata.");
+        yt3.e("Cannot read metadata.");
         return null;
     }
 }

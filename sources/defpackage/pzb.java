@@ -1,5 +1,5 @@
 package defpackage;
-public final class pzb extends ey5 {
+public final class pzb extends gy5 {
     public final StringBuilder e;
 
     public pzb() {
@@ -8,8 +8,8 @@ public final class pzb extends ey5 {
     }
 
     @Override
-    public final ey5 s() {
-        ey5.t(this.e);
+    public final gy5 s() {
+        gy5.t(this.e);
         return this;
     }
 

@@ -42,7 +42,7 @@ public final class wle extends k3e implements RandomAccess {
             ((AbstractList) this).modCount++;
             return;
         }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
     }
 
     @Override
@@ -55,7 +55,7 @@ public final class wle extends k3e implements RandomAccess {
         if (i >= 0 && i < this.c) {
             return;
         }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        yt3.g(a10.h(i, this.c, "Index:", ", Size:"));
     }
 
     @Override
@@ -100,7 +100,7 @@ public final class wle extends k3e implements RandomAccess {
             }
             return new wle(copyOf, this.c, true);
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 

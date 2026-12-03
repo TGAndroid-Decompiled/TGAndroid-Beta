@@ -1,375 +1,322 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.util.LongSparseArray;
-import android.view.MotionEvent;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class acc extends FrameLayout implements zr7 {
-    public ed9 E;
-    public int F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public long L;
-    public ValueAnimator M;
-    public boolean N;
-    public boolean O;
-    public final TLRPC.StickerSetCovered P;
-    public final rtb Q;
-    public float R;
-    public final Paint S;
-    public final int a;
-    public final xbc b;
-    public final TLRPC.StickerSetCovered[] c;
-    public final LongSparseArray d;
-    public final LongSparseArray e;
-    public final View f;
-    public final pbc h;
-    public final qbc n;
-    public final rbc r;
-    public final zbc s;
-    public final tab w;
-    public final FrameLayout x;
-    public e y;
+public final class acc extends lc9 {
+    public final Context c;
+    public boolean r;
+    public boolean s;
+    public int x;
+    public final bcc y;
+    public final SparseArray d = new SparseArray();
+    public final ArrayList e = new ArrayList();
+    public final SparseArray f = new SparseArray();
+    public final HashMap h = new HashMap();
+    public final ArrayList n = new ArrayList();
+    public int w = 5;
 
-    public acc(Context context, final xbc xbcVar, TLRPC.StickerSetCovered[] stickerSetCoveredArr, LongSparseArray longSparseArray, LongSparseArray longSparseArray2, TLRPC.StickerSetCovered stickerSetCovered, rtb rtbVar) {
-        super(context);
-        int i = xgc.t0;
-        this.a = i;
-        this.R = 1.0f;
-        this.S = new Paint();
-        this.b = xbcVar;
-        this.c = stickerSetCoveredArr;
-        this.d = longSparseArray;
-        this.e = longSparseArray2;
-        this.P = stickerSetCovered;
-        this.Q = rtbVar;
-        zbc zbcVar = new zbc(this, context);
-        this.s = zbcVar;
-        this.w = new tab(context, new obc(this, xbcVar), stickerSetCoveredArr, longSparseArray, longSparseArray2, rtbVar);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.x = frameLayout;
-        uub.h(wtb.h5, rtbVar, frameLayout);
-        pbc pbcVar = new pbc(this, context, rtbVar);
-        this.h = pbcVar;
-        pbcVar.setHint(of6.M0(2131745420, null));
-        frameLayout.addView(pbcVar, sye.e(-1, -1, 48));
-        qbc qbcVar = new qbc(this, context, xbcVar);
-        this.n = qbcVar;
-        final c99 c99Var = new c99(this, (byte) 27);
-        qbcVar.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                c99 c99Var2 = c99Var;
-                return xbcVar.e(acc.this.n, c99Var2, motionEvent);
-            }
-        });
-        qbcVar.setOverScrollMode(2);
-        qbcVar.setClipToPadding(false);
-        qbcVar.setItemAnimator(null);
-        qbcVar.setLayoutAnimation(null);
-        rbc rbcVar = new rbc(this, ol.M(58.0f), qbcVar);
-        this.r = rbcVar;
-        qbcVar.setLayoutManager(rbcVar);
-        rbcVar.O = new sbc(this);
-        qbcVar.setOnScrollListener(new tbc(this));
-        qbcVar.setAdapter(zbcVar);
-        qbcVar.setOnItemClickListener(c99Var);
-        addView(qbcVar, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        View view = new View(context);
-        this.f = view;
-        uub.h(wtb.V5, rtbVar, view);
-        view.setAlpha(0.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, ol.f1());
-        layoutParams.topMargin = ol.M(58.0f);
-        addView(view, layoutParams);
-        addView(frameLayout, sye.e(-1, 58, 51));
-        d();
-        ds7 f = ds7.f(i);
-        f.b(this, ds7.x0);
-        f.b(this, ds7.z0);
+    public acc(bcc bccVar, Context context) {
+        this.y = bccVar;
+        this.c = context;
     }
 
-    private void setShadowVisible(boolean z) {
-        float f;
-        if (this.H != z) {
-            this.H = z;
-            ViewPropertyAnimator animate = this.f.animate();
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            np8.s(animate, f, 200L);
-        }
-    }
-
-    public final void a(boolean z) {
-        this.N = z;
-        if (z) {
-            if (getContentTopOffset() > 0 && this.M == null) {
-                int contentTopOffset = getContentTopOffset();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.M = ofFloat;
-                ofFloat.addUpdateListener(new wbc(this, contentTopOffset));
-                this.M.addListener(new jfb(this, (byte) 11));
-                this.M.setDuration(250L);
-                this.M.setInterpolator(hb.w);
-                this.M.start();
-                return;
-            }
-            return;
-        }
-        ValueAnimator valueAnimator = this.M;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.M.cancel();
-            this.M = null;
-        }
-    }
-
-    public final void b(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet) {
-        ubc ubcVar;
-        if (stickerSet != null) {
-            inputStickerSet = new TLRPC.TL_inputStickerSetID();
-            inputStickerSet.access_hash = stickerSet.access_hash;
-            inputStickerSet.id = stickerSet.id;
-        }
-        TLRPC.InputStickerSet inputStickerSet2 = inputStickerSet;
-        if (inputStickerSet2 != null) {
-            xbc xbcVar = this.b;
-            xbcVar.getClass();
-            if (xbcVar instanceof m24) {
-                ubcVar = new ubc(this);
-            } else {
-                ubcVar = null;
-            }
-            mab mabVar = new mab(getContext(), this.y, inputStickerSet2, null, ubcVar, this.Q);
-            mabVar.Z1 = false;
-            mabVar.S1 = new vbc(this, inputStickerSet2);
-            this.y.showDialog(mabVar);
-        }
-    }
-
-    public final boolean c() {
-        int i;
-        boolean z;
-        qbc qbcVar = this.n;
-        int childCount = qbcVar.getChildCount();
-        View view = this.f;
-        FrameLayout frameLayout = this.x;
-        if (childCount <= 0) {
-            int paddingTop = qbcVar.getPaddingTop();
-            this.F = paddingTop;
-            qbcVar.setTopGlowOffset(paddingTop);
-            frameLayout.setTranslationY(this.F);
-            view.setTranslationY(this.F);
-            setShadowVisible(false);
+    @Override
+    public final boolean D(pd9 pd9Var) {
+        if (pd9Var.f == 5) {
             return true;
         }
-        View childAt = qbcVar.getChildAt(0);
-        for (int i2 = 1; i2 < qbcVar.getChildCount(); i2++) {
-            View childAt2 = qbcVar.getChildAt(i2);
-            if (childAt2.getTop() < childAt.getTop()) {
-                childAt = childAt2;
-            }
-        }
-        vb9 vb9Var = (vb9) qbcVar.H(childAt);
-        int top = childAt.getTop() - ol.M(58.0f);
-        if (top > 0 && vb9Var != null && vb9Var.b() == 0) {
-            i = top;
-        } else {
-            i = 0;
-        }
-        if (top < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        setShadowVisible(z);
-        if (this.F == i) {
-            return false;
-        }
-        this.F = i;
-        qbcVar.setTopGlowOffset(ol.M(58.0f) + i);
-        frameLayout.setTranslationY(this.F);
-        view.setTranslationY(this.F);
-        return true;
+        return false;
     }
 
-    public final void d() {
-        qbc qbcVar = this.n;
-        rc9 adapter = qbcVar.getAdapter();
-        zbc zbcVar = this.s;
-        if (adapter == zbcVar) {
-            zbcVar.getClass();
-            return;
-        }
-        this.w.getClass();
-        int childCount = qbcVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = qbcVar.getChildAt(i);
-            if (childAt instanceof n9b) {
-                n9b n9bVar = (n9b) childAt;
-                n9bVar.d();
-                n9bVar.e();
-            }
-        }
+    public final void E(int r19, android.view.View r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.acc.E(int, android.view.View, boolean):void");
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ds7.x0;
-        qbc qbcVar = this.n;
-        zbc zbcVar = this.s;
-        if (i == i3) {
-            if (((Integer) objArr[0]).intValue() == 0) {
-                if (this.K) {
-                    rc9 adapter = qbcVar.getAdapter();
-                    if (adapter != null) {
-                        adapter.n(0, adapter.b(), 0);
-                        return;
-                    }
-                    return;
-                }
-                zbcVar.G();
-            }
-        } else if (i == ds7.z0) {
-            if (this.L != gw6.d0(this.a).Z()) {
-                this.K = false;
-            }
-            if (this.K) {
-                rc9 adapter2 = qbcVar.getAdapter();
-                if (adapter2 != null) {
-                    adapter2.n(0, adapter2.b(), 0);
-                    return;
-                }
-                return;
-            }
-            zbcVar.G();
-        }
+    public final void F(org.telegram.tgnet.TLRPC.StickerSetCovered r9, android.widget.FrameLayout r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.acc.F(org.telegram.tgnet.TLRPC$StickerSetCovered, android.widget.FrameLayout):void");
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        TLRPC.StickerSetCovered stickerSetCovered;
+    public final void G() {
         int i;
         int i2;
-        float f;
-        float f2 = this.R;
-        if (f2 != 0.0f && (stickerSetCovered = this.P) != null) {
-            float f3 = f2 - 0.0053333333f;
-            this.R = f3;
-            if (f3 < 0.0f) {
-                this.R = 0.0f;
-            } else {
-                invalidate();
+        bcc bccVar = this.y;
+        int measuredWidth = bccVar.getMeasuredWidth();
+        int i3 = 0;
+        if (measuredWidth != 0) {
+            int max = Math.max(5, measuredWidth / pl.M(72.0f));
+            this.w = max;
+            sbc sbcVar = bccVar.r;
+            if (sbcVar.J != max) {
+                sbcVar.x1(max);
+                bccVar.K = false;
             }
-            Integer num = (Integer) this.s.h.get(stickerSetCovered);
-            if (num != null) {
-                int intValue = num.intValue();
-                rbc rbcVar = this.r;
-                View m = rbcVar.m(intValue);
-                if (m != null) {
-                    i = (int) m.getY();
-                    i2 = m.getMeasuredHeight() + ((int) m.getY());
+        }
+        if (bccVar.K) {
+            return;
+        }
+        SparseArray sparseArray = this.d;
+        sparseArray.clear();
+        SparseArray sparseArray2 = this.f;
+        sparseArray2.clear();
+        HashMap hashMap = this.h;
+        hashMap.clear();
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        this.x = 0;
+        iw6 d0 = iw6.d0(bccVar.a);
+        ArrayList arrayList2 = new ArrayList(d0.t0[0]);
+        int size = arrayList2.size();
+        arrayList2.addAll(this.n);
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            int i6 = 1;
+            if (i4 >= arrayList2.size()) {
+                break;
+            }
+            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList2.get(i4);
+            if (!stickerSetCovered.covers.isEmpty() || stickerSetCovered.cover != null) {
+                if (i4 == size) {
+                    int i7 = this.x;
+                    this.x = i7 + 1;
+                    sparseArray.put(i7, -1);
+                }
+                arrayList.add(stickerSetCovered);
+                sparseArray2.put(this.x, stickerSetCovered);
+                hashMap.put(stickerSetCovered, Integer.valueOf(this.x));
+                int i8 = this.x;
+                this.x = i8 + 1;
+                int i9 = i5 + 1;
+                sparseArray.put(i8, Integer.valueOf(i5));
+                if (!stickerSetCovered.covers.isEmpty()) {
+                    i6 = (int) Math.ceil(stickerSetCovered.covers.size() / this.w);
+                    for (int i10 = i3; i10 < stickerSetCovered.covers.size(); i10++) {
+                        sparseArray.put(this.x + i10, stickerSetCovered.covers.get(i10));
+                    }
                 } else {
-                    i = -1;
-                    i2 = -1;
+                    sparseArray.put(this.x, stickerSetCovered.cover);
                 }
-                View m2 = rbcVar.m(num.intValue() + 1);
-                if (m2 != null) {
-                    if (m == null) {
-                        i = (int) m2.getY();
+                int i11 = 0;
+                while (true) {
+                    i = this.w * i6;
+                    i2 = this.x;
+                    if (i11 >= i) {
+                        break;
                     }
-                    i2 = m2.getMeasuredHeight() + ((int) m2.getY());
+                    sparseArray2.put(i2 + i11, stickerSetCovered);
+                    i11++;
                 }
-                if (m != null || m2 != null) {
-                    int w0 = wtb.w0(null, wtb.Fi, false);
-                    Paint paint = this.S;
-                    paint.setColor(w0);
-                    float f4 = this.R;
-                    if (f4 < 0.06f) {
-                        f = f4 / 0.06f;
+                this.x = i + i2;
+                i5 = i9;
+            }
+            i4++;
+            i3 = 0;
+        }
+        if (this.x != 0) {
+            bccVar.K = true;
+            bccVar.L = d0.Z();
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        return this.x + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == this.x) {
+            return 3;
+        }
+        Object obj = this.d.get(i);
+        if (obj != null) {
+            if (obj instanceof TLRPC.Document) {
+                return 0;
+            }
+            if (obj.equals(-1)) {
+                return 4;
+            }
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return;
+                        }
                     } else {
-                        f = 1.0f;
+                        ((i95) view).setText(qf6.M0(2131747478, null));
+                        return;
                     }
-                    paint.setAlpha((int) (f * 25.5f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
-                    super.dispatchDraw(canvas2);
                 }
+                E(i, view, false);
+                return;
             }
+            ((x44) view).setHeight(pl.M(82.0f));
+            return;
         }
-        canvas2 = canvas;
-        super.dispatchDraw(canvas2);
+        ((r8b) view).d((TLRPC.Document) this.d.get(i), null, this.f.get(i), null, false, false);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.G = false;
-        boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-        if (!this.G) {
-            MotionEvent obtain = MotionEvent.obtain(motionEvent);
-            this.n.dispatchTouchEvent(obtain);
-            obtain.recycle();
-        }
-        return dispatchTouchEvent;
-    }
-
-    public int getContentTopOffset() {
-        return this.F;
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        rc9 adapter = this.n.getAdapter();
-        adapter.g(adapter.b() - 1);
-        this.J = false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        Integer num;
-        super.onLayout(z, i, i2, i3, i4);
-        if (!this.J) {
-            this.J = true;
-            zbc zbcVar = this.s;
-            zbcVar.G();
-            TLRPC.StickerSetCovered stickerSetCovered = this.P;
-            if (stickerSetCovered != null && (num = (Integer) zbcVar.h.get(stickerSetCovered)) != null) {
-                this.r.g1(num.intValue(), ol.M(58.0f) + (-this.n.getPaddingTop()));
+    public final void w(pd9 pd9Var, int i, List list) {
+        if (list.contains(0)) {
+            int i2 = pd9Var.f;
+            if (i2 != 2 && i2 != 5) {
+                return;
             }
+            E(i, pd9Var.a, true);
+            return;
         }
+        t(pd9Var, i);
     }
 
-    public void setContentViewPaddingTop(int i) {
-        int M = ol.M(58.0f) + i;
-        qbc qbcVar = this.n;
-        if (qbcVar.getPaddingTop() != M) {
-            this.I = true;
-            qbcVar.setPadding(0, M, 0, 0);
-            this.I = false;
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        eb4 eb4Var;
+        bcc bccVar = this.y;
+        stb stbVar = bccVar.Q;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            if (i != 5) {
+                                eb4Var = null;
+                            } else {
+                                eb4 eb4Var2 = new eb4(context, stbVar);
+                                eb4Var2.setAddOnClickListener(new View.OnClickListener(this) {
+                                    public final acc b;
+
+                                    {
+                                        this.b = this;
+                                    }
+
+                                    @Override
+                                    public final void onClick(View view) {
+                                        byte b = r2;
+                                        acc accVar = this.b;
+                                        switch (b) {
+                                            case 0:
+                                                ib4 ib4Var = (ib4) view.getParent();
+                                                TLRPC.StickerSetCovered stickerSet = ib4Var.getStickerSet();
+                                                bcc bccVar2 = accVar.y;
+                                                LongSparseArray longSparseArray = bccVar2.d;
+                                                LongSparseArray longSparseArray2 = bccVar2.e;
+                                                if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
+                                                    if (ib4Var.r) {
+                                                        longSparseArray2.put(stickerSet.set.id, stickerSet);
+                                                        bccVar2.b.h(stickerSet);
+                                                        return;
+                                                    }
+                                                    accVar.F(stickerSet, ib4Var);
+                                                    return;
+                                                }
+                                                return;
+                                            default:
+                                                eb4 eb4Var3 = (eb4) view.getParent();
+                                                TLRPC.StickerSetCovered stickerSet2 = eb4Var3.getStickerSet();
+                                                bcc bccVar3 = accVar.y;
+                                                LongSparseArray longSparseArray3 = bccVar3.d;
+                                                LongSparseArray longSparseArray4 = bccVar3.e;
+                                                if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
+                                                    if (eb4Var3.w) {
+                                                        longSparseArray4.put(stickerSet2.set.id, stickerSet2);
+                                                        bccVar3.b.h(stickerSet2);
+                                                        return;
+                                                    }
+                                                    accVar.F(stickerSet2, eb4Var3);
+                                                    return;
+                                                }
+                                                return;
+                                        }
+                                    }
+                                });
+                                eb4Var2.getImageView().setLayerNum(3);
+                                eb4Var = eb4Var2;
+                            }
+                        } else {
+                            eb4Var = new i95(context, stbVar);
+                        }
+                    } else {
+                        eb4Var = new View(context);
+                    }
+                } else {
+                    ib4 ib4Var = new ib4(17, bccVar.Q, this.c, true, true);
+                    ib4Var.setAddOnClickListener(new View.OnClickListener(this) {
+                        public final acc b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onClick(View view) {
+                            byte b = r2;
+                            acc accVar = this.b;
+                            switch (b) {
+                                case 0:
+                                    ib4 ib4Var2 = (ib4) view.getParent();
+                                    TLRPC.StickerSetCovered stickerSet = ib4Var2.getStickerSet();
+                                    bcc bccVar2 = accVar.y;
+                                    LongSparseArray longSparseArray = bccVar2.d;
+                                    LongSparseArray longSparseArray2 = bccVar2.e;
+                                    if (longSparseArray.indexOfKey(stickerSet.set.id) < 0 && longSparseArray2.indexOfKey(stickerSet.set.id) < 0) {
+                                        if (ib4Var2.r) {
+                                            longSparseArray2.put(stickerSet.set.id, stickerSet);
+                                            bccVar2.b.h(stickerSet);
+                                            return;
+                                        }
+                                        accVar.F(stickerSet, ib4Var2);
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    eb4 eb4Var3 = (eb4) view.getParent();
+                                    TLRPC.StickerSetCovered stickerSet2 = eb4Var3.getStickerSet();
+                                    bcc bccVar3 = accVar.y;
+                                    LongSparseArray longSparseArray3 = bccVar3.d;
+                                    LongSparseArray longSparseArray4 = bccVar3.e;
+                                    if (longSparseArray3.indexOfKey(stickerSet2.set.id) < 0 && longSparseArray4.indexOfKey(stickerSet2.set.id) < 0) {
+                                        if (eb4Var3.w) {
+                                            longSparseArray4.put(stickerSet2.set.id, stickerSet2);
+                                            bccVar3.b.h(stickerSet2);
+                                            return;
+                                        }
+                                        accVar.F(stickerSet2, eb4Var3);
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    eb4Var = ib4Var;
+                }
+            } else {
+                eb4Var = new x44(context);
+            }
+        } else {
+            j44 j44Var = new j44(context, false, stbVar, (byte) 3);
+            j44Var.getImageView().m0(3);
+            eb4Var = j44Var;
         }
-    }
-
-    public void setOnScrollListener(ed9 ed9Var) {
-        this.E = ed9Var;
-    }
-
-    public void setParentFragment(e eVar) {
-        this.y = eVar;
+        return new pd9(eb4Var);
     }
 }

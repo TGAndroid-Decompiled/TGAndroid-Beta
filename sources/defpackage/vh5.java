@@ -1,84 +1,52 @@
 package defpackage;
-public final class vh5 implements dx3 {
-    public static final float[] l = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
-    public final y4a a;
-    public final c38 b;
-    public final boolean[] c = new boolean[4];
-    public final th5 d;
-    public final zn7 e;
-    public uh5 f;
-    public long g;
-    public String h;
-    public u7c i;
-    public boolean j;
-    public long k;
 
-    public vh5(y4a y4aVar) {
-        this.a = y4aVar;
-        ?? obj = new Object();
-        obj.e = new byte[128];
-        this.d = obj;
-        this.k = -9223372036854775807L;
-        this.e = new zn7(178);
-        this.b = new c38();
-    }
+import java.io.Serializable;
+import java.util.Arrays;
+public final class vh5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    @Override
-    public final void b(defpackage.c38 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vh5.b(c38):void");
-    }
-
-    @Override
-    public final void d() {
-        kmd.a(this.c);
-        th5 th5Var = this.d;
-        th5Var.c = false;
-        th5Var.a = 0;
-        th5Var.d = (byte) 0;
-        uh5 uh5Var = this.f;
-        if (uh5Var != null) {
-            uh5Var.b = false;
-            uh5Var.c = false;
-            uh5Var.d = false;
-            uh5Var.e = -1;
+    public final ba0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new ba0(this.a, this.b, str, this.c);
         }
-        zn7 zn7Var = this.e;
-        if (zn7Var != null) {
-            zn7Var.c();
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
         }
-        this.g = 0L;
-        this.k = -9223372036854775807L;
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        knb.g(zt2.n("Missing required properties:", sb));
+        return null;
     }
 
-    @Override
-    public final void f() {
-        this.f.getClass();
-        this.f.b(0, this.g, this.j);
-        uh5 uh5Var = this.f;
-        uh5Var.b = false;
-        uh5Var.c = false;
-        uh5Var.d = false;
-        uh5Var.e = -1;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.k = j;
-    }
-
-    @Override
-    public final void h(ga4 ga4Var, icc iccVar) {
-        iccVar.a();
-        iccVar.b();
-        this.h = iccVar.e;
-        iccVar.b();
-        u7c e0 = ga4Var.e0(iccVar.d, 2);
-        this.i = e0;
-        this.f = new uh5(e0);
-        this.a.b(ga4Var, iccVar);
-    }
-
-    @Override
-    public final void e() {
+    public final void b(int i, int i2, byte[] bArr) {
+        if (!this.c) {
+            return;
+        }
+        int i3 = i2 - i;
+        byte[] bArr2 = (byte[]) this.e;
+        int length = bArr2.length;
+        int i4 = this.a + i3;
+        byte[] bArr3 = bArr2;
+        if (length < i4) {
+            ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+            this.e = copyOf;
+            bArr3 = copyOf;
+        }
+        System.arraycopy(bArr, i, bArr3, this.a, i3);
+        this.a += i3;
     }
 }

@@ -4,7 +4,7 @@ public abstract class pre {
         if (z) {
             return;
         }
-        throw f38.a(str, null);
+        throw g38.a(str, null);
     }
 
     public static int b(int i) {

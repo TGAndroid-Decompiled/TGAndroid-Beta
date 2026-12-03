@@ -1,5 +1,5 @@
 package defpackage;
-public final class fo9 implements md {
+public final class fo9 implements nd {
     public final byte a;
     public final un9 b;
 
@@ -9,7 +9,7 @@ public final class fo9 implements md {
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
         un9 un9Var = this.b;
         switch (b) {

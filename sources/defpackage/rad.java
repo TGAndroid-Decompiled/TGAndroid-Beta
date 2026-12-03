@@ -62,7 +62,7 @@ public abstract class rad {
                     sb.append((CharSequence) ", ");
                 }
             }
-            ybdVar.c(ig4.y("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+            ybdVar.c(en4.x("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
             return false;
         }
         ybdVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);

@@ -1,50 +1,32 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-public final class tm5 implements vm5 {
-    public IBinder a;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public abstract class tm5 {
+    public String G;
+    public int H;
+    public m8 I;
+    public ly0 J;
+    public pa6 b;
+    public ow d;
+    public int e;
+    public View f;
+    public boolean h;
+    public TLRPC.Chat n;
+    public boolean r;
+    public View s;
+    public we6 w;
+    public VideoPlayerHolderBase x;
+    public kw y;
+    public int a = 0;
+    public final la6 c = new la6();
+    public final bm6 E = new bm6();
+    public ArrayList F = new ArrayList();
 
-    public final boolean a(o73 o73Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeStrongBinder(o73Var);
-            boolean z = false;
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
+    public abstract void a(qx qxVar, nrb nrbVar);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    public final boolean b() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeLong(0L);
-            boolean z = false;
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
+    public abstract boolean b(qx qxVar, TL_iv.PageBlock pageBlock);
 }

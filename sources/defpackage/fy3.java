@@ -1,143 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-public final class fy3 extends gt3 {
-    public int N;
-    public int O;
-    public ArrayList P;
-    public final ArrayList Q = new ArrayList();
-    public final boolean R = fc6.e(8200);
-    public final hy3 S;
+import android.content.Context;
+public final class fy3 extends y86 {
+    public final byte q;
+    public final Object r;
 
-    public fy3(hy3 hy3Var) {
-        this.S = hy3Var;
-    }
-
-    public static void m(Canvas canvas, dm dmVar, gy3 gy3Var, float f) {
-        if (dmVar != null) {
-            dmVar.setAlpha((int) (f * 255.0f));
-            dmVar.draw(canvas);
-        } else if (gy3Var.f != null) {
-            canvas.save();
-            ImageReceiver imageReceiver = gy3Var.f;
-            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), gy3Var.f.x());
-            gy3Var.f.setAlpha(f);
-            gy3Var.f.h(canvas, null);
-            canvas.restore();
-        }
+    public fy3(byte b, Context context, Object obj) {
+        super(context, 2);
+        this.q = b;
+        this.r = obj;
     }
 
     @Override
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        boolean z;
-        if (this.P == null) {
-            return;
-        }
-        boolean z2 = true;
-        if (!this.S.d0() && this.P.size() > 4 && this.R) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            for (int i3 = 0; i3 < this.P.size(); i3++) {
-                if (((gy3) this.P.get(i3)).getScale() != 1.0f) {
-                    break;
-                }
-            }
-        }
-        z2 = z;
-        if (z2) {
-            i(System.currentTimeMillis());
-            d(canvas, f);
-            k();
-            return;
-        }
-        super.a(canvas, j, i, i2, f);
-    }
-
-    @Override
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i < arrayList.size()) {
-                gy3 gy3Var = (gy3) arrayList.get(i);
-                gy3Var.getClass();
-                dm dmVar = gy3Var.d;
-                if (dmVar != null) {
-                    dmVar.setColorFilter(this.S.p3);
-                }
-                gy3Var.r.h(canvas, gy3Var.n[this.L]);
-                i++;
-            } else {
+    public final void e() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((iy3) obj).j3 = true;
                 return;
-            }
-        }
-    }
-
-    @Override
-    public final void d(Canvas canvas, float f) {
-        dm dmVar;
-        if (this.P != null) {
-            canvas.save();
-            canvas.translate(-this.O, 0.0f);
-            for (int i = 0; i < this.P.size(); i++) {
-                gy3 gy3Var = (gy3) this.P.get(i);
-                gy3Var.getClass();
-                float scale = gy3Var.getScale();
-                float alpha = gy3Var.getAlpha() * f;
-                Rect rect = ol.Q;
-                rect.set(gy3Var.getPaddingLeft() + ((int) gy3Var.getX()), gy3Var.getPaddingTop(), (gy3Var.getWidth() + ((int) gy3Var.getX())) - gy3Var.getPaddingRight(), gy3Var.getHeight() - gy3Var.getPaddingBottom());
-                dm dmVar2 = gy3Var.d;
-                if (dmVar2 != null) {
-                    dmVar2.setBounds(rect);
-                }
-                ImageReceiver imageReceiver = gy3Var.f;
-                if (imageReceiver != null) {
-                    imageReceiver.j0(rect);
-                }
-                PorterDuffColorFilter porterDuffColorFilter = this.S.p3;
-                if (porterDuffColorFilter != null && (dmVar = gy3Var.d) != null) {
-                    dmVar.setColorFilter(porterDuffColorFilter);
-                }
-                if (scale != 1.0f) {
-                    canvas.save();
-                    canvas.scale(scale, scale, rect.centerX(), rect.centerY());
-                    m(canvas, dmVar2, gy3Var, alpha);
-                    canvas.restore();
-                } else {
-                    m(canvas, dmVar2, gy3Var, alpha);
-                }
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.Q;
-            if (i < arrayList.size()) {
-                er5 er5Var = ((gy3) arrayList.get(i)).n[this.L];
-                if (er5Var != null) {
-                    er5Var.c();
-                }
-                i++;
-            } else {
-                this.S.invalidate();
+            case 1:
+                ((s44) obj).g0 = true;
                 return;
-            }
+            case 2:
+            case 3:
+            default:
+                return;
+            case 4:
+                ((y6a) obj).y1 = true;
+                return;
         }
     }
 
     @Override
-    public final void i(long r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fy3.i(long):void");
+    public final void i() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((iy3) obj).j3 = false;
+                return;
+            case 1:
+                ((s44) obj).g0 = false;
+                return;
+            case 2:
+                ((t24) obj).Q.g0 = false;
+                return;
+            case 3:
+                ((m5a) obj).R.y1 = false;
+                return;
+            case 4:
+                ((y6a) obj).y1 = false;
+                return;
+            default:
+                ((m5a) obj).R.y1 = false;
+                return;
+        }
     }
 }

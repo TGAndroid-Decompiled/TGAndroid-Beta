@@ -1,18 +1,11 @@
 package defpackage;
 
-import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class b04 extends o04 {
-    public final o04 M1;
+public final class b04 extends n04 {
+    public final p04 h;
 
-    public b04(o04 o04Var, e eVar, Context context, rtb rtbVar, ArrayList arrayList) {
-        super(eVar, context, rtbVar, arrayList);
-        this.M1 = o04Var;
-    }
-
-    @Override
-    public final void B0() {
-        this.M1.dismiss();
+    public b04(p04 p04Var, int i, ArrayList arrayList) {
+        super(p04Var, i, arrayList);
+        this.h = p04Var;
     }
 }

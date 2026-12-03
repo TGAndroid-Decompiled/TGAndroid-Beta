@@ -57,7 +57,7 @@ public class RendererCommon {
                 if (ordinal == 2) {
                     return 0.5625f;
                 }
-                yf8.d();
+                zf8.d();
                 return 0.0f;
             }
             return 0.0f;

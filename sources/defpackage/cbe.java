@@ -8,7 +8,7 @@ public abstract class cbe {
     public static final Logger a = Logger.getLogger(cbe.class.getName());
     public static final Unsafe b;
     public static final Class c;
-    public static final bgc d;
+    public static final cgc d;
     public static final boolean e;
     public static final boolean f;
     public static final long g;

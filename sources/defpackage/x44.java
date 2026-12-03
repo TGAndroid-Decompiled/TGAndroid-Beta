@@ -1,37 +1,29 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class x44 implements jz2, Serializable {
-    public static final x44 a = new Object();
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class x44 extends FrameLayout {
+    public int a;
 
-    @Override
-    public final hz2 get(iz2 iz2Var) {
-        iz2Var.getClass();
-        return null;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public x44(Context context) {
+        this(context, 8);
     }
 
     @Override
-    public final jz2 minusKey(iz2 iz2Var) {
-        iz2Var.getClass();
-        return this;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 
-    @Override
-    public final jz2 plus(jz2 jz2Var) {
-        jz2Var.getClass();
-        return jz2Var;
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
     }
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override
-    public final Object fold(Object obj, zu4 zu4Var) {
-        return obj;
+    public x44(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

@@ -1,27 +1,27 @@
 package defpackage;
-public final class yha implements Runnable {
-    public final byte a;
-    public final zha b;
 
-    public yha(zha zhaVar, byte b) {
-        this.a = b;
-        this.b = zhaVar;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class yha extends e {
+    @Override
+    public final Context getContext() {
+        return pl.X(LaunchActivity.H1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zha zhaVar = this.b;
-        switch (b) {
-            case 0:
-                if (zhaVar.x) {
-                    zhaVar.d();
-                    return;
-                }
-                return;
-            default:
-                zhaVar.invalidateSelf();
-                return;
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = pl.X(a.b);
+        if (X == null) {
+            return LaunchActivity.H1;
         }
+        return X;
     }
 }

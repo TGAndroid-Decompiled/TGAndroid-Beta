@@ -1,75 +1,68 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
 import java.util.Iterator;
-import java.util.Set;
-public class js5 extends gh0 implements Serializable {
-    public final transient xe9 e;
-    public final transient int f;
+import java.util.ListIterator;
+public final class js5 extends ks5 {
+    public final transient int c;
+    public final transient int d;
+    public final ks5 e;
 
-    public js5(xe9 xe9Var, int i) {
-        this.e = xe9Var;
-        this.f = i;
+    public js5(ks5 ks5Var, int i, int i2) {
+        this.e = ks5Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
-        }
-        return false;
+    public final Object get(int i) {
+        v2f.j(i, this.d);
+        return this.e.get(i + this.c);
     }
 
     @Override
-    public final Collection e() {
-        return new os5(this);
+    public final Iterator iterator() {
+        return listIterator(0);
     }
 
     @Override
-    public final Collection g() {
-        return (cs5) super.g();
+    public final Object[] j() {
+        return this.e.j();
     }
 
     @Override
-    public final Iterator h() {
-        return new ns5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        is5 is5Var = (is5) this.e.get(obj);
-        if (is5Var == null) {
-            gs5 gs5Var = is5.b;
-            return se9.e;
-        }
-        return is5Var;
-    }
-
-    @Override
-    public final Set j() {
-        xe9 xe9Var = this.e;
-        us5 us5Var = xe9Var.b;
-        if (us5Var == null) {
-            ve9 d = xe9Var.d();
-            xe9Var.b = d;
-            return d;
-        }
-        return us5Var;
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
+    public final int k() {
+        return this.e.l() + this.c + this.d;
     }
 
     @Override
     public final int l() {
-        return this.f;
+        return this.e.l() + this.c;
     }
 
     @Override
-    public ms5 a() {
-        return this.e;
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
+    }
+
+    @Override
+    public final ks5 subList(int i, int i2) {
+        v2f.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

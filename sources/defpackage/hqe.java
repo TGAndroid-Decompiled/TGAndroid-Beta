@@ -8,49 +8,49 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 public abstract class hqe {
-    public static kw6 a(g93 g93Var, String str, byte[] bArr, Map map) {
+    public static mw6 a(h93 h93Var, String str, byte[] bArr, Map map) {
         Map map2;
         List list;
         byte[] b;
-        m93 m93Var;
-        t7b t7bVar = new t7b(g93Var);
+        n93 n93Var;
+        u7b u7bVar = new u7b(h93Var);
         Map map3 = Collections.EMPTY_MAP;
         Uri parse = Uri.parse(str);
         v2f.l(parse, "The uri must be set.");
-        m93 m93Var2 = new m93(parse, 2, bArr, map, 0L, -1L, null, 1);
+        n93 n93Var2 = new n93(parse, 2, bArr, map, 0L, -1L, null, 1);
         int i = 0;
-        m93 m93Var3 = m93Var2;
+        n93 n93Var3 = n93Var2;
         while (true) {
             try {
-                k93 k93Var = new k93(t7bVar, m93Var3);
+                l93 l93Var = new l93(u7bVar, n93Var3);
                 try {
                     try {
-                        b = h61.b(k93Var);
-                        m93Var = m93Var2;
-                    } catch (hm5 e) {
+                        b = i61.b(l93Var);
+                        n93Var = n93Var2;
+                    } catch (jm5 e) {
                         e = e;
                     }
                 } catch (Throwable th) {
                     th = th;
                 }
                 try {
-                    he6 he6Var = new he6(-1L, m93Var, SystemClock.elapsedRealtime());
-                    he6Var.d = t7bVar.c;
-                    he6Var.e = t7bVar.d;
-                    he6Var.g = b.length;
-                    ie6 ie6Var = new ie6(he6Var);
-                    dm4 dm4Var = new dm4(b);
-                    dm4Var.c = ie6Var;
-                    kw6 kw6Var = new kw6(dm4Var);
-                    String str2 = gic.a;
+                    je6 je6Var = new je6(-1L, n93Var, SystemClock.elapsedRealtime());
+                    je6Var.d = u7bVar.c;
+                    je6Var.e = u7bVar.d;
+                    je6Var.g = b.length;
+                    ke6 ke6Var = new ke6(je6Var);
+                    em4 em4Var = new em4(b);
+                    em4Var.c = ke6Var;
+                    mw6 mw6Var = new mw6(em4Var);
+                    String str2 = hic.a;
                     try {
-                        k93Var.close();
+                        l93Var.close();
                     } catch (IOException unused) {
                     }
-                    return kw6Var;
-                } catch (hm5 e2) {
+                    return mw6Var;
+                } catch (jm5 e2) {
                     e = e2;
-                    m93Var2 = m93Var;
+                    n93Var2 = n93Var;
                     int i2 = e.c;
                     String str3 = null;
                     if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
@@ -58,12 +58,12 @@ public abstract class hqe {
                     }
                     if (str3 != null) {
                         i++;
-                        l93 a = m93Var3.a();
+                        m93 a = n93Var3.a();
                         a.a = Uri.parse(str3);
-                        m93Var3 = a.a();
-                        String str4 = gic.a;
+                        n93Var3 = a.a();
+                        String str4 = hic.a;
                         try {
-                            k93Var.close();
+                            l93Var.close();
                         } catch (IOException unused2) {
                         }
                     } else {
@@ -72,15 +72,15 @@ public abstract class hqe {
                 } catch (Throwable th2) {
                     th = th2;
                     Throwable th3 = th;
-                    String str5 = gic.a;
+                    String str5 = hic.a;
                     try {
-                        k93Var.close();
+                        l93Var.close();
                     } catch (IOException unused3) {
                     }
                     throw th3;
                 }
             } catch (Exception e3) {
-                throw new lw6(m93Var2, t7bVar.c, t7bVar.a.getResponseHeaders(), t7bVar.b, e3);
+                throw new nw6(n93Var2, u7bVar.c, u7bVar.a.getResponseHeaders(), u7bVar.b, e3);
             }
         }
     }

@@ -1,110 +1,95 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
 import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class fza extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final tm d;
-    private final Path e;
-    public final p5b f;
-    public int g;
-    public int h;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
+public final class fza extends FrameLayout {
+    public final bf0 a;
+    public final kza b;
+    public final vn c;
+    public TL_stars.starGiftAttributeBackdrop d;
+    public TL_stars.starGiftAttributePattern e;
+    public float f;
 
-    public fza() {
-        Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new tm(1.0f, new eoa(this, (byte) 9), 0L, 420L, j63.h);
-        this.e = new Path();
-        this.f = new p5b(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(ol.O(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(ol.O(0.6666667f));
+    public fza(Context context) {
+        super(context);
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        bf0Var.setRoundRadius(pl.M(13.0f));
+        addView(bf0Var, sye.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
+        kza kzaVar = new kza(context);
+        this.b = kzaVar;
+        kzaVar.e = pl.M(18.0f);
+        kzaVar.a.setStrokeWidth(pl.M(3.0f));
+        addView(kzaVar, sye.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
+        vn vnVar = new vn(context, false, false, false);
+        this.c = vnVar;
+        vnVar.setTypeface(pl.o());
+        vnVar.setGravity(17);
+        vnVar.setTextSize(pl.M(12.0f));
+        vnVar.setTextColor(-1);
+        addView(vnVar, sye.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
+        c(false, 0.0f);
+        d5f.a(this);
     }
 
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
+    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.d = stargiftattributebackdrop;
+        this.e = null;
+        bf0 bf0Var = this.a;
+        bf0Var.setScaleX(1.0f);
+        bf0Var.setScaleY(1.0f);
+        if (stargiftattributebackdrop != null) {
+            bf0Var.setAlpha(1.0f);
+            OvalShape ovalShape = new OvalShape();
+            ovalShape.resize(pl.M(26.0f), pl.M(26.0f));
+            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
+            shapeDrawable.setIntrinsicWidth(pl.M(26.0f));
+            shapeDrawable.setIntrinsicHeight(pl.M(26.0f));
+            shapeDrawable.getPaint().setShader(new RadialGradient(pl.M(13.0f), pl.M(13.0f), pl.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+            bf0Var.setImageDrawable(shapeDrawable);
             return;
         }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.e(true, 0.0f);
-        invalidateSelf();
+        bf0Var.setAlpha(1.0f);
+        bf0Var.setImageDrawable(wtb.K(pl.M(26.0f), wtb.p1(0.25f, -1)));
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        ol.P.set(getBounds());
-        float M = ol.M(24.0f);
-        int i = 0;
-        float e = this.d.e(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i < linearGradientArr.length) {
-                if (linearGradientArr[i] != null) {
-                    float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
-                    if (pow > 0.0f) {
-                        Matrix matrix = this.c;
-                        matrix.reset();
-                        RectF rectF = ol.P;
-                        matrix.postScale(rectF.width() / 100.0f, 1.0f);
-                        linearGradientArr[i].setLocalMatrix(matrix);
-                        LinearGradient linearGradient = linearGradientArr[i];
-                        Paint paint = this.a;
-                        paint.setShader(linearGradient);
-                        paint.setAlpha((int) (pow * 255.0f));
-                        canvas.drawRoundRect(rectF, M, M, paint);
-                    }
-                }
-                i++;
-            } else {
-                this.e.rewind();
-                Path path = this.e;
-                RectF rectF2 = ol.P;
-                path.addRoundRect(rectF2, M, M, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.e);
-                p5b p5bVar = this.f;
-                p5bVar.g(rectF2);
-                p5bVar.h = 30.0f;
-                p5bVar.d();
-                p5bVar.a(canvas, wtb.p1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                ol.Q(canvas, rectF2, M);
-                return;
-            }
+    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.d = null;
+        this.e = stargiftattributepattern;
+        bf0 bf0Var = this.a;
+        if (stargiftattributepattern == null) {
+            bf0Var.setAlpha(0.25f);
+            bf0Var.setScaleX(0.75f);
+            bf0Var.setScaleY(0.75f);
+            bf0Var.setTranslationY(0.0f);
+            bf0Var.setAnimatedEmojiDrawable(null);
+            bf0Var.setImageResource(2131231979);
+            return;
         }
+        bf0Var.setAlpha(1.0f);
+        bf0Var.setScaleX(0.95f);
+        bf0Var.setScaleY(0.95f);
+        bf0Var.setTranslationY(pl.M(2.0f));
+        em l = em.l(ygc.t0, 9, stargiftattributepattern.document);
+        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        bf0Var.setAnimatedEmojiDrawable(l);
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c(boolean z, float f) {
+        this.f = f;
+        kza kzaVar = this.b;
+        kzaVar.d = f;
+        if (!z) {
+            kzaVar.b.e(true, f);
+        }
+        kzaVar.invalidate();
+        this.c.c(Math.round(f * 100.0f) + "%", z, true);
     }
 }

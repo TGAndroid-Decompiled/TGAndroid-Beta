@@ -1,55 +1,69 @@
 package defpackage;
-public final class jk8 extends km6 {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    public jk8(int i, int i2, int i3, int i4, int i5, int i6) {
-        super(i5, i6);
-        if (i5 + i3 <= i && i6 + i4 <= i2) {
-            this.c = i;
-            this.d = i2;
-            this.e = i3;
-            this.f = i4;
-            return;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.os.Build;
+import android.view.Surface;
+public final class jk8 extends Surface {
+    public static int d;
+    public static boolean e;
+    public final boolean a;
+    public final ik8 b;
+    public boolean c;
+
+    public jk8(ik8 ik8Var, SurfaceTexture surfaceTexture, boolean z) {
+        super(surfaceTexture);
+        this.b = ik8Var;
+        this.a = z;
+    }
+
+    public static int a(Context context) {
+        boolean z;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) {
+                z = false;
+            } else {
+                z = jue.b("EGL_EXT_protected_content");
+            }
+            if (!z) {
+                return 0;
+            }
+            if (jue.b("EGL_KHR_surfaceless_context")) {
+                return 1;
+            }
+            return 2;
+        } catch (q15 e2) {
+            amd.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
+            return 0;
         }
-        nf6.i("Crop rectangle does not fit within image data.");
-        throw null;
+    }
+
+    public static synchronized boolean b(Context context) {
+        boolean z;
+        synchronized (jk8.class) {
+            z = true;
+            if (!e) {
+                d = a(context);
+                e = true;
+            }
+            if (d == 0) {
+                z = false;
+            }
+        }
+        return z;
     }
 
     @Override
-    public final byte[] a() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i == i3 && i2 == this.d) {
-            return null;
-        }
-        int i4 = i * i2;
-        byte[] bArr = new byte[i4];
-        int i5 = (this.f * i3) + this.e;
-        if (i != i3) {
-            if (i2 <= 0) {
-                return bArr;
+    public final void release() {
+        super.release();
+        synchronized (this.b) {
+            if (!this.c) {
+                ik8 ik8Var = this.b;
+                ik8Var.b.getClass();
+                ik8Var.b.sendEmptyMessage(2);
+                this.c = true;
             }
-            System.arraycopy(null, i5, bArr, 0, i);
-            throw null;
         }
-        System.arraycopy(null, i5, bArr, 0, i4);
-        throw null;
-    }
-
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
-            }
-            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
-            throw null;
-        }
-        throw new IllegalArgumentException(cn9.k(i, "Requested row is outside the image: "));
     }
 }

@@ -1,40 +1,38 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class wg4 implements TextView.OnEditorActionListener {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wg4 implements nd {
     public final byte a;
-    public final AlertDialog$Builder b;
+    public final EditTextBoldCursor b;
 
-    public wg4(AlertDialog$Builder alertDialog$Builder, byte b) {
+    public wg4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = alertDialog$Builder;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                ol.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
+                pl.v1(editTextBoldCursor);
+                return;
             case 1:
-                ol.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
+                pl.v1(editTextBoldCursor);
+                return;
             case 2:
-                ol.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
+                pl.v1(editTextBoldCursor);
+                return;
+            case 3:
+                pl.v1(editTextBoldCursor);
+                return;
+            case 4:
+                pl.v1(editTextBoldCursor);
+                return;
             default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return true;
+                pl.v1(editTextBoldCursor);
+                return;
         }
     }
 }

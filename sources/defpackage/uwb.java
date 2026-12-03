@@ -18,9 +18,9 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class uwb extends e implements zr7 {
+public final class uwb extends e implements as7 {
     public String E;
-    public heb F;
+    public ieb F;
     public boolean G;
     public SpannableStringBuilder H;
     public final boolean I;
@@ -30,13 +30,13 @@ public final class uwb extends e implements zr7 {
     public EditTextBoldCursor a;
     public EditTextBoldCursor b;
     public r7 c;
-    public frb d;
-    public frb e;
+    public grb d;
+    public grb e;
     public pwb f;
-    public nsb h;
-    public frb n;
-    public pd r;
-    public fj5 s;
+    public osb h;
+    public grb n;
+    public qd r;
+    public hj5 s;
     public EditTextBoldCursor w;
     public LinearLayout x;
     public int y;
@@ -63,9 +63,9 @@ public final class uwb extends e implements zr7 {
     }
 
     public final boolean Z(String str, boolean z) {
-        heb hebVar = this.F;
-        if (hebVar != null) {
-            ol.r(hebVar);
+        ieb iebVar = this.F;
+        if (iebVar != null) {
+            pl.r(iebVar);
             this.F = null;
             this.E = null;
             if (this.y != 0) {
@@ -78,52 +78,52 @@ public final class uwb extends e implements zr7 {
                     char charAt = str.charAt(i);
                     if (i == 0 && charAt >= '0' && charAt <= '9') {
                         if (z) {
-                            qj.r0(this, of6.M0(2131743829, null), of6.M0(2131745217, null), null);
+                            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745215, null), null);
                             return false;
                         }
-                        f0(wtb.p7, of6.M0(2131745217, null));
+                        f0(wtb.p7, qf6.M0(2131745215, null));
                         return false;
                     } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
                         if (z) {
-                            qj.r0(this, of6.M0(2131743829, null), of6.M0(2131745220, null), null);
+                            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745218, null), null);
                             return false;
                         }
-                        f0(wtb.p7, of6.M0(2131745220, null));
+                        f0(wtb.p7, qf6.M0(2131745218, null));
                         return false;
                     }
                 }
             } else {
-                f0(wtb.p7, of6.M0(2131745220, null));
+                f0(wtb.p7, qf6.M0(2131745218, null));
                 return false;
             }
         }
         if (str != null && str.length() >= 5) {
             if (str.length() > 64) {
                 if (z) {
-                    qj.r0(this, of6.M0(2131743829, null), of6.M0(2131745219, null), null);
+                    rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745217, null), null);
                     return false;
                 }
-                f0(wtb.p7, of6.M0(2131745219, null));
+                f0(wtb.p7, qf6.M0(2131745217, null));
                 return false;
             }
             if (!z) {
                 TLRPC.TL_theme tL_theme = this.L;
                 if (str.equals((tL_theme == null || (r11 = tL_theme.slug) == null) ? "" : "")) {
-                    f0(wtb.w6, of6.a0("SetUrlAvailable", null, 2131745223, str));
+                    f0(wtb.w6, qf6.a0("SetUrlAvailable", null, 2131745221, str));
                     return true;
                 }
-                f0(wtb.F6, of6.M0(2131745222, null));
+                f0(wtb.F6, qf6.M0(2131745220, null));
                 this.E = str;
-                heb hebVar2 = new heb(this, str, (byte) 15);
-                this.F = hebVar2;
-                ol.e3(hebVar2, 300L);
+                ieb iebVar2 = new ieb(this, str, (byte) 15);
+                this.F = iebVar2;
+                pl.f3(iebVar2, 300L);
             }
             return true;
         } else if (z) {
-            qj.r0(this, of6.M0(2131743829, null), of6.M0(2131745218, null), null);
+            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745216, null), null);
             return false;
         } else {
-            f0(wtb.p7, of6.M0(2131745218, null));
+            f0(wtb.p7, qf6.M0(2131745216, null));
             return false;
         }
     }
@@ -133,7 +133,7 @@ public final class uwb extends e implements zr7 {
         createtheme.slug = str;
         createtheme.title = "";
         createtheme.document = new TLRPC.TL_inputDocumentEmpty();
-        this.y = ConnectionsManager.getInstance(this.currentAccount).sendRequest(createtheme, new yxa(this, str, (byte) 14), 2);
+        this.y = ConnectionsManager.getInstance(this.currentAccount).sendRequest(createtheme, new zxa(this, str, (byte) 14), 2);
     }
 
     @Override
@@ -170,7 +170,7 @@ public final class uwb extends e implements zr7 {
             this.r.dismiss();
             this.r = null;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
         wtb.G1(this.J, this.K, tL_theme, this.currentAccount, false);
         finishFragment();
@@ -181,9 +181,9 @@ public final class uwb extends e implements zr7 {
             this.r.dismiss();
             this.r = null;
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
-        qj.c0(this.currentAccount, tL_error, this, updatetheme, new Object[0]);
+        rj.c0(this.currentAccount, tL_error, this, updatetheme, new Object[0]);
     }
 
     @Override
@@ -194,18 +194,18 @@ public final class uwb extends e implements zr7 {
         a aVar = this.actionBar;
         boolean z = this.I;
         if (z) {
-            aVar.setTitle(of6.M0(2131747995, null));
+            aVar.setTitle(qf6.M0(2131747995, null));
         } else {
-            aVar.setTitle(of6.M0(2131751175, null));
+            aVar.setTitle(qf6.M0(2131751175, null));
         }
-        this.actionBar.setActionBarMenuOnItemClick(new at8(this, (byte) 19));
-        this.c = this.actionBar.w().e(1, of6.M0(2131751311, null).toUpperCase());
+        this.actionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 19));
+        this.c = this.actionBar.w().e(1, qf6.M0(2131751311, null).toUpperCase());
         LinearLayout linearLayout = new LinearLayout(context);
         this.fragmentView = linearLayout;
         uub.h(wtb.a7, null, linearLayout);
         LinearLayout linearLayout2 = (LinearLayout) this.fragmentView;
         linearLayout2.setOrientation(1);
-        this.fragmentView.setOnTouchListener(new d12((byte) 29));
+        this.fragmentView.setOnTouchListener(new e12((byte) 29));
         LinearLayout linearLayout3 = new LinearLayout(context);
         this.x = linearLayout3;
         linearLayout3.setOrientation(1);
@@ -213,9 +213,9 @@ public final class uwb extends e implements zr7 {
         int i2 = wtb.d6;
         uub.h(i2, null, linearLayout4);
         linearLayout2.addView(this.x, sye.o(-1, -2));
-        fj5 fj5Var = new fj5(context, 23);
-        this.s = fj5Var;
-        fj5Var.setText(of6.M0(2131748943, null));
+        hj5 hj5Var = new hj5(context, 23);
+        this.s = hj5Var;
+        hj5Var.setText(qf6.M0(2131748943, null));
         this.x.addView(this.s);
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.b = editTextBoldCursor;
@@ -229,7 +229,7 @@ public final class uwb extends e implements zr7 {
         this.b.setMaxLines(1);
         this.b.setLines(1);
         EditTextBoldCursor editTextBoldCursor4 = this.b;
-        if (of6.a0) {
+        if (qf6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -241,9 +241,9 @@ public final class uwb extends e implements zr7 {
         this.b.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
         this.b.setInputType(163872);
         this.b.setImeOptions(6);
-        this.b.setHint(of6.M0(2131743815, null));
+        this.b.setHint(qf6.M0(2131743813, null));
         uub.v(this.b, i4, null);
-        this.b.setCursorSize(ol.M(20.0f));
+        this.b.setCursorSize(pl.M(20.0f));
         this.b.setCursorWidth(1.5f);
         this.x.addView(this.b, sye.k(23.0f, 0.0f, 23.0f, 0.0f, -1, 50));
         this.b.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
@@ -263,7 +263,7 @@ public final class uwb extends e implements zr7 {
                         if (i5 != 6) {
                             return false;
                         }
-                        ol.u1(uwbVar.b);
+                        pl.v1(uwbVar.b);
                         return true;
                     default:
                         if (i5 != 6 || (r7Var = uwbVar.c) == null) {
@@ -274,13 +274,13 @@ public final class uwb extends e implements zr7 {
                 }
             }
         });
-        this.x.addView(new m9c(context, (byte) 1), new LinearLayout.LayoutParams(-1, 1));
+        this.x.addView(new n9c(context, (byte) 1), new LinearLayout.LayoutParams(-1, 1));
         LinearLayout linearLayout5 = new LinearLayout(context);
         linearLayout5.setOrientation(0);
         this.x.addView(linearLayout5, sye.k(23.0f, 0.0f, 23.0f, 0.0f, -1, 50));
         EditTextBoldCursor editTextBoldCursor5 = new EditTextBoldCursor(context);
         this.w = editTextBoldCursor5;
-        editTextBoldCursor5.setText(getMessagesController().N2 + "/addtheme/");
+        editTextBoldCursor5.setText(getMessagesController().P2 + "/addtheme/");
         this.w.setTextSize(1, 18.0f);
         uub.D(this.w, i3, null);
         uub.X(this.w, i4, null);
@@ -305,9 +305,9 @@ public final class uwb extends e implements zr7 {
         this.a.setSingleLine(true);
         this.a.setInputType(163872);
         this.a.setImeOptions(6);
-        this.a.setHint(of6.M0(2131745216, null));
+        this.a.setHint(qf6.M0(2131745214, null));
         uub.v(this.a, i4, null);
-        this.a.setCursorSize(ol.M(20.0f));
+        this.a.setCursorSize(pl.M(20.0f));
         this.a.setCursorWidth(1.5f);
         linearLayout5.addView(this.a, sye.o(-1, 50));
         this.a.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
@@ -327,7 +327,7 @@ public final class uwb extends e implements zr7 {
                         if (i5 != 6) {
                             return false;
                         }
-                        ol.u1(uwbVar.b);
+                        pl.v1(uwbVar.b);
                         return true;
                     default:
                         if (i5 != 6 || (r7Var = uwbVar.c) == null) {
@@ -338,53 +338,53 @@ public final class uwb extends e implements zr7 {
                 }
             }
         });
-        this.a.addTextChangedListener(new ol6(this, (byte) 18));
+        this.a.addTextChangedListener(new ql6(this, (byte) 18));
         if (z) {
-            this.a.setOnFocusChangeListener(new rt0(this, (byte) 19));
+            this.a.setOnFocusChangeListener(new st0(this, (byte) 19));
         }
-        frb frbVar = new frb(context);
-        this.e = frbVar;
+        grb grbVar = new grb(context);
+        this.e = grbVar;
         int i5 = wtb.b7;
-        uub.Z(frbVar, context, 2131231236, i5);
+        uub.Z(grbVar, context, 2131231236, i5);
         this.e.setVisibility(8);
         this.e.setBottomPadding(0);
         linearLayout2.addView(this.e, sye.o(-1, -2));
-        frb frbVar2 = new frb(context);
-        this.d = frbVar2;
-        frbVar2.getTextView().setMovementMethod(new kl((byte) 3));
+        grb grbVar2 = new grb(context);
+        this.d = grbVar2;
+        grbVar2.getTextView().setMovementMethod(new ll((byte) 3));
         uub.C(this.d.getTextView(), wtb.K6, null);
-        frb frbVar3 = this.d;
+        grb grbVar3 = this.d;
         if (z) {
-            frbVar3.setText(ol.T2(of6.M0(2131743824, null)));
+            grbVar3.setText(pl.U2(qf6.M0(2131743822, null)));
         } else {
-            SpannableStringBuilder T2 = ol.T2(of6.M0(2131743783, null));
-            this.H = T2;
-            frbVar3.setText(T2);
+            SpannableStringBuilder U2 = pl.U2(qf6.M0(2131743781, null));
+            this.H = U2;
+            grbVar3.setText(U2);
         }
         linearLayout2.addView(this.d, sye.o(-1, -2));
-        frb frbVar4 = this.d;
+        grb grbVar4 = this.d;
         if (z) {
-            uub.Z(frbVar4, context, 2131231235, i5);
+            uub.Z(grbVar4, context, 2131231235, i5);
             pwb pwbVar = new pwb(context, this.parentLayout, 1);
             this.f = pwbVar;
             linearLayout2.addView(pwbVar, sye.o(-1, -2));
-            nsb nsbVar = new nsb(context);
-            this.h = nsbVar;
-            eg0 L0 = wtb.L0(true);
+            osb osbVar = new osb(context);
+            this.h = osbVar;
+            fg0 L0 = wtb.L0(true);
             qub M = uub.M(i2);
             qub M2 = uub.M(wtb.i6);
-            nsbVar.setBackground(L0);
-            uub.j(nsbVar, L0, M, M2, null);
-            this.h.b(of6.M0(2131743440, null), false);
+            osbVar.setBackground(L0);
+            uub.j(osbVar, L0, M, M2, null);
+            this.h.b(qf6.M0(2131743438, null), false);
             linearLayout2.addView(this.h, sye.o(-1, -2));
-            this.h.setOnClickListener(new znb(this, context, (byte) 3));
-            frb frbVar5 = new frb(context);
-            this.n = frbVar5;
-            frbVar5.setText(ol.T2(of6.M0(2131743439, null)));
+            this.h.setOnClickListener(new aob(this, context, (byte) 3));
+            grb grbVar5 = new grb(context);
+            this.n = grbVar5;
+            grbVar5.setText(pl.U2(qf6.M0(2131743437, null)));
             uub.Z(this.n, context, 2131231236, i5);
             linearLayout2.addView(this.n, sye.o(-1, -2));
         } else {
-            uub.Z(frbVar4, context, 2131231236, i5);
+            uub.Z(grbVar4, context, 2131231236, i5);
         }
         TLRPC.TL_theme tL_theme = this.L;
         if (tL_theme != null) {
@@ -406,33 +406,33 @@ public final class uwb extends e implements zr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        pd pdVar;
-        pd pdVar2;
-        int i3 = ds7.L2;
+        qd qdVar;
+        qd qdVar2;
+        int i3 = es7.L2;
         utb utbVar = this.K;
         vtb vtbVar = this.J;
         if (i == i3) {
             vtb vtbVar2 = (vtb) objArr[0];
             utb utbVar2 = (utb) objArr[1];
-            if (vtbVar2 == vtbVar && utbVar2 == utbVar && (pdVar2 = this.r) != null) {
+            if (vtbVar2 == vtbVar && utbVar2 == utbVar && (qdVar2 = this.r) != null) {
                 try {
-                    pdVar2.dismiss();
+                    qdVar2.dismiss();
                     this.r = null;
                 } catch (Exception e) {
-                    ue4.g(e, true);
+                    ve4.g(e, true);
                 }
                 wtb.t(vtbVar, true, false);
                 finishFragment();
             }
-        } else if (i == ds7.M2) {
+        } else if (i == es7.M2) {
             vtb vtbVar3 = (vtb) objArr[0];
             utb utbVar3 = (utb) objArr[1];
-            if (vtbVar3 == vtbVar && utbVar3 == utbVar && (pdVar = this.r) != null) {
+            if (vtbVar3 == vtbVar && utbVar3 == utbVar && (qdVar = this.r) != null) {
                 try {
-                    pdVar.dismiss();
+                    qdVar.dismiss();
                     this.r = null;
                 } catch (Exception e2) {
-                    ue4.g(e2, true);
+                    ve4.g(e2, true);
                 }
             }
         }
@@ -443,16 +443,16 @@ public final class uwb extends e implements zr7 {
             return;
         }
         if (this.b.length() == 0) {
-            qj.r0(this, of6.M0(2131743829, null), of6.M0(2131743816, null), null);
+            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131743814, null), null);
             return;
         }
         boolean z = this.I;
         TLRPC.TL_theme tL_theme = this.L;
         if (z) {
             String str = tL_theme.title;
-            pd pdVar = new pd(3, null, getParentActivity());
-            this.r = pdVar;
-            pdVar.setOnCancelListener(new Object());
+            qd qdVar = new qd(3, null, getParentActivity());
+            this.r = qdVar;
+            qdVar.setOnCancelListener(new Object());
             this.r.show();
             String obj = this.b.getText().toString();
             tL_theme.title = obj;
@@ -477,7 +477,7 @@ public final class uwb extends e implements zr7 {
             finishFragment();
             return;
         }
-        this.r = new pd(3, null, getParentActivity());
+        this.r = new qd(3, null, getParentActivity());
         TL_account.updateTheme updatetheme = new TL_account.updateTheme();
         TLRPC.TL_inputTheme tL_inputTheme = new TLRPC.TL_inputTheme();
         tL_inputTheme.id = tL_theme.id;
@@ -488,36 +488,36 @@ public final class uwb extends e implements zr7 {
         int i = updatetheme.flags;
         updatetheme.title = obj3;
         updatetheme.flags = i | 3;
-        int sendRequest = ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatetheme, new yxa(this, updatetheme, (byte) 15), 2);
+        int sendRequest = ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatetheme, new zxa(this, updatetheme, (byte) 15), 2);
         ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(sendRequest, this.classGuid);
-        this.r.setOnCancelListener(new eu0(this, sendRequest, (byte) 9));
+        this.r.setOnCancelListener(new fu0(this, sendRequest, (byte) 9));
         this.r.show();
     }
 
     public final void f0(int i, String str) {
         boolean isEmpty = TextUtils.isEmpty(str);
-        frb frbVar = this.e;
+        grb grbVar = this.e;
         boolean z = this.I;
         if (isEmpty) {
-            frbVar.setVisibility(8);
-            frb frbVar2 = this.d;
+            grbVar.setVisibility(8);
+            grb grbVar2 = this.d;
             if (z) {
-                uub.Z(frbVar2, getParentActivity(), 2131231235, wtb.b7);
+                uub.Z(grbVar2, getParentActivity(), 2131231235, wtb.b7);
                 return;
             } else {
-                uub.Z(frbVar2, getParentActivity(), 2131231236, wtb.b7);
+                uub.Z(grbVar2, getParentActivity(), 2131231236, wtb.b7);
                 return;
             }
         }
-        frbVar.setVisibility(0);
+        grbVar.setVisibility(0);
         this.e.setText(str);
         this.e.setTag(Integer.valueOf(i));
         this.e.setTextColorByKey(i);
-        frb frbVar3 = this.d;
+        grb grbVar3 = this.d;
         if (z) {
-            uub.Z(frbVar3, getParentActivity(), 2131231237, wtb.b7);
+            uub.Z(grbVar3, getParentActivity(), 2131231237, wtb.b7);
         } else {
-            frbVar3.setBackgroundDrawable(null);
+            grbVar3.setBackgroundDrawable(null);
         }
     }
 
@@ -545,27 +545,27 @@ public final class uwb extends e implements zr7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ds7.L2);
-        getNotificationCenter().b(this, ds7.M2);
+        getNotificationCenter().b(this, es7.L2);
+        getNotificationCenter().b(this, es7.M2);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, ds7.L2);
-        getNotificationCenter().n(this, ds7.M2);
+        getNotificationCenter().n(this, es7.L2);
+        getNotificationCenter().n(this, es7.M2);
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        if (!yg7.e1().getBoolean("view_animations", true) && this.I) {
+        if (!ah7.e1().getBoolean("view_animations", true) && this.I) {
             this.a.requestFocus();
-            ol.F3(this.a);
+            pl.G3(this.a);
         }
-        ol.W2(getParentActivity(), this.classGuid);
-        ol.z2(getParentActivity(), this.classGuid);
+        pl.X2(getParentActivity(), this.classGuid);
+        pl.A2(getParentActivity(), this.classGuid);
     }
 
     @Override
@@ -581,7 +581,7 @@ public final class uwb extends e implements zr7 {
                 uub.l(editTextBoldCursor2, 30, wtb.G6, null);
             }
         } catch (Exception e) {
-            ue4.g(e, true);
+            ve4.g(e, true);
         }
     }
 
@@ -589,7 +589,7 @@ public final class uwb extends e implements zr7 {
     public final void onTransitionAnimationEnd(boolean z, boolean z2) {
         if (z && !this.I) {
             this.a.requestFocus();
-            ol.F3(this.a);
+            pl.G3(this.a);
         }
     }
 }

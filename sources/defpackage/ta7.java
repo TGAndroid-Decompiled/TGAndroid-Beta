@@ -1,96 +1,54 @@
 package defpackage;
-public final class ta7 implements oz9 {
-    public final rx4 a;
-    public final sfc b;
-    public final x94 c;
 
-    public ta7(sfc sfcVar, x94 x94Var, rx4 rx4Var) {
-        this.b = sfcVar;
-        x94Var.getClass();
-        this.c = x94Var;
-        this.a = rx4Var;
+import android.content.Context;
+public final class ta7 extends md2 {
+    public int Pd;
+    public int Qd;
+    public int Rd;
+    public final ua7 Sd;
+
+    public ta7(ua7 ua7Var, Context context, int i, stb stbVar) {
+        super(context, i, true, null, stbVar);
+        this.Sd = ua7Var;
+        this.Pd = Integer.MAX_VALUE;
+        this.Qd = Integer.MAX_VALUE;
+        this.Rd = -1;
     }
 
     @Override
-    public final rx4 a() {
-        rx4 rx4Var = this.a;
-        if (np8.A(rx4Var)) {
-            return rx4Var.i();
+    public final eva Y2() {
+        return eva.d(1, this, this.Sd.F);
+    }
+
+    @Override
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int f1;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.yb.x0 && i2 != 0 && this.Pd != Integer.MAX_VALUE && i4 != 0 && this.Qd != Integer.MAX_VALUE) {
+            int i5 = this.Rd;
+            int i6 = 0;
+            if (getMessageObject() == null) {
+                f1 = 0;
+            } else {
+                f1 = getMessageObject().f1();
+            }
+            if (i5 == f1) {
+                if (!this.Sd.A0) {
+                    setTranslationY(-(i2 - this.Pd));
+                    animate().translationY(0.0f).setDuration(320L).setInterpolator(k63.h).start();
+                }
+                this.Pd = getTop();
+                this.Qd = getBottom();
+                if (getMessageObject() != null) {
+                    i6 = getMessageObject().f1();
+                }
+                this.Rd = i6;
+            }
         }
-        return ((px4) rx4Var.c(5)).b();
-    }
-
-    @Override
-    public final void b(Object obj, Object obj2) {
-        rz9.k(this.b, obj, obj2);
-    }
-
-    @Override
-    public final void c(Object obj) {
-        this.b.getClass();
-        rfc rfcVar = ((rx4) obj).unknownFields;
-        if (rfcVar.e) {
-            rfcVar.e = false;
-        }
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean e(rx4 rx4Var, rx4 rx4Var2) {
-        this.b.getClass();
-        if (!rx4Var.unknownFields.equals(rx4Var2.unknownFields)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int f(rx4 rx4Var) {
-        this.b.getClass();
-        return rx4Var.unknownFields.hashCode();
-    }
-
-    @Override
-    public final int g(rx4 rx4Var) {
-        this.b.getClass();
-        rfc rfcVar = rx4Var.unknownFields;
-        int i = rfcVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < rfcVar.a; i3++) {
-            int h = om2.h(rfcVar.b[i3] >>> 3) + om2.g(2);
-            int g = om2.g(3);
-            int size = ((l61) rfcVar.c[i3]).size();
-            i2 += om2.h(size) + size + g + h + (om2.g(1) << 1);
-        }
-        rfcVar.d = i2;
-        return i2;
-    }
-
-    @Override
-    public final void h(Object obj, zf0 zf0Var, w94 w94Var) {
-        this.b.getClass();
-        sfc.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final void i(Object obj, uu2 uu2Var) {
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
     }
 }

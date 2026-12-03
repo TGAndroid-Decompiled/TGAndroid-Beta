@@ -1,32 +1,122 @@
 package defpackage;
-public enum hu8 {
-    d(2131231159, 2131232514, "MESSAGE"),
-    e(2131231160, 2131232515, "NOTIFICATION_MUTE"),
-    f(2131231166, 2131232520, "NOTIFICATION_UNMUTE"),
-    h(2131231159, 2131232514, "DISCUSS"),
-    n(2131231222, 2131231510, "GIFT"),
-    r(2131230863, 2131232371, "SHARE"),
-    s(2131231156, 2131232511, "CALL"),
-    w(2131231167, 2131232521, "VIDEO"),
-    x(2131231158, 2131232513, "JOIN"),
-    y(2131232695, 2131232341, "REPORT"),
-    E(2131231627, 2131231627, "LEAVE"),
-    F(2131231640, 2131231640, "VOICE_CHAT"),
-    G(2131231640, 2131231640, "STREAM"),
-    H(2131231165, 2131232519, "STORY"),
-    I(2131231164, 2131232518, "STOP"),
-    J(2131231161, 2131232516, "SET_PHOTO"),
-    EF16(2131231157, 2131232512, "EDIT_USERNAME"),
-    K(2131231157, 2131232512, "EDIT_INFO"),
-    L(2131231163, 2131232517, "SETTINGS");
-    
-    public final int a;
-    public final int b;
-    public final int c;
 
-    hu8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+public final class hu8 {
+    public byte a;
+    public final u51 b;
+    public final um e;
+    public Drawable i;
+    public Drawable j;
+    public l79 k;
+    public nqb l;
+    public we6 r;
+    public boolean s;
+    public boolean t;
+    public int u;
+    public long w;
+    public short x;
+    public final ku8 y;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public final Rect h = new Rect();
+    public float m = 1.0f;
+    public boolean n = false;
+    public boolean o = false;
+    public boolean p = false;
+    public final float q = 1.0f;
+    public short v = 0;
+
+    public hu8(ku8 ku8Var, iu8 iu8Var) {
+        this.y = ku8Var;
+        this.b = new u51(ku8Var);
+        this.e = new um(ku8Var, 0L, 250L, k63.f);
+        d(0, iu8Var.b, iu8Var.c);
+        c(qf6.M0(iu8Var.a, null));
+    }
+
+    public final void a() {
+        float e = this.e.e(false, 1.0f);
+        if (e != 1.0f) {
+            RectF rectF = this.g;
+            float f = rectF.left;
+            RectF rectF2 = this.f;
+            float T1 = pl.T1(f, rectF2.left, e);
+            RectF rectF3 = this.d;
+            rectF3.left = T1;
+            rectF3.right = pl.T1(rectF.right, rectF2.right, e);
+            return;
+        }
+        this.n = false;
+        if (this.o) {
+            this.p = true;
+        }
+    }
+
+    public final float b() {
+        boolean z = this.o;
+        um umVar = this.e;
+        if (z) {
+            return 1.0f - umVar.e(false, 1.0f);
+        }
+        if (!this.n) {
+            return 1.0f;
+        }
+        return umVar.e(false, 1.0f);
+    }
+
+    public final void c(String str) {
+        nqb nqbVar = new nqb(str, 11.0f, pl.o());
+        nqbVar.l(3);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        nqbVar.a();
+        this.l = nqbVar;
+    }
+
+    public final void d(int i, int i2, int i3) {
+        Drawable drawable;
+        Drawable drawable2 = null;
+        ku8 ku8Var = this.y;
+        if (i != 0) {
+            l79 l79Var = new l79(i, pl.M(56.0f), pl.M(56.0f), false, null);
+            l79Var.N(ku8Var);
+            l79Var.start();
+            this.k = l79Var;
+        } else {
+            this.k = null;
+        }
+        if (i2 != 0) {
+            drawable = ku8Var.getResources().getDrawable(i2).mutate();
+        } else {
+            drawable = null;
+        }
+        this.i = drawable;
+        if (i3 != 0) {
+            drawable2 = ku8Var.getResources().getDrawable(i3).mutate();
+        }
+        this.j = drawable2;
+        l79 l79Var2 = this.k;
+        Rect rect = this.h;
+        if (l79Var2 != null) {
+            l79Var2.setBounds(rect);
+        }
+        Drawable drawable3 = this.i;
+        if (drawable3 != null) {
+            drawable3.setBounds(rect);
+        }
+        Drawable drawable4 = this.j;
+        if (drawable4 != null) {
+            drawable4.setBounds(rect);
+        }
+    }
+
+    public hu8(ku8 ku8Var) {
+        this.y = ku8Var;
+        this.b = new u51(ku8Var);
+        this.e = new um(ku8Var, 0L, 250L, k63.f);
     }
 }

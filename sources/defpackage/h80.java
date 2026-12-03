@@ -1,15 +1,15 @@
 package defpackage;
-public final class h80 implements wv7 {
+public final class h80 implements xv7 {
     public static final h80 a = new Object();
 
     static {
-        kd4.c("clientMetrics");
+        ld4.c("messagingClientEventExtension");
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            xv7 xv7Var = (xv7) obj2;
+            yv7 yv7Var = (yv7) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
-public final class hzb implements fd2 {
+public final class hzb implements gd2 {
     public final izb a;
 
     public hzb(izb izbVar) {
@@ -15,17 +15,17 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final boolean A1(om omVar) {
+    public final boolean A1(pm pmVar) {
         return false;
     }
 
     @Override
-    public final boolean E(ld2 ld2Var, TLRPC.TodoItem todoItem) {
+    public final boolean E(md2 md2Var, TLRPC.TodoItem todoItem) {
         return false;
     }
 
     @Override
-    public final boolean G0(ld2 ld2Var, TLRPC.TodoItem todoItem, boolean z) {
+    public final boolean G0(md2 md2Var, TLRPC.TodoItem todoItem, boolean z) {
         izb izbVar = this.a;
         if (izbVar.L.getDelegate() != null) {
             return izbVar.L.getDelegate().G0(izbVar.L, todoItem, z);
@@ -34,7 +34,7 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final hj8 J1() {
+    public final ij8 J1() {
         return null;
     }
 
@@ -54,7 +54,7 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final String M0(ld2 ld2Var) {
+    public final String M0(md2 md2Var) {
         return null;
     }
 
@@ -64,32 +64,32 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final int P(ld2 ld2Var) {
+    public final int P(md2 md2Var) {
         return 0;
     }
 
     @Override
-    public final boolean P0(ld2 ld2Var, TL_iv.PageBlock pageBlock) {
+    public final boolean P0(md2 md2Var, TL_iv.PageBlock pageBlock) {
         return false;
     }
 
     @Override
-    public final boolean R1(s87 s87Var) {
+    public final boolean R1(u87 u87Var) {
         return true;
     }
 
     @Override
-    public final kw1 S() {
+    public final lw1 S() {
         return null;
     }
 
     @Override
-    public final boolean V1(ld2 ld2Var, TLRPC.User user) {
+    public final boolean V1(md2 md2Var, TLRPC.User user) {
         return false;
     }
 
     @Override
-    public final boolean W1(ld2 ld2Var) {
+    public final boolean W1(md2 md2Var) {
         return false;
     }
 
@@ -99,7 +99,7 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final CharacterStyle a0(ld2 ld2Var) {
+    public final CharacterStyle a0(md2 md2Var) {
         return null;
     }
 
@@ -129,37 +129,37 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final boolean j1(s87 s87Var) {
-        return cq1.a(s87Var);
+    public final boolean j1(u87 u87Var) {
+        return dq1.a(u87Var);
     }
 
     @Override
-    public final boolean j2(ld2 ld2Var, s87 s87Var) {
+    public final boolean j2(md2 md2Var, u87 u87Var) {
         return false;
     }
 
     @Override
-    public final boolean k0(ld2 ld2Var, boolean z) {
+    public final boolean k0(md2 md2Var, boolean z) {
         return false;
     }
 
     @Override
-    public final boolean k1(ld2 ld2Var, int i) {
+    public final boolean k1(md2 md2Var, int i) {
         return false;
     }
 
     @Override
-    public final zrb l2() {
+    public final asb l2() {
         return null;
     }
 
     @Override
-    public final boolean o0(ld2 ld2Var, TLRPC.Chat chat) {
+    public final boolean o0(md2 md2Var, TLRPC.Chat chat) {
         return false;
     }
 
     @Override
-    public final boolean s0(ld2 ld2Var, TLRPC.PollAnswer pollAnswer) {
+    public final boolean s0(md2 md2Var, TLRPC.PollAnswer pollAnswer) {
         return false;
     }
 
@@ -169,12 +169,12 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void u1(ld2 ld2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        k11.u(ld2Var.getContext(), str);
+    public final void u1(md2 md2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        l11.u(md2Var.getContext(), str);
     }
 
     @Override
-    public final boolean w0(ld2 ld2Var) {
+    public final boolean w0(md2 md2Var) {
         return false;
     }
 
@@ -189,43 +189,43 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void A(ld2 ld2Var) {
+    public final void A(md2 md2Var) {
     }
 
     @Override
-    public final void C0(ld2 ld2Var) {
+    public final void C0(md2 md2Var) {
     }
 
     @Override
-    public final void G(ld2 ld2Var) {
+    public final void G(md2 md2Var) {
     }
 
     @Override
-    public final void G1(ld2 ld2Var) {
+    public final void G1(md2 md2Var) {
     }
 
     @Override
-    public final void I1(ld2 ld2Var) {
+    public final void I1(md2 md2Var) {
     }
 
     @Override
-    public final void J0(ld2 ld2Var) {
+    public final void J0(md2 md2Var) {
     }
 
     @Override
-    public final void N0(ld2 ld2Var) {
+    public final void N0(md2 md2Var) {
     }
 
     @Override
-    public final void N1(ld2 ld2Var) {
+    public final void N1(md2 md2Var) {
     }
 
     @Override
-    public final void O(ld2 ld2Var) {
+    public final void O(md2 md2Var) {
     }
 
     @Override
-    public final void Q(ld2 ld2Var) {
+    public final void Q(md2 md2Var) {
     }
 
     @Override
@@ -233,15 +233,15 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void T(s87 s87Var) {
+    public final void T(u87 u87Var) {
     }
 
     @Override
-    public final void T0(ld2 ld2Var) {
+    public final void T0(md2 md2Var) {
     }
 
     @Override
-    public final void X0(ld2 ld2Var) {
+    public final void X0(md2 md2Var) {
     }
 
     @Override
@@ -249,7 +249,7 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void Z0(ld2 ld2Var) {
+    public final void Z0(md2 md2Var) {
     }
 
     @Override
@@ -257,7 +257,7 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void d0(s87 s87Var) {
+    public final void d0(u87 u87Var) {
     }
 
     @Override
@@ -265,7 +265,7 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void e2(ld2 ld2Var) {
+    public final void e2(md2 md2Var) {
     }
 
     @Override
@@ -277,11 +277,11 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void h1(ld2 ld2Var) {
+    public final void h1(md2 md2Var) {
     }
 
     @Override
-    public final void j0(ld2 ld2Var) {
+    public final void j0(md2 md2Var) {
     }
 
     @Override
@@ -289,15 +289,15 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void l(ld2 ld2Var) {
+    public final void l(md2 md2Var) {
     }
 
     @Override
-    public final void m2(ld2 ld2Var) {
+    public final void m2(md2 md2Var) {
     }
 
     @Override
-    public final void n1(p87 p87Var) {
+    public final void n1(r87 r87Var) {
     }
 
     @Override
@@ -309,7 +309,7 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void v1(ld2 ld2Var) {
+    public final void v1(md2 md2Var) {
     }
 
     @Override
@@ -317,11 +317,11 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void A0(ld2 ld2Var, boolean z) {
+    public final void A0(md2 md2Var, boolean z) {
     }
 
     @Override
-    public final void I0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    public final void I0(md2 md2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
     }
 
     @Override
@@ -329,114 +329,114 @@ public final class hzb implements fd2 {
     }
 
     @Override
-    public final void M1(ld2 ld2Var, q88 q88Var) {
+    public final void M1(md2 md2Var, r88 r88Var) {
     }
 
     @Override
-    public final void U(ld2 ld2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    public final void U(md2 md2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
     }
 
     @Override
-    public final void U1(ld2 ld2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    public final void U1(md2 md2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
     }
 
     @Override
-    public final void h0(ld2 ld2Var, int i) {
+    public final void h0(md2 md2Var, int i) {
     }
 
     @Override
-    public final void l0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    public final void l0(md2 md2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
     }
 
     @Override
-    public final void l1(ld2 ld2Var, boolean z) {
+    public final void l1(md2 md2Var, boolean z) {
     }
 
     @Override
-    public final void q1(ld2 ld2Var, int i) {
+    public final void q1(md2 md2Var, int i) {
     }
 
     @Override
-    public final void u0(ld2 ld2Var, long j) {
+    public final void u0(md2 md2Var, long j) {
     }
 
     @Override
-    public final void y1(ld2 ld2Var, fr0 fr0Var) {
+    public final void y1(md2 md2Var, gr0 gr0Var) {
     }
 
     @Override
-    public final void F(ld2 ld2Var, TLRPC.Document document, RectF rectF) {
+    public final void F(md2 md2Var, TLRPC.Document document, RectF rectF) {
     }
 
     @Override
-    public final void F1(ld2 ld2Var, TLObject tLObject, boolean z) {
+    public final void F1(md2 md2Var, TLObject tLObject, boolean z) {
     }
 
     @Override
-    public final void K0(ld2 ld2Var, float f, float f2) {
+    public final void K0(md2 md2Var, float f, float f2) {
     }
 
     @Override
-    public final void L(ld2 ld2Var, CharacterStyle characterStyle, boolean z) {
+    public final void L(md2 md2Var, CharacterStyle characterStyle, boolean z) {
     }
 
     @Override
-    public final void a2(ld2 ld2Var, float f, float f2) {
+    public final void a2(md2 md2Var, float f, float f2) {
     }
 
     @Override
-    public final void f1(ld2 ld2Var, float f, float f2) {
+    public final void f1(md2 md2Var, float f, float f2) {
     }
 
     @Override
-    public final void h2(ld2 ld2Var, boolean z, boolean z2) {
+    public final void h2(md2 md2Var, boolean z, boolean z2) {
     }
 
     @Override
-    public final void n0(ld2 ld2Var, int i, int i2) {
+    public final void n0(md2 md2Var, int i, int i2) {
     }
 
     @Override
-    public final void r1(ld2 ld2Var, boolean z, boolean z2) {
+    public final void r1(md2 md2Var, boolean z, boolean z2) {
     }
 
     @Override
-    public final void v(ld2 ld2Var, float f, float f2) {
+    public final void v(md2 md2Var, float f, float f2) {
     }
 
     @Override
-    public final void W(ld2 ld2Var, TLRPC.User user, float f, float f2) {
+    public final void W(md2 md2Var, TLRPC.User user, float f, float f2) {
     }
 
     @Override
-    public final void p(ld2 ld2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    public final void p(md2 md2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
     }
 
     @Override
-    public final void q0(ld2 ld2Var, float f, float f2, boolean z) {
+    public final void q0(md2 md2Var, float f, float f2, boolean z) {
     }
 
     @Override
-    public final void z(ld2 ld2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    public final void z(md2 md2Var, TLRPC.User user, TLRPC.Document document, String str) {
     }
 
     @Override
-    public final void H(ld2 ld2Var, int i, float f, float f2, boolean z) {
+    public final void H(md2 md2Var, int i, float f, float f2, boolean z) {
     }
 
     @Override
-    public final void U0(ld2 ld2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void U0(md2 md2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 
     @Override
-    public final void b1(ld2 ld2Var, ArrayList arrayList, int i, int i2, int i3) {
+    public final void b1(md2 md2Var, ArrayList arrayList, int i, int i2, int i3) {
     }
 
     @Override
-    public final void T1(ld2 ld2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    public final void T1(md2 md2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
     }
 
     @Override
-    public final void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void t1(u87 u87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

@@ -1,31 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class jwc extends View {
-    public final byte a;
-    public final xwc b;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+public final class jwc extends vl3 {
+    public final ShapeDrawable H;
+    public final ywc I;
 
-    public jwc(xwc xwcVar, Context context, byte b) {
+    public jwc(ywc ywcVar, Context context) {
         super(context);
-        this.a = b;
-        this.b = xwcVar;
+        this.I = ywcVar;
+        this.H = wtb.b0(pl.M(22.0f), ywcVar.getThemedColor(wtb.d6));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        xwc xwcVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                xwcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - ol.M(24.0f)), 1073741824), 0);
-                setMeasuredDimension(size, ol.M(36.0f) + xwcVar.f0.getMeasuredHeight());
-                return;
-            default:
-                xwcVar.e.measure(i, 0);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), xwcVar.e.getMeasuredHeight());
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(wtb.d6));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
+        super.dispatchDraw(canvas);
     }
 }

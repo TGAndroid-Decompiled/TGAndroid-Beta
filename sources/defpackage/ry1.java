@@ -1,50 +1,30 @@
 package defpackage;
 
-import android.util.Property;
-import android.view.View;
-public final class ry1 extends Property {
-    public final byte a;
+import android.content.Context;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class ry1 extends ua7 {
+    public final byte E0;
+    public final Object F0;
 
-    public ry1(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
+    public ry1(Object obj, Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.E0 = b;
+        this.F0 = obj;
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
+    public final void m(long j) {
+        byte b = this.E0;
+        Object obj = this.F0;
+        switch (b) {
             case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((ld2) obj).Ad);
-            case 2:
-                return Float.valueOf(((mi8) obj).a);
-            case 3:
-                return Float.valueOf(((q99) obj).w);
-            default:
-                return Float.valueOf(((qwb) obj).h);
-        }
-    }
-
-    @Override
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                return;
-            case 1:
-                ((ld2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                return;
-            case 2:
-                ((mi8) obj).b(((Float) obj2).floatValue());
-                return;
-            case 3:
-                ((q99) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((ChatActivityEnterView) obj).setEffectId(j);
                 return;
             default:
-                qwb qwbVar = (qwb) obj;
-                qwbVar.h = ((Float) obj2).floatValue();
-                qwbVar.invalidate();
+                x22 x22Var = (x22) obj;
+                z12 z12Var = x22Var.R1;
+                x22Var.W1 = j;
+                z12Var.setEffect(j);
                 return;
         }
     }

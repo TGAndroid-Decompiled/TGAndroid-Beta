@@ -1,39 +1,33 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class jq8 implements la6 {
+import android.content.Context;
+public final class jq8 implements Runnable {
     public final byte a;
-    public final lz0 b;
+    public final qq8 b;
 
-    public jq8(lz0 lz0Var, byte b) {
+    public jq8(qq8 qq8Var, byte b) {
         this.a = b;
-        this.b = lz0Var;
+        this.b = qq8Var;
     }
 
     @Override
-    public final void a(ClickableSpan clickableSpan) {
+    public final void run() {
         byte b = this.a;
-        lz0 lz0Var = this.b;
+        qq8 qq8Var = this.b;
         switch (b) {
             case 0:
-                pq8 pq8Var = (pq8) lz0Var;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(pq8Var.t2);
-                ov0 ov0Var = new ov0(pq8Var, (byte) 10);
-                e eVar = pq8Var.k2;
-                if (eVar != null) {
-                    ov0Var.setParentFragment(eVar);
+                Context context = qq8Var.getContext();
+                l11.u(context, "https://" + ah7.s1(qq8Var.P1).P2 + "/nft/" + qq8Var.u2.slug);
+                return;
+            case 1:
+                try {
+                    qq8Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                new mq8(pq8Var, ov0Var, pq8Var.getContext(), pq8Var.H0, arrayList).show();
+                qq8Var.f2.c(qq8Var.B2);
                 return;
             default:
-                y9c y9cVar = (y9c) lz0Var;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(y9cVar.b);
-                    return;
-                }
+                qq8Var.F2[0].setVisibility(8);
                 return;
         }
     }

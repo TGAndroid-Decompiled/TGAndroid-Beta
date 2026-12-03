@@ -4,8 +4,8 @@ import android.util.Log;
 public final class zid extends qhd {
     public final byte i;
 
-    public zid(xs9 xs9Var, String str, Object obj, byte b) {
-        super(xs9Var, str, obj);
+    public zid(ys9 ys9Var, String str, Object obj, byte b) {
+        super(ys9Var, str, obj);
         this.i = b;
     }
 

@@ -7,8 +7,8 @@ import android.util.Log;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 public final class led implements Handler.Callback {
-    public final xc9 a;
-    public final ke9 n;
+    public final yc9 a;
+    public final le9 n;
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
     public final ArrayList d = new ArrayList();
@@ -17,24 +17,24 @@ public final class led implements Handler.Callback {
     public boolean h = false;
     public final Object r = new Object();
 
-    public led(Looper looper, xc9 xc9Var) {
-        this.a = xc9Var;
-        this.n = new ke9(looper, this);
+    public led(Looper looper, yc9 yc9Var) {
+        this.a = yc9Var;
+        this.n = new le9(looper, this);
     }
 
-    public final void a(u35 u35Var) {
-        u2f.h(u35Var);
+    public final void a(w35 w35Var) {
+        u2f.h(w35Var);
         synchronized (this.r) {
             ArrayList arrayList = this.d;
-            if (arrayList.contains(u35Var)) {
-                String valueOf = String.valueOf(u35Var);
+            if (arrayList.contains(w35Var)) {
+                String valueOf = String.valueOf(w35Var);
                 StringBuilder sb = new StringBuilder(valueOf.length() + 67);
                 sb.append("registerConnectionFailedListener(): listener ");
                 sb.append(valueOf);
                 sb.append(" is already registered");
                 Log.w("GmsClientEvents", sb.toString());
             } else {
-                arrayList.add(u35Var);
+                arrayList.add(w35Var);
             }
         }
     }
@@ -43,10 +43,10 @@ public final class led implements Handler.Callback {
     public final boolean handleMessage(Message message) {
         int i = message.what;
         if (i == 1) {
-            t35 t35Var = (t35) message.obj;
+            v35 v35Var = (v35) message.obj;
             synchronized (this.r) {
-                if (this.e && this.a.p() && this.b.contains(t35Var)) {
-                    t35Var.onConnected(null);
+                if (this.e && this.a.p() && this.b.contains(v35Var)) {
+                    v35Var.onConnected(null);
                 }
             }
             return true;

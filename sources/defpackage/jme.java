@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import org.json.JSONObject;
 public abstract class jme {
-    public static b43 a(String str, Bundle bundle) {
+    public static c43 a(String str, Bundle bundle) {
         bundle.getClass();
         try {
             switch (str.hashCode()) {
@@ -12,11 +12,11 @@ public abstract class jme {
                         try {
                             String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
                             string.getClass();
-                            b43 b43Var = new b43("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
+                            c43 c43Var = new c43("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
                             if (string.length() != 0) {
                                 try {
                                     new JSONObject(string);
-                                    return b43Var;
+                                    return c43Var;
                                 } catch (Exception unused) {
                                 }
                             }
@@ -30,17 +30,17 @@ public abstract class jme {
                     if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
                         String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
                         if (string2 != null) {
-                            b43 b43Var2 = new b43("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
+                            c43 c43Var2 = new c43("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
                             if (string2.length() != 0) {
                                 try {
                                     new JSONObject(string2);
-                                    return b43Var2;
+                                    return c43Var2;
                                 } catch (Exception unused3) {
                                 }
                             }
                             throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
                         }
-                        throw new ir7("The device does not contain a restore credential.");
+                        throw new jr7("The device does not contain a restore credential.");
                     }
                     throw new Exception();
                 case -543568185:
@@ -50,7 +50,7 @@ public abstract class jme {
                             String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
                             string3.getClass();
                             string4.getClass();
-                            return new w63(string4, bundle, (byte) 2);
+                            return new x63(string4, bundle, (byte) 2);
                         } catch (Exception unused4) {
                             throw new Exception();
                         }
@@ -61,7 +61,7 @@ public abstract class jme {
                         try {
                             String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
                             string5.getClass();
-                            return new w63(string5, bundle, (byte) 3);
+                            return new x63(string5, bundle, (byte) 3);
                         } catch (Exception unused5) {
                             throw new Exception();
                         }
@@ -70,8 +70,8 @@ public abstract class jme {
                 default:
                     throw new Exception();
             }
-        } catch (eu4 unused6) {
-            return new w63(str, bundle, (byte) 0);
+        } catch (gu4 unused6) {
+            return new x63(str, bundle, (byte) 0);
         }
     }
 }

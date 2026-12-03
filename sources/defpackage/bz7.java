@@ -1,8 +1,10 @@
 package defpackage;
+public final class bz7 extends bb6 {
+    public int g;
+    public char h;
 
-import java.util.Comparator;
-public abstract class bz7 implements Comparator {
-    public bz7 a() {
-        return new ck9(this);
+    @Override
+    public final void a(axd axdVar) {
+        axdVar.m(this);
     }
 }

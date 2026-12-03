@@ -1,58 +1,84 @@
 package defpackage;
 
-import android.content.Intent;
+import android.text.Editable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class yl9 implements s42 {
-    public final w22 a;
-    public final gm9 b;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class yl9 implements r22 {
+    public final x22 a;
+    public final hm9 b;
 
-    public yl9(gm9 gm9Var, w22 w22Var) {
-        this.b = gm9Var;
-        this.a = w22Var;
+    public yl9(hm9 hm9Var, x22 x22Var) {
+        this.b = hm9Var;
+        this.a = x22Var;
     }
 
     @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        gm9 gm9Var = this.b;
-        if (!isEmpty) {
-            gm9Var.Q.e2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            xn9 xn9Var = gm9Var.Q;
-            s87 s87Var = (s87) arrayList3.get(0);
-            xn9Var.getClass();
-            if (s87Var != null && s87Var.F0() != null) {
-                TLRPC.Document F0 = s87Var.F0();
-                TLRPC.Message message = s87Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
+    public final void n(p1 p1Var) {
+        es7.f(this.b.getCurrentAccount()).d(p1Var);
+    }
+
+    @Override
+    public final void t0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        x22 x22Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = x22Var.p1;
+        hm9 hm9Var = this.b;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            xn9 xn9Var = hm9Var.Q;
+            kl0 kl0Var = xn9Var.j4;
+            xn9Var.j4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
                 }
-                xn9Var.f2(F0, str2);
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof ms6) {
+                    xn9 xn9Var2 = hm9Var.Q;
+                    if (kl0Var != null) {
+                        xn9Var2.W1(kl0Var, (ms6) obj);
+                    } else {
+                        xn9Var2.h2((ms6) obj);
+                    }
+                } else {
+                    i4++;
+                }
             }
         }
-        this.a.W(true);
+        hm9Var.Q.j4 = null;
+        x22Var.W(true);
     }
 
     @Override
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            ue4.g(e, true);
-        }
+    public final boolean x() {
+        return false;
     }
 
     @Override
-    public final void T() {
+    public final boolean z0() {
+        return false;
     }
 
     @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+    public final void R() {
+    }
+
+    @Override
+    public final void b0() {
+    }
+
+    @Override
+    public final void e0(Object obj) {
+    }
+
+    @Override
+    public final void p0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

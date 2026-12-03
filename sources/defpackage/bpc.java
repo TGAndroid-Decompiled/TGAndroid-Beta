@@ -1,39 +1,50 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class bpc extends epc {
-    public boolean a = false;
-    public int b = 0;
-    public final cpc c;
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class bpc {
+    public final WeakReference a;
 
-    public bpc(cpc cpcVar) {
-        this.c = cpcVar;
+    public bpc(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
     public final void b() {
-        if (!this.a) {
-            this.a = true;
-            epc epcVar = (epc) this.c.e;
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(epc epcVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
             if (epcVar != null) {
-                epcVar.b();
+                view.animate().setListener(new aj8((Object) epcVar, view, (byte) 21));
+            } else {
+                view.animate().setListener(null);
             }
         }
     }
 
-    @Override
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        cpc cpcVar = this.c;
-        if (i == ((ArrayList) cpcVar.c).size()) {
-            epc epcVar = (epc) cpcVar.e;
-            if (epcVar != null) {
-                epcVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            cpcVar.b = false;
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
         }
     }
 }

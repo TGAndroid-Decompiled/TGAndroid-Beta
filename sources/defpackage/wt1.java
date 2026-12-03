@@ -1,45 +1,25 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import java.util.ArrayList;
-public final class wt1 extends ai8 {
-    public final ArrayList a;
-    public final boolean[] b;
-    public final bw1 c;
+public final class wt1 extends bi8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final cw1 c;
 
-    public wt1(bw1 bw1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = bw1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public wt1(cw1 cw1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = cw1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
     @Override
-    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
-        }
-        this.c.Cb(i2, arrayList, z, z2);
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.I((ms6) this.b.get(0), pkcVar, z, i2, z2, 0L);
     }
 
     @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final fr5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int D(int i, okc okcVar) {
-        return i;
+    public final hr5 k(int i) {
+        return new hr5(this.a, null, 0);
     }
 }

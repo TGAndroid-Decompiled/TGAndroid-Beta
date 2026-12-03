@@ -7,7 +7,7 @@ import android.graphics.Rect;
 public abstract class i7f {
     public static int a(jqf jqfVar) {
         jqfVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * ol.p)) + (((int) Math.ceil(1.9f * ol.p)) << 1);
+        return Math.max(1, (int) Math.ceil(0.5f * pl.p)) + (((int) Math.ceil(1.9f * pl.p)) << 1);
     }
 
     public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {

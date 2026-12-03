@@ -1,60 +1,106 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.Editable;
-public final class c51 extends bw3 {
-    public final byte F;
-    public final e51 G;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.a;
+public final class c51 extends ImageView {
+    public final byte a;
 
-    public c51(e51 e51Var, Context context, String str, int i, rtb rtbVar, byte b) {
-        super(context, str, false, false, i, rtbVar);
-        this.F = b;
-        switch (b) {
+    public c51(ow3 ow3Var, Context context) {
+        super(context);
+        this.a = (byte) 1;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                this.G = e51Var;
-                super(context, str, true, false, i, rtbVar);
+                super.dispatchDraw(canvas);
                 return;
             default:
-                this.G = e51Var;
+                super.dispatchDraw(canvas);
                 return;
         }
     }
 
     @Override
-    public final void a(boolean z) {
-        wa waVar;
-        wa waVar2;
-        byte b = this.F;
-        e51 e51Var = this.G;
-        switch (b) {
-            case 0:
-                if (z && (waVar = e51Var.a) != null) {
-                    waVar.C0(2);
-                    return;
-                }
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.onDraw(canvas);
+                invalidate();
                 return;
             default:
-                if (z && (waVar2 = e51Var.a) != null) {
-                    waVar2.C0(3);
-                    return;
-                }
+                super.onDraw(canvas);
                 return;
         }
     }
 
     @Override
-    public final void b(Editable editable) {
-        byte b = this.F;
-        e51 e51Var = this.G;
-        switch (b) {
-            case 0:
-                e51Var.n.c(e51Var.s.getText().toString(), e51Var.w.getText().toString());
-                e51Var.g0(true);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 5:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+                    return;
+                }
                 return;
             default:
-                e51Var.n.c(e51Var.s.getText().toString(), e51Var.w.getText().toString());
-                e51Var.g0(true);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 return;
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                return;
+            case 1:
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+            case 4:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+                return;
+        }
+    }
+
+    public c51(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

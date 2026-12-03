@@ -1,10 +1,28 @@
 package defpackage;
-public final class jm9 {
-    public final im9[] a;
-    public final hm9 b;
 
-    public jm9(im9[] im9VarArr, hm9 hm9Var) {
-        this.a = im9VarArr;
-        this.b = hm9Var;
+import java.util.ArrayList;
+public final class jm9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final o47 h;
+    public final ArrayList i;
+    public final ArrayList j;
+
+    public jm9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, o47 o47Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = o47Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

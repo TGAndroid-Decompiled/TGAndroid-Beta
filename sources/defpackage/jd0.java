@@ -1,113 +1,198 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import java.util.ArrayList;
-public final class jd0 {
-    public final ArrayList a;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jd0 extends Drawable {
+    public final View a;
     public final int b;
-    public final int c;
-    public final int d;
+    public boolean d;
     public final int e;
     public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final float k;
-    public final String l;
+    public final float g;
+    public final ab6 c = new ab6(new vu2(this), k63.h, 380);
+    public final ArrayList h = new ArrayList();
+    public int i = 255;
 
-    public jd0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
-        this.a = arrayList;
+    public jd0(int i, View view, int i2, int i3, float f) {
         this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = f;
-        this.l = str;
+        this.a = view;
+        this.e = i2;
+        this.f = i3;
+        this.g = f;
     }
 
-    public static jd0 a(c38 c38Var) {
-        String str;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        float f;
-        int i7;
-        int i8;
-        try {
-            c38Var.O(4);
-            int A = (c38Var.A() & 3) + 1;
-            if (A != 3) {
-                ArrayList arrayList = new ArrayList();
-                int A2 = c38Var.A() & 31;
-                for (int i9 = 0; i9 < A2; i9++) {
-                    int H = c38Var.H();
-                    int i10 = c38Var.b;
-                    c38Var.O(H);
-                    byte[] bArr = c38Var.a;
-                    byte[] bArr2 = new byte[H + 4];
-                    System.arraycopy(im2.a, 0, bArr2, 0, 4);
-                    System.arraycopy(bArr, i10, bArr2, 4, H);
-                    arrayList.add(bArr2);
+    public final void a() {
+        if (!this.d) {
+            this.d = true;
+            ArrayList arrayList = this.h;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                id0 id0Var = (id0) obj;
+                if (id0Var.c != 0 && !id0Var.d) {
+                    id0Var.d = true;
+                    id0Var.a.I();
                 }
-                int A3 = c38Var.A();
-                for (int i11 = 0; i11 < A3; i11++) {
-                    int H2 = c38Var.H();
-                    int i12 = c38Var.b;
-                    c38Var.O(H2);
-                    byte[] bArr3 = c38Var.a;
-                    byte[] bArr4 = new byte[H2 + 4];
-                    System.arraycopy(im2.a, 0, bArr4, 0, 4);
-                    System.arraycopy(bArr3, i12, bArr4, 4, H2);
-                    arrayList.add(bArr4);
-                }
-                if (A2 > 0) {
-                    ho7 k = kmd.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
-                    int i13 = k.e;
-                    int i14 = k.f;
-                    int i15 = k.p;
-                    int i16 = k.q;
-                    int i17 = k.r;
-                    int i18 = k.s;
-                    float f2 = k.g;
-                    int i19 = k.a;
-                    int i20 = k.b;
-                    int i21 = k.c;
-                    byte[] bArr5 = im2.a;
-                    str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i19), Integer.valueOf(i20), Integer.valueOf(i21));
-                    i6 = i18;
-                    f = f2;
-                    i7 = i16;
-                    i8 = i17;
-                    i4 = k.i + 8;
-                    i5 = i15;
-                    i2 = i14;
-                    i3 = k.h + 8;
-                    i = i13;
-                } else {
-                    str = null;
-                    i = -1;
-                    i2 = -1;
-                    i3 = -1;
-                    i4 = -1;
-                    i5 = -1;
-                    i6 = 16;
-                    f = 1.0f;
-                    i7 = -1;
-                    i8 = -1;
-                }
-                return new jd0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
             }
-            throw new IllegalStateException();
-        } catch (ArrayIndexOutOfBoundsException e) {
-            throw f38.a("Error parsing AVC config", e);
         }
+    }
+
+    public final void b() {
+        if (this.d) {
+            this.d = false;
+            ArrayList arrayList = this.h;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                id0 id0Var = (id0) obj;
+                if (id0Var.d) {
+                    id0Var.d = false;
+                    id0Var.a.K();
+                }
+            }
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.i != 0) {
+            float f = bounds.left;
+            float f2 = bounds.top;
+            ab6 ab6Var = this.c;
+            canvas.saveLayer(f, f2, f + ab6Var.d.f.a, f2 + this.e, null);
+            for (int size = ab6Var.b.size() - 1; size >= 0; size--) {
+                xa6 i = ab6Var.i(size);
+                RectF b = i.b();
+                Object obj = i.a;
+                float f3 = i.f.a;
+                float c = i.c();
+                float width = b.width() - f3;
+                float f4 = f + b.left + f3;
+                float f5 = width / 2.0f;
+                float f6 = f4 + f5;
+                float f7 = f2 + f5;
+                canvas.save();
+                canvas.scale(c, c, f6, f7);
+                canvas.drawCircle(f6, f7, f5 + this.g, wtb.Gm);
+                id0 id0Var = (id0) obj;
+                id0Var.a.i0(f4, f2, width, width);
+                id0Var.a.setAlpha((this.i / 255.0f) * i.c());
+                id0Var.a.h(canvas, null);
+                canvas.restore();
+            }
+            canvas.restore();
+        }
+    }
+
+    public final void d(List list, boolean z) {
+        id0 id0Var;
+        ab6 ab6Var = this.c;
+        if (list != null && !list.isEmpty()) {
+            if (!z) {
+                ab6Var.m(null, false);
+            }
+            ArrayList arrayList = new ArrayList(list.size());
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                long n = vh3.n((TLRPC.Peer) it.next());
+                ArrayList arrayList2 = this.h;
+                int size = arrayList2.size();
+                int i = 0;
+                while (true) {
+                    if (i < size) {
+                        Object obj = arrayList2.get(i);
+                        i++;
+                        id0Var = (id0) obj;
+                        if (id0Var.c == n) {
+                            break;
+                        }
+                    } else {
+                        id0Var = null;
+                        break;
+                    }
+                }
+                if (id0Var == null) {
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < size2) {
+                            Object obj2 = arrayList2.get(i2);
+                            i2++;
+                            id0Var = (id0) obj2;
+                            if (id0Var.c == 0) {
+                                break;
+                            }
+                        } else {
+                            id0Var = null;
+                            break;
+                        }
+                    }
+                }
+                if (id0Var == null) {
+                    id0Var = new id0(this, this.a);
+                    arrayList2.add(id0Var);
+                }
+                id0 id0Var2 = id0Var;
+                ImageReceiver imageReceiver = id0Var2.a;
+                pc0 pc0Var = id0Var2.b;
+                if (id0Var2.c != n) {
+                    id0Var2.c = n;
+                    TLObject b2 = ah7.s1(this.b).b2(n);
+                    if (b2 != null) {
+                        pc0Var.o(b2);
+                        imageReceiver.U(b2, pc0Var, null);
+                    } else {
+                        pc0Var.j(n, "", "", null);
+                        imageReceiver.f();
+                    }
+                }
+                arrayList.add(id0Var2);
+                if (this.d && !id0Var2.d) {
+                    id0Var2.d = true;
+                    imageReceiver.I();
+                }
+            }
+            ab6Var.m(arrayList, z);
+            return;
+        }
+        ab6Var.m(null, z);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        c(canvas);
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.i;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.i = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

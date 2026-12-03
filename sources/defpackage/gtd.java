@@ -26,7 +26,7 @@ public abstract class gtd extends sad implements List, RandomAccess, j$.util.Lis
         int length = objArr2.length;
         for (int i = 0; i < length; i++) {
             if (objArr2[i] == null) {
-                g7d.j(cn9.k(i, "at index "));
+                h7d.j(ep9.j(i, "at index "));
                 return null;
             }
         }
@@ -42,7 +42,7 @@ public abstract class gtd extends sad implements List, RandomAccess, j$.util.Lis
             }
             return new mrd(this, i);
         }
-        xt3.g(xbf.c(i, size, "index"));
+        yt3.g(xbf.c(i, size, "index"));
         return null;
     }
 
@@ -177,7 +177,7 @@ public abstract class gtd extends sad implements List, RandomAccess, j$.util.Lis
     }
 
     @Override
-    public final ufc u() {
+    public final vfc u() {
         return listIterator(0);
     }
 

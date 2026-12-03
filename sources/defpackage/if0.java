@@ -1,43 +1,50 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import java.util.ArrayList;
-public final class if0 extends mg0 {
-    @Override
-    public float getMinDistance() {
-        return 0.1f;
-    }
+public final class if0 extends rt5 {
+    public final byte e;
 
     @Override
-    public final void k(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.if0.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.n0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.o0 = i;
-            int i2 = this.o0;
-            if (i2 < this.n0) {
-                l(canvas, (sl1) arrayList.get(i2));
-                p(canvas, (sl1) arrayList.get(this.o0));
-                i = this.o0 + 1;
-            } else {
-                j(canvas);
-                m(canvas);
-                super.onDraw(canvas);
-                return;
-            }
+    public final zm6 b() {
+        switch (this.e) {
+            case 0:
+                int i = this.d + 1;
+                this.d = i;
+                gp6 gp6Var = this.a;
+                gp6Var.g = i;
+                if (gp6Var.d() == '[') {
+                    this.d++;
+                    oqb e = e("![");
+                    gp6 gp6Var2 = this.a;
+                    zz0 zz0Var = gp6Var2.i;
+                    zz0 zz0Var2 = new zz0(e, i, zz0Var, gp6Var2.h, true);
+                    if (zz0Var != null) {
+                        zz0Var.d = true;
+                    }
+                    gp6Var2.i = zz0Var2;
+                    return e;
+                }
+                return null;
+            default:
+                int i2 = this.d;
+                this.d = i2 + 1;
+                oqb e2 = e("[");
+                gp6 gp6Var3 = this.a;
+                zz0 zz0Var3 = gp6Var3.i;
+                zz0 zz0Var4 = new zz0(e2, i2, zz0Var3, gp6Var3.h, false);
+                if (zz0Var3 != null) {
+                    zz0Var3.d = true;
+                }
+                gp6Var3.i = zz0Var4;
+                return e2;
         }
     }
 
     @Override
-    public final void o(Canvas canvas) {
+    public final char c() {
+        switch (this.e) {
+            case 0:
+                return '!';
+            default:
+                return '[';
+        }
     }
 }

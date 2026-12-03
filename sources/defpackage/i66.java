@@ -1,13 +1,30 @@
 package defpackage;
-public final class i66 {
-    public static final i66[] a = {new Enum("SYNCHRONIZED", 0), new Enum("PUBLICATION", 1), new Enum("NONE", 2)};
-    i66 EF5;
 
-    public static i66 valueOf(String str) {
-        return (i66) Enum.valueOf(i66.class, str);
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Set;
+public final class i66 implements f29 {
+    public volatile Set a;
+    public volatile Set b;
+
+    public final synchronized void a() {
+        for (f29 f29Var : this.a) {
+            this.b.add(f29Var.get());
+        }
+        this.a = null;
     }
 
-    public static i66[] values() {
-        return (i66[]) a.clone();
+    @Override
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
+        }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

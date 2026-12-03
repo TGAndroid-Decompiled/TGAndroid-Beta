@@ -1,23 +1,25 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
-public final class s00 extends ContentObserver {
-    public final ContentResolver a;
-    public final Uri b;
-    public final t00 c;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
+public final class s00 extends AudioDeviceCallback {
+    public final u00 a;
 
-    public s00(t00 t00Var, Handler handler, ContentResolver contentResolver, Uri uri) {
-        super(handler);
-        this.c = t00Var;
-        this.a = contentResolver;
-        this.b = uri;
+    public s00(u00 u00Var) {
+        this.a = u00Var;
     }
 
     @Override
-    public final void onChange(boolean z) {
-        this.c.o();
+    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
+        this.a.o();
+    }
+
+    @Override
+    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
+        u00 u00Var = this.a;
+        if (hic.l(audioDeviceInfoArr, (AudioDeviceInfo) u00Var.s)) {
+            u00Var.s = null;
+        }
+        u00Var.o();
     }
 }

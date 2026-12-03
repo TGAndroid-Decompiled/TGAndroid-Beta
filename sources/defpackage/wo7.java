@@ -1,3 +1,3 @@
 package defpackage;
-public interface wo7 {
+public abstract class wo7 {
 }

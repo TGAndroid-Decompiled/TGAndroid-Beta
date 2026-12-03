@@ -22,7 +22,7 @@ public final class s implements View.OnLongClickListener {
     public final boolean onLongClick(View view) {
         boolean z;
         int i;
-        vy1 vy1Var;
+        wy1 wy1Var;
         boolean z2;
         byte b = this.a;
         Object obj = this.d;
@@ -31,7 +31,7 @@ public final class s implements View.OnLongClickListener {
         switch (b) {
             case 0:
                 b1 b1Var = (b1) obj3;
-                rtb rtbVar = (rtb) obj2;
+                stb stbVar = (stb) obj2;
                 Context context = (Context) obj;
                 if (b1Var.d2) {
                     return false;
@@ -43,64 +43,64 @@ public final class s implements View.OnLongClickListener {
                 } else if (b1Var.e2 == null || b1Var.b1() == null) {
                     return false;
                 }
-                if (b1Var.c2 == xgc.h(b1Var.a).e()) {
+                if (b1Var.c2 == ygc.h(b1Var.a).e()) {
                     z = true;
                 } else {
                     z = false;
                 }
-                by5 I = by5.I(b1Var.c, rtbVar, b1Var.y2);
-                I.l(2131231515, of6.M0(2131745298, null), new a(b1Var, (byte) 4), !z);
+                dy5 I = dy5.I(b1Var.c, stbVar, b1Var.y2);
+                I.l(2131231515, qf6.M0(2131745296, null), new a(b1Var, (byte) 4), !z);
                 if (z) {
-                    i = 2131745229;
+                    i = 2131745227;
                 } else {
-                    i = 2131745574;
+                    i = 2131745572;
                 }
-                I.b(2131232085, of6.M0(i, null), new zv6(b1Var, context, rtbVar, (byte) 6), false);
+                I.b(2131232085, qf6.M0(i, null), new bw6(b1Var, context, stbVar, (byte) 6), false);
                 I.c0();
                 return true;
             default:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                s87 s87Var = (s87) obj2;
-                n87 n87Var = (n87) obj;
+                u87 u87Var = (u87) obj2;
+                p87 p87Var = (p87) obj;
                 int i2 = ChatActivityEnterView.Y7;
-                rtb rtbVar2 = chatActivityEnterView.K4;
-                if (s87Var.F3() || (vy1Var = chatActivityEnterView.F0) == null || TextUtils.isEmpty(vy1Var.getTextToUse())) {
+                stb stbVar2 = chatActivityEnterView.K4;
+                if (u87Var.G3() || (wy1Var = chatActivityEnterView.F0) == null || TextUtils.isEmpty(wy1Var.getTextToUse())) {
                     return false;
                 }
-                if (n87Var != null && (!n87Var.c || n87Var.i)) {
+                if (p87Var != null && (!p87Var.c || p87Var.i)) {
                     return false;
                 }
-                int i3 = s87Var.D;
+                int i3 = u87Var.D;
                 if (i3 != 1 && i3 != 3 && i3 != 8) {
                     return false;
                 }
-                sa7 sa7Var = new sa7(chatActivityEnterView.getContext(), rtbVar2);
-                sa7Var.h0 = true;
+                ua7 ua7Var = new ua7(chatActivityEnterView.getContext(), stbVar2);
+                ua7Var.h0 = true;
                 ArrayList arrayList = new ArrayList();
-                if (n87Var != null) {
-                    ArrayList arrayList2 = n87Var.d;
+                if (p87Var != null) {
+                    ArrayList arrayList2 = p87Var.d;
                     for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                        s87 s87Var2 = (s87) arrayList2.get(i4);
+                        u87 u87Var2 = (u87) arrayList2.get(i4);
                         if (i4 == 0) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        arrayList.add(chatActivityEnterView.B0(s87Var2, z2));
+                        arrayList.add(chatActivityEnterView.A0(u87Var2, z2));
                     }
                 } else {
-                    arrayList.add(chatActivityEnterView.B0(s87Var, true));
+                    arrayList.add(chatActivityEnterView.A0(u87Var, true));
                 }
-                sa7Var.r(arrayList);
-                by5 I2 = by5.I(chatActivityEnterView.b2, rtbVar2, chatActivityEnterView.u2);
-                t97 t97Var = new t97(chatActivityEnterView.getContext(), 2131624141, of6.M0(2131752533, null), 2131624140, of6.M0(2131752532, null), chatActivityEnterView.K4);
-                t97Var.a(!chatActivityEnterView.o7, false);
-                t97Var.setOnClickListener(new jg(chatActivityEnterView, arrayList, t97Var, sa7Var, (byte) 8));
-                I2.q(t97Var);
+                ua7Var.r(arrayList);
+                dy5 I2 = dy5.I(chatActivityEnterView.b2, stbVar2, chatActivityEnterView.u2);
+                v97 v97Var = new v97(chatActivityEnterView.getContext(), 2131624141, qf6.M0(2131752533, null), 2131624140, qf6.M0(2131752532, null), chatActivityEnterView.K4);
+                v97Var.a(!chatActivityEnterView.o7, false);
+                v97Var.setOnClickListener(new kg(chatActivityEnterView, arrayList, v97Var, ua7Var, (byte) 8));
+                I2.q(v97Var);
                 I2.b0();
-                sa7Var.q(I2);
-                sa7Var.s(chatActivityEnterView.u2, false, new jg(chatActivityEnterView, n87Var, s87Var, sa7Var, (byte) 9));
-                sa7Var.show();
+                ua7Var.q(I2);
+                ua7Var.s(chatActivityEnterView.u2, false, new kg(chatActivityEnterView, p87Var, u87Var, ua7Var, (byte) 9));
+                ua7Var.show();
                 return true;
         }
     }

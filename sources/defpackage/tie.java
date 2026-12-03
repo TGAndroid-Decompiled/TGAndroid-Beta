@@ -22,7 +22,7 @@ public class tie {
         if (ch != null) {
             byte[] bArr = wheVar.g;
             if (bArr.length > 61 && bArr[61] != -1) {
-                nf6.i(zbf.a("Padding character %s was already in alphabet", ch));
+                pf6.i(zbf.a("Padding character %s was already in alphabet", ch));
                 throw null;
             }
         }
@@ -64,7 +64,7 @@ public class tie {
             }
             return;
         }
-        yf8.d();
+        zf8.d();
     }
 
     public final String c(int i, byte[] bArr) {
@@ -77,7 +77,7 @@ public class tie {
             a(sb, bArr, i);
             return sb.toString();
         } catch (IOException e) {
-            a37.c(e);
+            c37.c(e);
             return null;
         }
     }

@@ -13,14 +13,14 @@ import android.graphics.Rect;
 import android.graphics.Region;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class mzb extends View implements hn4 {
+public final class mzb extends View implements jn4 {
     public final Drawable a;
     public final int b;
     public Bitmap c;
     public final Paint d;
     public final Paint e;
     public float f;
-    public final tm h;
+    public final um h;
     private final Path n;
 
     public mzb(Activity activity) {
@@ -29,7 +29,7 @@ public final class mzb extends View implements hn4 {
         this.d = paint;
         Paint paint2 = new Paint(3);
         this.e = paint2;
-        this.h = new tm(this, 0L, 350L, j63.h);
+        this.h = new um(this, 0L, 350L, k63.h);
         this.n = new Path();
         this.a = activity.getResources().getDrawable(2131231748).mutate();
         this.b = 2131231747;
@@ -62,7 +62,7 @@ public final class mzb extends View implements hn4 {
         Drawable drawable = this.a;
         int intrinsicWidth = drawable.getIntrinsicWidth();
         int intrinsicHeight = drawable.getIntrinsicHeight();
-        Rect rect = ol.Q;
+        Rect rect = pl.Q;
         rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
         if (e <= 0.0f) {
             drawable.setBounds(rect);
@@ -70,7 +70,7 @@ public final class mzb extends View implements hn4 {
         } else if (e < 1.0f) {
             canvas.save();
             this.n.rewind();
-            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f) * e, Path.Direction.CW);
+            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, Path.Direction.CW);
             canvas.clipPath(this.n, Region.Op.DIFFERENCE);
             drawable.setBounds(rect);
             drawable.draw(canvas);
@@ -78,7 +78,7 @@ public final class mzb extends View implements hn4 {
         }
         if (e > 0.0f) {
             canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f) * e, this.d);
+            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, this.d);
             canvas.save();
             Bitmap bitmap = this.c;
             if (bitmap != null) {
@@ -91,8 +91,8 @@ public final class mzb extends View implements hn4 {
 
     @Override
     public void setInvert(float f) {
-        this.a.setColorFilter(new PorterDuffColorFilter(lo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        this.d.setColor(lo2.f(f, -1, -16777216));
+        this.a.setColorFilter(new PorterDuffColorFilter(mo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.d.setColor(mo2.f(f, -1, -16777216));
     }
 
     public void setValue(boolean z) {

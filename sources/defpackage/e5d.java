@@ -1,21 +1,26 @@
 package defpackage;
+public final class e5d implements Runnable {
+    public final byte a;
+    public final h5d b;
 
-import j$.util.function.IntUnaryOperator$CC;
-import java.util.function.IntUnaryOperator;
-public final class e5d implements IntUnaryOperator {
-    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
+    public e5d(h5d h5dVar, byte b) {
+        this.a = b;
+        this.b = h5dVar;
+    }
+
+    private final void a() {
+        h5d h5dVar = this.b;
+        h5dVar.g();
+        synchronized (h5dVar.a) {
+            if (h5dVar.u) {
+                return;
+            }
+            pl.f3(new e5d(h5dVar, (byte) 2), 1000L);
+        }
     }
 
     @Override
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
-        }
-        return i + 1;
-    }
-
-    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5d.run():void");
     }
 }

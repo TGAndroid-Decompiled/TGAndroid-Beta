@@ -6,17 +6,17 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Map;
 public final class ded extends kdd {
-    public final tpb b;
+    public final upb b;
     public final TaskCompletionSource c;
     public final lpf d;
 
-    public ded(int i, tpb tpbVar, TaskCompletionSource taskCompletionSource, lpf lpfVar) {
+    public ded(int i, upb upbVar, TaskCompletionSource taskCompletionSource, lpf lpfVar) {
         super(i);
         this.c = taskCompletionSource;
-        this.b = tpbVar;
+        this.b = upbVar;
         this.d = lpfVar;
-        if (i == 2 && tpbVar.b) {
-            nf6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+        if (i == 2 && upbVar.b) {
+            pf6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
             throw null;
         }
     }
@@ -36,13 +36,13 @@ public final class ded extends kdd {
                     if (str == null) {
                         str = h4e.a(i2);
                     }
-                    a = new s40(str);
+                    a = new t40(str);
                     break;
                 } else {
                     if (str == null) {
                         str = h4e.a(i2);
                     }
-                    a = new s40(str);
+                    a = new t40(str);
                     break;
                 }
         }
@@ -55,11 +55,11 @@ public final class ded extends kdd {
     }
 
     @Override
-    public final void c(pib pibVar, boolean z) {
+    public final void c(qib qibVar, boolean z) {
         Boolean valueOf = Boolean.valueOf(z);
         TaskCompletionSource taskCompletionSource = this.c;
-        ((Map) pibVar.c).put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new ipb(pibVar, taskCompletionSource));
+        ((Map) qibVar.c).put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new jpb(qibVar, taskCompletionSource));
     }
 
     @Override
@@ -77,7 +77,7 @@ public final class ded extends kdd {
     }
 
     @Override
-    public final ab4[] f(cdd cddVar) {
+    public final bb4[] f(cdd cddVar) {
         return this.b.a;
     }
 

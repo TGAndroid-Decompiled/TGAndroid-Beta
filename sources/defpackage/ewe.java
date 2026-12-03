@@ -8,13 +8,13 @@ public final class ewe {
     public final Integer f;
     public final Integer g;
 
-    public ewe(ns2 ns2Var) {
-        this.a = (Long) ns2Var.a;
-        this.b = (vve) ns2Var.b;
-        this.c = (uue) ns2Var.c;
-        this.d = (Integer) ns2Var.d;
-        this.e = (Integer) ns2Var.e;
-        this.f = (Integer) ns2Var.f;
-        this.g = (Integer) ns2Var.h;
+    public ewe(os2 os2Var) {
+        this.a = (Long) os2Var.a;
+        this.b = (vve) os2Var.b;
+        this.c = (uue) os2Var.c;
+        this.d = (Integer) os2Var.d;
+        this.e = (Integer) os2Var.e;
+        this.f = (Integer) os2Var.f;
+        this.g = (Integer) os2Var.h;
     }
 }

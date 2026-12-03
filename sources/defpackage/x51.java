@@ -1,73 +1,109 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.Path;
 import android.graphics.RectF;
+import android.text.Layout;
 import android.text.SpannableString;
-import android.text.style.ReplacementSpan;
-public final class x51 extends ReplacementSpan {
-    public final rtb a;
-    public final Paint b = new Paint(1);
-    public final mqb c;
-    public final Runnable d;
-    public t51 e;
-    public Integer f;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+public class x51 extends oa6 {
+    private final Path M;
+    public final RectF N;
+    public y51 O;
+    public y51 P;
 
-    public x51(String str, Runnable runnable, rtb rtbVar) {
-        this.a = rtbVar;
-        this.d = runnable;
-        this.c = new mqb(str, 12.0f, null);
-    }
-
-    public static SpannableString b(String str, Runnable runnable, rtb rtbVar, Integer num) {
-        SpannableString spannableString = new SpannableString("btn");
-        x51 x51Var = new x51(str, runnable, rtbVar);
-        spannableString.setSpan(x51Var, 0, spannableString.length(), 33);
-        x51Var.f = num;
-        return spannableString;
-    }
-
-    public final int a() {
-        return (int) (this.c.c + ol.M(14.0f));
+    public x51(Context context) {
+        super(context, null);
+        this.M = new Path();
+        this.N = new RectF();
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float a;
-        int v0;
-        float O = ol.O(17.0f);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = ol.P;
-        float f3 = O / 2.0f;
-        rectF.set(f, f2 - f3, a() + f, f2 + f3);
-        t51 t51Var = this.e;
-        if (t51Var == null) {
-            a = 1.0f;
-        } else {
-            a = t51Var.a(0.025f);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.P != null && getMeasuredWidth() > 0) {
+            SpannableString spannableString = new SpannableString(" btn");
+            spannableString.setSpan(this.P, 1, spannableString.length(), 33);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - pl.M(4.0f), TextUtils.TruncateAt.END));
+            spannableStringBuilder.append((CharSequence) spannableString);
+            setText(spannableStringBuilder);
+            this.P = null;
         }
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Integer num = this.f;
-        if (num != null) {
-            v0 = num.intValue();
-        } else {
-            v0 = wtb.v0(wtb.Fi, this.a);
-        }
-        int i6 = v0;
-        int p1 = wtb.p1(0.15f, i6);
-        Paint paint2 = this.b;
-        paint2.setColor(p1);
-        canvas.drawRoundRect(rectF, f3, f3, paint2);
-        this.c.c(f + ol.M(7.0f), f2, 1.0f, i6, canvas);
-        canvas.restore();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        y51 y51Var;
+        Runnable runnable;
+        y51 y51Var2;
+        Layout layout;
+        int action = motionEvent.getAction();
+        float x = motionEvent.getX() - getPaddingLeft();
+        int y = ((int) motionEvent.getY()) - getPaddingTop();
+        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
+            int lineForVertical = layout.getLineForVertical(y);
+            Spanned spanned = (Spanned) getText();
+            y51[] y51VarArr = (y51[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), y51.class);
+            for (int i = 0; i < y51VarArr.length; i++) {
+                y51Var = y51VarArr[i];
+                layout.getSelectionPath(spanned.getSpanStart(y51Var), spanned.getSpanEnd(y51Var), this.M);
+                Path path = this.M;
+                RectF rectF = this.N;
+                path.computeBounds(rectF, true);
+                if (rectF.contains(x, y)) {
+                    break;
+                }
+            }
         }
-        return a();
+        y51Var = null;
+        if (action == 0) {
+            this.O = y51Var;
+            if (y51Var != null) {
+                u51 u51Var = y51Var.e;
+                if (u51Var == null) {
+                    u51Var = new u51(this);
+                    y51Var.e = u51Var;
+                }
+                u51Var.c(true);
+                return true;
+            }
+        } else if (action != 1 && action != 3) {
+            if (action == 2 && (y51Var2 = this.O) != null && y51Var2 != y51Var) {
+                u51 u51Var2 = y51Var2.e;
+                if (u51Var2 == null) {
+                    u51Var2 = new u51(this);
+                    y51Var2.e = u51Var2;
+                }
+                u51Var2.c(false);
+                this.O = null;
+            }
+        } else {
+            y51 y51Var3 = this.O;
+            if (y51Var3 != null) {
+                u51 u51Var3 = y51Var3.e;
+                if (u51Var3 == null) {
+                    u51Var3 = new u51(this);
+                    y51Var3.e = u51Var3;
+                }
+                u51Var3.c(false);
+                if (action == 1 && (runnable = this.O.d) != null) {
+                    runnable.run();
+                }
+            }
+            this.O = null;
+        }
+        if (this.O == null && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    public x51(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.M = new Path();
+        this.N = new RectF();
     }
 }

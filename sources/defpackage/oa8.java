@@ -1,65 +1,90 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class oa8 implements su5 {
-    public final nb8 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+public final class oa8 extends FrameLayout {
+    public final byte a;
+    public final ob8 b;
 
-    public oa8(nb8 nb8Var) {
-        this.a = nb8Var;
+    public oa8(ob8 ob8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ob8Var;
     }
 
     @Override
-    public final void I(ks6 ks6Var, okc okcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        boolean z3;
-        k5 accountInstance3;
-        nb8 nb8Var = this.a;
-        TL_stories.StoryItem storyItem = nb8Var.I1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            storyItem.dialogId = nb8Var.v1;
-            if (ks6Var.b) {
-                accountInstance3 = nb8Var.getAccountInstance();
-                String str = ks6Var.I;
-                long j2 = nb8Var.v1;
-                ArrayList arrayList = ks6Var.n;
-                cda.a0(ks6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, okcVar, ks6Var.a, str, null, arrayList, null, storyItem, z, false, ks6Var.M);
-            } else if (ks6Var.h != null) {
-                accountInstance2 = nb8Var.getAccountInstance();
-                cda.Y(accountInstance2, ks6Var.h, ks6Var.c, null, nb8Var.v1, null, null, null, ks6Var.n, ks6Var.r, null, ks6Var.x, null, okcVar, z, i, false, ks6Var.a, null, 0L, j, 0L, null);
-            } else if (ks6Var.I != null) {
-                accountInstance = nb8Var.getAccountInstance();
-                cda.Y(accountInstance, ks6Var.I, ks6Var.c, null, nb8Var.v1, null, null, null, ks6Var.n, ks6Var.r, null, ks6Var.x, null, okcVar, z, i, false, ks6Var.a, null, 0L, j, 0L, null);
-            }
-            if (j <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            nb8Var.c0(z3);
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
+        byte b = this.a;
+        float f = 1.0f;
+        ob8 ob8Var = this.b;
+        switch (b) {
+            case 0:
+                if (ob8Var.z2.getVisibility() == 0 && ob8Var.z2.getLayoutParams().width != (x = (int) (((ob8Var.u2.getX() + ob8Var.u2.getMeasuredWidth()) - ob8Var.z2.getX()) + pl.M(10.0f)))) {
+                    ob8Var.z2.getLayoutParams().width = x;
+                    ob8Var.z2.invalidate();
+                    ob8Var.z2.requestLayout();
+                }
+                super.dispatchDraw(canvas);
+                return;
+            case 1:
+                super.dispatchDraw(canvas);
+                if (ob8Var.x1 && ob8Var.L0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ob8Var.L0.c()) - pl.M(6.0f), 0.0f);
+                    um umVar = ob8Var.N0;
+                    if (!ob8Var.P0) {
+                        f = 0.0f;
+                    }
+                    float e = umVar.e(false, f);
+                    canvas.scale(e, e, ob8Var.L0.c() / 2.0f, pl.M(20.0f));
+                    un unVar = ob8Var.L0;
+                    unVar.C = 255;
+                    unVar.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                if (ob8Var.x1 && ob8Var.K0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ob8Var.K0.c()) - pl.M(6.0f), 0.0f);
+                    um umVar2 = ob8Var.M0;
+                    if (!ob8Var.O0) {
+                        f = 0.0f;
+                    }
+                    float e2 = umVar2.e(false, f);
+                    canvas.scale(e2, e2, ob8Var.K0.c() / 2.0f, pl.M(20.0f));
+                    un unVar2 = ob8Var.K0;
+                    unVar2.C = 255;
+                    unVar2.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int getClassGuid() {
-        return this.a.t2;
-    }
-
-    @Override
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return ol.X(this.a.getContext());
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        ob8 ob8Var = this.b;
+        switch (b) {
+            case 1:
+                if (drawable == ob8Var.L0 || super.verifyDrawable(drawable)) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (drawable == ob8Var.K0 || super.verifyDrawable(drawable)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.verifyDrawable(drawable);
+        }
     }
 }

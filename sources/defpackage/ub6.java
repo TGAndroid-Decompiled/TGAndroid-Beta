@@ -1,7 +1,10 @@
 package defpackage;
+public interface ub6 {
+    void B(int i, int i2);
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface ub6 extends Future {
-    void b(Runnable runnable, Executor executor);
+    void X(int i, int i2);
+
+    void m0(int i, int i2);
+
+    void q(int i, int i2);
 }

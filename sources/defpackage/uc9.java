@@ -1,3 +1,18 @@
 package defpackage;
-public interface uc9 {
+public abstract class uc9 {
+    public abstract void a();
+
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
+    }
+
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
+    }
+
+    public void e(int i, int i2) {
+    }
 }

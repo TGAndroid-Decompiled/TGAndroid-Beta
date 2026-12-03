@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class dvb implements pic {
+public final class dvb implements qic {
     public final byte a;
     public final mwb b;
 
@@ -27,7 +27,7 @@ public final class dvb implements pic {
                 mwbVar.V1 = false;
                 return;
             default:
-                mwbVar.Y0((xh1) obj);
+                mwbVar.Y0((yh1) obj);
                 return;
         }
     }

@@ -1,21 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-public final class ap0 extends hn6 {
-    public final byte h;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ap0 implements qic {
+    public final byte a;
+    public final jp0 b;
 
-    public ap0(Context context, byte b) {
-        super(context);
-        this.h = b;
+    public ap0(jp0 jp0Var, byte b) {
+        this.a = b;
+        this.b = jp0Var;
     }
 
     @Override
-    public final int getFullHeight() {
-        switch (this.h) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        jp0 jp0Var = this.b;
+        switch (b) {
             case 0:
-                return ol.M(50.0f);
+                jp0Var.V = (yh1) obj;
+                return;
             default:
-                return ol.M(50.0f);
+                pl.e3(new x30(jp0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 14));
+                return;
         }
     }
 }

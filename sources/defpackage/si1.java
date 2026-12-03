@@ -1,12 +1,41 @@
 package defpackage;
-public final class si1 extends wwb {
-    @Override
-    public final String c() {
-        return of6.M0(2131752304, null);
+
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class si1 implements qic {
+    public final byte a;
+    public final wi1 b;
+
+    public si1(wi1 wi1Var, byte b) {
+        this.a = b;
+        this.b = wi1Var;
     }
 
     @Override
-    public final int d() {
-        return 13;
+    public final void a(Object obj) {
+        TLRPC.WallPaper wallPaper;
+        byte b = this.a;
+        wi1 wi1Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                if (view instanceof wwb) {
+                    view.setBackgroundColor(wtb.v0(wtb.i5, wi1Var.b));
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof wwb) {
+                    wwb wwbVar = (wwb) view;
+                    if (wwbVar.H.a.b) {
+                        wallPaper = null;
+                    } else {
+                        wallPaper = wi1Var.w;
+                    }
+                    wwbVar.setFallbackWallpaper(wallPaper);
+                    return;
+                }
+                return;
+        }
     }
 }

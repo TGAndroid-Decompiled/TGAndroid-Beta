@@ -15,23 +15,23 @@ public final class qa extends ReplacementSpan {
     public float d;
     public float e;
     public int f;
-    public final rtb h;
+    public final stb h;
 
-    public qa(rtb rtbVar) {
+    public qa(stb stbVar) {
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         this.b = new RectF();
-        this.h = rtbVar;
-        textPaint.setTextSize(ol.M(15.0f));
-        textPaint.setColor(wtb.v0(wtb.C6, rtbVar));
+        this.h = stbVar;
+        textPaint.setTextSize(pl.M(15.0f));
+        textPaint.setColor(wtb.v0(wtb.C6, stbVar));
     }
 
     public final void a() {
         Layout.Alignment alignment;
         if (this.c == null) {
-            String M0 = of6.M0(2131746122, null);
-            int i = ol.q.x;
-            if (of6.a0) {
+            String M0 = qf6.M0(2131746122, null);
+            int i = pl.q.x;
+            if (qf6.a0) {
                 alignment = Layout.Alignment.ALIGN_OPPOSITE;
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
@@ -51,7 +51,7 @@ public final class qa extends ReplacementSpan {
         RectF rectF = this.b;
         rectF.set(clipBounds);
         canvas.saveLayerAlpha(rectF, this.f, 31);
-        canvas.translate(f + ol.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
+        canvas.translate(f + pl.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
         this.c.draw(canvas);
         canvas.restore();
     }
@@ -59,6 +59,6 @@ public final class qa extends ReplacementSpan {
     @Override
     public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         a();
-        return (int) (ol.M(8.0f) + this.d);
+        return (int) (pl.M(8.0f) + this.d);
     }
 }

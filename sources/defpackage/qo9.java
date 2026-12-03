@@ -15,25 +15,25 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
-public final class qo9 extends jk9 implements otb, xrb {
+public final class qo9 extends kk9 implements ptb, yrb {
     public dn9 E;
     public boolean F;
     public final int[] G;
-    public final rtb n;
+    public final stb n;
     public final Paint r;
     public final HorizontalScrollView s;
     public final ImageView w;
     public Bitmap x;
     public int y;
 
-    public qo9(Context context, rtb rtbVar) {
+    public qo9(Context context, stb stbVar) {
         super(context);
         this.r = new Paint(1);
         this.y = 0;
         this.G = new int[4];
-        this.n = rtbVar;
+        this.n = stbVar;
         setWillNotDraw(false);
-        f(ol.M(16.0f), ol.M(6.0f), ol.M(16.0f), ol.M(6.0f));
+        f(pl.M(16.0f), pl.M(6.0f), pl.M(16.0f), pl.M(6.0f));
         ImageView imageView = new ImageView(context);
         this.w = imageView;
         FrameLayout frameLayout = new FrameLayout(context);
@@ -50,9 +50,9 @@ public final class qo9 extends jk9 implements otb, xrb {
     }
 
     private String getSource() {
-        jl0 jl0Var = this.a;
-        if (jl0Var != null) {
-            TL_iv.PageBlock pageBlock = jl0Var.b;
+        kl0 kl0Var = this.a;
+        if (kl0Var != null) {
+            TL_iv.PageBlock pageBlock = kl0Var.b;
             if (pageBlock instanceof TL_iv.pageBlockMath) {
                 return ((TL_iv.pageBlockMath) pageBlock).source;
             }
@@ -67,22 +67,22 @@ public final class qo9 extends jk9 implements otb, xrb {
         hashSet.add(Integer.valueOf(wtb.G6));
     }
 
-    public final void g(jl0 jl0Var, dn9 dn9Var) {
-        m36 a;
-        this.a = jl0Var;
+    public final void g(kl0 kl0Var, dn9 dn9Var) {
+        o36 a;
+        this.a = kl0Var;
         this.E = dn9Var;
-        c(jl0Var);
+        c(kl0Var);
         this.x = null;
         this.s.scrollTo(0, 0);
         String source = getSource();
-        if (!TextUtils.isEmpty(source) && (a = m36.a(source, ol.M(lka.R0 + 4), false)) != null) {
+        if (!TextUtils.isEmpty(source) && (a = o36.a(source, pl.M(mka.R0 + 4), false)) != null) {
             this.x = a.a;
         }
         this.w.setImageBitmap(this.x);
         invalidate();
     }
 
-    public jl0 getRow() {
+    public kl0 getRow() {
         return this.a;
     }
 
@@ -104,9 +104,9 @@ public final class qo9 extends jk9 implements otb, xrb {
             max = Math.max(1, getWidth() / 2);
         }
         int width = (getWidth() - max) / 2;
-        iArr[0] = width - ol.M(4.0f);
+        iArr[0] = width - pl.M(4.0f);
         iArr[1] = paddingTop;
-        iArr[2] = ol.M(4.0f) + width + max;
+        iArr[2] = pl.M(4.0f) + width + max;
         iArr[3] = height;
     }
 
@@ -120,7 +120,7 @@ public final class qo9 extends jk9 implements otb, xrb {
     @Override
     public final void onDraw(Canvas canvas) {
         dn9 dn9Var;
-        yrb textSelectionHelper;
+        zrb textSelectionHelper;
         if (this.y != wtb.v0(wtb.G6, this.n)) {
             updateColors();
         }
@@ -130,7 +130,7 @@ public final class qo9 extends jk9 implements otb, xrb {
             if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
                 int[] iArr = this.G;
                 i(iArr);
-                canvas.drawRoundRect(iArr[0], iArr[1], iArr[2], iArr[3], ol.M(4.0f), ol.M(4.0f), this.r);
+                canvas.drawRoundRect(iArr[0], iArr[1], iArr[2], iArr[3], pl.M(4.0f), pl.M(4.0f), this.r);
             }
         }
     }
@@ -143,9 +143,9 @@ public final class qo9 extends jk9 implements otb, xrb {
     @Override
     public final void updateColors() {
         int i = wtb.lg;
-        rtb rtbVar = this.n;
-        this.r.setColor(wtb.v0(i, rtbVar));
-        int v0 = wtb.v0(wtb.G6, rtbVar);
+        stb stbVar = this.n;
+        this.r.setColor(wtb.v0(i, stbVar));
+        int v0 = wtb.v0(wtb.G6, stbVar);
         if (!this.F || v0 != this.y) {
             this.F = true;
             this.y = v0;

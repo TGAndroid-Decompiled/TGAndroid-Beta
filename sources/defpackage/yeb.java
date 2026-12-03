@@ -1,114 +1,120 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class yeb extends FrameLayout {
-    public final tm a;
-    public float b;
-    private final Path c;
-    public final rfb d;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class yeb extends ly0 implements as7 {
+    public final int h1;
+    public ArrayList i1;
+    public final TLRPC.InputPeer j1;
+    public final mc9 k1;
+    public final xeb l1;
+    public final TextView m1;
 
-    public yeb(rfb rfbVar, Context context) {
-        super(context);
-        this.d = rfbVar;
-        this.a = new tm(250L, this, j63.h);
-        this.c = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float paddingTop;
-        float y;
-        rfb rfbVar = this.d;
-        View[] viewPages = rfbVar.h1.getViewPages();
-        float f3 = 0.0f;
-        this.b = 0.0f;
-        int i = 0;
-        while (i < viewPages.length) {
-            View view = viewPages[i];
-            if (view != null) {
-                mfb mfbVar = (mfb) view;
-                float i2 = Utilities.i(1.0f - Math.abs(mfbVar.getTranslationX() / mfbVar.getMeasuredWidth()), 1.0f, f3);
-                float f4 = this.b;
-                lc9 lc9Var = mfbVar.f;
-                FrameLayout frameLayout = mfbVar.e;
-                u86 u86Var = mfbVar.h;
-                if (!u86Var.t && mfbVar.a != 0) {
-                    f2 = f3;
-                } else {
-                    f2 = ol.q.y;
+    public yeb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final qic qicVar, final stb stbVar) {
+        super(1, stbVar, context, false);
+        int i2;
+        F();
+        ah7.s1(i).O1().T();
+        this.h1 = i;
+        this.i1 = ah7.s1(i).O1().T;
+        this.j1 = inputPeer;
+        this.b = new veb(this, context, stbVar);
+        mc9 mc9Var = new mc9(context, stbVar);
+        this.k1 = mc9Var;
+        int i3 = this.s0;
+        mc9Var.setPadding(i3, 0, i3, 0);
+        xeb xebVar = new xeb(this);
+        this.l1 = xebVar;
+        mc9Var.setAdapter(xebVar);
+        mc9Var.setLayoutManager(new w86());
+        this.b.addView(mc9Var, sye.e(-1, -1, 119));
+        mc9Var.setOnItemClickListener(new ac9() {
+            @Override
+            public final void c(int i4, View view) {
+                if (i4 <= 1) {
+                    return;
                 }
-                for (int i3 = 0; i3 < lc9Var.getChildCount(); i3++) {
-                    View childAt = lc9Var.getChildAt(i3);
-                    if (u86Var.t) {
-                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
-                        float alpha = childAt.getAlpha();
-                        if (y2 < f2) {
-                            f2 = ol.S1(f2, y2, alpha);
-                        }
-                    } else if (mfbVar.a == 0) {
-                        if (!(childAt instanceof lfb)) {
-                            f2 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f2);
-                        }
-                    } else {
-                        if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
-                            paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
-                            y = childAt.getTranslationY();
-                        } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
-                            paddingTop = frameLayout.getPaddingTop();
-                            y = childAt.getY();
-                        }
-                        f2 = y + paddingTop;
-                        break;
-                    }
+                yeb yebVar = yeb.this;
+                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) yebVar.i1.get(i4 - 2);
+                int i5 = (inputPeer2.channel_id > 0L ? 1 : (inputPeer2.channel_id == 0L ? 0 : -1));
+                qic qicVar2 = qicVar;
+                if (i5 == 0 && inputPeer2.chat_id == 0) {
+                    qicVar2.a(inputPeer2);
+                    yebVar.dismiss();
+                    return;
                 }
-                this.b = (f2 * i2) + f4;
-                if (mfbVar.getVisibility() == 0) {
-                    mfbVar.k();
-                }
+                Context context2 = yebVar.getContext();
+                stb stbVar2 = stbVar;
+                qd qdVar = new qd(3, stbVar2, context2);
+                qdVar.q(200L);
+                ah7.s1(i).O1().j(vh3.m(inputPeer2), new cr7(qdVar, qicVar2, inputPeer2, (byte) 13), true, stbVar2);
+                yebVar.dismiss();
             }
-            i++;
-            f3 = 0.0f;
-        }
-        if (this.b <= ol.m) {
-            f = 1.0f;
+        });
+        mc9Var.setOnScrollListener(new web(this));
+        TextView textView = new TextView(getContext());
+        this.m1 = textView;
+        uub.X(textView, wtb.G6, stbVar);
+        textView.setTextSize(1, 20.0f);
+        textView.setPadding(pl.M(22.0f) + this.s0, pl.M(2.0f), pl.M(22.0f) + this.s0, pl.M(14.0f));
+        uub.h(wtb.h5, stbVar, textView);
+        textView.setTypeface(pl.o());
+        if (z) {
+            i2 = 2131744155;
         } else {
-            f = 0.0f;
+            i2 = 2131744156;
         }
-        float e = this.a.e(false, f);
-        float max = Math.max(ol.m, this.b) - (ol.m * e);
-        this.b = max;
-        RectF rectF = ol.P;
-        rectF.set(rfbVar.s0, max, getWidth() - rfbVar.s0, ol.M(8.0f) + getHeight());
-        float V1 = ol.V1(e, ol.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, V1, V1, rfbVar.H1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        textView.setText(qf6.M0(i2, null));
+        this.b.addView(textView, sye.c(-2.0f, -1));
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.d.dismiss();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.d3) {
+            this.i1 = ah7.s1(this.h1).O1().T;
+            this.l1.f();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        es7.f(this.h1).b(this, es7.d3);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.f(this.h1).n(this, es7.d3);
+    }
+
+    public final float y0() {
+        int S;
+        float measuredHeight = this.b.getMeasuredHeight();
+        int i = 0;
+        while (true) {
+            mc9 mc9Var = this.k1;
+            if (i < mc9Var.getChildCount()) {
+                View childAt = mc9Var.getChildAt(i);
+                if (childAt != null && (S = RecyclerView.S(childAt)) != -1 && S > 0) {
+                    measuredHeight = Math.min(pl.T1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
+                }
+                i++;
+            } else {
+                return measuredHeight;
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        if (y0() > ((int) (pl.q.y * 0.5f))) {
             return true;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+        return false;
     }
 }

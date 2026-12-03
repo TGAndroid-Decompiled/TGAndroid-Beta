@@ -2,90 +2,50 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class vt0 extends EditTextBoldCursor {
-    public final byte N1;
+public final class vt0 extends iz7 {
+    public final byte M;
+    public final Object N;
 
-    public vt0(m1a m1aVar, Context context) {
-        super(context);
-        this.N1 = (byte) 5;
+    public vt0(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 4:
-                return false;
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 0:
+                zt0 zt0Var = (zt0) obj;
+                wt0 wt0Var = zt0Var.a0;
+                if (wt0Var != null && !wt0Var.isFocusable()) {
+                    zt0Var.a0.setFocusable(true);
+                    zt0Var.a0.setFocusableInTouchMode(true);
+                    int H1 = zt0Var.e.H1(1);
+                    if (H1 >= 0 && H1 < zt0Var.e.g3.E.size()) {
+                        zt0Var.e.G0();
+                        zt0Var.e.C0(H1);
+                    }
+                    zt0Var.a0.requestFocus();
+                }
+                return super.dispatchTouchEvent(motionEvent);
             default:
+                kk1 kk1Var = (kk1) obj;
+                qfc qfcVar = kk1Var.X0;
+                wt0 wt0Var2 = kk1Var.O0;
+                if (wt0Var2 != null && !wt0Var2.isFocusable()) {
+                    wt0Var2.setFocusable(true);
+                    wt0Var2.setFocusableInTouchMode(true);
+                    int H12 = qfcVar.H1(3);
+                    if (H12 >= 0 && H12 < qfcVar.g3.E.size()) {
+                        qfcVar.G0();
+                        qfcVar.C0(H12);
+                    }
+                    wt0Var2.requestFocus();
+                }
                 return super.dispatchTouchEvent(motionEvent);
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.N1) {
-            case 0:
-                super.onDetachedFromWindow();
-                ol.u1(this);
-                return;
-            case 1:
-                super.onDetachedFromWindow();
-                ol.u1(this);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(64.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 2:
-                if (!isEnabled()) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            case 3:
-            case 4:
-            default:
-                return super.onTouchEvent(motionEvent);
-            case 5:
-                if (!isEnabled()) {
-                    return false;
-                }
-                motionEvent.getAction();
-                return super.onTouchEvent(motionEvent);
-            case 6:
-                if (motionEvent.getAction() == 0 && !ol.F3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                return super.onTouchEvent(motionEvent);
-            case 7:
-                if (motionEvent.getAction() == 0 && !ol.F3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    public vt0(Context context, byte b) {
-        super(context);
-        this.N1 = b;
     }
 }

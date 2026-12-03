@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import org.json.JSONObject;
 public abstract class sle {
-    public static a33 a(String str, Bundle bundle) {
+    public static b33 a(String str, Bundle bundle) {
         str.getClass();
         bundle.getClass();
         try {
@@ -14,13 +14,13 @@ public abstract class sle {
                         try {
                             String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
                             string.getClass();
-                            return new r33(string, bundle);
+                            return new s33(string, bundle);
                         } catch (Exception unused) {
                             throw new Exception();
                         }
                     }
                 } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                    return new a33("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                    return new b33("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
                 }
                 throw new Exception();
             }
@@ -30,11 +30,11 @@ public abstract class sle {
                     string2.getClass();
                     Bundle bundle2 = new Bundle();
                     bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
-                    a33 a33Var = new a33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
+                    b33 b33Var = new b33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
                     if (string2.length() != 0) {
                         try {
                             new JSONObject(string2);
-                            return a33Var;
+                            return b33Var;
                         } catch (Exception unused2) {
                         }
                     }
@@ -44,12 +44,12 @@ public abstract class sle {
                 }
             }
             throw new Exception();
-        } catch (eu4 unused4) {
-            a33 a33Var2 = new a33(str, bundle);
+        } catch (gu4 unused4) {
+            b33 b33Var2 = new b33(str, bundle);
             if (str.length() > 0) {
-                return a33Var2;
+                return b33Var2;
             }
-            nf6.i("type should not be empty");
+            pf6.i("type should not be empty");
             return null;
         }
     }

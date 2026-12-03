@@ -5,7 +5,7 @@ import android.graphics.Rect;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewParent;
-public final class mub extends lc9 {
+public final class mub extends mc9 {
     public final byte f3;
 
     public mub(Context context) {
@@ -74,7 +74,7 @@ public final class mub extends lc9 {
         switch (this.f3) {
             case 4:
                 int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
+                int b = (getAdapter().b() * pl.M(50.0f)) + pl.M(4.0f);
                 if (b <= size) {
                     size = b;
                 }
@@ -82,7 +82,7 @@ public final class mub extends lc9 {
                 return;
             case 9:
                 int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
+                int b2 = (getAdapter().b() * pl.M(50.0f)) + pl.M(4.0f);
                 if (b2 <= size2) {
                     size2 = b2;
                 }
@@ -111,10 +111,10 @@ public final class mub extends lc9 {
     public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
         switch (this.f3) {
             case 3:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
+                rect.bottom = pl.M(60.0f) + rect.bottom;
                 return super.requestChildRectangleOnScreen(view, rect, z);
             case 10:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
+                rect.bottom = pl.M(60.0f) + rect.bottom;
                 return super.requestChildRectangleOnScreen(view, rect, z);
             default:
                 return super.requestChildRectangleOnScreen(view, rect, z);
@@ -135,13 +135,13 @@ public final class mub extends lc9 {
     public final void v0(View view, View view2) {
         switch (this.f3) {
             case 3:
-                if (view instanceof en8) {
+                if (view instanceof fn8) {
                     super.v0(view, view2);
                     return;
                 }
                 return;
             case 10:
-                if (view instanceof en8) {
+                if (view instanceof fn8) {
                     super.v0(view, view2);
                     return;
                 }
@@ -152,8 +152,8 @@ public final class mub extends lc9 {
         }
     }
 
-    public mub(Context context, rtb rtbVar, byte b) {
-        super(context, rtbVar);
+    public mub(Context context, stb stbVar, byte b) {
+        super(context, stbVar);
         this.f3 = b;
     }
 }

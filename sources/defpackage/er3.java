@@ -1,19 +1,28 @@
 package defpackage;
 
-import java.util.concurrent.ScheduledFuture;
-public final class er3 implements fr3 {
-    public final ScheduledFuture a;
+import android.view.DisplayCutout;
+public final class er3 {
+    public final DisplayCutout a;
 
-    public er3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
+    public er3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override
-    public final void dispose() {
-        this.a.cancel(false);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && er3.class == obj.getClass()) {
+            return this.a.equals(((er3) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

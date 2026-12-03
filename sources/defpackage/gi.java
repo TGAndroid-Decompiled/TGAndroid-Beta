@@ -1,7 +1,18 @@
 package defpackage;
-public final class gi extends ev7 {
+
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class gi extends gec {
+    public final AlertDialog$Builder e;
+
+    public gi(String str, AlertDialog$Builder alertDialog$Builder) {
+        super(str, (psb) null);
+        this.e = alertDialog$Builder;
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return of6.G(i, "Hours", new Object[0]);
+    public final void onClick(View view) {
+        this.e.a.M0.run();
+        super.onClick(view);
     }
 }

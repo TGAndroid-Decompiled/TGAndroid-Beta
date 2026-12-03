@@ -1,26 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fsc extends AnimatorListenerAdapter {
+import org.telegram.messenger.voip.VoIPService;
+public final class fsc implements Runnable {
     public final byte a;
-    public final gsc b;
+    public final VoIPService b;
 
-    public fsc(gsc gscVar, byte b) {
+    public fsc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = gscVar;
+        this.b = voIPService;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        gsc gscVar = this.b;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                gscVar.b.setVisibility(8);
+                voIPService.destroyConverting();
+                return;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                return;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                return;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                return;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
                 return;
             default:
-                gscVar.c.setVisibility(8);
+                voIPService.lambda$onConnectionStateChanged$115();
                 return;
         }
     }

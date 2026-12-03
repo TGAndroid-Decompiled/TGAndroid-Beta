@@ -1,24 +1,24 @@
 package defpackage;
-public final class lgf implements vy7 {
+public final class lgf implements wy7 {
     public final byte a;
-    public final ab4[] b;
+    public final bb4[] b;
 
-    public lgf(ab4[] ab4VarArr, byte b) {
+    public lgf(bb4[] bb4VarArr, byte b) {
         this.a = b;
-        this.b = ab4VarArr;
+        this.b = bb4VarArr;
     }
 
     @Override
-    public final ab4[] a() {
+    public final bb4[] a() {
         byte b = this.a;
-        ab4[] ab4VarArr = this.b;
+        bb4[] bb4VarArr = this.b;
         switch (b) {
             case 0:
-                ab4[] ab4VarArr2 = wy7.a;
-                return ab4VarArr;
+                bb4[] bb4VarArr2 = xy7.a;
+                return bb4VarArr;
             default:
-                ab4[] ab4VarArr3 = wy7.a;
-                return ab4VarArr;
+                bb4[] bb4VarArr3 = xy7.a;
+                return bb4VarArr;
         }
     }
 }

@@ -14,26 +14,26 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicLong;
-public final class cye extends qm6 {
-    public static final ab4[] w = {wy7.c};
+public final class cye extends sm6 {
+    public static final bb4[] w = {xy7.c};
     public static final jqf x = jqf.c;
     public final Context d;
-    public final zjb e;
+    public final akb e;
     public final zpf f;
-    public final pib h;
+    public final qib h;
     public boolean n;
     public boolean r;
     public sqf s;
 
-    public cye(ok7 ok7Var, zjb zjbVar, zpf zpfVar, pib pibVar) {
+    public cye(pk7 pk7Var, akb akbVar, zpf zpfVar, qib qibVar) {
         super((byte) 1);
         this.n = true;
-        u2f.i(ok7Var, "MlKitContext can not be null");
-        u2f.i(zjbVar, "SubjectSegmenterOptions can not be null");
-        this.d = ok7Var.b();
-        this.e = zjbVar;
+        u2f.i(pk7Var, "MlKitContext can not be null");
+        u2f.i(akbVar, "SubjectSegmenterOptions can not be null");
+        this.d = pk7Var.b();
+        this.e = akbVar;
         this.f = zpfVar;
-        this.h = pibVar;
+        this.h = qibVar;
     }
 
     @Override
@@ -42,22 +42,22 @@ public final class cye extends qm6 {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         boolean z = false;
         try {
-            z = ((zk7) Tasks.await(new q35(this.d, id4.p, jo.g, p35.c).f(new lgf(w, (byte) 1)).addOnFailureListener(new Object()))).a;
+            z = ((al7) Tasks.await(new s35(this.d, jd4.p, ko.g, r35.c).f(new lgf(w, (byte) 1)).addOnFailureListener(new Object()))).a;
         } catch (InterruptedException | ExecutionException e) {
             Log.e("OptionalModuleUtils", "Failed to complete the task of features availability check", e);
         }
         if (!z) {
             if (!this.r) {
-                wy7.b(this.d, w);
+                xy7.b(this.d, w);
                 this.r = true;
             }
             i(ugf.OPTIONAL_MODULE_NOT_AVAILABLE, elapsedRealtime);
-            throw new pk7("Waiting for the subject segmentation optional module to be downloaded. Please wait.", 14);
+            throw new qk7("Waiting for the subject segmentation optional module to be downloaded. Please wait.", 14);
         }
         try {
             sqf sqfVar = this.s;
             if (sqfVar == null) {
-                IBinder b = xu3.c(this.d, xu3.b, "com.google.android.gms.mlkit_subject_segmentation").b("com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenterCreator");
+                IBinder b = yu3.c(this.d, yu3.b, "com.google.android.gms.mlkit_subject_segmentation").b("com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenterCreator");
                 int i = vqf.a;
                 if (b == null) {
                     madVar = null;
@@ -69,10 +69,10 @@ public final class cye extends qm6 {
                         madVar = new mad(b, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenterCreator", (byte) 8);
                     }
                 }
-                yv7 yv7Var = new yv7(this.d);
+                zv7 zv7Var = new zv7(this.d);
                 this.e.getClass();
-                zjb zjbVar = this.e;
-                sqfVar = ((uqf) madVar).Z(yv7Var, new crf(false, zjbVar.a, zjbVar.b, false, zjbVar.c));
+                akb akbVar = this.e;
+                sqfVar = ((uqf) madVar).Z(zv7Var, new crf(false, akbVar.a, akbVar.b, false, akbVar.c));
                 this.s = sqfVar;
             }
             try {
@@ -83,11 +83,11 @@ public final class cye extends qm6 {
                 i(ugf.NO_ERROR, elapsedRealtime);
             } catch (RemoteException e2) {
                 i(ugf.OPTIONAL_MODULE_INIT_ERROR, elapsedRealtime);
-                throw new pk7("Failed to init module subject segmenter", e2);
+                throw new qk7("Failed to init module subject segmenter", e2);
             }
         } catch (Exception e3) {
             i(ugf.OPTIONAL_MODULE_CREATE_ERROR, elapsedRealtime);
-            throw new pk7("Failed to load subject segmentation module", e3);
+            throw new qk7("Failed to load subject segmentation module", e3);
         }
     }
 
@@ -114,22 +114,22 @@ public final class cye extends qm6 {
             zpfVar.i.put(xgfVar, Long.valueOf(elapsedRealtime));
             ?? obj = new Object();
             obj.c = dgf.TYPE_THIN;
-            ttb.c(1, new de1(zpfVar, new dy((yf4) obj, 0), xgfVar, zpfVar.c(), (byte) 5));
+            zzb.c(1, new ee1(zpfVar, new ey((ag4) obj, 0), xgfVar, zpfVar.c(), (byte) 5));
         }
     }
 
     @Override
-    public final Object h(cu5 cu5Var) {
-        xjb xjbVar;
+    public final Object h(eu5 eu5Var) {
+        yjb yjbVar;
         synchronized (this) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             sqf sqfVar = this.s;
             u2f.h(sqfVar);
-            mqf mqfVar = new mqf(-1, cu5Var.b, cu5Var.c, SystemClock.elapsedRealtime(), p3e.a(cu5Var.d));
-            Bitmap bitmap = cu5Var.a;
+            mqf mqfVar = new mqf(-1, eu5Var.b, eu5Var.c, SystemClock.elapsedRealtime(), p3e.a(eu5Var.d));
+            Bitmap bitmap = eu5Var.a;
             u2f.h(bitmap);
             try {
-                arf Z = sqfVar.Z(new yv7(bitmap), mqfVar);
+                arf Z = sqfVar.Z(new zv7(bitmap), mqfVar);
                 ArrayList arrayList = new ArrayList();
                 if (this.e.b) {
                     ArrayList arrayList2 = Z.a;
@@ -145,10 +145,10 @@ public final class cye extends qm6 {
                             allocate.put(fArr);
                             allocate.rewind();
                         }
-                        arrayList.add(new wjb(yqfVar.b, yqfVar.c, yqfVar.d, yqfVar.e, yqfVar.f));
+                        arrayList.add(new xjb(yqfVar.b, yqfVar.c, yqfVar.d, yqfVar.e, yqfVar.f));
                     }
                 }
-                j(ugf.NO_ERROR, elapsedRealtime, this.n, cu5Var, Z);
+                j(ugf.NO_ERROR, elapsedRealtime, this.n, eu5Var, Z);
                 this.n = false;
                 float[] fArr2 = Z.b;
                 if (fArr2 != null) {
@@ -156,39 +156,39 @@ public final class cye extends qm6 {
                     allocate2.put(fArr2);
                     allocate2.rewind();
                 }
-                xjbVar = new xjb(arrayList);
+                yjbVar = new yjb(arrayList);
             } catch (RemoteException e) {
-                j(ugf.OPTIONAL_MODULE_INFERENCE_ERROR, elapsedRealtime, this.n, cu5Var, null);
-                throw new pk7("Failed to run thin subject segmenter.", e);
+                j(ugf.OPTIONAL_MODULE_INFERENCE_ERROR, elapsedRealtime, this.n, eu5Var, null);
+                throw new qk7("Failed to run thin subject segmenter.", e);
             }
         }
-        return xjbVar;
+        return yjbVar;
     }
 
     public final void i(ugf ugfVar, long j) {
-        this.f.b(new j30(j, this, ugfVar), xgf.ON_DEVICE_SUBJECT_SEGMENTATION_LOAD);
+        this.f.b(new k30(j, this, ugfVar), xgf.ON_DEVICE_SUBJECT_SEGMENTATION_LOAD);
     }
 
-    public final void j(ugf ugfVar, long j, boolean z, cu5 cu5Var, arf arfVar) {
+    public final void j(ugf ugfVar, long j, boolean z, eu5 eu5Var, arf arfVar) {
         long elapsedRealtime = SystemClock.elapsedRealtime() - j;
-        this.f.b(new cpc(this, elapsedRealtime, ugfVar, z, cu5Var, arfVar), xgf.ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE);
+        this.f.b(new dpc(this, elapsedRealtime, ugfVar, z, eu5Var, arfVar), xgf.ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE);
         myd mydVar = new myd((byte) 4);
         mydVar.d = this.e.a();
         mydVar.b = ugfVar;
         mydVar.c = Boolean.valueOf(z);
         q3e q3eVar = new q3e(mydVar);
         xgf xgfVar = xgf.UNKNOWN_EVENT;
-        ttb.c(1, new bff(this.f, q3eVar, elapsedRealtime));
+        zzb.c(1, new bff(this.f, q3eVar, elapsedRealtime));
         long currentTimeMillis = System.currentTimeMillis();
         long j2 = currentTimeMillis - elapsedRealtime;
-        pib pibVar = this.h;
+        qib qibVar = this.h;
         short s = ugfVar.a;
-        synchronized (pibVar) {
+        synchronized (qibVar) {
             long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            if (((AtomicLong) pibVar.c).get() != -1 && elapsedRealtime2 - ((AtomicLong) pibVar.c).get() <= 1800000) {
+            if (((AtomicLong) qibVar.c).get() != -1 && elapsedRealtime2 - ((AtomicLong) qibVar.c).get() <= 1800000) {
                 return;
             }
-            ((id4) pibVar.b).i(new fqb(0, Arrays.asList(new gk7(24336, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new oi2(pibVar, elapsedRealtime2, (byte) 12));
+            ((jd4) qibVar.b).i(new gqb(0, Arrays.asList(new hk7(24336, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new pi2(qibVar, elapsedRealtime2, (byte) 12));
         }
     }
 }

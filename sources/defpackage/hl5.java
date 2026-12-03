@@ -1,6 +1,5 @@
 package defpackage;
-public interface hl5 {
-    g38 e(dl5 dl5Var, zk5 zk5Var);
 
-    g38 q();
+import java.io.IOException;
+public final class hl5 extends IOException {
 }

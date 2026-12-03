@@ -2,117 +2,69 @@ package defpackage;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.text.InputFilter;
+import android.text.method.KeyListener;
+import android.text.method.NumberKeyListener;
 import android.util.AttributeSet;
 import android.view.ActionMode;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-public final class xo extends Button implements xyb {
-    public final ix4 a;
-    public final br b;
-    public up c;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.AutoCompleteTextView;
+public class xo extends AutoCompleteTextView implements xyb {
+    public static final int[] d = {16843126};
+    public final kx4 a;
+    public final cr b;
+    public final o17 c;
 
     public xo(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968648);
+        super(context, attributeSet, 2130968624);
         vyb.a(context);
         ywb.a(getContext(), this);
-        ix4 ix4Var = new ix4(this);
-        this.a = ix4Var;
-        ix4Var.h(attributeSet, 2130968648);
-        br brVar = new br(this);
-        this.b = brVar;
-        brVar.f(attributeSet, 2130968648);
-        brVar.b();
-        getEmojiTextViewHelper().a(attributeSet, 2130968648);
-    }
-
-    private up getEmojiTextViewHelper() {
-        up upVar = this.c;
-        if (upVar == null) {
-            up upVar2 = new up(this);
-            this.c = upVar2;
-            return upVar2;
+        ys9 v = ys9.v(getContext(), attributeSet, d, 2130968624);
+        if (((TypedArray) v.c).hasValue(0)) {
+            setDropDownBackgroundDrawable(v.o(0));
         }
-        return upVar;
+        v.y();
+        kx4 kx4Var = new kx4(this);
+        this.a = kx4Var;
+        kx4Var.h(attributeSet, 2130968624);
+        cr crVar = new cr(this);
+        this.b = crVar;
+        crVar.f(attributeSet, 2130968624);
+        crVar.b();
+        o17 o17Var = new o17(this, (byte) 4);
+        this.c = o17Var;
+        o17Var.G(attributeSet, 2130968624);
+        KeyListener keyListener = getKeyListener();
+        if (!(keyListener instanceof NumberKeyListener)) {
+            boolean isFocusable = super.isFocusable();
+            boolean isClickable = super.isClickable();
+            boolean isLongClickable = super.isLongClickable();
+            int inputType = super.getInputType();
+            KeyListener F = o17Var.F(keyListener);
+            if (F != keyListener) {
+                super.setKeyListener(F);
+                super.setRawInputType(inputType);
+                super.setFocusable(isFocusable);
+                super.setClickable(isClickable);
+                super.setLongClickable(isLongClickable);
+            }
+        }
     }
 
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.b();
+        kx4 kx4Var = this.a;
+        if (kx4Var != null) {
+            kx4Var.b();
         }
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.b();
+        cr crVar = this.b;
+        if (crVar != null) {
+            crVar.b();
         }
-    }
-
-    @Override
-    public int getAutoSizeMaxTextSize() {
-        if (gpc.b) {
-            return super.getAutoSizeMaxTextSize();
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            return Math.round(brVar.i.e);
-        }
-        return -1;
-    }
-
-    @Override
-    public int getAutoSizeMinTextSize() {
-        if (gpc.b) {
-            return super.getAutoSizeMinTextSize();
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            return Math.round(brVar.i.d);
-        }
-        return -1;
-    }
-
-    @Override
-    public int getAutoSizeStepGranularity() {
-        if (gpc.b) {
-            return super.getAutoSizeStepGranularity();
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            return Math.round(brVar.i.c);
-        }
-        return -1;
-    }
-
-    @Override
-    public int[] getAutoSizeTextAvailableSizes() {
-        if (gpc.b) {
-            return super.getAutoSizeTextAvailableSizes();
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            return brVar.i.f;
-        }
-        return new int[0];
-    }
-
-    @Override
-    public int getAutoSizeTextType() {
-        if (gpc.b) {
-            if (super.getAutoSizeTextType() == 1) {
-                return 1;
-            }
-            return 0;
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            return brVar.i.a;
-        }
-        return 0;
     }
 
     @Override
@@ -121,17 +73,17 @@ public final class xo extends Button implements xyb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            return ix4Var.f();
+        kx4 kx4Var = this.a;
+        if (kx4Var != null) {
+            return kx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            return ix4Var.g();
+        kx4 kx4Var = this.a;
+        if (kx4Var != null) {
+            return kx4Var.g();
         }
         return null;
     }
@@ -145,95 +97,45 @@ public final class xo extends Button implements xyb {
     }
 
     @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName(Button.class.getName());
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        br brVar = this.b;
-        if (brVar != null && !gpc.b) {
-            brVar.i.a();
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        br brVar = this.b;
-        if (brVar != null) {
-            lr lrVar = brVar.i;
-            if (!gpc.b && lrVar.f()) {
-                lrVar.a();
-            }
-        }
-    }
-
-    @Override
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
-    }
-
-    @Override
-    public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (gpc.b) {
-            super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-            return;
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.i(i, i2, i3, i4);
-        }
-    }
-
-    @Override
-    public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (gpc.b) {
-            super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-            return;
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.j(iArr, i);
-        }
-    }
-
-    @Override
-    public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (gpc.b) {
-            super.setAutoSizeTextTypeWithDefaults(i);
-            return;
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.k(i);
-        }
+    public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        uxd.a(editorInfo, onCreateInputConnection, this);
+        return this.c.H(onCreateInputConnection, editorInfo);
     }
 
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.i();
+        kx4 kx4Var = this.a;
+        if (kx4Var != null) {
+            kx4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.j(i);
+        kx4 kx4Var = this.a;
+        if (kx4Var != null) {
+            kx4Var.j(i);
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        cr crVar = this.b;
+        if (crVar != null) {
+            crVar.b();
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        cr crVar = this.b;
+        if (crVar != null) {
+            crVar.b();
         }
     }
 
@@ -242,72 +144,54 @@ public final class xo extends Button implements xyb {
         super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
     }
 
+    @Override
+    public void setDropDownBackgroundResource(int i) {
+        setDropDownBackgroundDrawable(vxd.a(getContext(), i));
+    }
+
     public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
+        this.c.R(z);
     }
 
     @Override
-    public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((wqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
-    }
-
-    public void setSupportAllCaps(boolean z) {
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.a.setAllCaps(z);
-        }
+    public void setKeyListener(KeyListener keyListener) {
+        super.setKeyListener(this.c.F(keyListener));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.p(colorStateList);
+        kx4 kx4Var = this.a;
+        if (kx4Var != null) {
+            kx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ix4 ix4Var = this.a;
-        if (ix4Var != null) {
-            ix4Var.q(mode);
+        kx4 kx4Var = this.a;
+        if (kx4Var != null) {
+            kx4Var.q(mode);
         }
     }
 
     @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        br brVar = this.b;
-        brVar.l(colorStateList);
-        brVar.b();
+        cr crVar = this.b;
+        crVar.l(colorStateList);
+        crVar.b();
     }
 
     @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        br brVar = this.b;
-        brVar.m(mode);
-        brVar.b();
+        cr crVar = this.b;
+        crVar.m(mode);
+        crVar.b();
     }
 
     @Override
     public final void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
-        br brVar = this.b;
-        if (brVar != null) {
-            brVar.g(context, i);
-        }
-    }
-
-    @Override
-    public final void setTextSize(int i, float f) {
-        boolean z = gpc.b;
-        if (z) {
-            super.setTextSize(i, f);
-            return;
-        }
-        br brVar = this.b;
-        if (brVar != null) {
-            lr lrVar = brVar.i;
-            if (!z && !lrVar.f()) {
-                lrVar.g(f, i);
-            }
+        cr crVar = this.b;
+        if (crVar != null) {
+            crVar.g(context, i);
         }
     }
 }

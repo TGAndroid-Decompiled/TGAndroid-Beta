@@ -1,28 +1,60 @@
 package defpackage;
+public final class v80 {
+    public final int a;
+    public final long b;
 
-import java.util.ArrayList;
-public final class v80 extends yh0 {
-    public final ArrayList a;
-
-    public v80(ArrayList arrayList) {
-        this.a = arrayList;
+    public v80(int i, long j) {
+        if (i != 0) {
+            this.a = i;
+            this.b = j;
+            return;
+        }
+        h7d.j("Null status");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof v80) {
+                v80 v80Var = (v80) obj;
+                if (op8.c(this.a, v80Var.a) && this.b == v80Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj instanceof yh0) {
-            return this.a.equals(((v80) ((yh0) obj)).a);
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        long j = this.b;
+        return ((op8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "BatchedLogRequest{logRequests=" + this.a + "}";
+        String str;
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = "null";
+                    } else {
+                        str = "INVALID_PAYLOAD";
+                    }
+                } else {
+                    str = "FATAL_ERROR";
+                }
+            } else {
+                str = "TRANSIENT_ERROR";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append(", nextRequestWaitMillis=");
+        return x07.p(sb, this.b, "}");
     }
 }

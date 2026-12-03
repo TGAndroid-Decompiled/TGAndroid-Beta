@@ -4,37 +4,63 @@ import org.telegram.ui.PasscodeActivity;
 public final class k38 implements Runnable {
     public final byte a;
     public final PasscodeActivity b;
-    public final boolean c;
 
-    public k38(PasscodeActivity passcodeActivity, boolean z, byte b) {
+    public k38(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
         this.b = passcodeActivity;
-        this.c = z;
     }
 
     @Override
     public final void run() {
+        long j;
         byte b = this.a;
-        boolean z = this.c;
         PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                passcodeActivity.getMediaDataController().o();
-                if (z) {
-                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                    t96 t96Var = passcodeActivity.V;
-                    if (t96Var != null) {
-                        ol.d3(t96Var);
-                        passcodeActivity.V = null;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
+                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
+                passcodeActivity.S = true;
+                return;
+            case 1:
+                ji4 ji4Var = passcodeActivity.W;
+                if (ji4Var != null) {
+                    pl.e3(ji4Var);
+                    passcodeActivity.W = null;
                 }
-                ds7.e().k(51, new Object[0]);
+                passcodeActivity.finishFragment();
+                return;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                v96 v96Var = passcodeActivity.V;
+                if (v96Var != null) {
+                    pl.e3(v96Var);
+                    passcodeActivity.V = null;
+                    return;
+                }
+                return;
+            case 3:
+                k38 k38Var = new k38(passcodeActivity, (byte) 4);
+                if (passcodeActivity.q0()) {
+                    j = 150;
+                } else {
+                    j = 1000;
+                }
+                pl.f3(k38Var, j);
+                return;
+            case 4:
+                if (passcodeActivity.q0()) {
+                    for (fm2 fm2Var : passcodeActivity.n.f) {
+                        fm2Var.B(0.0f);
+                    }
+                    return;
+                }
+                passcodeActivity.f.a(0.0f);
+                return;
+            case 5:
+                passcodeActivity.S = false;
+                pl.T3(passcodeActivity.r, false);
                 return;
             default:
-                passcodeActivity.x.e(true, z);
-                ol.r(passcodeActivity.U);
+                passcodeActivity.x0();
                 return;
         }
     }

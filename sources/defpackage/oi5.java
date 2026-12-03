@@ -1,53 +1,53 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class oi5 implements nic, oic {
-    public final pi5 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class oi5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final pi5 c;
 
-    public oi5(pi5 pi5Var) {
-        this.a = pi5Var;
+    public oi5(pi5 pi5Var, boolean z, byte b) {
+        this.a = b;
+        this.c = pi5Var;
+        this.b = z;
     }
 
     @Override
-    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
-        int i = becVar.d;
-        boolean z = false;
-        if (i != 0) {
-            pi5 pi5Var = this.a;
-            String str = (String) pi5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pi5Var.b, pi5Var.getContext());
-            String M0 = of6.M0(2131752011, null);
-            pd pdVar = alertDialog$Builder.a;
-            pdVar.S = M0;
-            pdVar.U = of6.a0(null, null, 2131752009, str);
-            alertDialog$Builder.j(of6.M0(2131752012, null), new x54(pi5Var, str, (byte) 8));
-            alertDialog$Builder.g(of6.M0(2131752562, null), null);
-            pdVar.show();
-            z = true;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        int i = ((bec) obj).d;
-        pi5 pi5Var = this.a;
-        if (i == 0) {
-            wi5 a = wi5.a(pi5Var.a);
-            a.f.clear();
-            a.d();
-            pi5Var.f.O(true);
-            return;
-        }
-        pic picVar = pi5Var.h;
-        if (picVar != null) {
-            picVar.a((String) pi5Var.c.get(i - 1));
+    public final void onAnimationEnd(Animator animator) {
+        jw1 jw1Var;
+        su suVar;
+        byte b = this.a;
+        float f = 0.0f;
+        boolean z = this.b;
+        pi5 pi5Var = this.c;
+        switch (b) {
+            case 0:
+                if (z) {
+                    f = 1.0f;
+                }
+                pi5Var.x = f;
+                pi5Var.e.setTranslationY(f * pl.M(48.0f));
+                pi5Var.e.setPadding(0, 0, 0, (int) (pi5Var.x * pl.M(48.0f)));
+                return;
+            default:
+                if (z) {
+                    f = 1.0f;
+                }
+                pi5Var.F = f;
+                pi5Var.n.setScaleX(pl.T1(0.95f, 1.0f, f));
+                pi5Var.n.setScaleY(pl.T1(0.95f, 1.0f, pi5Var.F));
+                ks1 ks1Var = pi5Var.f;
+                if (ks1Var != null && (jw1Var = ks1Var.a) != null && (suVar = jw1Var.a4) != null) {
+                    suVar.setScaleX(pl.T1(1.0f, 0.95f, pi5Var.F));
+                    pi5Var.f.a.a4.setScaleY(pl.T1(1.0f, 0.95f, pi5Var.F));
+                }
+                pi5Var.h.setAlpha(pi5Var.F);
+                if (!z) {
+                    pi5Var.h.setVisibility(8);
+                    return;
+                }
+                return;
         }
     }
 }

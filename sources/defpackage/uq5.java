@@ -1,35 +1,59 @@
 package defpackage;
-public final class uq5 implements Runnable {
-    public final byte a;
-    public final wq5 b;
-    public final Boolean c;
 
-    public uq5(wq5 wq5Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = wq5Var;
-        this.c = bool;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class uq5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final dr5 i;
+
+    public uq5(dr5 dr5Var, String str, File file, String str2, int i) {
+        this.i = dr5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
+    }
+
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
+        }
+        this.g = elapsedRealtime;
+        Utilities.d.b(new tq5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        wq5 wq5Var = this.b;
-        switch (b) {
-            case 0:
-                wq5Var.h.u.remove(wq5Var.a.e);
-                ol.d3(new uq5(wq5Var, bool, (byte) 1));
-                return;
-            default:
-                boolean booleanValue = bool.booleanValue();
-                pq5 pq5Var = wq5Var.a;
-                if (booleanValue) {
-                    ds7.f(pq5Var.o).k(143, pq5Var.e, pq5Var.p);
-                    return;
-                } else {
-                    ds7.f(pq5Var.o).k(144, pq5Var.e, 2);
-                    return;
-                }
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uq5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        pl.e3(new le4(this.i, this, 2, (byte) 4));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
         }
+        pl.e3(new le4(this.i, this, i, (byte) 4));
     }
 }

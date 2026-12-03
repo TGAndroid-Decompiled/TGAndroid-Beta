@@ -1,27 +1,45 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.messenger.a;
-public final class b45 implements t35 {
-    public final hn5 a;
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+public final class b45 implements OnCompleteListener {
+    public final byte a;
+    public final mv2 b;
 
-    public b45(hn5 hn5Var) {
-        this.a = hn5Var;
+    public b45(mv2 mv2Var, byte b) {
+        this.a = b;
+        this.b = mv2Var;
     }
 
     @Override
-    public final void onConnected(Bundle bundle) {
-        ih6 ih6Var = (ih6) this.a;
-        ih6Var.M = true;
-        try {
-            ((no3) a.i()).checkLocationSettings(ih6Var.O, new bh6(ih6Var, (byte) 1));
-        } catch (Throwable th) {
-            ue4.g(th, true);
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        mv2 mv2Var = this.b;
+        switch (b) {
+            case 0:
+                if (task.getException() == null) {
+                    mv2Var.accept((Location) task.getResult());
+                    return;
+                }
+                return;
+            default:
+                try {
+                    task.getResult(oo.class);
+                    mv2Var.accept(0);
+                    return;
+                } catch (oo e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode != 6) {
+                        if (statusCode == 8502) {
+                            mv2Var.accept(2);
+                            return;
+                        }
+                        return;
+                    }
+                    mv2Var.accept(1);
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        this.a.getClass();
     }
 }

@@ -1,38 +1,23 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
-public abstract class xbc {
-    public String[] a = new String[0];
+import android.animation.ValueAnimator;
+public final class xbc implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final int b;
+    public final bcc c;
 
-    public boolean a() {
-        return false;
+    public xbc(bcc bccVar, int i) {
+        this.c = bccVar;
+        this.b = i;
     }
 
-    public String[] b() {
-        return this.a;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(qbc qbcVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(qbc qbcVar, c99 c99Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        bcc bccVar = this.c;
+        bccVar.O = true;
+        bccVar.n.scrollBy(0, floatValue - this.a);
+        bccVar.O = false;
+        this.a = floatValue;
     }
 }

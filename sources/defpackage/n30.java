@@ -1,22 +1,25 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
-public final class n30 {
-    public static final AtomicLong d = new AtomicLong(1);
-    public final long a = d.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
-    public final a40 c;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public interface n30 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
 
-    public n30(a40 a40Var) {
-        this.c = a40Var;
-    }
+    boolean a();
 
-    public final void a(String str, Throwable th) {
-        this.c.s("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
-    }
+    ByteBuffer b();
 
-    public final void b(String str) {
-        this.c.c("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
-    }
+    void c(l30 l30Var);
+
+    void d(ByteBuffer byteBuffer);
+
+    j30 e(j30 j30Var);
+
+    void f();
+
+    long g(long j);
+
+    boolean isActive();
+
+    void reset();
 }

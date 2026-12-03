@@ -6,12 +6,12 @@ import android.os.Looper;
 import android.os.Message;
 import android.text.TextUtils;
 import android.util.Log;
-public final class and extends ke9 {
-    public final fh0 a;
+public final class and extends le9 {
+    public final gh0 a;
 
-    public and(fh0 fh0Var, Looper looper) {
+    public and(gh0 gh0Var, Looper looper) {
         super(looper, (byte) 4);
-        this.a = fh0Var;
+        this.a = gh0Var;
     }
 
     @Override
@@ -20,34 +20,34 @@ public final class and extends ke9 {
         PendingIntent pendingIntent;
         PendingIntent pendingIntent2;
         wfd wfdVar;
-        fh0 fh0Var = this.a;
-        int i = fh0Var.C.get();
+        gh0 gh0Var = this.a;
+        int i = gh0Var.C.get();
         int i2 = message.arg1;
         int i3 = message.what;
         if (i != i2) {
             if ((i3 == 2 || i3 == 1 || i3 == 7) && (wfdVar = (wfd) message.obj) != null) {
                 wfdVar.c();
             }
-        } else if ((i3 != 1 && i3 != 7 && i3 != 4 && i3 != 5) || fh0Var.r()) {
+        } else if ((i3 != 1 && i3 != 7 && i3 != 4 && i3 != 5) || gh0Var.r()) {
             int i4 = message.what;
             if (i4 == 4) {
-                fh0Var.z = new ru2(message.arg2, null, null);
-                if (!fh0Var.A) {
-                    TextUtils.isEmpty(fh0Var.l());
+                gh0Var.z = new su2(message.arg2, null, null);
+                if (!gh0Var.A) {
+                    TextUtils.isEmpty(gh0Var.l());
                 }
-                ru2 ru2Var = fh0Var.z;
-                if (ru2Var == null) {
-                    ru2Var = new ru2(8, null, null);
+                su2 su2Var = gh0Var.z;
+                if (su2Var == null) {
+                    su2Var = new su2(8, null, null);
                 }
-                fh0Var.o.a(ru2Var);
-                fh0Var.s(ru2Var);
+                gh0Var.o.a(su2Var);
+                gh0Var.s(su2Var);
             } else if (i4 == 5) {
-                ru2 ru2Var2 = fh0Var.z;
-                if (ru2Var2 == null) {
-                    ru2Var2 = new ru2(8, null, null);
+                su2 su2Var2 = gh0Var.z;
+                if (su2Var2 == null) {
+                    su2Var2 = new su2(8, null, null);
                 }
-                fh0Var.o.a(ru2Var2);
-                fh0Var.s(ru2Var2);
+                gh0Var.o.a(su2Var2);
+                gh0Var.s(su2Var2);
             } else if (i4 == 3) {
                 Object obj = message.obj;
                 if (obj instanceof PendingIntent) {
@@ -55,18 +55,18 @@ public final class and extends ke9 {
                 } else {
                     pendingIntent2 = null;
                 }
-                ru2 ru2Var3 = new ru2(message.arg2, pendingIntent2, null);
-                fh0Var.o.a(ru2Var3);
-                fh0Var.s(ru2Var3);
+                su2 su2Var3 = new su2(message.arg2, pendingIntent2, null);
+                gh0Var.o.a(su2Var3);
+                gh0Var.s(su2Var3);
             } else if (i4 == 6) {
-                fh0Var.A(5, null);
-                fw8 fw8Var = fh0Var.t;
-                if (fw8Var != null) {
-                    ((t35) fw8Var.b).onConnectionSuspended(message.arg2);
+                gh0Var.A(5, null);
+                gw8 gw8Var = gh0Var.t;
+                if (gw8Var != null) {
+                    ((v35) gw8Var.b).onConnectionSuspended(message.arg2);
                 }
-                fh0Var.t(message.arg2);
-                fh0Var.y(5, 1, null);
-            } else if (i4 == 2 && !fh0Var.q()) {
+                gh0Var.t(message.arg2);
+                gh0Var.y(5, 1, null);
+            } else if (i4 == 2 && !gh0Var.q()) {
                 wfd wfdVar2 = (wfd) message.obj;
                 if (wfdVar2 != null) {
                     wfdVar2.c();
@@ -93,22 +93,22 @@ public final class and extends ke9 {
                     }
                 }
                 if (bool != null) {
-                    fh0 fh0Var2 = wfdVar3.f;
+                    gh0 gh0Var2 = wfdVar3.f;
                     int i6 = wfdVar3.d;
                     if (i6 == 0) {
                         if (!wfdVar3.a()) {
-                            fh0Var2.A(1, null);
-                            wfdVar3.b(new ru2(8, null, null));
+                            gh0Var2.A(1, null);
+                            wfdVar3.b(new su2(8, null, null));
                         }
                     } else {
-                        fh0Var2.A(1, null);
+                        gh0Var2.A(1, null);
                         Bundle bundle = wfdVar3.e;
                         if (bundle != null) {
                             pendingIntent = (PendingIntent) bundle.getParcelable("pendingIntent");
                         } else {
                             pendingIntent = null;
                         }
-                        wfdVar3.b(new ru2(i6, pendingIntent, null));
+                        wfdVar3.b(new su2(i6, pendingIntent, null));
                     }
                 }
                 synchronized (wfdVar3) {

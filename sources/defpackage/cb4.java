@@ -1,25 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class cb4 extends aec {
-    public static final int b = 0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
+public final class cb4 extends AnimatorListenerAdapter {
+    public final eb4 a;
 
-    static {
-        aec.h(new aec());
+    public cb4(eb4 eb4Var) {
+        this.a = eb4Var;
     }
 
     @Override
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
-        db4 db4Var = (db4) view;
-        db4Var.a((TLRPC.StickerSetCovered) becVar.H, z, becVar.u, false);
-        db4Var.f.a(becVar.u, false);
-        db4Var.setAddOnClickListener(becVar.E);
-    }
-
-    @Override
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
-        return new db4(context, rtbVar);
+    public final void onAnimationEnd(Animator animator) {
+        eb4 eb4Var = this.a;
+        up8 up8Var = eb4Var.n;
+        TextView textView = eb4Var.h;
+        e19 e19Var = eb4Var.f;
+        if (eb4Var.x) {
+            e19Var.setVisibility(4);
+            textView.setVisibility(4);
+            up8Var.setVisibility(0);
+            return;
+        }
+        if (eb4Var.w) {
+            e19Var.setVisibility(4);
+        } else {
+            textView.setVisibility(4);
+        }
+        up8Var.setVisibility(8);
     }
 }

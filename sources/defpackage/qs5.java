@@ -1,15 +1,37 @@
 package defpackage;
-public final class qs5 extends bs5 {
-    public tv7 a;
-    public boolean b;
 
-    @Override
-    public final bs5 a(Object obj) {
-        c(1, obj);
-        return this;
+import java.util.Collection;
+import java.util.Map;
+public final class qs5 extends es5 {
+    public final ls5 b;
+
+    public qs5(ls5 ls5Var) {
+        this.b = ls5Var;
     }
 
-    public final void c(int r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qs5.c(int, java.lang.Object):void");
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final vfc iterator() {
+        ls5 ls5Var = this.b;
+        ls5Var.getClass();
+        return new ps5(ls5Var);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.f;
     }
 }

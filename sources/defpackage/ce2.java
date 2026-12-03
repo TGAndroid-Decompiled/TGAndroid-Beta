@@ -1,23 +1,15 @@
 package defpackage;
+public final class ce2 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ce2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    Path U;
+    public ce2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        canvas.save();
-        this.U.rewind();
-        RectF rectF = ol.P;
-        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
-        this.U.addRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), Path.Direction.CW);
-        canvas.clipPath(this.U);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ce2.run():void");
     }
 }

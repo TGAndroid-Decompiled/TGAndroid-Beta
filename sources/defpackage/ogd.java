@@ -66,42 +66,42 @@ public final class ogd extends lad {
                     case 2:
                         Object obj = (pge) ksd.a(parcel, pge.CREATOR);
                         ksd.b(parcel);
-                        T(new ov4(this, obj, false, (byte) 23), "onMessageReceived", obj);
+                        T(new qv4(this, obj, false, (byte) 23), "onMessageReceived", obj);
                         return true;
                     case 3:
                         Object obj2 = (hke) ksd.a(parcel, hke.CREATOR);
                         ksd.b(parcel);
-                        T(new ew(this, obj2, (byte) 17), "onPeerConnected", obj2);
+                        T(new fw(this, obj2, (byte) 17), "onPeerConnected", obj2);
                         return true;
                     case 4:
                         Object obj3 = (hke) ksd.a(parcel, hke.CREATOR);
                         ksd.b(parcel);
-                        T(new ew(this, obj3, (byte) 18), "onPeerDisconnected", obj3);
+                        T(new fw(this, obj3, (byte) 18), "onPeerDisconnected", obj3);
                         return true;
                     case 5:
                         Object createTypedArrayList = parcel.createTypedArrayList(hke.CREATOR);
                         ksd.b(parcel);
-                        T(new ew(this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
+                        T(new fw(this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
                         return true;
                     case 6:
                         Object obj4 = (t7f) ksd.a(parcel, t7f.CREATOR);
                         ksd.b(parcel);
-                        T(new ew(this, obj4, (byte) 21), "onNotificationReceived", obj4);
+                        T(new fw(this, obj4, (byte) 21), "onNotificationReceived", obj4);
                         return true;
                     case 7:
                         Object obj5 = (fod) ksd.a(parcel, fod.CREATOR);
                         ksd.b(parcel);
-                        T(new ov4(this, obj5, false, (byte) 25), "onChannelEvent", obj5);
+                        T(new qv4(this, obj5, false, (byte) 25), "onChannelEvent", obj5);
                         return true;
                     case 8:
                         Object obj6 = (zjd) ksd.a(parcel, zjd.CREATOR);
                         ksd.b(parcel);
-                        T(new ew(this, obj6, (byte) 20), "onConnectedCapabilityChanged", obj6);
+                        T(new fw(this, obj6, (byte) 20), "onConnectedCapabilityChanged", obj6);
                         return true;
                     case 9:
                         Object obj7 = (ate) ksd.a(parcel, ate.CREATOR);
                         ksd.b(parcel);
-                        T(new ew(this, obj7, (byte) 22), "onEntityUpdate", obj7);
+                        T(new fw(this, obj7, (byte) 22), "onEntityUpdate", obj7);
                         return true;
                     default:
                         return false;

@@ -1,25 +1,35 @@
 package defpackage;
-public final class z60 implements wv7 {
+public final class z60 implements xv7 {
     public static final z60 a = new Object();
-    public static final kd4 b = kd4.c("execution");
-    public static final kd4 c = kd4.c("customAttributes");
-    public static final kd4 d = kd4.c("internalKeys");
-    public static final kd4 e = kd4.c("background");
-    public static final kd4 f = kd4.c("currentProcessDetails");
-    public static final kd4 g = kd4.c("appProcessDetails");
-    public static final kd4 h = kd4.c("uiOrientation");
+    public static final ld4 b = ld4.c("generator");
+    public static final ld4 c = ld4.c("identifier");
+    public static final ld4 d = ld4.c("appQualitySessionId");
+    public static final ld4 e = ld4.c("startedAt");
+    public static final ld4 f = ld4.c("endedAt");
+    public static final ld4 g = ld4.c("crashed");
+    public static final ld4 h = ld4.c("app");
+    public static final ld4 i = ld4.c("user");
+    public static final ld4 j = ld4.c("os");
+    public static final ld4 k = ld4.c("device");
+    public static final ld4 l = ld4.c("events");
+    public static final ld4 m = ld4.c("generatorType");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        o13 o13Var = (o13) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, ((s90) o13Var).a);
-        s90 s90Var = (s90) o13Var;
-        xv7Var.a(c, s90Var.b);
-        xv7Var.a(d, s90Var.c);
-        xv7Var.a(e, s90Var.d);
-        xv7Var.a(f, s90Var.e);
-        xv7Var.a(g, s90Var.f);
-        xv7Var.e(h, s90Var.g);
+        y13 y13Var = (y13) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((l90) y13Var).a);
+        l90 l90Var = (l90) y13Var;
+        yv7Var.a(c, l90Var.b.getBytes(z13.a));
+        yv7Var.a(d, l90Var.c);
+        yv7Var.g(e, l90Var.d);
+        yv7Var.a(f, l90Var.e);
+        yv7Var.d(g, l90Var.f);
+        yv7Var.a(h, l90Var.g);
+        yv7Var.a(i, l90Var.h);
+        yv7Var.a(j, l90Var.i);
+        yv7Var.a(k, l90Var.j);
+        yv7Var.a(l, l90Var.k);
+        yv7Var.e(m, l90Var.l);
     }
 }

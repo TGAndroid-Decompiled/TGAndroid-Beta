@@ -32,22 +32,22 @@ public final class npd implements Runnable {
                 pjd pjdVar = tgdVar.a.e;
                 if (pjdVar != null) {
                     try {
-                        ru2 ru2Var = new ru2(i, null, null);
+                        su2 su2Var = new su2(i, null, null);
                         ejd ejdVar = (ejd) pjdVar;
                         Parcel R = ejdVar.R();
-                        srd.c(R, ru2Var);
+                        srd.c(R, su2Var);
                         ejdVar.V(R, 3);
                     } catch (RemoteException e) {
-                        me1.m.a(e, "Unable to call %s on %s.", "onDisconnected", pjd.class.getSimpleName());
+                        ne1.m.a(e, "Unable to call %s on %s.", "onDisconnected", pjd.class.getSimpleName());
                     }
                 }
             }
         }
         dqdVar.c.h();
         kqd kqdVar3 = dqdVar.c;
-        vb6 vb6Var = zo3.C(kqdVar3.g, kqdVar3.l, "castDeviceControllerListenerKey").b;
-        u2f.i(vb6Var, "Key must not be null");
-        kqdVar3.c(vb6Var, 8415);
+        xb6 xb6Var = ap3.C(kqdVar3.g, kqdVar3.l, "castDeviceControllerListenerKey").b;
+        u2f.i(xb6Var, "Key must not be null");
+        kqdVar3.c(xb6Var, 8415);
     }
 
     private final void b() {
@@ -71,13 +71,13 @@ public final class npd implements Runnable {
                 pjd pjdVar = tgdVar2.a.e;
                 if (pjdVar != null) {
                     try {
-                        ru2 ru2Var = new ru2(i, null, null);
+                        su2 su2Var = new su2(i, null, null);
                         ejd ejdVar = (ejd) pjdVar;
                         Parcel R = ejdVar.R();
-                        srd.c(R, ru2Var);
+                        srd.c(R, su2Var);
                         ejdVar.V(R, 3);
                     } catch (RemoteException e) {
-                        me1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", pjd.class.getSimpleName());
+                        ne1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", pjd.class.getSimpleName());
                     }
                 }
             }
@@ -112,7 +112,7 @@ public final class npd implements Runnable {
                                 R.writeInt(i);
                                 ejdVar.V(R, 2);
                             } catch (RemoteException e) {
-                                me1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", pjd.class.getSimpleName());
+                                ne1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", pjd.class.getSimpleName());
                             }
                         }
                     }

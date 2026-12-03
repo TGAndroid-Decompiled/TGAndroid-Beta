@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.WindowInsets;
 public class v8d extends u8d {
-    public eu5 n;
+    public gu5 n;
 
     public v8d(d9d d9dVar, WindowInsets windowInsets) {
         super(d9dVar, windowInsets);
@@ -20,15 +20,15 @@ public class v8d extends u8d {
     }
 
     @Override
-    public final eu5 i() {
-        eu5 eu5Var = this.n;
-        if (eu5Var == null) {
+    public final gu5 i() {
+        gu5 gu5Var = this.n;
+        if (gu5Var == null) {
             WindowInsets windowInsets = this.c;
-            eu5 b = eu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            gu5 b = gu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
             this.n = b;
             return b;
         }
-        return eu5Var;
+        return gu5Var;
     }
 
     @Override
@@ -37,7 +37,7 @@ public class v8d extends u8d {
     }
 
     @Override
-    public void s(eu5 eu5Var) {
-        this.n = eu5Var;
+    public void s(gu5 gu5Var) {
+        this.n = gu5Var;
     }
 }

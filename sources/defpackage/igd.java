@@ -1,3 +1,3 @@
 package defpackage;
-public final class igd extends cl4 {
+public final class igd extends dl4 {
 }

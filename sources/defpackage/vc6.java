@@ -1,151 +1,127 @@
 package defpackage;
 
-import android.animation.LayoutTransition;
-import android.animation.ObjectAnimator;
-import android.animation.PropertyValuesHolder;
-import android.graphics.Canvas;
-import android.graphics.RenderNode;
-import android.os.SystemClock;
-import android.text.SpannableStringBuilder;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class vc6 extends LinearLayout {
-    public final ArrayList a;
-    public RenderNode b;
-    public float c;
-    public jc5 d;
-    public Runnable e;
-    public int f;
-    public final pc6 h;
+import android.animation.ValueAnimator;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class vc6 extends Drawable {
+    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
+    public int g;
 
-    public vc6(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new ArrayList();
-        this.h = new pc6(this, (byte) 1);
-        setOrientation(1);
-        setGravity(80);
-        setPadding(ol.M(22.0f), 0, ol.M(22.0f), 0);
-        setClipToPadding(false);
-        LayoutTransition layoutTransition = new LayoutTransition();
-        layoutTransition.enableTransitionType(4);
-        layoutTransition.setDuration(320L);
-        j63 j63Var = j63.h;
-        layoutTransition.setInterpolator(4, j63Var);
-        layoutTransition.setInterpolator(0, j63Var);
-        layoutTransition.setInterpolator(1, j63Var);
-        Property property = View.ALPHA;
-        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat(property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.6f, 1.0f)));
-        layoutTransition.setInterpolator(2, j63Var);
-        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, property, 1.0f, 0.0f));
-        layoutTransition.setStartDelay(2, 0L);
-        layoutTransition.setStartDelay(0, 0L);
-        layoutTransition.setStartDelay(3, 0L);
-        layoutTransition.setStartDelay(1, 0L);
-        setLayoutTransition(layoutTransition);
+    public vc6(boolean z) {
+        float f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.g = 255;
+        this.e = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public final void a(int i, long j, long j2, String str, boolean z) {
-        uc6 uc6Var;
-        String str2;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                uc6Var = (uc6) obj;
-                if (uc6Var.a == j2) {
-                    break;
-                }
-            } else {
-                uc6Var = null;
-                break;
-            }
-        }
-        if (uc6Var == null) {
-            if (!str.trim().isEmpty()) {
-                uc6Var = new uc6(this, getContext(), j2);
-                TLObject b2 = yg7.s1(i).b2(j);
-                if (b2 instanceof TLRPC.User) {
-                    str2 = lhc.k((TLRPC.User) b2, true);
-                } else if (b2 instanceof TLRPC.Chat) {
-                    str2 = ((TLRPC.Chat) b2).title;
+    public final void a(boolean z, boolean z2) {
+        long j;
+        float f;
+        float f2 = 0.0f;
+        if (this.e == z) {
+            if (this.f == null) {
+                float f3 = this.d;
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    str2 = "";
+                    f = 0.0f;
                 }
-                oc0 oc0Var = new oc0((rtb) null);
-                oc0Var.o(b2);
-                uc6Var.d.U(b2, oc0Var, null);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
-                spannableStringBuilder.setSpan(new ydc(ol.o()), 0, spannableStringBuilder.length(), 33);
-                spannableStringBuilder.append((CharSequence) "  ");
-                uc6Var.x = spannableStringBuilder.length();
-                uc6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
-                arrayList.add(uc6Var);
-                addView(uc6Var, sye.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
-                while (arrayList.size() > 3) {
-                    View view = (uc6) arrayList.get(0);
-                    arrayList.remove(view);
-                    removeView(view);
+                if (f3 == f) {
+                    return;
                 }
             } else {
                 return;
             }
         }
-        uc6Var.f.e(uc6Var.x, -1, str.trim());
-        uc6Var.b = z;
-        uc6Var.c = SystemClock.uptimeMillis();
-        Runnable runnable = this.h;
-        removeCallbacks(runnable);
-        if (!arrayList.isEmpty()) {
-            postDelayed(runnable, 500L);
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
         }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float height = getHeight();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
-                height = Math.min(height, childAt.getY() - ol.M(6.0f));
+        if (!z2) {
+            if (z) {
+                f2 = 1.0f;
             }
+            this.d = f2;
+            invalidateSelf();
+            return;
         }
-        int max = Math.max(0, Math.round(getHeight() - height));
-        if (max != this.f) {
-            this.f = max;
-            Runnable runnable = this.e;
-            if (runnable != null) {
-                post(runnable);
-            }
+        float f4 = this.d;
+        if (z) {
+            f2 = 1.0f;
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
+        this.f = ofFloat;
+        if (z) {
+            j = 420;
+        } else {
+            j = 340;
+        }
+        ofFloat.setDuration(j);
+        this.f.setInterpolator(k63.h);
+        this.f.addUpdateListener(new yh4(this, (byte) 22));
+        this.f.start();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public int getContentHeight() {
-        return this.f;
+    public final void draw(android.graphics.Canvas r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc6.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.h);
+    public final int getIntrinsicHeight() {
+        return pl.M(24.0f);
     }
 
-    public void setOnContentHeightChanged(Runnable runnable) {
-        this.e = runnable;
+    @Override
+    public final int getIntrinsicWidth() {
+        return pl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

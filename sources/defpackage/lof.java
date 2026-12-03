@@ -4,41 +4,41 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.locks.LockSupport;
 public final class lof extends cnf implements RunnableFuture {
-    public volatile ecc n;
+    public volatile fcc n;
 
     public lof(Callable callable) {
-        this.n = new ecc(this, callable);
+        this.n = new fcc(this, callable);
     }
 
     @Override
     public final String a() {
-        ecc eccVar = this.n;
-        if (eccVar != null) {
-            return ig4.y("task=[", eccVar.toString(), "]");
+        fcc fccVar = this.n;
+        if (fccVar != null) {
+            return en4.x("task=[", fccVar.toString(), "]");
         }
         return super.a();
     }
 
     @Override
     public final void d() {
-        ecc eccVar;
+        fcc fccVar;
         Object obj = this.a;
-        if ((obj instanceof umf) && ((umf) obj).a && (eccVar = this.n) != null) {
-            ew ewVar = ecc.h;
-            ew ewVar2 = ecc.f;
-            Runnable runnable = (Runnable) eccVar.get();
+        if ((obj instanceof umf) && ((umf) obj).a && (fccVar = this.n) != null) {
+            fw fwVar = fcc.h;
+            fw fwVar2 = fcc.f;
+            Runnable runnable = (Runnable) fccVar.get();
             if (runnable instanceof Thread) {
-                qnf qnfVar = new qnf(eccVar);
+                qnf qnfVar = new qnf(fccVar);
                 qnf.a(qnfVar, Thread.currentThread());
-                if (eccVar.compareAndSet(runnable, qnfVar)) {
+                if (fccVar.compareAndSet(runnable, qnfVar)) {
                     try {
                         Thread thread = (Thread) runnable;
                         thread.interrupt();
-                        if (((Runnable) eccVar.getAndSet(ewVar2)) == ewVar) {
+                        if (((Runnable) fccVar.getAndSet(fwVar2)) == fwVar) {
                             LockSupport.unpark(thread);
                         }
                     } catch (Throwable th) {
-                        if (((Runnable) eccVar.getAndSet(ewVar2)) == ewVar) {
+                        if (((Runnable) fccVar.getAndSet(fwVar2)) == fwVar) {
                             LockSupport.unpark((Thread) runnable);
                         }
                         throw th;
@@ -51,9 +51,9 @@ public final class lof extends cnf implements RunnableFuture {
 
     @Override
     public final void run() {
-        ecc eccVar = this.n;
-        if (eccVar != null) {
-            eccVar.run();
+        fcc fccVar = this.n;
+        if (fccVar != null) {
+            fccVar.run();
         }
         this.n = null;
     }

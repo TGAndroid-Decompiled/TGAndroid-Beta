@@ -1,48 +1,20 @@
 package defpackage;
 
 import java.util.List;
-public final class p63 implements dkb {
-    public static final b61 c = new b61(new n41((byte) 3), ro7.b);
-    public final is5 a;
-    public final long[] b;
+public final class p63 {
+    public final ks5 a;
+    public final long b;
+    public final long c;
+    public final long d;
 
-    public p63(defpackage.se9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p63.<init>(se9):void");
-    }
-
-    @Override
-    public final int a(long j) {
-        int b = gic.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
+    public p63(long j, long j2, List list) {
+        this.a = ks5.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
         }
-        return -1;
-    }
-
-    @Override
-    public final long d(int i) {
-        boolean z;
-        if (i < this.a.size()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.f(z);
-        return this.b[i];
-    }
-
-    @Override
-    public final List f(long j) {
-        int f = gic.f(this.b, j, false);
-        if (f == -1) {
-            gs5 gs5Var = is5.b;
-            return se9.e;
-        }
-        return (is5) this.a.get(f);
-    }
-
-    @Override
-    public final int g() {
-        return this.a.size();
+        this.d = j3;
     }
 }

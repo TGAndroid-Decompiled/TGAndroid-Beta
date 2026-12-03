@@ -1,7 +1,7 @@
 package defpackage;
-public final class gwb extends s87 {
+public final class gwb extends u87 {
     @Override
-    public final boolean k5() {
+    public final boolean l5() {
         return false;
     }
 }

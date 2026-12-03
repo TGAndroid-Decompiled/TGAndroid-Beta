@@ -6,25 +6,25 @@ import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-public final class xa extends aec {
+public final class xa extends bec {
     public static final int b = 0;
 
     static {
-        aec.h(new aec());
+        bec.h(new bec());
     }
 
     @Override
-    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
         int i;
         ya yaVar = (ya) view;
-        if (becVar.H == null) {
-            yaVar.setAsShowMore((fb) becVar.I);
+        if (cecVar.H == null) {
+            yaVar.setAsShowMore((fb) cecVar.I);
             return;
         }
-        int i2 = becVar.A;
-        String charSequence = becVar.m.toString();
-        View.OnClickListener onClickListener = becVar.E;
-        fb fbVar = (fb) becVar.I;
+        int i2 = cecVar.A;
+        String charSequence = cecVar.m.toString();
+        View.OnClickListener onClickListener = cecVar.E;
+        fb fbVar = (fb) cecVar.I;
         ImageView imageView = yaVar.a;
         imageView.setVisibility(0);
         int i3 = fbVar.G;
@@ -36,7 +36,7 @@ public final class xa extends aec {
         imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
         ImageView imageView2 = yaVar.c;
         imageView2.setColorFilter(new PorterDuffColorFilter(wtb.p1(0.6f, i4), mode));
-        imageView2.setBackground(wtb.Z(0, wtb.p1(0.15f, i4), ol.M(4.0f), ol.M(4.0f)));
+        imageView2.setBackground(wtb.Z(0, wtb.p1(0.15f, i4), pl.M(4.0f), pl.M(4.0f)));
         if (i2 == 0) {
             i = 2131232102;
         } else {
@@ -51,7 +51,7 @@ public final class xa extends aec {
     }
 
     @Override
-    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
         return new ya(context);
     }
 }

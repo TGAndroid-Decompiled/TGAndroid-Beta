@@ -1,12 +1,23 @@
 package defpackage;
-public interface a16 extends y06, av4 {
-    boolean isExternal();
 
-    boolean isInfix();
+import java.util.List;
+import java.util.Map;
+public interface a16 extends z06 {
+    Object call(Object... objArr);
 
-    boolean isInline();
+    Object callBy(Map map);
 
-    boolean isOperator();
+    List getParameters();
 
-    boolean isSuspend();
+    f16 getReturnType();
+
+    List getTypeParameters();
+
+    g16 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

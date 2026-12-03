@@ -1,22 +1,16 @@
 package defpackage;
-public final class vf4 extends xy2 {
-    public wf4 a;
-    public Object b;
-    public Object c;
-    public hg4 d;
-    public Object e;
-    public final wf4 f;
-    public int h;
 
-    public vf4(wf4 wf4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.f = wf4Var;
-    }
+import java.util.LinkedHashSet;
+public final class vf4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final fea a;
+    public final nu4 b;
+    public final lu4 c;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.b(null, this);
+    public vf4(fea feaVar, nu4 nu4Var, lu4 lu4Var) {
+        this.a = feaVar;
+        this.b = nu4Var;
+        this.c = lu4Var;
     }
 }

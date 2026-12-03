@@ -1,99 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class m1a extends FrameLayout implements otb {
-    public final View a;
-    public final ImageView b;
-    public final d7 c;
-    public final vt0 d;
-    public final rtb e;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class m1a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public m1a(Context context, float f, rtb rtbVar) {
-        super(context);
-        this.e = rtbVar;
-        View view = new View(context);
-        this.a = view;
-        view.setBackgroundDrawable(wtb.b0(ol.M(18.0f), wtb.v0(wtb.O5, rtbVar)));
-        addView(view, sye.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(2131232757);
-        uub.s(imageView, wtb.Q5, rtbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, sye.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        imageView2.setScaleType(scaleType);
-        d7 d7Var = new d7(this, (byte) 3);
-        this.c = d7Var;
-        imageView2.setImageDrawable(d7Var);
-        d7Var.f = ol.M(7.0f);
-        imageView2.setScaleX(0.1f);
-        imageView2.setScaleY(0.1f);
-        imageView2.setAlpha(0.0f);
-        addView(imageView2, sye.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
-        imageView2.setOnClickListener(new ws8(this, (byte) 16));
-        vt0 vt0Var = new vt0(this, context);
-        this.d = vt0Var;
-        vt0Var.setTextSize(1, 16.0f);
-        uub.D(vt0Var, wtb.P5, rtbVar);
-        uub.X(vt0Var, wtb.R5, rtbVar);
-        vt0Var.setBackgroundDrawable(null);
-        vt0Var.setPadding(0, 0, 0, 0);
-        vt0Var.setMaxLines(1);
-        vt0Var.setLines(1);
-        vt0Var.setSingleLine(true);
-        vt0Var.setGravity(sye.y() | 16);
-        vt0Var.setImeOptions(268435459);
-        uub.l(vt0Var, 30, wtb.Di, rtbVar);
-        vt0Var.setCursorSize(ol.M(20.0f));
-        vt0Var.setCursorWidth(1.5f);
-        float f2 = f + 2.0f;
-        addView(vt0Var, sye.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
-        vt0Var.addTextChangedListener(new ol6(this, (byte) 8));
-        vt0Var.setOnEditorActionListener(new j(this, (byte) 22));
+    public m1a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
-    public abstract void a(String str);
-
-    public hl2 getProgressDrawable() {
-        return this.c;
+    public static m1a a() {
+        ArrayList b = b();
+        if (b.isEmpty()) {
+            return new m1a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
+        }
+        return (m1a) b.get(Utilities.j(mka.l0, b.size() - 1, 0));
     }
 
-    public View getSearchBackground() {
-        return this.a;
-    }
-
-    public EditTextBoldCursor getSearchEditText() {
-        return this.d;
-    }
-
-    public void setHint(String str) {
-        this.d.setHint(str);
-    }
-
-    @Override
-    public final void updateColors() {
-        View view = this.a;
-        if (view != null) {
-            try {
-                wtb.A1(wtb.v0(wtb.O5, this.e), view.getBackground());
-                view.invalidate();
-            } catch (Exception e) {
-                ue4.g(e, true);
-                return;
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(qf6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(qf6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(qf6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(qf6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new m1a(c, c2, c3));
+                i++;
             }
         }
-        invalidate();
+        return d;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public static String c(String str) {
+        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
+            return str;
+        }
+        return null;
     }
 }

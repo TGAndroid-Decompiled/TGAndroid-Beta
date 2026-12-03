@@ -1,17 +1,17 @@
 package defpackage;
 public abstract class qwe {
-    public static wy2 a(wy2 wy2Var) {
-        xy2 xy2Var;
-        wy2 intercepted;
-        wy2Var.getClass();
-        if (wy2Var instanceof xy2) {
-            xy2Var = (xy2) wy2Var;
+    public static xy2 a(xy2 xy2Var) {
+        yy2 yy2Var;
+        xy2 intercepted;
+        xy2Var.getClass();
+        if (xy2Var instanceof yy2) {
+            yy2Var = (yy2) xy2Var;
         } else {
-            xy2Var = null;
+            yy2Var = null;
         }
-        if (xy2Var != null && (intercepted = xy2Var.intercepted()) != null) {
+        if (yy2Var != null && (intercepted = yy2Var.intercepted()) != null) {
             return intercepted;
         }
-        return wy2Var;
+        return xy2Var;
     }
 }

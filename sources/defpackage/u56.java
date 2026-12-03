@@ -1,13 +1,16 @@
 package defpackage;
-public final class u56 extends lm4 {
+
+import j$.util.function.Consumer$CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
+public final class u56 implements Consumer {
     @Override
-    public final void b() {
-        setVisibility(8);
+    public final void accept(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.C1;
     }
 
-    @Override
-    public final void c(boolean z) {
-        setVisibility(0);
-        super.c(z);
+    public final Consumer andThen(Consumer consumer) {
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

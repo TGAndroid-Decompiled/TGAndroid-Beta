@@ -1,63 +1,57 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 public final class eu6 implements Runnable {
-    public final byte a;
-    public final gw6 b;
-    public final TLRPC.messages_Messages c;
-    public final boolean d;
-    public final long e;
-    public final ArrayList f;
-    public final int h;
+    public final iw6 a;
+    public final long b;
+    public final boolean c;
+    public final int d;
+    public final byte e;
+    public final int f;
+    public final long h;
     public final int n;
-    public final boolean r;
-    public final int s;
-    public final int w;
 
-    public eu6(gw6 gw6Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
-        this.a = b;
-        this.b = gw6Var;
-        this.c = messages_messages;
+    public eu6(iw6 iw6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = iw6Var;
+        this.b = j;
+        this.c = z;
         this.d = i;
-        this.e = j;
-        this.f = arrayList;
-        this.h = i2;
-        this.n = i3;
-        this.r = z;
-        this.s = i4;
-        this.w = i5;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
     @Override
     public final void run() {
         boolean z;
-        switch (this.a) {
-            case 0:
-                ol.d3(new eu6(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
-                return;
-            default:
-                TLRPC.messages_Messages messages_messages = this.c;
-                int i = messages_messages.count;
-                gw6 gw6Var = this.b;
-                yg7 messagesController = gw6Var.getMessagesController();
-                ArrayList<TLRPC.User> arrayList = messages_messages.users;
-                boolean z2 = this.d;
-                messagesController.i4(arrayList, z2);
-                gw6Var.getMessagesController().b4(messages_messages.chats, z2);
-                ds7 notificationCenter = gw6Var.getNotificationCenter();
-                Long valueOf = Long.valueOf(this.e);
-                Integer valueOf2 = Integer.valueOf(i);
-                Integer valueOf3 = Integer.valueOf(this.h);
-                Integer valueOf4 = Integer.valueOf(this.n);
-                Boolean valueOf5 = Boolean.valueOf(this.r);
-                if (this.s != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                notificationCenter.k(33, valueOf, valueOf2, this.f, valueOf3, valueOf4, valueOf5, Boolean.valueOf(z), Integer.valueOf(this.w));
-                return;
+        int i;
+        long j = this.b;
+        boolean B = vh3.B(j);
+        boolean z2 = this.c;
+        int i2 = this.d;
+        byte b = this.e;
+        if (z2 && ((i2 == -1 || (i2 == 0 && b == 2)) && !B)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        iw6 iw6Var = this.a;
+        long j2 = this.h;
+        if (z || (this.f == 1 && !B)) {
+            iw6Var.f0(b, this.n, j, j2, false);
+        }
+        if (!z) {
+            if (!z2) {
+                iw6Var.L1(b, i2, j, j2);
+            }
+            es7 notificationCenter = iw6Var.getNotificationCenter();
+            Long valueOf = Long.valueOf(j);
+            Long valueOf2 = Long.valueOf(j2);
+            if (z2 && i2 == -1) {
+                i = 0;
+            } else {
+                i = i2;
+            }
+            notificationCenter.k(es7.W, valueOf, valueOf2, Integer.valueOf(i), Boolean.valueOf(z2), Integer.valueOf(b));
         }
     }
 }

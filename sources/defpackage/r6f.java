@@ -3,7 +3,7 @@ package defpackage;
 import com.google.android.gms.tasks.Task;
 import java.util.concurrent.CancellationException;
 public abstract class r6f {
-    public static final Object a(Task task, fu5 fu5Var) {
+    public static final Object a(Task task, hu5 hu5Var) {
         if (task.isComplete()) {
             Exception exception = task.getException();
             if (exception == null) {
@@ -14,9 +14,9 @@ public abstract class r6f {
             }
             throw exception;
         }
-        vb1 vb1Var = new vb1(1, qwe.a(fu5Var));
-        vb1Var.s();
-        task.addOnCompleteListener(oq3.b, new fw8(vb1Var, (byte) 18));
-        return vb1Var.q();
+        wb1 wb1Var = new wb1(1, qwe.a(hu5Var));
+        wb1Var.s();
+        task.addOnCompleteListener(pq3.b, new gw8(wb1Var, (byte) 18));
+        return wb1Var.q();
     }
 }

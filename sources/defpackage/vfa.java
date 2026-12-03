@@ -1,27 +1,22 @@
 package defpackage;
 public final class vfa {
-    public final String a;
+    public static final vfa a;
+    public static final vfa b;
+    public static final vfa[] c;
 
-    public vfa(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new vfa[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof vfa) && ov5.a(this.a, ((vfa) obj).a)) {
-            return true;
-        }
-        return false;
+    public static vfa valueOf(String str) {
+        return (vfa) Enum.valueOf(vfa.class, str);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    public static vfa[] values() {
+        return (vfa[]) c.clone();
     }
 }

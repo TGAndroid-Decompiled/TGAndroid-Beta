@@ -1,33 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cq7 implements RequestDelegate {
+import android.animation.ValueAnimator;
+public final class cq7 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final wq7 b;
+    public final xq7 b;
 
-    public cq7(wq7 wq7Var, byte b) {
+    public cq7(xq7 xq7Var, byte b) {
         this.a = b;
-        this.b = wq7Var;
+        this.b = xq7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        wq7 wq7Var = this.b;
+        xq7 xq7Var = this.b;
         switch (b) {
             case 0:
-                ol.d3(new rp7(wq7Var, tLObject, (byte) 3));
+                xq7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xq7Var.x1();
                 return;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    wq7Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    return;
-                } else {
-                    wq7Var.getClass();
-                    return;
-                }
+                xq7Var.Q0();
+                return;
         }
     }
 }

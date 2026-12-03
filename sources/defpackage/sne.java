@@ -39,7 +39,7 @@ public final class sne extends c4 {
             }
             return jSONObject;
         } catch (JSONException e) {
-            qkc.f("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            rkc.f("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
             return null;
         }
     }
@@ -60,7 +60,7 @@ public final class sne extends c4 {
     }
 
     public final String toString() {
-        return ig4.y("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
+        return en4.x("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
     }
 
     @Override

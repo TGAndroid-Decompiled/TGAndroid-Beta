@@ -39,7 +39,7 @@ public abstract class s1f {
                 duplicate.limit(asReadOnlyBuffer.position());
                 ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
                 duplicate2.limit(asReadOnlyBuffer.position() + remaining);
-                arrayList.add(new bw7(i, duplicate2));
+                arrayList.add(new cw7(i, duplicate2));
                 asReadOnlyBuffer.position(asReadOnlyBuffer.position() + remaining);
             } catch (BufferUnderflowException unused) {
             }

@@ -16,13 +16,13 @@ public class y8d extends x8d {
     }
 
     @Override
-    public eu5 f(int i) {
-        return eu5.c(this.c.getInsets(b9d.a(i)));
+    public gu5 f(int i) {
+        return gu5.c(this.c.getInsets(b9d.a(i)));
     }
 
     @Override
-    public eu5 g(int i) {
-        return eu5.c(this.c.getInsetsIgnoringVisibility(b9d.a(i)));
+    public gu5 g(int i) {
+        return gu5.c(this.c.getInsetsIgnoringVisibility(b9d.a(i)));
     }
 
     @Override

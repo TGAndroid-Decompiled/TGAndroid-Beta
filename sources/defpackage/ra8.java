@@ -1,46 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class ra8 implements p99 {
-    public final nb8 a;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class ra8 extends peb {
+    public final hib I;
+    public final ob8 J;
 
-    public ra8(nb8 nb8Var) {
-        this.a = nb8Var;
+    public ra8(ob8 ob8Var, Context context, ta8 ta8Var, x73 x73Var, hib hibVar) {
+        super(context, ta8Var, x73Var);
+        this.J = ob8Var;
+        this.I = hibVar;
     }
 
     @Override
-    public final void k(View view, ea9 ea9Var, boolean z, boolean z2) {
-        th7 th7Var = new th7(this, ea9Var, view, (byte) 29);
-        if (!z) {
-            this.a.f0(th7Var);
-        } else {
-            th7Var.run();
+    public final void b(boolean z) {
+        jb8 jb8Var = this.J.K1;
+        if (jb8Var != null) {
+            hib hibVar = ((yhb) jb8Var).d;
+            hibVar.i1 = z;
+            hibVar.U();
         }
     }
 
     @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final boolean m() {
-        ((xhb) this.a.K1).b(false);
-        return false;
-    }
-
-    @Override
-    public final boolean u() {
-        return false;
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

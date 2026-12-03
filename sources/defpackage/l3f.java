@@ -7,15 +7,15 @@ import android.text.TextUtils;
 import android.util.Log;
 import com.google.android.gms.cast.CastDevice;
 public final class l3f {
-    public static final ii6 j = new ii6("ApplicationAnalytics", null);
+    public static final ki6 j = new ki6("ApplicationAnalytics", null);
     public final ohe a;
     public final zhd b;
     public final mbf c;
     public final SharedPreferences f;
     public u7f g;
-    public me1 h;
+    public ne1 h;
     public boolean i;
-    public final ke9 e = new ke9(Looper.getMainLooper(), (byte) 3);
+    public final le9 e = new le9(Looper.getMainLooper(), (byte) 3);
     public final znd d = new znd(this, (byte) 3);
 
     public l3f(SharedPreferences sharedPreferences, ohe oheVar, zhd zhdVar, Bundle bundle, String str) {
@@ -60,10 +60,10 @@ public final class l3f {
         CastDevice castDevice;
         u7f u7fVar;
         if (f()) {
-            me1 me1Var = this.h;
-            if (me1Var != null) {
+            ne1 ne1Var = this.h;
+            if (ne1Var != null) {
                 u2f.e("Must be called from the main thread.");
-                castDevice = me1Var.k;
+                castDevice = ne1Var.k;
             } else {
                 castDevice = null;
             }
@@ -78,8 +78,8 @@ public final class l3f {
             u2f.h(this.g);
             return;
         }
-        ii6 ii6Var = j;
-        Log.w(ii6Var.a, ii6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
+        ki6 ki6Var = j;
+        Log.w(ki6Var.a, ki6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
         d();
     }
 
@@ -92,25 +92,25 @@ public final class l3f {
         u7f u7fVar2 = new u7f(this.b);
         u7f.l++;
         this.g = u7fVar2;
-        me1 me1Var = this.h;
-        if (me1Var != null && me1Var.g.f) {
+        ne1 ne1Var = this.h;
+        if (ne1Var != null && ne1Var.g.f) {
             z = true;
         } else {
             z = false;
         }
         u7fVar2.i = z;
-        ii6 ii6Var = ie1.l;
+        ki6 ki6Var = je1.l;
         u2f.e("Must be called from the main thread.");
-        ie1 ie1Var = ie1.n;
-        u2f.h(ie1Var);
+        je1 je1Var = je1.n;
+        u2f.h(je1Var);
         u2f.e("Must be called from the main thread.");
-        u7fVar2.b = ie1Var.e.a;
-        me1 me1Var2 = this.h;
-        if (me1Var2 == null) {
+        u7fVar2.b = je1Var.e.a;
+        ne1 ne1Var2 = this.h;
+        if (ne1Var2 == null) {
             castDevice = null;
         } else {
             u2f.e("Must be called from the main thread.");
-            castDevice = me1Var2.k;
+            castDevice = ne1Var2.k;
         }
         if (castDevice != null && (u7fVar = this.g) != null) {
             u7fVar.c = castDevice.x;
@@ -119,9 +119,9 @@ public final class l3f {
         }
         u7f u7fVar3 = this.g;
         u2f.h(u7fVar3);
-        me1 me1Var3 = this.h;
-        if (me1Var3 != null) {
-            i = me1Var3.e();
+        ne1 ne1Var3 = this.h;
+        if (ne1Var3 != null) {
+            i = ne1Var3.e();
         }
         u7fVar3.j = i;
         u2f.h(this.g);
@@ -133,22 +133,22 @@ public final class l3f {
 
     public final boolean f() {
         String str;
-        ii6 ii6Var = j;
+        ki6 ki6Var = j;
         if (this.g == null) {
-            ii6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
+            ki6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
             return false;
         }
-        ii6 ii6Var2 = ie1.l;
+        ki6 ki6Var2 = je1.l;
         u2f.e("Must be called from the main thread.");
-        ie1 ie1Var = ie1.n;
-        u2f.h(ie1Var);
+        je1 je1Var = je1.n;
+        u2f.h(je1Var);
         u2f.e("Must be called from the main thread.");
-        String str2 = ie1Var.e.a;
+        String str2 = je1Var.e.a;
         if (str2 != null && (str = this.g.b) != null && TextUtils.equals(str, str2)) {
             u2f.h(this.g);
             return true;
         }
-        ii6Var.b("The analytics session doesn't match the application ID %s", str2);
+        ki6Var.b("The analytics session doesn't match the application ID %s", str2);
         return false;
     }
 

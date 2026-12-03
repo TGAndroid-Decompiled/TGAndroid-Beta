@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.IBinder;
 import android.os.IInterface;
-public final class gye extends m35 {
+public final class gye extends o35 {
     @Override
     public final IInterface b(IBinder iBinder) {
         if (iBinder == null) {

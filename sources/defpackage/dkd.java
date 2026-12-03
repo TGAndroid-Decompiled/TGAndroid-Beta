@@ -31,7 +31,7 @@ public abstract class dkd {
                 bufferedReader.close();
                 arrayList = arrayList2;
             } catch (IOException e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
         if (arrayList != null) {

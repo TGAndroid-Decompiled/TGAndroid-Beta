@@ -1,41 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
-public final class j0b extends AnimatorListenerAdapter {
+public final class j0b implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final l0b b;
+    public final m0b b;
 
-    public j0b(l0b l0bVar, byte b) {
+    public j0b(m0b m0bVar, byte b) {
         this.a = b;
-        this.b = l0bVar;
+        this.b = m0bVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        l0b l0bVar = this.b;
+        m0b m0bVar = this.b;
         switch (b) {
             case 0:
-                l0bVar.k0 = false;
+                m0bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                m0bVar.d(m0bVar.b0);
                 return;
             case 1:
-                l0bVar.k0 = false;
-                return;
-            case 2:
-                l0bVar.P.setVisibility(4);
-                return;
-            case 3:
-                l0bVar.z0 = l0bVar.y0;
-                l0bVar.d(l0bVar.b0);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float x = a10.x((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, floatValue, 1.0f);
+                m0bVar.A0 = x;
+                FrameLayout frameLayout = m0bVar.b;
+                frameLayout.setScaleX(x);
+                frameLayout.setScaleY(m0bVar.A0);
+                m0bVar.invalidate();
                 return;
             default:
-                l0bVar.A0 = 1.0f;
-                FrameLayout frameLayout = l0bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(l0bVar.A0);
-                l0bVar.invalidate();
+                m0bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                m0bVar.d(m0bVar.b0);
                 return;
         }
     }

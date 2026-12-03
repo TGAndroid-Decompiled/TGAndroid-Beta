@@ -1,80 +1,109 @@
 package defpackage;
 
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class n58 implements Runnable {
+import org.telegram.ui.ActionBar.e;
+public final class n58 implements RequestDelegate {
     public final byte a;
-    public final p58 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+    public final q58 b;
 
-    public n58(p58 p58Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = p58Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    public n58(q58 q58Var, byte b) {
+        this.a = b;
+        this.b = q58Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final q58 q58Var = this.b;
+        switch (b) {
             case 0:
-                p58 p58Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                a68 a68Var = p58Var.e;
-                if (tLObject instanceof Vector) {
-                    a68Var.E = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        a68Var.E.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (r3) {
+                            case 0:
+                                q58 q58Var2 = q58Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) q58Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new n58(q58Var2, (byte) 3), 8);
+                                    return;
+                                }
+                                Utilities.e.b(new vh7(q58Var2, q58Var2.b, q58Var2.d, (byte) 24));
+                                return;
+                            default:
+                                q58 q58Var3 = q58Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                b68 b68Var = q58Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) b68Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new n58(q58Var3, (byte) 4), 8);
+                                    return;
+                                }
+                                if (b68Var.E == null) {
+                                    b68Var.E = new TL_account.authorizationForm();
+                                }
+                                q58Var3.a();
+                                return;
+                        }
                     }
-                    p58Var.a();
-                    return;
-                }
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    qj.u0(a68Var.getParentActivity(), of6.M0(2131743461, null), true);
-                } else {
-                    a68Var.P1(of6.M0(2131689472, null), tL_error.text);
-                }
-                a68Var.Q1(true, false);
+                });
                 return;
             case 1:
-                p58 p58Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    p58Var2.e.K = password;
-                    TwoStepVerificationActivity.f0(password);
-                    p58Var2.b();
-                    return;
-                }
+                pl.e3(new o58(q58Var, tLObject, tL_error));
+                return;
+            case 2:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (r3) {
+                            case 0:
+                                q58 q58Var2 = q58Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) q58Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new n58(q58Var2, (byte) 3), 8);
+                                    return;
+                                }
+                                Utilities.e.b(new vh7(q58Var2, q58Var2.b, q58Var2.d, (byte) 24));
+                                return;
+                            default:
+                                q58 q58Var3 = q58Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                b68 b68Var = q58Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) b68Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new n58(q58Var3, (byte) 4), 8);
+                                    return;
+                                }
+                                if (b68Var.E == null) {
+                                    b68Var.E = new TL_account.authorizationForm();
+                                }
+                                q58Var3.a();
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                pl.e3(new o58(q58Var, tL_error, tLObject, (byte) 1));
                 return;
             default:
-                p58 p58Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    p58Var3.e.K = password2;
-                    TwoStepVerificationActivity.f0(password2);
-                    Utilities.e.c(new th7(p58Var3, p58Var3.b, p58Var3.d, (byte) 24));
-                    return;
-                }
+                pl.e3(new o58(q58Var, tL_error, tLObject, (byte) 2));
                 return;
         }
-    }
-
-    public n58(p58 p58Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = p58Var;
-        this.c = tL_error;
-        this.d = tLObject;
     }
 }

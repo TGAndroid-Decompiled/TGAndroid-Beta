@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.MotionEvent;
-public final class kvb extends wsa {
+public final class kvb extends xsa {
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (getParent() != null) {

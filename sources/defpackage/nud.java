@@ -35,7 +35,7 @@ public abstract class nud {
             cudVar.a((eud) rkdVar);
             return cudVar.c();
         }
-        nf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        pf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
         return null;
     }
 

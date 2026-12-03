@@ -11,15 +11,15 @@ public final class myd {
         this.a = b;
         switch (b) {
             case 5:
-                xs9 xs9Var = new xs9((byte) 29, false);
-                this.c = xs9Var;
-                this.d = xs9Var;
+                ys9 ys9Var = new ys9((byte) 29, false);
+                this.c = ys9Var;
+                this.d = ys9Var;
                 this.b = str;
                 return;
             default:
-                xs9 xs9Var2 = new xs9((byte) 27, false);
-                this.c = xs9Var2;
-                this.d = xs9Var2;
+                ys9 ys9Var2 = new ys9((byte) 27, false);
+                this.c = ys9Var2;
+                this.d = ys9Var2;
                 this.b = str;
                 return;
         }
@@ -32,11 +32,11 @@ public final class myd {
                 StringBuilder sb = new StringBuilder(32);
                 sb.append((String) this.b);
                 sb.append('{');
-                xs9 xs9Var = (xs9) ((xs9) this.c).d;
-                while (xs9Var != null) {
-                    Object obj = xs9Var.c;
+                ys9 ys9Var = (ys9) ((ys9) this.c).d;
+                while (ys9Var != null) {
+                    Object obj = ys9Var.c;
                     sb.append(str);
-                    String str2 = (String) xs9Var.b;
+                    String str2 = (String) ys9Var.b;
                     if (str2 != null) {
                         sb.append(str2);
                         sb.append('=');
@@ -47,7 +47,7 @@ public final class myd {
                     } else {
                         sb.append(obj);
                     }
-                    xs9Var = (xs9) xs9Var.d;
+                    ys9Var = (ys9) ys9Var.d;
                     str = ", ";
                 }
                 sb.append('}');
@@ -56,11 +56,11 @@ public final class myd {
                 StringBuilder sb2 = new StringBuilder(32);
                 sb2.append((String) this.b);
                 sb2.append('{');
-                xs9 xs9Var2 = (xs9) ((xs9) this.c).d;
-                while (xs9Var2 != null) {
-                    Object obj2 = xs9Var2.c;
+                ys9 ys9Var2 = (ys9) ((ys9) this.c).d;
+                while (ys9Var2 != null) {
+                    Object obj2 = ys9Var2.c;
                     sb2.append(str);
-                    String str3 = (String) xs9Var2.b;
+                    String str3 = (String) ys9Var2.b;
                     if (str3 != null) {
                         sb2.append(str3);
                         sb2.append('=');
@@ -71,7 +71,7 @@ public final class myd {
                     } else {
                         sb2.append(obj2);
                     }
-                    xs9Var2 = (xs9) xs9Var2.d;
+                    ys9Var2 = (ys9) ys9Var2.d;
                     str = ", ";
                 }
                 sb2.append('}');

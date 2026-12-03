@@ -1,3 +1,4 @@
 package defpackage;
-public final class uc0 extends xc0 {
+public interface uc0 {
+    void j(cd0 cd0Var);
 }

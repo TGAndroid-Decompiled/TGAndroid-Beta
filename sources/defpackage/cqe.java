@@ -35,7 +35,7 @@ public abstract class cqe {
         v2f.e("x must be positive and finite", z);
         int exponent = Math.getExponent(d);
         if (Math.getExponent(d) >= -1022) {
-            switch (vr3.a[roundingMode.ordinal()]) {
+            switch (wr3.a[roundingMode.ordinal()]) {
                 case 1:
                     vze.b(b(d));
                     break;
@@ -68,7 +68,7 @@ public abstract class cqe {
                     }
                     break;
                 default:
-                    u95.g();
+                    w95.h();
                     return 0;
             }
             if (z2) {

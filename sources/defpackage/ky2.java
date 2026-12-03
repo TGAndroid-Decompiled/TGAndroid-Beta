@@ -1,13 +1,22 @@
 package defpackage;
-public final class ky2 implements Runnable {
-    public final oy2 a;
 
-    public ky2(oy2 oy2Var) {
-        this.a = oy2Var;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class ky2 extends m8 {
+    public final ly2 o;
+
+    public ky2(ly2 ly2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = ly2Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ky2.run():void");
+    public final void dismiss() {
+        d(true);
+        py2 py2Var = this.o.a;
+        py2Var.k = null;
+        py2Var.K = false;
+        if (py2Var.R) {
+            py2Var.b();
+        }
     }
 }

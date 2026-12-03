@@ -1,98 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.HashSet;
-public final class dhc extends LinearLayout implements otb {
-    public final rtb a;
-    public final ImageView b;
-    public final LinearLayout c;
-    public final TextView d;
-    public final TextView e;
-    public final ImageView f;
-    public boolean h;
-    public boolean n;
-    public int r;
+public final class dhc extends bec {
+    public static final int b = 0;
 
-    public dhc(Context context, rtb rtbVar) {
-        super(context);
-        setOrientation(0);
-        this.a = rtbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        addView(imageView, sye.t(40, 40, 19, 12, 0, 12, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, ol.M(10.0f), 0, ol.M(10.0f));
-        addView(linearLayout, sye.q(0, -2, 1.0f, 23, 0, 0, 32, 0));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = np8.m(linearLayout, textView, sye.t(-1, -2, 7, 0, 0, 0, 0), context);
-        this.e = m;
-        m.setTextSize(1, 13.0f);
-        linearLayout.addView(m, sye.s(-1, -2, 7, 0.0f, 4.33f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.f = imageView2;
-        imageView2.setScaleType(scaleType);
-        addView(imageView2, sye.t(40, 40, 21, 12, 0, 12, 0));
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        float f;
+        ehc ehcVar = (ehc) view;
+        int i = cecVar.k;
+        CharSequence charSequence = cecVar.m;
+        CharSequence charSequence2 = cecVar.n;
+        boolean z2 = cecVar.r;
+        boolean z3 = cecVar.s;
+        int i2 = cecVar.A;
+        TextView textView = ehcVar.e;
+        ehcVar.h = z2;
+        ehcVar.n = z3;
+        ehcVar.b.setImageResource(i);
+        ImageView imageView = ehcVar.f;
+        int i3 = 8;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
+        }
+        ehcVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        if (!TextUtils.isEmpty(charSequence2)) {
+            i3 = 0;
+        }
+        textView.setVisibility(i3);
+        if (TextUtils.isEmpty(charSequence2)) {
+            f = 15.0f;
+        } else {
+            f = 10.0f;
+        }
+        int M = pl.M(f);
+        ehcVar.c.setPadding(0, M, 0, M);
+        ehcVar.updateColors();
     }
 
     @Override
-    public final void updateColors() {
-        int i;
-        int i2;
-        int i3;
-        if (this.n) {
-            i = wtb.q7;
-        } else if (this.h) {
-            i = wtb.n6;
-        } else {
-            i = wtb.G6;
-        }
-        rtb rtbVar = this.a;
-        int v0 = wtb.v0(i, rtbVar);
-        int i4 = this.r;
-        ImageView imageView = this.f;
-        ImageView imageView2 = this.b;
-        if (v0 != i4 || imageView2.getColorFilter() == null || imageView.getColorFilter() == null) {
-            this.r = v0;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            imageView2.setColorFilter(new PorterDuffColorFilter(v0, mode));
-            imageView.setColorFilter(new PorterDuffColorFilter(v0, mode));
-        }
-        if (this.n) {
-            i2 = wtb.p7;
-        } else if (this.h) {
-            i2 = wtb.n6;
-        } else {
-            i2 = wtb.G6;
-        }
-        this.d.setTextColor(wtb.v0(i2, rtbVar));
-        if (this.n) {
-            i3 = wtb.p7;
-        } else if (this.h) {
-            i3 = wtb.n6;
-        } else {
-            i3 = wtb.y6;
-        }
-        this.e.setTextColor(wtb.v0(i3, rtbVar));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ehc(context, stbVar);
     }
 }

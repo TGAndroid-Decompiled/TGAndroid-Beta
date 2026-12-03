@@ -40,10 +40,10 @@ public final class lmf {
         this.b.setResult(bundle);
     }
 
-    public final void c(s40 s40Var) {
+    public final void c(t40 t40Var) {
         if (Log.isLoggable("MessengerIpcClient", 3)) {
             String lmfVar = toString();
-            String obj = s40Var.toString();
+            String obj = t40Var.toString();
             StringBuilder sb = new StringBuilder(lmfVar.length() + 14 + obj.length());
             sb.append("Failing ");
             sb.append(lmfVar);
@@ -51,7 +51,7 @@ public final class lmf {
             sb.append(obj);
             Log.d("MessengerIpcClient", sb.toString());
         }
-        this.b.setException(s40Var);
+        this.b.setException(t40Var);
     }
 
     public final String toString() {

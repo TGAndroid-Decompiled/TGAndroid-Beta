@@ -1,16 +1,24 @@
 package defpackage;
-public final class p80 implements wv7 {
+
+import android.os.Build;
+public final class p80 implements xv7 {
     public static final p80 a = new Object();
-    public static final kd4 b = kd4.c("performance");
-    public static final kd4 c = kd4.c("crashlytics");
-    public static final kd4 d = kd4.c("sessionSamplingRate");
+    public static final ld4 b = ld4.c("appId");
+    public static final ld4 c = ld4.c("deviceModel");
+    public static final ld4 d = ld4.c("sessionSdkVersion");
+    public static final ld4 e = ld4.c("osVersion");
+    public static final ld4 f = ld4.c("logEnvironment");
+    public static final ld4 g = ld4.c("androidAppInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        s83 s83Var = (s83) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, s83Var.a);
-        xv7Var.a(c, s83Var.b);
-        xv7Var.f(d, s83Var.c);
+        fs fsVar = (fs) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, fsVar.a);
+        yv7Var.a(c, Build.MODEL);
+        yv7Var.a(d, "3.0.8");
+        yv7Var.a(e, Build.VERSION.RELEASE);
+        yv7Var.a(f, ci6.LOG_ENVIRONMENT_PROD);
+        yv7Var.a(g, fsVar.b);
     }
 }

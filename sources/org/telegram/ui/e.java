@@ -22,24 +22,24 @@ public final class e extends AnimatorListenerAdapter {
             oVar.i0.i();
             oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
             oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            ex exVar = oVar.L;
-            if (exVar != null) {
-                exVar.z();
+            fx fxVar = oVar.L;
+            if (fxVar != null) {
+                fxVar.z();
             }
-            Object l = ig4.l(1, oVar.e0);
+            Object l = en4.l(1, oVar.e0);
             oVar.Q0.Q(oVar.v0[0].b);
-            yrb yrbVar = oVar.Q0;
-            yrbVar.z0 = oVar.v0[0].d;
-            yrbVar.e(true);
+            zrb zrbVar = oVar.Q0;
+            zrbVar.z0 = oVar.v0[0].d;
+            zrbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (l instanceof lw) {
-                ((lw) l).a();
+            if (l instanceof mw) {
+                ((mw) l).a();
             }
             if (l instanceof TLRPC.WebPage) {
-                i4d.o((TLRPC.WebPage) l);
+                j4d.o((TLRPC.WebPage) l);
             }
         } else {
             oVar.S();

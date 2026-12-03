@@ -1,19 +1,25 @@
 package defpackage;
-public final class yg3 extends RuntimeException {
-    public final transient jz2 a;
 
-    public yg3(jz2 jz2Var) {
-        this.a = jz2Var;
-    }
+import java.util.TreeMap;
+public final class yg3 {
+    public final String a;
+    public final String b;
+    public final long c;
+    public long d = 0;
+    public int e;
+    public final int f;
+    public final int g;
+    public int[] h;
+    public final TreeMap i;
 
-    @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    @Override
-    public final String getLocalizedMessage() {
-        return this.a.toString();
+    public yg3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.e = i;
+        this.f = i2;
+        this.g = i3;
+        this.h = iArr;
+        this.i = treeMap;
     }
 }

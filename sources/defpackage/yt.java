@@ -1,45 +1,35 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.o;
-public final class yt implements RequestDelegate {
+import android.view.View;
+public final class yt implements Runnable {
     public final byte a = 0;
-    public final long b;
-    public final int c;
-    public final zr7 d;
+    public final ow b;
+    public final View c;
 
-    public yt(yg7 yg7Var, long j, int i) {
-        this.d = yg7Var;
-        this.b = j;
-        this.c = i;
+    public yt(ow owVar, View view) {
+        this.b = owVar;
+        this.c = view;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        zr7 zr7Var = this.d;
+        View view = this.c;
+        ow owVar = this.b;
         switch (b) {
             case 0:
-                ol.d3(new tb7((o) zr7Var, tLObject, this.c, this.b, (byte) 2));
+                view.post(new yt(owVar, view));
                 return;
             default:
-                yg7 yg7Var = (yg7) zr7Var;
-                HashMap hashMap = yg7Var.i5;
-                hashMap.remove(this.b + "_" + this.c);
-                if (tL_error == null && tLObject != null) {
-                    yg7Var.X3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                owVar.J.clear();
+                owVar.L.set(null);
+                view.invalidate();
                 return;
         }
     }
 
-    public yt(o oVar, int i, long j) {
-        this.d = oVar;
-        this.c = i;
-        this.b = j;
+    public yt(View view, ow owVar) {
+        this.c = view;
+        this.b = owVar;
     }
 }

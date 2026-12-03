@@ -16,62 +16,62 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Set;
-public final class cdd implements t35, u35 {
-    public final m35 b;
-    public final to c;
-    public final pib d;
+public final class cdd implements v35, w35 {
+    public final o35 b;
+    public final uo c;
+    public final qib d;
     public final int i;
     public final qdd j;
     public boolean k;
-    public final w35 o;
+    public final y35 o;
     public final LinkedList a = new LinkedList();
     public final HashSet e = new HashSet();
     public final HashMap f = new HashMap();
     public final ArrayList l = new ArrayList();
-    public ru2 m = null;
+    public su2 m = null;
     public int n = 0;
 
-    public cdd(w35 w35Var, q35 q35Var) {
-        this.o = w35Var;
-        Looper looper = w35Var.y.getLooper();
-        n17 a = q35Var.a();
-        pqa pqaVar = pqa.a;
-        yf4 yf4Var = new yf4((dt) a.b, null, (String) a.c, (String) a.d, pqaVar);
-        m35 a2 = q35Var.d.a.a(q35Var.a, looper, yf4Var, q35Var.e, this, this);
-        fz fzVar = q35Var.c;
-        if (fzVar != null && (a2 instanceof fh0)) {
-            a2.y = fzVar;
+    public cdd(y35 y35Var, s35 s35Var) {
+        this.o = y35Var;
+        Looper looper = y35Var.y.getLooper();
+        p17 a = s35Var.a();
+        qqa qqaVar = qqa.a;
+        ag4 ag4Var = new ag4((et) a.b, null, (String) a.c, (String) a.d, qqaVar);
+        o35 a2 = s35Var.d.a.a(s35Var.a, looper, ag4Var, s35Var.e, this, this);
+        gz gzVar = s35Var.c;
+        if (gzVar != null && (a2 instanceof gh0)) {
+            a2.y = gzVar;
         } else {
-            String str = q35Var.b;
-            if (str != null && (a2 instanceof fh0)) {
+            String str = s35Var.b;
+            if (str != null && (a2 instanceof gh0)) {
                 a2.x = str;
             }
         }
         this.b = a2;
-        this.c = q35Var.f;
-        this.d = new pib((byte) 9);
-        this.i = q35Var.h;
+        this.c = s35Var.f;
+        this.d = new qib((byte) 9);
+        this.i = s35Var.h;
         if (a2.w()) {
-            Context context = w35Var.e;
-            ke9 ke9Var = w35Var.y;
-            n17 a3 = q35Var.a();
-            this.j = new qdd(context, ke9Var, new yf4((dt) a3.b, null, (String) a3.c, (String) a3.d, pqaVar));
+            Context context = y35Var.e;
+            le9 le9Var = y35Var.y;
+            p17 a3 = s35Var.a();
+            this.j = new qdd(context, le9Var, new ag4((et) a3.b, null, (String) a3.c, (String) a3.d, qqaVar));
             return;
         }
         this.j = null;
     }
 
     public final void a() {
-        m35 m35Var = this.b;
-        w35 w35Var = this.o;
-        u2f.d(w35Var.y);
+        o35 o35Var = this.b;
+        y35 y35Var = this.o;
+        u2f.d(y35Var.y);
         this.m = null;
-        i(ru2.f);
+        i(su2.f);
         if (this.k) {
-            ke9 ke9Var = w35Var.y;
-            to toVar = this.c;
-            ke9Var.removeMessages(11, toVar);
-            w35Var.y.removeMessages(9, toVar);
+            le9 le9Var = y35Var.y;
+            uo uoVar = this.c;
+            le9Var.removeMessages(11, uoVar);
+            y35Var.y.removeMessages(9, uoVar);
             this.k = false;
         }
         Iterator it = this.f.values().iterator();
@@ -81,10 +81,10 @@ public final class cdd implements t35, u35 {
                 it.remove();
             } else {
                 try {
-                    pddVar.e.a.accept(m35Var, new TaskCompletionSource());
+                    pddVar.e.a.accept(o35Var, new TaskCompletionSource());
                 } catch (DeadObjectException unused) {
                     onConnectionSuspended(3);
-                    m35Var.d("DeadObjectException thrown while calling register listener method.");
+                    o35Var.d("DeadObjectException thrown while calling register listener method.");
                 } catch (RemoteException e) {
                     e = e;
                     Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e);
@@ -105,8 +105,8 @@ public final class cdd implements t35, u35 {
         this.m = null;
         this.k = true;
         String str = this.b.f;
-        pib pibVar = this.d;
-        pibVar.getClass();
+        qib qibVar = this.d;
+        qibVar.getClass();
         StringBuilder sb = new StringBuilder("The connection to Google Play services was lost");
         if (i == 1) {
             sb.append(" due to service disconnection.");
@@ -117,14 +117,14 @@ public final class cdd implements t35, u35 {
             sb.append(" Last reason for disconnect: ");
             sb.append(str);
         }
-        pibVar.x(new Status(20, sb.toString(), null, null), true);
-        to toVar = this.c;
-        w35 w35Var = this.o;
-        ke9 ke9Var = w35Var.y;
-        ke9Var.sendMessageDelayed(Message.obtain(ke9Var, 9, toVar), 5000L);
-        ke9 ke9Var2 = w35Var.y;
-        ke9Var2.sendMessageDelayed(Message.obtain(ke9Var2, 11, toVar), 120000L);
-        SparseIntArray sparseIntArray = (SparseIntArray) w35Var.h.b;
+        qibVar.x(new Status(20, sb.toString(), null, null), true);
+        uo uoVar = this.c;
+        y35 y35Var = this.o;
+        le9 le9Var = y35Var.y;
+        le9Var.sendMessageDelayed(Message.obtain(le9Var, 9, uoVar), 5000L);
+        le9 le9Var2 = y35Var.y;
+        le9Var2.sendMessageDelayed(Message.obtain(le9Var2, 11, uoVar), 120000L);
+        SparseIntArray sparseIntArray = (SparseIntArray) y35Var.h.b;
         synchronized (sparseIntArray) {
             sparseIntArray.clear();
         }
@@ -133,8 +133,8 @@ public final class cdd implements t35, u35 {
         }
     }
 
-    public final boolean c(ru2 ru2Var) {
-        synchronized (w35.H) {
+    public final boolean c(su2 su2Var) {
+        synchronized (y35.H) {
             this.o.getClass();
         }
         return false;
@@ -158,30 +158,30 @@ public final class cdd implements t35, u35 {
 
     public final boolean e(fed fedVar) {
         if (!(fedVar instanceof kdd)) {
-            pib pibVar = this.d;
-            m35 m35Var = this.b;
-            fedVar.c(pibVar, m35Var.w());
+            qib qibVar = this.d;
+            o35 o35Var = this.b;
+            fedVar.c(qibVar, o35Var.w());
             try {
                 fedVar.d(this);
                 return true;
             } catch (DeadObjectException unused) {
                 onConnectionSuspended(1);
-                m35Var.d("DeadObjectException thrown while running ApiCallRunner.");
+                o35Var.d("DeadObjectException thrown while running ApiCallRunner.");
                 return true;
             }
         }
         kdd kddVar = (kdd) fedVar;
-        ab4 j = j(kddVar.f(this));
+        bb4 j = j(kddVar.f(this));
         if (j == null) {
-            pib pibVar2 = this.d;
-            m35 m35Var2 = this.b;
-            fedVar.c(pibVar2, m35Var2.w());
+            qib qibVar2 = this.d;
+            o35 o35Var2 = this.b;
+            fedVar.c(qibVar2, o35Var2.w());
             try {
                 fedVar.d(this);
                 return true;
             } catch (DeadObjectException unused2) {
                 onConnectionSuspended(1);
-                m35Var2.d("DeadObjectException thrown while running ApiCallRunner.");
+                o35Var2.d("DeadObjectException thrown while running ApiCallRunner.");
                 return true;
             }
         }
@@ -190,32 +190,32 @@ public final class cdd implements t35, u35 {
         long b = j.b();
         int length = name.length();
         StringBuilder sb = new StringBuilder(length + 53 + String.valueOf(str).length() + 2 + String.valueOf(b).length() + 2);
-        my6.u(sb, name, " could not execute call because it requires feature (", str, ", ");
+        x07.u(sb, name, " could not execute call because it requires feature (", str, ", ");
         sb.append(b);
         sb.append(").");
         Log.w("GoogleApiManager", sb.toString());
-        w35 w35Var = this.o;
-        if (w35Var.E && kddVar.g(this)) {
+        y35 y35Var = this.o;
+        if (y35Var.E && kddVar.g(this)) {
             int h = kddVar.h(this);
             ddd dddVar = new ddd(this.c, j);
             ArrayList arrayList = this.l;
             int indexOf = arrayList.indexOf(dddVar);
             if (indexOf >= 0) {
                 ddd dddVar2 = (ddd) arrayList.get(indexOf);
-                w35Var.y.removeMessages(15, dddVar2);
-                w35Var.y.sendMessageDelayed(Message.obtain(w35Var.y, 15, dddVar2), 5000L);
+                y35Var.y.removeMessages(15, dddVar2);
+                y35Var.y.sendMessageDelayed(Message.obtain(y35Var.y, 15, dddVar2), 5000L);
                 return false;
             }
             arrayList.add(dddVar);
-            w35Var.y.sendMessageDelayed(Message.obtain(w35Var.y, 15, dddVar), 5000L);
-            w35Var.y.sendMessageDelayed(Message.obtain(w35Var.y, 16, dddVar), 120000L);
-            ru2 ru2Var = new ru2(1, 2, null, null, Integer.valueOf(h));
-            if (!c(ru2Var)) {
-                if (w35Var.g(ru2Var, this.i)) {
+            y35Var.y.sendMessageDelayed(Message.obtain(y35Var.y, 15, dddVar), 5000L);
+            y35Var.y.sendMessageDelayed(Message.obtain(y35Var.y, 16, dddVar), 120000L);
+            su2 su2Var = new su2(1, 2, null, null, Integer.valueOf(h));
+            if (!c(su2Var)) {
+                if (y35Var.g(su2Var, this.i)) {
                     String str2 = j.a;
                     long b2 = j.b();
                     StringBuilder sb2 = new StringBuilder(String.valueOf(str2).length() + 55 + String.valueOf(b2).length());
-                    np8.z("Notification displayed for missing feature: ", str2, ", version: ", sb2);
+                    op8.z("Notification displayed for missing feature: ", str2, ", version: ", sb2);
                     sb2.append(b2);
                     Log.w("GoogleApiManager", sb2.toString());
                     return false;
@@ -225,12 +225,12 @@ public final class cdd implements t35, u35 {
             String str3 = j.a;
             long b3 = j.b();
             StringBuilder sb3 = new StringBuilder(String.valueOf(str3).length() + 61 + String.valueOf(b3).length());
-            np8.z("A dialog should be displayed for missing feature: ", str3, ", version: ", sb3);
+            op8.z("A dialog should be displayed for missing feature: ", str3, ", version: ", sb3);
             sb3.append(b3);
             Log.w("GoogleApiManager", sb3.toString());
             return false;
         }
-        kddVar.b(new dgc(j));
+        kddVar.b(new egc(j));
         return true;
     }
 
@@ -261,7 +261,7 @@ public final class cdd implements t35, u35 {
             }
             return;
         }
-        nf6.i("Status XOR exception should be null");
+        pf6.i("Status XOR exception should be null");
     }
 
     public final void g(Status status) {
@@ -270,126 +270,126 @@ public final class cdd implements t35, u35 {
     }
 
     public final void h() {
-        w35 w35Var = this.o;
-        ke9 ke9Var = w35Var.y;
-        to toVar = this.c;
-        ke9Var.removeMessages(12, toVar);
-        ke9 ke9Var2 = w35Var.y;
-        ke9Var2.sendMessageDelayed(ke9Var2.obtainMessage(12, toVar), w35Var.a);
+        y35 y35Var = this.o;
+        le9 le9Var = y35Var.y;
+        uo uoVar = this.c;
+        le9Var.removeMessages(12, uoVar);
+        le9 le9Var2 = y35Var.y;
+        le9Var2.sendMessageDelayed(le9Var2.obtainMessage(12, uoVar), y35Var.a);
     }
 
-    public final void i(ru2 ru2Var) {
+    public final void i(su2 su2Var) {
         HashSet hashSet = this.e;
         Iterator it = hashSet.iterator();
         if (it.hasNext()) {
             if (it.next() == null) {
-                if (p1f.a(ru2Var, ru2.f)) {
-                    m35 m35Var = this.b;
-                    if (!m35Var.q() || m35Var.g == null) {
-                        dl4.i("Failed to connect when checking package");
+                if (p1f.a(su2Var, su2.f)) {
+                    o35 o35Var = this.b;
+                    if (!o35Var.q() || o35Var.g == null) {
+                        el4.i("Failed to connect when checking package");
                         return;
                     }
                 }
                 throw null;
             }
-            qkc.c();
+            rkc.c();
             return;
         }
         hashSet.clear();
     }
 
-    public final ab4 j(ab4[] ab4VarArr) {
-        ab4[] ab4VarArr2;
-        if (ab4VarArr != null && ab4VarArr.length != 0) {
+    public final bb4 j(bb4[] bb4VarArr) {
+        bb4[] bb4VarArr2;
+        if (bb4VarArr != null && bb4VarArr.length != 0) {
             eye eyeVar = this.b.B;
             if (eyeVar == null) {
-                ab4VarArr2 = null;
+                bb4VarArr2 = null;
             } else {
-                ab4VarArr2 = eyeVar.b;
+                bb4VarArr2 = eyeVar.b;
             }
-            if (ab4VarArr2 == null) {
-                ab4VarArr2 = new ab4[0];
+            if (bb4VarArr2 == null) {
+                bb4VarArr2 = new bb4[0];
             }
-            kra kraVar = new kra(ab4VarArr2.length);
-            for (ab4 ab4Var : ab4VarArr2) {
-                kraVar.put(ab4Var.a, Long.valueOf(ab4Var.b()));
+            lra lraVar = new lra(bb4VarArr2.length);
+            for (bb4 bb4Var : bb4VarArr2) {
+                lraVar.put(bb4Var.a, Long.valueOf(bb4Var.b()));
             }
-            for (ab4 ab4Var2 : ab4VarArr) {
-                Long l = (Long) kraVar.get(ab4Var2.a);
-                if (l == null || l.longValue() < ab4Var2.b()) {
-                    return ab4Var2;
+            for (bb4 bb4Var2 : bb4VarArr) {
+                Long l = (Long) lraVar.get(bb4Var2.a);
+                if (l == null || l.longValue() < bb4Var2.b()) {
+                    return bb4Var2;
                 }
             }
         }
         return null;
     }
 
-    public final void k(ru2 ru2Var) {
+    public final void k(su2 su2Var) {
         u2f.d(this.o.y);
-        m35 m35Var = this.b;
-        String name = m35Var.getClass().getName();
-        String valueOf = String.valueOf(ru2Var);
+        o35 o35Var = this.b;
+        String name = o35Var.getClass().getName();
+        String valueOf = String.valueOf(su2Var);
         StringBuilder sb = new StringBuilder(name.length() + 25 + valueOf.length());
         sb.append("onSignInFailed for ");
         sb.append(name);
         sb.append(" with ");
         sb.append(valueOf);
-        m35Var.d(sb.toString());
-        l(ru2Var, null);
+        o35Var.d(sb.toString());
+        l(su2Var, null);
     }
 
-    public final void l(ru2 ru2Var, RuntimeException runtimeException) {
-        nqa nqaVar;
-        w35 w35Var = this.o;
-        u2f.d(w35Var.y);
+    public final void l(su2 su2Var, RuntimeException runtimeException) {
+        oqa oqaVar;
+        y35 y35Var = this.o;
+        u2f.d(y35Var.y);
         qdd qddVar = this.j;
-        if (qddVar != null && (nqaVar = qddVar.j) != null) {
-            nqaVar.c();
+        if (qddVar != null && (oqaVar = qddVar.j) != null) {
+            oqaVar.c();
         }
         u2f.d(this.o.y);
         this.m = null;
-        SparseIntArray sparseIntArray = (SparseIntArray) w35Var.h.b;
+        SparseIntArray sparseIntArray = (SparseIntArray) y35Var.h.b;
         synchronized (sparseIntArray) {
             sparseIntArray.clear();
         }
-        i(ru2Var);
-        if ((this.b instanceof qed) && ru2Var.b != 24) {
-            w35Var.b = true;
-            ke9 ke9Var = w35Var.y;
-            ke9Var.sendMessageDelayed(ke9Var.obtainMessage(19), 300000L);
+        i(su2Var);
+        if ((this.b instanceof qed) && su2Var.b != 24) {
+            y35Var.b = true;
+            le9 le9Var = y35Var.y;
+            le9Var.sendMessageDelayed(le9Var.obtainMessage(19), 300000L);
         }
-        int i = ru2Var.b;
+        int i = su2Var.b;
         if (i == 4) {
-            g(w35.G);
+            g(y35.G);
         } else if (i == 25) {
-            g(w35.d(this.c, ru2Var));
+            g(y35.d(this.c, su2Var));
         } else {
             LinkedList linkedList = this.a;
             if (linkedList.isEmpty()) {
-                this.m = ru2Var;
+                this.m = su2Var;
             } else if (runtimeException != null) {
-                u2f.d(w35Var.y);
+                u2f.d(y35Var.y);
                 f(null, runtimeException, false);
             } else {
-                boolean z = w35Var.E;
-                to toVar = this.c;
+                boolean z = y35Var.E;
+                uo uoVar = this.c;
                 if (z) {
-                    f(w35.d(toVar, ru2Var), null, true);
-                    if (!linkedList.isEmpty() && !c(ru2Var) && !w35Var.g(ru2Var, this.i)) {
-                        if (ru2Var.b == 18) {
+                    f(y35.d(uoVar, su2Var), null, true);
+                    if (!linkedList.isEmpty() && !c(su2Var) && !y35Var.g(su2Var, this.i)) {
+                        if (su2Var.b == 18) {
                             this.k = true;
                         }
                         if (this.k) {
-                            ke9 ke9Var2 = w35Var.y;
-                            ke9Var2.sendMessageDelayed(Message.obtain(ke9Var2, 9, toVar), 5000L);
+                            le9 le9Var2 = y35Var.y;
+                            le9Var2.sendMessageDelayed(Message.obtain(le9Var2, 9, uoVar), 5000L);
                             return;
                         }
-                        g(w35.d(toVar, ru2Var));
+                        g(y35.d(uoVar, su2Var));
                         return;
                     }
                     return;
                 }
-                g(w35.d(toVar, ru2Var));
+                g(y35.d(uoVar, su2Var));
             }
         }
     }
@@ -408,8 +408,8 @@ public final class cdd implements t35, u35 {
             }
         }
         linkedList.add(fedVar);
-        ru2 ru2Var = this.m;
-        if (ru2Var != null && ru2Var.b()) {
+        su2 su2Var = this.m;
+        if (su2Var != null && su2Var.b()) {
             l(this.m, null);
         } else {
             o();
@@ -417,97 +417,97 @@ public final class cdd implements t35, u35 {
     }
 
     public final void n() {
-        w35 w35Var = this.o;
-        u2f.d(w35Var.y);
-        Status status = w35.F;
+        y35 y35Var = this.o;
+        u2f.d(y35Var.y);
+        Status status = y35.F;
         g(status);
         this.d.x(status, false);
-        for (vb6 vb6Var : (vb6[]) this.f.keySet().toArray(new vb6[0])) {
-            m(new aed(vb6Var, new TaskCompletionSource()));
+        for (xb6 xb6Var : (xb6[]) this.f.keySet().toArray(new xb6[0])) {
+            m(new aed(xb6Var, new TaskCompletionSource()));
         }
-        i(new ru2(4, null, null));
+        i(new su2(4, null, null));
         if (this.b.q()) {
-            w35Var.y.post(new opa(new xt8(this, (byte) 28), (byte) 23));
+            y35Var.y.post(new ppa(new yt8(this, (byte) 28), (byte) 23));
         }
     }
 
     public final void o() {
-        w35 w35Var = this.o;
-        u2f.d(w35Var.y);
-        m35 m35Var = this.b;
-        if (!m35Var.q() && !m35Var.r()) {
+        y35 y35Var = this.o;
+        u2f.d(y35Var.y);
+        o35 o35Var = this.b;
+        if (!o35Var.q() && !o35Var.r()) {
             try {
-                int v = w35Var.h.v(w35Var.e, m35Var);
+                int v = y35Var.h.v(y35Var.e, o35Var);
                 if (v != 0) {
-                    ru2 ru2Var = new ru2(v, null, null);
-                    String name = m35Var.getClass().getName();
-                    String ru2Var2 = ru2Var.toString();
-                    StringBuilder sb = new StringBuilder(name.length() + 35 + ru2Var2.length());
+                    su2 su2Var = new su2(v, null, null);
+                    String name = o35Var.getClass().getName();
+                    String su2Var2 = su2Var.toString();
+                    StringBuilder sb = new StringBuilder(name.length() + 35 + su2Var2.length());
                     sb.append("The service for ");
                     sb.append(name);
                     sb.append(" is not available: ");
-                    sb.append(ru2Var2);
+                    sb.append(su2Var2);
                     Log.w("GoogleApiManager", sb.toString());
-                    l(ru2Var, null);
+                    l(su2Var, null);
                     return;
                 }
-                edd eddVar = new edd(w35Var, m35Var, this.c);
-                if (m35Var.w()) {
+                edd eddVar = new edd(y35Var, o35Var, this.c);
+                if (o35Var.w()) {
                     qdd qddVar = this.j;
                     u2f.h(qddVar);
-                    nqa nqaVar = qddVar.j;
-                    if (nqaVar != null) {
-                        nqaVar.c();
+                    oqa oqaVar = qddVar.j;
+                    if (oqaVar != null) {
+                        oqaVar.c();
                     }
-                    yf4 yf4Var = qddVar.i;
-                    yf4Var.h = Integer.valueOf(System.identityHashCode(qddVar));
-                    lv5 lv5Var = qddVar.e;
+                    ag4 ag4Var = qddVar.i;
+                    ag4Var.h = Integer.valueOf(System.identityHashCode(qddVar));
+                    nv5 nv5Var = qddVar.e;
                     Context context = qddVar.c;
-                    ke9 ke9Var = qddVar.d;
-                    qddVar.j = (nqa) lv5Var.a(context, ke9Var.getLooper(), yf4Var, (pqa) yf4Var.f, qddVar, qddVar);
+                    le9 le9Var = qddVar.d;
+                    qddVar.j = (oqa) nv5Var.a(context, le9Var.getLooper(), ag4Var, (qqa) ag4Var.f, qddVar, qddVar);
                     qddVar.k = eddVar;
                     Set set = qddVar.f;
                     if (set != null && !set.isEmpty()) {
-                        nqa nqaVar2 = qddVar.j;
-                        nqaVar2.getClass();
-                        nqaVar2.a(new eh0(nqaVar2));
+                        oqa oqaVar2 = qddVar.j;
+                        oqaVar2.getClass();
+                        oqaVar2.a(new fh0(oqaVar2));
                     } else {
-                        ke9Var.post(new opa(qddVar));
+                        le9Var.post(new ppa(qddVar));
                     }
                 }
                 try {
-                    m35Var.a(eddVar);
+                    o35Var.a(eddVar);
                 } catch (SecurityException e) {
-                    l(new ru2(10, null, null), e);
+                    l(new su2(10, null, null), e);
                 }
             } catch (IllegalStateException e2) {
-                l(new ru2(10, null, null), e2);
+                l(new su2(10, null, null), e2);
             }
         }
     }
 
     @Override
     public final void onConnected(Bundle bundle) {
-        w35 w35Var = this.o;
-        if (Looper.myLooper() == w35Var.y.getLooper()) {
+        y35 y35Var = this.o;
+        if (Looper.myLooper() == y35Var.y.getLooper()) {
             a();
             return;
         }
-        w35Var.y.post(new opa(this, (byte) 22));
+        y35Var.y.post(new ppa(this, (byte) 22));
     }
 
     @Override
-    public final void onConnectionFailed(ru2 ru2Var) {
-        l(ru2Var, null);
+    public final void onConnectionFailed(su2 su2Var) {
+        l(su2Var, null);
     }
 
     @Override
     public final void onConnectionSuspended(int i) {
-        w35 w35Var = this.o;
-        if (Looper.myLooper() == w35Var.y.getLooper()) {
+        y35 y35Var = this.o;
+        if (Looper.myLooper() == y35Var.y.getLooper()) {
             b(i);
             return;
         }
-        w35Var.y.post(new dg0(this, i, (byte) 5));
+        y35Var.y.post(new eg0(this, i, (byte) 5));
     }
 }

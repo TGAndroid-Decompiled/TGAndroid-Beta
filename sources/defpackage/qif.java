@@ -1,7 +1,7 @@
 package defpackage;
 
 import com.google.android.gms.common.api.Status;
-public final class qif implements sj9 {
+public final class qif implements tj9 {
     public final Status a;
     public final cgd b;
 

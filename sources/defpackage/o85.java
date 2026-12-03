@@ -1,23 +1,19 @@
 package defpackage;
 
-import android.util.Base64;
-import org.json.JSONObject;
 import org.telegram.tgnet.tl.TL_wallet;
 public final class o85 {
     public final String a;
-    public final byte[] b;
-    public final byte[] c;
-    public TL_wallet.walletOwnershipProof d;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    public o85(JSONObject jSONObject) {
-        byte[] bArr;
-        this.a = jSONObject.getString("clientId");
-        if (jSONObject.has("challengeAnswer")) {
-            bArr = Base64.decode(jSONObject.getString("challengeAnswer"), 2);
-        } else {
-            bArr = null;
-        }
-        this.b = bArr;
-        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
+    public o85(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

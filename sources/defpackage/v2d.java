@@ -1,59 +1,105 @@
 package defpackage;
 
-import java.util.List;
-public final class v2d implements ea4 {
-    public ga4 a;
-    public u7c b;
-    public byte c;
-    public long d;
-    public t2d e;
-    public int f;
-    public long g;
+import java.math.RoundingMode;
+public final class v2d implements u2d {
+    public final ha4 a;
+    public final v7c b;
+    public final st9 c;
+    public final er4 d;
+    public final int e;
+    public long f;
+    public int g;
+    public long h;
 
-    @Override
-    public final int b(defpackage.fa4 r26, defpackage.t21 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2d.b(fa4, t21):int");
-    }
-
-    @Override
-    public final boolean c(fa4 fa4Var) {
-        return apd.a((bd3) fa4Var);
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        byte b;
-        if (j == 0) {
-            b = 0;
-        } else {
-            b = 4;
+    public v2d(ha4 ha4Var, v7c v7cVar, st9 st9Var, String str, int i) {
+        int i2;
+        this.a = ha4Var;
+        this.b = v7cVar;
+        this.c = st9Var;
+        int i3 = st9Var.a;
+        int i4 = st9Var.b;
+        int i5 = (st9Var.d * i3) / 8;
+        int i6 = st9Var.c;
+        if (i6 == i5) {
+            int i7 = i4 * i5;
+            int i8 = i7 << 3;
+            int max = Math.max(i5, i7 / 10);
+            this.e = max;
+            dr4 dr4Var = new dr4();
+            dr4Var.r = jk7.n("audio/wav");
+            dr4Var.s = jk7.n(str);
+            dr4Var.i = i8;
+            dr4Var.j = i8;
+            dr4Var.t = max;
+            dr4Var.M = i3;
+            int i9 = st9Var.e;
+            if (i9 == 0) {
+                i2 = -1;
+            } else {
+                i2 = i9 << 2;
+            }
+            dr4Var.N = i2;
+            dr4Var.O = i4;
+            dr4Var.P = i;
+            this.d = new er4(dr4Var);
+            return;
         }
-        this.c = b;
-        t2d t2dVar = this.e;
-        if (t2dVar != null) {
-            t2dVar.b(j2);
+        throw g38.a("Expected block size: " + i5 + "; got: " + i6, null);
+    }
+
+    @Override
+    public final boolean a(cd3 cd3Var, long j) {
+        int i;
+        int i2;
+        int i3;
+        long j2 = j;
+        while (true) {
+            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
+                break;
+            }
+            int f = this.b.f(cd3Var, (int) Math.min(i3 - i2, j2), true);
+            if (f == -1) {
+                j2 = 0;
+            } else {
+                this.g += f;
+                j2 -= f;
+            }
         }
+        st9 st9Var = this.c;
+        int i4 = st9Var.c;
+        int i5 = this.g / i4;
+        if (i5 > 0) {
+            long j3 = this.f;
+            long j4 = this.h;
+            long j5 = st9Var.b;
+            String str = hic.a;
+            int i6 = i5 * i4;
+            int i7 = this.g - i6;
+            this.b.a(j3 + hic.b0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
+            this.h += i5;
+            this.g = i7;
+        }
+        if (i <= 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final List e() {
-        gs5 gs5Var = is5.b;
-        return se9.e;
+    public final void b(long j) {
+        this.f = j;
+        this.g = 0;
+        this.h = 0L;
     }
 
     @Override
-    public final void f(ga4 ga4Var) {
-        this.a = ga4Var;
-        this.b = ga4Var.e0(0, 1);
-        ga4Var.B();
-    }
-
-    @Override
-    public final ea4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public final void c(int i, long j) {
+        y2d y2dVar = new y2d(this.c, 1, i, j);
+        this.a.m0(y2dVar);
+        er4 er4Var = this.d;
+        v7c v7cVar = this.b;
+        v7cVar.g(er4Var);
+        v7cVar.d(y2dVar.e);
     }
 }

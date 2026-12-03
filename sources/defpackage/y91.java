@@ -1,47 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class y91 extends FragmentContextView {
-    public final byte X0 = 0;
-    public final e Y0;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class y91 extends fd9 {
+    public boolean a;
+    public final ja1 b;
 
-    public y91(q5c q5cVar, Context context, q5c q5cVar2) {
-        super(context, q5cVar2, null, false, null);
-        this.Y0 = q5cVar;
+    public y91(ja1 ja1Var) {
+        this.b = ja1Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.X0;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int abs;
+        ja1 ja1Var = this.b;
+        ArrayList arrayList = ja1Var.x;
+        int K0 = ja1Var.b.K0();
         boolean z = false;
-        e eVar = this.Y0;
-        switch (b) {
-            case 0:
-                ia1 ia1Var = (ia1) eVar;
-                ul3 ul3Var = ia1Var.I;
-                FrameLayout frameLayout = ia1Var.J;
-                if (i == 0) {
-                    z = true;
-                }
-                ul3Var.j(frameLayout, z, true);
-                return;
-            default:
-                q5c q5cVar = (q5c) eVar;
-                ul3 ul3Var2 = q5cVar.V0;
-                FrameLayout frameLayout2 = q5cVar.G0;
-                if (i == 0) {
-                    z = true;
-                }
-                ul3Var2.j(frameLayout2, z, true);
-                return;
+        if (K0 == -1) {
+            abs = 0;
+        } else {
+            abs = Math.abs(ja1Var.b.M0() - K0) + 1;
         }
-    }
-
-    public y91(ia1 ia1Var, Context context, ia1 ia1Var2, w91 w91Var, rtb rtbVar) {
-        super(context, ia1Var2, w91Var, false, rtbVar);
-        this.Y0 = ia1Var;
+        if (abs > 0) {
+            int size = ja1Var.c.g3.E.size();
+            if (!ja1Var.F && !ja1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
+                pl.e3(new y31(this, (ga1) a10.g(1, arrayList), (byte) 6));
+            }
+        }
+        if (i2 != 0 && this.a) {
+            ss4 ss4Var = ja1Var.f;
+            if (i2 < 0) {
+                z = true;
+            }
+            ss4Var.e(z, true);
+        }
+        this.a = true;
     }
 }

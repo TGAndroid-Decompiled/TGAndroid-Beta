@@ -2,19 +2,25 @@ package defpackage;
 
 import android.app.Activity;
 import android.view.accessibility.AccessibilityNodeInfo;
-public final class l20 extends n79 {
-    public final f30 E;
+public final class l20 extends o79 {
+    public final k20 E;
+    public final k20 F;
+    public long G;
+    public final float H;
+    public final g30 I;
     public float r;
     public float s;
-    public boolean w;
-    public final p1 x;
-    public final float y;
+    public int w;
+    public long x;
+    public long y;
 
-    public l20(f30 f30Var, Activity activity, float f) {
+    public l20(g30 g30Var, Activity activity, float f) {
         super(activity);
-        this.E = f30Var;
-        this.y = f;
-        this.x = new p1(this, (byte) 4);
+        this.I = g30Var;
+        this.H = f;
+        this.w = 0;
+        this.E = new k20(this, (byte) 0);
+        this.F = new k20(this, (byte) 1);
     }
 
     @Override
@@ -24,7 +30,7 @@ public final class l20 extends n79 {
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r10) {
+    public final boolean onTouchEvent(android.view.MotionEvent r12) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.l20.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

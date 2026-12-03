@@ -43,13 +43,13 @@ public final class yaf {
             this.a = i5 + 1;
             return;
         }
-        g7d.b();
+        h7d.b();
     }
 
-    public final void c(xc9 xc9Var) {
+    public final void c(yc9 yc9Var) {
         if (this.a != 0) {
-            xc9Var.getClass();
-            sue sueVar = (sue) xc9Var.b;
+            yc9Var.getClass();
+            sue sueVar = (sue) yc9Var.b;
             for (int i = 0; i < this.a; i++) {
                 int i2 = this.b[i];
                 Object obj = this.c[i];
@@ -64,16 +64,16 @@ public final class yaf {
                                     sueVar.c(i3, 5);
                                     sueVar.l(intValue);
                                 } else {
-                                    jnb.h(new IOException("Protocol message tag had invalid wire type."));
+                                    knb.h(new IOException("Protocol message tag had invalid wire type."));
                                     return;
                                 }
                             } else {
                                 sueVar.c(i3, 3);
-                                ((yaf) obj).c(xc9Var);
+                                ((yaf) obj).c(yc9Var);
                                 sueVar.c(i3, 4);
                             }
                         } else {
-                            xc9Var.s(i3, (zte) obj);
+                            yc9Var.s(i3, (zte) obj);
                         }
                     } else {
                         long longValue = ((Long) obj).longValue();
@@ -108,7 +108,7 @@ public final class yaf {
                                 ((Integer) this.c[i3]).getClass();
                                 n = sue.v(i5);
                             } else {
-                                bqa.k(new IOException("Protocol message tag had invalid wire type."));
+                                cqa.k(new IOException("Protocol message tag had invalid wire type."));
                                 return 0;
                             }
                         } else {

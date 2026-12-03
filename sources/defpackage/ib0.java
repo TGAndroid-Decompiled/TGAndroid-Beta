@@ -1,34 +1,37 @@
 package defpackage;
+public final class ib0 extends ks9 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final long f;
 
-import java.util.HashMap;
-public final class ib0 {
-    public final el2 a;
-    public final HashMap b;
-
-    public ib0(el2 el2Var, HashMap hashMap) {
-        this.a = el2Var;
-        this.b = hashMap;
-    }
-
-    public final long a(vr8 vr8Var, long j, int i) {
-        long j2;
-        long e = j - this.a.e();
-        jb0 jb0Var = (jb0) this.b.get(vr8Var);
-        long j3 = jb0Var.a;
-        int i2 = i - 1;
-        if (j3 > 1) {
-            j2 = j3;
-        } else {
-            j2 = 2;
+    public ib0(String str, String str2, String str3, String str4, long j) {
+        if (str != null) {
+            this.b = str;
+            if (str2 != null) {
+                this.c = str2;
+                this.d = str3;
+                if (str4 != null) {
+                    this.e = str4;
+                    this.f = j;
+                    return;
+                }
+                h7d.j("Null variantId");
+                throw null;
+            }
+            h7d.j("Null parameterKey");
+            throw null;
         }
-        return Math.min(Math.max((long) (Math.pow(3.0d, i2) * j3 * Math.max(1.0d, 9.210340371976184d / Math.log(j2 * i2))), e), jb0Var.b);
+        h7d.j("Null rolloutId");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof ib0) {
-                ib0 ib0Var = (ib0) obj;
-                if (this.a.equals(ib0Var.a) && this.b.equals(ib0Var.b)) {
+            if (obj instanceof ks9) {
+                ib0 ib0Var = (ib0) ((ks9) obj);
+                if (this.b.equals(ib0Var.b) && this.c.equals(ib0Var.c) && this.d.equals(ib0Var.d) && this.e.equals(ib0Var.e) && this.f == ib0Var.f) {
                     return true;
                 }
                 return false;
@@ -39,10 +42,20 @@ public final class ib0 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.f;
+        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        sb.append(this.b);
+        sb.append(", parameterKey=");
+        sb.append(this.c);
+        sb.append(", parameterValue=");
+        sb.append(this.d);
+        sb.append(", variantId=");
+        sb.append(this.e);
+        sb.append(", templateVersion=");
+        return x07.p(sb, this.f, "}");
     }
 }

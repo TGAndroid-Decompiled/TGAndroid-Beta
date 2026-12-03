@@ -1,19 +1,6 @@
 package defpackage;
-public final class dr extends hf9 {
-    public final er f;
+public interface dr {
+    void c(int i);
 
-    public dr(er erVar) {
-        super(erVar, (byte) 5);
-        this.f = erVar;
-    }
-
-    @Override
-    public final void c(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
-    }
-
-    @Override
-    public final void e(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
-    }
+    void e(int i);
 }

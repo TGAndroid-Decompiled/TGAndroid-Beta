@@ -4,17 +4,17 @@ import android.content.Context;
 import java.util.ArrayList;
 import java.util.List;
 public class ChromecastOptionsProvider {
-    public static final le1 a;
+    public static final me1 a;
 
     static {
         ArrayList arrayList = new ArrayList();
-        b66 b66Var = new b66();
+        d66 d66Var = new d66();
         ArrayList arrayList2 = new ArrayList();
-        je1 je1Var = le1.J;
-        if (je1Var != null) {
-            a = new le1("CC1AD845", arrayList, false, b66Var, true, je1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, le1.H, le1.I);
+        ke1 ke1Var = me1.J;
+        if (ke1Var != null) {
+            a = new me1("CC1AD845", arrayList, false, d66Var, true, ke1Var, true, 0.05000000074505806d, false, false, false, arrayList2, true, false, me1.H, me1.I);
         } else {
-            g7d.j("use Optional.orNull() instead of Optional.or(null)");
+            h7d.j("use Optional.orNull() instead of Optional.or(null)");
         }
     }
 
@@ -22,7 +22,7 @@ public class ChromecastOptionsProvider {
         return null;
     }
 
-    public le1 getCastOptions(Context context) {
+    public me1 getCastOptions(Context context) {
         return a;
     }
 }

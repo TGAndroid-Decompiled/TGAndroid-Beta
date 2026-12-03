@@ -1,50 +1,164 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class ef1 implements dkb {
-    public final List a;
+import java.util.ArrayDeque;
+public abstract class ef1 implements fkb {
+    public final ArrayDeque a = new ArrayDeque();
+    public final ArrayDeque b;
+    public final ArrayDeque c;
+    public cf1 d;
+    public long e;
+    public long f;
+    public long g;
 
-    public ef1(ArrayList arrayList) {
-        this.a = DesugarCollections.unmodifiableList(arrayList);
-    }
-
-    @Override
-    public final int a(long j) {
-        if (j < 0) {
-            return 0;
+    public ef1() {
+        for (int i = 0; i < 10; i++) {
+            this.a.add(new kkb());
         }
-        return -1;
+        this.b = new ArrayDeque();
+        for (int i2 = 0; i2 < 2; i2++) {
+            ArrayDeque arrayDeque = this.b;
+            se1 se1Var = new se1(this, (byte) 1);
+            ?? obj = new Object();
+            obj.c = se1Var;
+            arrayDeque.add(obj);
+        }
+        this.c = new ArrayDeque();
+        this.g = -9223372036854775807L;
     }
 
     @Override
-    public final long d(int i) {
+    public final void a(long j) {
+        this.g = j;
+    }
+
+    @Override
+    public final void b(long j) {
+        this.e = j;
+    }
+
+    @Override
+    public final Object d() {
         boolean z;
-        if (i == 0) {
+        if (this.d == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        v2f.p(z);
+        ArrayDeque arrayDeque = this.a;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        cf1 cf1Var = (cf1) arrayDeque.pollFirst();
+        this.d = cf1Var;
+        return cf1Var;
+    }
+
+    @Override
+    public final void e(Object obj) {
+        boolean z;
+        kkb kkbVar = (kkb) obj;
+        if (kkbVar == this.d) {
             z = true;
         } else {
             z = false;
         }
         v2f.f(z);
-        return 0L;
-    }
-
-    @Override
-    public final List f(long j) {
-        if (j >= 0) {
-            return this.a;
+        cf1 cf1Var = (cf1) kkbVar;
+        if (!cf1Var.isEndOfStream()) {
+            long j = cf1Var.e;
+            if (j != Long.MIN_VALUE) {
+                long j2 = this.g;
+                if (j2 != -9223372036854775807L && j < j2) {
+                    cf1Var.clear();
+                    this.a.add(cf1Var);
+                    this.d = null;
+                }
+            }
         }
-        return Collections.EMPTY_LIST;
+        long j3 = this.f;
+        this.f = 1 + j3;
+        cf1Var.s = j3;
+        this.c.add(cf1Var);
+        this.d = null;
     }
+
+    public abstract ff1 f();
 
     @Override
-    public final int g() {
-        return 1;
+    public void flush() {
+        ArrayDeque arrayDeque;
+        this.f = 0L;
+        this.e = 0L;
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            boolean isEmpty = arrayDeque2.isEmpty();
+            arrayDeque = this.a;
+            if (isEmpty) {
+                break;
+            }
+            cf1 cf1Var = (cf1) arrayDeque2.poll();
+            String str = hic.a;
+            cf1Var.clear();
+            arrayDeque.add(cf1Var);
+        }
+        cf1 cf1Var2 = this.d;
+        if (cf1Var2 != null) {
+            cf1Var2.clear();
+            arrayDeque.add(cf1Var2);
+            this.d = null;
+        }
     }
 
-    public ef1(List list) {
-        this.a = list;
+    public abstract void g(cf1 cf1Var);
+
+    @Override
+    public lkb c() {
+        ArrayDeque arrayDeque = this.b;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            if (!arrayDeque2.isEmpty()) {
+                String str = hic.a;
+                if (((cf1) arrayDeque2.peek()).e <= this.e) {
+                    cf1 cf1Var = (cf1) arrayDeque2.poll();
+                    boolean isEndOfStream = cf1Var.isEndOfStream();
+                    ArrayDeque arrayDeque3 = this.a;
+                    if (isEndOfStream) {
+                        lkb lkbVar = (lkb) arrayDeque.pollFirst();
+                        lkbVar.addFlag(4);
+                        cf1Var.clear();
+                        arrayDeque3.add(cf1Var);
+                        return lkbVar;
+                    }
+                    g(cf1Var);
+                    if (i()) {
+                        ff1 f = f();
+                        lkb lkbVar2 = (lkb) arrayDeque.pollFirst();
+                        long j = cf1Var.e;
+                        lkbVar2.timeUs = j;
+                        lkbVar2.a = f;
+                        lkbVar2.b = j;
+                        cf1Var.clear();
+                        arrayDeque3.add(cf1Var);
+                        return lkbVar2;
+                    }
+                    cf1Var.clear();
+                    arrayDeque3.add(cf1Var);
+                } else {
+                    return null;
+                }
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public abstract boolean i();
+
+    @Override
+    public void release() {
     }
 }

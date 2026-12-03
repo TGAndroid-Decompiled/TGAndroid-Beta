@@ -3,19 +3,19 @@ package defpackage;
 import android.os.Looper;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.locks.ReentrantLock;
-public final class mcd implements dh0 {
+public final class mcd implements eh0 {
     public final WeakReference a;
-    public final mo b;
+    public final no b;
     public final boolean c;
 
-    public mcd(rcd rcdVar, mo moVar, boolean z) {
+    public mcd(rcd rcdVar, no noVar, boolean z) {
         this.a = new WeakReference(rcdVar);
-        this.b = moVar;
+        this.b = noVar;
         this.c = z;
     }
 
     @Override
-    public final void a(ru2 ru2Var) {
+    public final void a(su2 su2Var) {
         boolean z;
         rcd rcdVar = (rcd) this.a.get();
         if (rcdVar == null) {
@@ -31,8 +31,8 @@ public final class mcd implements dh0 {
         reentrantLock.lock();
         try {
             if (rcdVar.i(0)) {
-                if (!ru2Var.c()) {
-                    rcdVar.e(ru2Var, this.b, this.c);
+                if (!su2Var.c()) {
+                    rcdVar.e(su2Var, this.b, this.c);
                 }
                 if (rcdVar.j()) {
                     rcdVar.b();

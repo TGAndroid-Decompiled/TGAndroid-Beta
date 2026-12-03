@@ -1,20 +1,15 @@
 package defpackage;
-public final class lp4 extends xy2 {
-    public Object a;
-    public int b;
-    public final m17 c;
-    public m17 d;
-    public fp4 e;
+public final class lp4 implements gp4 {
+    public final rfd a;
+    public final x93 b;
 
-    public lp4(m17 m17Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = m17Var;
+    public lp4(rfd rfdVar, x93 x93Var) {
+        this.a = rfdVar;
+        this.b = x93Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+    public final java.lang.Object k(defpackage.hp4 r9, defpackage.xy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lp4.k(hp4, xy2):java.lang.Object");
     }
 }

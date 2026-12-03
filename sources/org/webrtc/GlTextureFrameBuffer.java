@@ -18,7 +18,7 @@ public class GlTextureFrameBuffer {
                 this.height = 0;
                 return;
             default:
-                nf6.i(cn9.k(i, "Invalid pixel format: "));
+                pf6.i(ep9.j(i, "Invalid pixel format: "));
                 throw null;
         }
     }
@@ -76,10 +76,10 @@ public class GlTextureFrameBuffer {
                 GLES20.glBindFramebuffer(36160, 0);
                 return;
             } else {
-                jnb.g(cn9.k(glCheckFramebufferStatus, "Framebuffer not complete, status: "));
+                knb.g(ep9.j(glCheckFramebufferStatus, "Framebuffer not complete, status: "));
                 return;
             }
         }
-        nf6.i(z00.h(i, i2, "Invalid size: ", "x"));
+        pf6.i(a10.h(i, i2, "Invalid size: ", "x"));
     }
 }

@@ -1,22 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.LatLngBounds;
-public final class e45 implements on5 {
-    public LatLngBounds a;
+import com.google.android.gms.location.LocationRequest;
+public final class e45 implements mn5 {
+    public LocationRequest a;
 
-    public final un5 a() {
-        LatLngBounds latLngBounds = this.a;
-        LatLng latLng = latLngBounds.a;
-        double d = latLng.a;
-        LatLng latLng2 = latLngBounds.b;
-        double d2 = (d + latLng2.a) / 2.0d;
-        double d3 = latLng2.b;
-        double d4 = latLng.b;
-        if (d4 > d3) {
-            d3 += 360.0d;
+    public final void a() {
+        this.a.c = 1000L;
+    }
+
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
-        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
-        return new un5(latLng3.a, latLng3.b);
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

@@ -1,37 +1,38 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.List;
-public final class kk5 extends th0 {
-    public int h;
+import java.util.Arrays;
+public final class kk5 extends hj2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
     @Override
-    public final void b(long j, long j2, long j3, List list, eq6[] eq6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!a(this.h, elapsedRealtime)) {
-            return;
-        }
-        for (int i = this.b - 1; i >= 0; i--) {
-            if (!a(i, elapsedRealtime)) {
-                this.h = i;
-                return;
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + 16384) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, 16384);
+                if (i != -1) {
+                    i2 += i;
+                }
             }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            boe.a(this.r);
         }
-        jnb.c();
     }
 
     @Override
-    public final int d() {
-        return this.h;
-    }
-
-    @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
+    public final void e() {
+        this.w = true;
     }
 }

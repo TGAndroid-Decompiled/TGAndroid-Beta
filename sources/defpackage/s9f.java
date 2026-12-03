@@ -31,7 +31,7 @@ public abstract class s9f {
         try {
             bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
         } catch (Throwable th) {
-            ue4.g(th, true);
+            ve4.g(th, true);
         }
         if (bitmap == null) {
             a2.delete();
@@ -40,9 +40,9 @@ public abstract class s9f {
     }
 
     public static String c(long j) {
-        StringBuilder o = np8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = z1d.a;
-        Point point = ol.q;
+        StringBuilder o = op8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = a2d.a;
+        Point point = pl.q;
         o.append(Math.min(1440, Math.min(point.x, point.y)));
         return o.toString();
     }
@@ -52,7 +52,7 @@ public abstract class s9f {
         if (bitmap != null && !bitmap.isRecycled()) {
             File a2 = a(str);
             File parentFile = a2.getParentFile();
-            StringBuilder l = z00.l(str, ".");
+            StringBuilder l = a10.l(str, ".");
             l.append(Thread.currentThread().getId());
             l.append(".tmp");
             File file = new File(parentFile, l.toString());

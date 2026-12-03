@@ -18,7 +18,7 @@ public abstract class ywb {
     public static final int[] g = new int[1];
 
     public static void a(Context context, View view) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(f79.j);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(g79.j);
         try {
             if (!obtainStyledAttributes.hasValue(117)) {
                 Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
@@ -42,7 +42,7 @@ public abstract class ywb {
         context.getTheme().resolveAttribute(16842803, typedValue, true);
         float f2 = typedValue.getFloat();
         int c2 = c(context, i);
-        return lo2.o(c2, Math.round(Color.alpha(c2) * f2));
+        return mo2.o(c2, Math.round(Color.alpha(c2) * f2));
     }
 
     public static int c(Context context, int i) {
@@ -63,7 +63,7 @@ public abstract class ywb {
         iArr[0] = i;
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
         try {
-            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = ds.e(context, resourceId)) == null) {
+            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = es.e(context, resourceId)) == null) {
                 colorStateList = obtainStyledAttributes.getColorStateList(0);
             }
             return colorStateList;

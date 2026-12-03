@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.view.View;
+import java.io.Serializable;
 public interface oic {
-    Boolean e(bec becVar, View view, Integer num, Float f, Float f2);
+    void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
 }

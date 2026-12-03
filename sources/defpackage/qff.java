@@ -7,7 +7,7 @@ public abstract class qff {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                g7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                h7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
                 return;
             }
             a = mhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
@@ -41,7 +41,7 @@ public abstract class qff {
         if (i2 >= 0) {
             return mhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        g7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        h7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
         return null;
     }
 }

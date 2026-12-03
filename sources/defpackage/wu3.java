@@ -2,5 +2,7 @@ package defpackage;
 
 import android.content.Context;
 public interface wu3 {
-    od0 a(Context context, String str, vu3 vu3Var);
+    int a(Context context, String str, boolean z);
+
+    int b(Context context, String str);
 }

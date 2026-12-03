@@ -1,41 +1,99 @@
 package defpackage;
-
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
 public abstract class rdc {
-    public static final o8f a;
-    public static final jm6 b;
+    public static final ju5 a = new ju5("UNDEFINED");
+    public static final ju5 b = new ju5("REUSABLE_CLAIMED");
 
-    static {
-        c8f.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new o8f();
-        } else if (i >= 28) {
-            a = new udc();
-        } else if (i >= 26) {
-            a = new udc();
-        } else {
-            if (i >= 24) {
-                if (tdc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+    public static void a(int i, Object obj) {
+        if (obj != null && !b(i, obj)) {
+            ClassCastException classCastException = new ClassCastException(en4.x(obj.getClass().getName(), " cannot be cast to ", ep9.j(i, "kotlin.jvm.functions.Function")));
+            qv5.d(classCastException, rdc.class.getName());
+            throw classCastException;
+        }
+    }
+
+    public static boolean b(int i, Object obj) {
+        int i2;
+        if (obj instanceof cv4) {
+            if (obj instanceof lv4) {
+                i2 = ((lv4) obj).getArity();
+            } else if (obj instanceof lu4) {
+                i2 = 0;
+            } else if (obj instanceof nu4) {
+                i2 = 1;
+            } else if (obj instanceof bv4) {
+                i2 = 2;
+            } else if (obj instanceof dv4) {
+                i2 = 3;
+            } else {
+                i2 = -1;
+            }
+            if (i2 == i) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static final void c(xy2 xy2Var, Object obj) {
+        Object pr2Var;
+        yec yecVar;
+        if (xy2Var instanceof ar3) {
+            ar3 ar3Var = (ar3) xy2Var;
+            nz2 nz2Var = ar3Var.d;
+            yy2 yy2Var = ar3Var.e;
+            Throwable a2 = sj9.a(obj);
+            if (a2 == null) {
+                pr2Var = obj;
+            } else {
+                pr2Var = new pr2(a2, false);
+            }
+            if (nz2Var.d(yy2Var.getContext())) {
+                ar3Var.f = pr2Var;
+                ar3Var.c = 1;
+                nz2Var.c(yy2Var.getContext(), ar3Var);
+                return;
+            }
+            b74 a3 = zwb.a();
+            if (a3.c >= 4294967296L) {
+                ar3Var.f = pr2Var;
+                ar3Var.c = 1;
+                xs xsVar = a3.e;
+                if (xsVar == null) {
+                    xsVar = new xs();
+                    a3.e = xsVar;
+                }
+                xsVar.addLast(ar3Var);
+                return;
+            }
+            a3.g(true);
+            try {
+                cz5 cz5Var = (cz5) yy2Var.getContext().get(lj5.c);
+                if (cz5Var != null && !cz5Var.isActive()) {
+                    ar3Var.resumeWith(j4f.a(cz5Var.getCancellationException()));
                 } else {
-                    a = new o8f();
+                    Object obj2 = ar3Var.h;
+                    kz2 context = yy2Var.getContext();
+                    Object c = wod.c(context, obj2);
+                    if (c != wod.a) {
+                        yecVar = oke.c(yy2Var, context, c);
+                    } else {
+                        yecVar = null;
+                    }
+                    yy2Var.resumeWith(obj);
+                    if (yecVar == null || yecVar.S()) {
+                        wod.a(context, c);
+                    }
+                }
+                do {
+                } while (a3.i());
+            } finally {
+                try {
+                    return;
+                } finally {
                 }
             }
-            a = new o8f();
+            return;
         }
-        b = new jm6(16);
-        Trace.endSection();
-    }
-
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.tq4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.uq r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rdc.a(android.content.Context, tq4, android.content.res.Resources, int, java.lang.String, int, int, uq):android.graphics.Typeface");
-    }
-
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+        xy2Var.resumeWith(obj);
     }
 }

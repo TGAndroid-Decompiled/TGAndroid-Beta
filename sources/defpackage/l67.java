@@ -1,53 +1,22 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-public interface l67 {
-    boolean a();
+import android.view.MenuItem;
+public final class l67 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final m67 b;
 
-    void b(jra jraVar, r7 r7Var);
+    public l67(m67 m67Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = m67Var;
+        this.a = onActionExpandListener;
+    }
 
-    boolean c(r7 r7Var, RectF rectF);
+    @Override
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
 
-    boolean d();
-
-    boolean e(r7 r7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    yl0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    yl0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    rtb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    View getMenuView();
-
-    jra getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(r7 r7Var);
-
-    gm0 k(jra jraVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+    @Override
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
+    }
 }

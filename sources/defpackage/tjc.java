@@ -1,8 +1,4 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
-public abstract class tjc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+public abstract class tjc extends lj9 {
+    public static final int a = 0;
 }

@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class wld {
-    public static final jj5 a = new jj5((byte) 18);
+    public static final lj5 a = new lj5((byte) 18);
 
-    public static final void a(l06 l06Var, aea aeaVar) {
-        aeaVar.getClass();
-        ov5.a(aeaVar.e(), pjb.b);
+    public static final void a(n06 n06Var, bea beaVar) {
+        beaVar.getClass();
+        qv5.a(beaVar.e(), qjb.b);
     }
 }

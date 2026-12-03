@@ -1,43 +1,66 @@
 package defpackage;
 
-import android.widget.FrameLayout;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 public final class a20 implements Runnable {
     public final byte a;
-    public final f30 b;
-    public final by5 c;
+    public final dy5 b;
+    public final dy5 c;
 
-    public a20(f30 f30Var, by5 by5Var, byte b) {
+    public a20(dy5 dy5Var, dy5 dy5Var2, byte b) {
         this.a = b;
-        this.b = f30Var;
-        this.c = by5Var;
+        this.b = dy5Var;
+        this.c = dy5Var2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        by5 by5Var = this.c;
-        f30 f30Var = this.b;
+        dy5 dy5Var = this.c;
+        dy5 dy5Var2 = this.b;
         switch (b) {
             case 0:
-                by5Var.v();
-                f30Var.E0(1);
+                dy5Var2.N(dy5Var);
                 return;
             case 1:
-                by5Var.v();
-                f30Var.E0(2);
+                dy5Var2.N(dy5Var);
                 return;
             case 2:
-                by5Var.v();
-                f30Var.E0(4);
+                dy5Var2.N(dy5Var);
                 return;
             case 3:
-                by5Var.v();
-                f30Var.E0(7);
+                dy5Var2.N(dy5Var);
+                return;
+            case 4:
+                dy5Var2.N(dy5Var);
+                return;
+            case 5:
+                dy5Var2.N(dy5Var);
+                return;
+            case 6:
+                dy5Var2.N(dy5Var);
+                return;
+            case 7:
+                dy5Var2.N(dy5Var);
+                return;
+            case 8:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                dy5Var2.N(dy5Var);
+                return;
+            case 9:
+                dy5Var2.N(dy5Var);
+                return;
+            case 10:
+                dy5Var2.N(dy5Var);
+                return;
+            case 11:
+                dy5Var2.N(dy5Var);
+                return;
+            case 12:
+                dy5Var2.N(dy5Var);
                 return;
             default:
-                f30Var.J0(true);
-                wt2.v(null, 2131753897, new b41((FrameLayout) f30Var.b, f30Var.H0), 2131624187, 36);
-                by5Var.v();
+                dy5Var2.N(dy5Var);
                 return;
         }
     }

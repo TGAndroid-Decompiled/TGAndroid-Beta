@@ -1,19 +1,16 @@
 package defpackage;
 public final class q01 {
-    public final r01 a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public j01 e;
-    public j01 f;
-    public int g;
-    public long h;
-    public boolean i;
+    public long a;
+    public long b;
+    public int c;
+    public int d;
+    public Object e;
 
-    public q01(r01 r01Var, String str, int i, int i2) {
-        this.a = r01Var;
-        this.b = str;
+    public q01(s01 s01Var, long j, int i) {
+        this.a = s01Var.a;
+        this.b = j;
         this.c = i;
-        this.d = i2;
+        this.d = s01Var.e;
+        this.e = s01Var;
     }
 }

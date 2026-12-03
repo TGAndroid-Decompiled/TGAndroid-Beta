@@ -8,26 +8,26 @@ import android.util.Log;
 import android.util.TypedValue;
 import org.xmlpull.v1.XmlPullParser;
 public abstract class k8f {
-    public static wp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        wp wpVar;
+    public static xp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        xp xpVar;
         if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
             TypedValue typedValue = new TypedValue();
             typedArray.getValue(i, typedValue);
             int i2 = typedValue.type;
             if (i2 >= 28 && i2 <= 31) {
-                return new wp((Object) null, (Object) null, typedValue.data, (byte) 3);
+                return new xp((Object) null, (Object) null, typedValue.data, (byte) 3);
             }
             try {
-                wpVar = wp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+                xpVar = xp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
             } catch (Exception e) {
                 Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                wpVar = null;
+                xpVar = null;
             }
-            if (wpVar != null) {
-                return wpVar;
+            if (xpVar != null) {
+                return xpVar;
             }
         }
-        return new wp((Object) null, (Object) null, 0, (byte) 3);
+        return new xp((Object) null, (Object) null, 0, (byte) 3);
     }
 
     public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {

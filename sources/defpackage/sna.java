@@ -1,7 +1,8 @@
 package defpackage;
-public final class sna {
-    public String a;
-    public int b;
-    public int c;
-    public int d;
+public interface sna {
+    void I();
+
+    a8 J(String str);
+
+    a8 X(int i, Runnable runnable, String str, boolean z, boolean z2);
 }

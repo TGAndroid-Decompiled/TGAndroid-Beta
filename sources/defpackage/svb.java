@@ -13,12 +13,12 @@ public final class svb extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         char c;
         mwb mwbVar = this.a;
-        q1d[] q1dVarArr = mwbVar.L0;
+        r1d[] r1dVarArr = mwbVar.L0;
         if (mwbVar.Y0 != null) {
             c = 0;
         } else {
             c = 2;
         }
-        q1dVarArr[c].setVisibility(4);
+        r1dVarArr[c].setVisibility(4);
     }
 }

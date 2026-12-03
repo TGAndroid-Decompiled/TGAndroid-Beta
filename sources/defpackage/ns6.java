@@ -1,14 +1,20 @@
 package defpackage;
 public final class ns6 {
-    public final s87 a;
-    public final float b;
-    public final int c;
-    public final int d;
+    public final String a;
+    public final kk4 b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
 
-    public ns6(s87 s87Var) {
-        this.a = s87Var;
-        this.b = s87Var.b0;
-        this.c = s87Var.d0;
-        this.d = s87Var.i0;
+    public ns6(String str, long j, long j2, long j3, kk4 kk4Var) {
+        this.b = kk4Var;
+        this.a = str;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

@@ -1,71 +1,93 @@
 package defpackage;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
 import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 public final class nu8 implements Runnable {
     public final byte a;
     public final ProfileActivity b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
-    public final TLRPC.TL_channels_getParticipants e;
+    public final TLRPC.User c;
 
-    public nu8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
+    public nu8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
         this.a = b;
         this.b = profileActivity;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.e = tL_channels_getParticipants;
+        this.c = user;
     }
 
     @Override
     public final void run() {
+        boolean z;
+        boolean z2;
         switch (this.a) {
             case 0:
-                RectF rectF = ProfileActivity.Z6;
                 ProfileActivity profileActivity = this.b;
-                if (this.c == null) {
-                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
-                    profileActivity.getMessagesController().i4(tL_channels_channelParticipants.users, false);
-                    profileActivity.getMessagesController().b4(tL_channels_channelParticipants.chats, false);
-                    if (tL_channels_channelParticipants.users.size() < 200) {
-                        profileActivity.D1 = true;
-                    }
-                    if (this.e.offset == 0) {
-                        profileActivity.C1.b();
-                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
-                        profileActivity.getMessagesStorage().n1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
-                        oj7 messagesStorage = profileActivity.getMessagesStorage();
-                        messagesStorage.a.c(new wi7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
-                    }
-                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-                        long B1 = s87.B1(channelParticipant.peer);
-                        tL_chatChannelParticipant.user_id = B1;
-                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
-                        if (profileActivity.C1.h(B1) < 0) {
-                            TLRPC.ChatFull chatFull = profileActivity.v2;
-                            if (chatFull.participants == null) {
-                                chatFull.participants = new TLRPC.TL_chatParticipants();
-                            }
-                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
-                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
-                        }
-                    }
-                }
-                profileActivity.B1 = false;
-                profileActivity.j3();
-                profileActivity.Z3(true, false);
+                TLRPC.User user = this.c;
+                RectF rectF = ProfileActivity.a7;
+                profileActivity.presentFragment(cw1.ga(user.id));
                 return;
-            default:
-                RectF rectF2 = ProfileActivity.Z6;
+            case 1:
                 ProfileActivity profileActivity2 = this.b;
-                profileActivity2.getNotificationCenter().d(new nu8(profileActivity2, this.c, this.d, this.e, (byte) 0));
+                TLRPC.User user2 = this.c;
+                RectF rectF2 = ProfileActivity.a7;
+                if (profileActivity2.getParentActivity() != null) {
+                    TLRPC.UserFull userFull = profileActivity2.w2;
+                    if (userFull != null && userFull.video_calls_available) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    brc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
+                    return;
+                }
                 return;
+            case 2:
+                ProfileActivity profileActivity3 = this.b;
+                TLRPC.User user3 = this.c;
+                RectF rectF3 = ProfileActivity.a7;
+                if (profileActivity3.getParentActivity() != null) {
+                    TLRPC.UserFull userFull2 = profileActivity3.w2;
+                    if (userFull2 != null && userFull2.video_calls_available) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    brc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
+                    return;
+                }
+                return;
+            case 3:
+                ProfileActivity profileActivity4 = this.b;
+                TLRPC.User user4 = this.c;
+                RectF rectF4 = ProfileActivity.a7;
+                try {
+                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
+                    intent.addFlags(268435456);
+                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                ProfileActivity profileActivity5 = this.b;
+                TLRPC.User user5 = this.c;
+                RectF rectF5 = ProfileActivity.a7;
+                try {
+                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
+                    if (pl.E3()) {
+                        c41.b0(profileActivity5).i(qf6.M0(2131747009, null)).j();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
         }
     }
 }

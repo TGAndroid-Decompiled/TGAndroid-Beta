@@ -1,15 +1,31 @@
 package defpackage;
 
-import com.google.android.gms.cast.MediaError;
-public final class oe1 extends df9 {
-    @Override
-    public final void b(MediaError mediaError) {
-        ue4.d("Chromecast Media Error: " + mediaError);
+import com.google.android.gms.common.api.Status;
+public final class oe1 implements rb8 {
+    public final byte a;
+
+    public oe1(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void g() {
-        ue4.b("onStatusUpdated");
-        so.E();
+    public final void a(Status status) {
+        switch (this.a) {
+            case 0:
+                to.b.decrementAndGet();
+                return;
+            case 1:
+                to.b.decrementAndGet();
+                return;
+            case 2:
+                to.b.decrementAndGet();
+                return;
+            case 3:
+                to.b.decrementAndGet();
+                return;
+            default:
+                to.b.decrementAndGet();
+                return;
+        }
     }
 }

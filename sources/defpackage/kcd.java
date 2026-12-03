@@ -17,13 +17,13 @@ public final class kcd extends ycd {
                 ((lcd) obj).F0(1);
                 return;
             default:
-                ((dh0) obj).a(new ru2(16, null, null));
+                ((eh0) obj).a(new su2(16, null, null));
                 return;
         }
     }
 
-    public kcd(ocd ocdVar, xcd xcdVar, dh0 dh0Var) {
+    public kcd(ocd ocdVar, xcd xcdVar, eh0 eh0Var) {
         super(xcdVar);
-        this.c = dh0Var;
+        this.c = eh0Var;
     }
 }

@@ -1,51 +1,19 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class jd9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jd9 extends x1 {
+    public static final Parcelable.Creator<jd9> CREATOR = new w1((byte) 1);
+    public Parcelable c;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.f0(i);
-            this.f = false;
-        } else if (this.f) {
-            Interpolator interpolator = this.e;
-            if (interpolator != null && this.c < 1) {
-                jnb.g("If you provide an interpolator, you must set a positive duration");
-                return;
-            }
-            int i2 = this.c;
-            if (i2 >= 1) {
-                recyclerView.s0.b(this.a, this.b, i2, interpolator);
-                int i3 = this.g + 1;
-                this.g = i3;
-                if (i3 > 10) {
-                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-                }
-                this.f = false;
-                return;
-            }
-            jnb.g("Scroll duration must be a positive number");
-        } else {
-            this.g = 0;
-        }
+    public jd9(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readParcelable(classLoader == null ? ad9.class.getClassLoader() : classLoader);
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeParcelable(this.c, 0);
     }
 }

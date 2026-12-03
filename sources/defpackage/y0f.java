@@ -4,7 +4,7 @@ import java.math.RoundingMode;
 public abstract class y0f {
     public static int a(long j, long j2) {
         if (j > 0 && j2 > 0) {
-            long b0 = gic.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            long b0 = hic.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
             if (b0 > 0 && b0 <= 2147483647L) {
                 return (int) b0;
             }

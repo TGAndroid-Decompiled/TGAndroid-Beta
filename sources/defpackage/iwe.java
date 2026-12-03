@@ -17,7 +17,7 @@ public abstract class iwe {
                 return (Icon) iconCompat.b;
             case 0:
             default:
-                nf6.i("Unknown type");
+                pf6.i("Unknown type");
                 return null;
             case 1:
                 createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
@@ -35,7 +35,7 @@ public abstract class iwe {
                 int i = Build.VERSION.SDK_INT;
                 Object obj = iconCompat.b;
                 if (i >= 26) {
-                    createWithBitmap = g10.b((Bitmap) obj);
+                    createWithBitmap = h10.b((Bitmap) obj);
                     break;
                 } else {
                     createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
@@ -44,24 +44,24 @@ public abstract class iwe {
             case 6:
                 int i2 = Build.VERSION.SDK_INT;
                 if (i2 >= 30) {
-                    createWithBitmap = cqa.d(iconCompat.j());
+                    createWithBitmap = dqa.d(iconCompat.j());
                     break;
                 } else if (context != null) {
                     InputStream k = iconCompat.k(context);
                     if (k != null) {
                         if (i2 >= 26) {
-                            createWithBitmap = g10.b(BitmapFactory.decodeStream(k));
+                            createWithBitmap = h10.b(BitmapFactory.decodeStream(k));
                             break;
                         } else {
                             createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
                             break;
                         }
                     } else {
-                        u95.o(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        w95.p(iconCompat.j(), "Cannot load adaptive icon from uri: ");
                         return null;
                     }
                 } else {
-                    k32.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                    l32.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
                     return null;
                 }
         }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface tpf {
-    void a(dy dyVar);
+    void a(ey eyVar);
 }

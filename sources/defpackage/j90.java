@@ -1,48 +1,28 @@
 package defpackage;
+public final class j90 extends d13 {
+    public final int a;
 
-import java.util.List;
-public final class j90 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public l90 g;
-    public ka0 h;
-    public ja0 i;
-    public o90 j;
-    public List k;
-    public int l;
-    public byte m;
+    public j90(int i) {
+        this.a = i;
+    }
 
-    public final k90 a() {
-        String str;
-        String str2;
-        l90 l90Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (l90Var = this.g) != null) {
-            return new k90(str, str2, this.c, this.d, this.e, this.f, l90Var, this.h, this.i, this.j, this.k, this.l);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
+        if (obj instanceof d13) {
+            if (this.a == ((j90) ((d13) obj)).a) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" identifier");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        jnb.g(wt2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a;
+    }
+
+    public final String toString() {
+        return ep9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

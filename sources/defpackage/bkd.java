@@ -1,26 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-public final class bkd implements js2, wu3 {
+public final class bkd implements ks2, xu3 {
     @Override
-    public final Object X(rn2 rn2Var) {
-        return new r74(rn2Var.e(qk7.class));
+    public final Object X(sn2 sn2Var) {
+        return new s74(sn2Var.e(rk7.class));
     }
 
     @Override
-    public final od0 a(Context context, String str, vu3 vu3Var) {
-        od0 od0Var = new od0();
-        int a = vu3Var.a(context, str, true);
-        od0Var.b = a;
+    public final pd0 a(Context context, String str, wu3 wu3Var) {
+        pd0 pd0Var = new pd0();
+        int a = wu3Var.a(context, str, true);
+        pd0Var.b = a;
         if (a != 0) {
-            od0Var.c = 1;
-            return od0Var;
+            pd0Var.c = 1;
+            return pd0Var;
         }
-        int b = vu3Var.b(context, str);
-        od0Var.a = b;
+        int b = wu3Var.b(context, str);
+        pd0Var.a = b;
         if (b != 0) {
-            od0Var.c = -1;
+            pd0Var.c = -1;
         }
-        return od0Var;
+        return pd0Var;
     }
 }

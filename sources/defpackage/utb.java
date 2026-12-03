@@ -26,7 +26,7 @@ public final class utb {
     public String v;
     public TLRPC.InputFile w;
     public TLRPC.InputFile x;
-    public qtb y;
+    public rtb y;
     public boolean z;
     public int n = 45;
     public String o = "";
@@ -91,7 +91,7 @@ public final class utb {
         if (f2 <= 0.0f) {
             fArr[0] = f;
         }
-        fArr[1] = ttb.f(f2, 0.6f, 1.0f, 0.0f);
+        fArr[1] = ep9.y(f2, 0.6f, 1.0f, 0.0f);
         fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
         return Color.HSVToColor(30, fArr);
     }
@@ -101,7 +101,7 @@ public final class utb {
     }
 
     public final int e(int i, int i2, boolean z) {
-        int f = lo2.f(0.25f, i, i2);
+        int f = mo2.f(0.25f, i, i2);
         float[] fArr = this.A;
         Color.colorToHSV(f, fArr);
         float f2 = 0.1f;
@@ -110,7 +110,7 @@ public final class utb {
         if (!z) {
             f2 = 0.0f;
         }
-        fArr[2] = ttb.f(f3, f2, 1.0f, 0.0f);
+        fArr[2] = ep9.y(f3, f2, 1.0f, 0.0f);
         return Color.HSVToColor(51, fArr);
     }
 

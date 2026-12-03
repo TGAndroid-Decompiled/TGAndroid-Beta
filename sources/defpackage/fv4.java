@@ -1,3 +1,3 @@
 package defpackage;
-public interface fv4 extends av4 {
+public interface fv4 extends cv4 {
 }

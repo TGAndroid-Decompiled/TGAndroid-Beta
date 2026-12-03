@@ -1,4 +1,50 @@
 package defpackage;
-public interface rkc {
-    void invalidate();
+
+import android.media.AudioRecordingConfiguration;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+public final class rkc implements nd, z1d {
+    public final byte a;
+
+    public static AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
+    }
+
+    public static void c() {
+        throw new ClassCastException();
+    }
+
+    public static void d(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void e(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static void f(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void g(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    @Override
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(2131623998);
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        switch (this.a) {
+            case 4:
+                qdVar.dismiss();
+                return;
+            default:
+                qdVar.dismiss();
+                return;
+        }
+    }
 }

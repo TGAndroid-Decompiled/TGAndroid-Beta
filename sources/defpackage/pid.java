@@ -696,7 +696,7 @@ public abstract class pid implements Map, Serializable, j$.util.Map {
                     sb.append('}');
                     return sb.toString();
                 }
-                nf6.i(cn9.k(i, "size cannot be negative but was: "));
+                pf6.i(ep9.j(i, "size cannot be negative but was: "));
                 return null;
             case 1:
                 StringBuilder sb2 = new StringBuilder((int) 8);
@@ -749,7 +749,7 @@ public abstract class pid implements Map, Serializable, j$.util.Map {
                     sb4.append('}');
                     return sb4.toString();
                 }
-                nf6.i(cn9.k(i2, "size cannot be negative but was: "));
+                pf6.i(ep9.j(i2, "size cannot be negative but was: "));
                 return null;
             case 4:
                 int i3 = ((hie) this).h;
@@ -770,7 +770,7 @@ public abstract class pid implements Map, Serializable, j$.util.Map {
                     sb5.append('}');
                     return sb5.toString();
                 }
-                nf6.i(cn9.k(i3, "size cannot be negative but was: "));
+                pf6.i(ep9.j(i3, "size cannot be negative but was: "));
                 return null;
             case 5:
                 StringBuilder sb6 = new StringBuilder((int) 8);

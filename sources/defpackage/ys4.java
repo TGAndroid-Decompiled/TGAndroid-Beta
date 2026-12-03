@@ -1,6 +1,13 @@
 package defpackage;
+public final class ys4 implements ht4 {
+    public final as4 a;
 
-import java.util.ArrayList;
-public interface ys4 {
-    boolean a(ArrayList arrayList, ArrayList arrayList2);
+    public ys4(as4 as4Var) {
+        this.a = as4Var;
+    }
+
+    @Override
+    public final void a() {
+        this.a.getClass();
+    }
 }

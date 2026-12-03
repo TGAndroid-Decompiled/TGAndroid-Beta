@@ -1,116 +1,116 @@
 package defpackage;
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class ho0 implements Comparator {
+import java.io.File;
+import org.telegram.messenger.ShortcutResultReceiver;
+import org.telegram.ui.LaunchActivity;
+public final class ho0 implements Runnable {
     public final byte a;
-    public final Collator b;
+    public final qic b;
 
-    public ho0(Collator collator, byte b) {
+    public ho0(qic qicVar, byte b) {
         this.a = b;
-        this.b = collator;
+        this.b = qicVar;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        String str;
-        String m;
+    public final void run() {
         byte b = this.a;
-        Collator collator = this.b;
+        qic qicVar = this.b;
         switch (b) {
             case 0:
-                return collator.compare((String) obj, (String) obj2);
+                qicVar.a(null);
+                return;
             case 1:
-                String str2 = (String) obj;
-                String str3 = (String) obj2;
-                char charAt = str2.charAt(0);
-                char charAt2 = str3.charAt(0);
-                if (charAt == '#') {
-                    return 1;
-                }
-                if (charAt2 == '#') {
-                    return -1;
-                }
-                return collator.compare(str2, str3);
+                qicVar.a(null);
+                return;
             case 2:
-                fx2 fx2Var = (fx2) obj;
-                fx2 fx2Var2 = (fx2) obj2;
-                String str4 = fx2Var.i;
-                if (str4.length() == 0) {
-                    str4 = fx2Var.j;
-                }
-                String str5 = fx2Var2.i;
-                if (str5.length() == 0) {
-                    str5 = fx2Var2.j;
-                }
-                return collator.compare(str4, str5);
+                pl.e3(new ho0(qicVar, (byte) 1));
+                return;
             case 3:
-                String str6 = "";
-                if (obj instanceof TLRPC.User) {
-                    TLRPC.User user = (TLRPC.User) obj;
-                    str = ix2.m(0, user.first_name, user.last_name);
-                } else if (!(obj instanceof fx2)) {
-                    str = "";
-                } else {
-                    fx2 fx2Var3 = (fx2) obj;
-                    TLRPC.User user2 = fx2Var3.m;
-                    if (user2 != null) {
-                        str = ix2.m(0, user2.first_name, user2.last_name);
-                    } else {
-                        str = ix2.m(0, fx2Var3.i, fx2Var3.j);
-                    }
+                y71.i0 = false;
+                long n0 = y71.n0(qe4.k(4), 5);
+                long n02 = y71.n0(qe4.k(4), 4);
+                long n03 = y71.n0(qe4.k(100), 0) + y71.n0(qe4.k(0), 0);
+                long n04 = y71.n0(qe4.k(101), 0) + y71.n0(qe4.k(2), 0);
+                long n05 = y71.n0(qe4.k(5), 1) + y71.n0(qe4.k(3), 1);
+                long n06 = y71.n0(qe4.k(3), 2);
+                long n07 = y71.n0(qe4.k(4), 3) + y71.n0(new File(qe4.k(4), "acache"), 0);
+                long n08 = y71.n0(qe4.k(1), 0);
+                long n09 = y71.n0(qe4.k(6), 0);
+                long n010 = y71.n0(pl.P0(), 1);
+                boolean z = e21.a;
+                long n011 = n0 + n02 + n04 + n08 + n03 + n05 + y71.n0(qe4.k(5), 2) + n06 + n07 + n09 + n010;
+                y71.k0 = Long.valueOf(n011);
+                y71.j0 = System.currentTimeMillis();
+                if (!y71.i0) {
+                    pl.e3(new df(qicVar, n011, (byte) 1));
+                    return;
                 }
-                if (obj2 instanceof TLRPC.User) {
-                    TLRPC.User user3 = (TLRPC.User) obj2;
-                    str6 = ix2.m(0, user3.first_name, user3.last_name);
-                } else if (obj2 instanceof fx2) {
-                    fx2 fx2Var4 = (fx2) obj2;
-                    TLRPC.User user4 = fx2Var4.m;
-                    if (user4 != null) {
-                        m = ix2.m(0, user4.first_name, user4.last_name);
-                    } else {
-                        m = ix2.m(0, fx2Var4.i, fx2Var4.j);
-                    }
-                    str6 = m;
-                }
-                return collator.compare(str, str6);
+                return;
             case 4:
-                String str7 = (String) obj;
-                String str8 = (String) obj2;
-                char charAt3 = str7.charAt(0);
-                char charAt4 = str8.charAt(0);
-                if (charAt3 == '#') {
-                    return 1;
+                if (qicVar != null) {
+                    qicVar.a(null);
+                    return;
                 }
-                if (charAt4 == '#') {
-                    return -1;
-                }
-                return collator.compare(str7, str8);
+                return;
             case 5:
-                String str9 = (String) obj;
-                String str10 = (String) obj2;
-                char charAt5 = str9.charAt(0);
-                char charAt6 = str10.charAt(0);
-                if (charAt5 == '#') {
-                    return 1;
+                if (qicVar != null) {
+                    qicVar.a(null);
+                    return;
                 }
-                if (charAt6 == '#') {
-                    return -1;
+                return;
+            case 6:
+                if (qicVar != null) {
+                    qicVar.a(null);
+                    return;
                 }
-                return collator.compare(str9, str10);
+                return;
+            case 7:
+                if (qicVar != null) {
+                    qicVar.a(null);
+                    return;
+                }
+                return;
+            case 8:
+                if (qicVar != null) {
+                    qicVar.a(null);
+                    return;
+                }
+                return;
+            case 9:
+                qicVar.a(null);
+                return;
+            case 10:
+                if (qicVar != null) {
+                    qicVar.a(null);
+                    return;
+                }
+                return;
+            case 11:
+                if (qicVar != null) {
+                    qicVar.a(null);
+                    return;
+                }
+                return;
+            case 12:
+                qicVar.a(new f5b());
+                return;
+            case 13:
+                int i = ShortcutResultReceiver.a;
+                qicVar.a(Boolean.TRUE);
+                return;
+            case 14:
+                qicVar.a(LaunchActivity.S());
+                return;
+            case 15:
+                qicVar.a("Wallet engine is closed");
+                return;
+            case 16:
+                qicVar.a(null);
+                return;
             default:
-                String str11 = (String) obj;
-                String str12 = (String) obj2;
-                char charAt7 = str11.charAt(0);
-                char charAt8 = str12.charAt(0);
-                if (charAt7 == '#') {
-                    return 1;
-                }
-                if (charAt8 == '#') {
-                    return -1;
-                }
-                return collator.compare(str11, str12);
+                qicVar.a(null);
+                return;
         }
     }
 }

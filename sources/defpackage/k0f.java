@@ -13,8 +13,8 @@ public abstract class k0f {
         ApplicationInfo applicationInfo;
         Bundle bundle;
         try {
-            bl4.c();
-            bl4 c = bl4.c();
+            cl4.c();
+            cl4 c = cl4.c();
             c.a();
             Context context = c.a;
             SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
@@ -42,7 +42,7 @@ public abstract class k0f {
     public static void c(String str, Bundle bundle) {
         String str2;
         try {
-            bl4.c();
+            cl4.c();
             if (bundle == null) {
                 bundle = new Bundle();
             }
@@ -89,7 +89,7 @@ public abstract class k0f {
                     Log.w("FirebaseMessaging", "Error while parsing use_device_time in GCM event", e2);
                 }
             }
-            if (kx6.f(bundle)) {
+            if (mx6.f(bundle)) {
                 str2 = "display";
             } else {
                 str2 = "data";
@@ -100,10 +100,10 @@ public abstract class k0f {
             if (Log.isLoggable("FirebaseMessaging", 3)) {
                 Log.d("FirebaseMessaging", "Logging to scion event=" + str + " scionPayload=" + bundle2);
             }
-            if (bl4.c().b(yj.class) == null) {
+            if (cl4.c().b(zj.class) == null) {
                 Log.w("FirebaseMessaging", "Unable to log event: analytics library is missing");
             } else {
-                qkc.c();
+                rkc.c();
             }
         } catch (IllegalStateException unused) {
             Log.e("FirebaseMessaging", "Default FirebaseApp has not been initialized. Skip logging event to GA.");

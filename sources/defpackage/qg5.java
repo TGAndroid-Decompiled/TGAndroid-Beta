@@ -1,4 +1,9 @@
 package defpackage;
-public interface qg5 {
-    void a(rg5 rg5Var, long j);
+public final class qg5 extends ka {
+    public final String c;
+
+    public qg5(String str) {
+        super(5, true);
+        this.c = str;
+    }
 }

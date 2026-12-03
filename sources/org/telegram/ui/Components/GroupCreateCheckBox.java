@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
-public class GroupCreateCheckBox extends View implements otb {
+public class GroupCreateCheckBox extends View implements ptb {
     public float a;
 
     public float getProgress() {
@@ -30,7 +30,7 @@ public class GroupCreateCheckBox extends View implements otb {
         }
         getMeasuredWidth();
         getMeasuredHeight();
-        Typeface typeface = ol.a;
+        Typeface typeface = pl.a;
         throw null;
     }
 

@@ -1,13 +1,13 @@
 package defpackage;
 public abstract class xre {
-    public static xc4 a(long j, int i, long j2, float f, float f2, float f3, float f4, wc4 wc4Var) {
+    public static yc4 a(long j, int i, long j2, float f, float f2, float f3, float f4, xc4 xc4Var) {
         float f5 = f4 - f3;
         float max = Math.max(f, f3);
         float min = Math.min(f2, f4);
         if (f5 > 0.0f && max < min) {
             float f6 = f2 - f;
             if (min - max >= Math.min(f6, f5) / 2.0f) {
-                return new xc4(j, i, j2, max - f, min - f, f6, f5, wc4Var);
+                return new yc4(j, i, j2, max - f, min - f, f6, f5, xc4Var);
             }
             return null;
         }

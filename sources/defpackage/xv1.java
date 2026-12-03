@@ -1,17 +1,8 @@
 package defpackage;
+public final class xv1 {
+    public final aw1 a;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class xv1 extends AnimatorListenerAdapter {
-    public final ml7 a;
-
-    public xv1(ml7 ml7Var) {
-        this.a = ml7Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        super.onAnimationEnd(animator);
-        this.a.t(1.0f);
+    public xv1(aw1 aw1Var) {
+        this.a = aw1Var;
     }
 }

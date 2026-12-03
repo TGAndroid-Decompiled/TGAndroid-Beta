@@ -1,10 +1,26 @@
 package defpackage;
 
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-public final class yc3 extends khe {
-    @Override
-    public final Signature[] j(PackageManager packageManager, String str) {
-        return packageManager.getPackageInfo(str, 64).signatures;
+import java.util.ArrayDeque;
+public final class yc3 {
+    public final byte[] a = new byte[8];
+    public final ArrayDeque b = new ArrayDeque();
+    public final djc c = new djc();
+    public oz3 d;
+    public byte e;
+    public int f;
+    public long g;
+
+    public final boolean a(defpackage.cd3 r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yc3.a(cd3):boolean");
+    }
+
+    public final long b(cd3 cd3Var, int i) {
+        byte[] bArr = this.a;
+        cd3Var.c(bArr, 0, i, false);
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
+        }
+        return j;
     }
 }

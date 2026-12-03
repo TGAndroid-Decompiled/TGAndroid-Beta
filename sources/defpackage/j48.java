@@ -1,118 +1,66 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.HashSet;
-public final class j48 extends FrameLayout implements otb {
-    public boolean a;
-    public int b;
-    public final int c;
-    public final rtb d;
-    public final FrameLayout e;
-    public final af0 f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
-    public String w;
+import org.telegram.tgnet.tl.TL_account;
+public final class j48 extends bec {
+    public static final int b = 0;
 
-    public j48(int i, rtb rtbVar, Context context) {
-        super(context);
-        this.c = i;
-        this.d = rtbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        addView(frameLayout, sye.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
-        af0 af0Var = new af0(context);
-        this.f = af0Var;
-        af0Var.setImageResource(2131232040);
-        a();
-        frameLayout.addView(af0Var, sye.e(36, 36, 17));
-        TextView b = t6f.b(context, 15.0f, wtb.G6, true, null);
-        this.h = b;
-        b.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        b.setEllipsize(truncateAt);
-        addView(b, sye.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
-        int i2 = wtb.y6;
-        TextView b2 = t6f.b(context, 13.0f, i2, false, null);
-        this.n = b2;
-        b2.setSingleLine();
-        b2.setEllipsize(truncateAt);
-        addView(b2, sye.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.r = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231250);
-        uub.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        int i3 = wtb.i6;
-        eg0 f0 = wtb.f0(wtb.v0(i3, rtbVar), 1, -1);
-        qub M = uub.M(i3);
-        imageView.setBackground(f0);
-        uub.j(imageView, f0, null, M, rtbVar);
-        addView(imageView, sye.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
-    }
-
-    public final void a() {
-        this.b = wtb.p1(0.3f, wtb.v0(wtb.G6, this.d));
-        this.a = true;
-        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        if (this.s) {
-            Paint U0 = wtb.U0("paintDivider", this.d);
-            if (U0 == null) {
-                U0 = wtb.j0;
-            }
-            Paint paint = U0;
-            float f2 = 72.0f;
-            if (of6.a0) {
-                f = 0.0f;
-            } else {
-                f = 72.0f;
-            }
-            float M = ol.M(f);
-            float measuredHeight = getMeasuredHeight() - 1;
-            int width = getWidth();
-            if (!of6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawRect(M, measuredHeight, width - ol.M(f2), getMeasuredHeight(), paint);
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        k48 k48Var = (k48) view;
+        TL_account.Passkey passkey = (TL_account.Passkey) cecVar.H;
+        View.OnClickListener onClickListener = cecVar.E;
+        stb stbVar = k48Var.d;
+        FrameLayout frameLayout = k48Var.e;
+        bf0 bf0Var = k48Var.f;
+        k48Var.w = passkey.id;
+        long j = passkey.software_emoji_id;
+        if (j != 0) {
+            bf0Var.setAnimatedEmojiDrawable(em.m(k48Var.c, j, null, 3));
+            frameLayout.setBackground(null);
+            bf0Var.setColorFilter(null);
+            k48Var.a = false;
+            bf0Var.setScaleX(1.0f);
+            bf0Var.setScaleY(1.0f);
+        } else {
+            int M = pl.M(4.0f);
+            int i = wtb.G6;
+            uub.B(frameLayout, wtb.b0(M, wtb.p1(0.04f, wtb.v0(i, stbVar))), uub.K(0.04f, i), stbVar);
+            k48Var.a();
+            bf0Var.setImageResource(2131232040);
+            bf0Var.setScaleX(0.666f);
+            bf0Var.setScaleY(0.666f);
+            bf0Var.setAnimatedEmojiDrawable(null);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        af0 af0Var;
-        int p1;
-        try {
-            if (this.a && (af0Var = this.f) != null && (p1 = wtb.p1(0.3f, wtb.v0(wtb.G6, this.d))) != this.b) {
-                this.b = p1;
-                af0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
-            }
-        } catch (Exception e) {
-            ue4.g(e, true);
+        boolean isEmpty = TextUtils.isEmpty(passkey.name);
+        TextView textView = k48Var.h;
+        if (isEmpty) {
+            textView.setText(qf6.M0(2131747342, null));
+        } else {
+            textView.setText(passkey.name);
         }
+        int i2 = passkey.last_usage_date;
+        TextView textView2 = k48Var.n;
+        if (i2 != 0) {
+            textView2.setText(qf6.a0(null, null, 2131747348, qf6.x(i2, false)));
+        } else {
+            textView2.setText(qf6.a0(null, null, 2131747361, qf6.x(passkey.date, false)));
+        }
+        k48Var.r.setOnClickListener(onClickListener);
+        k48Var.s = z;
+        k48Var.setWillNotDraw(!z);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new k48(i, stbVar, context);
     }
 }

@@ -1,50 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class dwc implements zr7 {
-    public final int a;
-    public final TL_wallet.walletTransaction[] b;
-    public final vj5 c;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class dwc implements TextWatcher {
+    public final String[] a;
+    public final jmc b;
+    public final Runnable[] c;
+    public final yk0 d;
 
-    public dwc(int i, TL_wallet.walletTransaction[] wallettransactionArr, vj5 vj5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = vj5Var;
+    public dwc(String[] strArr, jmc jmcVar, Runnable[] runnableArr, yk0 yk0Var) {
+        this.a = strArr;
+        this.b = jmcVar;
+        this.c = runnableArr;
+        this.d = yk0Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == ds7.c4 || i == ds7.d4) {
-            ArrayList arrayList = c.D(this.a).H().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 < size) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                    if (wallettransaction != wallettransaction2) {
-                        if (c.z0(wallettransaction2, wallettransaction)) {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    wallettransaction = null;
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
         }
+        yk0 yk0Var = this.d;
+        pl.r(yk0Var);
+        pl.f3(yk0Var, 1000L);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

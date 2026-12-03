@@ -1,91 +1,73 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.os.Build;
 import j$.util.Objects;
-import java.util.List;
+import java.util.Set;
 public final class q00 {
-    public static final se9 e;
-    public static final q00 f;
-    public static final se9 g;
-    public static final ms5 h;
-    public final SparseArray a = new SparseArray();
+    public static final q00 d;
+    public final int a;
     public final int b;
-    public final is5 c;
-    public final is5 d;
+    public final ws5 c;
 
     static {
-        se9 u = is5.u(12);
-        e = u;
-        f = new q00(is5.u(p00.d), u, se9.e);
-        Object[] objArr = {2, 5, 6};
-        l1f.a(3, objArr);
-        g = is5.o(3, objArr);
-        wp wpVar = new wp(4);
-        wpVar.x(5, 6);
-        wpVar.x(17, 6);
-        wpVar.x(7, 6);
-        wpVar.x(30, 10);
-        wpVar.x(18, 6);
-        wpVar.x(6, 8);
-        wpVar.x(8, 8);
-        wpVar.x(14, 8);
-        h = wpVar.e(true);
+        q00 q00Var;
+        if (Build.VERSION.SDK_INT >= 33) {
+            ?? cs5Var = new cs5(4);
+            for (int i = 1; i <= 10; i++) {
+                cs5Var.c(Integer.valueOf(hic.t(i)));
+            }
+            q00Var = new q00(2, cs5Var.g());
+        } else {
+            q00Var = new q00(2, 10);
+        }
+        d = q00Var;
     }
 
-    public q00(se9 se9Var, is5 is5Var, List list) {
-        for (int i = 0; i < se9Var.d; i++) {
-            p00 p00Var = (p00) se9Var.get(i);
-            this.a.put(p00Var.a, p00Var);
-        }
+    public q00(int i, Set set) {
+        this.a = i;
+        ws5 q = ws5.q(set);
+        this.c = q;
+        vfc n = q.n();
         int i2 = 0;
-        for (int i3 = 0; i3 < this.a.size(); i3++) {
-            i2 = Math.max(i2, ((p00) this.a.valueAt(i3)).b);
+        while (n.hasNext()) {
+            i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
         }
         this.b = i2;
-        this.c = is5.q(is5Var);
-        this.d = is5.q(list);
-    }
-
-    public static se9 a(int[] iArr, int i) {
-        fs5 p = is5.p();
-        if (iArr == null) {
-            iArr = new int[0];
-        }
-        for (int i2 : iArr) {
-            p.c(new p00(i2, i));
-        }
-        return p.f();
-    }
-
-    public static defpackage.q00 b(android.content.Context r8, android.content.Intent r9, defpackage.n00 r10, android.media.AudioDeviceInfo r11, java.util.List r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q00.b(android.content.Context, android.content.Intent, n00, android.media.AudioDeviceInfo, java.util.List):q00");
-    }
-
-    public final android.util.Pair c(defpackage.n00 r14, defpackage.cr4 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q00.c(n00, cr4):android.util.Pair");
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof q00) {
-                q00 q00Var = (q00) obj;
-                if (gic.m(this.a, q00Var.a) && this.b == q00Var.b && Objects.equals(this.c, q00Var.c) && Objects.equals(this.d, q00Var.d)) {
-                    return true;
-                }
-                return false;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof q00)) {
             return false;
         }
-        return true;
+        q00 q00Var = (q00) obj;
+        if (this.a == q00Var.a && this.b == q00Var.b && Objects.equals(this.c, q00Var.c)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int n = gic.n(this.a);
-        int hashCode = Objects.hashCode(this.c);
-        return Objects.hashCode(this.d) + ((hashCode + ((n + (this.b * 31)) * 31)) * 31);
+        int hashCode;
+        int i = ((this.a * 31) + this.b) * 31;
+        ws5 ws5Var = this.c;
+        if (ws5Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = ws5Var.hashCode();
+        }
+        return i + hashCode;
     }
 
     public final String toString() {
-        return "AudioCapabilities[maxChannelCount=" + this.b + ", audioProfiles=" + this.a + ", speakerLayoutChannelMasks=" + this.c + ", spatializerChannelMasks=" + this.d + "]";
+        return "AudioProfile[format=" + this.a + ", maxChannelCount=" + this.b + ", channelMasks=" + this.c + "]";
+    }
+
+    public q00(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = null;
     }
 }

@@ -1,20 +1,20 @@
 package defpackage;
-public final class k9f implements wv7 {
+public final class k9f implements xv7 {
     public static final k9f a = new Object();
-    public static final kd4 b = new kd4("isForegroundConfidenceMaskEnabled", z00.n(ttb.p(ptd.class, new krd(1))));
-    public static final kd4 c = new kd4("isForegroundBitmapEnabled", z00.n(ttb.p(ptd.class, new krd(2))));
-    public static final kd4 d = new kd4("isMultipleSubjectsEnabled", z00.n(ttb.p(ptd.class, new krd(3))));
-    public static final kd4 e = new kd4("isSubjectConfidenceMaskEnabled", z00.n(ttb.p(ptd.class, new krd(4))));
-    public static final kd4 f = new kd4("isSubjectBitmapEnabled", z00.n(ttb.p(ptd.class, new krd(5))));
+    public static final ld4 b = new ld4("isForegroundConfidenceMaskEnabled", a10.n(zzb.p(ptd.class, new krd(1))));
+    public static final ld4 c = new ld4("isForegroundBitmapEnabled", a10.n(zzb.p(ptd.class, new krd(2))));
+    public static final ld4 d = new ld4("isMultipleSubjectsEnabled", a10.n(zzb.p(ptd.class, new krd(3))));
+    public static final ld4 e = new ld4("isSubjectConfidenceMaskEnabled", a10.n(zzb.p(ptd.class, new krd(4))));
+    public static final ld4 f = new ld4("isSubjectBitmapEnabled", a10.n(zzb.p(ptd.class, new krd(5))));
 
     @Override
     public final void a(Object obj, Object obj2) {
         vnf vnfVar = (vnf) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, vnfVar.a);
-        xv7Var.a(c, vnfVar.b);
-        xv7Var.a(d, vnfVar.c);
-        xv7Var.a(e, vnfVar.d);
-        xv7Var.a(f, vnfVar.e);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, vnfVar.a);
+        yv7Var.a(c, vnfVar.b);
+        yv7Var.a(d, vnfVar.c);
+        yv7Var.a(e, vnfVar.d);
+        yv7Var.a(f, vnfVar.e);
     }
 }

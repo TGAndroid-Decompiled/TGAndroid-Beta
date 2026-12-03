@@ -53,9 +53,9 @@ public class VideoTrack extends MediaStreamTrack {
 
     public void addSink(VideoSink videoSink) {
         if (videoSink != null) {
-            this.lifecycleLock.run(new umc(this, videoSink, (byte) 1));
+            this.lifecycleLock.run(new vmc(this, videoSink, (byte) 1));
         } else {
-            nf6.i("The VideoSink is not allowed to be null");
+            pf6.i("The VideoSink is not allowed to be null");
         }
     }
 
@@ -69,6 +69,6 @@ public class VideoTrack extends MediaStreamTrack {
     }
 
     public void removeSink(VideoSink videoSink) {
-        this.lifecycleLock.runIfAlive(new umc(this, videoSink, (byte) 0));
+        this.lifecycleLock.runIfAlive(new vmc(this, videoSink, (byte) 0));
     }
 }

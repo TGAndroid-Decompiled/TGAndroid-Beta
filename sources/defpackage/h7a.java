@@ -1,13 +1,10 @@
 package defpackage;
-public final class h7a extends yd3 {
-    public final m7a F;
 
-    public h7a(m7a m7aVar) {
-        this.F = m7aVar;
-    }
-
+import android.view.View;
+import android.widget.FrameLayout;
+public final class h7a extends FrameLayout {
     @Override
-    public final void P(od9 od9Var) {
-        this.F.V0();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(240.0f), 1073741824));
     }
 }

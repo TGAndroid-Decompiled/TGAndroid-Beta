@@ -1,123 +1,32 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
-public final class x77 extends ld2 {
-    public final um0 Pd;
-    public final float[] Qd;
-    private final Path Rd;
-    public final Paint Sd;
-    public final Rect Td;
-    public final RectF Ud;
-    public final y77 Vd;
+import java.util.ArrayList;
+public final class x77 extends mc9 {
+    public final ArrayList f3;
+    public final ArrayList g3;
+    public final ArrayList h3;
+    public final ArrayList i3;
+    public final ArrayList j3;
+    public final t18 k3;
 
-    public x77(y77 y77Var, Context context, int i, a87 a87Var) {
-        super(context, i, false, null, a87Var);
-        this.Vd = y77Var;
-        this.Pd = new um0(y77Var.d, this, 10, false);
-        this.Qd = new float[8];
-        this.Rd = new Path();
-        Paint paint = new Paint();
-        this.Sd = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.Td = new Rect();
-        this.Ud = new RectF();
+    public x77(t18 t18Var, Context context, c87 c87Var) {
+        super(context, c87Var);
+        this.k3 = t18Var;
+        this.f3 = new ArrayList();
+        this.g3 = new ArrayList();
+        this.h3 = new ArrayList();
+        this.i3 = new ArrayList();
+        this.j3 = new ArrayList(10);
     }
 
     @Override
-    public final Paint c2(String str) {
-        if ("paintChatActionBackground".equals(str)) {
-            this.Vd.h.x0 = true;
-            Paint c = this.Pd.c(1.0f);
-            if (c != null) {
-                return c;
-            }
-        }
-        return super.c2(str);
+    public final void dispatchDraw(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x77.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final boolean l1(Canvas canvas) {
-        l10 l10Var;
-        float[] fArr;
-        ImageReceiver photoImage = getPhotoImage();
-        y77 y77Var = this.Vd;
-        s18 s18Var = y77Var.h;
-        if (y77Var.f && photoImage != null && (((l10Var = y77Var.e) != null && l10Var.g && l10Var.d && s18Var.z0) || s18Var.w0 || (s18Var.y0 != null && s18Var.O0.C0))) {
-            int i = 0;
-            while (true) {
-                int[] iArr = photoImage.X0;
-                int length = iArr.length;
-                fArr = this.Qd;
-                if (i >= length) {
-                    break;
-                }
-                int i2 = i << 1;
-                float f = iArr[i];
-                fArr[i2] = f;
-                fArr[i2 + 1] = f;
-                i++;
-            }
-            RectF rectF = ol.P;
-            rectF.set(photoImage.L0, photoImage.M0, photoImage.w(), photoImage.x());
-            this.Rd.rewind();
-            this.Rd.addRoundRect(rectF, fArr, Path.Direction.CW);
-            TextureView textureView = s18Var.y0;
-            if (textureView != null && s18Var.O0.C0) {
-                Bitmap bitmap = textureView.getBitmap();
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.clipPath(this.Rd);
-                    canvas.translate(-getX(), -getY());
-                    float max = Math.max(photoImage.N0 / s18Var.A0, photoImage.O0 / s18Var.B0);
-                    canvas.translate(photoImage.r() - ((s18Var.A0 * max) / 2.0f), photoImage.s() - ((s18Var.B0 * max) / 2.0f));
-                    canvas.scale((s18Var.A0 / s18Var.y0.getWidth()) * max, (s18Var.B0 / s18Var.y0.getHeight()) * max);
-                    int width = bitmap.getWidth();
-                    int height = bitmap.getHeight();
-                    Rect rect = this.Td;
-                    rect.set(0, 0, width, height);
-                    RectF rectF2 = this.Ud;
-                    rectF2.set(0.0f, 0.0f, s18Var.y0.getWidth(), s18Var.y0.getHeight());
-                    canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
-                    canvas.restore();
-                    return true;
-                }
-                return super.l1(canvas);
-            }
-            canvas.drawPath(this.Rd, this.Sd);
-            return true;
-        }
-        return super.l1(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        y77 y77Var = this.Vd;
-        l10 l10Var = y77Var.e;
-        if ((l10Var != null && l10Var.g && l10Var.d) || y77Var.h.w0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        } else {
-            canvas2 = canvas;
-            canvas2.save();
-        }
-        d1(canvas2);
-        canvas2.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final boolean drawChild(android.graphics.Canvas r19, android.view.View r20, long r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x77.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
     }
 }

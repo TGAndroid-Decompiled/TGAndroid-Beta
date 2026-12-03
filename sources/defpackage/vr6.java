@@ -1,20 +1,27 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class vr6 implements Runnable {
-    public final MediaController a;
+import java.io.File;
+public final class vr6 extends File {
+    public final byte a;
 
-    public vr6(MediaController mediaController) {
-        this.a = mediaController;
+    public vr6(File file, String str, byte b) {
+        super(file, str);
+        this.a = b;
     }
 
     @Override
-    public final void run() {
-        MediaController mediaController = this.a;
-        s87 s87Var = mediaController.v0;
-        if (s87Var == null) {
-            return;
+    public final boolean delete() {
+        switch (this.a) {
+            case 0:
+                if (e21.a) {
+                    ve4.d("delete voice file (trimmed)");
+                }
+                return super.delete();
+            default:
+                if (e21.a) {
+                    ve4.d("delete voice file (from resume)");
+                }
+                return super.delete();
         }
-        pe4.H(s87Var.K1).d0(mediaController.v0.F0(), true, false);
     }
 }

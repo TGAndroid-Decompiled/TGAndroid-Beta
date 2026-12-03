@@ -1,59 +1,13 @@
 package defpackage;
-public abstract class a74 extends mz2 {
-    public static final int f = 0;
-    public long c;
-    public boolean d;
-    public ws e;
+public final class a74 {
+    public final f29 a;
 
-    public final void f(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        long j3 = j2 - j;
-        this.c = j3;
-        if (j3 <= 0 && this.d) {
-            shutdown();
-        }
+    public a74(f29 f29Var) {
+        f29Var.getClass();
+        this.a = f29Var;
     }
 
-    public final void g(boolean z) {
-        long j;
-        long j2 = this.c;
-        if (z) {
-            j = 4294967296L;
-        } else {
-            j = 1;
-        }
-        this.c = j + j2;
-        if (!z) {
-            this.d = true;
-        }
+    public final void a(hfa hfaVar) {
+        ((ebc) ((dbc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new r54("json"), new yt3(this, (byte) 11)).a(na0.a(hfaVar), new knb((byte) 20));
     }
-
-    public abstract long h();
-
-    public final boolean i() {
-        Object removeFirst;
-        ws wsVar = this.e;
-        if (wsVar == null) {
-            return false;
-        }
-        if (wsVar.isEmpty()) {
-            removeFirst = null;
-        } else {
-            removeFirst = wsVar.removeFirst();
-        }
-        br3 br3Var = (br3) removeFirst;
-        if (br3Var == null) {
-            return false;
-        }
-        br3Var.run();
-        return true;
-    }
-
-    public abstract void shutdown();
 }

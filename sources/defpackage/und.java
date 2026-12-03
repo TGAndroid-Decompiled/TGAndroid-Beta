@@ -14,17 +14,17 @@ public abstract class und {
     public static final byte[] a = {112, 114, 111, 0};
     public static final byte[] b = {112, 114, 109, 0};
 
-    public static byte[] a(xg3[] xg3VarArr, byte[] bArr) {
+    public static byte[] a(yg3[] yg3VarArr, byte[] bArr) {
         int i = 0;
-        for (xg3 xg3Var : xg3VarArr) {
-            i += ((((xg3Var.g << 1) + 7) & (-8)) / 8) + b(bArr, xg3Var.a, xg3Var.b).getBytes(StandardCharsets.UTF_8).length + 16 + (xg3Var.e << 1) + xg3Var.f;
+        for (yg3 yg3Var : yg3VarArr) {
+            i += ((((yg3Var.g << 1) + 7) & (-8)) / 8) + b(bArr, yg3Var.a, yg3Var.b).getBytes(StandardCharsets.UTF_8).length + 16 + (yg3Var.e << 1) + yg3Var.f;
         }
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(i);
         if (Arrays.equals(bArr, wnd.c)) {
-            for (xg3 xg3Var2 : xg3VarArr) {
-                j(byteArrayOutputStream, xg3Var2, b(bArr, xg3Var2.a, xg3Var2.b));
-                l(byteArrayOutputStream, xg3Var2);
-                int[] iArr = xg3Var2.h;
+            for (yg3 yg3Var2 : yg3VarArr) {
+                j(byteArrayOutputStream, yg3Var2, b(bArr, yg3Var2.a, yg3Var2.b));
+                l(byteArrayOutputStream, yg3Var2);
+                int[] iArr = yg3Var2.h;
                 int length = iArr.length;
                 int i2 = 0;
                 int i3 = 0;
@@ -34,15 +34,15 @@ public abstract class und {
                     i2++;
                     i3 = i4;
                 }
-                k(byteArrayOutputStream, xg3Var2);
+                k(byteArrayOutputStream, yg3Var2);
             }
         } else {
-            for (xg3 xg3Var3 : xg3VarArr) {
-                j(byteArrayOutputStream, xg3Var3, b(bArr, xg3Var3.a, xg3Var3.b));
+            for (yg3 yg3Var3 : yg3VarArr) {
+                j(byteArrayOutputStream, yg3Var3, b(bArr, yg3Var3.a, yg3Var3.b));
             }
-            for (xg3 xg3Var4 : xg3VarArr) {
-                l(byteArrayOutputStream, xg3Var4);
-                int[] iArr2 = xg3Var4.h;
+            for (yg3 yg3Var4 : yg3VarArr) {
+                l(byteArrayOutputStream, yg3Var4);
+                int[] iArr2 = yg3Var4.h;
                 int length2 = iArr2.length;
                 int i5 = 0;
                 int i6 = 0;
@@ -52,7 +52,7 @@ public abstract class und {
                     i5++;
                     i6 = i7;
                 }
-                k(byteArrayOutputStream, xg3Var4);
+                k(byteArrayOutputStream, yg3Var4);
             }
         }
         if (byteArrayOutputStream.size() == i) {
@@ -84,7 +84,7 @@ public abstract class und {
         } else {
             if (!str2.contains("!") && !str2.contains(":")) {
                 if (!str2.endsWith(".apk")) {
-                    return z00.k(new StringBuilder(str), (Arrays.equals(bArr, bArr2) || Arrays.equals(bArr, bArr3)) ? ":" : ":", str2);
+                    return a10.k(new StringBuilder(str), (Arrays.equals(bArr, bArr2) || Arrays.equals(bArr, bArr3)) ? ":" : ":", str2);
                 }
             } else if ("!".equals(obj)) {
                 return str2.replace(":", "!");
@@ -107,7 +107,7 @@ public abstract class und {
         return iArr;
     }
 
-    public static xg3[] d(FileInputStream fileInputStream, byte[] bArr, byte[] bArr2, xg3[] xg3VarArr) {
+    public static yg3[] d(FileInputStream fileInputStream, byte[] bArr, byte[] bArr2, yg3[] yg3VarArr) {
         byte[] bArr3 = wnd.f;
         if (Arrays.equals(bArr, bArr3)) {
             if (!Arrays.equals(wnd.a, bArr2)) {
@@ -117,7 +117,7 @@ public abstract class und {
                     if (fileInputStream.read() <= 0) {
                         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
                         try {
-                            xg3[] e = e(byteArrayInputStream, d, xg3VarArr);
+                            yg3[] e = e(byteArrayInputStream, d, yg3VarArr);
                             byteArrayInputStream.close();
                             return e;
                         } catch (Throwable th) {
@@ -129,13 +129,13 @@ public abstract class und {
                             throw th;
                         }
                     }
-                    jnb.g("Content found after the end of file");
+                    knb.g("Content found after the end of file");
                     return null;
                 }
-                jnb.g("Unsupported meta version");
+                knb.g("Unsupported meta version");
                 return null;
             }
-            jnb.g("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");
+            knb.g("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");
             return null;
         } else if (Arrays.equals(bArr, wnd.g)) {
             int d2 = (int) are.d(2, fileInputStream);
@@ -143,7 +143,7 @@ public abstract class und {
             if (fileInputStream.read() <= 0) {
                 ByteArrayInputStream byteArrayInputStream2 = new ByteArrayInputStream(c2);
                 try {
-                    xg3[] f = f(byteArrayInputStream2, bArr2, d2, xg3VarArr);
+                    yg3[] f = f(byteArrayInputStream2, bArr2, d2, yg3VarArr);
                     byteArrayInputStream2.close();
                     return f;
                 } catch (Throwable th3) {
@@ -155,19 +155,19 @@ public abstract class und {
                     throw th3;
                 }
             }
-            jnb.g("Content found after the end of file");
+            knb.g("Content found after the end of file");
             return null;
         } else {
-            jnb.g("Unsupported meta version");
+            knb.g("Unsupported meta version");
             return null;
         }
     }
 
-    public static xg3[] e(ByteArrayInputStream byteArrayInputStream, int i, xg3[] xg3VarArr) {
+    public static yg3[] e(ByteArrayInputStream byteArrayInputStream, int i, yg3[] yg3VarArr) {
         if (byteArrayInputStream.available() == 0) {
-            return new xg3[0];
+            return new yg3[0];
         }
-        if (i == xg3VarArr.length) {
+        if (i == yg3VarArr.length) {
             String[] strArr = new String[i];
             int[] iArr = new int[i];
             for (int i2 = 0; i2 < i; i2++) {
@@ -175,35 +175,35 @@ public abstract class und {
                 strArr[i2] = new String(are.b((int) are.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
             }
             for (int i3 = 0; i3 < i; i3++) {
-                xg3 xg3Var = xg3VarArr[i3];
-                if (xg3Var.b.equals(strArr[i3])) {
+                yg3 yg3Var = yg3VarArr[i3];
+                if (yg3Var.b.equals(strArr[i3])) {
                     int i4 = iArr[i3];
-                    xg3Var.e = i4;
-                    xg3Var.h = c(byteArrayInputStream, i4);
+                    yg3Var.e = i4;
+                    yg3Var.h = c(byteArrayInputStream, i4);
                 } else {
-                    jnb.g("Order of dexfiles in metadata did not match baseline");
+                    knb.g("Order of dexfiles in metadata did not match baseline");
                     return null;
                 }
             }
-            return xg3VarArr;
+            return yg3VarArr;
         }
-        jnb.g("Mismatched number of dex files found in metadata");
+        knb.g("Mismatched number of dex files found in metadata");
         return null;
     }
 
-    public static xg3[] f(ByteArrayInputStream byteArrayInputStream, byte[] bArr, int i, xg3[] xg3VarArr) {
-        xg3 xg3Var;
+    public static yg3[] f(ByteArrayInputStream byteArrayInputStream, byte[] bArr, int i, yg3[] yg3VarArr) {
+        yg3 yg3Var;
         String str;
         if (byteArrayInputStream.available() == 0) {
-            return new xg3[0];
+            return new yg3[0];
         }
-        if (i == xg3VarArr.length) {
+        if (i == yg3VarArr.length) {
             for (int i2 = 0; i2 < i; i2++) {
                 are.d(2, byteArrayInputStream);
                 String str2 = new String(are.b((int) are.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
                 long d = are.d(4, byteArrayInputStream);
                 int d2 = (int) are.d(2, byteArrayInputStream);
-                if (xg3VarArr.length > 0) {
+                if (yg3VarArr.length > 0) {
                     int indexOf = str2.indexOf("!");
                     if (indexOf < 0) {
                         indexOf = str2.indexOf(":");
@@ -213,40 +213,40 @@ public abstract class und {
                     } else {
                         str = str2;
                     }
-                    for (int i3 = 0; i3 < xg3VarArr.length; i3++) {
-                        if (xg3VarArr[i3].b.equals(str)) {
-                            xg3Var = xg3VarArr[i3];
+                    for (int i3 = 0; i3 < yg3VarArr.length; i3++) {
+                        if (yg3VarArr[i3].b.equals(str)) {
+                            yg3Var = yg3VarArr[i3];
                             break;
                         }
                     }
                 }
-                xg3Var = null;
-                if (xg3Var != null) {
-                    xg3Var.d = d;
+                yg3Var = null;
+                if (yg3Var != null) {
+                    yg3Var.d = d;
                     int[] c = c(byteArrayInputStream, d2);
                     if (Arrays.equals(bArr, wnd.e)) {
-                        xg3Var.e = d2;
-                        xg3Var.h = c;
+                        yg3Var.e = d2;
+                        yg3Var.h = c;
                     }
                 } else {
-                    jnb.g("Missing profile key: ".concat(str2));
+                    knb.g("Missing profile key: ".concat(str2));
                     return null;
                 }
             }
-            return xg3VarArr;
+            return yg3VarArr;
         }
-        jnb.g("Mismatched number of dex files found in metadata");
+        knb.g("Mismatched number of dex files found in metadata");
         return null;
     }
 
-    public static xg3[] g(FileInputStream fileInputStream, byte[] bArr, String str) {
+    public static yg3[] g(FileInputStream fileInputStream, byte[] bArr, String str) {
         if (Arrays.equals(bArr, wnd.b)) {
             int d = (int) are.d(1, fileInputStream);
             byte[] c = are.c(fileInputStream, (int) are.d(4, fileInputStream), (int) are.d(4, fileInputStream));
             if (fileInputStream.read() <= 0) {
                 ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
                 try {
-                    xg3[] h = h(byteArrayInputStream, str, d);
+                    yg3[] h = h(byteArrayInputStream, str, d);
                     byteArrayInputStream.close();
                     return h;
                 } catch (Throwable th) {
@@ -258,31 +258,31 @@ public abstract class und {
                     throw th;
                 }
             }
-            jnb.g("Content found after the end of file");
+            knb.g("Content found after the end of file");
             return null;
         }
-        jnb.g("Unsupported version");
+        knb.g("Unsupported version");
         return null;
     }
 
-    public static xg3[] h(ByteArrayInputStream byteArrayInputStream, String str, int i) {
+    public static yg3[] h(ByteArrayInputStream byteArrayInputStream, String str, int i) {
         int i2;
         int i3 = 0;
         if (byteArrayInputStream.available() == 0) {
-            return new xg3[0];
+            return new yg3[0];
         }
-        xg3[] xg3VarArr = new xg3[i];
+        yg3[] yg3VarArr = new yg3[i];
         for (int i4 = 0; i4 < i; i4++) {
             int d = (int) are.d(2, byteArrayInputStream);
-            xg3VarArr[i4] = new xg3(str, new String(are.b((int) are.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8), are.d(4, byteArrayInputStream), d, (int) are.d(4, byteArrayInputStream), (int) are.d(4, byteArrayInputStream), new int[d], new TreeMap());
+            yg3VarArr[i4] = new yg3(str, new String(are.b((int) are.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8), are.d(4, byteArrayInputStream), d, (int) are.d(4, byteArrayInputStream), (int) are.d(4, byteArrayInputStream), new int[d], new TreeMap());
         }
         int i5 = 0;
         while (i5 < i) {
-            xg3 xg3Var = xg3VarArr[i5];
+            yg3 yg3Var = yg3VarArr[i5];
             int available = byteArrayInputStream.available();
-            int i6 = xg3Var.f;
-            int i7 = xg3Var.g;
-            TreeMap treeMap = xg3Var.i;
+            int i6 = yg3Var.f;
+            int i7 = yg3Var.g;
+            TreeMap treeMap = yg3Var.i;
             int i8 = available - i6;
             int i9 = i3;
             while (byteArrayInputStream.available() > i8) {
@@ -313,7 +313,7 @@ public abstract class und {
             int i12 = i3;
             int i13 = i5;
             if (byteArrayInputStream.available() == i8) {
-                xg3Var.h = c(byteArrayInputStream, xg3Var.e);
+                yg3Var.h = c(byteArrayInputStream, yg3Var.e);
                 BitSet valueOf = BitSet.valueOf(are.b((((i7 << 1) + 7) & (-8)) / 8, byteArrayInputStream));
                 for (int i14 = i12; i14 < i7; i14++) {
                     if (valueOf.get(i14)) {
@@ -335,14 +335,14 @@ public abstract class und {
                 i5 = i13 + 1;
                 i3 = i12;
             } else {
-                jnb.g("Read too much data during profile line parse");
+                knb.g("Read too much data during profile line parse");
                 return null;
             }
         }
-        return xg3VarArr;
+        return yg3VarArr;
     }
 
-    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, xg3[] xg3VarArr) {
+    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, yg3[] yg3VarArr) {
         int i;
         ArrayList arrayList;
         int length;
@@ -353,13 +353,13 @@ public abstract class und {
             ArrayList arrayList3 = new ArrayList(3);
             ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
             try {
-                are.f(byteArrayOutputStream2, xg3VarArr.length);
+                are.f(byteArrayOutputStream2, yg3VarArr.length);
                 int i3 = 2;
-                for (xg3 xg3Var : xg3VarArr) {
-                    are.e(byteArrayOutputStream2, xg3Var.c, 4);
-                    are.e(byteArrayOutputStream2, xg3Var.d, 4);
-                    are.e(byteArrayOutputStream2, xg3Var.g, 4);
-                    String b2 = b(bArr2, xg3Var.a, xg3Var.b);
+                for (yg3 yg3Var : yg3VarArr) {
+                    are.e(byteArrayOutputStream2, yg3Var.c, 4);
+                    are.e(byteArrayOutputStream2, yg3Var.d, 4);
+                    are.e(byteArrayOutputStream2, yg3Var.g, 4);
+                    String b2 = b(bArr2, yg3Var.a, yg3Var.b);
                     Charset charset = StandardCharsets.UTF_8;
                     int length2 = b2.getBytes(charset).length;
                     are.f(byteArrayOutputStream2, length2);
@@ -374,13 +374,13 @@ public abstract class und {
                     ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
                     int i4 = 0;
                     int i5 = 0;
-                    while (i4 < xg3VarArr.length) {
+                    while (i4 < yg3VarArr.length) {
                         try {
-                            xg3 xg3Var2 = xg3VarArr[i4];
+                            yg3 yg3Var2 = yg3VarArr[i4];
                             are.f(byteArrayOutputStream3, i4);
-                            are.f(byteArrayOutputStream3, xg3Var2.e);
-                            i5 = i5 + 4 + (xg3Var2.e << 1);
-                            int[] iArr = xg3Var2.h;
+                            are.f(byteArrayOutputStream3, yg3Var2.e);
+                            i5 = i5 + 4 + (yg3Var2.e << 1);
+                            int[] iArr = yg3Var2.h;
                             int length3 = iArr.length;
                             int i6 = i2;
                             while (i2 < length3) {
@@ -403,19 +403,19 @@ public abstract class und {
                         byteArrayOutputStream2 = new ByteArrayOutputStream();
                         int i9 = 0;
                         int i10 = 0;
-                        while (i9 < xg3VarArr.length) {
+                        while (i9 < yg3VarArr.length) {
                             try {
-                                xg3 xg3Var3 = xg3VarArr[i9];
+                                yg3 yg3Var3 = yg3VarArr[i9];
                                 int i11 = 0;
-                                for (Map.Entry entry : xg3Var3.i.entrySet()) {
+                                for (Map.Entry entry : yg3Var3.i.entrySet()) {
                                     i11 |= ((Integer) entry.getValue()).intValue();
                                 }
                                 ByteArrayOutputStream byteArrayOutputStream4 = new ByteArrayOutputStream();
-                                k(byteArrayOutputStream4, xg3Var3);
+                                k(byteArrayOutputStream4, yg3Var3);
                                 byte[] byteArray3 = byteArrayOutputStream4.toByteArray();
                                 byteArrayOutputStream4.close();
                                 ByteArrayOutputStream byteArrayOutputStream5 = new ByteArrayOutputStream();
-                                l(byteArrayOutputStream5, xg3Var3);
+                                l(byteArrayOutputStream5, yg3Var3);
                                 byte[] byteArray4 = byteArrayOutputStream5.toByteArray();
                                 byteArrayOutputStream5.close();
                                 are.f(byteArrayOutputStream2, i9);
@@ -509,8 +509,8 @@ public abstract class und {
         }
         byte[] bArr4 = wnd.b;
         if (Arrays.equals(bArr, bArr4)) {
-            byte[] a3 = a(xg3VarArr, bArr4);
-            are.e(byteArrayOutputStream, xg3VarArr.length, 1);
+            byte[] a3 = a(yg3VarArr, bArr4);
+            are.e(byteArrayOutputStream, yg3VarArr.length, 1);
             are.e(byteArrayOutputStream, a3.length, 4);
             byte[] a4 = are.a(a3);
             are.e(byteArrayOutputStream, a4.length, 4);
@@ -519,20 +519,20 @@ public abstract class und {
         }
         byte[] bArr5 = wnd.d;
         if (Arrays.equals(bArr, bArr5)) {
-            are.e(byteArrayOutputStream, xg3VarArr.length, 1);
-            for (xg3 xg3Var4 : xg3VarArr) {
-                String b3 = b(bArr5, xg3Var4.a, xg3Var4.b);
+            are.e(byteArrayOutputStream, yg3VarArr.length, 1);
+            for (yg3 yg3Var4 : yg3VarArr) {
+                String b3 = b(bArr5, yg3Var4.a, yg3Var4.b);
                 Charset charset2 = StandardCharsets.UTF_8;
                 are.f(byteArrayOutputStream, b3.getBytes(charset2).length);
-                are.f(byteArrayOutputStream, xg3Var4.h.length);
-                are.e(byteArrayOutputStream, xg3Var4.i.size() << 2, 4);
-                are.e(byteArrayOutputStream, xg3Var4.c, 4);
+                are.f(byteArrayOutputStream, yg3Var4.h.length);
+                are.e(byteArrayOutputStream, yg3Var4.i.size() << 2, 4);
+                are.e(byteArrayOutputStream, yg3Var4.c, 4);
                 byteArrayOutputStream.write(b3.getBytes(charset2));
-                for (Integer num : xg3Var4.i.keySet()) {
+                for (Integer num : yg3Var4.i.keySet()) {
                     are.f(byteArrayOutputStream, num.intValue());
                     are.f(byteArrayOutputStream, 0);
                 }
-                for (int i16 : xg3Var4.h) {
+                for (int i16 : yg3Var4.h) {
                     are.f(byteArrayOutputStream, i16);
                 }
             }
@@ -540,8 +540,8 @@ public abstract class und {
         }
         byte[] bArr6 = wnd.c;
         if (Arrays.equals(bArr, bArr6)) {
-            byte[] a5 = a(xg3VarArr, bArr6);
-            are.e(byteArrayOutputStream, xg3VarArr.length, 1);
+            byte[] a5 = a(yg3VarArr, bArr6);
+            are.e(byteArrayOutputStream, yg3VarArr.length, 1);
             are.e(byteArrayOutputStream, a5.length, 4);
             byte[] a6 = are.a(a5);
             are.e(byteArrayOutputStream, a6.length, 4);
@@ -550,21 +550,21 @@ public abstract class und {
         }
         byte[] bArr7 = wnd.e;
         if (Arrays.equals(bArr, bArr7)) {
-            are.f(byteArrayOutputStream, xg3VarArr.length);
-            for (xg3 xg3Var5 : xg3VarArr) {
-                String str = xg3Var5.a;
-                TreeMap treeMap = xg3Var5.i;
-                String b4 = b(bArr7, str, xg3Var5.b);
+            are.f(byteArrayOutputStream, yg3VarArr.length);
+            for (yg3 yg3Var5 : yg3VarArr) {
+                String str = yg3Var5.a;
+                TreeMap treeMap = yg3Var5.i;
+                String b4 = b(bArr7, str, yg3Var5.b);
                 Charset charset3 = StandardCharsets.UTF_8;
                 are.f(byteArrayOutputStream, b4.getBytes(charset3).length);
                 are.f(byteArrayOutputStream, treeMap.size());
-                are.f(byteArrayOutputStream, xg3Var5.h.length);
-                are.e(byteArrayOutputStream, xg3Var5.c, 4);
+                are.f(byteArrayOutputStream, yg3Var5.h.length);
+                are.e(byteArrayOutputStream, yg3Var5.c, 4);
                 byteArrayOutputStream.write(b4.getBytes(charset3));
                 for (Integer num2 : treeMap.keySet()) {
                     are.f(byteArrayOutputStream, num2.intValue());
                 }
-                for (int i17 : xg3Var5.h) {
+                for (int i17 : yg3Var5.h) {
                     are.f(byteArrayOutputStream, i17);
                 }
             }
@@ -573,19 +573,19 @@ public abstract class und {
         return false;
     }
 
-    public static void j(ByteArrayOutputStream byteArrayOutputStream, xg3 xg3Var, String str) {
+    public static void j(ByteArrayOutputStream byteArrayOutputStream, yg3 yg3Var, String str) {
         Charset charset = StandardCharsets.UTF_8;
         are.f(byteArrayOutputStream, str.getBytes(charset).length);
-        are.f(byteArrayOutputStream, xg3Var.e);
-        are.e(byteArrayOutputStream, xg3Var.f, 4);
-        are.e(byteArrayOutputStream, xg3Var.c, 4);
-        are.e(byteArrayOutputStream, xg3Var.g, 4);
+        are.f(byteArrayOutputStream, yg3Var.e);
+        are.e(byteArrayOutputStream, yg3Var.f, 4);
+        are.e(byteArrayOutputStream, yg3Var.c, 4);
+        are.e(byteArrayOutputStream, yg3Var.g, 4);
         byteArrayOutputStream.write(str.getBytes(charset));
     }
 
-    public static void k(ByteArrayOutputStream byteArrayOutputStream, xg3 xg3Var) {
-        byte[] bArr = new byte[(((xg3Var.g << 1) + 7) & (-8)) / 8];
-        for (Map.Entry entry : xg3Var.i.entrySet()) {
+    public static void k(ByteArrayOutputStream byteArrayOutputStream, yg3 yg3Var) {
+        byte[] bArr = new byte[(((yg3Var.g << 1) + 7) & (-8)) / 8];
+        for (Map.Entry entry : yg3Var.i.entrySet()) {
             int intValue = ((Integer) entry.getKey()).intValue();
             int intValue2 = ((Integer) entry.getValue()).intValue();
             if ((intValue2 & 2) != 0) {
@@ -593,7 +593,7 @@ public abstract class und {
                 bArr[i] = (byte) (bArr[i] | (1 << (intValue % 8)));
             }
             if ((intValue2 & 4) != 0) {
-                int i2 = intValue + xg3Var.g;
+                int i2 = intValue + yg3Var.g;
                 int i3 = i2 / 8;
                 bArr[i3] = (byte) (bArr[i3] | (1 << (i2 % 8)));
             }
@@ -601,9 +601,9 @@ public abstract class und {
         byteArrayOutputStream.write(bArr);
     }
 
-    public static void l(ByteArrayOutputStream byteArrayOutputStream, xg3 xg3Var) {
+    public static void l(ByteArrayOutputStream byteArrayOutputStream, yg3 yg3Var) {
         int i = 0;
-        for (Map.Entry entry : xg3Var.i.entrySet()) {
+        for (Map.Entry entry : yg3Var.i.entrySet()) {
             int intValue = ((Integer) entry.getKey()).intValue();
             if ((((Integer) entry.getValue()).intValue() & 1) != 0) {
                 are.f(byteArrayOutputStream, intValue - i);

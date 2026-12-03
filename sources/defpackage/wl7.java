@@ -1,45 +1,40 @@
 package defpackage;
+public final class wl7 implements yj7 {
+    public final int a;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class wl7 extends ey5 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
-
-    public wl7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    public wl7(int i) {
+        this.a = i;
     }
 
     @Override
+    public final er4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof wl7) && this.a == ((wl7) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
     public final String toString() {
-        return ey5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+        return "Mp4AlternateGroup: " + this.a;
     }
 
-    public final wl7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            wl7 wl7Var = (wl7) arrayList.get(i2);
-            if (wl7Var.b == i) {
-                return wl7Var;
-            }
-        }
-        return null;
-    }
-
-    public final xl7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            xl7 xl7Var = (xl7) arrayList.get(i2);
-            if (xl7Var.b == i) {
-                return xl7Var;
-            }
-        }
-        return null;
+    @Override
+    public final void b(jx6 jx6Var) {
     }
 }

@@ -1,46 +1,140 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class to2 extends qp5 {
-    public final String b;
-    public final String c;
-    public final String d;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class to2 extends FrameLayout {
+    public final ImageView a;
+    public final un b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public int f;
+    public float h;
+    public ValueAnimator n;
 
-    public to2(String str, String str2, String str3) {
-        super("COMM");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+    public to2(Context context, am0 am0Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.h = 1.0f;
+        d5f.a(this);
+        un unVar = new un(false, true, true);
+        this.b = unVar;
+        unVar.u(-9866632);
+        unVar.w(pl.M(9.0f));
+        unVar.setCallback(this);
+        unVar.x(pl.p1("fonts/num.otf"));
+        unVar.K = true;
+        paint.setColor(-14670806);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        FrameLayout frameLayout = new FrameLayout(context);
+        pjb pjbVar = new pjb();
+        pjbVar.a = am0Var;
+        pjbVar.a();
+        pjbVar.g.setColor(-14670806);
+        pjbVar.invalidateSelf();
+        pjbVar.f = pl.M(1.0f);
+        frameLayout.setBackground(pjbVar);
+        addView(frameLayout, sye.e(40, 40, 17));
+        ImageView k = en4.k(context, 2131231785);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(k, sye.e(20, 20, 17));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(2131231786);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
+        frameLayout.addView(imageView, sye.e(20, 20, 17));
+        imageView.setPivotX(pl.M(10.27f));
+        imageView.setPivotY(pl.M(9.58f));
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && to2.class == obj.getClass()) {
-                to2 to2Var = (to2) obj;
-                if (this.c.equals(to2Var.c) && this.b.equals(to2Var.b) && Objects.equals(this.d, to2Var.d)) {
-                    return true;
-                }
-                return false;
+    public final void a(boolean z, boolean z2) {
+        if (z2 && this.e == z) {
+            return;
+        }
+        this.e = z;
+        float f = 180.0f;
+        ImageView imageView = this.a;
+        if (z2) {
+            ViewPropertyAnimator animate = imageView.animate();
+            if (z) {
+                f = 0.0f;
             }
-            return false;
+            op8.t(animate.rotation(f), k63.h, 420L);
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int j = wt2.j(wt2.j(527, 31, this.b), 31, this.c);
-        String str = this.d;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+        if (z) {
+            f = 0.0f;
         }
-        return j + i;
+        imageView.setRotation(f);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        super.dispatchDraw(canvas);
+        float f = this.h;
+        un unVar = this.b;
+        float i = unVar.i() * f;
+        float max = Math.max(pl.M(12.0f), unVar.c() + pl.M(6.0f));
+        canvas.save();
+        RectF rectF = pl.P;
+        rectF.set(getWidth() - max, 0.0f, getWidth(), pl.M(13.0f));
+        canvas.scale(i, i, rectF.centerX(), rectF.centerY());
+        rectF.inset(-pl.M(2.0f), -pl.M(2.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.d);
+        rectF.set(getWidth() - max, 0.0f, getWidth(), pl.M(13.0f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.c);
+        canvas.translate(((max - unVar.c()) / 2.0f) + rectF.left, pl.M(7.0f));
+        unVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public void setCount(int i) {
+        String E;
+        if (i <= 0) {
+            E = "";
+        } else {
+            E = qf6.E(i, ',');
+        }
+        this.b.t(E, true, true);
+        if (this.f != i) {
+            ValueAnimator valueAnimator = this.n;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.n = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.n = ofFloat;
+            ofFloat.addUpdateListener(new ht1(this, (byte) 17));
+            this.n.addListener(new fi2(this, (byte) 2));
+            a10.o(2.5f, this.n);
+            this.n.setDuration(200L);
+            this.n.start();
+            this.f = i;
+        }
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

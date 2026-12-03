@@ -1,3 +1,3 @@
 package defpackage;
-public interface p2 extends ub6 {
+public interface p2 extends wb6 {
 }

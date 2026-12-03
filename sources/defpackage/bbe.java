@@ -1,3 +1,3 @@
 package defpackage;
-public final class bbe extends bgc {
+public final class bbe extends cgc {
 }

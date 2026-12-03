@@ -8,7 +8,7 @@ public abstract class qoe {
             if (qaf.G == null) {
                 qaf.G = new qaf((byte) 15);
             }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", wt2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", zt2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
         return i;
     }

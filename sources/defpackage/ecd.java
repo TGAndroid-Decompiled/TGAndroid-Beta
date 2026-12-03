@@ -19,7 +19,7 @@ public final class ecd extends acd {
             pad padVar = this.r;
             TaskCompletionSource taskCompletionSource = this.h;
             padVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new ipb(padVar, taskCompletionSource, false, (byte) 6));
+            taskCompletionSource.getTask().addOnCompleteListener(new jpb(padVar, taskCompletionSource, false, (byte) 6));
             if (this.r.l.getAndIncrement() > 0) {
                 this.r.b.b("Already connected to the service.", new Object[0]);
             }

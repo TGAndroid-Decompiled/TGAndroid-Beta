@@ -1,63 +1,54 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.Outline;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.os.Build;
-import android.os.Looper;
+import android.view.View;
 import android.view.ViewOutlineProvider;
-public abstract class znc {
-    public static final fj a = new fj((byte) 20);
-    public static final fj b = new fj((byte) 21);
-    private static Path c;
-    public static Outline d;
-    public static Rect e;
+public final class znc extends ViewOutlineProvider {
+    public final boolean a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public static void a(Canvas canvas, u88 u88Var, km7 km7Var) {
-        Path path;
-        Outline outline;
-        Rect rect;
-        ViewOutlineProvider outlineProvider = u88Var.getOutlineProvider();
-        if (!canvas.isHardwareAccelerated() && Build.VERSION.SDK_INT >= 24 && u88Var.getClipToOutline() && outlineProvider != null) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (c == null) {
-                    c = new Path();
-                    d = new Outline();
-                    e = new Rect();
-                }
-                path = c;
-                outline = d;
-                rect = e;
-                outline.setEmpty();
-                rect.setEmpty();
-            } else {
-                path = new Path();
-                outline = new Outline();
-                rect = new Rect();
-            }
-            Path path2 = path;
-            outlineProvider.getOutline(u88Var, outline);
-            path2.rewind();
-            if (!outline.isEmpty() && outline.getRect(rect)) {
-                float radius = outline.getRadius();
-                int i = (radius > 0.0f ? 1 : (radius == 0.0f ? 0 : -1));
-                float f = rect.left;
-                float f2 = rect.top;
-                if (i > 0) {
-                    path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
-                } else {
-                    path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
-                }
-                int save = canvas.save();
-                canvas.clipPath(path2);
-                km7Var.a(canvas);
-                canvas.restoreToCount(save);
-                return;
-            }
-            km7Var.a(canvas);
-            return;
+    public znc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = z;
+        this.b = i;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
+    }
+
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        int i;
+        int i2;
+        int i3;
+        int width = view.getWidth();
+        int height = view.getHeight();
+        boolean z = this.a;
+        int i4 = 0;
+        int i5 = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = i5;
         }
-        km7Var.a(canvas);
+        int i6 = -i;
+        if (this.c) {
+            i2 = 0;
+        } else {
+            i2 = i5;
+        }
+        int i7 = -i2;
+        if (this.d) {
+            i3 = 0;
+        } else {
+            i3 = i5;
+        }
+        int i8 = width + i3;
+        if (!this.e) {
+            i4 = i5;
+        }
+        outline.setRoundRect(i6, i7, i8, height + i4, i5);
     }
 }

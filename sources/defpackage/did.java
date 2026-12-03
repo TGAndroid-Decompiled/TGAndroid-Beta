@@ -6,15 +6,15 @@ import android.os.IInterface;
 import android.os.Parcel;
 import java.util.HashMap;
 public abstract class did {
-    public static final ii6 a = new ii6("CastDynamiteModule", null);
+    public static final ki6 a = new ki6("CastDynamiteModule", null);
 
-    public static wid a(Context context, le1 le1Var, aod aodVar, HashMap hashMap) {
+    public static wid a(Context context, me1 me1Var, aod aodVar, HashMap hashMap) {
         wid madVar;
         yid b = b(context);
-        yv7 yv7Var = new yv7(context.getApplicationContext());
+        zv7 zv7Var = new zv7(context.getApplicationContext());
         Parcel R = b.R();
-        srd.d(R, yv7Var);
-        srd.c(R, le1Var);
+        srd.d(R, zv7Var);
+        srd.c(R, me1Var);
         srd.d(R, aodVar);
         R.writeMap(hashMap);
         Parcel T = b.T(R, 1);
@@ -36,7 +36,7 @@ public abstract class did {
 
     public static yid b(Context context) {
         try {
-            IBinder b = xu3.c(context, xu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            IBinder b = yu3.c(context, yu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
             if (b == null) {
                 return null;
             }
@@ -45,7 +45,7 @@ public abstract class did {
                 return (yid) queryLocalInterface;
             }
             return new mad(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (uu3 e) {
+        } catch (vu3 e) {
             throw new Exception(e);
         }
     }

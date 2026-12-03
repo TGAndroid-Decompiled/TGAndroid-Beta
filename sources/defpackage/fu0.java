@@ -1,53 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_payments;
-public final class fu0 {
-    public final int a;
-    public final long b;
-    public int c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
-    public long f;
-    public boolean g;
-    public boolean h;
-    public int i;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class fu0 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public fu0(int i, long j) {
-        this.g = false;
-        this.h = false;
-        this.a = i;
-        this.b = j;
-        if (System.currentTimeMillis() - this.f > 900000) {
-            this.c = 0;
-            this.h = false;
-            this.d = false;
-            if (this.i != 0) {
-                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
-                this.i = 0;
-            }
-            this.g = false;
-            a();
-        }
+    public fu0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    public final void a() {
-        if (!this.g && !this.h && !this.d) {
-            this.f = System.currentTimeMillis();
-            this.g = true;
-            TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
-            int i = this.a;
-            getconnectedstarrefbots.peer = yg7.s1(i).j1(this.b);
-            getconnectedstarrefbots.limit = 20;
-            ArrayList arrayList = this.e;
-            if (!arrayList.isEmpty()) {
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) z00.g(1, arrayList);
-                getconnectedstarrefbots.flags |= 4;
-                getconnectedstarrefbots.offset_date = connectedbotstarref.date;
-                getconnectedstarrefbots.offset_link = connectedbotstarref.url;
-            }
-            this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new ff(this, (byte) 6));
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ConnectionsManager.getInstance(((ju0) obj).a).cancelRequest(i, true);
+                return;
+            case 1:
+                ((xf1) obj).h0(i);
+                return;
+            case 2:
+                ((mv1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 3:
+                int i2 = ChatActivityEnterView.Y7;
+                ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 4:
+                va2 va2Var = (va2) obj;
+                va2Var.O0 = false;
+                va2Var.b = null;
+                va2Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 5:
+                ConnectionsManager.getInstance(((s34) ((p34) obj).c.b).G.d1).cancelRequest(i, true);
+                return;
+            case 6:
+                ConnectionsManager.getInstance(((fd5) obj).j1.a).cancelRequest(i, true);
+                return;
+            case 7:
+                ((wg6) obj).getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 8:
+                ((h3a) obj).getConnectionsManager().cancelRequest(i, true);
+                return;
+            default:
+                ((uwb) obj).d0(i);
+                return;
         }
     }
 }

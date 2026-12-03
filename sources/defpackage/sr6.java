@@ -1,12 +1,10 @@
 package defpackage;
 
-import java.io.File;
-public final class sr6 extends File {
-    @Override
-    public final boolean delete() {
-        if (d21.a) {
-            ue4.d("delete voice file (joined)");
-        }
-        return super.delete();
+import org.telegram.messenger.MediaController;
+public final class sr6 {
+    public final MediaController a;
+
+    public sr6(MediaController mediaController) {
+        this.a = mediaController;
     }
 }

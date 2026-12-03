@@ -21,7 +21,7 @@ public abstract class kid extends sad implements List, RandomAccess, j$.util.Lis
             }
             return new rhd(this, i);
         }
-        xt3.g(qff.c(i, size, "index"));
+        yt3.g(qff.c(i, size, "index"));
         return null;
     }
 

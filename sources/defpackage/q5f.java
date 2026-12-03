@@ -22,9 +22,9 @@ public abstract class q5f {
         return attributeValue;
     }
 
-    public static bt b(File file, Context context) {
-        dqa c;
-        ?? kraVar = new kra(0);
+    public static ct b(File file, Context context) {
+        eqa c;
+        ?? lraVar = new lra(0);
         try {
             FileInputStream fileInputStream = new FileInputStream(file);
             if (file.exists()) {
@@ -35,22 +35,22 @@ public abstract class q5f {
                     if (next == 1) {
                         break;
                     } else if (next == 2 && newPullParser.getName().equals("target") && (c = c(newPullParser, context)) != null) {
-                        kraVar.put(c.c.b, c);
+                        lraVar.put(c.c.b, c);
                     }
                 }
             }
             fileInputStream.close();
-            return kraVar;
+            return lraVar;
         } catch (Exception e) {
             file.delete();
             Log.e("ShortcutInfoCompatSaver", "Failed to load saved values from file " + file.getAbsolutePath() + ". Old state removed, new added", e);
-            return kraVar;
+            return lraVar;
         }
     }
 
-    public static dqa c(XmlPullParser xmlPullParser, Context context) {
+    public static eqa c(XmlPullParser xmlPullParser, Context context) {
         ComponentName unflattenFromString;
-        dqa dqaVar;
+        eqa eqaVar;
         Intent intent;
         if (xmlPullParser.getName().equals("target")) {
             String a = a(xmlPullParser, "id");
@@ -99,13 +99,13 @@ public abstract class q5f {
                                 }
                             }
                         } else {
-                            dqaVar = null;
+                            eqaVar = null;
                             if (next == 3 && xmlPullParser.getName().equals("target")) {
                                 break;
                             }
                         }
                     } else {
-                        dqaVar = null;
+                        eqaVar = null;
                         break;
                     }
                 }
@@ -127,20 +127,20 @@ public abstract class q5f {
                     obj.c = (Intent[]) arrayList.toArray(new Intent[0]);
                 }
                 if (!hashSet.isEmpty()) {
-                    dt dtVar = new dt(0);
-                    dtVar.addAll(hashSet);
-                    obj.j = dtVar;
+                    et etVar = new et(0);
+                    etVar.addAll(hashSet);
+                    obj.j = etVar;
                 }
                 if (!TextUtils.isEmpty(obj.e)) {
                     Intent[] intentArr = obj.c;
                     if (intentArr != null && intentArr.length != 0) {
-                        return new dqa(obj, a6, a7);
+                        return new eqa(obj, a6, a7);
                     }
-                    nf6.i("Shortcut must have an intent");
-                    return dqaVar;
+                    pf6.i("Shortcut must have an intent");
+                    return eqaVar;
                 }
-                nf6.i("Shortcut must have a non-empty label");
-                return dqaVar;
+                pf6.i("Shortcut must have a non-empty label");
+                return eqaVar;
             }
             return null;
         }
@@ -154,22 +154,22 @@ public abstract class q5f {
         xmlSerializer.attribute(null, str, str2);
     }
 
-    public static void e(XmlSerializer xmlSerializer, dqa dqaVar) {
+    public static void e(XmlSerializer xmlSerializer, eqa eqaVar) {
         Intent[] intentArr;
         xmlSerializer.startTag(null, "target");
-        wpa wpaVar = dqaVar.c;
-        String str = dqaVar.b;
-        String str2 = dqaVar.a;
-        d(xmlSerializer, "id", wpaVar.b);
-        d(xmlSerializer, "short_label", wpaVar.e.toString());
-        d(xmlSerializer, "rank", Integer.toString(wpaVar.m));
-        if (!TextUtils.isEmpty(wpaVar.f)) {
-            d(xmlSerializer, "long_label", wpaVar.f.toString());
+        xpa xpaVar = eqaVar.c;
+        String str = eqaVar.b;
+        String str2 = eqaVar.a;
+        d(xmlSerializer, "id", xpaVar.b);
+        d(xmlSerializer, "short_label", xpaVar.e.toString());
+        d(xmlSerializer, "rank", Integer.toString(xpaVar.m));
+        if (!TextUtils.isEmpty(xpaVar.f)) {
+            d(xmlSerializer, "long_label", xpaVar.f.toString());
         }
-        if (!TextUtils.isEmpty(wpaVar.g)) {
-            d(xmlSerializer, "disabled_message", wpaVar.g.toString());
+        if (!TextUtils.isEmpty(xpaVar.g)) {
+            d(xmlSerializer, "disabled_message", xpaVar.g.toString());
         }
-        ComponentName componentName = wpaVar.d;
+        ComponentName componentName = xpaVar.d;
         if (componentName != null) {
             d(xmlSerializer, "component", componentName.flattenToString());
         }
@@ -179,7 +179,7 @@ public abstract class q5f {
         if (!TextUtils.isEmpty(str)) {
             d(xmlSerializer, "icon_bitmap_path", str);
         }
-        Intent[] intentArr2 = wpaVar.c;
+        Intent[] intentArr2 = xpaVar.c;
         for (Intent intent : (Intent[]) Arrays.copyOf(intentArr2, intentArr2.length)) {
             xmlSerializer.startTag(null, "intent");
             d(xmlSerializer, "action", intent.getAction());
@@ -189,7 +189,7 @@ public abstract class q5f {
             }
             xmlSerializer.endTag(null, "intent");
         }
-        for (String str3 : wpaVar.j) {
+        for (String str3 : xpaVar.j) {
             if (!TextUtils.isEmpty(str3)) {
                 xmlSerializer.startTag(null, "categories");
                 d(xmlSerializer, "name", str3);

@@ -2,197 +2,153 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Point;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.ImageReceiver;
-public abstract class br0 extends View {
-    public int E;
-    public final ImageReceiver F;
-    public boolean G;
-    public boolean H;
-    public final int I;
-    public boolean J;
-    public final eg0 K;
-    public int L;
-    public StaticLayout a;
-    public String b;
-    public String c;
-    public String d;
+public final class br0 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
     public int e;
-    public int f;
-    public int h;
-    public int n;
-    public na6 r;
-    public final ja6 s;
-    public zq0 w;
-    public final int x;
-    public final rtb y;
+    public ColorFilter f;
 
-    public br0(int i, rtb rtbVar, Context context) {
-        super(context);
-        this.s = new ja6(this);
-        this.I = ol.M(4.0f);
-        this.x = i;
-        this.y = rtbVar;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.F = imageReceiver;
-        imageReceiver.K0 = true;
-        imageReceiver.B0 = true;
-        imageReceiver.t1 = (short) 300;
-        int v0 = wtb.v0(wtb.i6, rtbVar);
-        int i2 = lka.T0;
-        this.L = i2;
-        eg0 Y = wtb.Y(v0, i2, i2);
-        this.K = Y;
-        Y.setCallback(this);
+    public br0(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new Paint();
+        this.e = 255;
+        Drawable e = a10.e(context, 2131232166);
+        this.a = e;
+        e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
+        paint.setShader(new RadialGradient(400.0f, 213.0f, 500.0f, -4811527, -9674273, Shader.TileMode.CLAMP));
+        paint2.setColor(-1);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    public final void a() {
-        if (this.r != null) {
-            this.r = null;
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+            drawable.setAlpha(Math.round(this.e * f4));
+            drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+            canvas.save();
+            canvas.translate(f, f2);
+            canvas.scale(f3 / intrinsicWidth, f3 / intrinsicHeight);
+            canvas.translate((-intrinsicWidth) / 2.0f, (-intrinsicHeight) / 2.0f);
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        this.s.e(true);
-        invalidate();
     }
 
-    public final void b(boolean r30, long r31, java.lang.String r33, org.telegram.tgnet.TLObject r34, org.telegram.tgnet.tl.TL_bots.BotInfo r35, java.lang.String r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.br0.b(boolean, long, java.lang.String, org.telegram.tgnet.TLObject, org.telegram.tgnet.tl.TL_bots$BotInfo, java.lang.String):void");
-    }
-
-    public int getSideMenuWidth() {
-        return 0;
-    }
-
-    public CharSequence getText() {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout == null) {
-            return null;
-        }
-        return staticLayout.getText();
+    public final void b(Canvas canvas, Rect rect, float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = rect.left;
+        float f8 = rect.top;
+        canvas.drawLine((f3 * f) + f7, (f4 * f2) + f8, (f5 * f) + f7, (f6 * f2) + f8, this.c);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.F.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.F.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable;
-        float f;
-        canvas.save();
-        canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
-        int width = (getWidth() - this.e) / 2;
-        int M = ol.M(2.0f) + this.E;
-        Drawable k = wtb.q3.k();
-        if (k != null) {
-            k.setBounds(width, M, this.e + width, this.f + M);
-            k.draw(canvas);
-        }
-        Point point = ol.q;
-        int i = point.x;
-        int i2 = point.y;
-        if (getParent() instanceof View) {
-            View view = (View) getParent();
-            i = view.getMeasuredWidth();
-            i2 = view.getMeasuredHeight();
-        }
-        rtb rtbVar = this.y;
-        if (rtbVar != null) {
-            drawable = rtbVar.getDrawable("drawableMsgInMedia");
-        } else {
-            drawable = null;
-        }
-        if (drawable == null) {
-            drawable = wtb.P0("drawableMsgInMedia");
-        }
-        r77 r77Var = (r77) drawable;
-        r77Var.o((int) getY(), i, i2);
-        r77Var.setBounds(width, 0, this.e + width, this.f);
-        r77Var.draw(canvas);
-        eg0 eg0Var = this.K;
-        if (eg0Var != null) {
-            int i3 = this.L;
-            int i4 = lka.T0;
-            if (i3 != i4) {
-                this.L = i4;
-                wtb.E1(eg0Var, i4, i4);
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.e != 0) {
+            ColorFilter colorFilter = this.f;
+            if (colorFilter != null) {
+                Paint paint = this.d;
+                paint.setColorFilter(colorFilter);
+                i = canvas.saveLayer(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                i = -1;
             }
-            eg0Var.setBounds(ol.M(2.0f) + width, ol.M(2.0f), (this.e + width) - ol.M(2.0f), this.f - ol.M(2.0f));
-            eg0Var.draw(canvas);
+            float width = bounds.width() / 800.0f;
+            float height = bounds.height() / 427.0f;
+            int i2 = this.e;
+            Canvas canvas3 = canvas2;
+            Paint paint2 = this.b;
+            paint2.setAlpha(i2);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            canvas3.drawRect(0.0f, 0.0f, 800.0f, 427.0f, paint2);
+            canvas3.restore();
+            int i3 = this.e;
+            Paint paint3 = this.c;
+            paint3.setAlpha(i3);
+            paint3.setStrokeWidth(Math.min(width, height) * 16.4f);
+            b(canvas3, bounds, width, height, 449.809f, 246.04f, 483.703f, 212.418f);
+            b(canvas3, bounds, width, height, 483.703f, 212.418f, 451.291f, 179.901f);
+            b(canvas3, bounds, width, height, 350.197f, 246.04f, 316.302f, 212.418f);
+            b(canvas3, bounds, width, height, 316.302f, 212.418f, 348.716f, 179.901f);
+            b(canvas3, bounds, width, height, 379.613f, 278.0f, 420.657f, 146.0f);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            a(299.339f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(500.651f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(579.018f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(220.979f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(548.102f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(400.0f, 382.172f, 52.0f, 0.123f, canvas3);
+            a(251.891f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(698.424f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(572.549f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(650.19f, 61.1149f, 42.0f, 0.0764f, canvas3);
+            a(399.994f, 18.0016f, 42.0f, 0.1231f, canvas3);
+            a(149.799f, 61.1149f, 42.0f, 0.0753f, canvas3);
+            a(227.44f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(101.565f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(167.057f, 316.916f, 42.0f, 0.15f, canvas3);
+            a(114.502f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(678.299f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(655.947f, 316.916f, 42.0f, 0.15f, canvas3);
+            canvas3.restore();
+            if (i >= 0) {
+                canvas3.restoreToCount(i);
+            }
         }
-        int i5 = this.I;
-        float f2 = this.E - i5;
-        ImageReceiver imageReceiver = this.F;
-        imageReceiver.i0(width + i5, i5, this.e - (i5 << 1), f2);
-        imageReceiver.h(canvas, null);
-        wtb.o2.setColor(wtb.v0(wtb.Vc, rtbVar));
-        wtb.o2.linkColor = wtb.v0(wtb.Xc, rtbVar);
-        canvas.save();
-        if (this.G) {
-            f = 14.0f;
-        } else {
-            f = 11.0f;
-        }
-        int M2 = ol.M(f) + width;
-        this.h = M2;
-        float f3 = M2;
-        int M3 = ol.M(11.0f) + M;
-        this.n = M3;
-        canvas.translate(f3, M3);
-        if (this.s.g(canvas)) {
-            invalidate();
-        }
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
-        canvas.restore();
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            accessibilityNodeInfo.setText(staticLayout.getText());
+    public final int getIntrinsicHeight() {
+        return pl.M(427.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pl.M(800.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        int max = Math.max(0, Math.min(255, i));
+        if (this.e != max) {
+            this.e = max;
+            invalidateSelf();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), ol.M(8.0f) + this.f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.br0.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setAnimating(boolean z) {
-        this.J = z;
-    }
-
-    public void setDelegate(zq0 zq0Var) {
-        this.w = zq0Var;
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.K && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void setColorFilter(ColorFilter colorFilter) {
+        if (this.f != colorFilter) {
+            this.f = colorFilter;
+            invalidateSelf();
         }
-        return true;
     }
 }

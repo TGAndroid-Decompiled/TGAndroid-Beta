@@ -28,7 +28,7 @@ public final class hke extends c4 {
     }
 
     public final String toString() {
-        StringBuilder l = ttb.l("Node{", this.b, ", id=", this.a, ", hops=");
+        StringBuilder l = zzb.l("Node{", this.b, ", id=", this.a, ", hops=");
         l.append(this.c);
         l.append(", isNearby=");
         l.append(this.d);

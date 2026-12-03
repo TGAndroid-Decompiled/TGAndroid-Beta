@@ -1,18 +1,359 @@
 package defpackage;
 
-import android.animation.TypeEvaluator;
-public final class us implements TypeEvaluator {
-    public static final us a = new Object();
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class us extends e implements as7 {
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public final byte I;
+    public boolean J;
+    public final bm6 a;
+    public ts b;
+    public f54 c;
+    public w86 d;
+    public mc9 e;
+    public final HashSet f;
+    public final ArrayList h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public mg2 w;
+    public int x;
+    public int y;
+
+    public us(int i) {
+        super(null);
+        this.a = new bm6();
+        this.f = new HashSet();
+        this.h = new ArrayList();
+        this.I = i;
+    }
 
     @Override
-    public final Object evaluate(float f, Object obj, Object obj2) {
-        int intValue = ((Integer) obj).intValue();
-        float f2 = ((intValue >> 24) & 255) / 255.0f;
-        int intValue2 = ((Integer) obj2).intValue();
-        float pow = (float) Math.pow(((intValue >> 16) & 255) / 255.0f, 2.2d);
-        float pow2 = (float) Math.pow(((intValue >> 8) & 255) / 255.0f, 2.2d);
-        float pow3 = (float) Math.pow((intValue & 255) / 255.0f, 2.2d);
-        float pow4 = (float) Math.pow(((intValue2 >> 16) & 255) / 255.0f, 2.2d);
-        return Integer.valueOf((Math.round(ig4.A(((intValue2 >> 24) & 255) / 255.0f, f2, f, f2) * 255.0f) << 24) | (Math.round(((float) Math.pow(ig4.A(pow4, pow, f, pow), 0.45454545454545453d)) * 255.0f) << 16) | (Math.round(((float) Math.pow(ig4.A((float) Math.pow(((intValue2 >> 8) & 255) / 255.0f, 2.2d), pow2, f, pow2), 0.45454545454545453d)) * 255.0f) << 8) | Math.round(((float) Math.pow(ig4.A((float) Math.pow((intValue2 & 255) / 255.0f, 2.2d), pow3, f, pow3), 0.45454545454545453d)) * 255.0f));
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(wtb.Fi));
+        hashSet.add(Integer.valueOf(wtb.Ji));
+        hashSet.add(Integer.valueOf(wtb.Ii));
+        hashSet.add(Integer.valueOf(wtb.B6));
+        hashSet.add(Integer.valueOf(wtb.z6));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.d7));
+        hashSet.add(Integer.valueOf(wtb.i6));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.v8));
+        hashSet.add(Integer.valueOf(wtb.s8));
+        hashSet.add(Integer.valueOf(wtb.d6));
+    }
+
+    public final void b0() {
+        long j;
+        boolean z;
+        if (!this.J && !this.r) {
+            this.J = true;
+            f54 f54Var = this.c;
+            if (f54Var != null && !this.n) {
+                f54Var.b();
+            }
+            ts tsVar = this.b;
+            if (tsVar != null) {
+                tsVar.f();
+            }
+            TLRPC.TL_messages_getArchivedStickers tL_messages_getArchivedStickers = new TLRPC.TL_messages_getArchivedStickers();
+            ArrayList arrayList = this.h;
+            if (arrayList.isEmpty()) {
+                j = 0;
+            } else {
+                j = ((TLRPC.StickerSetCovered) a10.g(1, arrayList)).set.id;
+            }
+            tL_messages_getArchivedStickers.offset_id = j;
+            tL_messages_getArchivedStickers.limit = 15;
+            boolean z2 = false;
+            byte b = this.I;
+            if (b == 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            tL_messages_getArchivedStickers.masks = z;
+            if (b == 5) {
+                z2 = true;
+            }
+            tL_messages_getArchivedStickers.emojis = z2;
+            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_messages_getArchivedStickers, new gf(this, (byte) 1)), this.classGuid);
+        }
+    }
+
+    public final void c0(TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers) {
+        boolean z;
+        if (!this.s) {
+            ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_archivedStickers.sets;
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                TLRPC.StickerSetCovered stickerSetCovered = arrayList.get(i2);
+                i2++;
+                TLRPC.StickerSetCovered stickerSetCovered2 = stickerSetCovered;
+                Long valueOf = Long.valueOf(stickerSetCovered2.set.id);
+                HashSet hashSet = this.f;
+                if (!hashSet.contains(valueOf)) {
+                    hashSet.add(Long.valueOf(stickerSetCovered2.set.id));
+                    this.h.add(stickerSetCovered2);
+                    i++;
+                }
+            }
+            if (i <= 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.r = z;
+            this.J = false;
+            this.n = true;
+            f54 f54Var = this.c;
+            if (f54Var != null) {
+                f54Var.c();
+            }
+            d0();
+            ts tsVar = this.b;
+            if (tsVar != null) {
+                tsVar.f();
+                return;
+            }
+            return;
+        }
+        this.w = new mg2(this, tL_messages_archivedStickers, (byte) 24);
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        bra braVar = this.simpleActionBar;
+        byte b = this.I;
+        if (b == 0) {
+            braVar.setTitle(qf6.M0(2131754113, null));
+        } else if (b == 5) {
+            braVar.setTitle(qf6.M0(2131754119, null));
+        } else {
+            braVar.setTitle(qf6.M0(2131754118, null));
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 2));
+        this.b = new ts(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        f54 f54Var = new f54(context, null);
+        this.c = f54Var;
+        if (b == 0) {
+            f54Var.setText(qf6.M0(2131754110, null));
+        } else {
+            f54Var.setText(qf6.M0(2131754115, null));
+        }
+        boolean z = this.J;
+        f54 f54Var2 = this.c;
+        if (z) {
+            f54Var2.b();
+        } else {
+            f54Var2.c();
+        }
+        mc9 mc9Var = new mc9(context, null);
+        this.e = mc9Var;
+        mc9Var.setFocusable(true);
+        this.e.setEmptyView(this.c);
+        mc9 mc9Var2 = this.e;
+        w86 w86Var = new w86(1, false);
+        this.d = w86Var;
+        mc9Var2.setLayoutManager(w86Var);
+        this.e.y1();
+        this.e.setSectionsDrawBackground(true);
+        frameLayout.addView(this.e, sye.c(-1.0f, -1));
+        frameLayout.addView(this.c, sye.c(-1.0f, -1));
+        this.e.setAdapter(this.b);
+        this.e.setOnItemClickListener(new u(this, (byte) 4));
+        this.e.setOnScrollListener(new y(this, (byte) 2));
+        return this.fragmentView;
+    }
+
+    public final void d0() {
+        int i;
+        this.H = 0;
+        ArrayList arrayList = this.h;
+        if (!arrayList.isEmpty()) {
+            byte b = this.I;
+            if (b != 0 && b != 5) {
+                i = -1;
+            } else {
+                i = this.H;
+                this.H = i + 1;
+            }
+            this.x = i;
+            int i2 = this.H;
+            this.y = i2;
+            this.E = arrayList.size() + i2;
+            int size = arrayList.size() + this.H;
+            this.H = size;
+            if (!this.r) {
+                this.H = size + 1;
+                this.F = size;
+                this.G = -1;
+                return;
+            }
+            this.H = size + 1;
+            this.G = size;
+            this.F = -1;
+            return;
+        }
+        this.x = -1;
+        this.y = -1;
+        this.E = -1;
+        this.F = -1;
+        this.G = -1;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        mc9 mc9Var;
+        rs rsVar;
+        TLRPC.StickerSetCovered stickersSet;
+        ArrayList arrayList;
+        if (i == es7.Y0) {
+            ArrayList arrayList2 = new ArrayList((List) objArr[0]);
+            int size = arrayList2.size() - 1;
+            while (true) {
+                arrayList = this.h;
+                if (size < 0) {
+                    break;
+                }
+                int size2 = arrayList.size();
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= size2) {
+                        break;
+                    } else if (((TLRPC.StickerSetCovered) arrayList.get(i3)).set.id == ((TLRPC.StickerSetCovered) arrayList2.get(size)).set.id) {
+                        arrayList2.remove(size);
+                        break;
+                    } else {
+                        i3++;
+                    }
+                }
+                size--;
+            }
+            if (!arrayList2.isEmpty()) {
+                arrayList.addAll(0, arrayList2);
+                d0();
+                ts tsVar = this.b;
+                if (tsVar != null) {
+                    tsVar.p(this.y, arrayList2.size());
+                }
+            }
+        } else if (i == es7.x0 && (mc9Var = this.e) != null) {
+            int childCount = mc9Var.getChildCount();
+            for (int i4 = 0; i4 < childCount; i4++) {
+                View childAt = this.e.getChildAt(i4);
+                if ((childAt instanceof rs) && (stickersSet = (rsVar = (rs) childAt).getStickersSet()) != null) {
+                    boolean D0 = iw6.d0(this.currentAccount).D0(stickersSet.set.id, true);
+                    if (D0) {
+                        this.a.l(stickersSet.set.id);
+                        e19 e19Var = rsVar.f;
+                        if (e19Var != null) {
+                            e19Var.a(false, true);
+                        }
+                    }
+                    rsVar.a(D0, true, false);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final mc9 getListViewForSimpleGlass() {
+        return this.e;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new wub(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.c7));
+        f54 f54Var = this.c;
+        int i = wtb.h6;
+        arrayList.add(new wub(f54Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i));
+        arrayList.add(new wub(this.e, 0, new Class[]{ve6.class}, new String[]{"progressBar"}, (Drawable[]) null, (vub) null, i));
+        arrayList.add(new wub(this.e, 196608, new Class[]{rs.class}, new String[]{"addButton"}, (Drawable[]) null, (vub) null, wtb.Hi));
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        b0();
+        d0();
+        es7.f(this.currentAccount).b(this, es7.Y0);
+        es7.f(this.currentAccount).b(this, es7.x0);
+        return true;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        es7.f(this.currentAccount).n(this, es7.Y0);
+        es7.f(this.currentAccount).n(this, es7.x0);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        ts tsVar = this.b;
+        if (tsVar != null) {
+            tsVar.f();
+        }
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            f54 f54Var = this.c;
+            if (f54Var != null) {
+                f54Var.setProgressBarColor(wtb.w0(null, wtb.h6, false));
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        this.s = false;
+        mg2 mg2Var = this.w;
+        if (mg2Var != null) {
+            mg2Var.run();
+            this.w = null;
+        }
+    }
+
+    @Override
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        this.s = true;
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

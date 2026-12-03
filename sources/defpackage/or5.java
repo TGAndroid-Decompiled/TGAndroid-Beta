@@ -1,134 +1,196 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class or5 implements q22 {
-    public final sr5 a;
+import android.graphics.Bitmap;
+import android.os.Trace;
+import java.util.ArrayDeque;
+public final class or5 extends th0 {
+    public final uk0 K;
+    public final sb3 L;
+    public final ArrayDeque M;
+    public boolean N;
+    public boolean O;
+    public nr5 P;
+    public long Q;
+    public long R;
+    public byte S;
+    public int T;
+    public er4 U;
+    public vk0 V;
+    public sb3 W;
+    public x84 X;
+    public Bitmap Y;
+    public boolean Z;
+    public te1 a0;
+    public te1 b0;
+    public int c0;
+    public boolean d0;
 
-    public or5(sr5 sr5Var) {
-        this.a = sr5Var;
+    public or5(uk0 uk0Var) {
+        super(4);
+        this.K = uk0Var;
+        this.L = new sb3(0, 0);
+        this.P = nr5.c;
+        this.M = new ArrayDeque();
+        this.R = -9223372036854775807L;
+        this.Q = -9223372036854775807L;
+        this.S = (byte) 0;
+        this.T = 1;
     }
 
     @Override
-    public final void R() {
-        this.a.q();
-    }
-
-    @Override
-    public final void b0() {
-        ol.u1(this.a.a.getFragmentView().findFocus());
-    }
-
-    @Override
-    public final void n(p1 p1Var) {
-        p1Var.run();
-    }
-
-    @Override
-    public final void t0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        w22 w22Var;
-        sr5 sr5Var = this.a;
-        e eVar = sr5Var.a;
-        if (eVar != null && eVar.getParentActivity() != null && (w22Var = sr5Var.c) != null) {
-            if (i != 8 && i != 7) {
-                w22Var.Y(i);
-                if (i == 0) {
-                    sr5Var.l();
+    public final void B(long j, long j2) {
+        if (!this.O) {
+            if (this.U == null) {
+                em4 em4Var = this.c;
+                em4Var.i();
+                sb3 sb3Var = this.L;
+                sb3Var.clear();
+                int A = A(em4Var, sb3Var, 2);
+                if (A == -5) {
+                    er4 er4Var = (er4) em4Var.c;
+                    er4Var.getClass();
+                    this.U = er4Var;
+                    this.d0 = true;
+                } else if (A == -4) {
+                    v2f.p(sb3Var.isEndOfStream());
+                    this.N = true;
+                    this.O = true;
+                    return;
+                } else {
                     return;
                 }
-                return;
             }
-            HashMap<Object, Object> selectedPhotos = w22Var.p1.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = sr5Var.c.p1.getSelectedPhotosOrder();
-            ArrayList arrayList = new ArrayList();
-            boolean z5 = false;
-            for (int i4 = 0; i4 < selectedPhotosOrder.size(); i4++) {
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                ?? obj2 = new Object();
-                arrayList.add(obj2);
-                String str = null;
-                if (obj instanceof ks6) {
-                    ks6 ks6Var = (ks6) obj;
-                    String str2 = ks6Var.h;
-                    if (str2 != null) {
-                        obj2.c = str2;
-                    } else {
-                        obj2.c = ks6Var.I;
-                    }
-                    obj2.e = ks6Var.c;
-                    obj2.f = ks6Var.g;
-                    obj2.k = ks6Var.s;
-                    obj2.p = ks6Var.d();
-                    obj2.o = ks6Var.b;
-                    obj2.z = ks6Var.m;
-                    obj2.q = true;
-                    CharSequence charSequence = ks6Var.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    }
-                    obj2.d = str;
-                    obj2.i = ks6Var.n;
-                    obj2.j = ks6Var.r;
-                    obj2.h = ks6Var.x;
-                    TLRPC.VideoSize videoSize = ks6Var.S;
-                    obj2.v = videoSize;
-                    z5 = videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup;
-                } else if (obj instanceof os6) {
-                    os6 os6Var = (os6) obj;
-                    String str3 = os6Var.h;
-                    if (str3 != null) {
-                        obj2.c = str3;
-                    } else {
-                        obj2.l = os6Var;
-                    }
-                    obj2.e = os6Var.c;
-                    obj2.f = os6Var.g;
-                    obj2.k = os6Var.s;
-                    CharSequence charSequence2 = os6Var.I;
-                    if (charSequence2 != null) {
-                        str = charSequence2.toString();
-                    }
-                    obj2.d = str;
-                    obj2.i = os6Var.n;
-                    obj2.j = os6Var.r;
-                    obj2.h = os6Var.x;
-                    TLRPC.BotInlineResult botInlineResult = os6Var.N;
-                    if (botInlineResult != null && os6Var.H) {
-                        obj2.m = botInlineResult;
-                        obj2.n = os6Var.O;
-                    }
-                    System.currentTimeMillis();
-                }
+            if (this.V == null) {
+                M();
             }
-            sr5Var.e(arrayList, z5);
-            if (i != 8) {
-                sr5Var.c.W(true);
+            try {
+                Trace.beginSection("drainAndFeedDecoder");
+                do {
+                } while (K(j));
+                do {
+                } while (L(j));
+                Trace.endSection();
+            } catch (aq5 e) {
+                throw e(e, null, false, 4003);
             }
         }
     }
 
     @Override
-    public final boolean x() {
-        return false;
+    public final int G(er4 er4Var) {
+        return uk0.b(er4Var);
+    }
+
+    public final boolean K(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.or5.K(long):boolean");
+    }
+
+    public final boolean L(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.or5.L(long):boolean");
+    }
+
+    public final void M() {
+        if (!this.d0) {
+            return;
+        }
+        er4 er4Var = this.U;
+        er4Var.getClass();
+        int b = uk0.b(er4Var);
+        if (b != x07.a(4, 0, 0, 0) && b != x07.a(3, 0, 0, 0)) {
+            throw e(new Exception("Provided decoder factory can't create decoder for format."), this.U, false, 4005);
+        }
+        vk0 vk0Var = this.V;
+        if (vk0Var != null) {
+            vk0Var.release();
+        }
+        this.V = new vk0(this.K.a);
+        this.d0 = false;
+    }
+
+    public final void N() {
+        this.W = null;
+        this.S = (byte) 0;
+        this.R = -9223372036854775807L;
+        vk0 vk0Var = this.V;
+        if (vk0Var != null) {
+            vk0Var.release();
+            this.V = null;
+        }
     }
 
     @Override
-    public final boolean z0() {
-        return false;
+    public final void d(int i, Object obj) {
+        if (i == 15 || i != 23) {
+            return;
+        }
+        this.X = (x84) obj;
     }
 
     @Override
-    public final void e0(Object obj) {
+    public final String l() {
+        return "ImageRenderer";
     }
 
     @Override
-    public final void p0(TLRPC.User user) {
+    public final boolean n() {
+        return this.O;
     }
 
     @Override
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public final boolean o() {
+        int i = this.T;
+        if (i != 3) {
+            if (i != 0 || !this.Z) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void q() {
+        this.U = null;
+        this.P = nr5.c;
+        this.M.clear();
+        N();
+    }
+
+    @Override
+    public final void r(boolean z, boolean z2) {
+        this.T = z2 ? 1 : 0;
+    }
+
+    @Override
+    public final void s(long j, boolean z, boolean z2) {
+        this.T = Math.min(this.T, 1);
+        this.O = false;
+        this.N = false;
+        this.Y = null;
+        this.a0 = null;
+        this.b0 = null;
+        this.Z = false;
+        this.W = null;
+        vk0 vk0Var = this.V;
+        if (vk0Var != null) {
+            vk0Var.flush();
+        }
+        this.M.clear();
+    }
+
+    @Override
+    public final void t() {
+        N();
+    }
+
+    @Override
+    public final void v() {
+        N();
+        this.T = Math.min(this.T, 1);
+    }
+
+    @Override
+    public final void y(defpackage.er4[] r5, long r6, long r8, defpackage.t37 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.or5.y(er4[], long, long, t37):void");
     }
 }

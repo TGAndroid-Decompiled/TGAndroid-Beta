@@ -1,26 +1,9 @@
 package defpackage;
-public interface r40 {
-    void A();
+public final class r40 extends Exception {
+    public final boolean a;
+    public final er4 b;
 
-    void A0(long j, int i, long j2);
-
-    void K(jj5 jj5Var);
-
-    void Y();
-
-    void f(int i);
-
-    void g0(Exception exc);
-
-    void i(boolean z);
-
-    void j0();
-
-    void m(long j);
-
-    void s(jj5 jj5Var);
-
-    void u0();
-
-    void z();
+    public r40(int r3, int r4, int r5, int r6, defpackage.er4 r7, boolean r8, defpackage.o10 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r40.<init>(int, int, int, int, er4, boolean, o10):void");
+    }
 }

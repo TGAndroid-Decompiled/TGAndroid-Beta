@@ -7,7 +7,7 @@ public abstract class oaf {
                     if (i == 105) {
                         return "PASSIVE";
                     }
-                    yf8.d();
+                    zf8.d();
                     return null;
                 }
                 return "LOW_POWER";

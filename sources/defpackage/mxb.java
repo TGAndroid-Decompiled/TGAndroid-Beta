@@ -1,10 +1,10 @@
 package defpackage;
-public final class mxb implements jy9 {
-    public final jy9 a;
+public final class mxb implements ky9 {
+    public final ky9 a;
     public final long b;
 
-    public mxb(jy9 jy9Var, long j) {
-        this.a = jy9Var;
+    public mxb(ky9 ky9Var, long j) {
+        this.a = ky9Var;
         this.b = j;
     }
 
@@ -29,10 +29,10 @@ public final class mxb implements jy9 {
     }
 
     @Override
-    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
-        int p = this.a.p(dm4Var, rb3Var, i);
+    public final int p(em4 em4Var, sb3 sb3Var, int i) {
+        int p = this.a.p(em4Var, sb3Var, i);
         if (p == -4) {
-            rb3Var.e += this.b;
+            sb3Var.e += this.b;
         }
         return p;
     }

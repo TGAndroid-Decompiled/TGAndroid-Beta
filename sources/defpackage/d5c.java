@@ -1,34 +1,27 @@
 package defpackage;
-public final class d5c implements Runnable {
-    public final byte a;
-    public final e5c b;
 
-    public d5c(e5c e5cVar, byte b) {
-        this.a = b;
-        this.b = e5cVar;
+import android.content.Context;
+import java.util.ArrayList;
+public final class d5c extends p5c {
+    public final r5c p3;
+
+    public d5c(r5c r5cVar, Context context) {
+        super(r5cVar, context);
+        this.p3 = r5cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e5c e5cVar = this.b;
-        switch (b) {
-            case 0:
-                e5cVar.F = null;
-                if (e5cVar.G != -1) {
-                    e5cVar.H.getNotificationCenter().j(e5cVar.G);
-                    e5cVar.G = -1;
-                    return;
-                }
-                return;
-            default:
-                e5cVar.F = null;
-                if (e5cVar.G != -1) {
-                    e5cVar.H.getNotificationCenter().j(e5cVar.G);
-                    e5cVar.G = -1;
-                    return;
-                }
-                return;
+    public final boolean W0() {
+        ArrayList arrayList = this.p3.b;
+        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((j5c) arrayList.get(0)).c == null || ((j5c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.p3.z0();
     }
 }

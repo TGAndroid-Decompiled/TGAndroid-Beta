@@ -1,153 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public abstract class zt9 extends FrameLayout {
-    public ValueAnimator E;
-    public float F;
-    public final yt9 a;
-    public final File b;
-    public long c;
-    public long d;
-    public final Paint e;
-    public final Paint f;
-    public final wt9 h;
-    public np0 n;
-    public uc1 r;
-    public float s;
-    public yu9 w;
-    public ValueAnimator x;
-    public boolean y;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
+public final class zt9 extends CameraView {
+    private final Path a;
+    public final au9 b;
 
-    public zt9(Context context) {
-        super(context);
-        this.c = -1L;
-        this.d = -1L;
-        this.e = new Paint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new wt9(this, (byte) 0);
-        this.s = 1.0f;
-        this.y = false;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.b = vdb.w(xgc.t0, "mp4");
-        yt9 yt9Var = new yt9(this, context);
-        this.a = yt9Var;
-        yt9Var.setScaleX(0.0f);
-        yt9Var.setScaleY(0.0f);
-        addView(yt9Var);
-        yt9Var.setDelegate(new xt9(this));
-        yt9Var.initTexture();
-        setWillNotDraw(false);
+    public zt9(au9 au9Var, Context context) {
+        super(context, true, false);
+        this.b = au9Var;
+        this.a = new Path();
     }
-
-    public final void a(boolean z) {
-        uc1 uc1Var = this.r;
-        if (uc1Var != null) {
-            uc1Var.run();
-            this.r = null;
-        }
-        ol.r(this.h);
-        this.a.destroy(true, null);
-        try {
-            this.b.delete();
-        } catch (Exception unused) {
-        }
-        if (z) {
-            if (getParent() instanceof ViewGroup) {
-                ((ViewGroup) getParent()).removeView(this);
-                return;
-            }
-            return;
-        }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new o89(this, (byte) 10));
-        this.E.addListener(new qb9(this, (byte) 2));
-        this.E.setInterpolator(j63.h);
-        this.E.setDuration(280L);
-        this.E.start();
-    }
-
-    public final long b() {
-        if (this.c < 0) {
-            return 0L;
-        }
-        long j = this.d;
-        if (j < 0) {
-            j = System.currentTimeMillis();
-        }
-        return Math.min(59500L, j - this.c);
-    }
-
-    public abstract void c();
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = ol.P;
-        yt9 yt9Var = this.a;
-        rectF.set(((1.0f - yt9Var.getScaleX()) * (yt9Var.getWidth() / 2.0f)) + yt9Var.getX(), ((1.0f - yt9Var.getScaleY()) * (yt9Var.getHeight() / 2.0f)) + yt9Var.getY(), (yt9Var.getX() + yt9Var.getWidth()) - ((1.0f - yt9Var.getScaleX()) * (yt9Var.getWidth() / 2.0f)), (yt9Var.getY() + yt9Var.getHeight()) - ((1.0f - yt9Var.getScaleY()) * (yt9Var.getHeight() / 2.0f)));
-        int p1 = wtb.p1(this.s, 536870912);
-        Paint paint = this.e;
-        paint.setShadowLayer(ol.M(2.0f), 0.0f, ol.M(0.66f), p1);
-        paint.setAlpha((int) (this.s * 255.0f));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
         super.dispatchDraw(canvas);
-        yu9 yu9Var = this.w;
-        if (yu9Var != null && yu9Var.getWidth() > 0 && this.w.getHeight() > 0) {
-            canvas.save();
-            canvas.translate(rectF.left, rectF.top);
-            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
-            float alpha = this.w.getAlpha();
-            this.w.setDraw(true);
-            this.w.setAlpha(1.0f - this.s);
-            this.w.draw(canvas);
-            this.w.setAlpha(alpha);
-            this.w.setDraw(false);
-            canvas.restore();
-        }
-        if (this.c > 0) {
-            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
-            Paint paint2 = this.f;
-            paint2.setStrokeWidth(ol.M(3.33f));
-            paint2.setColor(wtb.p1(this.s, -1090519041));
-            paint2.setShadowLayer(ol.M(1.0f), 0.0f, ol.M(0.33f), wtb.p1(this.s, 536870912));
-            rectF.inset(-ol.M(7.665f), -ol.M(7.665f));
-            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
-            if (this.d <= 0) {
-                invalidate();
-            }
-        }
+        canvas.restore();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        yt9 yt9Var = this.a;
-        int measuredWidth = ((i3 - i) - yt9Var.getMeasuredWidth()) - ol.M(16.0f);
-        int M = ol.M(72.0f);
-        yt9Var.layout(measuredWidth, M, yt9Var.getMeasuredWidth() + measuredWidth, yt9Var.getMeasuredHeight() + M);
+    public final void receivedAmplitude(double d) {
+        ((xc1) this.b).G.setAmplitude(d);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int min = (int) (Math.min(size, size2) * 0.43f);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
-        setMeasuredDimension(size, size2);
+    public final boolean square() {
+        return true;
     }
 }

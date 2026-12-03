@@ -1,47 +1,54 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-public final class xg implements md {
+public final class xg implements bv7 {
     public final byte a;
-    public final Context b;
+    public final int[] b;
 
-    public xg(Context context, byte b) {
+    public xg(int[] iArr, byte b) {
         this.a = b;
-        this.b = context;
+        this.b = iArr;
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
+    public final String c(int i) {
         byte b = this.a;
-        Context context = this.b;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                try {
-                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
-                    return;
-                } catch (Exception e) {
-                    ue4.g(e, true);
-                    return;
+                int i2 = iArr[i];
+                if (i2 == 0) {
+                    return qf6.M0(2131753834, null);
                 }
-            case 1:
-                k11.u(context, d21.g);
-                return;
-            case 2:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    return;
-                } catch (Exception unused) {
-                    return;
+                if (i2 < 10080) {
+                    return qf6.G(i2 / 1440, "Days", new Object[0]);
                 }
+                if (i2 < 44640) {
+                    return qf6.G(i2 / 10080, "Weeks", new Object[0]);
+                }
+                if (i2 < 525600) {
+                    return qf6.G(i2 / 44640, "Months", new Object[0]);
+                }
+                return qf6.G(i2 / 525600, "Years", new Object[0]);
             default:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    return;
-                } catch (Exception unused2) {
-                    return;
+                int i3 = iArr[i];
+                if (i3 == 0) {
+                    return qf6.M0(2131748050, null);
                 }
+                if (i3 < 60) {
+                    return qf6.G(i3, "Minutes", new Object[0]);
+                }
+                if (i3 < 1440) {
+                    return qf6.G(i3 / 60, "Hours", new Object[0]);
+                }
+                if (i3 < 10080) {
+                    return qf6.G(i3 / 1440, "Days", new Object[0]);
+                }
+                if (i3 < 44640) {
+                    return qf6.G(i3 / 10080, "Weeks", new Object[0]);
+                }
+                if (i3 < 525600) {
+                    return qf6.G(i3 / 44640, "Months", new Object[0]);
+                }
+                return qf6.G(i3 / 525600, "Years", new Object[0]);
         }
     }
 }

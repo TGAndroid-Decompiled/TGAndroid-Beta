@@ -1,20 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-public final class zfd implements bod, vu3, js2, gqf {
+public final class zfd implements bod, wu3, ks2, gqf {
     @Override
-    public final Object X(rn2 rn2Var) {
-        return new gf9(rn2Var.e(khe.class));
+    public final Object X(sn2 sn2Var) {
+        return new hf9(sn2Var.e(khe.class));
     }
 
     @Override
     public final int a(Context context, String str, boolean z) {
-        return xu3.d(context, str, z);
+        return yu3.d(context, str, z);
     }
 
     @Override
     public final int b(Context context, String str) {
-        return xu3.a(context, str);
+        return yu3.a(context, str);
     }
 
     @Override

@@ -1,23 +1,19 @@
 package defpackage;
 
-import android.media.AudioTrack;
-import android.media.AudioTrack$StreamEventCallback;
-public final class f50 extends AudioTrack$StreamEventCallback {
-    public final g50 a;
+import android.os.Handler;
+import java.util.concurrent.Executor;
+public final class f50 implements Executor {
+    public final byte a;
+    public final Handler b;
 
-    public f50(g50 g50Var) {
-        this.a = g50Var;
+    public f50(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 
-    public final void onDataRequest(AudioTrack audioTrack, int i) {
-        this.a.c.i.e(-1, new v00((byte) 4));
-    }
-
-    public final void onPresentationEnded(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new v00((byte) 5));
-    }
-
-    public final void onTearDown(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new v00((byte) 4));
+    @Override
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
     }
 }

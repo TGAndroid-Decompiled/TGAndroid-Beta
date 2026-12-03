@@ -46,8 +46,8 @@ public final class i8d implements ValueAnimator.AnimatorUpdateListener {
             if (i3 == 0) {
                 p8dVar.c(i2, a9dVar.f(i2));
             } else {
-                eu5 f = a9dVar.f(i2);
-                eu5 f2 = this.c.a.f(i2);
+                gu5 f = a9dVar.f(i2);
+                gu5 f2 = this.c.a.f(i2);
                 float f3 = 1.0f - b;
                 p8dVar.c(i2, d9d.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
             }

@@ -1,20 +1,15 @@
 package defpackage;
-public abstract class tua implements xj7 {
-    @Override
-    public final cr4 a() {
-        return null;
-    }
 
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
-    }
-
-    @Override
-    public final void b(hx6 hx6Var) {
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class tua {
+    public int g;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final Paint c = new Paint();
+    public final ArrayList e = new ArrayList();
+    public float f = 1.0f;
+    public final float h = 1000.0f / pl.r;
+    public final float[] d = new float[800];
 }

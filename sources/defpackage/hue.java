@@ -20,7 +20,7 @@ public abstract class hue {
         }
         String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
         GLES20.glDeleteShader(glCreateShader);
-        jnb.g(glGetShaderInfoLog);
+        knb.g(glGetShaderInfoLog);
         return 0;
     }
 

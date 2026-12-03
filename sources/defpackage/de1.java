@@ -1,37 +1,28 @@
 package defpackage;
-public final class de1 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
 
-    public de1(ks9 ks9Var, ee1 ee1Var, g67 g67Var, c67 c67Var) {
-        this.a = (byte) 0;
-        this.e = ks9Var;
-        this.b = ee1Var;
-        this.c = g67Var;
-        this.d = c67Var;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.de1.a():void");
-    }
-
-    private final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.de1.b():void");
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class de1 extends c4 {
+    public static final Parcelable.Creator<de1> CREATOR = new y9e((byte) 10);
+    public ArrayList a;
+    public boolean b;
+    public boolean c;
+    public int d;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.de1.run():void");
-    }
-
-    public de1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.h(parcel, 1, this.a);
+        boolean z = this.b;
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.c;
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        int i2 = this.d;
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        v4f.s(parcel, r);
     }
 }

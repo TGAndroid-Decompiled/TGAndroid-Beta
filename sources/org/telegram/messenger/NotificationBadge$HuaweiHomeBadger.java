@@ -3,14 +3,14 @@ package org.telegram.messenger;
 import android.os.Bundle;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$HuaweiHomeBadger implements rr7 {
+public class NotificationBadge$HuaweiHomeBadger implements sr7 {
     @Override
     public final void a(int i) {
         Bundle bundle = new Bundle();
         bundle.putString("package", a.b.getPackageName());
-        bundle.putString("class", tr7.d.getClassName());
+        bundle.putString("class", ur7.d.getClassName());
         bundle.putInt("badgenumber", i);
-        ol.d3(new nf7(bundle, (byte) 14));
+        pl.e3(new pf7(bundle, (byte) 14));
     }
 
     @Override

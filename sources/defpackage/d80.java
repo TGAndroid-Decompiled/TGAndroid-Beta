@@ -1,14 +1,14 @@
 package defpackage;
-public final class d80 implements wv7 {
+public final class d80 implements xv7 {
     public static final d80 a = new Object();
-    public static final kd4 b = new kd4("logSource", z00.n(z00.m(w19.class, new iy(1))));
-    public static final kd4 c = new kd4("logEventDropped", z00.n(z00.m(w19.class, new iy(2))));
+    public static final ld4 b = new ld4("eventsDroppedCount", a10.n(a10.m(x19.class, new jy(1))));
+    public static final ld4 c = new ld4("reason", a10.n(a10.m(x19.class, new jy(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
         fi6 fi6Var = (fi6) obj;
-        xv7 xv7Var = (xv7) obj2;
-        xv7Var.a(b, fi6Var.a);
-        xv7Var.a(c, fi6Var.b);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.g(b, fi6Var.a);
+        yv7Var.a(c, fi6Var.b);
     }
 }

@@ -4,16 +4,16 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class sca implements RequestDelegate {
-    public final TLRPC.TL_messages_startHistoryImport a;
-    public final tca b;
+    public final String a;
+    public final uca b;
 
-    public sca(tca tcaVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
-        this.b = tcaVar;
-        this.a = tL_messages_startHistoryImport;
+    public sca(uca ucaVar, String str) {
+        this.b = ucaVar;
+        this.a = str;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ol.d3(new hs9((Object) this, tL_error, (TLObject) this.a, (byte) 14));
+        pl.e3(new kca(this, this.a, (byte) 1));
     }
 }

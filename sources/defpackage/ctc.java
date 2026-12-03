@@ -1,35 +1,32 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class ctc implements ValueAnimator.AnimatorUpdateListener {
+public final class ctc implements Runnable {
     public final byte a;
-    public final ftc b;
+    public final htc b;
+    public final int c;
 
-    public ctc(ftc ftcVar, byte b) {
+    public ctc(htc htcVar, int i, byte b) {
         this.a = b;
-        this.b = ftcVar;
+        this.b = htcVar;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        ftc ftcVar = this.b;
+        int i = this.c;
+        htc htcVar = this.b;
         switch (b) {
             case 0:
-                ftcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ftcVar.invalidate();
+                pl.e3(new ctc(htcVar, i, (byte) 2));
                 return;
             case 1:
-                ftcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ftcVar.invalidate();
+                pl.e3(new ctc(htcVar, i, (byte) 3));
                 return;
             case 2:
-                ftcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ftcVar.invalidate();
+                htcVar.c(i);
                 return;
             default:
-                ftcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ftcVar.invalidate();
+                htcVar.a(i);
                 return;
         }
     }

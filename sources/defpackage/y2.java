@@ -20,7 +20,7 @@ public final class y2 extends z2 implements RandomAccess {
         if (i >= 0 && i < i2) {
             return this.a.get(this.b + i);
         }
-        xt3.g(z00.h(i, i2, "index: ", ", size: "));
+        yt3.g(a10.h(i, i2, "index: ", ", size: "));
         return null;
     }
 

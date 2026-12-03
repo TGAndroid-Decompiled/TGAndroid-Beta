@@ -19,13 +19,13 @@ public final class y9e implements Parcelable.Creator {
     public final Object[] newArray(int i) {
         switch (this.a) {
             case 0:
-                return new it5[i];
+                return new kt5[i];
             case 1:
-                return new mf0[i];
+                return new nf0[i];
             case 2:
                 return new u4e[i];
             case 3:
-                return new v26[i];
+                return new x26[i];
             case 4:
                 return new gxe[i];
             case 5:
@@ -33,13 +33,13 @@ public final class y9e implements Parcelable.Creator {
             case 6:
                 return new LatLng[i];
             case 7:
-                return new jt5[i];
+                return new lt5[i];
             case 8:
                 return new z9e[i];
             case 9:
-                return new pf0[i];
+                return new qf0[i];
             case 10:
-                return new ce1[i];
+                return new de1[i];
             case 11:
                 return new bae[i];
             case 12:
@@ -61,13 +61,13 @@ public final class y9e implements Parcelable.Creator {
             case 20:
                 return new ehe[i];
             case 21:
-                return new aq5[i];
+                return new cq5[i];
             case 22:
-                return new jo6[i];
+                return new lo6[i];
             case 23:
-                return new h94[i];
+                return new i94[i];
             case 24:
-                return new of0[i];
+                return new pf0[i];
             case 25:
                 return new BinderWrapper[i];
             case 26:

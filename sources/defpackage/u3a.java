@@ -1,389 +1,233 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.app.Dialog;
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
+import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.PowerManager;
-import android.view.Choreographer;
+import android.graphics.Shader;
+import android.graphics.Typeface;
 import android.view.TextureView;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.TextView;
-import java.util.WeakHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class u3a extends Dialog {
-    public TextView E;
-    public final ev3 F;
-    public float G;
-    public float H;
-    public boolean I;
-    public float J;
-    public boolean K;
-    public float L;
-    public rtb M;
-    public s87 N;
-    public t3a O;
-    public ld2 P;
-    public TextureView Q;
-    public boolean R;
-    public final RectF S;
-    public boolean T;
-    public float U;
-    public float V;
-    public l50 W;
-    public boolean X;
-    public gn1 Y;
-    public kg2 Z;
-    public final Activity a;
-    public final p3a a0;
-    public final z56 b;
-    public float b0;
-    public final s3a c;
-    public boolean c0;
-    public etb d;
-    public pd d0;
-    public eu5 e;
-    public ValueAnimator e0;
-    public Bitmap f;
-    public ValueAnimator f0;
-    public BitmapShader h;
-    public Paint n;
-    public Matrix r;
-    public float s;
-    public float w;
-    public llc x;
-    public ek5 y;
+import android.view.animation.LinearInterpolator;
+public final class u3a extends md2 {
+    public boolean Pd;
+    public final RectF Qd;
+    public final RectF Rd;
+    public final RectF Sd;
+    public RadialGradient Td;
+    public Paint Ud;
+    public Matrix Vd;
+    private Path Wd;
+    public Paint Xd;
+    public final Paint Yd;
+    public qyb Zd;
+    public final um ae;
+    public final int be;
+    public final int ce;
+    public final v3a de;
 
-    public u3a(Activity activity) {
-        super(activity, 2131755352);
-        this.e = eu5.e;
-        this.S = new RectF();
-        this.U = 0.0f;
-        this.V = 0.0f;
-        this.a0 = new p3a(this, (byte) 0);
-        this.b0 = 0.0f;
-        this.c0 = false;
-        this.a = activity;
-        ol.T(getWindow());
-        z56 z56Var = new z56((byte) 20, activity, this);
-        this.b = z56Var;
-        z56Var.setOnClickListener(new q3a(this, (byte) 0));
-        s3a s3aVar = new s3a(this, activity);
-        this.c = s3aVar;
-        s3aVar.setClipToPadding(false);
-        z56Var.addView(s3aVar, sye.e(-1, -1, 119));
-        r3a r3aVar = new r3a(this, (byte) 0);
-        WeakHashMap weakHashMap = jnc.a;
-        bnc.i(z56Var, r3aVar);
-        if (lka.o0) {
-            this.F = new ev3();
-        }
+    public u3a(v3a v3aVar, Context context, int i, stb stbVar, int i2, int i3) {
+        super(context, i, false, null, stbVar);
+        this.de = v3aVar;
+        this.be = i2;
+        this.ce = i3;
+        this.Pd = false;
+        this.Qd = new RectF();
+        this.Rd = new RectF();
+        this.Sd = new RectF();
+        this.Wd = new Path();
+        this.Yd = new Paint(1);
+        this.ae = new um(0.0f, this, 0L, 120L, new LinearInterpolator());
     }
 
-    public final void a(boolean z, p3a p3aVar) {
-        float f;
-        long j;
-        ValueAnimator valueAnimator = this.e0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override
+    public final void A1(float f, Canvas canvas, boolean z) {
+        canvas.save();
+        v3a v3aVar = this.de;
+        if (v3aVar.T) {
+            int i = this.Q9;
+            u87 u87Var = v3aVar.N;
+            int i2 = 0;
+            if (u87Var != null && u87Var.P3()) {
+                u87 u87Var2 = v3aVar.N;
+                if (u87Var2 != null && u87Var2.D == 19) {
+                    i2 = 4;
+                }
+                i2 += 20;
+            }
+            canvas.translate(((this.Rd.right - (pl.M(8 + i2) + i)) - this.S9) * v3aVar.s, 0.0f);
         }
-        ValueAnimator valueAnimator2 = this.f0;
-        if (valueAnimator2 != null) {
-            valueAnimator2.cancel();
-        }
-        d();
-        float f2 = this.s;
-        float f3 = 0.0f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.e0 = ofFloat;
-        ofFloat.addUpdateListener(new a30((byte) 8, this, z));
-        this.e0.addListener(new cx(this, z, p3aVar, (byte) 12));
-        if (!z && this.Z == null) {
-            j = 330;
-        } else {
-            j = 520;
-        }
-        ValueAnimator valueAnimator3 = this.e0;
-        j63 j63Var = j63.h;
-        valueAnimator3.setInterpolator(j63Var);
-        this.e0.setDuration(j);
-        this.e0.start();
-        float f4 = this.w;
-        if (z) {
-            f3 = 1.0f;
-        }
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f4, f3);
-        this.f0 = ofFloat2;
-        ofFloat2.addUpdateListener(new o89(this, (byte) 20));
-        this.f0.addListener(new zh4((byte) 29, this, z));
-        this.f0.setDuration(((float) j) * 1.5f);
-        this.f0.setInterpolator(j63Var);
-        this.f0.start();
+        super.A1(f, canvas, z);
+        canvas.restore();
     }
 
-    public final void b() {
-        super.dismiss();
-    }
-
-    public final void c() {
-        super.dismiss();
-    }
-
-    public final void d() {
-        if (!this.I) {
-            z56 z56Var = this.b;
-            if (z56Var.getWidth() > 0) {
-                ld2 ld2Var = this.P;
-                if (ld2Var != null) {
-                    int[] iArr = new int[2];
-                    ld2Var.getLocationOnScreen(iArr);
-                    int width = z56Var.getWidth();
-                    eu5 eu5Var = this.e;
-                    this.G = (iArr[0] - this.e.a) - ((((width - eu5Var.a) - eu5Var.c) - this.P.getWidth()) / 2.0f);
-                    int height = z56Var.getHeight();
-                    eu5 eu5Var2 = this.e;
-                    this.H = ig4.x(((height - eu5Var2.b) - eu5Var2.d) - this.P.getHeight(), this.L, 2.0f, iArr[1] - this.e.b);
-                    if (!this.K) {
-                        this.K = true;
-                        float i = (Utilities.i((this.P.getHeight() / 2.0f) + iArr[1], z56Var.getHeight() * 0.7f, z56Var.getHeight() * 0.3f) - (this.P.getHeight() / 2.0f)) - ((z56Var.getHeight() - this.P.getHeight()) / 2.0f);
-                        this.J = i;
-                        if (this.T) {
-                            this.J = 0.0f;
-                        } else {
-                            this.J = ol.S1(0.0f, i, 0.78f);
+    @Override
+    public final void N0(Canvas canvas) {
+        Paint paint = this.Ud;
+        v3a v3aVar = this.de;
+        if (paint != null) {
+            float f = v3aVar.s;
+            RectF rectF = v3aVar.S;
+            if (f > 0.0f) {
+                if (v3aVar.R) {
+                    if (this.Xc) {
+                        Bitmap bitmap = v3aVar.Q.getBitmap();
+                        if (bitmap != null) {
+                            canvas.save();
+                            this.Wd.rewind();
+                            this.Wd.addCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, Path.Direction.CW);
+                            canvas.clipPath(this.Wd);
+                            canvas.scale(rectF.width() / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                            canvas.translate(rectF.left, rectF.top);
+                            canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                            canvas.restore();
+                            bitmap.recycle();
                         }
+                    } else {
+                        float centerX = rectF.centerX();
+                        float centerY = rectF.centerY();
+                        float width = rectF.width() / 2.0f;
+                        if (this.Xd == null) {
+                            Paint paint2 = new Paint(1);
+                            this.Xd = paint2;
+                            paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                        }
+                        canvas.drawCircle(centerX, centerY, width, this.Xd);
                     }
-                    e();
+                    getPhotoImage().setAlpha(Math.max(1.0f - this.ae.d(v3aVar.R), 1.0f - v3aVar.s));
+                    getPhotoImage().h(canvas, null);
                 } else {
-                    this.H = 0.0f;
-                    this.G = 0.0f;
-                }
-                this.I = true;
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        t3a t3aVar;
-        if (!this.c0) {
-            pd pdVar = this.d0;
-            if (pdVar != null) {
-                pdVar.dismiss();
-                this.d0 = null;
-            }
-            this.c0 = true;
-            ek5 ek5Var = this.y;
-            if (ek5Var != null) {
-                ek5Var.f(true);
-            }
-            llc llcVar = this.x;
-            if (llcVar != null) {
-                llcVar.f0();
-                this.x.l0();
-                this.x = null;
-            }
-            if (!this.T && (t3aVar = this.O) != null && t3aVar.getSeekBarWaveform() != null) {
-                h4a seekBarWaveform = this.O.getSeekBarWaveform();
-                seekBarWaveform.L = this.s;
-                ld2 ld2Var = seekBarWaveform.n;
-                if (ld2Var != null) {
-                    ld2Var.invalidate();
+                    getPhotoImage().h(canvas, null);
                 }
             }
-            this.I = false;
-            d();
-            a(false, new p3a(this, (byte) 3));
-            z56 z56Var = this.b;
-            z56Var.invalidate();
-            kg2 kg2Var = this.Z;
-            if (kg2Var != null) {
-                ld2 ld2Var2 = this.P;
-                if (ld2Var2 != null) {
-                    ld2Var2.Eb = true;
-                }
-                ol.d3(kg2Var);
-                this.Z = null;
-                etb etbVar = new etb(this.a, null);
-                this.d = etbVar;
-                z56Var.addView(etbVar, sye.e(-1, -1, 119));
-                etb etbVar2 = this.d;
-                t3a t3aVar2 = this.O;
-                p3a p3aVar = new p3a(this, (byte) 1);
-                ctb ctbVar = etbVar2.a;
-                if (ctbVar != null) {
-                    ctbVar.b(1.5f, t3aVar2, p3aVar);
-                    Choreographer.getInstance().postFrameCallback(etbVar2.b);
-                } else {
-                    dtb dtbVar = new dtb(t3aVar2, p3aVar);
-                    dtbVar.g = 1.5f;
-                    etbVar2.c.add(dtbVar);
-                }
-                WindowManager.LayoutParams attributes = getWindow().getAttributes();
-                attributes.flags |= 16;
-                getWindow().setAttributes(attributes);
-            }
-            ev3 ev3Var = this.F;
-            if (ev3Var != null) {
-                PowerManager.WakeLock wakeLock = ev3Var.h;
-                SensorManager sensorManager = ev3Var.a;
-                if (ev3Var.n) {
-                    Sensor sensor = ev3Var.f;
-                    if (sensor != null) {
-                        sensorManager.unregisterListener(ev3Var, sensor);
-                    }
-                    Sensor sensor2 = ev3Var.e;
-                    if (sensor2 != null) {
-                        sensorManager.unregisterListener(ev3Var, sensor2);
-                    }
-                    Sensor sensor3 = ev3Var.d;
-                    if (sensor3 != null) {
-                        sensorManager.unregisterListener(ev3Var, sensor3);
-                    }
-                    sensorManager.unregisterListener(ev3Var, ev3Var.c);
-                    if (wakeLock != null && wakeLock.isHeld()) {
-                        wakeLock.release();
-                    }
-                    ev3Var.n = false;
-                }
-            }
-        }
-    }
-
-    public final void e() {
-        if (this.d == null) {
-            this.O.setTranslationX(ol.S1(this.G, 0.0f, this.s));
-            this.O.setTranslationY(ol.S1(this.H, this.J, this.s));
-            ek5 ek5Var = this.y;
-            if (ek5Var != null) {
-                ek5Var.setTranslationX(ol.S1(this.G, 0.0f, this.s));
-                this.y.setTranslationY(ol.S1(this.H, this.J, this.s));
-            }
-            if (this.Q != null) {
-                this.c.invalidate();
-            }
-        }
-    }
-
-    @Override
-    public final void onBackPressed() {
-        s87 s87Var;
-        int i;
-        int i2;
-        pd pdVar = this.d0;
-        if (pdVar != null) {
-            pdVar.dismiss();
-            this.d0 = null;
-        } else if (!this.c0 && (s87Var = this.N) != null && !s87Var.O3()) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.M, getContext());
-            if (this.T) {
-                i = 2131743233;
-            } else {
-                i = 2131743155;
-            }
-            String M0 = of6.M0(i, null);
-            pd pdVar2 = alertDialog$Builder.a;
-            pdVar2.S = M0;
-            if (this.T) {
-                i2 = 2131743234;
-            } else {
-                i2 = 2131743156;
-            }
-            pdVar2.U = of6.M0(i2, null);
-            alertDialog$Builder.j(of6.M0(2131751728, null), new r3a(this, (byte) 1));
-            alertDialog$Builder.g(of6.M0(2131751555, null), new r3a(this, (byte) 2));
-            this.d0 = pdVar2;
-            pdVar2.show();
-            TextView textView = (TextView) this.d0.c(-2);
-            if (textView != null) {
-                uub.X(textView, wtb.q7, null);
-            }
+            this.Vd.reset();
+            float width2 = (rectF.width() / 76.8f) * v3aVar.w;
+            this.Vd.postScale(width2, width2);
+            this.Vd.postTranslate(rectF.centerX(), rectF.centerY());
+            this.Td.setLocalMatrix(this.Vd);
+            canvas.saveLayerAlpha(rectF, 255, 31);
+            super.N0(canvas);
+            canvas.save();
+            canvas.drawRect(rectF, this.Ud);
+            canvas.restore();
+            canvas.restore();
         } else {
-            super.onBackPressed();
+            super.N0(canvas);
+        }
+        canvas.saveLayerAlpha(v3aVar.S, (int) (v3aVar.w * 178.0f), 31);
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint3 = this.Yd;
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(pl.M(3.33f));
+        paint3.setColor(-1);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        RectF rectF2 = pl.P;
+        rectF2.set(v3aVar.S);
+        rectF2.inset(pl.M(7.0f), pl.M(7.0f));
+        canvas.drawArc(rectF2, -90.0f, (1.0f - v3aVar.b0) * (-360.0f), false, paint3);
+        if (this.Zd == null) {
+            qyb qybVar = new qyb(120);
+            this.Zd = qybVar;
+            qybVar.b = true;
+        }
+        paint3.setStrokeWidth(pl.M(2.8f));
+        this.Zd.a((1.0f - v3aVar.b0) * (-360.0f), 1.0f, canvas, paint3, rectF2);
+        canvas.restore();
+    }
+
+    @Override
+    public final void O0(Canvas canvas) {
+        float f = this.de.w;
+        Typeface typeface = pl.a;
+        super.O0(canvas);
+    }
+
+    @Override
+    public final int getBoundsLeft() {
+        return 0;
+    }
+
+    @Override
+    public final int getBoundsRight() {
+        return getWidth();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        v3a v3aVar = this.de;
+        boolean z = v3aVar.T;
+        RectF rectF = v3aVar.S;
+        if (z) {
+            boolean z2 = this.Pd;
+            RectF rectF2 = this.Rd;
+            RectF rectF3 = this.Qd;
+            if (!z2) {
+                rectF3.set(getPhotoImage().L0, getPhotoImage().M0, getPhotoImage().w(), getPhotoImage().x());
+                float min = Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.92f;
+                rectF2.set((getMeasuredWidth() - min) / 2.0f, (getMeasuredHeight() - min) / 2.0f, (getMeasuredWidth() + min) / 2.0f, (getMeasuredHeight() + min) / 2.0f);
+                this.Pd = true;
+                this.Td = new RadialGradient(0.0f, 0.0f, 48.0f, new int[]{-1, -1, 0}, new float[]{0.0f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
+                Paint paint = new Paint(1);
+                this.Ud = paint;
+                paint.setShader(this.Td);
+                this.Ud.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.Vd = new Matrix();
+            }
+            pl.X1(v3aVar.s, rectF3, rectF2, rectF);
+            RectF rectF4 = this.Sd;
+            if (!rectF4.equals(rectF)) {
+                rectF4.set(rectF);
+                v3aVar.c.invalidate();
+            }
+            x3(rectF.left, rectF.top, rectF.width(), rectF.height());
+            getPhotoImage().q0((int) rectF.width());
+            if (v3aVar.s > 0.0f && v3aVar.R) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            } else {
+                canvas2 = canvas;
+            }
+            this.wd = 1.0f - v3aVar.s;
+        } else {
+            canvas2 = canvas;
+        }
+        d1(canvas2);
+        if (v3aVar.T && v3aVar.s > 0.0f && v3aVar.R) {
+            canvas2.restore();
         }
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        z56 z56Var = this.b;
-        setContentView(z56Var, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.softInputMode = 48;
-        attributes.flags = (-2013069056) | i;
-        boolean z = d21.a;
-        attributes.flags = i | (-2013060864);
-        ol.g2();
-        attributes.flags |= 1152;
-        window.setAttributes(attributes);
-        z56Var.setSystemUiVisibility(1284);
-        ol.k3(z56Var, !wtb.I.o());
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.be, this.ce);
     }
 
     @Override
-    public final void show() {
-        if (ol.L1(getContext())) {
-            super.show();
-            ld2 ld2Var = this.P;
-            if (ld2Var != null) {
-                ld2Var.setVisibility(4);
-            }
-            ol.k2(new ow9(this, ld2Var, (byte) 2), 14.0f);
-            this.X = true;
-            a(true, null);
-            gn1 gn1Var = this.Y;
-            if (gn1Var != null) {
-                ol.d3(gn1Var);
-                this.Y = null;
-            }
-            ev3 ev3Var = this.F;
-            if (ev3Var != null) {
-                PowerManager.WakeLock wakeLock = ev3Var.h;
-                SensorManager sensorManager = ev3Var.a;
-                if (!ev3Var.n) {
-                    Sensor sensor = ev3Var.f;
-                    if (sensor != null) {
-                        sensorManager.registerListener(ev3Var, sensor, 30000);
-                    }
-                    Sensor sensor2 = ev3Var.e;
-                    if (sensor2 != null) {
-                        sensorManager.registerListener(ev3Var, sensor2, 30000);
-                    }
-                    Sensor sensor3 = ev3Var.d;
-                    if (sensor3 != null) {
-                        sensorManager.registerListener(ev3Var, sensor3, 30000);
-                    }
-                    sensorManager.registerListener(ev3Var, ev3Var.c, 3);
-                    if (wakeLock != null && Build.MANUFACTURER.equalsIgnoreCase("samsung")) {
-                        wakeLock.acquire();
-                    }
-                    ev3Var.n = true;
-                }
-            }
+    public final void q1(Canvas canvas, float f, Integer num) {
+        canvas.save();
+        ha9 ha9Var = this.O;
+        v3a v3aVar = this.de;
+        canvas.translate(pl.W1(v3aVar.s, 0, -ha9Var.b), pl.W1(v3aVar.s, v3aVar.P.getBackgroundDrawableBottom() - getBackgroundDrawableBottom(), ha9Var.n));
+        super.q1(canvas, (1.0f - v3aVar.s) * f, num);
+        canvas.restore();
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        TextureView textureView = this.de.Q;
+        if (textureView != null && i == 8) {
+            textureView.setVisibility(i);
         }
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

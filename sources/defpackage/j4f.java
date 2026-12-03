@@ -1,14 +1,14 @@
 package defpackage;
 public abstract class j4f {
-    public static final qj9 a(Throwable th) {
+    public static final rj9 a(Throwable th) {
         th.getClass();
-        return new qj9(th);
+        return new rj9(th);
     }
 
     public static final void b(Object obj) {
-        if (!(obj instanceof qj9)) {
+        if (!(obj instanceof rj9)) {
             return;
         }
-        throw ((qj9) obj).a;
+        throw ((rj9) obj).a;
     }
 }

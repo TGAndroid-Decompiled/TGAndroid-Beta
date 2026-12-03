@@ -9,7 +9,7 @@ public final class ncf {
     public final String a;
     public final String b;
     public final ecf c;
-    public final zoa d;
+    public final apa d;
     public final Task e;
     public final Task f;
     public final String g;
@@ -23,22 +23,22 @@ public final class ncf {
         k = new htf(objArr);
     }
 
-    public ncf(Context context, zoa zoaVar, ecf ecfVar) {
+    public ncf(Context context, apa apaVar, ecf ecfVar) {
         int i;
         this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = zoaVar;
+        this.b = yo2.a(context);
+        this.d = apaVar;
         this.c = ecfVar;
         qdf.O3();
         this.g = "vision-common";
-        hf9.I0();
-        this.e = hf9.O0(new xk7(this, (byte) 6));
-        hf9.I0();
-        zoaVar.getClass();
-        this.f = hf9.O0(new q8f(zoaVar, (byte) 1));
+        if9.I0();
+        this.e = if9.O0(new yk7(this, (byte) 6));
+        if9.I0();
+        apaVar.getClass();
+        this.f = if9.O0(new q8f(apaVar, (byte) 1));
         htf htfVar = k;
         if (htfVar.containsKey("vision-common")) {
-            i = xu3.d(context, (String) htfVar.get("vision-common"), false);
+            i = yu3.d(context, (String) htfVar.get("vision-common"), false);
         } else {
             i = -1;
         }

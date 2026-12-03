@@ -1,134 +1,285 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.c;
-public final class xn3 implements iic {
-    public final byte a = 0;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.opengl.GLSurfaceView;
+import android.os.Build;
+import android.view.Choreographer;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.SurfaceHolder;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+public abstract class xn3 extends GLSurfaceView implements Choreographer.FrameCallback {
+    public static final int L = 0;
+    public volatile boolean E;
+    public volatile int F;
+    public long G;
+    public volatile int H;
+    public final ArrayList I;
+    public float J;
+    public float K;
+    public final rv4 a;
+    public final GestureDetector b;
+    public x0b c;
+    public ValueAnimator d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public volatile boolean r;
+    public boolean s;
+    public Runnable w;
+    public volatile float x;
+    public volatile boolean y;
 
-    public xn3(ao3 ao3Var, boolean[] zArr, long j, yn3 yn3Var) {
-        this.c = ao3Var;
-        this.d = zArr;
-        this.b = j;
-        this.e = yn3Var;
+    public xn3(Context context) {
+        super(context);
+        this.f = true;
+        this.x = 1.0f;
+        this.I = new ArrayList();
+        this.J = 1.0f;
+        this.K = 1.0f;
+        setEGLContextClientVersion(3);
+        setEGLConfigChooser(8, 8, 8, 8, 16, 0);
+        getHolder().setFormat(-3);
+        setZOrderOnTop(true);
+        this.a = new rv4(context, 1, 4);
+        setRenderer(new vn3(this));
+        setRenderMode(0);
+        this.b = new GestureDetector(context, new wn3(this, (byte) 0));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        String str;
-        byte b = this.a;
-        int i = 1;
-        long j = this.b;
-        Object obj3 = this.e;
-        Object obj4 = this.c;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj5;
-                yn3 yn3Var = (yn3) obj3;
-                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                ((ao3) obj4).b = -1;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                        ol.e3(new ui3(yn3Var, tL_composedMessageWithAI, (byte) 12), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
-                        return;
-                    } else {
-                        yn3Var.c(tL_error, null);
-                        return;
-                    }
+    public final void a() {
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator == null) {
+            return;
+        }
+        valueAnimator.removeAllListeners();
+        this.d.cancel();
+        this.d = null;
+    }
+
+    public final void b(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = new ArrayList();
+        synchronized (this.I) {
+            int size = arrayList.size();
+            i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                Runnable runnable = (Runnable) obj;
+                if (this.I.remove(runnable)) {
+                    arrayList2.add(runnable);
                 }
-                return;
-            case 1:
-                gw6 gw6Var = (gw6) obj4;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
-                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    ue4.d("aicompose.setChatStyle failed: " + tL_error2.text);
-                    gw6Var.k();
-                    if (gw6.j((TL_aicompose.inputAiComposeStyle) gw6Var.r1.f(j), inputaicomposestyle)) {
-                        gw6Var.G1(j, inputaicomposestyle2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                p0b p0bVar = (p0b) obj4;
-                pd pdVar = (pd) obj5;
-                j05 j05Var = (j05) obj3;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (stargiftdepositpayload == null) {
-                    pdVar.dismiss();
-                    new b41(j05Var.c, p0bVar.H0).g0(tL_error3, false);
-                    return;
-                }
-                fw5 fw5Var = new fw5(p0bVar, new boolean[1], pdVar, j05Var, this.b, stargiftdepositpayload);
-                jca jcaVar = new jca(r1, fw5Var, (byte) 17);
-                ol.e3(jcaVar, 5000L);
-                Runnable[] runnableArr = {c.D(p0bVar.a).j(stargiftdepositpayload, new le7(jcaVar, fw5Var, (byte) 10))};
-                return;
-            default:
-                boolean[] zArr2 = (boolean[]) obj5;
-                ge7 ge7Var = (ge7) obj4;
-                i7d i7dVar = (i7d) obj3;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    ol.r(ge7Var);
-                    if (tL_messages_botWidgetQueryAnswer != null) {
-                        i7dVar.b(0, b7d.D(tL_messages_botWidgetQueryAnswer.result), j);
-                        return;
-                    }
-                    if (tL_error4 != null) {
-                        str = tL_error4.text;
-                    } else {
-                        str = "";
-                    }
-                    if (!"WIDGET_RESPONSE_TIMEOUT".equals(str)) {
-                        if (str != null && str.startsWith("FLOOD_WAIT")) {
-                            i = 2;
-                        } else {
-                            i = 3;
-                        }
-                    }
-                    i7dVar.b(i, null, j);
-                    return;
-                }
-                return;
+            }
+        }
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((Runnable) obj2).run();
         }
     }
 
-    public xn3(gw6 gw6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
-        this.c = gw6Var;
-        this.b = j;
-        this.d = inputaicomposestyle;
-        this.e = inputaicomposestyle2;
+    public final void c() {
+        a();
+        rv4 rv4Var = this.a;
+        float f = rv4Var.d;
+        float f2 = rv4Var.i;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+        this.d = ofFloat;
+        ofFloat.setDuration(600L);
+        this.d.setInterpolator(new OvershootInterpolator());
+        this.d.addUpdateListener(new jz1(this, f, f2, (byte) 1));
+        this.d.addListener(new fi2(this, (byte) 14));
+        this.d.start();
+        x0b x0bVar = this.c;
+        if (x0bVar != null) {
+            x0bVar.b(Math.abs(f + f2));
+        }
     }
 
-    public xn3(p0b p0bVar, pd pdVar, j05 j05Var, long j) {
-        this.c = p0bVar;
-        this.d = pdVar;
-        this.e = j05Var;
-        this.b = j;
+    public final void d(int i) {
+        if (this.e && i == this.F) {
+            tn3 tn3Var = new tn3(this, i, (byte) 0);
+            if (Build.VERSION.SDK_INT >= 29 && isHardwareAccelerated()) {
+                getViewTreeObserver().registerFrameCommitCallback(tn3Var);
+                getRootView().invalidate();
+                return;
+            }
+            postOnAnimation(tn3Var);
+        }
     }
 
-    public xn3(boolean[] zArr, ge7 ge7Var, i7d i7dVar, long j) {
-        this.d = zArr;
-        this.c = ge7Var;
-        this.e = i7dVar;
-        this.b = j;
+    @Override
+    public final void doFrame(long j) {
+        float f;
+        if (this.e && !this.f && !this.r) {
+            if (Build.VERSION.SDK_INT < 34) {
+                f = getAlpha();
+            } else {
+                f = 1.0f;
+            }
+            for (ViewParent parent = getParent(); parent instanceof View; parent = parent.getParent()) {
+                f *= ((View) parent).getAlpha();
+            }
+            this.x = f;
+            long j2 = this.G;
+            if (j2 != 0) {
+                if (j >= j2) {
+                    if (j - j2 <= 16666666) {
+                        j = j2;
+                        this.G = j + 16666666;
+                        requestRender();
+                    }
+                }
+                Choreographer.getInstance().postFrameCallback(this);
+            }
+            this.G = j;
+            this.G = j + 16666666;
+            requestRender();
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+    }
+
+    public final void e() {
+        if (this.e && !this.f && this.h && !this.n && this.d == null) {
+            float f = this.a.d;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 360.0f + f);
+            this.d = ofFloat;
+            ofFloat.setDuration(10540L);
+            this.d.setRepeatCount(-1);
+            this.d.setInterpolator(new LinearInterpolator());
+            this.d.addUpdateListener(new ht1(this, (byte) 21));
+            this.d.start();
+        }
+    }
+
+    public final void f() {
+        if (this.K == 1.0f) {
+            getHolder().setSizeFromLayout();
+        } else if (getWidth() > 0 && getHeight() > 0) {
+            getHolder().setFixedSize(Math.round(getWidth() * this.K), Math.round(getHeight() * this.K));
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        setPaused(this.f);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        ArrayList arrayList;
+        this.e = false;
+        this.s = false;
+        this.H++;
+        Choreographer.getInstance().removeFrameCallback(this);
+        this.G = 0L;
+        a();
+        super.onDetachedFromWindow();
+        synchronized (this.I) {
+            arrayList = new ArrayList(this.I);
+        }
+        b(arrayList);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (this.K > 1.0f) {
+            f();
+        }
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+        } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            this.n = false;
+            c();
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+        }
+        return this.b.onTouchEvent(motionEvent);
+    }
+
+    public void setIdleAnimationEnabled(boolean z) {
+        this.h = z;
+        if (z) {
+            e();
+        } else {
+            a();
+        }
+    }
+
+    public void setPaused(boolean z) {
+        this.f = z;
+        Choreographer.getInstance().removeFrameCallback(this);
+        this.G = 0L;
+        if (z) {
+            a();
+        } else if (this.e && !this.r) {
+            e();
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+    }
+
+    public void setRenderScale(float f) {
+        float max = Math.max(1.0f, Math.min(this.K, f));
+        if (this.J == max) {
+            return;
+        }
+        this.J = max;
+        this.a.h = max / this.K;
+    }
+
+    public void setStarParticlesView(x0b x0bVar) {
+        this.c = x0bVar;
+    }
+
+    @Override
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        this.F++;
+        this.E = false;
+        this.y = false;
+        this.s = false;
+        super.surfaceCreated(surfaceHolder);
+    }
+
+    @Override
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        ArrayList arrayList;
+        this.F++;
+        this.E = false;
+        this.y = false;
+        this.s = false;
+        super.surfaceDestroyed(surfaceHolder);
+        synchronized (this.I) {
+            arrayList = new ArrayList(this.I);
+        }
+        b(arrayList);
+    }
+
+    @Override
+    public final void surfaceRedrawNeededAsync(SurfaceHolder surfaceHolder, Runnable runnable) {
+        ArrayList arrayList;
+        synchronized (this.I) {
+            this.I.add(new av2(runnable, (byte) 1));
+            arrayList = new ArrayList(this.I);
+        }
+        super.surfaceRedrawNeededAsync(surfaceHolder, new vi3(this, arrayList, (byte) 11));
     }
 }

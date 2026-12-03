@@ -1,47 +1,43 @@
 package defpackage;
+public final class lu2 extends y11 {
+    public final w11 G;
 
-import java.util.ArrayList;
-public final class lu2 extends n5d {
-    public final byte b;
+    public lu2(int i, w11 w11Var) {
+        super(i);
+        this.G = w11Var;
+        if (w11Var != w11.a) {
+            if (i >= 1) {
+                return;
+            }
+            cqa.h(en4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
+        }
+        String b = ce9.a(y11.class).b();
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
+    }
 
-    public lu2(String str, h5d h5dVar, int i, byte b) {
-        super(str, h5dVar, i);
-        this.b = b;
+    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lu2.G(java.lang.Object, boolean):java.lang.Object");
     }
 
     @Override
-    public final void a() {
-        byte b = this.b;
-        h5d h5dVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    h5dVar.b();
-                    return;
-                } catch (i5d e) {
-                    pk4 pk4Var = h5dVar.d;
-                    pk4Var.f(e);
-                    ArrayList arrayList = (ArrayList) pk4Var.u();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        k75 k75Var = (k75) obj;
-                        try {
-                            try {
-                                ol.d3(new dt6(k75Var.c, (h5d) pk4Var.b, k75Var.a, "connect error: ".concat(l75.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            k75Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                h5dVar.d();
-                return;
+    public final Object a(xy2 xy2Var, Object obj) {
+        if (!(G(obj, true) instanceof pk1)) {
+            return gfc.a;
         }
+        throw n();
+    }
+
+    @Override
+    public final Object d(Object obj) {
+        return G(obj, false);
+    }
+
+    @Override
+    public final boolean u() {
+        if (this.G == w11.b) {
+            return true;
+        }
+        return false;
     }
 }

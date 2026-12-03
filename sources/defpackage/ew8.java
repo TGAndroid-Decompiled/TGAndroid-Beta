@@ -1,20 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-public final class ew8 extends ara {
-    public final ProfileActivity Q0;
+public final class ew8 extends bi8 {
+    public final ProfileActivity a;
 
-    public ew8(ProfileActivity profileActivity, Context context, rtb rtbVar) {
-        super(context, rtbVar);
-        this.Q0 = profileActivity;
+    public ew8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void D(int i, float f, float f2, ta4 ta4Var) {
-        super.D(i, f, f2, ta4Var);
-        RectF rectF = ProfileActivity.Z6;
-        this.Q0.S3();
+    public final void F() {
+        this.a.f0.getImageReceiver().v0(true, true);
+    }
+
+    @Override
+    public final defpackage.ii8 M(defpackage.u87 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew8.M(u87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ii8");
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.r0.p(str, str2, z);
     }
 }

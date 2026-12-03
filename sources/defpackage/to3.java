@@ -1,42 +1,72 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.d;
-public final class to3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final cp3 b;
+import android.media.AudioRecord;
+import java.util.Arrays;
+public final class to3 {
+    public final Object a = new Object();
+    public byte[] b = new byte[320000];
+    public int c;
+    public boolean d;
+    public AudioRecord e;
+    public Thread f;
+    public volatile zp3 g;
+    public double h;
+    public int i;
 
-    public to3(cp3 cp3Var, byte b) {
-        this.a = b;
-        this.b = cp3Var;
+    public final void a(int i, byte[] bArr) {
+        synchronized (this.a) {
+            int i2 = this.c + i;
+            if (i2 > 19200000) {
+                return;
+            }
+            byte[] bArr2 = this.b;
+            if (i2 > bArr2.length) {
+                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
+                this.b = bArr2;
+            }
+            System.arraycopy(bArr, 0, bArr2, this.c, i);
+            this.c += i;
+            this.a.notifyAll();
+        }
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cp3 cp3Var = this.b;
-        switch (b) {
-            case 0:
-                d dVar = cp3Var.f;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = dVar.a;
-                chatActivityEnterView.A1 = floatValue;
-                chatActivityEnterView.x2();
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cp3Var.c0 = floatValue2;
-                cp3Var.f.e(floatValue2);
-                return;
-            default:
-                cp3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tu1 tu1Var = cp3Var.F0;
-                if (tu1Var != null && !tu1Var.e0()) {
-                    cp3Var.F0.c0();
-                    return;
+    public final byte[] b(int i, int i2) {
+        byte[] copyOfRange;
+        synchronized (this.a) {
+            int max = Math.max(0, Math.min(i, this.c));
+            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
+        }
+        return copyOfRange;
+    }
+
+    public final int c() {
+        int i;
+        synchronized (this.a) {
+            i = this.c;
+        }
+        return i;
+    }
+
+    public final void d() {
+        synchronized (this.a) {
+            this.d = true;
+            this.a.notifyAll();
+        }
+        AudioRecord audioRecord = this.e;
+        if (audioRecord != null) {
+            try {
+                audioRecord.stop();
+            } catch (Exception unused) {
+            }
+            try {
+                Thread thread = this.f;
+                if (thread != null) {
+                    thread.join(300L);
                 }
-                return;
+            } catch (InterruptedException unused2) {
+            }
+            this.e.release();
+            this.e = null;
         }
     }
 }

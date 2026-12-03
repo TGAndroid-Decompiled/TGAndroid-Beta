@@ -1,25 +1,75 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class r89 extends ed9 {
-    public final u86 a;
-    public final x89 b;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+public final class r89 extends sc9 {
+    public final int c;
+    public final Context d;
+    public final stb e;
+    public final boolean f;
+    public final y89 h;
 
-    public r89(x89 x89Var, u86 u86Var) {
-        this.b = x89Var;
-        this.a = u86Var;
+    public r89(y89 y89Var, int i, Context context, stb stbVar, boolean z) {
+        this.h = y89Var;
+        this.c = i;
+        this.d = context;
+        this.e = stbVar;
+        this.f = z;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int loadCount;
-        x89 x89Var = this.b;
-        if (x89Var.x && x89Var.y && !x89Var.w) {
-            int M0 = this.a.M0();
-            loadCount = x89Var.getLoadCount();
-            if (M0 >= (x89Var.f.b() - 1) - loadCount) {
-                x89Var.c();
-            }
+    public final int b() {
+        int i;
+        y89 y89Var = this.h;
+        int size = y89Var.n.size();
+        if (!y89Var.I.isEmpty() && !ah7.s1(this.c).N3()) {
+            i = 1;
+        } else {
+            i = 0;
         }
+        return size + i;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i < this.h.n.size()) {
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        if (pd9Var.f == 0) {
+            ((n89) pd9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
+        }
+    }
+
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        FrameLayout n89Var;
+        if (i != 0) {
+            y89 y89Var = this.h;
+            p77 p77Var = y89Var.K;
+            if (p77Var != null) {
+                if (p77Var.getParent() != null) {
+                    ((ViewGroup) y89Var.K.getParent()).removeView(y89Var.K);
+                }
+            } else {
+                y89Var.e();
+            }
+            Context context = this.d;
+            n89Var = new FrameLayout(context);
+            View view = new View(context);
+            uub.i(view, uub.K(0.06f, wtb.E8), this.e);
+            n89Var.addView(view, sye.c(8.0f, -1));
+            n89Var.addView(y89Var.K, sye.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
+        } else {
+            n89Var = new n89(0, this.c, this.e, this.d, true, this.f);
+        }
+        return new pd9(n89Var);
     }
 }

@@ -37,7 +37,7 @@ public final class gxe extends c4 {
 
     public final String toString() {
         Locale locale = Locale.US;
-        return z00.k(wt2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+        return a10.k(zt2.o("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
     }
 
     @Override

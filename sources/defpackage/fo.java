@@ -1,23 +1,38 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public abstract class fo {
-    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
-    public static final co b = new co("alpha", (byte) 0);
-    public static final cn c;
-    public static final co d;
-    public static final co e;
-    public static final cn f;
-    public static final cn g;
-    public static final cn h;
+import android.util.Property;
+public abstract class fo extends Property {
+    public final byte a;
 
-    static {
-        new co("color", (byte) 1);
-        c = new cn("currentAlpha", (byte) 1);
-        d = new co("alpha", (byte) 2);
-        e = new co("alpha", (byte) 3);
-        f = new cn("animationProgress", (byte) 2);
-        g = new cn("animationValue", (byte) 3);
-        h = new cn("clipProgress", (byte) 4);
+    public fo(String str, byte b) {
+        super(Float.class, str);
+        this.a = b;
+        switch (b) {
+            case 1:
+                super(Integer.class, str);
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void a(Object obj, Float f) {
+        c(obj, f.floatValue());
+    }
+
+    public abstract void b(int i, Object obj);
+
+    public abstract void c(Object obj, float f);
+
+    @Override
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                c(obj, ((Float) obj2).floatValue());
+                return;
+            default:
+                b(((Integer) obj2).intValue(), obj);
+                return;
+        }
     }
 }

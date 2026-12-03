@@ -1,51 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.PasskeysActivity;
-public final class g48 implements iic {
-    public final byte a;
-    public final PasskeysActivity b;
+import android.app.Dialog;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.ui.LaunchActivity;
+public final class g48 extends Dialog {
+    public final FrameLayout a;
+    public final f48 b;
 
-    public g48(PasskeysActivity passkeysActivity, byte b) {
-        this.a = b;
-        this.b = passkeysActivity;
+    public g48(LaunchActivity launchActivity) {
+        super(launchActivity, 2131755352);
+        pl.T(getWindow());
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        rt7 rt7Var = new rt7((byte) 20);
+        WeakHashMap weakHashMap = knc.a;
+        cnc.i(frameLayout, rt7Var);
+        f48 f48Var = new f48(this, launchActivity);
+        this.b = f48Var;
+        frameLayout.addView(f48Var, sye.e(-1, -1, 119));
+    }
+
+    public static void a(g48 g48Var) {
+        super.dismiss();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PasskeysActivity passkeysActivity = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                kfc kfcVar = (kfc) obj2;
-                ArrayList arrayList2 = passkeysActivity.b;
-                passkeysActivity.addPasskeyRow = -1;
-                String M0 = of6.M0(2131747343, null);
-                bec becVar = new bec(2);
-                becVar.m = M0;
-                becVar.k = 2131624116;
-                arrayList.add(becVar);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    nv7 nv7Var = new nv7(passkeysActivity, (byte) 6);
-                    int i2 = i48.b;
-                    bec L = bec.L(i48.class);
-                    L.H = (TL_account.Passkey) arrayList2.get(i);
-                    L.E = nv7Var;
-                    arrayList.add(L);
-                }
-                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().l4.G.f()) {
-                    passkeysActivity.addPasskeyRow = arrayList.size();
-                    bec c = bec.c(-1, 2131231852, of6.M0(2131747364, null));
-                    c.r = true;
-                    arrayList.add(c);
-                }
-                arrayList.add(bec.D(ol.E2(ol.O2(of6.M0(2131747349, null), -1, 0, new nf7(passkeysActivity, (byte) 26), null), true)));
-                return;
-            default:
-                passkeysActivity.b0((TL_account.Passkey) obj, (String) obj2);
-                return;
+    public final void dismiss() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
         }
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        LaunchActivity launchActivity;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+                launchActivity.moveTaskToBack(true);
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final void onBackPressed() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        FrameLayout frameLayout = this.a;
+        setContentView(frameLayout, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.flags = i;
+        attributes.softInputMode = 16;
+        boolean z = e21.a;
+        attributes.flags = i | 8192;
+        pl.h2();
+        attributes.flags |= -2013198976;
+        window.setAttributes(attributes);
+        frameLayout.setSystemUiVisibility(256);
+        pl.k3(this, false);
     }
 }

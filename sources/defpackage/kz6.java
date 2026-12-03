@@ -1,71 +1,86 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-public abstract class kz6 extends od9 {
-    public f07 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final sz6 y;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class kz6 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public final tz6 d;
 
-    public kz6(sz6 sz6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = sz6Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = sz6Var.E;
-        Drawable a = vxd.a(context, 2131232002);
-        if (i0f.h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        imageButton.setImageDrawable(a);
-        if (i0f.h(context)) {
-            color = context.getColor(2131099757);
-            color2 = context.getColor(2131099755);
+    public kz6(tz6 tz6Var) {
+        Bitmap bitmap;
+        this.d = tz6Var;
+        MediaDescriptionCompat mediaDescriptionCompat = tz6Var.c0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
         } else {
-            color = context.getColor(2131099756);
-            color2 = context.getColor(2131099754);
+            bitmap = mediaDescriptionCompat.e;
         }
-        mediaRouteVolumeSlider.a(color, color2);
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
+        }
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = tz6Var.c0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
     }
 
-    public final void t(f07 f07Var) {
-        boolean z;
-        this.v = f07Var;
-        int i = f07Var.p;
-        if (i == 0) {
-            z = true;
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            openConnection.setConnectTimeout(30000);
+            openConnection.setReadTimeout(30000);
+            openInputStream = openConnection.getInputStream();
         } else {
-            z = false;
+            openInputStream = this.d.E.getContentResolver().openInputStream(uri);
         }
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new g6(this, (byte) 10));
-        f07 f07Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(f07Var2);
-        mediaRouteVolumeSlider.setMax(f07Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
+        if (openInputStream == null) {
+            return null;
+        }
+        return new BufferedInputStream(openInputStream);
     }
 
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kz6.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        tz6 tz6Var = this.d;
+        tz6Var.d0 = null;
+        Bitmap bitmap2 = tz6Var.e0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(tz6Var.f0, uri)) {
             return;
         }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.O;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
-        }
+        tz6Var.e0 = bitmap3;
+        tz6Var.h0 = bitmap;
+        tz6Var.f0 = uri;
+        tz6Var.i0 = this.c;
+        tz6Var.g0 = true;
+        tz6Var.k();
+    }
+
+    @Override
+    public final void onPreExecute() {
+        tz6 tz6Var = this.d;
+        tz6Var.g0 = false;
+        tz6Var.h0 = null;
+        tz6Var.i0 = 0;
     }
 }

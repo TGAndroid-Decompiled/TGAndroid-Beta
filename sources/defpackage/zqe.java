@@ -29,7 +29,7 @@ public abstract class zqe implements Comparable {
         if (cls.isInstance(this)) {
             return (zqe) cls.cast(this);
         }
-        throw new Exception(ig4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+        throw new Exception(en4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
     }
 
     public int zza() {

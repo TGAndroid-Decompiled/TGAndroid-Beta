@@ -1,14 +1,18 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 public interface cz0 {
-    Context getContext();
+    void a(boolean z);
 
-    RectF getRect();
+    void b(boolean z);
 
-    void setDrawingFromOverlay(boolean z);
+    wy0 c();
 
-    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
+    dz0 mo9d();
+
+    int e(int i);
+
+    boolean h();
+
+    boolean k(ry0 ry0Var);
+
+    void release();
 }

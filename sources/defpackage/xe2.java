@@ -1,81 +1,79 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class xe2 implements md, kg7, ij7 {
-    public final byte a;
-    public final gf2 b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class xe2 extends FrameLayout implements ptb {
+    public final stb a;
+    public final ImageView b;
+    public final ura c;
+    public final ura d;
+    public final ura e;
+    public final we2 f;
+    public boolean h;
+    public boolean n;
 
-    public xe2(gf2 gf2Var, byte b) {
-        this.a = b;
-        this.b = gf2Var;
+    public xe2(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, sye.e(52, 46, 51));
+        ura uraVar = new ura(context);
+        this.c = uraVar;
+        uraVar.setTextSize(14);
+        uraVar.setTypeface(pl.o());
+        addView(uraVar, sye.d(-1, 18.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        ura uraVar2 = new ura(context);
+        this.d = uraVar2;
+        uraVar2.setTextSize(14);
+        es7.i(uraVar2);
+        addView(uraVar2, sye.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        ura uraVar3 = new ura(context);
+        this.e = uraVar3;
+        uraVar3.setTextSize(14);
+        uraVar3.l(qf6.M0(2131743909, null), false);
+        uraVar3.setAlpha(0.0f);
+        addView(uraVar3, sye.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
+        we2 we2Var = new we2(this, context, new fva());
+        this.f = we2Var;
+        we2Var.setRoundRadius(pl.M(6.0f));
+        addView(we2Var, sye.d(34, 34.0f, 51, 52.0f, 6.0f, 0.0f, 0.0f));
+        updateColors();
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        gf2 gf2Var = this.b;
-        switch (b) {
-            case 2:
-                gf2Var.q0(false);
-                return true;
-            case 3:
-                gf2Var.q0(false);
-                return true;
-            default:
-                return gf2Var.n0(tL_error);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.lf));
+        hashSet.add(Integer.valueOf(wtb.nf));
+        hashSet.add(Integer.valueOf(wtb.Ol));
+        hashSet.add(Integer.valueOf(wtb.Xc));
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.n) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
-        TLRPC.TL_chatAdminRights e0;
-        byte b = this.a;
-        gf2 gf2Var = this.b;
-        switch (b) {
-            case 0:
-                gf2Var.o0(true);
-                return;
-            case 1:
-                gf2 gf2Var2 = this.b;
-                gf2Var2.q0(true);
-                ze2 ze2Var = new ze2(gf2Var2, (byte) 0);
-                if (!gf2Var2.L && !gf2Var2.M) {
-                    gf2Var2.getMessagesController().k(gf2Var2.x.id, gf2Var2.w, gf2Var2.Z0, gf2Var2, true, ze2Var, new xe2(gf2Var2, (byte) 3));
-                    return;
-                }
-                yg7 messagesController = gf2Var2.getMessagesController();
-                long j = gf2Var2.x.id;
-                TLRPC.User user = gf2Var2.w;
-                if (gf2Var2.L) {
-                    e0 = gf2Var2.N;
-                } else {
-                    e0 = gf2.e0(false);
-                }
-                messagesController.c5(j, user, e0, gf2Var2.T, false, gf2Var2, gf2Var2.a1, gf2Var2.L, gf2Var2.Z0, ze2Var, new xe2(gf2Var2, (byte) 2));
-                return;
-            case 2:
-            case 3:
-            default:
-                gf2Var.getClass();
-                gf2Var.presentFragment(new odc(6, null));
-                return;
-            case 4:
-                gf2Var.finishFragment();
-                return;
-            case 5:
-                gf2Var.getClass();
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                e92 e92Var = new e92(gf2Var, twoStepVerificationActivity, (byte) 5);
-                twoStepVerificationActivity.a0 = (byte) 0;
-                twoStepVerificationActivity.c0 = e92Var;
-                gf2Var.presentFragment(twoStepVerificationActivity);
-                return;
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        this.b.m0(j);
+    public final void updateColors() {
+        int i = wtb.lf;
+        stb stbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(wtb.v0(i, stbVar), PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(wtb.v0(wtb.nf, stbVar));
+        int i2 = wtb.Ol;
+        int v0 = wtb.v0(i2, stbVar);
+        ura uraVar = this.d;
+        uraVar.setTextColor(v0);
+        uraVar.setLinkTextColor(wtb.v0(wtb.Xc, stbVar));
+        this.e.setTextColor(wtb.v0(i2, stbVar));
     }
 }

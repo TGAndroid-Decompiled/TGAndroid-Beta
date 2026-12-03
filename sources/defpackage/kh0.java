@@ -1,47 +1,53 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-public final class kh0 implements Runnable {
-    public final byte a;
-    public final wg6 b;
-    public final String c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public abstract class kh0 extends FrameLayout implements uz7 {
+    public final stb a;
+    public final mc9 b;
+    public final w86 c;
 
-    public kh0(wg6 wg6Var, String str, byte b) {
-        this.a = b;
-        this.b = wg6Var;
-        this.c = str;
+    public kh0(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        mc9 mc9Var = new mc9(context, stbVar);
+        this.b = mc9Var;
+        mc9Var.setNestedScrollingEnabled(true);
+        mc9Var.setAdapter(a());
+        w86 w86Var = new w86(1, false);
+        this.c = w86Var;
+        mc9Var.setLayoutManager(w86Var);
+        mc9Var.setClipToPadding(false);
+        addView(mc9Var, sye.c(-1.0f, -1));
+    }
+
+    public sc9 a() {
+        return new my0(this, (byte) 2);
     }
 
     @Override
-    public final void run() {
-        Locale locale;
-        switch (this.a) {
-            case 0:
-                wg6 wg6Var = this.b;
-                String str = this.c;
-                wg6Var.getClass();
-                ol.d3(new kh0(wg6Var, str, (byte) 1));
-                return;
-            default:
-                wg6 wg6Var2 = this.b;
-                String str2 = this.c;
-                Locale locale2 = null;
-                wg6Var2.r = null;
-                int i = wg6Var2.s + 1;
-                wg6Var2.s = i;
-                Locale locale3 = of6.D0().y;
-                if (wg6Var2.d) {
-                    if (locale3.getLanguage().contains("en")) {
-                        locale = locale3;
-                        Utilities.e.c(new nb7(wg6Var2, locale3, str2, locale, i, (byte) 5));
-                        return;
-                    }
-                    locale2 = Locale.US;
-                }
-                locale = locale2;
-                Utilities.e.c(new nb7(wg6Var2, locale3, str2, locale, i, (byte) 5));
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Paint U0 = wtb.U0("paintDivider", this.a);
+        if (U0 == null) {
+            U0 = wtb.j0;
         }
+        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
+    }
+
+    @Override
+    public void setOffset(float f) {
+        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
+            mc9 mc9Var = this.b;
+            if (mc9Var.L(0) == null || mc9Var.L(0).a.getTop() != mc9Var.getPaddingTop()) {
+                mc9Var.z0(0);
+            }
+        }
+    }
+
+    public void setTopOffset(int i) {
+        this.b.setPadding(0, i, 0, 0);
     }
 }

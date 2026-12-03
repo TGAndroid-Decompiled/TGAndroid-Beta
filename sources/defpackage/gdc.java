@@ -1,69 +1,34 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gdc implements RequestDelegate {
+public final class gdc implements nd {
     public final byte a;
-    public final odc b;
+    public final pdc b;
 
-    public gdc(odc odcVar, byte b) {
+    public gdc(pdc pdcVar, byte b) {
         this.a = b;
-        this.b = odcVar;
+        this.b = pdcVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        final odc odcVar = this.b;
+        pdc pdcVar = this.b;
         switch (b) {
             case 0:
-                ol.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        odc odcVar2 = odcVar;
-                        switch (b2) {
-                            case 0:
-                                odcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                odcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                pdcVar.finishFragment();
                 return;
             case 1:
-                ol.d3(new jdc(odcVar, tL_error, (byte) 0));
+                pdcVar.G0();
+                pdcVar.finishFragment();
                 return;
             case 2:
-                ol.d3(new jdc(odcVar, tL_error, (byte) 1));
+                pdcVar.S = "";
+                pdcVar.J0(false);
                 return;
             case 3:
-                ol.d3(new jdc(odcVar, tL_error, (byte) 2));
+                pdcVar.o0();
                 return;
             default:
-                odcVar.getClass();
-                ol.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        odc odcVar2 = odcVar;
-                        switch (b2) {
-                            case 0:
-                                odcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                odcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                pdcVar.u0();
                 return;
         }
     }

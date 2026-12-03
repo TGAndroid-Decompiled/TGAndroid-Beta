@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import java.util.HashSet;
 import org.telegram.ui.f0;
-public final class jub extends a01 implements otb {
+public final class jub extends b01 implements ptb {
     public int e;
     public final f0 f;
 
@@ -19,17 +19,17 @@ public final class jub extends a01 implements otb {
 
     @Override
     public final void updateColors() {
-        zz0 zz0Var = this.d;
-        if (zz0Var != null) {
+        a01 a01Var = this.d;
+        if (a01Var != null) {
             try {
                 int w0 = wtb.w0(null, wtb.Mj, false);
                 if (w0 != this.e) {
                     this.e = w0;
-                    zz0Var.setOuterColor(w0);
-                    zz0Var.invalidate();
+                    a01Var.setOuterColor(w0);
+                    a01Var.invalidate();
                 }
             } catch (Exception e) {
-                ue4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }

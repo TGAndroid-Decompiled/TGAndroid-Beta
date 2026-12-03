@@ -1,28 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class rv0 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.os.Bundle;
+import org.json.JSONObject;
+public final class rv0 extends sl3 {
+    public final boolean[] I4;
+    public final nw0 J4;
+    public final pw0 K4;
 
-    public rv0(em1 em1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-        this.a = (byte) 24;
-        this.d = em1Var;
-        this.c = tL_premiumGiftOption;
-        this.b = str;
+    public rv0(pw0 pw0Var, Bundle bundle, boolean[] zArr, nw0 nw0Var) {
+        super(bundle);
+        this.K4 = pw0Var;
+        this.I4 = zArr;
+        this.J4 = nw0Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rv0.run():void");
-    }
-
-    public rv0(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = obj3;
+    public final void onFragmentDestroy() {
+        JSONObject jSONObject;
+        super.onFragmentDestroy();
+        boolean[] zArr = this.I4;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            try {
+                jSONObject = new JSONObject();
+            } catch (Exception unused) {
+                jSONObject = null;
+            }
+            this.K4.u(this.J4, "requested_chat_failed", jSONObject);
+        }
     }
 }

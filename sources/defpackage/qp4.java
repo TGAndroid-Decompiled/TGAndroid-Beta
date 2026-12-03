@@ -1,24 +1,23 @@
 package defpackage;
-public final class qp4 implements fp4 {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final tlb d;
 
-    public qp4(fp4 fp4Var, jz2 jz2Var) {
-        this.b = jz2Var;
-        this.c = wod.b(jz2Var);
-        this.d = new jj1(fp4Var, null, (byte) 8);
+import java.io.Serializable;
+public final class qp4 implements hp4 {
+    public final byte a = 0;
+    public final hp4 b;
+    public final Serializable c;
+
+    public qp4(hp4 hp4Var, zd9 zd9Var) {
+        this.b = hp4Var;
+        this.c = zd9Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r12, defpackage.wy2 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qp4.c(java.lang.Object, wy2):java.lang.Object");
+    public final java.lang.Object c(java.lang.Object r10, defpackage.xy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qp4.c(java.lang.Object, xy2):java.lang.Object");
     }
 
-    public qp4(vd9 vd9Var, fp4 fp4Var, v93 v93Var) {
-        this.b = vd9Var;
-        this.c = fp4Var;
-        this.d = v93Var;
+    public qp4(v93 v93Var, hp4 hp4Var) {
+        this.c = v93Var;
+        this.b = hp4Var;
     }
 }

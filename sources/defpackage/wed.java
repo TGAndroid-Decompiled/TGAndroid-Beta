@@ -26,7 +26,7 @@ import java.nio.ReadOnlyBufferException;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
-public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnCompleteListener {
+public final class wed implements cf9, pfa, r9, OnSuccessListener, hgd, OnCompleteListener {
     public final byte a;
     public Object b;
 
@@ -197,7 +197,7 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
                                 i2 = i9;
                             }
                         }
-                        g7d.d(39, i2 - 1, "Unpaired surrogate at index ");
+                        h7d.d(39, i2 - 1, "Unpaired surrogate at index ");
                         return;
                     } else {
                         byteBuffer.put((byte) ((charAt4 >>> '\f') | 480));
@@ -265,18 +265,18 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
     }
 
     @Override
-    public final void a(hea heaVar, int i) {
-        me1 me1Var = (me1) heaVar;
-        ii6 ii6Var = ipd.i;
-        ii6Var.b("onSessionEnded with error = %d", Integer.valueOf(i));
+    public final void a(iea ieaVar, int i) {
+        ne1 ne1Var = (ne1) ieaVar;
+        ki6 ki6Var = ipd.i;
+        ki6Var.b("onSessionEnded with error = %d", Integer.valueOf(i));
         ipd ipdVar = (ipd) this.b;
         byte b = ipdVar.e;
         if (b == 0) {
-            ii6Var.b("No need to notify transferred if the transfer type is unknown", new Object[0]);
+            ki6Var.b("No need to notify transferred if the transfer type is unknown", new Object[0]);
         } else if (ipdVar.h == null) {
-            ii6Var.b("No need to notify with null sessionState", new Object[0]);
+            ki6Var.b("No need to notify with null sessionState", new Object[0]);
         } else {
-            ii6Var.b("notify transferred with type = %d, sessionState = %s", Integer.valueOf(b), ipdVar.h);
+            ki6Var.b("notify transferred with type = %d, sessionState = %s", Integer.valueOf(b), ipdVar.h);
             Iterator it = new HashSet(ipdVar.b).iterator();
             while (it.hasNext()) {
                 fye fyeVar = (fye) it.next();
@@ -318,7 +318,7 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
                 ufdVar.f(e, 2);
                 return;
             case 1:
-                kx5 kx5Var = (kx5) this.b;
+                mx5 mx5Var = (mx5) this.b;
                 ehd ehdVar = (ehd) obj;
                 ehdVar.getClass();
                 vgd vgdVar = new vgd((TaskCompletionSource) obj2, (byte) 1);
@@ -329,7 +329,7 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
                     obtain.writeInterfaceToken("com.google.android.gms.wallet.internal.IOwService");
                     int i2 = jsd.a;
                     obtain.writeInt(1);
-                    kx5Var.writeToParcel(obtain, 0);
+                    mx5Var.writeToParcel(obtain, 0);
                     obtain.writeInt(1);
                     B.writeToParcel(obtain, 0);
                     obtain.writeStrongBinder(vgdVar);
@@ -365,41 +365,41 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
     }
 
     @Override
-    public final void b(hea heaVar) {
-        me1 me1Var = (me1) heaVar;
+    public final void b(iea ieaVar) {
+        ne1 ne1Var = (ne1) ieaVar;
     }
 
     @Override
-    public final void c(hea heaVar, int i) {
-        me1 me1Var = (me1) heaVar;
+    public final void c(iea ieaVar, int i) {
+        ne1 ne1Var = (ne1) ieaVar;
     }
 
     @Override
-    public final void d(hea heaVar) {
-        me1 me1Var = (me1) heaVar;
+    public final void d(iea ieaVar) {
+        ne1 ne1Var = (ne1) ieaVar;
     }
 
     @Override
-    public final void f(hea heaVar, boolean z) {
-        me1 me1Var = (me1) heaVar;
+    public final void f(iea ieaVar, boolean z) {
+        ne1 ne1Var = (ne1) ieaVar;
     }
 
     @Override
     public final void g(Bitmap bitmap) {
-        ii6 ii6Var = rrf.v;
+        ki6 ki6Var = rrf.v;
         Bitmap bitmap2 = null;
         if (bitmap != null) {
             int width = bitmap.getWidth();
             float f = width;
             int height = bitmap.getHeight();
-            int d = (int) my6.d(f, 9.0f, 16.0f, 0.5f);
-            float f2 = (d - height) / 2.0f;
+            int A = (int) en4.A(f, 9.0f, 16.0f, 0.5f);
+            float f2 = (A - height) / 2.0f;
             RectF rectF = new RectF(0.0f, f2, f, height + f2);
             Bitmap.Config config = bitmap.getConfig();
             if (config == null) {
                 config = Bitmap.Config.ARGB_8888;
             }
-            Bitmap createBitmap = Bitmap.createBitmap(width, d, config);
+            Bitmap createBitmap = Bitmap.createBitmap(width, A, config);
             new Canvas(createBitmap).drawBitmap(bitmap, (Rect) null, rectF, (Paint) null);
             bitmap2 = createBitmap;
         }
@@ -445,25 +445,25 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
                     byteBuffer.position(position2);
                     return;
                 }
-                throw new nm2(position + w, byteBuffer.limit());
+                throw new om2(position + w, byteBuffer.limit());
             }
             p(e(str));
             s(str, byteBuffer);
         } catch (BufferOverflowException e) {
-            nm2 nm2Var = new nm2(byteBuffer.position(), byteBuffer.limit());
-            nm2Var.initCause(e);
-            throw nm2Var;
+            om2 om2Var = new om2(byteBuffer.position(), byteBuffer.limit());
+            om2Var.initCause(e);
+            throw om2Var;
         }
     }
 
     @Override
-    public final void j(hea heaVar, int i) {
-        me1 me1Var = (me1) heaVar;
+    public final void j(iea ieaVar, int i) {
+        ne1 ne1Var = (ne1) ieaVar;
     }
 
     @Override
-    public final void k(hea heaVar, int i) {
-        me1 me1Var = (me1) heaVar;
+    public final void k(iea ieaVar, int i) {
+        ne1 ne1Var = (ne1) ieaVar;
     }
 
     public final void l(int i, byte[] bArr) {
@@ -475,12 +475,12 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
             byteBuffer.put(bArr, 0, length);
             return;
         }
-        throw new nm2(byteBuffer.position(), byteBuffer.limit());
+        throw new om2(byteBuffer.position(), byteBuffer.limit());
     }
 
     @Override
-    public final void m(hea heaVar, String str) {
-        me1 me1Var = (me1) heaVar;
+    public final void m(iea ieaVar, String str) {
+        ne1 ne1Var = (ne1) ieaVar;
     }
 
     public final void n(int i) {
@@ -490,33 +490,33 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
             byteBuffer.put(b);
             return;
         }
-        throw new nm2(byteBuffer.position(), byteBuffer.limit());
+        throw new om2(byteBuffer.position(), byteBuffer.limit());
     }
 
     @Override
-    public final void o(hea heaVar, String str) {
-        gx6 gx6Var;
-        me1 me1Var = (me1) heaVar;
-        ii6 ii6Var = ipd.i;
+    public final void o(iea ieaVar, String str) {
+        ix6 ix6Var;
+        ne1 ne1Var = (ne1) ieaVar;
+        ki6 ki6Var = ipd.i;
         ipd ipdVar = (ipd) this.b;
-        ii6Var.b("onSessionStarted with transferType = %d", Integer.valueOf(ipdVar.e));
+        ki6Var.b("onSessionStarted with transferType = %d", Integer.valueOf(ipdVar.e));
         if (ipdVar.a.E && ipdVar.e == 2) {
             if (ipdVar.h == null) {
-                ii6Var.b("skip restoring session state due to null SessionState", new Object[0]);
+                ki6Var.b("skip restoring session state due to null SessionState", new Object[0]);
             } else {
-                ef9 a = ipdVar.a();
+                ff9 a = ipdVar.a();
                 if (a == null) {
-                    ii6Var.b("skip restoring session state due to null RemoteMediaClient", new Object[0]);
+                    ki6Var.b("skip restoring session state due to null RemoteMediaClient", new Object[0]);
                 } else {
-                    ii6Var.b("resume SessionState to current session", new Object[0]);
-                    tfa tfaVar = ipdVar.h;
-                    if (tfaVar != null && (gx6Var = tfaVar.a) != null) {
-                        ef9.k.b("resume SessionState", new Object[0]);
+                    ki6Var.b("resume SessionState to current session", new Object[0]);
+                    ufa ufaVar = ipdVar.h;
+                    if (ufaVar != null && (ix6Var = ufaVar.a) != null) {
+                        ff9.k.b("resume SessionState", new Object[0]);
                         u2f.e("Must be called from the main thread.");
                         if (!a.w()) {
-                            ef9.t();
+                            ff9.t();
                         } else {
-                            ef9.x(new zkd(a, gx6Var, (byte) 1));
+                            ff9.x(new zkd(a, ix6Var, (byte) 1));
                         }
                     }
                 }
@@ -527,7 +527,7 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
 
     @Override
     public final void onComplete(Task task) {
-        me1.h((me1) ((bhd) this.b).c, "launchApplication", task);
+        ne1.h((ne1) ((bhd) this.b).c, "launchApplication", task);
     }
 
     @Override
@@ -536,12 +536,12 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
         byte b;
         qgf qgfVar;
         scf b2;
-        ie1 ie1Var = (ie1) this.b;
+        je1 je1Var = (je1) this.b;
         Bundle bundle = (Bundle) obj;
         if (ohe.j) {
-            Context context = ie1Var.a;
-            id4 id4Var = ie1Var.f;
-            ohe oheVar = new ohe(context, id4Var, ie1Var.c, ie1Var.j, ie1Var.g);
+            Context context = je1Var.a;
+            jd4 jd4Var = je1Var.f;
+            ohe oheVar = new ohe(context, jd4Var, je1Var.c, je1Var.j, je1Var.g);
             if (bundle.containsKey("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE")) {
                 i = bundle.getInt("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", 0);
             } else if (bundle.containsKey("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED") && bundle.getBoolean("com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", false)) {
@@ -560,30 +560,30 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
             }
             String packageName = context.getPackageName();
             Locale locale = Locale.ROOT;
-            String o = ig4.o(packageName, ".client_cast_analytics_data");
+            String o = en4.o(packageName, ".client_cast_analytics_data");
             if (bundle.getLong("com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE") == 0) {
                 b = 1;
             } else {
                 b = 2;
             }
             oheVar.h = b;
-            fbc.b(context);
-            oheVar.g = fbc.a().c(o61.e).a("CAST_SENDER_SDK", new q54("proto"), wgf.f);
+            gbc.b(context);
+            oheVar.g = gbc.a().c(p61.e).a("CAST_SENDER_SDK", new r54("proto"), wgf.f);
             if (bundle.containsKey("com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE")) {
                 oheVar.e = Long.valueOf(bundle.getLong("com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE"));
             }
             SharedPreferences sharedPreferences = context.getApplicationContext().getSharedPreferences(o, 0);
             if (i != 0) {
-                spb b3 = tpb.b();
-                b3.a = new wed(id4Var, new String[]{"com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_ERROR", "com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_CHANGE_REASON"});
-                b3.c = new ab4[]{vpd.c};
+                tpb b3 = upb.b();
+                b3.a = new wed(jd4Var, new String[]{"com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_ERROR", "com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_CHANGE_REASON"});
+                b3.c = new bb4[]{vpd.c};
                 b3.b = false;
                 b3.d = (char) 8426;
-                id4Var.e(0, b3.a()).addOnSuccessListener(new prf(oheVar, packageName, i, sharedPreferences));
+                jd4Var.e(0, b3.a()).addOnSuccessListener(new prf(oheVar, packageName, i, sharedPreferences));
             }
             if (z) {
                 u2f.h(sharedPreferences);
-                ii6 ii6Var = qgf.i;
+                ki6 ki6Var = qgf.i;
                 synchronized (qgf.class) {
                     qgfVar = qgf.k;
                     if (qgfVar == null) {
@@ -659,7 +659,7 @@ public final class wed implements bf9, ofa, r9, OnSuccessListener, hgd, OnComple
         n((int) j);
     }
 
-    public wed(id4 id4Var, String[] strArr) {
+    public wed(jd4 jd4Var, String[] strArr) {
         this.a = (byte) 5;
         this.b = strArr;
     }

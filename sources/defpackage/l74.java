@@ -1,27 +1,16 @@
 package defpackage;
-public final class l74 {
-    public final double a;
-    public double b;
-    public double c;
+public enum l74 implements hv7 {
+    EVENT_TYPE_UNKNOWN(0),
+    SESSION_START(1);
+    
+    public final boolean a;
 
-    public l74(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+    l74(int i) {
+        this.a = i;
     }
 
-    public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
-            }
-        }
-        return this.b;
-    }
-
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
+    @Override
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

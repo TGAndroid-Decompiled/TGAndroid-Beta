@@ -74,7 +74,7 @@ public final class g2e {
                 }
                 return true;
             case 2:
-                if (ttb.d(i2) == 0) {
+                if (zzb.d(i2) == 0) {
                     return false;
                 }
                 return true;

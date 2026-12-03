@@ -13,11 +13,11 @@ import android.util.StateSet;
 import android.view.MotionEvent;
 import android.view.View;
 public final class dwb extends View {
-    public mqb a;
-    public mqb b;
+    public nqb a;
+    public nqb b;
     public boolean c;
-    public final tm d;
-    public final eg0 e;
+    public final um d;
+    public final fg0 e;
     public final ColorMatrixColorFilter f;
     public final Paint h;
     public final Paint n;
@@ -26,22 +26,22 @@ public final class dwb extends View {
     public dwb(mwb mwbVar, Context context) {
         super(context);
         this.r = mwbVar;
-        this.d = new tm(this, 0L, 350L, j63.h);
-        eg0 Y = wtb.Y(285212671, 8, 8);
+        this.d = new um(this, 0L, 350L, k63.h);
+        fg0 Y = wtb.Y(285212671, 8, 8);
         this.e = Y;
         this.h = new Paint(1);
         this.n = new Paint(1);
         Y.setCallback(this);
         ColorMatrix colorMatrix = new ColorMatrix();
-        ol.i(colorMatrix, 0.35f);
-        ol.m2(colorMatrix, 0.9f);
+        pl.i(colorMatrix, 0.35f);
+        pl.n2(colorMatrix, 0.9f);
         this.f = new ColorMatrixColorFilter(colorMatrix);
     }
 
     public final CharSequence a() {
-        mqb mqbVar = this.a;
-        if (mqbVar != null) {
-            return mqbVar.i();
+        nqb nqbVar = this.a;
+        if (nqbVar != null) {
+            return nqbVar.i();
         }
         return null;
     }
@@ -49,7 +49,7 @@ public final class dwb extends View {
     public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
         boolean z2;
         if (spannableStringBuilder != null) {
-            this.b = new mqb(spannableStringBuilder, 12.0f, null);
+            this.b = new nqb(spannableStringBuilder, 12.0f, null);
             z2 = true;
         } else {
             z2 = false;
@@ -62,13 +62,13 @@ public final class dwb extends View {
     }
 
     public final void c(CharSequence charSequence) {
-        this.a = new mqb(charSequence, 14.0f, ol.o());
+        this.a = new nqb(charSequence, 14.0f, pl.o());
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         float height = getHeight() / 2.0f;
-        RectF rectF = ol.P;
+        RectF rectF = pl.P;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
         mwb mwbVar = this.r;
         cwb cwbVar = mwbVar.z0;
@@ -82,7 +82,7 @@ public final class dwb extends View {
         if (mwbVar.O1) {
             float f = mwbVar.p1;
             if (f > 0.0f) {
-                int o = lo2.o(-16777216, (int) (f * 255.0f * mwbVar.q1));
+                int o = mo2.o(-16777216, (int) (f * 255.0f * mwbVar.q1));
                 Paint paint = this.n;
                 paint.setColor(o);
                 canvas.drawRoundRect(rectF, height, height, paint);
@@ -92,39 +92,39 @@ public final class dwb extends View {
         paint2.setColor(520093695);
         canvas.drawRoundRect(rectF, height, height, paint2);
         float d = this.d.d(this.c);
-        mqb mqbVar = this.a;
-        if (mqbVar != null) {
-            mqbVar.p = getWidth() - ol.M(14.0f);
-            mqbVar.c((getWidth() - this.a.j()) / 2.0f, ((ol.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (ol.M(7.0f) * d), 1.0f, -1, canvas);
+        nqb nqbVar = this.a;
+        if (nqbVar != null) {
+            nqbVar.p = getWidth() - pl.M(14.0f);
+            nqbVar.c((getWidth() - this.a.j()) / 2.0f, ((pl.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (pl.M(7.0f) * d), 1.0f, -1, canvas);
         }
         if (this.b != null) {
             canvas.save();
-            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + ol.M(11.0f));
-            mqb mqbVar2 = this.b;
-            mqbVar2.p = getWidth() - ol.M(14.0f);
-            float M = 0.0f * ol.M(24.0f);
-            mqbVar2.c((getWidth() - this.b.j()) / 2.0f, ol.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, wtb.p1(0.75f, -1), canvas);
+            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + pl.M(11.0f));
+            nqb nqbVar2 = this.b;
+            nqbVar2.p = getWidth() - pl.M(14.0f);
+            float M = 0.0f * pl.M(24.0f);
+            nqbVar2.c((getWidth() - this.b.j()) / 2.0f, pl.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, wtb.p1(0.75f, -1), canvas);
             canvas.restore();
         }
         int width = getWidth();
         int height2 = getHeight();
-        eg0 eg0Var = this.e;
-        eg0Var.setBounds(0, 0, width, height2);
-        eg0Var.draw(canvas);
+        fg0 fg0Var = this.e;
+        fg0Var.setBounds(0, 0, width, height2);
+        fg0Var.draw(canvas);
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         boolean z;
         int action = motionEvent.getAction();
-        eg0 eg0Var = this.e;
+        fg0 fg0Var = this.e;
         if (action == 0) {
-            eg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            eg0Var.setState(new int[]{16842910, 16842919});
+            fg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            fg0Var.setState(new int[]{16842910, 16842919});
             z = true;
         } else {
             if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                eg0Var.setState(StateSet.NOTHING);
+                fg0Var.setState(StateSet.NOTHING);
             }
             z = false;
         }

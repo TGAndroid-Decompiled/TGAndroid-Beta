@@ -137,7 +137,7 @@ public final class erf implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z10);
-                return new k36(j2, i7, z11, str4, kydVar);
+                return new m36(j2, i7, z11, str4, kydVar);
             case 3:
                 int z12 = u4f.z(parcel);
                 String str5 = null;
@@ -164,7 +164,7 @@ public final class erf implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z12);
-                return new dw7(i3, str, str5, commonWalletObject);
+                return new ew7(i3, str, str5, commonWalletObject);
             case 4:
                 int z13 = u4f.z(parcel);
                 while (parcel.dataPosition() < z13) {
@@ -226,8 +226,8 @@ public final class erf implements Parcelable.Creator {
                 return new LocationAvailability(i8, i9, i10, j3, fhdVarArr);
             case 7:
                 try {
-                    return s64.a(parcel.readInt());
-                } catch (r64 e) {
+                    return t64.a(parcel.readInt());
+                } catch (s64 e) {
                     throw new IllegalArgumentException(e);
                 }
             case 8:
@@ -328,7 +328,7 @@ public final class erf implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z19);
-                return new pr7(str3, i2, str7);
+                return new qr7(str3, i2, str7);
             case 10:
                 int z20 = u4f.z(parcel);
                 int i15 = 0;
@@ -368,7 +368,7 @@ public final class erf implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z20);
-                return new ge9(str8, str9, str10, str11, str12, i15, str13);
+                return new he9(str8, str9, str10, str11, str12, i15, str13);
             case 11:
                 int z21 = u4f.z(parcel);
                 while (parcel.dataPosition() < z21) {
@@ -380,7 +380,7 @@ public final class erf implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z21);
-                return new jd4(str2);
+                return new kd4(str2);
             case 12:
                 int z22 = u4f.z(parcel);
                 List list = LocationResult.b;
@@ -499,7 +499,7 @@ public final class erf implements Parcelable.Creator {
                     }
                 }
                 u4f.m(parcel, z28);
-                return new nh6(arrayList, z, z29);
+                return new ph6(arrayList, z, z29);
             default:
                 int z30 = u4f.z(parcel);
                 while (parcel.dataPosition() < z30) {
@@ -525,9 +525,9 @@ public final class erf implements Parcelable.Creator {
             case 1:
                 return new cof[i];
             case 2:
-                return new k36[i];
+                return new m36[i];
             case 3:
-                return new dw7[i];
+                return new ew7[i];
             case 4:
                 return new oqf[i];
             case 5:
@@ -535,15 +535,15 @@ public final class erf implements Parcelable.Creator {
             case 6:
                 return new LocationAvailability[i];
             case 7:
-                return new s64[i];
+                return new t64[i];
             case 8:
                 return new LocationRequest[i];
             case 9:
-                return new pr7[i];
+                return new qr7[i];
             case 10:
-                return new ge9[i];
+                return new he9[i];
             case 11:
-                return new jd4[i];
+                return new kd4[i];
             case 12:
                 return new LocationResult[i];
             case 13:
@@ -551,9 +551,9 @@ public final class erf implements Parcelable.Creator {
             case 14:
                 return new usf[i];
             case 15:
-                return new nh6[i];
+                return new ph6[i];
             default:
-                return new s68[i];
+                return new t68[i];
         }
     }
 }

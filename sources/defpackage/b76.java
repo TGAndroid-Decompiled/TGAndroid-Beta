@@ -1,4 +1,12 @@
 package defpackage;
-public interface b76 extends d76 {
-    void b(e76 e76Var, u66 u66Var);
+
+import android.app.Activity;
+import android.os.Bundle;
+public final class b76 extends v44 {
+    @Override
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        int i = bh9.b;
+        zg9.b(activity);
+    }
 }

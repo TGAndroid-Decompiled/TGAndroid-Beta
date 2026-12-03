@@ -1,29 +1,29 @@
 package defpackage;
+public final class t87 {
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final String f;
 
-import org.telegram.tgnet.TLRPC;
-public final class t87 extends s87 {
-    public final byte u3;
-    public final w87 v3;
-
-    public t87(w87 w87Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.v3 = w87Var;
-        this.u3 = i2;
+    public t87(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
+        boolean z4;
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = z2;
+        if (z && z3) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        this.e = z4;
+        this.f = str;
     }
 
-    @Override
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.u3 == 2) {
-            this.v3.b(this);
-        }
-    }
-
-    @Override
-    public final boolean n5() {
-        if (this.v3.k) {
-            return false;
-        }
-        return super.n5();
+    public t87(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

@@ -1,217 +1,77 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class ym0 implements pic {
+import org.telegram.ui.PrivacyControlActivity;
+public final class ym0 implements Runnable {
     public final byte a;
+    public final int b;
+    public final long c;
 
-    public ym0(xi1 xi1Var) {
-        this.a = (byte) 3;
+    public ym0(int i, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj) {
-        s87 messageObject;
-        s87 messageObject2;
-        int i;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        int i = this.b;
+        switch (b) {
             case 0:
-                View view = (View) obj;
-                if (view instanceof cb) {
-                    ((cb) view).setChecked(false);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(cw1.fa(i, j));
                     return;
                 }
                 return;
             case 1:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                dda.B(i).q0(bda.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
             case 2:
-                Boolean bool = (Boolean) obj;
-                return;
-            case 3:
-                xi1.f1((View) obj);
-                return;
-            case 4:
-                View view2 = (View) obj;
-                if ((view2 instanceof ld2) && (messageObject = ((ld2) view2).getMessageObject()) != null) {
-                    messageObject.M1 = true;
+                try {
+                    SQLitePreparedStatement executeFast = pj7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
                     return;
                 }
-                return;
-            case 5:
-                View view3 = (View) obj;
-                if ((view3 instanceof ld2) && (messageObject2 = ((ld2) view3).getMessageObject()) != null) {
-                    messageObject2.M1 = true;
-                    messageObject2.H = true;
-                    return;
-                }
-                return;
-            case 6:
-                View view4 = (View) obj;
-                if (view4 instanceof f69) {
-                    ((f69) view4).c.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                View view5 = (View) obj;
-                view5.setAlpha(1.0f);
-                view5.setTranslationX(0.0f);
-                view5.setTranslationY(0.0f);
-                return;
-            case 8:
-                ((View) obj).setTranslationY(0.0f);
-                return;
-            case 9:
-                ((mi3) ((View) obj)).invalidate();
-                return;
-            case 10:
-                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
-                return;
-            case 11:
-                View view6 = (View) obj;
-                if (view6 instanceof ey0) {
-                    ((ey0) view6).getTextView().invalidate();
-                    return;
-                } else {
-                    view6.invalidate();
-                    return;
-                }
-            case 12:
-                ((View) obj).invalidate();
-                return;
-            case 13:
-                ((d95) obj).a();
-                return;
-            case 14:
-                ((d95) obj).b();
-                return;
-            case 15:
-                ((Boolean) obj).getClass();
-                return;
-            case 16:
-                View view7 = (View) obj;
-                if (view7 instanceof cb) {
-                    ((cb) view7).setChecked(false);
-                    return;
-                }
-                return;
-            case 17:
-                Integer num = (Integer) obj;
-                return;
-            case 18:
-                View view8 = (View) obj;
-                if (view8 instanceof c57) {
-                    c57 c57Var = (c57) view8;
-                    c57Var.b.invalidate();
-                    c57Var.c.invalidate();
-                    return;
-                } else if (view8 instanceof f69) {
-                    ((f69) view8).c.invalidate();
-                    return;
-                } else {
-                    view8.invalidate();
-                    return;
-                }
-            case 19:
-                Long l = (Long) obj;
-                if (l != null && l.longValue() != Long.MAX_VALUE) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        S.presentFragment(ProfileActivity.Q2(l.longValue()));
+            default:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if (j >= 0) {
+                        S2.presentFragment(new PrivacyControlActivity(10, false));
                         return;
                     }
-                    return;
-                }
-                ol.d3(new qk6((byte) 7));
-                return;
-            case 20:
-                SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return;
-            case 21:
-                SurfaceTexture surfaceTexture3 = (SurfaceTexture) obj;
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                if (surfaceTexture3 != null) {
-                    surfaceTexture3.release();
-                    return;
-                }
-                return;
-            case 22:
-                Boolean bool2 = (Boolean) obj;
-                RectF rectF = ProfileActivity.Z6;
-                return;
-            case 23:
-                View view9 = (View) obj;
-                if (view9 instanceof f69) {
-                    ((f69) view9).d.a(false, true);
-                    return;
-                }
-                return;
-            case 24:
-                HashSet hashSet = (HashSet) obj;
-                String str = of6.D0().B.f;
-                hashSet.addAll(oj9.c0());
-                SharedPreferences.Editor edit = yg7.e1().edit();
-                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
-                    edit.remove("translate_button_restricted_languages");
-                } else {
-                    edit.putStringSet("translate_button_restricted_languages", hashSet);
-                }
-                edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                oj9.s = false;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    try {
-                        yg7.s1(i2).j4.f();
-                    } catch (Exception unused) {
+                    long j2 = -j;
+                    if (oe2.V(ah7.s1(i).M0(Long.valueOf(j2)))) {
+                        S2.presentFragment(new oo8(j2));
+                        return;
                     }
-                }
-                return;
-            case 25:
-                ds7 e = ds7.e();
-                if (((Boolean) obj).booleanValue()) {
-                    i = 99;
-                } else {
-                    i = 100;
-                }
-                e.k(i, 4);
-                return;
-            case 26:
-                View view10 = (View) obj;
-                view10.setScaleX(1.0f);
-                view10.setScaleY(1.0f);
-                return;
-            case 27:
-                String str2 = (String) obj;
-                return;
-            case 28:
-                View view11 = (View) obj;
-                if (view11 instanceof q8b) {
-                    ((q8b) view11).a(true);
-                    return;
-                }
-                return;
-            default:
-                View view12 = (View) obj;
-                if (view12 instanceof q8b) {
-                    ((q8b) view12).c(true);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", j2);
+                    bundle.putInt("type", 3);
+                    sh2 sh2Var = new sh2(bundle);
+                    sh2Var.B0(ah7.s1(i).N0(j2));
+                    S2.presentFragment(sh2Var);
                     return;
                 }
                 return;
         }
     }
 
-    public ym0(byte b) {
+    public ym0(long j, int i, byte b) {
         this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

@@ -1,91 +1,124 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class s36 implements pic {
-    public final byte a;
+public final class s36 implements Runnable {
+    public final byte a = 1;
     public final LaunchActivity b;
-    public final nk5 c;
-    public final Long d;
+    public final TLObject c;
+    public final int d;
+    public final String e;
+    public final TLRPC.TL_error f;
+    public final pk5 h;
 
-    public s36(LaunchActivity launchActivity, nk5 nk5Var, Long l, byte b) {
-        this.a = b;
+    public s36(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, pk5 pk5Var) {
         this.b = launchActivity;
-        this.c = nk5Var;
-        this.d = l;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.f = tL_error;
+        this.h = pk5Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
+        c41 b0;
+        int i;
+        int i2;
+        String str;
         byte b = this.a;
-        Long l = this.d;
-        nk5 nk5Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        pk5 pk5Var = this.h;
+        TLRPC.TL_error tL_error = this.f;
+        String str2 = this.e;
+        TLObject tLObject = this.c;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                try {
-                    nk5Var.run();
-                } catch (Exception e) {
-                    ue4.g(e, true);
+                String str3 = LaunchActivity.C1;
+                if (tL_error != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
+                            b0 = c41.b0(S);
+                            i = 2131624021;
+                            i2 = 2131743519;
+                        } else {
+                            b0 = c41.b0(S);
+                            i = 2131624012;
+                            i2 = 2131743520;
+                        }
+                        zt2.v(null, i2, b0, i, 36);
+                    } else {
+                        return;
+                    }
+                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    LaunchActivity launchActivity = this.b;
+                    ah7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
+                    ah7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
+                    e S2 = LaunchActivity.S();
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        q0b q0bVar = new q0b(launchActivity, this.d, 0L, null, null);
+                        q0bVar.h2(str2, (TL_stars.TL_starGiftUnique) starGift, null);
+                        if (S2 != null) {
+                            if (S2.getLastStoryViewer() != null && S2.getLastStoryViewer().K0) {
+                                S2.getLastStoryViewer().t(q0bVar);
+                            } else {
+                                S2.showDialog(q0bVar);
+                            }
+                        } else {
+                            q0bVar.show();
+                        }
+                    }
                 }
-                e Q = LaunchActivity.Q();
-                if (storyItem == null) {
-                    b41 Y = b41.Y();
-                    if (Y != null) {
-                        wt2.v(null, 2131744246, Y, 2131624233, 36);
-                        return;
-                    }
+                try {
+                    pk5Var.run();
                     return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    b41 Y2 = b41.Y();
-                    if (Y2 != null) {
-                        wt2.v(null, 2131744246, Y2, 2131624232, 36);
-                        return;
-                    }
-                    return;
-                } else if (Q != null) {
-                    storyItem.dialogId = l.longValue();
-                    gib createOverlayStoryViewer = Q.createOverlayStoryViewer();
-                    createOverlayStoryViewer.z();
-                    createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                    return;
-                } else {
+                } catch (Exception e) {
+                    ve4.g(e, true);
                     return;
                 }
             default:
-                String str2 = LaunchActivity.C1;
-                try {
-                    nk5Var.run();
-                } catch (Exception e2) {
-                    ue4.g(e2, true);
-                }
-                e Q2 = LaunchActivity.Q();
-                if (storyItem == null) {
-                    b41 Y3 = b41.Y();
-                    if (Y3 != null) {
-                        wt2.v(null, 2131744246, Y3, 2131624233, 36);
-                        return;
-                    }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    b41 Y4 = b41.Y();
-                    if (Y4 != null) {
-                        wt2.v(null, 2131744246, Y4, 2131624232, 36);
-                        return;
-                    }
-                    return;
-                } else if (Q2 != null) {
-                    storyItem.dialogId = l.longValue();
-                    gib createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
-                    createOverlayStoryViewer2.z();
-                    createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                    return;
+                String str4 = LaunchActivity.C1;
+                boolean z = tLObject instanceof TLRPC.User;
+                LaunchActivity launchActivity2 = this.b;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) tLObject;
+                    ah7.s1(this.d).j4(user, false, false);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", user.id);
+                    launchActivity2.t0(new cw1(bundle));
                 } else {
+                    StringBuilder p = op8.p("cant import contact token. token=", str2, " err=");
+                    if (tL_error == null) {
+                        str = null;
+                    } else {
+                        str = tL_error.text;
+                    }
+                    p.append(str);
+                    ve4.d(p.toString());
+                    zzb.x(null, 2131747852, c41.b0((e) a10.g(1, launchActivity2.e0)), null);
+                }
+                try {
+                    pk5Var.run();
+                    return;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
                     return;
                 }
         }
+    }
+
+    public s36(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, pk5 pk5Var) {
+        this.b = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.h = pk5Var;
     }
 }

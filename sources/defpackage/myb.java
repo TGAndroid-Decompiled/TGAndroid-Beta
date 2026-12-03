@@ -19,7 +19,7 @@ public class myb {
         if (this.b < 0) {
             p = "not done";
         } else {
-            p = my6.p(new StringBuilder(), this.b - this.a, "ms");
+            p = x07.p(new StringBuilder(), this.b - this.a, "ms");
         }
         sb.append(p);
         return sb.toString();

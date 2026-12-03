@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class xnd implements p54 {
-    public static final n06 a = new n06((byte) 2);
+public abstract class xnd implements q54 {
+    public static final p06 a = new p06((byte) 2);
 }

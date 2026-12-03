@@ -1,14 +1,18 @@
 package defpackage;
-public final class iu3 {
-    public final int a;
-    public final int[] b;
-    public final int[] c;
-    public final int[] d;
 
-    public iu3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
-        this.a = i;
-        this.b = iArr;
-        this.c = iArr2;
-        this.d = iArr3;
+import java.util.concurrent.TimeUnit;
+public enum iu3 {
+    NANOSECONDS(TimeUnit.NANOSECONDS),
+    MICROSECONDS(TimeUnit.MICROSECONDS),
+    MILLISECONDS(TimeUnit.MILLISECONDS),
+    SECONDS(TimeUnit.SECONDS),
+    MINUTES(TimeUnit.MINUTES),
+    HOURS(TimeUnit.HOURS),
+    DAYS(TimeUnit.DAYS);
+    
+    public final TimeUnit a;
+
+    iu3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

@@ -1,30 +1,19 @@
 package defpackage;
+public final class y74 {
+    public final long a;
+    public final long b;
 
-import java.io.InputStream;
-public final class y74 extends u74 {
-    public y74(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            nf6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
+    public y74(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+            return;
         }
+        this.a = j;
+        this.b = j2;
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public y74(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

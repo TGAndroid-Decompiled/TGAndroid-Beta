@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ThemeActivity;
-public final class g0 extends kc9 {
+public final class g0 extends lc9 {
     public final Context c;
     public vtb d;
     public ArrayList e;
@@ -18,7 +18,7 @@ public final class g0 extends kc9 {
     }
 
     @Override
-    public final boolean D(od9 od9Var) {
+    public final boolean D(pd9 pd9Var) {
         return false;
     }
 
@@ -52,8 +52,8 @@ public final class g0 extends kc9 {
     }
 
     @Override
-    public final void t(od9 od9Var, int i) {
-        View view = od9Var.a;
+    public final void t(pd9 pd9Var, int i) {
+        View view = pd9Var.a;
         int d = d(i);
         if (d != 0) {
             if (d != 1) {
@@ -78,11 +78,11 @@ public final class g0 extends kc9 {
     }
 
     @Override
-    public final od9 x(ViewGroup viewGroup, int i) {
+    public final pd9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         if (i != 0) {
-            return new od9(new iub(context));
+            return new pd9(new iub(context));
         }
-        return new od9(new ThemeActivity.InnerAccentView(context));
+        return new pd9(new ThemeActivity.InnerAccentView(context));
     }
 }

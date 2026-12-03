@@ -1,39 +1,21 @@
 package defpackage;
-public final class la9 implements p21 {
-    @Override
-    public final boolean a() {
-        return true;
+public abstract class la9 extends Exception {
+    public static final boolean a;
+    public static final StackTraceElement[] b;
+
+    static {
+        boolean z;
+        if (System.getProperty("surefire.test.class.path") != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a = z;
+        b = new StackTraceElement[0];
     }
 
     @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return ol.m;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(t31 t31Var) {
-    }
-
-    @Override
-    public final void g(t31 t31Var) {
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
     }
 }

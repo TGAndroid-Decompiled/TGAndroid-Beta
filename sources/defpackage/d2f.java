@@ -2,13 +2,13 @@ package defpackage;
 
 import android.graphics.Path;
 public abstract class d2f {
-    public static boolean a(p68[] p68VarArr, p68[] p68VarArr2) {
-        if (p68VarArr != null && p68VarArr2 != null && p68VarArr.length == p68VarArr2.length) {
-            for (int i = 0; i < p68VarArr.length; i++) {
-                p68 p68Var = p68VarArr[i];
-                char c = p68Var.a;
-                p68 p68Var2 = p68VarArr2[i];
-                if (c == p68Var2.a && p68Var.b.length == p68Var2.b.length) {
+    public static boolean a(q68[] q68VarArr, q68[] q68VarArr2) {
+        if (q68VarArr != null && q68VarArr2 != null && q68VarArr.length == q68VarArr2.length) {
+            for (int i = 0; i < q68VarArr.length; i++) {
+                q68 q68Var = q68VarArr[i];
+                char c = q68Var.a;
+                q68 q68Var2 = q68VarArr2[i];
+                if (c == q68Var2.a && q68Var.b.length == q68Var2.b.length) {
                 }
             }
             return true;
@@ -27,12 +27,12 @@ public abstract class d2f {
             }
             throw new ArrayIndexOutOfBoundsException();
         }
-        yf8.d();
+        zf8.d();
         return null;
     }
 
-    public static defpackage.p68[] c(java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d2f.c(java.lang.String):p68[]");
+    public static defpackage.q68[] c(java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d2f.c(java.lang.String):q68[]");
     }
 
     public static Path d(String str) {
@@ -41,31 +41,31 @@ public abstract class d2f {
             f(c(str), path);
             return path;
         } catch (RuntimeException e) {
-            qkc.f("Error in parsing ".concat(str), e);
+            rkc.f("Error in parsing ".concat(str), e);
             return null;
         }
     }
 
-    public static p68[] e(p68[] p68VarArr) {
-        p68[] p68VarArr2 = new p68[p68VarArr.length];
-        for (int i = 0; i < p68VarArr.length; i++) {
-            p68VarArr2[i] = new p68(p68VarArr[i]);
+    public static q68[] e(q68[] q68VarArr) {
+        q68[] q68VarArr2 = new q68[q68VarArr.length];
+        for (int i = 0; i < q68VarArr.length; i++) {
+            q68VarArr2[i] = new q68(q68VarArr[i]);
         }
-        return p68VarArr2;
+        return q68VarArr2;
     }
 
-    public static void f(p68[] p68VarArr, Path path) {
+    public static void f(q68[] q68VarArr, Path path) {
         int i;
         float[] fArr;
         int i2;
-        p68 p68Var;
+        q68 q68Var;
         int i3;
         char c;
         boolean z;
         boolean z2;
         float f;
         float f2;
-        p68 p68Var2;
+        q68 q68Var2;
         boolean z3;
         boolean z4;
         float f3;
@@ -76,17 +76,17 @@ public abstract class d2f {
         float f8;
         float f9;
         float f10;
-        p68[] p68VarArr2 = p68VarArr;
+        q68[] q68VarArr2 = q68VarArr;
         Path path2 = path;
         float[] fArr2 = new float[6];
-        int length = p68VarArr2.length;
+        int length = q68VarArr2.length;
         int i4 = 0;
         int i5 = 0;
         char c2 = 'm';
         while (i5 < length) {
-            p68 p68Var3 = p68VarArr2[i5];
-            char c3 = p68Var3.a;
-            float[] fArr3 = p68Var3.b;
+            q68 q68Var3 = q68VarArr2[i5];
+            char c3 = q68Var3.a;
+            float[] fArr3 = q68Var3.b;
             float f11 = fArr2[i4];
             float f12 = fArr2[1];
             float f13 = fArr2[2];
@@ -170,7 +170,7 @@ public abstract class d2f {
                                                                                         f14 = f22;
                                                                                         fArr = fArr3;
                                                                                         i2 = i7;
-                                                                                        p68Var = p68Var3;
+                                                                                        q68Var = q68Var3;
                                                                                         f2 = f23;
                                                                                         f13 = f21;
                                                                                         f = f20;
@@ -206,7 +206,7 @@ public abstract class d2f {
                                                                                     path2.rLineTo(f24, f25);
                                                                                 } else {
                                                                                     path2.rMoveTo(f24, f25);
-                                                                                    p68Var = p68Var3;
+                                                                                    q68Var = q68Var3;
                                                                                     f2 = f19;
                                                                                     f17 = f2;
                                                                                     f = f20;
@@ -232,7 +232,7 @@ public abstract class d2f {
                                                                         path2.quadTo(f19, f20, fArr[i2], fArr[i14]);
                                                                         f2 = fArr[i2];
                                                                         f = fArr[i14];
-                                                                        p68Var = p68Var3;
+                                                                        q68Var = q68Var3;
                                                                         f13 = f19;
                                                                         f14 = f20;
                                                                     }
@@ -279,7 +279,7 @@ public abstract class d2f {
                                                             f = fArr[i18];
                                                         }
                                                         i3 = i5;
-                                                        p68Var = p68Var3;
+                                                        q68Var = q68Var3;
                                                         c = c3;
                                                     } else {
                                                         fArr = fArr3;
@@ -324,7 +324,7 @@ public abstract class d2f {
                                             f13 = f29;
                                             f14 = f30;
                                         }
-                                        p68Var = p68Var3;
+                                        q68Var = q68Var3;
                                         f2 = f19;
                                         f = f20;
                                         i3 = i5;
@@ -340,13 +340,13 @@ public abstract class d2f {
                                         float f34 = fArr[i2 + 1];
                                         float f35 = fArr[i2 + 2];
                                         if (fArr[i2 + 3] != 0.0f) {
-                                            p68Var2 = p68Var3;
+                                            q68Var2 = q68Var3;
                                             z3 = 1;
                                         } else {
-                                            p68Var2 = p68Var3;
+                                            q68Var2 = q68Var3;
                                             z3 = i6;
                                         }
-                                        p68Var = p68Var2;
+                                        q68Var = q68Var2;
                                         float f36 = f19;
                                         c = c3;
                                         if (fArr[i2 + 4] != 0.0f) {
@@ -356,7 +356,7 @@ public abstract class d2f {
                                         }
                                         float f37 = f20;
                                         i3 = i5;
-                                        p68.a(path, f36, f37, f31, f32, f33, f34, f35, z3, z4);
+                                        q68.a(path, f36, f37, f31, f32, f33, f34, f35, z3, z4);
                                         f2 = f36 + fArr[i26];
                                         f = f37 + fArr[i27];
                                         f13 = f2;
@@ -366,7 +366,7 @@ public abstract class d2f {
                                     fArr = fArr3;
                                     i2 = i7;
                                     i3 = i5;
-                                    p68Var = p68Var3;
+                                    q68Var = q68Var3;
                                     f2 = f19;
                                     c = c3;
                                     path2.lineTo(f2, fArr[i2]);
@@ -376,7 +376,7 @@ public abstract class d2f {
                                 fArr = fArr3;
                                 i2 = i7;
                                 i3 = i5;
-                                p68Var = p68Var3;
+                                q68Var = q68Var3;
                                 c = c3;
                                 int i28 = i2 + 1;
                                 int i29 = i2 + 2;
@@ -394,7 +394,7 @@ public abstract class d2f {
                         } else {
                             fArr = fArr3;
                             i2 = i7;
-                            p68Var = p68Var3;
+                            q68Var = q68Var3;
                             c = c3;
                             f = f20;
                             i3 = i5;
@@ -405,7 +405,7 @@ public abstract class d2f {
                         fArr = fArr3;
                         i2 = i7;
                         i3 = i5;
-                        p68Var = p68Var3;
+                        q68Var = q68Var3;
                         c = c3;
                         int i31 = i2 + 2;
                         int i32 = i2 + 3;
@@ -422,7 +422,7 @@ public abstract class d2f {
                 } else {
                     fArr = fArr3;
                     i2 = i7;
-                    p68Var = p68Var3;
+                    q68Var = q68Var3;
                     float f44 = f19;
                     float f45 = f20;
                     i3 = i5;
@@ -444,7 +444,7 @@ public abstract class d2f {
                     } else {
                         z2 = i6;
                     }
-                    p68.a(path, f44, f45, f46, f47, f48, f49, f50, z, z2);
+                    q68.a(path, f44, f45, f46, f47, f48, f49, f50, z, z2);
                     f13 = fArr[i35];
                     f = fArr[i36];
                     f14 = f;
@@ -452,7 +452,7 @@ public abstract class d2f {
                 }
                 i7 = i2 + i;
                 path2 = path;
-                p68Var3 = p68Var;
+                q68Var3 = q68Var;
                 c3 = c;
                 i5 = i3;
                 f19 = f2;
@@ -466,9 +466,9 @@ public abstract class d2f {
             fArr2[3] = f14;
             fArr2[4] = f17;
             fArr2[5] = f18;
-            c2 = p68Var3.a;
+            c2 = q68Var3.a;
             i5++;
-            p68VarArr2 = p68VarArr;
+            q68VarArr2 = q68VarArr;
             path2 = path;
             i4 = i6;
         }

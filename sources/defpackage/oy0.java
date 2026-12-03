@@ -1,54 +1,27 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class oy0 extends View implements otb {
-    public final qy0 a;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public abstract class oy0 extends mz0 {
+    public final LinearLayout O1;
+    public FrameLayout P1;
+    public b61 Q1;
 
-    public oy0(qy0 qy0Var, Context context) {
-        super(context);
-        this.a = qy0Var;
+    public oy0(Context context, stb stbVar) {
+        super(context, null, false, false, stbVar);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.O1 = linearLayout;
+        linearLayout.setOrientation(1);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
+    public final CharSequence E0() {
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.n);
-        setTranslationY(ol.n);
-    }
-
-    @Override
-    public final void updateColors() {
-        qy0 qy0Var = this.a;
-        Paint paint = qy0Var.d;
-        try {
-            bz0 bz0Var = qy0Var.a;
-            if (bz0Var != null) {
-                boolean z = false;
-                int e = bz0Var.e(wtb.w0(null, wtb.a7, false));
-                if (paint.getColor() != e) {
-                    paint.setColor(e);
-                    invalidate();
-                    ol.p3(qy0Var, e, true, null);
-                    if (ol.B(e) >= 0.721f) {
-                        z = true;
-                    }
-                    ol.j3(qy0Var, z);
-                }
-            }
-        } catch (Exception e2) {
-            ue4.g(e2, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void setTitle(CharSequence charSequence) {
+        this.k1.setTitle(charSequence);
     }
 }

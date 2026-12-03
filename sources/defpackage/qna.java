@@ -1,93 +1,262 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.SparseArray;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class qna extends FrameLayout implements otb {
-    public final rtb a;
-    public final k09 b;
-    public final View c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class qna extends lc9 {
+    public final Context c;
+    public kca e;
+    public int n;
+    public final byte r;
+    public int s;
+    public final uoa w;
+    public ArrayList d = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public int h = 0;
 
-    public qna(int i, Context context, boolean z, rtb rtbVar, e1a e1aVar) {
-        super(context);
-        int i2;
-        int i3;
-        this.a = rtbVar;
-        k09 k09Var = new k09(context, rtbVar);
-        this.b = k09Var;
-        int i4 = wtb.i6;
-        eg0 f0 = wtb.f0(wtb.v0(i4, rtbVar), 2, -1);
-        qub M = uub.M(i4);
-        k09Var.setBackground(f0);
-        uub.j(k09Var, f0, null, M, rtbVar);
-        addView(k09Var, sye.c(-2.0f, -1));
-        View view = new View(context);
-        this.c = view;
-        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
-        int i5 = wtb.d6;
-        view.setBackground(new GradientDrawable(orientation, new int[]{wtb.p1(0.4f, wtb.v0(i5, rtbVar)), wtb.v0(i5, rtbVar)}));
-        addView(view, sye.c(60.0f, -1));
-        a61 a61Var = new a61(rtbVar, context, true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (z) {
-            i2 = 2131748072;
-        } else {
-            i2 = 2131748070;
+    public qna(uoa uoaVar, Context context, int i) {
+        this.w = uoaVar;
+        this.c = context;
+        this.r = i;
+    }
+
+    @Override
+    public final boolean D(pd9 pd9Var) {
+        if (this.f.size() + this.d.size() != 0) {
+            return true;
         }
-        spannableStringBuilder.append((CharSequence) of6.M0(i2, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        SpannableString spannableString = new SpannableString("l");
-        spannableString.setSpan(new mo2(2131232250, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        a61Var.i(spannableStringBuilder, false, true);
-        addView(a61Var, sye.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
-        a61Var.setOnClickListener(new ws8(e1aVar, (byte) 26));
-        ma6 ma6Var = new ma6(context, rtbVar);
-        ma6Var.setTextSize(1, 13.0f);
-        ma6Var.setTextAlignment(4);
-        ma6Var.setGravity(17);
-        uub.X(ma6Var, wtb.G6, rtbVar);
-        uub.G(ma6Var, wtb.n6, rtbVar);
-        ma6Var.setLineSpacing(ol.M(3.0f), 1.0f);
-        if (z) {
-            i3 = 2131748071;
-        } else {
-            i3 = 2131748069;
+        return false;
+    }
+
+    public final u87 E(int i) {
+        if (i < this.d.size()) {
+            return (u87) this.d.get(i);
         }
-        SpannableStringBuilder O2 = ol.O2(of6.M0(i3, null), -1, 2, new e1a(e1aVar, (byte) 28), null);
-        SpannableString spannableString2 = new SpannableString(String.valueOf(yg7.s1(i).l4.b2.f()));
-        spannableString2.setSpan(new ydc(ol.o()), 0, spannableString2.length(), 33);
-        ma6Var.setText(ol.H2(O2, spannableString2, "%s"));
-        addView(ma6Var, sye.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
+        return (u87) this.f.get(i - this.d.size());
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.d6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(145.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        rtb rtbVar = this.a;
-        View view = this.c;
-        if (view != null) {
-            try {
-                if (view.getBackground() instanceof GradientDrawable) {
-                    int i = wtb.d6;
-                    ((GradientDrawable) view.getBackground()).setColors(new int[]{wtb.p1(0.4f, wtb.v0(i, rtbVar)), wtb.v0(i, rtbVar)});
+    public final void F(int i, long j, long j2, String str) {
+        e eVar = this.w.y1;
+        if (!vh3.B(j)) {
+            if (this.h != 0) {
+                eVar.getConnectionsManager().cancelRequest(this.h, true);
+                this.h = 0;
+                this.s--;
+            }
+            if (str != null && str.length() != 0) {
+                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+                tL_messages_search.limit = 50;
+                tL_messages_search.offset_id = i;
+                byte b = this.r;
+                if (b == 1) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterDocument();
+                } else if (b == 3) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterUrl();
+                } else if (b == 4) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterMusic();
                 }
-            } catch (Exception e) {
-                ue4.g(e, true);
+                tL_messages_search.q = str;
+                tL_messages_search.peer = eVar.getMessagesController().j1(j);
+                if (j2 != 0) {
+                    int i2 = (j > eVar.getUserConfig().e() ? 1 : (j == eVar.getUserConfig().e() ? 0 : -1));
+                    int i3 = tL_messages_search.flags;
+                    if (i2 == 0) {
+                        tL_messages_search.flags = i3 | 4;
+                        tL_messages_search.saved_peer_id = eVar.getMessagesController().j1(j2);
+                    } else {
+                        tL_messages_search.flags = i3 | 2;
+                        tL_messages_search.top_msg_id = (int) j2;
+                    }
+                }
+                if (tL_messages_search.peer == null) {
+                    return;
+                }
+                int i4 = this.n + 1;
+                this.n = i4;
+                this.s++;
+                this.h = eVar.getConnectionsManager().sendRequest(tL_messages_search, new od7(this, i, i4, str, (byte) 1), 2);
+                eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
+                return;
+            }
+            this.f.clear();
+            this.n = 0;
+            f();
+        }
+    }
+
+    public final void G(String str, boolean z) {
+        kca kcaVar = this.e;
+        if (kcaVar != null) {
+            pl.r(kcaVar);
+            this.e = null;
+        }
+        if (!this.d.isEmpty() || !this.f.isEmpty()) {
+            this.d.clear();
+            this.f.clear();
+            f();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        int i = 0;
+        uoa uoaVar = this.w;
+        if (isEmpty) {
+            if (!this.d.isEmpty() || !this.f.isEmpty() || this.s != 0) {
+                this.d.clear();
+                this.f.clear();
+                if (this.h != 0) {
+                    uoaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
+                    this.h = 0;
+                    this.s--;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        while (true) {
+            pna[] pnaVarArr = uoaVar.n0;
+            if (i < pnaVarArr.length) {
+                pna pnaVar = pnaVarArr[i];
+                if (pnaVar.F == this.r) {
+                    pnaVar.w.e(true, z);
+                }
+                i++;
+            } else {
+                kca kcaVar2 = new kca(this, str, (byte) 12);
+                this.e = kcaVar2;
+                pl.f3(kcaVar2, 300L);
+                return;
             }
         }
+    }
+
+    @Override
+    public final int b() {
+        int size = this.d.size();
+        int size2 = this.f.size();
+        if (size2 != 0) {
+            return size + size2;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 24;
+    }
+
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        boolean z;
+        char c;
+        boolean z2;
+        char c2;
+        boolean z3;
+        char c3;
+        View view = pd9Var.a;
+        uoa uoaVar = this.w;
+        long j = uoaVar.m1;
+        SparseArray[] sparseArrayArr = uoaVar.c1;
+        boolean z4 = false;
+        byte b = this.r;
+        if (b == 1) {
+            if (view instanceof oka) {
+                oka okaVar = (oka) view;
+                u87 E = E(i);
+                if (i != b() - 1) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                okaVar.c(E, z3);
+                if (uoaVar.F1) {
+                    if (u87.B0(E.k) == j) {
+                        c3 = 0;
+                    } else {
+                        c3 = 1;
+                    }
+                    if (sparseArrayArr[c3].indexOfKey(E.f1()) >= 0) {
+                        z4 = true;
+                    }
+                    okaVar.b(z4, !uoaVar.e1);
+                    return;
+                }
+                okaVar.b(false, !uoaVar.e1);
+            }
+        } else if (b == 3) {
+            if (view instanceof rka) {
+                rka rkaVar = (rka) view;
+                u87 E2 = E(i);
+                if (i != b() - 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                rkaVar.E = z2;
+                rkaVar.e();
+                rkaVar.c0 = E2;
+                rkaVar.requestLayout();
+                if (uoaVar.F1) {
+                    if (u87.B0(E2.k) == j) {
+                        c2 = 0;
+                    } else {
+                        c2 = 1;
+                    }
+                    if (sparseArrayArr[c2].indexOfKey(E2.f1()) >= 0) {
+                        z4 = true;
+                    }
+                    rkaVar.f(z4, !uoaVar.e1);
+                    return;
+                }
+                rkaVar.f(false, !uoaVar.e1);
+            }
+        } else if (b == 4 && (view instanceof kka)) {
+            kka kkaVar = (kka) view;
+            u87 E3 = E(i);
+            if (i != b() - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            kkaVar.f(E3, z);
+            if (uoaVar.F1) {
+                if (u87.B0(E3.k) == j) {
+                    c = 0;
+                } else {
+                    c = 1;
+                }
+                if (sparseArrayArr[c].indexOfKey(E3.f1()) >= 0) {
+                    z4 = true;
+                }
+                kkaVar.e(z4, !uoaVar.e1);
+                return;
+            }
+            kkaVar.e(false, !uoaVar.e1);
+        }
+    }
+
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        FrameLayout oj4Var;
+        uoa uoaVar = this.w;
+        stb stbVar = uoaVar.I1;
+        Context context = this.c;
+        byte b = this.r;
+        if (b == 1) {
+            oj4Var = new oka(0, stbVar, context);
+        } else if (b == 4) {
+            oj4Var = new oj4(this, context, stbVar, (byte) 1);
+        } else {
+            rka rkaVar = new rka(0, stbVar, context);
+            rkaVar.setDelegate(uoaVar.Y1);
+            oj4Var = rkaVar;
+        }
+        oj4Var.setLayoutParams(new bd9(-1, -2));
+        return new pd9(oj4Var);
     }
 }

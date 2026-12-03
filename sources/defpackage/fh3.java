@@ -1,57 +1,68 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fh3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final mh3 b;
+import org.telegram.tgnet.TLRPC;
+public final class fh3 extends lcb {
+    public final nh3 S;
 
-    public fh3(mh3 mh3Var, byte b) {
-        this.a = b;
-        this.b = mh3Var;
+    public fh3(nh3 nh3Var) {
+        super(null, false);
+        this.S = nh3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        mh3 mh3Var = this.b;
-        switch (b) {
-            case 0:
-                mh3Var.W3 = 1.0f;
-                mh3Var.Z3 = null;
-                mh3Var.a4 = null;
-                mh3Var.b4 = null;
-                mh3Var.invalidate();
-                return;
-            case 1:
-                mh3Var.X3 = 1.0f;
-                mh3Var.invalidate();
-                return;
-            default:
-                boolean z = mh3Var.T2;
-                if (mh3Var.R2) {
-                    i = 2;
-                } else {
-                    i = 0;
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        if (((chat != null && chat.linked_community_id != 0) || (user != null && user.linked_community_id != 0)) && !this.S.P0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean d(long j) {
+        nh3 nh3Var = this.S;
+        sl3 sl3Var = nh3Var.E4;
+        if (sl3Var != null && !nh3Var.P0) {
+            int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            int i2 = nh3Var.G0;
+            if (i > 0) {
+                TLRPC.User X1 = ah7.s1(i2).X1(Long.valueOf(j));
+                if (X1 != null && X1.linked_community_id != 0) {
+                    sl3Var.showDialog(new oq2(sl3Var, X1.linked_community_id));
+                    return true;
                 }
-                int i3 = (z ? 1 : 0) + i;
-                if (mh3Var.S2) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                int i4 = i3 + i2;
-                int i5 = mh3Var.w4;
-                if (i5 != i4) {
-                    mh3Var.J(i5, i4);
-                } else {
-                    mh3Var.A4 = false;
-                    mh3Var.y4 = i5;
-                }
-                mh3Var.invalidate();
-                return;
+                return false;
+            }
+            TLRPC.Chat M0 = ah7.s1(i2).M0(Long.valueOf(-j));
+            if (M0 != null && M0.linked_community_id != 0) {
+                sl3Var.showDialog(new oq2(sl3Var, M0.linked_community_id));
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void e() {
+        nh3 nh3Var = this.S;
+        jh3 jh3Var = nh3Var.e0;
+        if (jh3Var == null) {
+            return;
+        }
+        jh3Var.u(nh3Var);
+    }
+
+    @Override
+    public final void f(long j) {
+        nh3 nh3Var = this.S;
+        jh3 jh3Var = nh3Var.e0;
+        if (jh3Var == null) {
+            return;
+        }
+        if (nh3Var.K0 != 0) {
+            jh3Var.r();
+        } else {
+            jh3Var.k(nh3Var);
         }
     }
 }

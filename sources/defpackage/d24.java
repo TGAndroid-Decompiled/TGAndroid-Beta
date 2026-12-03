@@ -1,19 +1,17 @@
 package defpackage;
+public final class d24 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.content.Context;
-public final class d24 extends f44 {
-    public final r44 I;
-
-    public d24(r44 r44Var, Context context) {
-        super(r44Var, context, 0);
-        this.I = r44Var;
+    public d24(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.y0.invalidate();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d24.run():void");
     }
 }

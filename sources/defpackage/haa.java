@@ -1,24 +1,9 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class haa extends View {
-    public final TL_stars.StarGift a;
-    public final float b;
-
-    public haa(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
-    }
-
+public final class haa extends zd3 {
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
-        }
+    public final float A(View view) {
+        return 0.3f;
     }
 }

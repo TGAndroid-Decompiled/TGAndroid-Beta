@@ -1,52 +1,44 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class o83 {
-    public final SharedPreferences a;
-    public final bl4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+import org.webrtc.DataChannel;
+import org.webrtc.NativeLifecycleLock;
+public final class o83 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
+    public final byte a;
+    public final DataChannel b;
 
-    public o83(defpackage.bl4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o83.<init>(bl4):void");
+    public o83(DataChannel dataChannel, byte b) {
+        this.a = b;
+        this.b = dataChannel;
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        String str;
-        String str2;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        DataChannel dataChannel = this.b;
+        switch (b) {
+            case 1:
+                return DataChannel.a(dataChannel);
+            case 2:
+            default:
+                return DataChannel.b(dataChannel);
+            case 3:
+                return DataChannel.i(dataChannel);
+            case 4:
+                return DataChannel.e(dataChannel);
         }
-        if (z) {
-            str = "ENABLED";
-        } else {
-            str = "DISABLED";
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        DataChannel dataChannel = this.b;
+        switch (b) {
+            case 0:
+                DataChannel.d(dataChannel);
+                return;
+            default:
+                DataChannel.g(dataChannel);
+                return;
         }
-        if (this.g == null) {
-            str2 = "global Firebase setting";
-        } else if (this.f) {
-            str2 = "firebase_crashlytics_collection_enabled manifest flag";
-        } else {
-            str2 = "API";
-        }
-        String j = z00.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
-        }
-        return z;
     }
 }

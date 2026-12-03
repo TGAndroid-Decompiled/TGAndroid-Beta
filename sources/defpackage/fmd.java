@@ -1,5 +1,5 @@
 package defpackage;
 public abstract class fmd {
-    public static final cl7 a = new cl7(null, null, null);
-    public static cl7 b;
+    public static final dl7 a = new dl7(null, null, null);
+    public static dl7 b;
 }

@@ -1,78 +1,31 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-public final class wy8 extends Drawable {
+public final class wy8 implements Runnable {
     public final byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+    public final lz8 b;
+    public final int c;
 
-    public wy8(sla slaVar) {
-        this.a = (byte) 1;
-        int M = ol.M(16.0f);
-        int M2 = ol.M(16.0f);
-        int i = wtb.d6;
-        rtb rtbVar = slaVar.c;
-        this.b = wtb.c0(M, M2, wtb.v(wtb.v0(i, rtbVar), wtb.p1(0.04f, wtb.v0(wtb.G6, rtbVar))));
-        this.c = new Rect();
+    public wy8(lz8 lz8Var, int i, byte b) {
+        this.a = b;
+        this.b = lz8Var;
+        this.c = i;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
+        int i = this.c;
+        lz8 lz8Var = this.b;
         switch (b) {
             case 0:
-                rect.set(getBounds());
-                rect.inset(ol.M(2.0f), ol.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                lz8Var.f.scrollBy(0, i);
                 return;
             default:
-                rect.set(getBounds());
-                rect.inset(ol.M(2.0f), ol.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                wa waVar = lz8Var.f;
+                if (waVar != null) {
+                    waVar.setSpanCount(i);
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public wy8(qla qlaVar) {
-        this.a = (byte) 0;
-        this.b = wtb.c0(ol.M(16.0f), ol.M(16.0f), 0);
-        this.c = new Rect();
     }
 }

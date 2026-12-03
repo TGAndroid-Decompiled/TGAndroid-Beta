@@ -73,9 +73,9 @@ public abstract class kmd {
         }
     }
 
-    public static String c(cr4 cr4Var) {
-        String str = cr4Var.t;
-        String str2 = cr4Var.l;
+    public static String c(er4 er4Var) {
+        String str = er4Var.t;
+        String str2 = er4Var.l;
         if (Objects.equals(str, "video/dolby-vision") && str2 != null) {
             if (!str2.startsWith("dva1") && !str2.startsWith("dvav")) {
                 if (str2.startsWith("dvh1") || str2.startsWith("dvhe")) {
@@ -85,21 +85,21 @@ public abstract class kmd {
                 return "video/avc";
             }
         }
-        return cr4Var.t;
+        return er4Var.t;
     }
 
-    public static boolean d(byte[] bArr, int i, cr4 cr4Var) {
+    public static boolean d(byte[] bArr, int i, er4 er4Var) {
         int i2;
-        if (Objects.equals(cr4Var.t, "video/avc")) {
+        if (Objects.equals(er4Var.t, "video/avc")) {
             byte b2 = bArr[4];
             if (((b2 & 96) >> 5) == 0 && ((i2 = b2 & 31) == 1 || i2 == 9 || i2 == 14)) {
                 return false;
             }
-        } else if (Objects.equals(cr4Var.t, "video/hevc")) {
-            od0 f = f(new bw4(bArr, 4, i + 4));
+        } else if (Objects.equals(er4Var.t, "video/hevc")) {
+            pd0 f = f(new dw4(bArr, 4, i + 4));
             int i3 = f.a;
             if (i3 != 35) {
-                if (i3 <= 14 && i3 % 2 == 0 && f.c == cr4Var.M - 1) {
+                if (i3 <= 14 && i3 % 2 == 0 && f.c == er4Var.M - 1) {
                     return false;
                 }
             } else {
@@ -109,8 +109,8 @@ public abstract class kmd {
         return true;
     }
 
-    public static int e(cr4 cr4Var) {
-        String c2 = c(cr4Var);
+    public static int e(er4 er4Var) {
+        String c2 = c(er4Var);
         if (Objects.equals(c2, "video/avc")) {
             return 1;
         }
@@ -120,16 +120,16 @@ public abstract class kmd {
         return 2;
     }
 
-    public static od0 f(bw4 bw4Var) {
-        bw4Var.k();
-        return new od0(bw4Var.f(6), bw4Var.f(6), bw4Var.f(3) - 1);
+    public static pd0 f(dw4 dw4Var) {
+        dw4Var.k();
+        return new pd0(dw4Var.f(6), dw4Var.f(6), dw4Var.f(3) - 1);
     }
 
-    public static defpackage.bo7 g(defpackage.bw4 r19, boolean r20, int r21, defpackage.bo7 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.g(bw4, boolean, int, bo7):bo7");
+    public static defpackage.co7 g(defpackage.dw4 r19, boolean r20, int r21, defpackage.co7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.g(dw4, boolean, int, co7):co7");
     }
 
-    public static d40 h(int i, int i2, byte[] bArr) {
+    public static e40 h(int i, int i2, byte[] bArr) {
         int i3;
         int max;
         int max2;
@@ -141,67 +141,67 @@ public abstract class kmd {
                     return null;
                 }
             } else if (i2 > i4) {
-                bw4 bw4Var = new bw4(bArr, i4, i2 + 1);
-                while (bw4Var.c(16)) {
-                    int f = bw4Var.f(8);
+                dw4 dw4Var = new dw4(bArr, i4, i2 + 1);
+                while (dw4Var.c(16)) {
+                    int f = dw4Var.f(8);
                     int i5 = 0;
                     while (f == 255) {
                         i5 += 255;
-                        f = bw4Var.f(8);
+                        f = dw4Var.f(8);
                     }
                     int i6 = i5 + f;
-                    int f2 = bw4Var.f(8);
+                    int f2 = dw4Var.f(8);
                     int i7 = 0;
                     while (f2 == 255) {
                         i7 += 255;
-                        f2 = bw4Var.f(8);
+                        f2 = dw4Var.f(8);
                     }
                     int i8 = i7 + f2;
-                    if (i8 != 0 && bw4Var.c(i8)) {
+                    if (i8 != 0 && dw4Var.c(i8)) {
                         if (i6 == 176) {
-                            int g = bw4Var.g();
-                            boolean e = bw4Var.e();
+                            int g = dw4Var.g();
+                            boolean e = dw4Var.e();
                             if (e) {
-                                i3 = bw4Var.g();
+                                i3 = dw4Var.g();
                             } else {
                                 i3 = 0;
                             }
-                            int g2 = bw4Var.g();
+                            int g2 = dw4Var.g();
                             int i9 = -1;
                             for (int i10 = 0; i10 <= g2; i10++) {
-                                i9 = bw4Var.g();
-                                bw4Var.g();
-                                int f3 = bw4Var.f(6);
+                                i9 = dw4Var.g();
+                                dw4Var.g();
+                                int f3 = dw4Var.f(6);
                                 if (f3 != 63) {
                                     if (f3 == 0) {
                                         max = Math.max(0, g - 30);
                                     } else {
                                         max = Math.max(0, (f3 + g) - 31);
                                     }
-                                    bw4Var.f(max);
+                                    dw4Var.f(max);
                                     if (e) {
-                                        int f4 = bw4Var.f(6);
+                                        int f4 = dw4Var.f(6);
                                         if (f4 != 63) {
                                             if (f4 == 0) {
                                                 max2 = Math.max(0, i3 - 30);
                                             } else {
                                                 max2 = Math.max(0, (f4 + i3) - 31);
                                             }
-                                            bw4Var.f(max2);
+                                            dw4Var.f(max2);
                                         } else {
                                             return null;
                                         }
                                     }
-                                    if (bw4Var.e()) {
-                                        bw4Var.l(10);
+                                    if (dw4Var.e()) {
+                                        dw4Var.l(10);
                                     }
                                 } else {
                                     return null;
                                 }
                             }
-                            return new d40(i9);
+                            return new e40(i9);
                         }
-                        bw4Var.l(i8 << 3);
+                        dw4Var.l(i8 << 3);
                     } else {
                         return null;
                     }
@@ -213,27 +213,27 @@ public abstract class kmd {
         }
     }
 
-    public static defpackage.eo7 i(byte[] r32, int r33, int r34, defpackage.c5d r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.i(byte[], int, int, c5d):eo7");
+    public static defpackage.fo7 i(byte[] r32, int r33, int r34, defpackage.d5d r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.i(byte[], int, int, d5d):fo7");
     }
 
-    public static defpackage.c5d j(int r40, int r41, byte[] r42) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.j(int, int, byte[]):c5d");
+    public static defpackage.d5d j(int r40, int r41, byte[] r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.j(int, int, byte[]):d5d");
     }
 
-    public static defpackage.ho7 k(int r30, int r31, byte[] r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.k(int, int, byte[]):ho7");
+    public static defpackage.io7 k(int r30, int r31, byte[] r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.k(int, int, byte[]):io7");
     }
 
-    public static void l(bw4 bw4Var) {
-        int g = bw4Var.g() + 1;
-        bw4Var.l(8);
+    public static void l(dw4 dw4Var) {
+        int g = dw4Var.g() + 1;
+        dw4Var.l(8);
         for (int i = 0; i < g; i++) {
-            bw4Var.g();
-            bw4Var.g();
-            bw4Var.k();
+            dw4Var.g();
+            dw4Var.g();
+            dw4Var.k();
         }
-        bw4Var.l(20);
+        dw4Var.l(20);
     }
 
     public static int m(int i, byte[] bArr) {

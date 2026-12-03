@@ -5,19 +5,19 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 public abstract class c5f {
-    public static xy9 a(Bundle bundle, Bundle bundle2) {
+    public static yy9 a(Bundle bundle, Bundle bundle2) {
         if (bundle == null) {
             if (bundle2 == null) {
-                return new xy9();
+                return new yy9();
             }
             HashMap hashMap = new HashMap();
             for (String str : bundle2.keySet()) {
                 str.getClass();
                 hashMap.put(str, bundle2.get(str));
             }
-            return new xy9(hashMap);
+            return new yy9(hashMap);
         }
-        ClassLoader classLoader = xy9.class.getClassLoader();
+        ClassLoader classLoader = yy9.class.getClassLoader();
         classLoader.getClass();
         bundle.setClassLoader(classLoader);
         ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
@@ -30,9 +30,9 @@ public abstract class c5f {
                 obj.getClass();
                 linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
             }
-            return new xy9(linkedHashMap);
+            return new yy9(linkedHashMap);
         }
-        jnb.g("Invalid bundle passed as restored state");
+        knb.g("Invalid bundle passed as restored state");
         return null;
     }
 }

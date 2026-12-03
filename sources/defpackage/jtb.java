@@ -1,82 +1,71 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class jtb extends r77 {
-    public final byte U;
-    public final Object V;
-
-    public jtb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
-    }
-
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+public final class jtb implements SensorEventListener {
     @Override
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey > 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
+        }
+        if (!a.x && a.w) {
+            if (f > 500.0f) {
+                ceil = 1.0f;
+                wtb.h = 1.0f;
+            } else {
+                ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+                wtb.h = ceil;
+            }
+            long j = 1800;
+            if (ceil <= wtb.q) {
+                MediaController z = MediaController.z();
+                if (z.J) {
+                    if (!z.I()) {
+                        u87 u87Var = z.v0;
+                        if (u87Var != null && (u87.R4(u87Var.k) || z.v0.h4())) {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
                 }
-                return wtb.hm[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
-        }
-    }
-
-    @Override
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
-        }
-    }
-
-    @Override
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((mwb) this.V).f2) {
-                    super.o(i, i2, i3);
+                if (wtb.j) {
+                    wtb.j = false;
+                    pl.r(wtb.l);
+                }
+                if (!wtb.k) {
+                    wtb.k = true;
+                    fw fwVar = wtb.m;
+                    if (Math.abs(wtb.i - SystemClock.elapsedRealtime()) < 12000) {
+                        j = 12000;
+                    }
+                    pl.f3(fwVar, j);
                     return;
                 }
                 return;
-            default:
-                super.o(i, i2, i3);
-                return;
+            }
+            if (wtb.k) {
+                wtb.k = false;
+                pl.r(wtb.m);
+            }
+            if (!wtb.j) {
+                wtb.j = true;
+                fw fwVar2 = wtb.l;
+                if (Math.abs(wtb.i - SystemClock.elapsedRealtime()) < 12000) {
+                    j = 12000;
+                }
+                pl.f3(fwVar2, j);
+            }
         }
     }
 
     @Override
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((mwb) this.V).f2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    return;
-                }
-                return;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                return;
-        }
-    }
-
-    public jtb(mwb mwbVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = mwbVar;
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

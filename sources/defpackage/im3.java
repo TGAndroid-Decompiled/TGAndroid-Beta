@@ -1,43 +1,35 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_bots;
-public final class im3 {
-    public final int a;
-    public final em3 b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public long f;
-    public String g;
-    public final ArrayList h = new ArrayList();
-    public boolean i = false;
+public final class im3 implements Runnable {
+    public final byte a;
+    public final jm3 b;
 
-    public im3(int i, em3 em3Var) {
-        this.a = i;
-        this.b = em3Var;
+    public im3(jm3 jm3Var, byte b) {
+        this.a = b;
+        this.b = jm3Var;
     }
 
-    public final void a() {
-        if (!this.c && !this.e) {
-            this.c = true;
-            boolean z = this.d;
-            int i = this.a;
-            if (!z) {
-                hm3 hm3Var = new hm3(this, (byte) 0);
-                oj7 a0 = oj7.a0(i);
-                a0.a.c(new dx2(this, a0, hm3Var, (byte) 6));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jm3 jm3Var = this.b;
+        switch (b) {
+            case 0:
+                jm3Var.c = false;
+                jm3Var.b.run();
+                ArrayList arrayList = jm3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - jm3Var.f > 3600000) {
+                    arrayList.clear();
+                    jm3Var.e = false;
+                    jm3Var.g = null;
+                    jm3Var.a();
+                    return;
+                }
                 return;
-            }
-            TL_bots.getPopularAppBots getpopularappbots = new TL_bots.getPopularAppBots();
-            getpopularappbots.limit = 20;
-            String str = this.g;
-            if (str == null) {
-                str = "";
-            }
-            getpopularappbots.offset = str;
-            ConnectionsManager.getInstance(i).sendRequest(getpopularappbots, new ff(this, (byte) 18));
+            default:
+                jm3Var.i = false;
+                return;
         }
     }
 }

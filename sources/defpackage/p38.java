@@ -1,46 +1,60 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-public final class p38 implements ActionMode.Callback {
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
+public final class p38 implements TextWatcher {
     public final byte a;
+    public final PasscodeActivity b;
 
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    public p38(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
     }
 
     @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.a;
-        return false;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                k38 k38Var = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(k38Var);
+                    k38Var.run();
+                    return;
+                }
+                return;
+            default:
+                k38 k38Var2 = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(k38Var2);
+                    k38Var2.run();
+                    return;
+                }
+                return;
+        }
     }
 
-    private final void a(ActionMode actionMode) {
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    private final void b(ActionMode actionMode) {
+    private final void a(Editable editable) {
     }
 
-    private final void c(ActionMode actionMode) {
+    private final void b(Editable editable) {
     }
 
-    private final void d(ActionMode actionMode) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    private final void e(ActionMode actionMode) {
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

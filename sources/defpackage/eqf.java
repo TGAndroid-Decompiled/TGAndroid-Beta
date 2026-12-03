@@ -2,30 +2,30 @@ package defpackage;
 
 import android.content.Context;
 public final class eqf implements tpf {
-    public final e66 a;
+    public final g66 a;
     public final npf b;
 
     public eqf(Context context, npf npfVar) {
         this.b = npfVar;
-        o61 o61Var = o61.e;
-        fbc.b(context);
-        dbc c = fbc.a().c(o61Var);
-        if (o61.d.contains(new q54("json"))) {
-            new e66(new r9f(c, (byte) 6));
+        p61 p61Var = p61.e;
+        gbc.b(context);
+        ebc c = gbc.a().c(p61Var);
+        if (p61.d.contains(new r54("json"))) {
+            new g66(new r9f(c, (byte) 6));
         }
-        this.a = new e66(new r9f(c, (byte) 7));
+        this.a = new g66(new r9f(c, (byte) 7));
     }
 
     @Override
-    public final void a(dy dyVar) {
-        ma0 ma0Var;
+    public final void a(ey eyVar) {
+        na0 na0Var;
         this.b.getClass();
-        ebc ebcVar = (ebc) this.a.get();
-        if (dyVar.b) {
-            ma0Var = ma0.a(dyVar.k());
+        fbc fbcVar = (fbc) this.a.get();
+        if (eyVar.b) {
+            na0Var = na0.a(eyVar.l());
         } else {
-            ma0Var = new ma0(null, dyVar.k(), vr8.b, null);
+            na0Var = new na0(null, eyVar.l(), wr8.b, null);
         }
-        ebcVar.a(ma0Var, new jnb((byte) 20));
+        fbcVar.a(na0Var, new knb((byte) 20));
     }
 }

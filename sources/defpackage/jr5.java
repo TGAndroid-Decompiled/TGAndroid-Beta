@@ -1,16 +1,11 @@
 package defpackage;
 
 import android.graphics.drawable.Drawable;
-public final class jr5 {
-    public cr5 a;
-    public String b;
-    public cr5 c;
-    public String d;
-    public cr5 e;
-    public String f;
-    public Drawable g;
-    public long h;
-    public int i;
-    public Object j;
-    public String k;
+import org.telegram.messenger.ImageReceiver;
+public interface jr5 {
+    void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+
+    void H(int i, Drawable drawable);
+
+    void w(ImageReceiver imageReceiver);
 }

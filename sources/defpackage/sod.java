@@ -12,7 +12,7 @@ public final class sod {
         if (xldVar != null) {
             this.a = xldVar;
         } else {
-            g7d.j("ticker");
+            h7d.j("ticker");
             throw null;
         }
     }
@@ -23,7 +23,7 @@ public final class sod {
             this.d = this.a.a();
             return;
         }
-        jnb.g("This stopwatch is already running.");
+        knb.g("This stopwatch is already running.");
     }
 
     public final String toString() {
@@ -76,9 +76,9 @@ public final class sod {
                 str = "d";
                 break;
             default:
-                u95.g();
+                w95.h();
                 return null;
         }
-        return ig4.y(format, " ", str);
+        return en4.x(format, " ", str);
     }
 }

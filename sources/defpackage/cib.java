@@ -1,8 +1,7 @@
 package defpackage;
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
 public interface cib {
-    void C(long j, int i, va8 va8Var);
-
-    void j(boolean z);
-
-    boolean m(long j, int i, int i2, int i3, dib dibVar);
+    void l(Canvas canvas, RectF rectF, float f);
 }

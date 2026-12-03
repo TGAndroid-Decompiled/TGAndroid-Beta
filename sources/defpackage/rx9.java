@@ -1,10 +1,9 @@
 package defpackage;
-public abstract class rx9 {
-    public static final bv4 a;
+public final class rx9 extends nv4 implements dv4 {
+    public static final rx9 a = new nv4(3, hp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-    static {
-        qx9 qx9Var = qx9.a;
-        qdc.a(3, qx9Var);
-        a = qx9Var;
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((hp4) obj).c(obj2, (xy2) obj3);
     }
 }

@@ -1,29 +1,42 @@
 package defpackage;
-public enum w1c extends p2c {
+public enum w1c extends q2c {
     public w1c() {
-        super("AfterDoctypeName", 53);
+        super("DoctypeName", 52);
     }
 
     @Override
-    public final void c(zzb zzbVar, jl1 jl1Var) {
-        boolean j = jl1Var.j();
-        k0c k0cVar = p2c.a;
-        if (j) {
-            zzbVar.l(this);
-            zzbVar.j();
-            zzbVar.c = k0cVar;
-        } else if (jl1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            jl1Var.a();
-        } else if (jl1Var.m('>')) {
-            zzbVar.j();
-            zzbVar.a(k0cVar);
-        } else if (jl1Var.l("PUBLIC")) {
-            zzbVar.c = p2c.s0;
-        } else if (jl1Var.l("SYSTEM")) {
-            zzbVar.c = p2c.y0;
-        } else {
-            zzbVar.m(this);
-            zzbVar.a(p2c.D0);
+    public final void c(a0c a0cVar, kl1 kl1Var) {
+        qzb qzbVar = a0cVar.m;
+        if (kl1Var.o()) {
+            qzbVar.e.append(kl1Var.e());
+            return;
         }
+        char d = kl1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                l0c l0cVar = q2c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                            qzbVar.e.append(d);
+                            return;
+                        }
+                    } else {
+                        a0cVar.l(this);
+                        a0cVar.j();
+                        a0cVar.c = l0cVar;
+                        return;
+                    }
+                } else {
+                    a0cVar.j();
+                    a0cVar.c = l0cVar;
+                    return;
+                }
+            }
+            a0cVar.c = q2c.r0;
+            return;
+        }
+        a0cVar.m(this);
+        qzbVar.e.append((char) 65533);
     }
 }

@@ -60,7 +60,7 @@ public class VideoFileRenderer implements VideoSink {
             });
             return;
         }
-        nf6.i("Does not support uneven width or height");
+        pf6.i("Does not support uneven width or height");
         throw null;
     }
 
@@ -93,7 +93,7 @@ public class VideoFileRenderer implements VideoSink {
             Logging.d("VideoFileRenderer", "Video written to disk as " + this.outputFileName + ". The number of frames is " + this.frameCount + " and the dimensions of the frames are " + this.outputFileWidth + "x" + this.outputFileHeight + ".");
             this.fileThread.quit();
         } catch (IOException e) {
-            qkc.f("Error closing output file", e);
+            rkc.f("Error closing output file", e);
         }
     }
 
@@ -105,7 +105,7 @@ public class VideoFileRenderer implements VideoSink {
             this.videoOutFile.write(this.outputFrameBuffer.array(), this.outputFrameBuffer.arrayOffset(), this.outputFrameSize);
             this.frameCount++;
         } catch (IOException e) {
-            qkc.f("Error writing video to disk", e);
+            rkc.f("Error writing video to disk", e);
         }
     }
 
@@ -144,14 +144,14 @@ public class VideoFileRenderer implements VideoSink {
     @Override
     public void onFrame(VideoFrame videoFrame) {
         videoFrame.retain();
-        this.renderThreadHandler.post(new bac(this, videoFrame, (byte) 17));
+        this.renderThreadHandler.post(new cac(this, videoFrame, (byte) 17));
     }
 
     public void release() {
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.renderThreadHandler.post(new bac(this, countDownLatch, (byte) 18));
+        this.renderThreadHandler.post(new cac(this, countDownLatch, (byte) 18));
         ThreadUtils.awaitUninterruptibly(countDownLatch);
-        this.fileThreadHandler.post(new cyb(this, (byte) 18));
+        this.fileThreadHandler.post(new byb(this, (byte) 19));
         try {
             this.fileThread.join();
         } catch (InterruptedException e) {

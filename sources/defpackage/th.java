@@ -1,50 +1,51 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-public final class th implements TextView.OnEditorActionListener {
+import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class th implements RequestDelegate {
     public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public th(byte b) {
-        this.a = b;
+    public th(int i, bx1 bx1Var, e eVar, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = bx1Var;
+        this.e = eVar;
+        this.d = tL_payments_assignPlayMarketTransaction;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                ol.u1(textView);
-                return false;
-            case 1:
-                if (i != 6) {
-                    return false;
-                }
-                ol.u1(textView);
-                return true;
-            case 2:
-                if (i == 6) {
-                    textView.clearFocus();
-                    ol.u1(textView);
-                }
-                return false;
-            case 3:
-                if (i == 6) {
-                    textView.clearFocus();
-                    ol.u1(textView);
-                }
-                return false;
-            case 4:
-                if (i != 6) {
-                    return false;
-                }
-                ol.u1(textView);
-                return true;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                ol.u1(textView);
-                return true;
-        }
+    public final void run(org.telegram.tgnet.TLObject r20, org.telegram.tgnet.TLRPC.TL_error r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.th.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+    public th(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public th(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public th(LaunchActivity launchActivity, Uri uri, int i, qd qdVar) {
+        this.a = (byte) 4;
+        this.c = launchActivity;
+        this.e = uri;
+        this.b = i;
+        this.d = qdVar;
     }
 }

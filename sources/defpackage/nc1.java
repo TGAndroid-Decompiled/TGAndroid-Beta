@@ -1,25 +1,30 @@
 package defpackage;
-public final class nc1 extends tn {
-    public final byte e0;
-    public final oc1 f0;
 
-    public nc1(oc1 oc1Var, byte b) {
-        super(true, false, false);
-        this.e0 = b;
-        this.f0 = oc1Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
+public final class nc1 extends ImageView {
+    public final float a;
+    public final u51 b;
+
+    public nc1(Context context) {
+        super(context);
+        this.b = new u51(this);
+        this.a = 0.2f;
     }
 
     @Override
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        oc1 oc1Var = this.f0;
-        switch (b) {
-            case 0:
-                oc1Var.invalidateSelf();
-                return;
-            default:
-                oc1Var.invalidateSelf();
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

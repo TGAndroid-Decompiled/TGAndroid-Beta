@@ -1,8 +1,18 @@
 package defpackage;
-public final class bt5 {
-    public final at5 a;
+public final class bt5 implements ct5 {
+    public final lr7 a;
 
-    public bt5(at5 at5Var) {
-        this.a = at5Var;
+    public bt5(lr7 lr7Var) {
+        this.a = lr7Var;
+    }
+
+    @Override
+    public final lr7 b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isActive() {
+        return false;
     }
 }

@@ -1,27 +1,24 @@
 package defpackage;
-public final class hv1 extends j11 {
-    public final ld2 d;
-    public final lv1 e;
+public final class hv1 implements pg7 {
+    public final fr1 a;
+    public final cw1 b;
+    public final mv1 c;
 
-    public hv1(lv1 lv1Var, ld2 ld2Var) {
-        this.e = lv1Var;
-        this.d = ld2Var;
+    public hv1(mv1 mv1Var, fr1 fr1Var, cw1 cw1Var) {
+        this.c = mv1Var;
+        this.a = fr1Var;
+        this.b = cw1Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        if (!z) {
-            ol.e3(new aq1(this.e.a, (byte) 7), 250L);
-        }
+    public final void a() {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 
     @Override
-    public final void d() {
-        bw1 bw1Var = this.e.a;
-        ld2 ld2Var = this.d;
-        bw1Var.pc = ld2Var.getMessageObject().e1();
-        bw1Var.qc = 2;
-        bw1Var.rc = null;
-        ld2Var.invalidate();
+    public final void m(boolean z) {
+        this.a.c(false);
+        this.c.a.presentFragment(this.b);
     }
 }
